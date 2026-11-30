@@ -1,0 +1,241 @@
+== 01_introduction.tex
+  lost   x1: NUM 0.25
+  lost   x2: NUM 1.7
+  lost   x2: NUM 20
+  lost   x1: NUM 3.2
+  lost   x1: NUM 4
+  lost   x2: NUM 8
+  lost   x1: WORDNUM 5
+  lost   x1: \crefp{fig:pointing}{b}
+  gained x1: NUM 0
+  gained x1: NUM 1.1
+  gained x1: NUM 2026
+  gained x1: NUM 600
+  gained x1: NUM 830
+  gained x1: WORDNUM 2
+  gained x1: \cref{fig:pointing}
+  gained x1: \sectionstate
+== 04_angle.tex
+  lost   x1: COMMENT %We divide the data of a mounting into five blocks of consecutive time. The angle of a track is comput
+  lost   x1: NUM 0.05
+  lost   x1: NUM 0.11
+  lost   x1: NUM 0.14
+  lost   x1: NUM 0.2
+  lost   x1: NUM 0.3
+  lost   x1: NUM 0.5
+  lost   x1: NUM 0.9
+  lost   x2: NUM 0.90
+  lost   x1: NUM 0.98
+  lost   x1: NUM 0.99
+  lost   x1: NUM 00
+  lost   x1: NUM 000
+  lost   x1: NUM 1
+  lost   x1: NUM 1.0
+  lost   x1: NUM 1.05
+  lost   x1: NUM 1.07
+  lost   x1: NUM 1.10
+  lost   x1: NUM 1.13
+  lost   x1: NUM 1.2
+  lost   x1: NUM 1.23
+  lost   x1: NUM 1.26
+  lost   x1: NUM 1.46
+  lost   x1: NUM 1.51
+  lost   x1: NUM 11
+  lost   x1: NUM 13
+  lost   x5: NUM 2
+  lost   x1: NUM 2.08
+  lost   x1: NUM 2.41
+  lost   x2: NUM 23
+  lost   x1: NUM 25
+  lost   x1: NUM 26
+  lost   x1: NUM 4
+  lost   x1: NUM 6
+  lost   x1: NUM 7
+  lost   x1: NUM 73
+  lost   x1: NUM 8
+  lost   x1: NUM 9
+  lost   x2: WORDNUM 1
+  lost   x5: WORDNUM 2
+  lost   x1: WORDNUM 4
+  lost   x1: \cref{sec:asbuilt}
+  lost   x1: \cref{sec:gas,sec:asbuilt}
+  lost   x1: \cref{sec:reco}
+  gained x1: NUM 150
+  gained x1: NUM 2026
+  gained x1: NUM 620
+  gained x1: WORDNUM 3
+  gained x1: \cite{paperII}
+  gained x1: \sectionstate
+== 05_gas.tex
+  lost   x1: NUM 17.7
+  lost   x1: NUM 177
+  lost   x1: NUM 2
+  lost   x1: NUM 28.5
+  lost   x1: NUM 28.7
+  lost   x1: NUM 3
+  lost   x1: \crefp{fig:twov}{a}
+  lost   x1: \cref{sec:gap}
+  gained x1: NUM 0
+  gained x1: NUM 1
+  gained x1: NUM 2026
+  gained x1: WORDNUM 3
+  gained x1: \cref{fig:twov,fig:vE}
+  gained x1: \sectionstate
+== 06_efficiency.tex
+  lost   x1: NUM 0.1
+  lost   x1: NUM 0.18
+  lost   x1: NUM 1.2
+  lost   x2: NUM 1.4
+  lost   x2: NUM 10
+  lost   x1: NUM 12
+  lost   x1: NUM 15
+  lost   x1: NUM 17.7
+  lost   x1: NUM 19
+  lost   x1: NUM 2.4
+  lost   x2: NUM 20
+  lost   x1: NUM 250
+  lost   x1: NUM 3.4
+  lost   x1: NUM 3.5
+  lost   x1: NUM 3.6
+  lost   x1: NUM 34
+  lost   x2: NUM 40
+  lost   x1: NUM 425
+  lost   x3: NUM 5
+  lost   x1: NUM 50
+  lost   x1: NUM 500
+  lost   x1: NUM 65
+  lost   x1: NUM 67
+  lost   x2: NUM 7
+  lost   x1: NUM 72
+  lost   x1: NUM 91
+  lost   x1: NUM 94
+  lost   x1: NUM 95
+  lost   x1: WORDNUM 1
+  lost   x3: WORDNUM 2
+  lost   x1: WORDNUM 4
+  lost   x1: \begin
+  lost   x1: \cref{fig:notstraight}
+  lost   x1: \cref{sec:angle}
+  lost   x1: \end
+  lost   x1: \figorbox
+  lost   x1: \label{fig:notstraight}
+  gained x1: NUM 0
+  gained x1: NUM 2026
+  gained x1: NUM 720
+  gained x1: \cref{app:effdef}
+  gained x1: \sectionstate
+== 07_two_particles.tex
+  lost   x1: NUM 0.66
+  lost   x1: NUM 0.68
+  lost   x1: NUM 18
+  lost   x2: NUM 200
+  lost   x2: NUM 5
+  lost   x1: NUM 567
+  lost   x1: NUM 63
+  lost   x1: NUM 8
+  lost   x4: WORDNUM 1
+  lost   x4: WORDNUM 2
+  lost   x1: WORDNUM 4
+  lost   x1: WORDNUM 5
+  lost   x1: \begin
+  lost   x1: \cite{paperII}
+  lost   x1: \cref{fig:twoparticle}
+  lost   x1: \end
+  lost   x1: \includegraphics
+  lost   x1: \label{fig:twoparticle}
+  gained x1: NUM 0
+  gained x1: NUM 2026
+  gained x1: \sectionstate
+== 08_position_time.tex
+  lost   x1: COMMENT % (Y view), against 0.0499 and 0.0395 mm^2 predicted. Full per-track model fit: a0 = 0.91 +- 0.04 / 0.
+  lost   x1: COMMENT % Chamber A with these factors: sqrt(275^2 - f 240^2) and sqrt(236^2 - f 210^2), f = 0.81-0.91 / 0.77-
+  lost   x1: COMMENT % Two-chamber covariance: rerun/m3_pointing/crosscov.py (pairs 6-22 B/A, 6-23 E/A, 6-26 D/C; |theta| <
+  lost   x1: COMMENT % in chi2 of the matched M3 coordinate). Covariance at chi2 -> 0: 0.0405 +- 0.0053 (X view) and 0.0304
+  lost   x1: NUM 0.77
+  lost   x1: NUM 0.81
+  lost   x1: NUM 0.89
+  lost   x1: NUM 0.91
+  lost   x1: NUM 08
+  lost   x1: NUM 1.0
+  lost   x1: NUM 10
+  lost   x1: NUM 11
+  lost   x1: NUM 112
+  lost   x1: NUM 145
+  lost   x1: NUM 153
+  lost   x1: NUM 17
+  lost   x11: NUM 2
+  lost   x1: NUM 236
+  lost   x1: NUM 275
+  lost   x1: NUM 36
+  lost   x1: NUM 39
+  lost   x1: NUM 45
+  lost   x4: NUM 5
+  lost   x1: NUM 510
+  lost   x1: NUM 53
+  lost   x1: NUM 62
+  lost   x1: NUM 63
+  lost   x1: NUM 66
+  lost   x1: NUM 8
+  lost   x1: NUM 82
+  lost   x1: NUM 89
+  lost   x2: WORDNUM 1
+  lost   x5: WORDNUM 2
+  lost   x2: WORDNUM 3
+  lost   x1: \begin
+  lost   x1: \crefp{fig:posres}{a}
+  lost   x1: \crefp{fig:posres}{b}
+  lost   x1: \crefp{fig:posres}{c--e}
+  lost   x1: \end
+  lost   x1: \includegraphics
+  lost   x1: \label{fig:posres}
+  gained x1: NUM 2026
+  gained x1: \sectionstate
+== 09_as_built.tex
+  lost   x1: NUM 0.336
+  lost   x1: NUM 0.80
+  lost   x1: NUM 0.9
+  lost   x1: NUM 0.90
+  lost   x2: NUM 1
+  lost   x1: NUM 1.0
+  lost   x1: NUM 1.25
+  lost   x1: NUM 10
+  lost   x1: NUM 100
+  lost   x2: NUM 1000
+  lost   x1: NUM 1100
+  lost   x1: NUM 15
+  lost   x1: NUM 17
+  lost   x1: NUM 18.0
+  lost   x1: NUM 18.7
+  lost   x3: NUM 2
+  lost   x1: NUM 2.0
+  lost   x1: NUM 2.7
+  lost   x2: NUM 22
+  lost   x1: NUM 23
+  lost   x1: NUM 26
+  lost   x1: NUM 27
+  lost   x1: NUM 3
+  lost   x2: NUM 3.0
+  lost   x1: NUM 3.1
+  lost   x3: NUM 30
+  lost   x1: NUM 4
+  lost   x1: NUM 45
+  lost   x1: NUM 600
+  lost   x1: NUM 64
+  lost   x1: NUM 78
+  lost   x1: NUM 8
+  lost   x4: WORDNUM 1
+  lost   x3: WORDNUM 2
+  lost   x3: WORDNUM 3
+  lost   x2: WORDNUM 4
+  lost   x1: WORDNUM 5
+  lost   x1: WORDNUM 8
+  lost   x1: \askDylan
+  lost   x1: \begin
+  lost   x1: \cref{fig:edge}
+  lost   x1: \cref{sec:angle}
+  lost   x1: \cref{sec:design}
+  lost   x1: \end
+  lost   x1: \includegraphics
+  lost   x1: \label{fig:edge}
+  gained x2: \cref{app:bow}
+  gained x1: \sectionstate
