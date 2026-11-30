@@ -894,15 +894,40 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: test campaign ready to submit (validated + sized); pass-2 and Geant4 plans written — updated 2026-11-24 (dylan-MS-7C84)
+## n_TOF tracking: test campaign RUNNING, pass 2 prepared — updated 2026-11-30 (dylan-MS-7C84)
 
-**Resume:** submit the phase-4 test campaign: `rerun/ntof/improve/phase4/CAMPAIGN.md` section 4 (sections 2–3 done, sizing record OK).
-**FIRST, before anything else (Dylan, 2026-11-24 evening):** Dylan was not aware of the chamber-distance change (mesh at
-239.6 / 239.1 mm instead of 234.6 mm, `rerun/ntof/improve/reaudit/MESH_DISTANCE.md`). Open the session by explaining it
-to him in his style: what was measured (the survey points are the window faces), what the as-built chamber adds (5 mm
-of gas between window and cathode), how that moves the mesh, what it does to the angle scale (2.1 % steep), to κ and to
-pointing (unchanged), and what applying it involves (geometry.py / run_config.json at the stage 3 of pass 2, then κ and
-the spline map refitted). He decides only after that explanation.
+**Resume:** check the phase-4 clusters 4778663-78; post-process (CAMPAIGN.md §6-7), give Dylan the table; pass 2 targeted for 12-01 evening.
+
+**Update 2026-11-30 (session ntof-tracking-rerun):** Dylan wants pass 2 (if needed) submitted on the evening of 12-01.
+- **Test campaign SUBMITTED 11-30 ~09:00** on code `77fb1d31` (still the right code: the later `wft/reco.py` change
+  `bow_phi` acts only on bundles with a `bow['phi']` block, which no n_TOF bundle has). 16 clusters, 1,848 jobs, in
+  `lxplus:~/x17rerun/ntof/pass1/p4jobs_77fb1d31/log_<cfg>_<AC|D>/`:
+  D 4778663 ref, 64 all, 65 osc, 66 floor30, 67 t0prior, 68 seedrank, 69 headon, 70 tctol (`tomorrow`, maxmat 18);
+  A/C 4778671 ref, 72 all, 73 ringing, 74 floor30, 75 t0prior, 76 seedrank, 77 headon, 78 tctol (`workday`, maxmat 12).
+  960 cores at most. At 11:00: 239 running, no holds. Shim estimate 6,600 core-h (lower bound; plan 10-12k).
+  Before: AFS 53 %, 30-day ledger 8,568 / 300,000 core-h. The n_TOF user group was over its quota (7,782 / 4,403 cores),
+  so slots may come slowly.
+- **Injection tests done** (`rerun/ntof/pass2/README.md`, last section): floor30 pair acceptance 87/84 % vs 76/71 %;
+  floor30 single-track response identical (an empty host cannot show fakes: only the data judges them); t0prior
+  neutral on pairs and opening angle.
+- **Pass 2 prepared** (`rerun/ntof/pass2/`): `make_pass2_jobs.py --code <c> --switches <adopted>` -> 11,811 A/C/D jobs
+  (pass-1 rows, canon, L1 pins), flavour from the pass-1 wall times read from condor_history
+  (`$WORK_DATA/claude-jobs/0ade35d0/pass1_canon_wall.csv`): run_79/81 A/C -> testmatch (median 11.6 h, max 22.8 h),
+  D -> tomorrow (max 9.3 h), rest -> workday (max 5.9 h). `pass2.sub`, SUBMIT.txt. Pass 1 really cost ~176k core-h
+  (B 38k); pass 2 without B and with ringing ~100k core-h, 4-5 days at the cap.
+- **Dylan decides before pass 2:** (1) the switches; (2) (a) run on `77fb1d31` with the test's WFT_DIAG/arguments
+  (exactly tested; meta records overrides, against B1) or (b) make them code defaults + local equivalence check (~2 h);
+  (3) B: suggest keep pass 1; (4) roadmap 4.8: suggest defer as a limitation; (5) chamber distance: stage 3 only, does
+  not block (explained to Dylan 11-30). `osc` needs the 8 other D osc bundles uploaded (`$WORK_DATA/ntof_pass1/bundles/pf_osc/`).
+
+**Next steps (11-30):**
+1. On lxplus per cluster: starts vs completions (`001`/`005`), holds/aborts read and explained.
+2. `stage3_chain.sh <cfg>` + `compare.py` + `compare_lines.py` (CAMPAIGN §6), `ref` vs `stage3_r3_final` first;
+   ringing rule r28 vs q600 as in §6; judge with §7; `make_report.py`; give Dylan the table.
+3. After his decision: `make_pass2_jobs.py`, copy to `lxplus:~/x17rerun/ntof/pass2_<date>/`, submit SUBMIT.txt in order
+   (sum maxmat x 4 < 1,000); watch with `rerun/ntof/condor/watch_pass1.sh` pattern (requirements-cycle bug).
+
+**(Below: the 11-24 state, still valid.)**
 
 **Goal:** Dylan, 2026-11-24: run with the spline map, make the fixes for the re-processing, write up what we do not
 understand and look into it before the rerun, then hand the campaign to another session. Dylan decides after the test
