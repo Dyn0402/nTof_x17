@@ -1,0 +1,171 @@
+\section{Further detail on results of Paper~I}\label{app:further}
+\sectionstate{partial}{TR 2026-11-30: passages and figures taken out of Paper~I in its reduced version (\texttt{papers/paper1\_v4}), in their v3 wording. Each subsection is cited from the place in Paper~I where a summary stays.}
+
+\subsection{Angular resolution of chambers B to E: conditions}\label{app:chamberangles}
+Chamber~B, the second good chamber, has a resolution of $0.80^\circ$ and $0.90^\circ$ (not shown), against $1.05^\circ$
+and $1.13^\circ$ with the bow block alone. Chambers C, D and E have resolutions of $1.08/1.35^\circ$,
+$1.03/1.15^\circ$ and $2.33/2.02^\circ$. They are the chambers with the defects described in \cref*{I-sec:datasets}\ofI{}
+(\cref*{I-fig:effmap}\ofI{}). These resolutions are cross-validated in the same way, with conditions that differ
+between the chambers. In chamber~C, a fifth of the tracks have a drift column that reaches the end of the depth grid
+of the fit, and these tracks are reconstructed too flat by 0.3 to 1.2\textdegree. We rescale their angle with a factor
+fitted on these tracks, and we keep them. In chambers D and E, the same tracks are 6--17\,\% (D) and 8--9\,\% (E) of the
+sample, and we leave them out. The resolutions of C, D and E with the bow block alone, on all tracks, are
+$1.26/1.51^\circ$, $1.23/1.46^\circ$ and $2.41/2.08^\circ$. For D, the X view has a map only for $x\ge200$\,mm.
+For chamber~E there is no map. A joint map of its two days improves its resolution by 0.2\,\% in X and 4\,\% in Y,
+and it makes the edge of the chamber worse, so the numbers of chamber~E are those of the bow block.
+
+\subsection{Two particles in one chamber: event displays}\label{app:twodisplays}
+\Cref{fig:twoparticle} shows one real event of chamber~A for each of two configurations of two particles in one chamber. The fractions in the titles are discussed in \cref*{I-sec:twoeff}\ofI{}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{two_particle_ab}
+  \caption{Two particles in chamber~A, with one real event per configuration (Run~1). Both views are shown as strip
+  position against drift time, with the amplitude normalized to the full scale of the ADC. Solid black: the reference
+  track. Dashed: the fitted tracks, magenta for the first track and brown for the second. Dotted: a fitted candidate
+  that was not kept. Gray lines: mesh and cathode. Each title gives the fraction of such events in which the muon is
+  reconstructed within 5\,mm of the reference. (a) The two particles are separate in both views. Both are fitted, and
+  the muon is found as often as when it is alone. (b) Two columns 63\,mm apart in X are merged into one broad column
+  in Y, and the joint fit splits the Y column in two. The track within 5\,mm of the reference counts as the muon. In
+  this event, however, it is paired with the X segment of the other particle, and its angle differs from that of the
+  reference.}
+  \label{fig:twoparticle}
+\end{figure}
+
+\subsection{Position resolution: the measurement in full}\label{app:positiondetail}
+We measure the position resolution from the residual between the reconstructed position of the track at the mesh
+and the reference ray. For chamber~A, this residual has a Gaussian core of 0.55\,mm in X and 0.53\,mm in Y. Only a
+small part of this width comes from the chamber. The residual contains three contributions: the resolution of the
+chamber, the pointing resolution of the reference ray (0.24 and 0.21\,mm), and the scattering of the muon between the
+reference planes. The scattering can be recognized because it makes the residual grow with the $\chi^2$ of the
+reference track. To remove it, we take tracks near normal incidence and extrapolate the core width to $\chi^2\to0$
+(\crefp{fig:posres}{a}). This leaves $275\pm15$ and $236\pm18$\,\textmu m. We then subtract the pointing resolution
+in quadrature, which leaves the contribution of the chamber: $128\pm33$\,\textmu m in X and $113\pm36$\,\textmu m in
+Y. This subtraction dominates the uncertainty. If the pointing resolution is changed by 10\,\%, the results move to
+63--166 and 62--145\,\textmu m (\crefp{fig:posres}{b}).
+% Two-chamber covariance: rerun/m3_pointing/crosscov.py (pairs 6-22 B/A, 6-23 E/A, 6-26 D/C; |theta| < 5 deg; linear
+% in chi2 of the matched M3 coordinate). Covariance at chi2 -> 0: 0.0405 +- 0.0053 (X view) and 0.0304 +- 0.0033 mm^2
+% (Y view), against 0.0499 and 0.0395 mm^2 predicted. Full per-track model fit: a0 = 0.91 +- 0.04 / 0.89 +- 0.04.
+% Chamber A with these factors: sqrt(275^2 - f 240^2) and sqrt(236^2 - f 210^2), f = 0.81-0.91 / 0.77-0.89.
+
+The pointing resolution used here applies to tracks near normal incidence whose reference track has a $\chi^2$ close to zero.
+The pointing resolution is not the same for every track. It grows with the angle of the track, because the
+resolution of the reference planes degrades at large angle. It also grows with the $\chi^2$ of the reference track,
+because a large $\chi^2$ often signals a scattering kink or a wrong cluster in one of the planes. It depends more weakly on
+where the track crosses the telescope. Within the selection $\chi^2<1.0$, the pointing resolution stays below about 1\,mm.
+
+We check the pointing resolution with a measurement that assumes nothing about any chamber. In three bench runs, two
+chambers were in the telescope at the same time, one in each slot. The residual of each chamber is the error of
+that chamber minus the error of the reference ray at that chamber. The errors of the two chambers are independent of
+each other. Therefore, the covariance of the two residuals contains only the error of the reference ray. For tracks
+within 5\textdegree{} of normal incidence, we extrapolate this covariance linearly to $\chi^2\to0$, as for the width
+above. The result is $0.81\pm0.11$ (X) and $0.77\pm0.08$ (Y) times the covariance predicted from the resolution of the
+reference planes, which is the prediction behind the pointing resolution used here. A fit of a full model of the
+pointing, track by track, to the same events gives 0.91 and 0.89. This means that the pointing resolution used here is
+not too small. If anything, it is 5--12\,\% too large in width. With the measured values, the resolution of chamber~A
+becomes 152--170\,\textmu m in X and 128--148\,\textmu m in Y. These values lie in the upper half of the range above.
+The covariance only contains the part of the error of the reference ray that the two slots share. For this reason,
+it cannot exclude an additional error that affects one slot alone.
+
+We therefore quote an intrinsic resolution of about
+$120\pm60$\,\textmu m for chamber~A near normal incidence. The same procedure for chamber~B gives $163\pm29$ and
+$176\pm21$\,\textmu m.
+
+The beam data provide an independent check with a different reference. In its working region (\cref*{I-app:beam}\ofI{}),
+chamber~E has a resolution of $138$\,\textmu m in X and $120$\,\textmu m in Y after the pointing resolution of the
+telescope is subtracted. The uncertainty on the resolution of the telescope gives ranges of 112--153 and
+89--136\,\textmu m. If nothing is assumed about the telescope, the upper bounds are 153 and 145\,\textmu m
+(\crefp{fig:posres}{c--e}). Chamber~E operates at reduced gain over most of its board, so we treat this as a
+cross-check rather than as the main result. The two setups agree.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{position_res}
+  \caption{Position resolution. Top, bench: (a) core width of the chamber~A residual for tracks within 5\textdegree{}
+  of normal incidence, against the mean $\chi^2$ of the reference track in the matching coordinate, with $\sigma^2$
+  linear in $\chi^2$ extrapolated to $\chi^2\to0$ (stars); horizontal lines, the pointing of the reference ray. (b) The
+  chamber term, the extrapolated width less the pointing in quadrature, against the pointing error assumed, in units of
+  its nominal estimate, for chambers A and B (X solid, Y dashed); the vertical band is $\pm10$\,\% on the pointing, the
+  horizontal band chamber~E in the beam. Bottom, beam, chamber~E in its working region: (c) X and (d) Y residuals to
+  the telescope for all tracks and for tracks with a two-strip cluster in the back plane of the telescope, with
+  Gaussian cores; (e) the resolution of chamber~E after subtracting the telescope against the resolution assumed for
+  that back plane in units of its pitch (shaded: its measured value), with the upper bounds that assume none.}
+  \label{fig:posres}
+\end{figure}
+
+\subsection{Time resolution, angle and the size of the signal}\label{app:gaintime}
+Two measurements
+support this explanation. First, we look track by track at the unsaturated tracks of the scan points below 510\,V,
+and find that the angle residual does not depend on the charge of the track over a factor 17 in charge. Second, we
+select tracks in a fixed window of early amplitude. In this window, the uncorrelated time resolution changes only
+from $44\pm5$\,ns at 435\,V to $30\pm4$\,ns at 490\,V, while for all signal sizes it changes by a factor of about
+four over the same voltages. Most of the dependence of the uncorrelated time resolution on the voltage is therefore
+a dependence on the size of the signal. The event time resolution in the same window still falls, from $82\pm8$ to
+$39\pm4$\,ns. The part of the time resolution that is common to the two views therefore has a dependence on the
+voltage that is not explained by the amplitude.
+
+\subsection{The fringe field at the unpassivated sides, and the field cage}\label{app:edgedetail}
+The resistive strips end at the two $y$ sides, where their ends are passivated. The two $x$ sides, at strip
+coordinates 0 and 398.6\,mm, are not passivated (\cref*{I-sec:design_choices}\ofI{}). Within 20 to 30\,mm of the $x$ sides the
+chamber behaves differently from the interior. We observe three effects, all of which extend over the same distance
+from the side (\cref{fig:edge}).
+
+First, the X angle is biased. Within 5 to 20\,mm of an $x$ side, the fitted slope differs from the reference by up to
+0.1--0.36 in $\tan\theta$, and beyond 30\,mm it differs by less than 0.01. The bias has opposite signs on the two sides
+(chambers A, C and E). This is the behavior expected if the drift lines converge inwards, so that charge released near
+the cathode lands further inside than it started. Second, the drift column is longer, by up to 1.1\,\textmu s at 5 to
+10\,mm from a side in chamber~A, and it has more charge on more strips. This is expected if the edge strips collect
+electrons from outside the strip area, over longer paths. Third, the efficiency reaches its plateau only 10 to 20\,mm
+from an $x$ side, compared to about 5\,mm from a passivated $y$ side. The second of these observations uses no track
+model, and the other two use the reference tracks. A fringe field that extends this far is what we expect for a gap of
+28\,mm: the field of an open edge decays with a length of about $g/\pi\approx9$\,mm, so three such lengths reach
+30\,mm.
+
+\emph{The field cage.} The drift volume is closed on its four sides by the field cage of \cref*{I-sec:design}\ofI{}. Each
+of its four printed circuit boards carries three copper bands that run along the board: one near the cathode, one in
+the middle and one near the mesh. The top and bottom bands are set back slightly from the edges of the board. At
+each corner the bands of neighboring boards are joined by a small soldered connection, so each band becomes a ring
+all the way around the drift volume. The top ring is connected to the cathode, at $HV_\mathrm{drift}$. One resistor of about
+1\,G$\Omega$ joins the top ring to the middle ring, a second joins the middle ring to the bottom ring, and a third
+joins the bottom ring to ground. The three resistors agree to about 10\,\%.
+
+The cathode current verifies this chain. The cathode draws no other current, so $HV_\mathrm{drift}/I$ is the
+resistance of the chain. For chamber~A the current is proportional to the voltage from 100 to 1100\,V, with
+$HV_\mathrm{drift}/I=3.0$\,G$\Omega$. For chambers C and D it is 2.7 and 3.1\,G$\Omega$. Each resistor is
+therefore 0.9 to 1.0\,G$\Omega$. From 22 June on, chamber~B draws almost no current (2--9\,nA at 1000\,V), because
+it has no chain.
+
+A chain of three equal resistors puts the rings at $HV_\mathrm{drift}$, $\frac{2}{3}HV_\mathrm{drift}$ and
+$\frac{1}{3}HV_\mathrm{drift}$. The potential of the interior falls linearly from the cathode to the mesh. If the
+middle ring is halfway across the gap and the bottom ring next to the mesh, the interior has about
+$\frac{1}{2}HV_\mathrm{drift}$ and nearly zero at their heights. The bottom ring is therefore about a third of
+$HV_\mathrm{drift}$ away from the potential of the interior next to it. A difference of potential on the side wall
+decays into the drift volume over about $g/\pi$, as an open edge does. For this reason the field cage does not
+shorten the region over which we observe the fringe field.
+\askDylan{Added 2026-11-30 from your description of the field cage. Please check: (1) the heights of the three rings
+in the gap (the third-of-$HV_\mathrm{drift}$ mismatch assumes the bottom ring sits next to the mesh); (2) whether the
+sign of that mismatch should push the drift lines inwards, as the X angle bias suggests; (3) chamber~B: its rings
+float, yet on the bench it reaches $0.80^\circ$/$0.90^\circ$ (\cref*{I-sec:angle}\ofI{}), so the missing chain does not spoil
+its interior. Should the text say so? On 17 June its drift channel drew 0.336\,\textmu A at 1000\,V (3.0\,G$\Omega$,
+like a full chain), and from 22 June 2--9\,nA. Was the chain removed in between, or was another board on that
+channel? Currents: bench HV monitor, \texttt{rerun/paper1\_ops/currents/results/currents.csv} (A from the drift scan
+of 27 June, C and D from 26 June). Chamber~E (2.0\,G$\Omega$ if its drift voltage was 600\,V on 23--24 June) is left
+out until its voltage is checked.}
+
+This effect is distinct from the bow. The bow places the mesh nearer the cathode at the rim, and therefore predicts a
+shorter drift column there, by 45 to 64\,ns. The fringe field makes the drift column longer. The shifts measured at the
+edges of the five chambers, between $-115$ and $+78$\,ns, are the sum of the two effects.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{edge_turnon}
+  \caption{Chamber~A near its sides, against the distance of the reference ray (or of the charge centroid in (c)) to
+  the physical edge of the strip plane: (a) the efficiency, (b) the bias of the angle of the view perpendicular to the
+  side, against the reference (within 30\,mm of the border the angle of the bow block, beyond 30\,mm the angle of the map), (c) the duration of the drift column relative to the interior. Solid: the unpassivated
+  $x$ sides; dashed: the passivated $y$ sides. Dotted vertical lines: where the passivation ends on the low-$y$
+  (18.0\,mm) and high-$y$ (18.7\,mm) side. Error bars: binomial in (a); $1.25\,s_{68}/\sqrt{n}$ in (b). In (b), bins in
+  which fewer than 30\,\% of the rays are detected are not shown; in (c) no trigger has its charge centroid in the
+  passivated band.}
+  \label{fig:edge}
+\end{figure}
+
