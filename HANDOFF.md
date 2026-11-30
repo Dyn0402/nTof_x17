@@ -1,5 +1,63 @@
 # Handoff
 
+## Paper I length and reorganization: v3, v4, v5 and the technical report — updated 2026-12-01 (dylan-MS-7C84)
+
+**Resume:** Paper I reordered and shortened as `papers/paper1_v5` (body 28 pages); next is Dylan's read of v5, then decide gas-first, the appendices and when v5 replaces v2 on Overleaf.
+
+**Goal:** Paper I was called too long (68 clean pages, 28 of appendices). Make it shorter and get the important
+figures (efficiency maps, angular resolution, gas) early, without losing results.
+
+**Done:**
+- Survey of 27 comparable instrument papers and the JINST guidelines, with the proposal:
+  `papers/paper_split_decision/PAPER1_ORGANIZATION_2026-11-30.md`. Small-group detector papers are 23 to 35 pages and
+  almost none has an appendix.
+- Dylan's decisions (2026-11-30): the long appendices go to a **JINST Technical Report**; Stephan's long design and
+  production text with photographs goes there too (its Section 2); a bulleted list of results in place of a
+  requirements table; the material-stack figure out of the body; terms defined at first use; order = efficiency maps
+  early, then angular resolution and gas, the rest later.
+- `papers/paper1_v3/`: the v2 text in the new order (full text). `papers/paper1_v4/`: Sections 4 to 10 reduced, three
+  figures with their detail moved to the report. `papers/paper1_v5/`: Sections 1 to 3 shortened (the fifteen items
+  Dylan agreed to). `papers/paper1_techreport/`: the report (25 pages), old appendices A, C, D, F, H plus Section 7
+  with everything taken out of v4 and v5 in its earlier wording.
+- Lengths (clean builds): v2 68 pages (body 37), v3 52 (35), v4 46 (29), v5 45 (28). Angular resolution on page
+  18 / 12 / 12 / 11. Dylan said Sections 4 and 5 of v4 "are good".
+
+**In progress / where it stopped:**
+- Nothing half-edited. All four folders build without warnings. v5 has not been read end to end; the joins around
+  the cuts need Dylan's pass.
+- `papers/paper1_v2` is still the version on Overleaf (pulled 2026-11-30 before copying; nothing pushed to Overleaf).
+  v3, v4, v5 and the report are **not** linked to Overleaf.
+
+**Next steps:**
+1. Dylan reads `papers/paper1_v5/clean.pdf` and marks what to restore or cut further.
+2. Decide: angular resolution before the gas section (now) or gas first (swap two `\input` lines in `main.tex` and
+   adjust the opening of Section 4).
+3. Decide Appendix B (efficiency, 7 pages, two pages of event displays) and Appendix C (bow, 3 pages): moving the
+   displays and the bow detail to the report takes about 5 more pages out.
+4. Decide the parked old Appendix H (report Section 6): Paper IIa, the report, or cut.
+5. When a version is accepted: copy it over `paper1_v2` (or repoint `overleaf_remotes.txt`), tell Stephan where his
+   design and production text goes, make the report its own Overleaf project, and hardcode the cross-document
+   references before submission.
+
+**Gotchas / decisions:**
+- Dylan does not want my wording to wash out his. Reduce by deleting, keep his sentences verbatim where they stay,
+  and list every rewrite. Each folder has a `README.md` with what moved, was cut or rewritten; v4 and v5 have a
+  `CUT_CHECK.txt` (output of `papers/check_rewrite.py` against the version before).
+- My page estimates were too optimistic twice (floats take about 5 of the first 13 pages). Measure with a clean build
+  before promising a page number.
+- Paper I and the report read each other's `.aux` through `xr`: `\cref*{T-<label>}\ofTR{}` in the paper,
+  `\cref*{I-<label>}\ofI{}` in the report. The report reads the labels of **v3** (a superset), not v5.
+- v3, v4, v5 and the report use the figures and `refs.bib` of `paper1_v2` (`\graphicspath{{../paper1_v2/figures/}}`).
+  Do not delete or rename `paper1_v2`.
+- The two untracked files under `papers/paper1_v2/figs/` (`make_material_stack_literal.py` and its pdf) were there
+  before this session and are not mine.
+
+**Key files & commands:**
+- `papers/paper1_v5/README.md` — the chain of versions, lengths, the fifteen cuts, what is not done.
+- `papers/paper1_v4/README.md`, `papers/paper1_v3/README.md` — what moved where; build order.
+- Build: `cd papers/paper1_v5 && pdflatex main && bibtex main`, then the same in `../paper1_techreport`, then
+  `pdflatex main` twice in each. Clean read: `cp main.bbl clean.bbl && pdflatex -jobname=clean "\def\cleanbuild{1}\input{main}"` (twice).
+
 ## Paper I v2: Fig. 9 legend/gas label + the field cage in the text — updated 2026-11-30 (dylan-MS-7C84)
 
 **Resume:** Field cage now in Sec. 3 + Sec. 10.2; next: Dylan answers the `\askDylan` box after Sec. 10.2's field-cage paragraphs.
