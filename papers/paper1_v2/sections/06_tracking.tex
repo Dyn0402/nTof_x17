@@ -11,6 +11,19 @@ written out (it was 50 words).}
 efficiency is Sec.~7), then position and time,
 and how little of it depends on the gain.}
 
+\begin{figure}[tbp]
+  \centering
+  \figorbox{angle_resolution_v2}{fitted against reference angle, residual distribution, resolution against angle, chamber A}
+  \caption{Angular resolution of chamber~A on cosmic muons (Runs 1 and 2, 25\,400 reference-matched single tracks per
+  view), with the angle of the map of the drift direction, cross-validated in five blocks of time. (a) Fitted angle $\theta_\mathrm{fit}$ as a function of the reference angle $\theta_\mathrm{ref}$, X and Y views
+  together, in 0.5\textdegree{} cells (logarithmic color scale; empty cells white). The dashed line is $\theta_\mathrm{fit}=\theta_\mathrm{ref}$.
+  (b) The residual $\theta_\mathrm{fit}-\theta_\mathrm{ref}$ in 0.2\textdegree{} bins, X filled and Y open, with a
+  Gaussian fitted within $\pm2\,s_{68}$ of the median (solid for X, dashed for Y, over the fit range; dotted beyond it).
+  The residual is beyond $\pm6$\textdegree{} for 3.2\,\% (X) and 3.3\,\% (Y) of the tracks.
+  (c) $s_{68}$ in 2\textdegree{} bins of the reference angle, X solid and Y dashed, with bootstrap errors. $s_{68}$ is the 68th
+  percentile of $|\theta_\mathrm{fit}-\theta_\mathrm{ref}-\mathrm{median}|$, with no clipping.}
+  \label{fig:angle}
+\end{figure}
 \subsection{Angular resolution}\label{sec:angle}
 We measure the angular resolution with cosmic muons, by comparing the angle fitted in the chamber to the angle of
 the reference track. Only tracks in the interior of the chamber are used (\cref{sec:definitions}). \Cref{fig:angle}
@@ -116,19 +129,6 @@ different arm), so it is not quoted here; give it in the companion paper with it
 The 2.1/2.7\textdegree{} against 1.0\textdegree{} comparison is in the companion paper's convention too (clip at 5\textdegree, no bow
 correction: 1.04/1.01\textdegree), which is why it is not drawn in \cref{fig:angle}.}
 
-\begin{figure}[tbp]
-  \centering
-  \figorbox{angle_resolution_v2}{fitted against reference angle, residual distribution, resolution against angle, chamber A}
-  \caption{Angular resolution of chamber~A on cosmic muons (Runs 1 and 2, 25\,400 reference-matched single tracks per
-  view), with the angle of the map of the drift direction, cross-validated in five blocks of time. (a) Fitted angle $\theta_\mathrm{fit}$ as a function of the reference angle $\theta_\mathrm{ref}$, X and Y views
-  together, in 0.5\textdegree{} cells (logarithmic color scale; empty cells white). The dashed line is $\theta_\mathrm{fit}=\theta_\mathrm{ref}$.
-  (b) The residual $\theta_\mathrm{fit}-\theta_\mathrm{ref}$ in 0.2\textdegree{} bins, X filled and Y open, with a
-  Gaussian fitted within $\pm2\,s_{68}$ of the median (solid for X, dashed for Y, over the fit range; dotted beyond it).
-  The residual is beyond $\pm6$\textdegree{} for 3.2\,\% (X) and 3.3\,\% (Y) of the tracks.
-  (c) $s_{68}$ in 2\textdegree{} bins of the reference angle, X solid and Y dashed, with bootstrap errors. $s_{68}$ is the 68th
-  percentile of $|\theta_\mathrm{fit}-\theta_\mathrm{ref}-\mathrm{median}|$, with no clipping.}
-  \label{fig:angle}
-\end{figure}
 
 \subsection{What the resolution means for a pair}\label{sec:pointing}
 \Cref{sec:requirement} set the requirement of an angular resolution of about one degree. This scale is set by the
@@ -233,6 +233,18 @@ in blocks of time, as in \cref{sec:angle}. The core of the position residual doe
 improves strongly with the gain. Its uncorrelated part falls from $83\pm10$\,ns at 425\,V to $24\pm1$\,ns at 490\,V,
 and the event time resolution falls from $102\pm8$ to $38\pm2$\,ns (\crefp{fig:gainscan}{d}).
 
+\begin{figure}[tbp]
+  \centering
+  \figorbox{gain_scan}{chamber A against the resist HV: charge and saturation, angle, position, time}
+  \caption{Chamber~A against $HV_\mathrm{resist}$ (scan of 27 June at 1000\,V on the cathode). (a) Track charge, the
+  25th percentile with saturated tracks ranked above all others (diamonds, logarithmic scale; dotted, an exponential
+  fitted from 425 to 495\,V) and, right axis, the fraction of tracks with a saturated strip (stars). (b) Angular
+  resolution $s_{68}$ (map angle, cross-validated) and, right axis, the angle scale (the slope of the fitted against the reference $\tan\theta$).
+  (c) Core of the position residual at the mesh, reference pointing and scattering included. (d) Time resolution of
+  reference-matched tracks: event time (filled) and the uncorrelated part $(t_X-t_Y)/\sqrt2$ (open). X filled and solid,
+  Y open and dashed. Dotted vertical line: 490\,V, the voltage of Runs 1 and 2.}
+  \label{fig:gainscan}
+\end{figure}
 The reason for this difference is that the time and the angle are measured from different parts of the signal. The
 time is taken from the start of the drift column, which is made by the first electrons to arrive, those produced
 next to the mesh. This is a small part of the signal, and its timing degrades as its amplitude approaches the noise.
@@ -264,15 +276,3 @@ efficiency, angular resolution or position resolution. The cost would be a worse
 (depth, $t_0$) the argument we want to make for 490\,V, or was it chosen for gain margin at n\_TOF? Note the noise floor
 doubled there (23 July), which would favor margin, but we have no n\_TOF HV scan to show it.}
 
-\begin{figure}[tbp]
-  \centering
-  \figorbox{gain_scan}{chamber A against the resist HV: charge and saturation, angle, position, time}
-  \caption{Chamber~A against $HV_\mathrm{resist}$ (scan of 27 June at 1000\,V on the cathode). (a) Track charge, the
-  25th percentile with saturated tracks ranked above all others (diamonds, logarithmic scale; dotted, an exponential
-  fitted from 425 to 495\,V) and, right axis, the fraction of tracks with a saturated strip (stars). (b) Angular
-  resolution $s_{68}$ (map angle, cross-validated) and, right axis, the angle scale (the slope of the fitted against the reference $\tan\theta$).
-  (c) Core of the position residual at the mesh, reference pointing and scattering included. (d) Time resolution of
-  reference-matched tracks: event time (filled) and the uncorrelated part $(t_X-t_Y)/\sqrt2$ (open). X filled and solid,
-  Y open and dashed. Dotted vertical line: 490\,V, the voltage of Runs 1 and 2.}
-  \label{fig:gainscan}
-\end{figure}

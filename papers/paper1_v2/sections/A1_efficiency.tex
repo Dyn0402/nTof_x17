@@ -29,6 +29,15 @@ and each view may have at most two competing strips. The kept-track count gives 
 92.3\,\% in the interior. It measures the track selection as well as the chamber, and we use it only to compare
 chambers (\cref{sec:fleet}).
 
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{eff_vs_radius}
+  \caption{Efficiency of chamber~A for all reference tracks in the interior (Runs 1 and 2) against the matching radius
+  $R$ at the mesh. The muon counts as found if any reconstructed track candidate lies within $R$ of the reference ray
+  (95.1\,\% at $R=5$\,mm). Gray, right axis: the probability that an unrelated track (the chamber's fit of another
+  event) falls within $R$ of a given reference ray. Dotted: $R=5$\,mm.}
+  \label{fig:effradius}
+\end{figure}
 The any-candidate rule has one limit. The nearest candidates of the two views are chosen independently, so the rule
 does not check that they belong to the same particle. The pairing of X and Y is studied separately in
 \cref{sec:pairing}.
@@ -42,15 +51,6 @@ the probability that an unrelated track lands inside $R$. To estimate it, we com
 with the reference ray of another event (event mixing, 20 shifts), and scale by the fraction of events with a fit.
 This is an upper bound on the rate of fake matches, since in a real event the muon is also present.
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{eff_vs_radius}
-  \caption{Efficiency of chamber~A for all reference tracks in the interior (Runs 1 and 2) against the matching radius
-  $R$ at the mesh. The muon counts as found if any reconstructed track candidate lies within $R$ of the reference ray
-  (95.1\,\% at $R=5$\,mm). Gray, right axis: the probability that an unrelated track (the chamber's fit of another
-  event) falls within $R$ of a given reference ray. Dotted: $R=5$\,mm.}
-  \label{fig:effradius}
-\end{figure}
 
 \textbf{Why 5\,mm and not a few $\sigma$ of the resolution.} The residual at the mesh is not a measurement of the
 chamber's resolution. A Gaussian fit to the core of the residual distribution (\crefp{fig:residuals}{a},
@@ -113,13 +113,6 @@ sample. The two-view rule of \cref{sec:single} does not have this bias.
 removed), so that the caveat in its caption is not needed. That is a re-run of \texttt{single\_track\_v2.py} with other
 settings; not done.}
 
-\subsection{Loss classes}\label{app:losses}
-\Cref{tab:losses} takes every reference track in the interior of chamber~A that the kept-track count does not detect
-and assigns it to exactly one class. For each class, the table also states whether a change to the reconstruction that
-does not use the reference recovers the tracks. The classes include every interior reference track, also those with a
-second particle, and they use the stricter kept-track count. Their fractions are therefore larger than the
-single-track losses of \cref{sec:single}. One real event of each class is shown in \cref{fig:gallery1,fig:gallery2}.
-
 \begin{table}[tbp]
   \centering\small
   \caption{Chamber~A interior, 26\,542 reference tracks of Runs 1 and 2 (Run~1: 6\,454), 92.29\,\% detected by the
@@ -133,6 +126,13 @@ single-track losses of \cref{sec:single}. One real event of each class is shown 
 \input{sections/a1_table_rows_v2}% ends with the closing \hline
   \end{tabular}
 \end{table}
+\subsection{Loss classes}\label{app:losses}
+\Cref{tab:losses} takes every reference track in the interior of chamber~A that the kept-track count does not detect
+and assigns it to exactly one class. For each class, the table also states whether a change to the reconstruction that
+does not use the reference recovers the tracks. The classes include every interior reference track, also those with a
+second particle, and they use the stricter kept-track count. Their fractions are therefore larger than the
+single-track losses of \cref{sec:single}. One real event of each class is shown in \cref{fig:gallery1,fig:gallery2}.
+
 
 The 7.71\,\% of interior reference tracks that are not detected fall into five groups.
 

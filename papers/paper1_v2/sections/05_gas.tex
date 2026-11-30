@@ -26,6 +26,22 @@ velocity: $w=w_0+\vd\tan\theta_\mathrm{ref}$, where $\theta_\mathrm{ref}$ is the
 is a small offset caused by the bow of the readout board (\cref{sec:bow}; \crefp{fig:twov}{b}). We call this the \emph{angle-scale velocity}, since it is the velocity for which the
 fitted angles agree with those of the reference tracks.
 
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{two_velocities}
+  \caption{Two measured drift velocities and the gap, chamber~A, drift-field scan of 27 June (color: drift field). (a) Signal
+  summed over all strips for tracks near normal incidence, averaged over tracks (points), with the model of a uniform
+  column (lines); triangles mark the fitted start and end of the column, whose difference is the drift time
+  $T=g/\vd$. (b) Fitted transverse rate $w$, less its offset $w_0$ (\cref{sec:bow}), against the slope of the reference
+  track with the tilt and scale of the map of the drift direction (\cref{sec:angle}; tracks inside the region of the
+  map), X filled and Y open; the slope of each line is the angle-scale velocity, which is independent of the gap. (c) The
+  product $g=\vd\,T$ per field: mean of the four fields from 248 to 390\,V/cm, $28.4\pm0.3$\,mm (gray band), against the geometric
+  gap $28.19\pm0.19$\,mm (hatched), obtained without any drift velocity from the extent in strips of inclined tracks.
+  At 177\,V/cm the column is longer than the recorded waveform (in (a), the signal is still high where the data end),
+  so this point is a lower limit (open circle, arrow). Diamond: Run~1 and Run~2 summed at the operating point
+  (355\,V/cm), whose column is measured in the same way but not shown in (a).}
+  \label{fig:twov}
+\end{figure}
 The gap itself can be measured from geometry, with no drift velocity involved. An inclined track crosses the gap over
 a length $L$ along the strips, so that $g=L/\tan\theta$. This gives $28.19\pm0.19$\,mm for chamber~A. The product of
 the angle-scale velocity and the duration of the drift column is a second, independent measurement of the same gap.
@@ -40,7 +56,7 @@ gap obtained from it is only a lower limit.
 
 The same product of the angle-scale velocity and the duration of the drift column gives the gap of the other four
 chambers. It is 31.4\,mm for chamber~B, $29.4$\,mm for chamber~C, 29.4\,mm for chamber~D and
-29.5\,mm for chamber~E. The geometric gaps agree with these values within 1\,mm for all but chamber B. 
+29.5\,mm for chamber~E. The geometric gaps of all five chambers agree with these values within 1.5\,mm. 
 \askDylan{2026-11-30, done as you suggested: C is quoted as 29.4 with a large upper uncertainty, $+0.8$, which is the
 statistical 0.4 and the possible $+0.7$\,mm from attachment added in quadrature. The checks of the record end and of
 attachment moved to \cref{app:recordend}, so this paragraph keeps only the result. Please check the new appendix
@@ -63,23 +79,18 @@ already in \cref{app:gapmap} and was dropped here. Your Start/End update markers
 notes: chamber~E has 30.48\,mm in the configuration, 28.6\,mm geometric, and 27.9\,mm was used for the SPS gas fit
 (\cref{app:beam}).}
 
+
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{two_velocities}
-  \caption{Two measured drift velocities and the gap, chamber~A, drift-field scan of 27 June (color: drift field). (a) Signal
-  summed over all strips for tracks near normal incidence, averaged over tracks (points), with the model of a uniform
-  column (lines); triangles mark the fitted start and end of the column, whose difference is the drift time
-  $T=g/\vd$. (b) Fitted transverse rate $w$, less its offset $w_0$ (\cref{sec:bow}), against the slope of the reference
-  track with the tilt and scale of the map of the drift direction (\cref{sec:angle}; tracks inside the region of the
-  map), X filled and Y open; the slope of each line is the angle-scale velocity, which is independent of the gap. (c) The
-  product $g=\vd\,T$ per field: mean of the four fields from 248 to 390\,V/cm, $28.4\pm0.3$\,mm (gray band), against the geometric
-  gap $28.19\pm0.19$\,mm (hatched), obtained without any drift velocity from the extent in strips of inclined tracks.
-  At 177\,V/cm the column is longer than the recorded waveform (in (a), the signal is still high where the data end),
-  so this point is a lower limit (open circle, arrow). Diamond: Run~1 and Run~2 summed at the operating point
-  (355\,V/cm), whose column is measured in the same way but not shown in (a).}
-  \label{fig:twov}
+  \includegraphics[width=\linewidth]{gas_vE_all}
+  \caption{Drift velocity against drift field, chamber~A. (a) Drift scan of 27 June: timing velocity $g/T$ from the
+  duration of the drift column ($g=28.19$\,mm; filled circles; open circle with arrow: upper limit at 177\,V/cm, where
+  the column is longer than the recorded waveform, not used in the fit) and angle-scale velocity from the reference
+  tracks (no gap; open squares). Line: Magboltz for Ar/iC$_4$H$_{10}$ 95/5 with the water fitted to the timing
+  velocity, 0.96\,\% [0.94, 0.98]; gray band, its 68\,\% interval; dotted, dry gas. (b) Ratio of the points to the
+  curve.}
+  \label{fig:vE}
 \end{figure}
-
 \subsection{Drift velocity against field: one curve, one number}\label{sec:vE}
 \Cref{fig:vE} shows both measured drift velocities of chamber~A as a function of the drift field. The timing velocity increases from
 25.2 to 37.2\,\textmu m/ns between fields of 248 and 390\,V/cm, and the angle-scale velocity from 2.55 to 38.9\,\textmu m/ns over
@@ -98,17 +109,6 @@ This equivalent water content differs between chambers by more than a factor of 
 drift velocity measured in each run (\cref{sec:drying}). Water at this level has a large effect: in the Magboltz calculation, a water content of
 one percent lowers the drift velocity at 250\,V/cm from 40.9 to 24.7\,\textmu m/ns, which is 40\,\%.
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{gas_vE_all}
-  \caption{Drift velocity against drift field, chamber~A. (a) Drift scan of 27 June: timing velocity $g/T$ from the
-  duration of the drift column ($g=28.19$\,mm; filled circles; open circle with arrow: upper limit at 177\,V/cm, where
-  the column is longer than the recorded waveform, not used in the fit) and angle-scale velocity from the reference
-  tracks (no gap; open squares). Line: Magboltz for Ar/iC$_4$H$_{10}$ 95/5 with the water fitted to the timing
-  velocity, 0.96\,\% [0.94, 0.98]; gray band, its 68\,\% interval; dotted, dry gas. (b) Ratio of the points to the
-  curve.}
-  \label{fig:vE}
-\end{figure}
 
 \subsection{The gas dries over hours}\label{sec:drying}
 The water content also changes with time. Over the night of 26--27 June, the drift velocity of chambers C and D rose
@@ -119,13 +119,6 @@ shape in time in both chambers (\crefp{fig:drying}{c}; correlation 0.976). The t
 however, so the gas in the two chambers is not the same. Chamber~A dried in the same way but more slowly: its drift
 velocity rose by 1.8\,\% between Run~1 and the end of Run~2, from 35.8 to 36.6\,\textmu m/ns (\cref{app:gain}).
 
-This has a practical consequence for a TPC of this kind. The water content is at the percent level and can change by
-a factor of two overnight. If the drift velocity were taken from the nominal gas mixture, or from an earlier run,
-every reconstructed angle would carry a scale error of tens of percent. For this reason the reconstruction takes
-$\vd$ from the data of each run. In effect, the measured drift velocity serves as the gas monitor of the bench.
-\askStephan{Gas system on the bench: flow, materials, expected outgassing / water ingress? Were chambers C and D on one
-gas line on 26 June?}
-
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{gas_drying}
@@ -135,6 +128,24 @@ gas line on 26 June?}
   plateau the following afternoon. (c) Excess over the plateau, chamber~C divided by 2.17: one time shape.}
   \label{fig:drying}
 \end{figure}
+This has a practical consequence for a TPC of this kind. The water content is at the percent level and can change by
+a factor of two overnight. If the drift velocity were taken from the nominal gas mixture, or from an earlier run,
+every reconstructed angle would carry a scale error of tens of percent. For this reason the reconstruction takes
+$\vd$ from the data of each run. In effect, the measured drift velocity serves as the gas monitor of the bench.
+
+On this night chambers C and D were connected in series on one gas line, with chamber~D first and chamber~C second.
+The gas that reached chamber~C had therefore already passed through chamber~D. The water content of chamber~C is
+about twice that of chamber~D, both at the start of the night and on the plateau, and the excess over the plateau has
+the same shape in time in the two chambers. This is what we expect if each chamber adds about the same amount of water
+to the gas that flows through it. We believe that most of this water enters by permeation through the Mylar entrance
+window of each chamber, which is 60\,\textmu m thick and covers $400\times400$\,mm$^2$. Plastic gas tubing also lets
+water through, but the tube between chambers D and C is short, so we expect the window to dominate. The source of the
+water is still being investigated.
+\askStephan{Gas system on the bench: flow, materials, expected outgassing / water ingress? Was the Mylar window
+aluminized (one side or both)? This decides whether the window can be the source of the water
+(\texttt{docs/WATER\_INGRESS.md}: a bare 60\,\textmu m window passes 3--20\,mg/h, the same size as what each chamber
+adds; an intact aluminum coating would cut this by about 35).}
+
 
 \subsection{Oxygen: charge lost along the drift}\label{sec:attachment}
 Water in the gas slows the drift. Oxygen has a different effect: drifting electrons attach to it and are lost before

@@ -13,6 +13,16 @@ cosmic muons, the straight-line assumption is nearly exact for the muon itself, 
 particles that the muon produces. For the electrons that the chambers were built to measure, the assumption is not
 exact even for the particle itself. This section discusses both cases.
 
+\begin{figure}[tbp]
+  \centering
+  \figorbox{not_straight}{four chamber A events that are not one straight track}
+  \caption{Four events of chamber~A (Run~1) that are not a single straight track, both views each (strip position
+  against drift time; amplitude normalized to the full scale of the ADC; reference track solid black, fit dashed).
+  (a) A $\delta$-ray leaving along the track pulls the straight-line fit. (b) A saturated $\delta$-ray tilts it. (c) A
+  shower at the crossing: more than 50 strips, taken for a discharge, nothing fitted. (d) A second deposit that is
+  not particle-like. The same events appear with the other loss classes in \cref{app:effdef}.}
+  \label{fig:notstraight}
+\end{figure}
 \subsection{On muons: what the muon makes}\label{sec:delta}
 A GeV muon is straight over 30\,mm of gas to within a few thousandths of a degree. What is not straight is the
 secondary charge that the muon produces (\cref{fig:notstraight}). The largest loss of single tracks, 2.4\,\%
@@ -40,16 +50,6 @@ reconstruction would first need to recognize the topology of the event, and then
 that belongs to it. Such a reconstruction could recover up to the 2.4 points lost here. How much of this can actually
 be recovered has not been measured.
 
-\begin{figure}[tbp]
-  \centering
-  \figorbox{not_straight}{four chamber A events that are not one straight track}
-  \caption{Four events of chamber~A (Run~1) that are not a single straight track, both views each (strip position
-  against drift time; amplitude normalized to the full scale of the ADC; reference track solid black, fit dashed).
-  (a) A $\delta$-ray leaving along the track pulls the straight-line fit. (b) A saturated $\delta$-ray tilts it. (c) A
-  shower at the crossing: more than 50 strips, taken for a discharge, nothing fitted. (d) A second deposit that is
-  not particle-like. The same events appear with the other loss classes in \cref{app:effdef}.}
-  \label{fig:notstraight}
-\end{figure}
 
 \subsection{On electrons: the particle itself}\label{sec:gasscatter}
 The data in this paper are cosmic muons and high-energy beam particles. The chambers, however, were built for
