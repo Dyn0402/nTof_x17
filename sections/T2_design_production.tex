@@ -60,6 +60,22 @@ chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm 
 \askDylan{Fig.~3(a) still draws the board as the 1.70\,mm of the CAD, and (b) draws the resistive strips on the
 0.8\,mm pitch we assumed. I will redraw both once Stephan and Bertrand confirm the board thickness and the strip pitch.}
 
+\subsection{Resistive strips rather than a uniform resistive layer}\label{app:resistivechoice}
+\sectionstate{partial}{TR 2026-11-30: design choice (3) of Paper~I in its full v2 wording; Paper~I keeps a shorter version.}
+A uniform resistive layer was the first choice,
+since it treats $x$ and $y$ the same. However, the resistance between the HV contact and the part of the layer under
+the mesh must be large, at least about 1\,M$\Omega$, or current flows from the HV contact to the mesh. With a uniform
+layer fed from contacts around the active area, this resistance was too small. The boards drew current, and the
+current flowed through local ``hot spots''. Resistive strips solve this problem, since each strip is fed only at its
+two ends. If a length of each strip next to its HV contact is covered, the resistance between the contact and the
+first point the mesh sees grows with that length. The ATLAS NSW and CLAS12 Micromegas use resistive strips in this
+way~\cite{Alexopoulos2011,Acker2020MVT}. Our strips are covered over about 20\,mm at each end, and the boards with
+resistive strips drew far less current.
+\askStephan{(a) The measured resistances and currents of the uniform-layer boards, if they exist. (b) Your note says
+the screen for a uniform pattern with $\sim$15\,mm strips all around came with the wrong pattern ("explain ???"): is
+this worth a sentence, or do we keep the physics reason only? (c) Coverage needed: 15\,mm on CLAS12 and up to
+$\sim$100\,mm on the NSW (your numbers); can you give a reference for each?}
+
 \subsection{The pad pattern}\label{app:pattern}
 A two-dimensional pad readout joins each pad to an X strip or a Y strip through its own via. In the CAST
 Micromegas~\cite{Abbon2007CAST} the X and Y strips run along the diagonals of the pad grid. In that layout each pad has
@@ -111,6 +127,27 @@ L3 has no copper, and L7 carries only the land at the foot of each via.
 The thickness, the radiation length and the multiple scattering of every layer of the chamber are given in
 \cref*{I-tab:material}\ofI{}.
 
+\subsection{Production and quality control: summary}\label{app:prodsummary}
+\sectionstate{partial}{TR 2026-11-30: Section 2.4 of Paper~I in its full v2 wording; Paper~I keeps two paragraphs.}
+The CERN MPT workshop produced eight readout boards, which were delivered in November 2025. At Saclay each board then
+went through four steps. First, the resistive strips were screen printed and cured. Second, the bulk process laminated
+the mesh and made the pillars. Third, each board was tested with HV in a clean room. The aim was 900\,V on the
+resistive strips with a current below 1\,\textmu A, and a thermal camera located any hot spots. Finally, the chamber
+was assembled in the clean room. A first prototype was tested at n\_TOF in February 2026 and two chambers in May 2026.
+The five chambers of this paper were bulked between 12 and 24 June 2026, and were tested on the cosmic bench in the
+days that followed (\cref*{I-sec:datasets}\ofI{}).
+
+The process works, as chamber~A shows. However, several steps could fail, and with little time to repeat them the
+five chambers came out with different defects. \Cref{tab:production} lists them. The three
+most important failure modes were the following. First, a resistive strip can break, most often at the step from the
+copper HV contact down to the board, and a strip broken at both ends carries no HV at all. Second, the mesh can form
+waves or come off its pillars in patches a few centimeters across, which changes the amplification gap locally. Third,
+the pillars can be lost or misshapen in the lamination, the UV exposure or the development. Chamber~A and chamber~B are
+uniform. Chambers C and D discharge over their whole area, and chamber~E has bands of broken resistive strips
+(\cref*{I-app:beam}\ofI{}). We describe the process and these failure modes in this section.
+\askStephan{Please check the production summary and this section. Anything from the bulk-lab records
+(resistances, HV-test currents per board, photos) would help.}
+
 \subsection{Production at Saclay}\label{app:process}
 \emph{Resistive strips.} The resistive strips are screen printed on the Kapton of the board and cured. Two pastes were
 used during the production. The first, from Saral, is soft. It is easy to remove, which matters when a board has to be
@@ -152,9 +189,25 @@ with a current below 1\,\textmu A. A thermal camera located the hot spots, and b
 photoresist. The chambers were then assembled in the clean room and tested on the cosmic bench.
 
 \subsection{The five chambers}\label{app:chambers}
-\Cref*{I-tab:production}\ofI{} lists what was seen on each chamber when it was made, next to what we measure. Most boards were
+\Cref{tab:production} lists what was seen on each chamber when it was made, next to what we measure. Most boards were
 printed and bulked more than once during 2026, and we do not have a record of every iteration.
 
 
+\begin{table}[tbp]
+  \centering\small
+  \caption{The five chambers: when the bulk was made, what was seen at production, and what we measure on the bench.}
+  \label{tab:production}
+  \begin{tabular}{p{0.07\linewidth}p{0.12\linewidth}p{0.38\linewidth}p{0.33\linewidth}}
+    \hline
+    chamber & bulk made & seen at production & measured \\
+    \hline
+    A & 15 June & no defect noted & uniform \\
+    B & 12 June & pillars too large on parts of the board (the mask shifted during the UV exposure) & uniform \\
+    C & about 24 June & lamination redone after wrinkles; a column of waves in the mesh, a spot without pillar caps & discharges over the whole area \\
+    D & 22 June & one or two bubbles in the lamination, pillar caps missing there & discharges over the whole area \\
+    E & 22 June & a few bubbles in the lamination, pillar caps missing there & bands of broken resistive strips (\cref*{I-app:beam}\ofI{}) \\
+    \hline
+  \end{tabular}
+\end{table}
 \askDylan{Chamber D's poorly mounted readout card is an assembly problem, not a bulk one, so it is left out of this
 table. Add it? Also: you think C, D and E all have some broken resistive strips; we only show it for E.}
