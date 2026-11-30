@@ -5,6 +5,10 @@ similar papers handle this, and is there a better organization?
 
 This note is a proposal. Nothing in `papers/paper1_v2/` was changed.
 
+**Outcome (Dylan, 2026-11-30):** the appendices go to a JINST Technical Report, and the reordered version was built:
+`papers/paper1_v3/` (Paper I) and `papers/paper1_techreport/` (the report). `papers/paper1_v3/README.md` has the map of
+what moved and the lengths reached. Gas first or performance first is still open.
+
 ## 1. Where Paper I stands
 
 The numbers are from a clean build of `paper1_v2` (drafting notes off, `\draftnotesfalse`).

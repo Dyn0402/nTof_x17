@@ -13,6 +13,13 @@ I and IIa go to arXiv on the same day as companions with cross-referenced number
 submission; internally the papers stay I / II / III (D10). This replaces the 2026-10-08 plan to send both papers to
 the *same* journal (PAPER_PLAN.md header, C4) and the 11-09 plan to keep the review as a separate third paper.
 
+**Paper I appendices (Dylan, 2026-11-30):** the long appendices of Paper I (construction, discharges and currents,
+stability and timing, the mesh and cathode surfaces) go to a **JINST Technical Report** that Paper I cites
+(`paper1_techreport/`). It is also the place for the detailed account of design and production with photographs.
+Paper I keeps short appendices only. Survey of similar papers and the proposal:
+`paper_split_decision/PAPER1_ORGANIZATION_2026-11-30.md`; reordered draft: `paper1_v3/`. The "Appendix guidelines"
+below predate this.
+
 ## Why each paper fits its journal
 
 - **Paper I** is a detector-description and characterisation paper: five chambers, two setups, efficiency,

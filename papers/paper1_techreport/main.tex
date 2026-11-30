@@ -1,0 +1,94 @@
+% Technical report that accompanies Paper I (2026-11-30): design and production in detail, discharges and currents,
+% stability and timing, and the mesh and cathode surfaces of chamber A. The text is the old Appendices A, C, D, F and H
+% of papers/paper1_v2, moved here unchanged. Target: JINST Technical Report.
+% Author list undecided (PAPER_PLAN C4): plain article for now.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm,marginparwidth=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,margin=0.5em]{caption}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{authblk}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}% the whole "Figure 1" is the link
+% JINST/IOP house style is "figure 1", "section 2" in lower case. Dylan's choice (2026-11-23): every linked reference is
+% capitalised ("Figure 1", "Table 1", "Section 2", "Appendix A", "Equation (1)"), never abbreviated. A word that is not
+% a linked reference ("this section", "the figure") stays lower case.
+\crefname{figure}{Figure}{Figures}\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}\Crefname{table}{Table}{Tables}
+\crefname{section}{Section}{Sections}\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}\Crefname{subsection}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}\Crefname{appendix}{Appendix}{Appendices}
+\crefname{subappendix}{Appendix}{Appendices}\Crefname{subappendix}{Appendix}{Appendices}
+\crefname{equation}{Equation}{Equations}\Crefname{equation}{Equation}{Equations}
+% a figure panel, linked as a whole ("Figure 1a"): \crefp{fig:x}{a}, \Crefp at the start of a sentence
+\newcommand{\crefp}[2]{\hyperref[#1]{\cref*{#1}#2}}
+\newcommand{\Crefp}[2]{\hyperref[#1]{\Cref*{#1}#2}}
+\usepackage[section]{placeins} % figures stay in their own section (no pile-up at the end)
+\usepackage{drafting}
+% Cross-references to Paper I: its labels are read from its .aux with the prefix I-.
+\usepackage{xr}
+\externaldocument[I-]{../paper1_v3/main}
+\newcommand{\ofI}{ of Paper~I}
+% Drift velocity: v_d everywhere (Dylan, feedback note 2026-11-06)
+\newcommand{\vd}{v_\mathrm{d}}
+% A figure that may not exist yet: includes figures/<name>.pdf when it is there, else draws a labeled box, so the
+% paper builds while a figure is still being made. #1 = options of \includegraphics, #2 = name, #3 = what it will show.
+\newcommand{\figorbox}[3][width=\linewidth]{\IfFileExists{../paper1_v2/figures/#2.pdf}{\includegraphics[#1]{#2}}{%
+  \fbox{\parbox[c][0.33\linewidth][c]{0.92\linewidth}{\centering\small\textbf{Figure in preparation: \texttt{\detokenize{#2}}}\\[4pt]#3}}}}
+% Float placement: allow figure-heavy pages, so figures sit next to their text
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+% \draftnotesfalse   % uncomment for a clean read without notes
+% Clean build without editing this file: pdflatex -jobname=clean "\def\cleanbuild{1}\input{main}"
+\ifdefined\cleanbuild\draftnotesfalse\fi
+
+% Figures are those of paper1_v2 (one copy, made by papers/make_figures.py paper1_v2).
+\graphicspath{{../paper1_v2/figures/}}
+
+\title{Resistive Micromegas TPCs for an X17 Search: production, as-built geometry and operation}
+\author{\tbw{author list -- undecided (C4)}}
+\date{Technical report, outline draft, \today}
+
+% Float placement: let tall figures sit at the top of the page that refers to them instead of
+% waiting for a float page (2026-11-30, figures were landing one page after their text).
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\tbw{Abstract of the technical report.}
+\end{abstract}
+
+\ifdraftnotes
+\listoftodos[Open items]
+\clearpage
+% TEMPORARY table of contents for drafting (Dylan 2026-11-06): delete before publication
+% (JINST makes its own). It is hidden with the other draft notes by \draftnotesfalse.
+\tableofcontents
+\clearpage
+\fi
+
+\input{sections/T1_introduction}
+\input{sections/T2_design_production}
+\input{sections/T3_discharges_currents}
+\input{sections/T4_stability_timing}
+\input{sections/T5_surfaces}
+\input{sections/T6_parked}
+
+\bibliographystyle{unsrt}
+\bibliography{../paper1_v2/refs}
+\end{document}
