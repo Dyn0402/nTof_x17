@@ -25,6 +25,12 @@ carries 12–23 mL/h. Chambers B, C and D together add roughly another 15–30 m
 5–10 mL/h (4–8 mg/h). The drift velocity also follows the outdoor water vapour (r = −0.84 on chamber C,
 `rerun/ntof/vt/README.md`), so the source responds to the humidity of the hall within about a day.
 
+On the cosmic bench (night of 26–27 June) chambers D and C were in series, D first (Dylan, 2026-11-30). C holds about
+twice D's water both at the start (1.47 against 0.67 %) and on the plateau (0.76 against 0.33 %), and the excess over the
+plateau has one time shape (C/D = 2.17, correlation 0.976; Paper I Sec. 5.3, `fig:drying`). This is what one equal source
+per chamber gives. The tube between D and C is short, so the bench points at the chamber itself (window or walls) more
+than at the tubing.
+
 ## 2. The Mylar entrance window as the source
 
 Each chamber is closed by a 60 µm Mylar (PET) window with a 400 × 400 mm free span (`docs/detector_spec/spec.py`).
