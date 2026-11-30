@@ -112,8 +112,7 @@ order = [3, 2, 0, 1]
 # pushed (b) away. It is now left out of the layout, with shorter labels so that it stays inside (a).
 # 2026-11-30 (Dylan): a white box with rounded corners behind the legend, fitted tightly to it (small borderpad).
 _lg = ax.legend([h[i] for i in order], [l[i] for i in order], loc='lower left', bbox_to_anchor=(0.45, 0.0), borderaxespad=0.3,
-                frameon=True, fancybox=True, framealpha=1.0, facecolor='white', edgecolor='0.75', borderpad=0.3)
-_lg.get_frame().set_linewidth(0.5)
+                frameon=True, fancybox=True, framealpha=1.0, facecolor='white', edgecolor='none', borderpad=0.3)
 _lg.get_frame().set_boxstyle('round', pad=0.0, rounding_size=0.3)
 _lg.set_zorder(10)
 _lg.set_in_layout(False)
