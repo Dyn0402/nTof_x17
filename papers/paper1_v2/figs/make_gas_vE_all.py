@@ -68,7 +68,7 @@ for det in (OTH if SHOW_OTH else ()):
     col = ps.DET_COLOR[det]
     ax.plot(E, [GI.v_of(w, e) for e in E], '-', color=col, lw=0.7, alpha=0.9, zorder=2)
 ax.fill_between(E, np.minimum(lo, hi), np.maximum(lo, hi), color=ps.MODEL, alpha=0.12, lw=0, zorder=1)
-ax.plot(E, vm, '-', color=ps.MODEL, lw=1.1, zorder=2, label=f'Magboltz, {r2(w0)} % H$_2$O (A, fit)')
+ax.plot(E, vm, '-', color=ps.MODEL, lw=1.1, zorder=2, label=f'Magboltz, {r2(w0)} % H$_2$O (fit)')
 ax.plot(E, [GI.v_of(0.0, e) for e in E], ':', color=ps.MUTED, lw=0.9, zorder=2, label='Magboltz, dry')
 
 La = sorted(TW['ladder'].values(), key=lambda L: L['drift_V'])
@@ -78,7 +78,7 @@ ea = np.array([L['v_ang_err'] for L in La])
 # stack-event-weighted mean of Run 1's hv_scan2 ladder and Run 2's pass bundle)
 _i1000 = [L['drift_V'] for L in La].index(1000)
 ya[_i1000], ea[_i1000] = _gp['v_ang'], _gp['v_ang_err']
-ax.errorbar(xa, ya, yerr=ea, fmt='s', ms=4, color=c3, mfc='white', mec=c3, zorder=4, label=r'A: angle-scale $v_\mathrm{d}$ (reference ladder)')
+ax.errorbar(xa, ya, yerr=ea, fmt='s', ms=4, color=c3, mfc='white', mec=c3, zorder=4, label=r'A: angle-scale $v_\mathrm{d}$')
 P = sorted(SCAN_PTS, key=lambda p: p['E'])
 PL = [p for p in P if p['V'] in LIMIT_V]; P = [p for p in P if p['V'] not in LIMIT_V]
 xt = np.array([p['E'] for p in P]); yt = np.array([p['v'] for p in P]); et = np.array([p['v_err'] for p in P])
@@ -108,7 +108,10 @@ LAB = {'det4': 120, 'det7': 100, 'det2': 140, 'det6': 180}
 ax.set_ylabel(r'drift velocity $v_\mathrm{d}$ (µm/ns)'); ax.set_ylim(0, 44)
 h, l = ax.get_legend_handles_labels()
 order = [3, 2, 0, 1]
-ax.legend([h[i] for i in order], [l[i] for i in order], loc='lower left', bbox_to_anchor=(0.43, 0.0), borderaxespad=0.3)
+# 2026-11-30 (Dylan, feedback note: huge gap between (a) and (b)): the legend was counted by the constrained layout and
+# pushed (b) away. It is now left out of the layout, with shorter labels so that it stays inside (a).
+_lg = ax.legend([h[i] for i in order], [l[i] for i in order], loc='lower left', bbox_to_anchor=(0.45, 0.0), borderaxespad=0.3)
+_lg.set_in_layout(False)
 mz = lambda x: np.array([GI.v_of(w0, e) for e in x])
 ar.axhline(1.0, color=ps.MODEL, lw=1.0)
 ar.fill_between(E, np.minimum(lo, hi) / vm, np.maximum(lo, hi) / vm, color=ps.MODEL, alpha=0.12, lw=0)
