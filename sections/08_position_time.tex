@@ -1,0 +1,88 @@
+\section{Position and time resolution}\label{sec:postime}
+\sectionstate{partial}{v4 2026-11-30: the position resolution is two paragraphs without a figure; the full measurement, the two-chamber check of the pointing resolution and the position figure are in the technical report, as is the full explanation of the gain dependence.}
+\sectionstate{partial}{v3 2026-11-30: the position, time and gain subsections of the old ``Tracking performance'', text unchanged, placed after the efficiency and the two-particle sections. The opening paragraph is new.}
+The position and the time of a track matter less for the search than its angle (\cref{sec:requirement}). This section
+reports the position resolution and the time resolution of a chamber, and it shows how the performance depends on
+the gain.
+
+\subsection{Position resolution}\label{sec:position}
+We measure the position resolution from the residual between the reconstructed position of the track at the mesh
+and the reference ray. For chamber~A, this residual has a Gaussian core of 0.55\,mm in X and 0.53\,mm in Y. Only a
+small part of this width comes from the chamber. The residual also contains the pointing resolution of the reference
+ray (0.24 and 0.21\,mm) and the scattering of the muon between the reference planes. We remove the scattering by
+extrapolating the core width to a reference track of $\chi^2\to0$, and we then subtract the pointing resolution in
+quadrature. This leaves the contribution of the chamber: $128\pm33$\,\textmu m in X and $113\pm36$\,\textmu m in Y.
+The subtraction dominates the uncertainty. With the pointing resolution measured from two chambers that were in the telescope at the same time, the resolution
+of chamber~A becomes 152--170\,\textmu m in X and 128--148\,\textmu m in Y. We therefore quote an intrinsic
+resolution of about $120\pm60$\,\textmu m for chamber~A near normal incidence. The same procedure for chamber~B gives
+$163\pm29$ and $176\pm21$\,\textmu m.
+
+The beam data provide an independent check with a different reference. In its working region (\cref{app:beam}),
+chamber~E has a resolution of $138$\,\textmu m in X and $120$\,\textmu m in Y after the pointing resolution of the
+telescope is subtracted. The two setups agree. The measurement is described in full, with its figure, in
+\cref*{T-app:positiondetail}\ofTR{}.
+
+\subsection{Time resolution}\label{sec:time}
+For each view, the reconstruction returns the time at which the charge of a track begins to arrive. We call the
+time of the track, measured relative to the scintillator trigger, the event time. For chamber~A the event time has a
+resolution of 41.6\,ns in Run~1 and 40.3\,ns in Run~2. The resolution can be separated into two parts. The difference
+between the times of the two views cancels everything the two views have in common, so the width of
+$(t_X-t_Y)/\sqrt2$ gives the part of the resolution that is uncorrelated between the views. This part is 22.4 and
+22.2\,ns. The part that is common to the two views is 38 and 37\,ns. In a TPC a time corresponds to a depth: at a
+drift velocity of 36\,\textmu m/ns, the event time resolution corresponds to 1.5\,mm along the drift direction.
+Chambers B and D have event time resolutions of 42 and 46\,ns, and chamber~C of 78\,ns (\cref*{T-app:gain}\ofTR{}).
+
+The time resolution is determined by the size of the signal, as the next subsection shows. A correction for time walk
+changes it by less than 1\,\%. Its dependence on the drift field is shown in \cref*{T-app:gain}\ofTR{}.
+
+\subsection{What the gain buys: time, and nothing else}\label{sec:gain}
+To study how the performance depends on the gain, the voltage $HV_\mathrm{resist}$ of chamber~A was scanned from
+425 to 525\,V at a fixed drift field (\cref{fig:gainscan}). Between 425 and 490\,V, the charge of a track increases
+by a factor of $13.1\pm0.5$. On average the charge doubles every $17.5\pm0.3$\,V (every 19\,V at the bottom of the
+range and every 15\,V at the top). Over the same range, the fraction of tracks with at least one strip at the limit
+of the ADC rises from zero to 30\,\%.
+
+While the charge changes by this factor of 13, the angular resolution does not change. It stays within
+0.68--0.81\textdegree{} in X and 0.62--0.74\textdegree{} in Y up to 505\,V, with an angle scale of 0.995--1.005 in both
+views (\crefp{fig:gainscan}{b}). These resolutions use the map of the drift direction of the mounting, cross-validated
+in blocks of time, as in \cref{sec:angle}. The core of the position residual does not change either
+(\crefp{fig:gainscan}{c}), and neither does the efficiency (\cref{sec:hvscan}). The time resolution, however,
+improves strongly with the gain. Its uncorrelated part falls from $83\pm10$\,ns at 425\,V to $24\pm1$\,ns at 490\,V,
+and the event time resolution falls from $102\pm8$ to $38\pm2$\,ns (\crefp{fig:gainscan}{d}).
+
+\begin{figure}[tbp]
+  \centering
+  \figorbox{gain_scan}{chamber A against the resist HV: charge and saturation, angle, position, time}
+  \caption{Chamber~A against $HV_\mathrm{resist}$ (scan of 27 June at 1000\,V on the cathode). (a) Track charge, the
+  25th percentile with saturated tracks ranked above all others (diamonds, logarithmic scale; dotted, an exponential
+  fitted from 425 to 495\,V) and, right axis, the fraction of tracks with a saturated strip (stars). (b) Angular
+  resolution $s_{68}$ (map angle, cross-validated) and, right axis, the angle scale (the slope of the fitted against the reference $\tan\theta$).
+  (c) Core of the position residual at the mesh, reference pointing and scattering included. (d) Time resolution of
+  reference-matched tracks: event time (filled) and the uncorrelated part $(t_X-t_Y)/\sqrt2$ (open). X filled and solid,
+  Y open and dashed. Dotted vertical line: 490\,V, the voltage of Runs 1 and 2.}
+  \label{fig:gainscan}
+\end{figure}
+The reason for this difference is that the time and the angle are measured from different parts of the signal. The
+time is taken from the start of the drift column, which is made by the first electrons to arrive, those produced
+next to the mesh. This is a small part of the signal, and its timing degrades as its amplitude approaches the noise.
+The angle, in contrast, is fitted to the whole drift column, using every strip and every sample. One measurement
+supports this explanation. We select tracks in a fixed window of early amplitude. In this window, the uncorrelated
+time resolution changes only from $44\pm5$\,ns at 435\,V to $30\pm4$\,ns at 490\,V, while for all signal sizes it
+changes by a factor of about four over the same voltages (\cref*{T-app:gaintime}\ofTR{}).
+\askDylan{Three corrections from the HV rundown (\texttt{figs/out/gain\_scan.json}): (1) the time values against HV are now
+those of reference-matched tracks, as everywhere else in the paper (83/102\,ns at 425\,V); the old text and one appendix
+figure used all clean triggers, 80\,\% of which have no reference track (109/105\,ns). (2) The gain: one doubling voltage
+does not describe the curve; 16.7\,V came from a fit pulled by the long run and 18.8\,V from the bottom of the range. (3)
+``At fixed amplitude the HV barely matters'' holds for the uncorrelated part only (and a constant is disfavored at
+2.6$\sigma$ even there); the event time still falls. The old claim that the common part ``does not fall'' is about the drift
+field (\cref*{T-app:gain}\ofTR{}), not the voltage. The angle-by-charge-decile numbers (0.82--0.94\textdegree{} X, 0.72--0.87\textdegree{} Y) have
+no producer in the repo, so they are not quoted; the sentence ``does not depend on the charge of the track over a factor
+17'' rests on the same missing script and needs re-deriving or dropping. The fixed-window numbers are on all clean
+triggers, not on reference-matched tracks.}
+These conclusions hold down to 425\,V, where the gain is $1/13$ of the gain of the long runs. The scan does not go
+below this voltage. For
+operation, this result means that there is margin: the chamber could be operated well below 490\,V with no loss of
+efficiency, angular resolution or position resolution. The cost would be a worse time resolution.
+\askDylan{The bench runs used 490\,V; the scans support any HV from ${\sim}460$\,V up for efficiency. Is timing
+(depth, $t_0$) the argument we want to make for 490\,V, or was it chosen for gain margin at n\_TOF? Note the noise floor
+doubled there (23 July), which would favor margin, but we have no n\_TOF HV scan to show it.}

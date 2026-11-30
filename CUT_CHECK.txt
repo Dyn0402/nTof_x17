@@ -1,0 +1,74 @@
+== 01_introduction.tex
+  lost   x1: NUM 1.5
+  lost   x1: NUM 2
+  lost   x1: NUM 2.0
+  lost   x1: NUM 2.4
+  lost   x1: NUM 3.5
+  lost   x1: NUM 4
+  lost   x1: NUM 6.9
+  lost   x2: NUM 7
+  lost   x2: NUM 8
+  lost   x1: WORDNUM 1
+  lost   x6: WORDNUM 2
+  lost   x1: WORDNUM 3
+  lost   x1: WORDNUM 5
+  lost   x1: \cite{Anh2024}
+  lost   x1: \cite{MEGII2024}
+  lost   x1: \cite{NA64_2018,NA64_2020}
+  lost   x1: \cite{PADME2025}
+  lost   x1: \crefp{fig:layout}{a}
+  lost   x1: \cref{sec:asbuilt}
+  lost   x1: \cref{sec:conclusions}
+  lost   x1: \cref{sec:design}
+  lost   x3: \cref{sec:efficiency}
+  lost   x1: \cref{sec:electrons}
+  lost   x1: \cref{sec:gas}
+  lost   x1: \cref{sec:postime}
+  lost   x1: \cref{sec:setups}
+  gained x1: NUM 0
+  gained x3: NUM 1
+  gained x2: NUM 2026
+  gained x1: NUM 3
+  gained x1: \cite{Anh2024,NA64_2018,NA64_2020,MEGII2024,PADME2025}
+  gained x1: \cref{sec:design,sec:setups}
+  gained x1: \cref{sec:efficiency,sec:twoparticle,sec:postime,sec:asbuilt,sec:electrons}
+  gained x1: \sectionstate
+== 02_chambers.tex
+  lost   x1: NUM 1024
+  lost   x1: NUM 144
+  lost   x1: NUM 262
+  lost   x3: NUM 512
+  lost   x1: NUM 7
+  lost   x1: NUM 8
+  lost   x4: WORDNUM 1
+  lost   x5: WORDNUM 2
+  lost   x1: WORDNUM 5
+  lost   x1: \askDylan
+  gained x2: NUM 1
+  gained x1: NUM 2
+  gained x1: NUM 2026
+  gained x1: NUM 4
+  gained x1: \sectionstate
+== 03_setup.tex
+  lost   x1: COMMENT % NOTE (Dylan, 2026-11-09): mount angle 25.4 deg = measured yaw from the run-57 alignment (25.52 = mid
+  lost   x1: COMMENT % yaw and the configuration value; 25.64 = run-configuration value det_orientation.y, the old "25.6").
+  lost   x3: NUM 0
+  lost   x1: NUM 024
+  lost   x1: NUM 1037
+  lost   x1: NUM 40
+  lost   x1: NUM 50
+  lost   x1: NUM 60
+  lost   x1: NUM 61
+  lost   x1: \cite{TPOT2024}
+  lost   x1: \cref{sec:design_choices}
+  gained x2: NUM 1
+  gained x2: NUM 2
+  gained x1: NUM 2026
+  gained x1: NUM 8
+  gained x2: WORDNUM 1
+  gained x1: WORDNUM 2
+  gained x1: \cref{sec:edge}
+  gained x1: \sectionstate
+== 09_as_built.tex
+  gained x1: NUM 8
+  gained x1: \cref{sec:design_choices}
