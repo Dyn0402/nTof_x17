@@ -116,6 +116,8 @@ _lg = ax.legend([h[i] for i in order], [l[i] for i in order], loc='lower left', 
 _lg.get_frame().set_boxstyle('round', pad=0.0, rounding_size=0.3)
 _lg.set_zorder(10)
 _lg.set_in_layout(False)
+# 2026-11-30 (Dylan): the gas named on the plot, in the free space between the dry and the fitted curves.
+ax.text(0.17, 0.63, r'Ar/iC$_4$H$_{10}$ 95/5', transform=ax.transAxes, ha='left', va='center')
 mz = lambda x: np.array([GI.v_of(w0, e) for e in x])
 ar.axhline(1.0, color=ps.MODEL, lw=1.0)
 ar.fill_between(E, np.minimum(lo, hi) / vm, np.maximum(lo, hi) / vm, color=ps.MODEL, alpha=0.12, lw=0)
