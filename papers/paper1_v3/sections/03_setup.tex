@@ -3,10 +3,9 @@
 % are now introduced at the top of Section 3; check that 4.2 and 4.5 still read correctly and do not repeat it.
 \sectionstate{ready}{\texttt{mx\_june\_cosmic\_qa/MICROTPC\_RUNBOOK.md}; \texttt{sps\_beam\_test\_26/analysis/README.md}. v2 2026-11-10: the
 beam setup drawing joins the bench drawing (\cref{fig:setups}); the run-by-run comparison of Runs 1 and 2 is one
-sentence here and a figure in \cref*{T-app:gain}\ofTR{}; the terms used by every later section are defined once in \cref{sec:definitions}.}
-\sectionstate{partial}{v3 2026-11-30: the SPS setup, its gas and its run table moved to \cref{app:beam}, next to the beam results (two paragraphs stay here); the definitions are \cref{tab:definitions}; the efficiency maps of the five chambers moved to \cref{sec:fleet}.}
-\intent{The two setups and what each can measure, the reconstruction in brief, the definitions every result
-uses, and the five chambers: which are good, which are not, and their runs.}
+sentence here and a figure in \cref*{T-app:gain}\ofTR{}.}
+\sectionstate{partial}{v3 2026-11-30: the SPS setup, its gas and its run table moved to \cref{app:beam}, next to the beam results (two paragraphs stay here). Second pass (Dylan): the section ``Definitions used throughout'' is gone. Each term is now defined where it is first used: view and voltages in \cref{sec:design}, matched and interior in \cref{sec:datasets}, $s_{68}$ and angle scale in \cref{sec:angle}. The efficiency maps are back in \cref{sec:datasets}, as in v2.}
+\intent{The two setups and what each can measure, the reconstruction in brief, and the five chambers: which are good, which are not, and their runs.}
 
 \subsection{Cosmic bench}
 % Checked 2026-11-20 against run_config.json of every June bench run on EOS (cosmic_bench/june_tests): gas
@@ -35,7 +34,7 @@ the gas mixtures and the runs are described in \cref{app:beam}, together with th
 
 The beam data are a cross-check in this paper. Every headline number comes from the cosmic bench. The beam confirms
 the position resolution (\cref{sec:position}) and, at an angle the bench does not reach, the angle scale
-(\cref{sec:definitions,sec:angle}), and it shows consistency of the analysis in other gas mixtures (\cref{sec:attachment}).
+(\cref{sec:angle}), and it shows consistency of the analysis in other gas mixtures (\cref{sec:attachment}).
 % NOTE (Dylan, 2026-11-09): mount angle 25.4 deg = measured yaw from the run-57 alignment (25.52 = midpoint of the measured
 % yaw and the configuration value; 25.64 = run-configuration value det_orientation.y, the old "25.6").
 
@@ -75,31 +74,6 @@ We therefore use per-strip hits only to find candidate tracks, and then fit the 
 
 The charge deposited along the track is not predicted. The drift is divided into slices of 60\,ns, the sampling period, and the charge of each slice is a free, non-negative parameter. The electrons of a slice diffuse as they drift toward the mesh and land on the strips with a Gaussian footprint, the prompt footprint of the avalanche widened by that diffusion. In the Y view the charge then spreads along the resistive strips onto the neighboring readout strips (an RC kernel). Folding with the measured pulse response of the electronics gives the predicted waveform of every strip. For each trial track the charge profile that best matches the data is solved directly, so that the fit searches only the three track parameters (\cref{fig:reco}, right). The reconstructed angle follows from the transverse rate and the drift velocity, $\tan\theta=w/\vd$. The two views (X and Y) are fitted separately and paired by their charge balance and charge-arrival time (\cref{sec:pairing}). Dead channels are excluded from the fit rather than interpreted as zero charge, and saturated samples enter only as lower limits. The reconstruction uses no information from the reference tracks. The forward model, its calibration (per chamber and per run condition) and its limits are the subject of the companion paper~\cite{paperII}. Every result in this paper uses this reconstruction.
 
-\subsection{Definitions used throughout}\label{sec:definitions}
-\Cref{tab:definitions} defines the terms that every later section uses.
-
-\begin{table}[tbp]
-  \centering\small
-  \caption{Terms used throughout the paper.}
-  \label{tab:definitions}
-  \begin{tabular}{p{0.14\linewidth}p{0.80\linewidth}}
-    \hline
-    view & One of the two strip orientations of a chamber. The X view reads the $x$ position from its strips, and the Y view reads the $y$ position from the strips perpendicular to them. Each view gives one coordinate and one angle, $\tan\theta_x$ or $\tan\theta_y$. \\
-    interior & The part of the active area at least 30\,mm from the two $x$ sides and 8\,mm from the two $y$ sides. A track is in the interior when its whole path through the drift gap lies inside this region in both views. \\
-    matched & A reconstructed track is matched to the reference track when it lies within $R=5$\,mm of the reference ray at the mesh (\cref{sec:effdef,app:effdef}). \\
-    angle scale & The slope of the fitted $\tan\theta$ of a view as a function of the true $\tan\theta$. On the bench, the true $\tan\theta$ is that of the reference track. In the beam, it is the tangent of the known yaw of the chamber. \\
-    $s_{68}$ & The 68th percentile of the absolute residual after its median is subtracted. Resolutions are quoted as $s_{68}$. \\
-    voltages & The mesh is at ground. $HV_\mathrm{resist}$, on the resistive strips, sets the amplification gain. $HV_\mathrm{drift}$, on the cathode, sets the drift field $E=HV_\mathrm{drift}/g$, with $g$ the measured gap (\cref{sec:gap}). \\
-    \hline
-  \end{tabular}
-\end{table}
-
-Angles and positions are quoted in the interior, because the drift field fringes near the $x$ sides
-(\cref{sec:edge}). At the $y$ sides the ends of the resistive strips are passivated (\cref{sec:design_choices}), so the active area starts further from the edge of the drift volume and the fringe field extends less far over it. A smaller margin is therefore sufficient at the $y$ sides. Efficiencies are quoted over the full active area unless the interior is named.
-An angle scale of 1 means the fitted angles are neither compressed nor stretched. Since $\tan\theta=w/\vd$, the angle scale can be read as a correction to the drift velocity.
-The resolution $s_{68}$ equals $\sigma$ for a Gaussian and, unlike a fitted width, includes the non-Gaussian tails.
-
-
 \subsection{The five chambers and their data sets}\label{sec:datasets}
 % Public names (Dylan 2026-11-03). Internal keys, for the analysis code and logbooks:
 %   A = det3 (mx17_3), B = det2 (mx17_2), C = det6 (mx17_6), D = det7 (mx17_7), E = det4 (mx17_4).
@@ -110,14 +84,23 @@ went to the SPS instead. Each chamber's bench numbers come from its \emph{long r
 voltages (\cref{tab:datasets}). The long runs were taken at 490--495\,V on the resistive strips. This voltage was chosen before the voltage
 scans were analyzed, so it is sub-optimal in some cases (\cref{sec:hvscan}).
 
-The five chambers differ in quality, and these differences matter for the results that follow. \Cref{fig:effmap} in \cref{sec:fleet} maps, for each
+The five chambers differ in quality, and these differences matter for the results that follow. \Cref{fig:effmap} maps, for each
 chamber, the fraction of reference rays for which the chamber reconstructs a matched track (the efficiency, defined in
-\cref{sec:effdef}). Chambers A and B are relatively uniform over their active area. The other three are not:
+\cref{sec:effdef}). A reconstructed track is \emph{matched} to the reference track when it lies within $R=5$\,mm of the
+reference ray at the mesh. Chambers A and B are relatively uniform over their active area. The other three are not:
 \begin{itemize}
   \item \emph{Chambers C and D} experience discharges over their whole active area. At the 495\,V of their long runs they lose 17 and 24\,\% of their tracks to discharges. In short voltage scans both were more efficient at lower voltage (\cref{sec:hvscan}). About two thirds of the reference rays in the maps of these two chambers come from runs at 490--495\,V, so these maps may not be representative of the true optimized efficiencies of these boards.
   \item \emph{Chamber D} also has a poorly mounted readout card in the X view (channels 0--255); its results are quoted on the other half only.
   \item \emph{Chamber E} has groups of presumably broken resistive strips which do not amplify (\cref{app:beam}).
 \end{itemize}
+The maps also show the \emph{interior} of each chamber. The interior is the part of the active area at least 30\,mm
+from the two $x$ sides and 8\,mm from the two $y$ sides. A track is in the interior when its whole path through the
+drift gap lies inside this region in both views. Angles and positions are quoted in the interior, because the drift
+field fringes near the $x$ sides (\cref{sec:edge}). At the $y$ sides the ends of the resistive strips are passivated
+(\cref{sec:design_choices}), so the active area starts further from the edge of the drift volume and the fringe field
+extends less far over it. A smaller margin is therefore sufficient at the $y$ sides. Efficiencies are quoted over the
+full active area unless the interior is named.
+
 Chamber~A is the subject of this paper, and chamber~B serves to confirm the conclusions. Chambers C, D and E appear where they add
 information that does not depend on these defects: the gas (\cref{sec:gas}), the bow of the boards (\cref{sec:bow}) and the charge shared between the views (\cref{sec:balance}). Where their tracking numbers are quoted they are worse
 than those of A and B. The known differences are the defects and the operating voltage. We have not studied how much of the loss in
@@ -151,3 +134,14 @@ only the drift velocity refitted.
     \hline
   \end{tabular}
 \end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{efficiency_map}
+  \caption{Efficiency maps of the five chambers (kept-track definition, \cref{sec:effdef}; 8\,mm disk on a 2\,mm grid; axes in cm), on one scale.
+  Each map pools all runs of its chamber, at the drift field of its long run, whose interior efficiency is no more than 3 percentage points below that of the long run: for chamber~A 30 runs and scan points with 70\,470 reference rays, of which Runs 1 and 2 are two; for C and D
+  the pool includes scan points at lower voltage. Solid box: active area; white dashed: interior; hatched on (a): the
+  passivated strip ends, outside the active area. (d) Chamber~D: a poorly mounted readout card affects X channels 0--255, so
+  only the right half (orange box) is quoted. Blank: outside the active area or fewer than 15 rays.}
+  \label{fig:effmap}
+\end{figure}

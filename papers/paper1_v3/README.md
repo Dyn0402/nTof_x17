@@ -21,29 +21,60 @@ A clean read without the drafting notes: `pdflatex -jobname=clean "\def\cleanbui
 above, with `cp main.bbl clean.bbl`). A reference into the other document is written `\cref*{T-<label>}\ofTR{}` in
 Paper I and `\cref*{I-<label>}\ofI{}` in the report.
 
+## Order of v3 (second pass, 2026-11-30)
+
+Dylan's feedback on the first v3: the efficiency maps early for context, then the angular resolution and the drift
+velocity as soon as possible; the rest matters less. The material figure out of the body, the definitions at first use,
+and a list in place of Table 1.
+
+| section | content | starts on page | main figures |
+|---|---|---|---|
+| 1 | Introduction, 1.1 requirement, 1.2 this paper (list of results against the requirements) | 1 | 1, 2 |
+| 2 | The chambers: design choices, layout with the parameter table, production summary | 5 | 3 |
+| 3 | Cosmic bench, reconstruction, the five chambers and their data sets | 8 | 4, 5, **6 efficiency maps (p. 12)** |
+| 4 | Angular resolution | 12 | **7 (p. 13)** |
+| 5 | Drift velocity, drift gap and gas | 15 | **8, 9, 10, 11 (p. 16-19)** |
+| 6 | Operating point and efficiency, with the δ-rays | 19 | 12, 13, 14 |
+| 7 | Two particles in one chamber | 24 | 15, **16 pairing**, 17 |
+| 8 | Position and time resolution, and the gain | 27 | 18, 19 |
+| 9 | The chamber as built: bow and edges | 30 | 20, 21 |
+| 10 | From muons to electrons | 33 | 22 |
+| 11 | Conclusions | 35 | |
+| A | Material of a chamber (text, figure and table) | 36 | 23 |
+| B | Efficiency: definition and loss classes | 38 | |
+| C | The bow: details | 45 | |
+| D | The beam test of chamber E, with the SPS setup | 48 | |
+
+In v2 the efficiency maps were on page 13, the angular resolution on page 18 and the gas figures on pages 14 to 17.
+In the first v3 the gas figures were on pages 28 to 31.
+
+The angular resolution comes before the gas section. The other order (gas first) is a swap of two lines in `main.tex`
+plus the opening paragraph of Section 4.
+
 ## Where the v2 text went
 
 | v2 | v3 |
 |---|---|
 | 1 Introduction | 1 Introduction |
-| 2 What the tracker must deliver | 1.1, text unchanged |
-| "This paper" paragraph | 1.2, with the new Table 1 (requirement, measured, section) and a new outline |
-| 3 Design and construction | 2 The chambers. The layer-by-layer "Chamber layout" text went to the report (2.1 there); here a short text and the new Table 2 (parameters). |
-| 4.1 Cosmic bench, 4.3 Reconstruction, 4.5 Chambers and data | 3 |
+| 2 What the tracker must deliver | 1.1 |
+| "This paper" paragraph | 1.2, as a bulleted list of results against the requirements, with a new outline |
+| 3 Design and construction | 2 The chambers. The layer-by-layer "Chamber layout" text went to the report (2.1 there); here a short text and the new Table 1 (parameters) |
+| 3.3 Material in front of the measurement, with its figure | Appendix A, with the material table. Three sentences stay in 2.2 |
+| 4.1 Cosmic bench, 4.3 Reconstruction, 4.5 Chambers and data (with the efficiency maps) | 3 |
 | 4.2 SPS H4 beam (text, run table) | Appendix D (beam test), next to the beam results. Two paragraphs stay in 3.2 |
-| 4.4 Definitions | 3.4, as Table 4 plus one paragraph |
-| efficiency maps of the five chambers (4.5) | 5.3 |
-| 6 Tracking performance | 4, with a new opening paragraph on the two ingredients of the angle |
+| 4.4 Definitions | removed as a section. View and voltages are defined in 2.1 and 2.2, matched and interior in 3.4, s68 and angle scale in 4 |
+| 6.1 Angular resolution | 4, a section of its own, with a new opening paragraph on the two ingredients of the angle |
 | 6.1 "Where there is no map" | report, 5.11 |
-| 6.2 What the resolution means for a pair | 9.1 |
-| 7 Operating point and efficiency | 5 |
-| 9.1 On muons (δ-rays) and its event displays | 5.5 |
-| 8 Two particles in one chamber | 6 |
-| 5 Drift velocity, drift gap and gas | 7, text unchanged |
-| 10 The chamber as built | 8, text unchanged |
-| 9.2 On electrons, 9.3 What the forward model leaves out | 9 From muons to electrons, with a new opening paragraph |
-| 11 Conclusions | 10 |
-| A Construction details | report 2 (the material table is Appendix A here) |
+| 6.2 What the resolution means for a pair | 10.1 |
+| 5 Drift velocity, drift gap and gas | 5 |
+| 7 Operating point and efficiency | 6 |
+| 9.1 On muons (δ-rays) and its event displays | 6.5 |
+| 8 Two particles in one chamber | 7 |
+| 6.3 Position, 6.4 Time, 6.5 Gain | 8 |
+| 10 The chamber as built | 9 |
+| 9.2 On electrons, 9.3 What the forward model leaves out | 10 From muons to electrons, with a new opening paragraph |
+| 11 Conclusions | 11 |
+| A Construction details | report 2 |
 | B Efficiency | Appendix B |
 | C Discharges and currents | report 3 |
 | D Stability, and timing in detail | report 4 |
@@ -52,18 +83,21 @@ Paper I and `\cref*{I-<label>}\ofI{}` in the report.
 | G The beam test of chamber E | Appendix D |
 | H Material moved out of the body | report 6, parked (Paper IIa, the report, or cut) |
 
-New text in v3: Table 1 and the outline (1.2), the layout paragraphs and Table 2 (2.2), the two SPS sentences (3.2),
-Table 4 (3.4), the opening paragraphs of Sections 4 and 9, and one pointer sentence in design choices (1) and (4).
-Every other sentence is the v2 text. Each changed section starts with a `\sectionstate` note that says what moved.
+New text in v3: the list of results and the outline (1.2), the layout paragraphs and the parameter table (2.2), the two
+SPS sentences (3.2), the definitions written at first use, the opening paragraphs of Sections 4, 8 and 10, and one
+pointer sentence in design choices (1) and (4). Each changed section starts with a `\sectionstate` note that says what
+moved.
 
 ## Length (clean builds)
 
 | | v2 | v3 | report |
 |---|---|---|---|
 | total pages | 68 | 52 | 20 |
-| body | 37 | 36 | |
-| appendices | 28 | 13 | |
-| angular resolution on page | 18 | 13 | |
+| body | 37 | 35 | |
+| appendices | 28 | 16 | |
+| efficiency maps on page | 13 | 12 | |
+| angular resolution on page | 18 | 12 | |
+| drift velocity figures on pages | 14-17 | 16-19 | |
 | single-track efficiency on page | 24 | 20 | |
 
 ## Cuts of 2026-11-30 (Dylan agreed)
@@ -82,12 +116,11 @@ about 750 words, which is one page. The v2 wording is in `papers/paper1_v2`, or 
    the report.
 6. Section 3.1: the paragraph on how the pointing resolution varies moved to the position resolution (4.2).
 
-The body is still 36 pages, against the 31 of the proposal. The 13 pages in front of the first result hold 4 figures
-and 4 tables, which take about 5 of them. A further gain needs a decision on content, for example a smaller Figure 2,
-a shorter Section 1.1, or moving Section 2.3 (material) behind the results.
+The pages in front of the first result hold three figures and two tables besides the text. A further gain needs a
+decision on content, for example a smaller Figure 2 or a shorter Section 1.1.
 
 ## Open
 
-- Gas before or after the performance sections: v3 has it after. Moving Section 7 in front of Section 4 is a change of
-  two lines in `main.tex` plus the opening paragraph of Section 4.
+- Angular resolution before the gas section, or the gas section first (see above).
 - Appendix C (bow details, 3 pages) could be cut to its referee checks, with the rest in the report.
+- Appendix H of v2 is parked in the report (Section 6): Paper IIa, the report, or cut.

@@ -1,5 +1,5 @@
 \section{Introduction}\label{sec:intro}
-\sectionstate{partial}{v3 2026-11-30: the old Section 2 (the requirement) is now Section 1.1, text unchanged; Section 1.2 is the old ``This paper paragraph with the new \cref{tab:requirements} and a new outline. The paragraph ``What the measurement needs below and Section 1.1 overlap, and one of them could be shortened.}
+\sectionstate{partial}{v3 2026-11-30: the old Section 2 (the requirement) is now Section 1.1; Section 1.2 is the old ``This paper'' paragraph as a list of results against the requirements, with a new outline. Cuts (Dylan agreed): ``What the measurement needs'' shortened; the point-source and extended-source paragraphs of Section 1.1 condensed. The v2 wording is in \texttt{papers/paper1\_v2}.}
 \sectionstate{ready}{mostly done 2026-11-19 (Dylan's editing pass + a typo pass); update only if the later sections change. v2 2026-11-10: results paragraph and the two-tracks paragraph are new, the rest is the paper1 text; drafted 2026-11-06 from Dylan's note, revised the same day from his comments; kinematics from $Q=20.58$\,MeV and $m_X=16.8$\,MeV; air scattering: Highland formula, 204\,mm of air; stack distances from the surveyed Geant4 geometry (\texttt{MX17\_Full\_Geant/include/SimConfig.hh})}
 
 In 2016 the ATOMKI group reported an excess of $e^+e^-$ pairs at large opening angles in the decay of an excited
@@ -114,43 +114,41 @@ An angle error of 1\textdegree{} translates to 4.0\,mm of uncertainty at the tar
 This makes the track itself, more than any one of its parameters, what the chamber is judged on, and it sets two requirements: angular resolution of about one degree and high efficiency. Scattering before the measurement sets the scale of the first requirement. The
 air between the target and the chamber deflects an electron by 3.2\textdegree{} rms in each projection
 at 4\,MeV, by 1.7\textdegree{} at 8\,MeV and by 0.9\textdegree{} at 16\,MeV, before any target wall, window or foil is
-counted (those of the present chambers are in \cref{sec:material}). A chamber with a resolution much better than 1\textdegree{} would
+counted (those of the present chambers are in \cref{app:material}). A chamber with a resolution much better than 1\textdegree{} would
 gain little, and a chamber with a worse resolution would lose precision. The 2.4\textdegree{} above becomes 2.0\textdegree{} with perfect chambers and
 3.5\textdegree{} with chambers of 2\textdegree{} resolution. Second, the efficiency must be as high as possible. Both leptons must be detected, so the efficiency for a pair is the square of that for a single track. This efficiency must also be uniform over the active area and over all track angles; otherwise the opening-angle distribution can be distorted. Both requirements call for as little
 material as possible in front of the drift volume.
 
 \subsection{This paper}\label{sec:thispaper}
 This paper covers the chambers themselves, characterized on the Saclay cosmic bench and in the CERN SPS H4 beam. The n\_TOF
-campaign and its physics will be reported separately. \Cref{tab:requirements} sets the main results against the requirements of \cref{sec:requirement}. Three further
-results are not in the table. We measure the drift velocity and the drift gap of the chamber from the data with two
-independent methods, which agree to 2\,\%. The measured drift velocity also monitors the water and oxygen contamination
-of the gas (\cref{sec:gas}). Most of the efficiency loss is real ionization that a straight-track reconstruction does
-not describe (\cref{sec:efficiency}). Of the five chambers built, two reach the performance of the table and three show
-production defects (\cref{sec:conclusions}).
-\begin{table}[tbp]
-  \centering\small
-  \caption{What the search needs from its tracker (\cref{sec:requirement}) and what chamber~A, the best of the five
-  chambers, measures on cosmic muons. The last column gives the section that shows each result.}
-  \label{tab:requirements}
-  \begin{tabular}{p{0.30\linewidth}p{0.47\linewidth}p{0.13\linewidth}}
-    \hline
-    requirement & measured, chamber~A & shown in \\
-    \hline
-    angular resolution of about 1\textdegree & 0.76\textdegree{} (X view) and 0.69\textdegree{} (Y view), between 0.65 and 0.85\textdegree{} for track angles within $\pm16$\textdegree & \cref{sec:angle} \\
-    high efficiency, uniform over the area and the track angle & 94.8\,\% of single tracks over the full active area; 94.7 to 96.0\,\% for polar angles up to 25\textdegree & \cref{sec:single} \\
-    two tracks in one chamber & the two views are paired correctly in 97.7\,\% of events; both tracks are reconstructed in 94 to 96\,\% of cases above 18\,mm separation & \cref{sec:twoparticle} \\
-    position to about 1\,mm & about 120\,\textmu m & \cref{sec:position} \\
-    time, to confirm coincident tracks & 40\,ns & \cref{sec:time} \\
-    little material in front of the measurement & 0.17\,\% of a radiation length in front of the drift gas, air included & \cref{sec:material} \\
-    \hline
-  \end{tabular}
-\end{table}
+campaign and its physics will be reported separately. The main results are listed here against the requirements of
+\cref{sec:requirement}. The numbers are those of chamber~A, the best of the five chambers, measured with cosmic muons.
+\begin{itemize}
+  \item \textbf{An angular resolution of about 1\textdegree.} The resolution is 0.76\textdegree{} in the X view and
+  0.69\textdegree{} in the Y view. It stays between 0.65 and 0.85\textdegree{} for track angles within
+  $\pm16$\textdegree{} (\cref{sec:angle}).
+  \item \textbf{A high efficiency, uniform over the area and the track angle.} The chamber detects 94.8\,\% of single
+  tracks over its full active area, and between 94.7 and 96.0\,\% for polar angles up to 25\textdegree{}
+  (\cref{sec:single}).
+  \item \textbf{Two tracks in one chamber.} The two views are paired correctly in 97.7\,\% of two-particle events. Two
+  tracks more than 18\,mm apart are both reconstructed in 94 to 96\,\% of cases (\cref{sec:twoparticle}).
+  \item \textbf{A position to about 1\,mm and a time to confirm coincident tracks.} The position resolution is about
+  120\,\textmu m and the time resolution is 40\,ns (\cref{sec:postime}).
+  \item \textbf{Little material in front of the measurement.} The material in front of the drift gas is 0.17\,\% of a
+  radiation length, the air included (\cref{app:material}).
+\end{itemize}
+Three further results are not in this list. We measure the drift velocity and the drift gap of the chamber from the
+data with two independent methods, which agree to 2\,\%. The measured drift velocity also monitors the water and oxygen
+contamination of the gas (\cref{sec:gas}). Most of the efficiency loss is real ionization that a straight-track
+reconstruction does not describe (\cref{sec:efficiency}). Of the five chambers built, two reach the performance listed
+above and three show production defects (\cref{sec:conclusions}).
 
-\Cref{sec:design} describes the chambers, and \cref{sec:setups} the cosmic bench, the reconstruction and the data
-sets. The results follow in the order of \cref{tab:requirements}: the angle, position and time resolution
-(\cref{sec:tracking}), the operating point and the efficiency (\cref{sec:efficiency}), and two particles in one chamber
-(\cref{sec:twoparticle}). The next two sections describe what these results rest on. The first is the drift velocity,
-which we measure from the data (\cref{sec:gas}). The second is the chamber as built, with the bow of the readout
-boards and the field fringe at the chamber sides (\cref{sec:asbuilt}). \Cref{sec:electrons} discusses what the results
-mean for the electrons and positrons the chambers were built for. The production of the chambers, their stability and
-their as-built geometry are described in more detail in a companion technical report~\cite{MX17TR}.
+\Cref{sec:design} describes the chambers. \Cref{sec:setups} describes the cosmic bench, the reconstruction and the
+data sets, and it shows the efficiency map of each of the five chambers. The two central results follow: the angular
+resolution (\cref{sec:angle}), and the drift velocity, the drift gap and the gas, which we measure from the data
+(\cref{sec:gas}). The next sections give the operating point and the efficiency (\cref{sec:efficiency}), the
+reconstruction of two particles in one chamber (\cref{sec:twoparticle}), and the position and time resolution
+(\cref{sec:postime}). \Cref{sec:asbuilt} describes the chamber as built, with the bow of the readout boards and the
+field fringe at the chamber sides. \Cref{sec:electrons} discusses what the results mean for the electrons and
+positrons the chambers were built for. The production of the chambers, their stability and their as-built geometry
+are described in more detail in a companion technical report~\cite{MX17TR}.

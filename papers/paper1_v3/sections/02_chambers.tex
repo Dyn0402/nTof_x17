@@ -1,5 +1,6 @@
 \section{The chambers: design and production}\label{sec:design}
-\sectionstate{partial}{v3 2026-11-30: the layer-by-layer text of ``Chamber layout and the old Appendix A (pad pattern, board stack-up, production at Saclay) moved to the technical report. Here: the design choices (unchanged, each now names the section that tests it), a short layout with \cref{tab:parameters}, the material, and a short production summary. Cuts of 2026-11-30 (Dylan agreed): design choice (3) shortened and the production subsection reduced to two paragraphs; the full v2 text of both and the production table are in the technical report.}
+\sectionstate{partial}{v3 2026-11-30: the layer-by-layer text of ``Chamber layout and the old Appendix A (pad pattern, board stack-up, production at Saclay) moved to the technical report. Here: the design choices (unchanged, each now names the section that tests it), a short layout with \cref{tab:parameters}, and a short production summary. Cuts of 2026-11-30 (Dylan agreed): design choice (3) shortened and the production subsection reduced to two paragraphs; the full v2 text of both and the production table are in the technical report.}
+\sectionstate{partial}{v3 second pass 2026-11-30 (Dylan): the material subsection and its figure moved to \cref{app:material}, with three sentences left in the layout; the views and the voltages are defined here, at first use.}
 \askStephan{The long account of the design and the production, with photographs, has its place in the technical report (its Section 2, \texttt{papers/paper1\_techreport/sections/T2\_design\_production.tex}). There is no length constraint there. This section should stay at about three pages: what a reader needs in order to understand the results.}
 \sectionstate{partial}{\texttt{docs/detector\_spec/CONSTRUCTION\_DOSSIER.md} (every fact below with its source and the
 open conflicts); Stephan's notes of 2026-11-24; the 3498-A offer and stack-up; production Gerbers; bench run
@@ -19,7 +20,9 @@ choice had to be made quickly and from techniques that were already known.
 Five choices set these chambers apart from a standard bulk Micromegas~\cite{Giomataris2006bulk}.
 
 \textbf{(1) One readout plane of pads for an equal X/Y charge share.} A chamber has a single readout plane, so this
-plane must give both coordinates from the same avalanche. The usual way to do this is to read two layers of copper
+plane must give both coordinates from the same avalanche. We call the two strip orientations of a chamber its
+\emph{views}. The X view reads the $x$ position from its strips, and the Y view reads the $y$ position from the strips
+perpendicular to them. Each view gives one coordinate and one angle, $\tan\theta_x$ or $\tan\theta_y$. The usual way to do this is to read two layers of copper
 strips, one for each view, through the insulator under a resistive layer. In that layout the two views see the charge
 differently, and the difference is large when the resistive layer is made of strips, since the copper strips
 perpendicular to the resistive strips collect charge from many more strips than those parallel to them. We chose
@@ -38,7 +41,7 @@ pulsed, high-intensity facility makes likely. On the bench a discharge costs no 
 TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the
 footprint of the avalanche already cause. It therefore adds to the bias of per-strip hit times~\cite{paperIIb}. Once
 the waveforms are fitted with a forward model that includes the charge spreading (\cref{sec:reco}), this costs little.
-The view read along the resistive strips is not systematically worse than the other (\cref{sec:tracking}).
+The view read along the resistive strips is not systematically worse than the other (\cref{sec:angle}).
 
 \begin{figure}[tbp]
   \centering
@@ -61,19 +64,7 @@ The view read along the resistive strips is not systematically worse than the ot
   the position of the resistive strips against the pads are schematic. Layers and thicknesses: \cref{fig:stack}.}
   \label{fig:chamber}
 \end{figure}
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{material_stack}
-  \caption{The layers of a chamber at the center of the active area, from the target (top) to the back of the chamber
-  (bottom). (a) The thickness of each layer. (b) Its thickness in radiation lengths; for a patterned layer (mesh,
-  resistive strips, pads, strips and via lands) this is averaged over the pattern. (c) The rms multiple-scattering
-  angle per projection that the layer alone causes for electrons of 4, 8 and 16\,MeV kinetic energy (Highland formula),
-  with the 1\textdegree{} angular resolution of chamber~A (dotted). The shaded row is the drift gas, the part of the
-  chamber where the track is measured. The two rows at the bottom sum the layers in front of the drift gas, and add
-  the drift gas to them. Colors follow the material, as in \cref{fig:chamber}. $^\dagger$: thickness assumed. The
-  numbers are in \cref{tab:material}.}
-  \label{fig:stack}
-\end{figure}
+
 \textbf{(3) Resistive strips rather than a uniform resistive layer.} A uniform resistive layer was the first choice,
 since it treats $x$ and $y$ the same. However, the boards with a uniform layer drew current through local ``hot
 spots'', because the resistance between the HV contact and the part of the layer under the mesh was too small.
@@ -98,11 +89,16 @@ whole chamber. All the data in this paper were taken without multiplexing, with 
 \Cref{fig:chamber} shows a chamber in section, the readout board from above and the pads and strips of the board in
 three dimensions. \Cref{tab:parameters} lists the main parameters of a chamber. A lepton from the target crosses, in
 this order, the entrance window, a 5\,mm gap of chamber gas, the drift cathode, the drift gap, the mesh, the
-amplification gap and the readout board. \Cref{fig:stack} shows these layers, and \cref{tab:material} gives the full
-numbers.
+amplification gap and the readout board. \Cref{app:material} lists these layers with their thickness and the multiple scattering that each one causes. The
+material in front of the drift gas is 0.17\,\% of a radiation length, the 200\,mm of air between the target and the
+window included. It deflects an 8\,MeV electron by 2.9\textdegree{} rms in each projection. This is larger than the
+angular resolution of the chamber. For leptons of a few MeV, the scattering in front of the chamber therefore limits
+the angle measurement, and not the chamber itself (\cref{sec:pointing}).
 
 The drift gap is set by the aluminum frame of the chamber, and it is lined by a field cage of four printed circuit
-boards (\cref{sec:edge}). The mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$. The resistive
+boards (\cref{sec:edge}). The mesh is at ground. The resistive strips are at $+HV_\mathrm{resist}$, which sets the amplification gain. The
+cathode is at $HV_\mathrm{drift}$, which sets the drift field $E=HV_\mathrm{drift}/g$, with $g$ the measured gap
+(\cref{sec:gap}). The resistive
 strips are screen printed on the Kapton that covers the pads. Each pad has one plated via down to its X strip or its
 Y strip. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X), where the
 front-end cards are pressed onto contact pads. The 8\,mm aluminum plate that holds the chamber has an opening the size
@@ -141,23 +137,6 @@ chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm 
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 \askDylan{Fig.~3(a) still draws the board as the 1.70\,mm of the CAD, and (b) draws the resistive strips on the
 0.8\,mm pitch we assumed. I will redraw both once Stephan and Bertrand confirm the board thickness and the strip pitch.}
-
-\subsection{Material in front of the measurement}\label{sec:material}
-The chambers are meant as low-material trackers. For this reason the material that a lepton crosses before and while
-it is measured is part of the design. \Cref{fig:stack} shows each layer of the chamber three ways: its thickness, its
-thickness in radiation lengths ($x/X_0$), and the rms angle by which it alone deflects an electron of 4, 8 or 16\,MeV.
-For a patterned layer, such as the pads or the mesh, $x/X_0$ is averaged over the pattern.
-
-Three things stand out in \cref{fig:stack}. First, the 200\,mm of air between the target and the window and the
-copper of the drift cathode are the two largest contributions in front of the drift gas. Each one deflects an 8\,MeV
-electron by about 1.7\textdegree. Second, the window, the cathode Kapton and the gas in front of the cathode together
-add less than either of these. In total, the material in front of the drift gas is 0.17\,\% of a radiation length and
-deflects an 8\,MeV electron by 2.9\textdegree{} rms in each projection. This is larger than the 1\textdegree{}
-angular resolution of the chamber, so for leptons of a few MeV the scattering in front of the chamber, and not the
-chamber itself, limits the angle measurement (\cref{sec:requirement}). Third, the readout board is the heaviest part of
-the chamber, mostly because of its copper. However, the board lies behind the drift gas, where the track has already
-been measured, so it matters only through particles that scatter back into the drift gas.
-
 
 \subsection{Production and quality control}\label{sec:production}
 The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
