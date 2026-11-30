@@ -1,5 +1,27 @@
 # Handoff
 
+## Paper I v2: Fig. 9 legend/gas label + the field cage in the text — updated 2026-11-30 (dylan-MS-7C84)
+
+**Resume:** Field cage now in Sec. 3 + Sec. 10.2; next: Dylan answers the `\askDylan` box after Sec. 10.2's field-cage paragraphs.
+
+**Goal:** small Paper I v2 edits from Dylan's review: Fig. 9 (gas_vE_all) cosmetics, and say in the paper that the chambers have a field cage (the "degrader" boards).
+
+**Done (all pushed to origin and to Overleaf `paper1`, which mirrors `papers/paper1_v2`):**
+- Fig. 9a `papers/paper1_v2/figs/make_gas_vE_all.py`: legend on a white rounded box, tight (borderpad 0.3), no edge line; label "Ar/iC4H10 95/5" at axes (0.17, 0.63). Numbers unchanged (water 0.958 %).
+- Sec. 3 (`sections/03_design.tex:108`): three bands per board joined into rings at the corners, top ring at HV_drift, 3 x ~1 GOhm chain to ground, chamber B has no chain. `\askStephan` now asks only ring dimensions and whether B's chain was never fitted.
+- Sec. 10.2 (`sections/10_as_built.tex:90`, "The field fringes..."; there is no separate edge appendix): construction (Dylan's description), the cathode-current check, and the 1/3-HV_drift mismatch argument.
+
+**Numbers (bench HV monitor, `rerun/paper1_ops/currents/results/currents.csv`, column I_drift):** HV_drift/I = A 3.0 GOhm (linear 100-1100 V, scan 27 June), C 2.7, D 3.1 -> 0.9-1.0 GOhm per resistor. B: 0.336 uA at 1000 V on 17 June, 2-9 nA from 22 June. E: 0.307 uA at "600 V" from the sub-run name only (2.0 GOhm, unchecked, left out). n_TOF HV monitor reads 700 V / 0.180 uA = 3.9 GOhm (different supply; not in the paper).
+
+**Next steps:**
+1. Dylan: the `\askDylan` box in Sec. 10.2: ring heights (the mismatch argument assumes bottom ring next to the mesh), sign (inward convergence?), whether to say B still reaches 0.80/0.90 deg with floating rings, and why B drew a full-chain current on 17 June.
+2. Edit the paragraph from his answers; push with `papers/overleaf.sh pull paper1` then `push paper1`.
+
+**Gotchas / decisions:**
+- Chamber B is the paper's second good chamber (0.80/0.90 deg); don't write that B is "used only for efficiency/position" (that is the n_TOF chain's B).
+- No latexmk on the desktop; `pdflatex` twice on a copy in the job tmp dir builds cleanly.
+- Untracked `papers/paper1_v2/figs/make_material_stack_literal.py` + `out/material_stack_literal.pdf` are from another session; left alone.
+
 ## M3 per-track pointing (cosmic bench, Paper I) — updated 2026-11-27 (dylan-MS-7C84)
 
 **Resume:** proposals 1 (Sec. 4 sentence) and 2 (Sec. 6 two-chamber covariance check) drafted in Paper I and pushed 11-27; A1 "why 5 mm" and the χ² < 4 recipe still await Dylan.
