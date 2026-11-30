@@ -37,17 +37,12 @@ angle follows from this rate and the drift velocity (\cref{sec:reco}). This conv
 straight and perpendicular to the readout plane. In the chamber they are not, because the mesh and the cathode are
 not flat (\cref{sec:bow,app:gapmap}). We therefore convert the rate into an angle with a map of the drift direction.
 The map is a smooth function of the position of the track in the chamber, which gives the tilt of the drift lines and
-a local scale of the angle. We fit it to the reference tracks. We make one map for each mounting of the chamber,
-because the cathode changes its shape when the chamber is mounted again, and a map made in one mounting does not
-describe another (\cref{app:gapmap}). We use the map only in the interior of the chamber, which is the region that
-the reference tracks cover (30\,mm or more from the border). Closer to the border, the angle keeps the earlier
-conversion, the quadratic bow block of \cref{sec:bow}. The map is used for 91\,\% of the tracks of
-chamber~A.
+a local scale of the angle. We fit it to the reference tracks. We make a separate map for each chamber mounting, 
+because the cathodes were often swapped during production (\cref{app:gapmap}). The map implementation changes from the interior to the edges. 
 
-Because the map is fitted to the reference tracks, a resolution measured on the tracks of the fit would be too good.
-All resolutions of this section are therefore cross-validated. We divide the data of a mounting into five blocks of
-consecutive time. The angle of a track is computed with a map, and with the constants of the conversion, that were
-fitted on the four other blocks. The map has no information on the track that it is applied to.
+Because the map is fitted to the reference tracks, a resolution measured on the tracks of the fit would be artificially enhanced.
+All resolutions of this section are therefore cross-validated by dividing the data into fitting and validation sets.
+%We divide the data of a mounting into five blocks of consecutive time. The angle of a track is computed with a map and constants of the conversion that were fitted on the four other blocks. The map has no information on the track that it is applied to.
 
 Four properties of this result are important, and we discuss them in turn.
 
