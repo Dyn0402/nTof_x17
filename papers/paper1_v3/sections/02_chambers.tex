@@ -1,5 +1,5 @@
 \section{The chambers: design and production}\label{sec:design}
-\sectionstate{partial}{v3 2026-11-30: the layer-by-layer text of ``Chamber layout and the old Appendix A (pad pattern, board stack-up, production at Saclay) moved to the technical report. Here: the design choices (unchanged, each now names the section that tests it), a short layout with \cref{tab:parameters}, the material, and the production summary with \cref{tab:production}.}
+\sectionstate{partial}{v3 2026-11-30: the layer-by-layer text of ``Chamber layout and the old Appendix A (pad pattern, board stack-up, production at Saclay) moved to the technical report. Here: the design choices (unchanged, each now names the section that tests it), a short layout with \cref{tab:parameters}, the material, and a short production summary. Cuts of 2026-11-30 (Dylan agreed): design choice (3) shortened and the production subsection reduced to two paragraphs; the full v2 text of both and the production table are in the technical report.}
 \askStephan{The long account of the design and the production, with photographs, has its place in the technical report (its Section 2, \texttt{papers/paper1\_techreport/sections/T2\_design\_production.tex}). There is no length constraint there. This section should stay at about three pages: what a reader needs in order to understand the results.}
 \sectionstate{partial}{\texttt{docs/detector\_spec/CONSTRUCTION\_DOSSIER.md} (every fact below with its source and the
 open conflicts); Stephan's notes of 2026-11-24; the 3498-A offer and stack-up; production Gerbers; bench run
@@ -75,18 +75,11 @@ The view read along the resistive strips is not systematically worse than the ot
   \label{fig:stack}
 \end{figure}
 \textbf{(3) Resistive strips rather than a uniform resistive layer.} A uniform resistive layer was the first choice,
-since it treats $x$ and $y$ the same. However, the resistance between the HV contact and the part of the layer under
-the mesh must be large, at least about 1\,M$\Omega$, or current flows from the HV contact to the mesh. With a uniform
-layer fed from contacts around the active area, this resistance was too small. The boards drew current, and the
-current flowed through local ``hot spots''. Resistive strips solve this problem, since each strip is fed only at its
-two ends. If a length of each strip next to its HV contact is covered, the resistance between the contact and the
-first point the mesh sees grows with that length. The ATLAS NSW and CLAS12 Micromegas use resistive strips in this
-way~\cite{Alexopoulos2011,Acker2020MVT}. Our strips are covered over about 20\,mm at each end, and the boards with
-resistive strips drew far less current.
-\askStephan{(a) The measured resistances and currents of the uniform-layer boards, if they exist. (b) Your note says
-the screen for a uniform pattern with $\sim$15\,mm strips all around came with the wrong pattern ("explain ???"): is
-this worth a sentence, or do we keep the physics reason only? (c) Coverage needed: 15\,mm on CLAS12 and up to
-$\sim$100\,mm on the NSW (your numbers); can you give a reference for each?}
+since it treats $x$ and $y$ the same. However, the boards with a uniform layer drew current through local ``hot
+spots'', because the resistance between the HV contact and the part of the layer under the mesh was too small.
+Resistive strips solve this problem. Each strip is fed only at its two ends, and covering a length of the strip next
+to its HV contact adds resistance, as in the ATLAS NSW and CLAS12 Micromegas~\cite{Alexopoulos2011,Acker2020MVT}. Our
+strips are covered over about 20\,mm at each end (\cref*{T-app:resistivechoice}\ofTR{}).
 
 \textbf{(4) Strip direction and passivation.} The resistive strips run along $y$ and are covered at their two $y$ ends.
 We call the covered part of a strip \emph{passivated}. The passivated bands are 18.0 and 18.7\,mm wide on chamber~A
@@ -167,39 +160,13 @@ been measured, so it matters only through particles that scatter back into the d
 
 
 \subsection{Production and quality control}\label{sec:production}
-The CERN MPT workshop produced eight readout boards, which were delivered in November 2025. At Saclay each board then
-went through four steps. First, the resistive strips were screen printed and cured. Second, the bulk process laminated
-the mesh and made the pillars. Third, each board was tested with HV in a clean room. The aim was 900\,V on the
-resistive strips with a current below 1\,\textmu A, and a thermal camera located any hot spots. Finally, the chamber
-was assembled in the clean room. A first prototype was tested at n\_TOF in February 2026 and two chambers in May 2026.
-The five chambers of this paper were bulked between 12 and 24 June 2026, and were tested on the cosmic bench in the
-days that followed (\cref{sec:datasets}).
+The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
+strips were screen printed and cured, the bulk process laminated the mesh and made the pillars, the board was tested
+with HV in a clean room, and the chamber was assembled. The five chambers of this paper were bulked between 12 and
+24 June 2026, and were tested on the cosmic bench in the days that followed (\cref{sec:datasets}).
 
 The process works, as chamber~A shows. However, several steps could fail, and with little time to repeat them the
-five chambers came out with different defects. \Cref{tab:production} lists them. The three
-most important failure modes were the following. First, a resistive strip can break, most often at the step from the
-copper HV contact down to the board, and a strip broken at both ends carries no HV at all. Second, the mesh can form
-waves or come off its pillars in patches a few centimeters across, which changes the amplification gap locally. Third,
-the pillars can be lost or misshapen in the lamination, the UV exposure or the development. Chamber~A and chamber~B are
-uniform. Chambers C and D discharge over their whole area, and chamber~E has bands of broken resistive strips
-(\cref{app:beam}). We describe the process and these failure modes in \cref*{T-app:construction}\ofTR{}.
-\askStephan{Please check the production summary and \cref*{T-app:construction}\ofTR{}. Anything from the bulk-lab records
-(resistances, HV-test currents per board, photos) would help.}
-
-\begin{table}[tbp]
-  \centering\small
-  \caption{The five chambers: when the bulk was made, what was seen at production, and what we measure on the bench.}
-  \label{tab:production}
-  \begin{tabular}{p{0.07\linewidth}p{0.12\linewidth}p{0.38\linewidth}p{0.33\linewidth}}
-    \hline
-    chamber & bulk made & seen at production & measured \\
-    \hline
-    A & 15 June & no defect noted & uniform \\
-    B & 12 June & pillars too large on parts of the board (the mask shifted during the UV exposure) & uniform \\
-    C & about 24 June & lamination redone after wrinkles; a column of waves in the mesh, a spot without pillar caps & discharges over the whole area \\
-    D & 22 June & one or two bubbles in the lamination, pillar caps missing there & discharges over the whole area \\
-    E & 22 June & a few bubbles in the lamination, pillar caps missing there & bands of broken resistive strips (\cref{app:beam}) \\
-    \hline
-  \end{tabular}
-\end{table}
-
+five chambers came out with different defects. Chamber~A and chamber~B are uniform. Chambers C and D discharge over
+their whole area, and chamber~E has bands of broken resistive strips (\cref{app:beam}). The production steps, the
+failure modes and what was seen on each chamber at production are described in
+\cref*{T-app:construction}\ofTR{}.

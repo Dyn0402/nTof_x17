@@ -142,6 +142,12 @@ Y. This subtraction dominates the uncertainty. If the pointing resolution is cha
 % (Y view), against 0.0499 and 0.0395 mm^2 predicted. Full per-track model fit: a0 = 0.91 +- 0.04 / 0.89 +- 0.04.
 % Chamber A with these factors: sqrt(275^2 - f 240^2) and sqrt(236^2 - f 210^2), f = 0.81-0.91 / 0.77-0.89.
 
+The pointing resolution used here applies to tracks near normal incidence whose reference track has a $\chi^2$ close to zero.
+The pointing resolution is not the same for every track. It grows with the angle of the track, because the
+resolution of the reference planes degrades at large angle. It also grows with the $\chi^2$ of the reference track,
+because a large $\chi^2$ often signals a scattering kink or a wrong cluster in one of the planes. It depends more weakly on
+where the track crosses the telescope. Within the selection $\chi^2<1.0$, the pointing resolution stays below about 1\,mm.
+
 We check the pointing resolution with a measurement that assumes nothing about any chamber. In three bench runs, two
 chambers were in the telescope at the same time, one in each slot. The residual of each chamber is the error of
 that chamber minus the error of the reference ray at that chamber. The errors of the two chambers are independent of

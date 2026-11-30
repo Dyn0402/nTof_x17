@@ -19,11 +19,10 @@ describes the compact resistive Micromegas TPCs built to track the final-state l
 The experiment must detect the $e^+e^-$ pairs from the decay of a hypothetical X17 and reconstruct each
 lepton's trajectory from the target. From the kinematics, each lepton carries between about 3 and 16\,MeV. The
 opening angle of the pair is related to its invariant mass, which provides the separating power against the smooth
-IPC background. The figures of merit of the tracking are therefore the accuracy of each reconstructed track angle and the efficiency with which tracks are reconstructed.
-With the trackers about 20\,cm from the target, a position resolution of the order of a millimeter is enough (\cref{sec:requirement}), and the time
-resolution serves only to confirm coincident lepton pairs and reject combinatorial background. Behind the trackers, scintillators trigger the event readout and measure the energy of each lepton. The energy asymmetry
-of the pair enters the invariant mass together with the opening angle. The total energy allows us to reject events whose energy is not that of the transition. Leptons of these energies scatter in any material they cross. The tracker must therefore
-put as little material as possible in front of its own measurement, and then measure the track well.
+IPC background. Behind the trackers, scintillators trigger the event readout and measure the energy of each lepton.
+The total energy allows us to reject events whose energy is not that of the transition. Leptons of these energies
+scatter in any material they cross. The tracker must therefore put as little material as possible in front of its own
+measurement, and then measure the track well. \Cref{sec:requirement} sets out what this requires of the tracker.
 
 \paragraph{Why a compact TPC.}
 A Micromegas~\cite{Giomataris1996} time projection chamber was chosen to fill the role of a low-material-budget
@@ -100,13 +99,9 @@ that falls smoothly with $\theta$. At these edges, a change of one degree in the
   \label{fig:pointing}
 \end{figure}
 
-If the pairs came from a point source, one measured point per lepton at the trackers would be enough. The trajectory of the lepton could then be reconstructed as the line from the source to that point, and at $d=230$\,mm a position error of 1\,mm yields an angular error of only 0.25\textdegree. Scattering along the way limits the validity of this straight-line reconstruction, producing a difference between the opening angle inferred from two reconstructed lines and the true opening angle. In 20\,cm of air alone an 8\,MeV electron scatters by 1.7\textdegree{} rms in each projection
-(gray in \crefp{fig:pointing}{b}). The line from the source is off by less than that, because a deflection moves the measured point only by the distance still to travel, so the deflections late in the path have little effect on the line. With the source known exactly and the hit position to 1\,mm, the line is off by 1.1\textdegree{} (solid orange). For a symmetric pair at the $^4$He edge, two leptons of 9.8\,MeV, the uncertainty on the opening angle would
-be 1.3\textdegree, or 0.13\,MeV of mass, from two planes of millimeter resolution.
+If the pairs came from a point source, one measured point per lepton at the trackers would be enough. The trajectory of the lepton could then be reconstructed as the line from the source to that point, and at $d=230$\,mm a position error of 1\,mm yields an angular error of only 0.25\textdegree. Scattering in the air limits the accuracy of this line to 1.1\textdegree{} at 8\,MeV (solid orange in \crefp{fig:pointing}{b}). This is less than the 1.7\textdegree{} rms by which 20\,cm of air deflects the electron in each projection (gray), because a deflection late in the path moves the measured point very little. For a symmetric pair at the $^4$He edge, two leptons of 9.8\,MeV, the uncertainty on the opening angle would then be 1.3\textdegree.
 
-Real sources, however, are extended. A beam spot on a thin target is some millimeters across, and a gas target in a neutron beam can be wider. Each millimeter of uncertainty on the origin contributes 0.25\textdegree{} to the error on the line, added in quadrature. A source of 5\,mm
-rms therefore brings the uncertainty on the opening angle of the same symmetric pair to 2.2\textdegree{} and one of 10\,mm to 3.8\textdegree. In this extended-source scenario, a measurement of the angle at the detector can add value. A chamber sees a straight segment about
-30\,mm long (\crefp{fig:pointing}{a}), and with segments measured to $\sigma_{\theta}=1$\textdegree{} the uncertainty on the opening angle of the same symmetric pair is 2.4\textdegree{}, whatever the size of the source. The measured angle is more precise than the line from the source when the source is larger than about 7\,mm rms at 8\,MeV (5\,mm at 16\,MeV, 11\,mm at 4\,MeV). Near that size the two are comparable and are best used together.
+Real sources, however, are extended. Each millimeter of uncertainty on the origin contributes 0.25\textdegree{} to the error on the line, added in quadrature. A source of 5\,mm rms therefore brings the uncertainty on the opening angle of the same symmetric pair to 2.2\textdegree{}, and one of 10\,mm to 3.8\textdegree. A chamber instead measures a straight segment about 30\,mm long (\crefp{fig:pointing}{a}). With segments measured to $\sigma_{\theta}=1$\textdegree{}, the uncertainty on the opening angle of the same pair is 2.4\textdegree{}, whatever the size of the source. The measured angle is more precise than the line from the source when the source is larger than about 7\,mm rms at 8\,MeV. Near that size the two are comparable and are best used together.
 
 The angle therefore helps as the source grows, but what makes
 a tracker indispensable is distinguishing a track from a hit. Coincident $e^+e^-$ pairs are rare, and beam environments are often awash with photons and possibly neutrons. A detector measuring only single points would be susceptible to combinatorial background from coincident hits. A track carries more information than a hit. A straight trail of ionization across the whole drift gap is a clear indication of a charged particle that crossed the chamber. Its direction, extrapolated back, indicates whether it
@@ -124,21 +119,14 @@ gain little, and a chamber with a worse resolution would lose precision. The 2.4
 3.5\textdegree{} with chambers of 2\textdegree{} resolution. Second, the efficiency must be as high as possible. Both leptons must be detected, so the efficiency for a pair is the square of that for a single track. This efficiency must also be uniform over the active area and over all track angles; otherwise the opening-angle distribution can be distorted. Both requirements call for as little
 material as possible in front of the drift volume.
 
-\Cref{sec:tracking} discusses the angular resolution of the chambers and \cref{sec:efficiency} their efficiency,
-including its uniformity over the track angle (\cref{sec:single}).
-
 \subsection{This paper}\label{sec:thispaper}
 This paper covers the chambers themselves, characterized on the Saclay cosmic bench and in the CERN SPS H4 beam. The n\_TOF
-campaign and its physics will be reported separately. The main results are these. With cosmic muons, the angular resolution of a single well-built chamber
-is 0.8\textdegree{} or better, with little dependence on
-the track angle within the $\pm20$\textdegree{} range the bench provides (\cref{sec:tracking}). We measure the drift velocity and the drift gap of the chamber from the data with two
-independent methods, which agree to 2\,\%. The measured drift velocity also monitors the water and oxygen contamination of the gas (\cref{sec:gas}). The best
-chamber detects 94.8\,\% of single tracks over its full active area, and most of the loss is real ionization that a straight-track reconstruction does not describe (\cref{sec:efficiency}). The two
-readout views share charge equally. This allows the segments in two-particle events to be paired correctly 97.7\,\% of the time, and two
-tracks more than 18\,mm apart are both reconstructed in 95\,\% of cases (\cref{sec:twoparticle}). Of the five chambers built, two reach this performance and three show production defects
-(\cref{sec:conclusions}).
-\Cref{tab:requirements} sets these results against the requirements of \cref{sec:requirement}.
-
+campaign and its physics will be reported separately. \Cref{tab:requirements} sets the main results against the requirements of \cref{sec:requirement}. Three further
+results are not in the table. We measure the drift velocity and the drift gap of the chamber from the data with two
+independent methods, which agree to 2\,\%. The measured drift velocity also monitors the water and oxygen contamination
+of the gas (\cref{sec:gas}). Most of the efficiency loss is real ionization that a straight-track reconstruction does
+not describe (\cref{sec:efficiency}). Of the five chambers built, two reach the performance of the table and three show
+production defects (\cref{sec:conclusions}).
 \begin{table}[tbp]
   \centering\small
   \caption{What the search needs from its tracker (\cref{sec:requirement}) and what chamber~A, the best of the five

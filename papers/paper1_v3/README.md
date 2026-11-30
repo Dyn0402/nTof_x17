@@ -28,7 +28,7 @@ Paper I and `\cref*{I-<label>}\ofI{}` in the report.
 | 1 Introduction | 1 Introduction |
 | 2 What the tracker must deliver | 1.1, text unchanged |
 | "This paper" paragraph | 1.2, with the new Table 1 (requirement, measured, section) and a new outline |
-| 3 Design and construction | 2 The chambers. The layer-by-layer "Chamber layout" text went to the report (2.1 there); here a short text and the new Table 2 (parameters). The production table came in from the old Appendix A |
+| 3 Design and construction | 2 The chambers. The layer-by-layer "Chamber layout" text went to the report (2.1 there); here a short text and the new Table 2 (parameters). |
 | 4.1 Cosmic bench, 4.3 Reconstruction, 4.5 Chambers and data | 3 |
 | 4.2 SPS H4 beam (text, run table) | Appendix D (beam test), next to the beam results. Two paragraphs stay in 3.2 |
 | 4.4 Definitions | 3.4, as Table 4 plus one paragraph |
@@ -43,7 +43,7 @@ Paper I and `\cref*{I-<label>}\ofI{}` in the report.
 | 10 The chamber as built | 8, text unchanged |
 | 9.2 On electrons, 9.3 What the forward model leaves out | 9 From muons to electrons, with a new opening paragraph |
 | 11 Conclusions | 10 |
-| A Construction details | report 2 (the material table is Appendix A here, the production table is in 2.4) |
+| A Construction details | report 2 (the material table is Appendix A here) |
 | B Efficiency | Appendix B |
 | C Discharges and currents | report 3 |
 | D Stability, and timing in detail | report 4 |
@@ -60,19 +60,31 @@ Every other sentence is the v2 text. Each changed section starts with a `\sectio
 
 | | v2 | v3 | report |
 |---|---|---|---|
-| total pages | 68 | 53 | 19 |
-| body | 37 | 37 | |
+| total pages | 68 | 52 | 20 |
+| body | 37 | 36 | |
 | appendices | 28 | 13 | |
-| angular resolution on page | 18 | 14 | |
-| single-track efficiency on page | 24 | 22 | |
+| angular resolution on page | 18 | 13 | |
+| single-track efficiency on page | 24 | 20 | |
 
-The body has not become shorter, because v3 only moves text and adds three tables. The proposal's 31 pages need cuts in
-text that is marked ready, which were left for Dylan to decide. The candidates, all in front of the first result:
+## Cuts of 2026-11-30 (Dylan agreed)
 
-1. Section 1: the paragraph "What the measurement needs" and Section 1.1 say the same thing twice (about 0.5 page).
-2. Section 1.1: the point-source and extended-source estimates could be half as long (about 1 page).
-3. Section 2.1: the history behind design choice (3) could go to the report (about 0.3 page).
-4. Section 3.1: the paragraph on how the pointing resolution varies belongs with the position resolution in 4.2.
+The first build of v3 only moved text. These cuts followed, all in front of the first result. Together they remove
+about 750 words, which is one page. The v2 wording is in `papers/paper1_v2`, or in the report where noted.
+
+1. Section 1, "What the measurement needs": 196 to about 110 words. The figures of merit, the position and time
+   remarks and the energy asymmetry are said in Section 1.1.
+2. Section 1.1: the point-source and extended-source paragraphs, 348 to about 220 words. Every number that a later
+   section uses is kept (0.25, 1.1, 1.7, 1.3, 2.2, 3.8, 2.4 degrees; 7 mm). Dropped: 0.13 MeV of mass, the 5 and 11 mm
+   crossover sizes at 16 and 4 MeV, the examples of extended sources. The closing pointer paragraph was removed.
+3. Section 1.2: the list of results was reduced to what Table 1 does not say.
+4. Section 2.1, design choice (3): 232 to about 95 words. The full text is Section 2.2 of the report.
+5. Section 2.4, production: two paragraphs stay. The full text and the production table are Sections 2.5 and 2.7 of
+   the report.
+6. Section 3.1: the paragraph on how the pointing resolution varies moved to the position resolution (4.2).
+
+The body is still 36 pages, against the 31 of the proposal. The 13 pages in front of the first result hold 4 figures
+and 4 tables, which take about 5 of them. A further gain needs a decision on content, for example a smaller Figure 2,
+a shorter Section 1.1, or moving Section 2.3 (material) behind the results.
 
 ## Open
 
