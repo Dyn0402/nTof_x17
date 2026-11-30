@@ -69,3 +69,23 @@ the test campaign measures the ratio of `all` to `ref` per chamber, and that rat
   `osc` is adopted, upload the other eight, check that the L1 pins are the L1 values, and pass `--osc-bundles`.
 - The stage-3 chain for pass 2 (CAMPAIGN section 8, "After the reconstruction") is not scripted as one command yet. It
   is needed only once the reconstruction has finished.
+
+## The injection tests of 2026-11-30 (code = HEAD, reco identical to `77fb1d31`)
+
+We ran `inject.py` on run_145 stat090_0000, chambers A and C, again with the production floor, with the 30 mm local
+floor (`_p4floor30`, full run: donors, control hosts and pair hosts) and with the t0 prior on split children
+(`_p4t0prior`, pair hosts). The summaries are `ana_prod_rerun.txt`, `ana_p4floor30.txt` and `ana_p4t0prior.txt` in
+`$WORK_DATA/ntof_pass1/ana/t0_study/inject/`.
+
+- **floor30, single tracks.** The single-track table (acceptance, extra tracks, t0, tc, tan, for every shift) is
+  identical to the production floor on A and C, to the last digit. This is expected. In an empty host the strongest
+  strip of the plane belongs to the injected track itself, so the local and the plane-wide floor are the same. None of
+  the 300 control hosts makes a gated track with either floor. Therefore this test cannot see the fakes that a local
+  floor might add near a bright track in a busy event. The data comparison of the campaign (the wall fraction of
+  the tracks only floor30 finds, CAMPAIGN section 7) is the only judge of those fakes.
+- **floor30, pairs.** Both tracks of a pair more than 50 mm apart are found 87 ± 3 % (A) and 84 ± 3 % (C) of the time
+  at |k| <= 1, against 76 ± 3 % and 71 ± 3 % with the production floor. This reproduces the 11-23 result.
+- **t0prior, pairs.** The t0 prior changes neither how often both tracks are found (A 0.757 against 0.762, C 0.700
+  against 0.705 at |k| <= 1) nor the opening angle (the median and the 68 % change agree with production to about
+  0.03° at every shift). So the prior does no harm to pairs, and its only test is the railing of split children in
+  the data.
