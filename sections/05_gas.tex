@@ -57,69 +57,25 @@ geometric gap. D's HV-scan rows lean the same way (+0.25\,mm on D's gap, each ro
 fitted on X channels 256--511 (798.6\,ns), which gives D 29.4\,mm and water 0.44\,\%.}
 
 The product of the velocity and the duration therefore gives gaps from 28.4\,mm (chamber~A) to 31.4\,mm
-(chamber~B). Their mean is
-29.6\,mm, and they scatter by 1.1\,mm rms around the design value of 30\,mm. The design value is set by the aluminum
-frame that acts as the spacer, while the cathode foil is mounted on a drift window that is assembled by hand. We
-therefore attribute the spread between chambers to the construction of the drift windows. We have no direct
-measurement of the position of the cathode in any chamber.
-
-\todo[]{Start update here}
-
-The gap is not the same everywhere on chamber~A. To measure how it varies, we divide the interior of the chamber (at
-least 30\,mm from the edge of the active area) into cells of about 100\,mm and measure the gap in each cell. We use the
-two long runs at the operating point, Run~1 and Run~2, and analyze them separately. In each cell we make three
-independent measurements. The first is the geometric gap $L/\tan\theta$ with the X strips, as above. The second is the
-same geometric measurement with the Y strips, which are read by other electronics. The third is the product of the
-angle-scale velocity and the duration of the drift column, both measured in the cell. For each of the three
-measurements, Run~1 and Run~2 agree within their uncertainties. The three measurements also agree with each other.
-Across the cells, their values are correlated with coefficients between 0.8 and 0.95.
-
-All three measurements show the same pattern. The gap increases along $x$ by 0.4 to 0.8\,mm per 100\,mm. This
-corresponds to a tilt of the cathode relative to the mesh of about 0.2 to 0.5\textdegree. Along $y$, the gap is
-largest near the center and shorter toward both ends, by about 0.5\,mm at 100\,mm from the center. Over the interior
-the gap therefore ranges from about 27 to about 29\,mm, and the cell values scatter by 0.5 to 0.7\,mm around the mean
-of 28.2\,mm. The product of the velocity and the duration shows the same pattern as the geometric gap, but with about
-0.7 of its amplitude. The size of the variation is therefore known to about 30\,\%.
-
-This variation is a change of the gap, and not a change of the gas. At a fixed drift voltage, a shorter gap means a
-higher drift field. Since the drift velocity increases with the field, a shorter gap shortens the drift time by more
-than the change of the gap itself. Magboltz predicts $\mathrm{d}\ln\vd/\mathrm{d}\ln T=-0.41$ for a change of the gap,
-while a change of the gas composition would give $-1$. We measure this ratio on the part of the variation that is
-finer than a smooth surface, and we take the velocity from one run and the drift time from the other run, so that the
-noise of a cell does not enter. The result is $-0.41\pm0.08$. The smooth part of the variation gives $-0.45\pm0.03$
-with the velocity of the Y strips. With the velocity of the X strips it gives $-0.74\pm0.02$, which is neither value.
-The velocity of the X strips therefore varies across the chamber by more than the gap can explain, and we have not
-identified the reason.
-
-The drift time alone gives a map of the gap, without the reference tracks, since the drift time of a track changes
-with the local gap. With this map we find that the pattern above belongs to one mounting of the chamber and not to the
-chamber itself. We have data from two mountings of chamber~A in the test stand, on 25~June and on 27 and
-28~June. Run~1 and Run~2 were taken in the second one. The two mountings give two different maps of the gap
-(\cref{app:gapmap}, \cref{fig:gapmount}). Within one mounting the map does not change with time, with the mesh voltage
-or with the drift voltage between 700 and 1100\,V. The dish of the readout board, in contrast, is the same in the two
-mountings. The cathode is a foil of 50\,\textmu m on a removable drift window. Either the foil took a different shape
-when the chamber was moved, or a different drift window was mounted: the windows could be exchanged between chambers
-between runs, and we have no record of which window was on which chamber. The mean gap, however, does not change. On 25~June the drift velocity is
-22\,\textmu m/ns, against 37\,\textmu m/ns in Run~1 and Run~2, and the product of the velocity and the drift time
-still gives 28.2\,mm.
-
-\Cref{app:gapmap} describes these measurements. It shows that the drift lines are tilted and bent by the shapes of
-the mesh and of the cathode, as measured directly from the signals, and that the tilt can be predicted from the dish
-of the board and the map of the gap. A map of the drift direction made for one mounting improves the angle resolution
-of chamber~A in that mounting by 25\,\%.
-\askDylan{Updated 2026-11-24 after the audit (\texttt{rerun/paper1\_gap/audit/report.html}). Removed: ``the shape
-along $y$ is the one expected for a flat cathode above the dish, 0.5 to 0.8 of its depth'' (it holds only in the third
-mounting; the 25~June mounting has the opposite curvature). Changed: the gap-or-gas ratio ($-0.50\pm0.02$ averaged
-two views that disagree). New: the paragraph on the mountings. Still open from before: move a gap figure here
-(now \cref{fig:gapmount}, the two maps)? 2026-11-24 later: 22~June dropped entirely (its drift time is cut by the depth bins of the fit; \texttt{audit/results/q\_RESULT.md}), mean gap now shown equal in both mountings. Chamber~E: 30.48\,mm in the configuration, 28.6\,mm geometric, 27.9\,mm
-used for the SPS gas fit (\cref{app:beam}).}
-\askDylan{2026-11-30, a proposal I have not made, since this is your marked region. You want the main text kept
-short. The four paragraphs above on the gap across the surface (cells, the three measurements, the gap-or-gas ratio and
-the X-strip velocity, the two mountings) could move to \cref{app:gapmap}. The main text would then keep three
-sentences: the gap of chamber~A varies by about $\pm1$\,mm over the interior, the pattern belongs to the mounting and
-not to the chamber, and a map of the drift direction for one mounting improves the angle resolution by 25\,\%. Say
-if you want this done.}
-\todo[]{End update here}
+(chamber~B). Their mean is 29.6\,mm, and they scatter by 1.1\,mm rms around the design value of 30\,mm. The design
+value is set by the aluminum frame that acts as the spacer, while the cathode foil is mounted on a drift window that is
+assembled by hand. We therefore attribute the spread between chambers to the construction of the drift windows. The
+gap also varies across the surface of a chamber. On chamber~A we measured it in cells of about 100\,mm over the
+interior, both with the geometric method and with the product of the velocity and the drift time
+(\cref{app:gapsurface}). In the mounting of Run~1 and Run~2, the gap increases along $+x$ by 0.4 to 0.8\,mm per
+100\,mm. Along $y$ it is longest near the center and about 0.5\,mm shorter at 100\,mm from the center. Over the
+interior the gap therefore ranges from about 27 to about 29\,mm. This pattern belongs to the mounting and not to the
+chamber. In an earlier mounting of chamber~A the shape of the gap is different, while its mean is the same, 28.2\,mm.
+The readout board keeps its shape between the two mountings, so we attribute the change to the cathode foil on its
+removable drift window. A map of the drift direction made for one mounting improves the angle resolution of chamber~A
+in that mounting by 25\,\% (\cref{app:gapmap}). We have no direct measurement of the position of the cathode in any
+chamber.
+\askDylan{2026-11-30, as you asked: the end of \cref{sec:gap} is now this one paragraph. The cell study (three
+measurements per cell, their agreement, the pattern, and the gap-or-gas ratio with the unexplained X-strip velocity)
+moved to the new first subsection of \cref{app:gapmap}, \cref{app:gapsurface}. The paragraph on the two mountings was
+already in \cref{app:gapmap} and was dropped here. Your Start/End update markers are removed. Kept from the old
+notes: chamber~E has 30.48\,mm in the configuration, 28.6\,mm geometric, and 27.9\,mm was used for the SPS gas fit
+(\cref{app:beam}).}
 
 \begin{figure}[tbp]
   \centering
