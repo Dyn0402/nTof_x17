@@ -52,6 +52,14 @@
 \author{\tbw{author list -- undecided (C4)}}
 \date{Outline draft, \today}
 
+% Float placement: let tall figures sit at the top of the page that refers to them instead of
+% waiting for a float page (2026-11-30, figures were landing one page after their text).
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 \begin{document}
 \maketitle
 

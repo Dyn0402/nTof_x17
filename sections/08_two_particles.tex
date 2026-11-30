@@ -21,6 +21,20 @@ the other chambers. Track by track, the ratio $q_X/q_Y$ of chamber~A scatters by
 Chamber~D has the same core, but a quarter of its tracks lie in a tail, which is caused by the poorly mounted readout card
 of its X view.
 
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{two_particle_ab}
+  \caption{Two particles in chamber~A, with one real event per configuration (Run~1). Both views are shown as strip
+  position against drift time, with the amplitude normalized to the full scale of the ADC. Solid black: the reference
+  track. Dashed: the fitted tracks, magenta for the first track and brown for the second. Dotted: a fitted candidate
+  that was not kept. Gray lines: mesh and cathode. Each title gives the fraction of such events in which the muon is
+  reconstructed within 5\,mm of the reference. (a) The two particles are separate in both views. Both are fitted, and
+  the muon is found as often as when it is alone. (b) Two columns 63\,mm apart in X are merged into one broad column
+  in Y, and the joint fit splits the Y column in two. The track within 5\,mm of the reference counts as the muon. In
+  this event, however, it is paired with the X segment of the other particle, and its angle differs from that of the
+  reference.}
+  \label{fig:twoparticle}
+\end{figure}
 \subsection{Finding the muon when it is not alone}\label{sec:twoeff}
 In 3.2\,\% of the events (931 of 29\,398), a second particle crosses chamber~A together with the muon. We identify
 these events by a second segment that appears in both views with matching charge. They occur in three configurations
@@ -44,20 +58,6 @@ the gallery of \cref{app:effdef}. The counts 146, 195, 232 and 176 for ``merged 
 classifiers and two versions of the reconstruction; only 176 (final reconstruction, full area) and the 195-event validation set
 are used here.}
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{two_particle_ab}
-  \caption{Two particles in chamber~A, with one real event per configuration (Run~1). Both views are shown as strip
-  position against drift time, with the amplitude normalized to the full scale of the ADC. Solid black: the reference
-  track. Dashed: the fitted tracks, magenta for the first track and brown for the second. Dotted: a fitted candidate
-  that was not kept. Gray lines: mesh and cathode. Each title gives the fraction of such events in which the muon is
-  reconstructed within 5\,mm of the reference. (a) The two particles are separate in both views. Both are fitted, and
-  the muon is found as often as when it is alone. (b) Two columns 63\,mm apart in X are merged into one broad column
-  in Y, and the joint fit splits the Y column in two. The track within 5\,mm of the reference counts as the muon. In
-  this event, however, it is paired with the X segment of the other particle, and its angle differs from that of the
-  reference.}
-  \label{fig:twoparticle}
-\end{figure}
 
 \subsection{Pairing the views}\label{sec:pairing}
 To test the pairing we use 567 two-particle events in which the reference track identifies one of the two particles
@@ -66,6 +66,18 @@ pairing and of the swapped pairing in these events. The correct pairing lies on 
 swapped pairing is spread over a factor of several. If we choose the pairing whose charge ratios are closer to the
 single-track value, the choice is correct in 95.6\,\% of the events.
 
+\begin{figure}[tbp]
+  \centering
+  \figorbox{pairing}{charge balance, true and swapped pairings, pairing fraction against charge ratio, arrival-time difference}
+  \caption{Pairing the X and Y views when two particles cross chamber~A. (a) The X/Y charge balance $\ln(q_X/q_Y)$
+  of 24\,510 single tracks (Runs 1 and 2); inset: median and core spread per chamber (long runs, unsaturated tracks).
+  (b) $\ln(q_X/q_Y)$ of the true (reference-tagged) and the swapped pairings in 567 two-particle events; gray, the
+  single-track $\pm1\sigma$ band. (c) Fraction of events paired correctly against the ratio of the charges of the two
+  particles, using the charge balance alone (open) and the charge balance with the arrival-time difference (filled);
+  68\,\% binomial intervals, the number of events per bin below the points. (d) Difference between the views of the
+  median charge-arrival time for the true and the swapped pairings; gray, the single-track band.}
+  \label{fig:pairing}
+\end{figure}
 The drift time provides a second criterion. The charge of one particle arrives at the same times in both views, while
 the charge of two particles at different depths does not. The median arrival times of a correct pair agree to 48\,ns,
 and those of a swapped pair to 176\,ns (\crefp{fig:pairing}{d}). Using the charge and the time together, the pairing
@@ -82,18 +94,6 @@ sample (all runs of each chamber, first-version tables with the pairing selectio
 This result demonstrates the feasibility of measuring pairs in one chamber: with a single plane of pads read in two
 views, a chamber can separate and pair two tracks without a third coordinate.
 
-\begin{figure}[tbp]
-  \centering
-  \figorbox{pairing}{charge balance, true and swapped pairings, pairing fraction against charge ratio, arrival-time difference}
-  \caption{Pairing the X and Y views when two particles cross chamber~A. (a) The X/Y charge balance $\ln(q_X/q_Y)$
-  of 24\,510 single tracks (Runs 1 and 2); inset: median and core spread per chamber (long runs, unsaturated tracks).
-  (b) $\ln(q_X/q_Y)$ of the true (reference-tagged) and the swapped pairings in 567 two-particle events; gray, the
-  single-track $\pm1\sigma$ band. (c) Fraction of events paired correctly against the ratio of the charges of the two
-  particles, using the charge balance alone (open) and the charge balance with the arrival-time difference (filled);
-  68\,\% binomial intervals, the number of events per bin below the points. (d) Difference between the views of the
-  median charge-arrival time for the true and the swapped pairings; gray, the single-track band.}
-  \label{fig:pairing}
-\end{figure}
 
 \subsection{How close two tracks can be}\label{sec:separation}
 Real two-particle events cannot tell us how close two tracks can be before they are no longer resolved. The second
@@ -104,6 +104,18 @@ Both muons were reconstructed when alone, so the result is relative to the singl
 overlay with an empty partner event returns the single-track result (200 of 200 found, with the single-track
 resolution).
 
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{two_track_separation}
+  \caption{Two tracks in chamber~A, from overlays of two real single-muon events (300 per bin). (a) Probability that
+  both muons are reconstructed with their views paired correctly (filled), or found in both views without the
+  requirement on pairing (open), against the separation of the two tracks at mid-gap in the view where they are
+  closer; binomial 68\,\% intervals; dotted, the same for a muon overlaid with an empty event. (b) Resolution of the
+  opening angle of the pair ($s_{68}$) in space and in each projection, for pairs with both muons reconstructed.
+  (c) Error on the reconstructed separation: $s_{68}$ (filled) and median (open). Angles with the map of the drift
+  direction (\cref{sec:angle}). The horizontal axis is not linear.}
+  \label{fig:separation}
+\end{figure}
 \Crefp{fig:separation}{a} shows the probability that both muons are reconstructed, as a function of the separation of
 the two tracks in the view where they are closer. Here, both muons count as reconstructed if each is found within
 5\,mm of its own reference and has its two views paired correctly. Above 18\,mm this probability is 94 to 96\,\%.
@@ -132,15 +144,3 @@ there; with the old definition the numbers are 14/57/63/65/74\,\% in the five lo
 explained in the text; it is where two columns stop touching. 2026-11-25: angles rescored with the map (no refit: the map
 changes only the conversion of the fitted slope to an angle; \texttt{TT\_ANGLES} in the script). Opening angle in space
 was 1.2--1.5\textdegree{} with the bow block; efficiencies and positions are unchanged.}
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{two_track_separation}
-  \caption{Two tracks in chamber~A, from overlays of two real single-muon events (300 per bin). (a) Probability that
-  both muons are reconstructed with their views paired correctly (filled), or found in both views without the
-  requirement on pairing (open), against the separation of the two tracks at mid-gap in the view where they are
-  closer; binomial 68\,\% intervals; dotted, the same for a muon overlaid with an empty event. (b) Resolution of the
-  opening angle of the pair ($s_{68}$) in space and in each projection, for pairs with both muons reconstructed.
-  (c) Error on the reconstructed separation: $s_{68}$ (filled) and median (open). Angles with the map of the drift
-  direction (\cref{sec:angle}). The horizontal axis is not linear.}
-  \label{fig:separation}
-\end{figure}

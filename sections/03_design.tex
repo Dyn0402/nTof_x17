@@ -37,6 +37,40 @@ footprint of the avalanche already cause. It therefore adds to the bias of per-s
 the waveforms are fitted with a forward model that includes the charge spreading (\cref{sec:reco}), this costs little.
 The view read along the resistive strips is not systematically worse than the other (\cref{sec:tracking}).
 
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{chamber_stack_a}\hfill\includegraphics{readout_layout_b}\\[6pt]
+  \includegraphics[width=\linewidth]{readout_stack_3d}
+  \caption{A chamber. (a) Cross-section through the center of the active area, $z$ to scale and $x$ cut off on the right
+  (the chamber is 440\,mm wide): window, gas gap, drift cathode, the drift gap with an inclined muon whose ionization
+  electrons drift to the mesh, the readout board, Rohacell, back foil and the aluminum plate. (b) The readout board
+  from above, from the production Gerber files: $512\times512$ pads, the Y strips running along $y$ to two connectors on
+  the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge; the resistive strips run along $y$ (faint
+  lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
+  from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 2.2 times against $x$ and $y$:
+  mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, kapton, pads, and the Y and X strips. Each layer
+  above the pads starts one pad row further back, and the FR4 between the copper layers is not drawn. Every pad has one
+  plated via, drilled from the pad layer to L7, with a copper land on each layer it crosses; a land joins a strip, by a
+  short stub, only on that strip's own layer. Pads alternate between the two views in a checkerboard, so every strip
+  collects every second pad along its length; pad, via and joined land take the color of their strip, and the lands
+  without a stub are drawn light. L4, L5 and L6 are the copper layers of the board that carry the pads, the Y strips
+  and the X strips; under the active area L7 carries only the lands at the foot of the vias. The weave of the mesh and
+  the position of the resistive strips against the pads are schematic. Layers and thicknesses: \cref{fig:stack}.}
+  \label{fig:chamber}
+\end{figure}
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{material_stack}
+  \caption{The layers of a chamber at the center of the active area, from the target (top) to the back of the chamber
+  (bottom). (a) The thickness of each layer. (b) Its thickness in radiation lengths; for a patterned layer (mesh,
+  resistive strips, pads, strips and via lands) this is averaged over the pattern. (c) The rms multiple-scattering
+  angle per projection that the layer alone causes for electrons of 4, 8 and 16\,MeV kinetic energy (Highland formula),
+  with the 1\textdegree{} angular resolution of chamber~A (dotted). The shaded row is the drift gas, the part of the
+  chamber where the track is measured. The two rows at the bottom sum the layers in front of the drift gas, and add
+  the drift gas to them. Colors follow the material, as in \cref{fig:chamber}. $^\dagger$: thickness assumed. The
+  numbers are in \cref{tab:material}.}
+  \label{fig:stack}
+\end{figure}
 \textbf{(3) Resistive strips rather than a uniform resistive layer.} A uniform resistive layer was the first choice,
 since it treats $x$ and $y$ the same. However, the resistance between the HV contact and the part of the layer under
 the mesh must be large, at least about 1\,M$\Omega$, or current flows from the HV contact to the mesh. With a uniform
@@ -113,27 +147,6 @@ $359.9\pm1.8$\,mm.
 chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm in the beam). Strip coordinates run from 0 to
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics{chamber_stack_a}\hfill\includegraphics{readout_layout_b}\\[6pt]
-  \includegraphics[width=\linewidth]{readout_stack_3d}
-  \caption{A chamber. (a) Cross-section through the center of the active area, $z$ to scale and $x$ cut off on the right
-  (the chamber is 440\,mm wide): window, gas gap, drift cathode, the drift gap with an inclined muon whose ionization
-  electrons drift to the mesh, the readout board, Rohacell, back foil and the aluminum plate. (b) The readout board
-  from above, from the production Gerber files: $512\times512$ pads, the Y strips running along $y$ to two connectors on
-  the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge; the resistive strips run along $y$ (faint
-  lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
-  from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 2.2 times against $x$ and $y$:
-  mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, kapton, pads, and the Y and X strips. Each layer
-  above the pads starts one pad row further back, and the FR4 between the copper layers is not drawn. Every pad has one
-  plated via, drilled from the pad layer to L7, with a copper land on each layer it crosses; a land joins a strip, by a
-  short stub, only on that strip's own layer. Pads alternate between the two views in a checkerboard, so every strip
-  collects every second pad along its length; pad, via and joined land take the color of their strip, and the lands
-  without a stub are drawn light. L4, L5 and L6 are the copper layers of the board that carry the pads, the Y strips
-  and the X strips; under the active area L7 carries only the lands at the foot of the vias. The weave of the mesh and
-  the position of the resistive strips against the pads are schematic. Layers and thicknesses: \cref{fig:stack}.}
-  \label{fig:chamber}
-\end{figure}
 \askDylan{Fig.~3(a) still draws the board as the 1.70\,mm of the CAD, and (b) draws the resistive strips on the
 0.8\,mm pitch we assumed. I will redraw both once Stephan and Bertrand confirm the board thickness and the strip pitch.}
 
@@ -153,19 +166,6 @@ chamber itself, limits the angle measurement (\cref{sec:requirement}). Third, th
 the chamber, mostly because of its copper. However, the board lies behind the drift gas, where the track has already
 been measured, so it matters only through particles that scatter back into the drift gas.
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{material_stack}
-  \caption{The layers of a chamber at the center of the active area, from the target (top) to the back of the chamber
-  (bottom). (a) The thickness of each layer. (b) Its thickness in radiation lengths; for a patterned layer (mesh,
-  resistive strips, pads, strips and via lands) this is averaged over the pattern. (c) The rms multiple-scattering
-  angle per projection that the layer alone causes for electrons of 4, 8 and 16\,MeV kinetic energy (Highland formula),
-  with the 1\textdegree{} angular resolution of chamber~A (dotted). The shaded row is the drift gas, the part of the
-  chamber where the track is measured. The two rows at the bottom sum the layers in front of the drift gas, and add
-  the drift gas to them. Colors follow the material, as in \cref{fig:chamber}. $^\dagger$: thickness assumed. The
-  numbers are in \cref{tab:material}.}
-  \label{fig:stack}
-\end{figure}
 
 \subsection{Production and quality control}\label{sec:production}
 The CERN MPT workshop produced eight readout boards, which were delivered in November 2025. At Saclay each board then
