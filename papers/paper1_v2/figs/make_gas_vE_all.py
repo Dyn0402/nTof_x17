@@ -110,7 +110,12 @@ h, l = ax.get_legend_handles_labels()
 order = [3, 2, 0, 1]
 # 2026-11-30 (Dylan, feedback note: huge gap between (a) and (b)): the legend was counted by the constrained layout and
 # pushed (b) away. It is now left out of the layout, with shorter labels so that it stays inside (a).
-_lg = ax.legend([h[i] for i in order], [l[i] for i in order], loc='lower left', bbox_to_anchor=(0.45, 0.0), borderaxespad=0.3)
+# 2026-11-30 (Dylan): a white box with rounded corners behind the legend, fitted tightly to it (small borderpad).
+_lg = ax.legend([h[i] for i in order], [l[i] for i in order], loc='lower left', bbox_to_anchor=(0.45, 0.0), borderaxespad=0.3,
+                frameon=True, fancybox=True, framealpha=1.0, facecolor='white', edgecolor='0.75', borderpad=0.3)
+_lg.get_frame().set_linewidth(0.5)
+_lg.get_frame().set_boxstyle('round', pad=0.0, rounding_size=0.3)
+_lg.set_zorder(10)
 _lg.set_in_layout(False)
 mz = lambda x: np.array([GI.v_of(w0, e) for e in x])
 ar.axhline(1.0, color=ps.MODEL, lw=1.0)
