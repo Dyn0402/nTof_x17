@@ -84,3 +84,29 @@ tell us where in the chamber this depth comes from.
 \askDylan{\Crefp{fig:timing_all}{a} is drawn from all clean triggers, not reference-matched tracks, so below 465\,V it lies above
 \crefp{fig:gainscan}{d} (the 109 against 83\,ns disagreement of the audit). It should be remade on matched tracks or lose panel (a).
 Its caption also had ``the trigger term is 42\,ns (chamber~E)'', which nothing in the text explained; dropped.}
+
+\subsection{The duration of the drift column near the end of the record}\label{app:recordend}
+This subsection gives the checks behind the gaps of \cref{sec:gap}: the effect of the end of the recorded waveform on
+the fitted duration of the drift column, and the effect of attachment.
+
+The drift time is measured only if the end of the drift column lies inside the recorded waveform. Chamber~E has the
+shortest record after the column: in its long run of 24~June, the stack of tracks ends 120\,ns after the last charge
+reaches the strips, while the response of the electronics lasts about 500\,ns. We checked what such a short record
+does to the fitted duration in two ways. First, we fitted simulated stacks made with the model of the fit itself and
+cut at the same place. The fit returns the true duration within 5\,ns, as long as the record ends after the column.
+Second, we cut the measured stacks of the other chambers, which have 400 to 800\,ns of record after the column, at
+120\,ns, and fitted them again. For chambers A and B and the long run of chamber~D, the duration changes by 1 to
+7\,ns, which is less than 1\,\%. For the runs of chambers C and D on 26~June it changes by 8 to 116\,ns, which is the
+effect of attachment described below. The short record of chamber~E therefore changes its gap by less than 0.2\,mm,
+provided that chamber~E has no attachment, which we check below. A record that ends before the column does bias the
+duration, and this is why the point at 177\,V/cm is only a lower limit. 
+
+A second effect makes a short record matter more. If electrons are lost to attachment during the drift, the charge of the column falls with the drift time,
+and the fit of a uniform column returns a duration that is too short. A short record makes this bias larger, since
+less of the falling edge is seen. We fitted every stack again with an exponential loss of charge along the column.
+The chambers A, B and E show no loss (the attachment time is above 9\,\textmu s), and the fitted durations change by
+less than 3\,ns. The stacks of chamber~C on 26~June prefer an attachment time of about 2\,\textmu s, at 1.5 to 2.4
+standard deviations in each run. With this loss, their durations would be about 2\,\% longer on average, and the gap
+of chamber~C would be 0.7\,mm larger. We have no independent measurement of the attachment in chamber~C.
+For this reason \cref{sec:gap} quotes the gap of the uniform column, 29.4\,mm, and adds the possible 0.7\,mm to its
+upper uncertainty, which becomes 0.8\,mm.
