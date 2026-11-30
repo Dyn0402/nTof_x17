@@ -4,6 +4,13 @@ Report: [`report.html`](report.html) (built by `make_report.py`; PNGs are git-ig
 `/eos/experiment/ntof/data/x17/cosmic_bench/x17rerun/paper1_gap/report/`). Paper candidate figure: `figures/gap_profiles.pdf`.
 Numbers: `results/compare.json`.
 
+## The X-strip velocity, 2026-11-30
+
+The open item "the velocity of the X strips varies more than the gap explains" (d ln v / d ln T = −0.74 on the smooth
+part) is mostly an effect of the readout: the charge sharing of the X strips changes across the board, and the forward
+model uses one sharing shape. Study, report and numbers: [`sharing/`](sharing/README.md) (`sharing/report.html`). With the
+sharing term removed the X ratio is −0.58 ± 0.02 in the audit's estimator (Y strips −0.45 ± 0.03).
+
 ## Audit, 2026-11-24 (read this before using any number below)
 
 An independent audit of this analysis is in [`audit/AUDIT_2026-11-24.md`](audit/AUDIT_2026-11-24.md) (`audit/report.html`).
