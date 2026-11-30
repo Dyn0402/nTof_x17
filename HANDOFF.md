@@ -189,9 +189,9 @@ and the others.
 **Key files & commands:**
 - `papers/overleaf.sh`, `papers/overleaf_remotes.txt`, `papers/README.md` § Paper I v2 — the sync and its rules
 
-## Paper I v2 prose in Dylan's writing style — updated 2026-11-21 (dylan-MS-7C84)
+## Paper I v2 prose in Dylan's writing style — updated 2026-11-30 (dylan-MS-7C84)
 
-**Resume:** Sec. 4 reviewed with Dylan and closed (11-21), he likes the style; next: review the next section he names the same way.
+**Resume:** Sec. 4 (11-21) and Sec. 5 (11-30) reviewed with Dylan and marked ready; next: review the next section he names (Sec. 6) the same way.
 
 **Goal:** Dylan finds Claude's paper prose too complicated. Learn his simpler, pedagogical style and write the papers in it.
 
@@ -212,6 +212,15 @@ and the others.
 - **Sec. 4 reviewed with Dylan 2026-11-21** (`04_setups.tex`; 4.3 and 4.4 now `ready`). "Forward model" is defined in 4.3
   and used in 3.1, 6.1, 9.1 and the 9.3 title. Chamber E: "broken resistive strips" everywhere (E.1 title too). Chamber D:
   "poorly mounted readout card". Beam: 150 GeV/c muons (Dylan). Feedback note headings regenerated.
+- **Sec. 5 reviewed with Dylan 2026-11-30** (`05_gas.tex`, now `ready`; two rounds after his proofread, he wanted it concise).
+  Subsections retitled (5.1 "Two measurements of the drift velocity and the drift gap", 5.2 "Drift velocity as a function of
+  drift field", 5.4 "Charge lost to oxygen along the drift"; he keeps "The gas dries over hours"). Numbers checked against
+  the data: chamber A velocity 35.8 -> 36.4 um/ns = +1.8 % from Run 1 to Run 2 (`rerun/paper1_timeseries/results/timeseries.json`;
+  36.6 is the last bin of Run 2), made consistent in 5.3 and `A3_gain_timing.tex`; dry gas 38 % above the measured 25.2 at
+  248 V/cm; O2 226 ppm = CF4, 403 ppm = CO2. Fig. `gas_vE_all`: the legend was pushing (a) and (b) apart, now out of the layout.
+  Dylan removed the per-chamber equivalent-water paragraph and the askStephan box on the window aluminization himself
+  (the question lives on in `docs/WATER_INGRESS.md`; the 5.3 "permeation through the Mylar window" sentence depends on it).
+  The Overleaf project is `paper1` now: `overleaf.sh status|pull|push paper1` (no `paper1_v2`, no `--now`).
 - **FOLLOW-UP (Dylan asked for this note):** when Section 3 (design and production) is written, re-read Section 4. The
   chambers A-E are introduced by two sentences at the top of Section 3; check that 4.2 and 4.5 still make sense and do
   not repeat the introduction, and move those sentences into the production subsection if that reads better.
