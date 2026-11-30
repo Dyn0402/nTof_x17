@@ -7,7 +7,7 @@ the SPS gas history moved to \cref{app:beam}.}
 agree; one physics model with one free number, the water content, describes all of it; and the same analysis sees
 oxygen where there is some.}
 
-A TPC measures the depth at which charge was deposited in its active volume from the time the charge takes to drift to the mesh, and the drift velocity $\vd$ converts one into the other. The angle of a track is reconstructed as $\tan\theta=w/\vd$, where
+A TPC measures the depth at which charge was deposited in its active volume from the time the charge takes to drift to the mesh. The drift velocity $\vd$ converts this time into a depth. The angle of a track is reconstructed as $\tan\theta=w/\vd$, where
 $w$ is the transverse drift rate of \cref{sec:reco}: the distance the arriving charge moves across the strips per unit
 of drift time. All of the tracking results of \cref{sec:tracking} therefore depend on $\vd$. The drift velocity depends
 strongly on the gas composition. The cosmic bench was supplied with Ar/iC$_4$H$_{10}$ 95/5\,\%, but the contamination of
@@ -15,7 +15,7 @@ the gas inside the chambers was not measured directly.
 For this reason, we measure the drift velocity from the data themselves. We do this with two independent methods, and
 comparing the two also gives a measurement of the drift gap.
 
-\subsection{Two velocities and the gap}\label{sec:gap}
+\subsection{Two measurements of the drift velocity and the drift gap}\label{sec:gap}
 The first method for measuring the drift velocity uses only the timing of the signal. A track near normal incidence deposits charge uniformly across the drift gap. If the signals of all strips are summed, the resulting signal begins when the electrons produced next
 to the mesh arrive and ends when the electrons produced at the drift cathode arrive. We call this summed signal the
 \emph{drift column} (\crefp{fig:twov}{a}). Its duration is $T=g/\vd$, where $g$ is the drift gap. We define the
@@ -33,18 +33,19 @@ fitted angles agree with those of the reference tracks.
   \caption{Two measured drift velocities and the gap, chamber~A, drift-field scan of 27 June (color: drift field). (a) Signal
   summed over all strips for tracks near normal incidence, averaged over tracks (points), with the model of a uniform
   column (lines); triangles mark the fitted start and end of the column, whose difference is the drift time
-  $T=g/\vd$. (b) Fitted transverse rate $w$, less its offset $w_0$ (\cref{sec:bow}), against the slope of the reference
-  track with the tilt and scale of the map of the drift direction (\cref{sec:angle}; tracks inside the region of the
-  map), X filled and Y open; the slope of each line is the angle-scale velocity, which is independent of the gap. (c) The
+  $T=g/\vd$. (b) Fitted transverse rate $w$, less its offset $w_0$ (\cref{sec:bow}), as a function of the slope of the reference
+  track, for X (filled) and Y (open). The tilt and the scale of the map of the drift direction (\cref{app:gapmap}) are
+  applied to the reference slope, and only tracks inside the region of the map are used. The slope of each line is the
+  angle-scale velocity, which is independent of the gap. (c) The
   product $g=\vd\,T$ per field: mean of the four fields from 248 to 390\,V/cm, $28.4\pm0.3$\,mm (gray band), against the geometric
   gap $28.19\pm0.19$\,mm (hatched), obtained without any drift velocity from the extent in strips of inclined tracks.
   At 177\,V/cm the column is longer than the recorded waveform (in (a), the signal is still high where the data end),
   so this point is a lower limit (open circle, arrow). Diamond: Run~1 and Run~2 summed at the operating point
-  (355\,V/cm), whose column is measured in the same way but not shown in (a).}
+  (355\,V/cm).}
   \label{fig:twov}
 \end{figure}
 The gap itself can be measured from geometry, with no drift velocity involved. An inclined track crosses the gap over
-a length $L$ along the strips, so that $g=L/\tan\theta$. This gives $28.19\pm0.19$\,mm for chamber~A. The product of
+a length $L$ across the strips, so that $g=L/\tan\theta$. This gives $28.19\pm0.19$\,mm for chamber~A. The product of
 the angle-scale velocity and the duration of the drift column is a second, independent measurement of the same gap.
 Over four drift fields between 248 and 390\,V/cm, three from chamber~A's drift scan and the operating point, this
 product gives $28.4\pm0.3$\,mm ($\chi^2=3.2$ for 3 degrees of freedom; \crefp{fig:twov}{c}). At the operating point
@@ -81,7 +82,7 @@ Magboltz~\cite{Biagi1999} gives 40.9\,\textmu m/ns at 248\,V/cm and 37.7\,\textm
 measured timing velocity is 25.2\,\textmu m/ns, which is 38\,\% lower than the dry-gas value. The measured velocities are,
 however, well described by a Magboltz calculation in which the water content of the gas is the only free parameter. A fit to the
 timing velocity gives a water content of 0.96\,\% (68\,\% interval 0.94--0.98\,\%; $\chi^2=2.6$ for 3 degrees of
-freedom). The angle-scale velocities were not used in the fit. Above 100\,V/cm, they lie within $\pm2.4\,\%$ of
+freedom). The angle-scale velocities were not used in the fit. At the six fields above 100\,V/cm they lie within $\pm2.4\,\%$ of
 the fitted curve. The timing velocity at 177\,V/cm (17.7\,\textmu m/ns) is only an upper limit, because the drift column
 at this field is longer than the recorded waveform (\cref{sec:gap}). It is not used in the fit.
 
@@ -99,7 +100,7 @@ velocity rose by 1.8\,\% from Run~1 to Run~2, from 35.8 to 36.4\,\textmu m/ns (\
   \caption{The gas dries over the night of 26--27 June, chambers C and D. (a) Measured drift velocity (the angle-scale
   velocity, anchored to the timing velocity on the runs free of attachment), at 250 and 238\,V/cm respectively. (b)
   Water fraction inferred from (a) by inverting the Magboltz curve at each chamber's field; dashed, each chamber's
-  plateau the following afternoon. (c) Excess over the plateau, chamber~C divided by 2.17: one time shape.}
+  plateau the following afternoon. (c) Excess of water over the plateau, with chamber~C divided by 2.17. The two chambers follow the same shape in time.}
   \label{fig:drying}
 \end{figure}
 On this night chambers C and D were connected in series on one gas line, with chamber~D first. The gas that reached
@@ -113,20 +114,20 @@ tube between chambers D and C is short, so we expect the window to dominate.
 The changing water content has a practical consequence for a TPC of this kind. The water content is at the percent level and can change by
 a factor of two overnight. If the drift velocity were taken from the nominal gas mixture, or from an earlier run,
 every reconstructed angle would carry a scale error of tens of percent. For this reason the reconstruction takes
-$\vd$ from the data of each run. In effect, the measured drift velocity serves as the gas monitor of the bench.
+$\vd$ from the data of each run.
 
 
 \subsection{Charge lost to oxygen along the drift}\label{sec:attachment}
 Water in the gas slows the drift. Oxygen has a different effect: drifting electrons attach to it and are lost before
 they reach the mesh. This loss can be seen in the drift column. A track near normal incidence deposits the same charge
-at every depth, so the drift column (the summed signal as a function of time) shows how much of the charge from each
+at every depth, so the drift column shows how much of the charge from each
 depth survives the drift. On the bench, the drift column of chamber~A is flat until its end
 (\crefp{fig:attach_charge}{a}), which indicates that no charge is lost. In the beam, chamber~E ran with two other
 mixtures, Ar/CF$_4$/iC$_4$H$_{10}$ and Ar/CO$_2$/iC$_4$H$_{10}$, and in both of them its drift column falls with drift time. To
 describe this we use the same Magboltz model, now including drift, diffusion and attachment, on a grid of water and
 oxygen contents. The model fits the two drift columns with 226\,ppm of oxygen in the CF$_4$ mixture and 403\,ppm in the CO$_2$ mixture. With the same water content and
-no oxygen, the model column stays flat and does not describe the data (\crefp{fig:attach_charge}{b, c}). The method
-therefore finds oxygen in the runs where charge is lost and none in the run where it is not. The water and oxygen
+no oxygen, the model column stays flat and does not describe the data (\crefp{fig:attach_charge}{b, c}). The same model
+therefore describes the two falling columns with oxygen, and the flat column of the bench needs none. The water and oxygen
 contents during the beam test are shown as a function of time in \cref{app:beam}.
 
 \begin{figure}[tbp]
