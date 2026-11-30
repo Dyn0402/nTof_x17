@@ -1,0 +1,31 @@
+\section{Material of a chamber}\label{app:material}
+\sectionstate{partial}{v3 2026-11-30: the old Section 3.3 (``Material in front of the measurement'') with its figure, and the material table of the old Appendix A.}
+The chambers are meant as low-material trackers. For this reason the material that a lepton crosses before and while
+it is measured is part of the design. \Cref{fig:stack} shows each layer of the chamber three ways: its thickness, its
+thickness in radiation lengths ($x/X_0$), and the rms angle by which it alone deflects an electron of 4, 8 or 16\,MeV.
+For a patterned layer, such as the pads or the mesh, $x/X_0$ is averaged over the pattern.
+
+Three things stand out in \cref{fig:stack}. First, the 200\,mm of air between the target and the window and the
+copper of the drift cathode are the two largest contributions in front of the drift gas. Each one deflects an 8\,MeV
+electron by about 1.7\textdegree. Second, the window, the cathode Kapton and the gas in front of the cathode together
+add less than either of these. In total, the material in front of the drift gas is 0.17\,\% of a radiation length and
+deflects an 8\,MeV electron by 2.9\textdegree{} rms in each projection. This is larger than the 1\textdegree{}
+angular resolution of the chamber, so for leptons of a few MeV the scattering in front of the chamber, and not the
+chamber itself, limits the angle measurement (\cref{sec:requirement}). Third, the readout board is the heaviest part of
+the chamber, mostly because of its copper. However, the board lies behind the drift gas, where the track has already
+been measured, so it matters only through particles that scatter back into the drift gas. \Cref{tab:material} gives the numbers drawn in \cref{fig:stack}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{material_stack}
+  \caption{The layers of a chamber at the center of the active area, from the target (top) to the back of the chamber
+  (bottom). (a) The thickness of each layer. (b) Its thickness in radiation lengths; for a patterned layer (mesh,
+  resistive strips, pads, strips and via lands) this is averaged over the pattern. (c) The rms multiple-scattering
+  angle per projection that the layer alone causes for electrons of 4, 8 and 16\,MeV kinetic energy (Highland formula),
+  with the 1\textdegree{} angular resolution of chamber~A (dotted). The shaded row is the drift gas, the part of the
+  chamber where the track is measured. The two rows at the bottom sum the layers in front of the drift gas, and add
+  the drift gas to them. Colors follow the material, as in \cref{fig:chamber}. $^\dagger$: thickness assumed. The
+  numbers are in \cref{tab:material}.}
+  \label{fig:stack}
+\end{figure}
+\input{sections/material_table}

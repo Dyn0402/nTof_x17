@@ -169,3 +169,52 @@ edges of the five chambers, between $-115$ and $+78$\,ns, are the sum of the two
   \label{fig:edge}
 \end{figure}
 
+\subsection{The design choices of Paper~I in full}\label{app:designchoices}
+\sectionstate{partial}{TR 2026-12-01: the five design choices in the wording of \texttt{papers/paper1\_v4}; \texttt{papers/paper1\_v5} has a shorter version of four of them.}
+Five choices set these chambers apart from a standard bulk Micromegas~\cite{Giomataris2006bulk}.
+
+\textbf{(1) One readout plane of pads for an equal X/Y charge share.} A chamber has a single readout plane, so this
+plane must give both coordinates from the same avalanche. We call the two strip orientations of a chamber its
+\emph{views}. The X view reads the $x$ position from its strips, and the Y view reads the $y$ position from the strips
+perpendicular to them. Each view gives one coordinate and one angle, $\tan\theta_x$ or $\tan\theta_y$. The usual way to do this is to read two layers of copper
+strips, one for each view, through the insulator under a resistive layer. In that layout the two views see the charge
+differently, and the difference is large when the resistive layer is made of strips, since the copper strips
+perpendicular to the resistive strips collect charge from many more strips than those parallel to them. We chose
+instead a plane of square copper pads, each joined by its own via to an X strip or a Y strip in the layers below, as
+in the CAST Micromegas~\cite{Abbon2007CAST}. Both views then collect charge from the same pads, so they see the same
+charge. The pads alternate between the two views in a checkerboard (\cref*{I-fig:chamber}c\ofI{}). With this pattern no two
+pads that share an edge belong to the same strip, which makes the clusters as wide as possible, and the X and Y strips
+run straight along $x$ and $y$ to the edges of the board. The cost of this choice is one via per pad, which is
+262\,144 vias on each board, and two more copper layers. The CERN MPT workshop confirmed that such a board could be
+made. Details of the pattern are given in \cref{app:pattern}. We measure the charge seen by the two views in
+\cref*{I-sec:balance}\ofI{}, and we use its equality to pair the views in \cref*{I-sec:pairing}\ofI{}.
+
+\textbf{(2) A resistive Micromegas in TPC mode.} The resistive layer protects the chamber against discharges, which a
+pulsed, high-intensity facility makes likely. On the bench a discharge costs no measurable dead time
+(\cref{app:discharges}). The resistive layer also spreads the charge of each avalanche along the resistive strips. In a
+TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the
+footprint of the avalanche already cause. It therefore adds to the bias of per-strip hit times~\cite{paperIIb}. Once
+the waveforms are fitted with a forward model that includes the charge spreading (\cref*{I-sec:reco}\ofI{}), this costs little.
+The view read along the resistive strips is not systematically worse than the other (\cref*{I-sec:angle}\ofI{}).
+
+
+
+\textbf{(3) Resistive strips rather than a uniform resistive layer.} A uniform resistive layer was the first choice,
+since it treats $x$ and $y$ the same. However, the boards with a uniform layer drew current through local ``hot
+spots'', because the resistance between the HV contact and the part of the layer under the mesh was too small.
+Resistive strips solve this problem. Each strip is fed only at its two ends, and covering a length of the strip next
+to its HV contact adds resistance, as in the ATLAS NSW and CLAS12 Micromegas~\cite{Alexopoulos2011,Acker2020MVT}. Our
+strips are covered over about 20\,mm at each end (\cref{app:resistivechoice}).
+
+\textbf{(4) Strip direction and passivation.} The resistive strips run along $y$ and are covered at their two $y$ ends.
+We call the covered part of a strip \emph{passivated}. The passivated bands are 18.0 and 18.7\,mm wide on chamber~A
+(\cref*{I-fig:chamber}b\ofI{}), and they remove about 10\,\% of the active area. The orientation was chosen mainly for where
+that loss falls. It falls at the top and bottom of the chamber, and not on the sides that face the neighboring
+chambers at n\_TOF. In $x$ the first and last resistive strips carry no HV, so the strips need no passivation there and
+the chamber is active up to its $x$ sides. The price is a fringe of the drift field at these two sides (\cref*{I-sec:edge}\ofI{}). We also expected a better resolution across the resistive strips than along
+them, since the charge spreads along them.
+
+\textbf{(5) Readout channels.} Each chamber has 512 X and 512 Y strips. The design allowed these to be read through
+cards that multiplex two or four strips onto one channel, so that one DREAM front-end card of 512 channels could read a
+whole chamber. All the data in this paper were taken without multiplexing, with 1024 channels per chamber.
+\askDylan{Check: M1 (no multiplexing) cards on all five chambers on the bench and on chamber E at the SPS?}
