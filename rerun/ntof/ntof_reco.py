@@ -8,8 +8,11 @@ The fit is wft as locked by pass 1 (LM, pivot start, column guard, two-track, de
 seeding, windowing and checkpointing are ntof_tracking/wft_beam.py's (hits-seeded, busy plane > 150, up to 5
 candidates, isochronous veto), with min strips 3 (is2's measured choice, HANDOFF_TRACKING §9-10) passed explicitly.
 Every per-row number comes from the registry (rerun/ntof/ntof_registry.csv) and the bundle (rerun/ntof/ntof_bundle.py);
-the registry row, the bundle provenance and the code commit go into the sidecar under ``ntof_pass``.  Study switches
-go through WFT_DIAG only (wft.diag), which records them.
+the registry row, the bundle provenance and the code commit go into the sidecar under ``ntof_pass``.
+
+The switches adopted for a pass are its RECIPE (rerun/ntof/ntof_recipe.py; default pass2 since 2026-12-01, per
+chamber), applied here and recorded in the sidecar (``recipe``).  ``--recipe pass1`` reproduces pass 1.  Study
+switches go through WFT_DIAG only (wft.diag), which records them as overrides; an override of a recipe constant wins.
 """
 import argparse
 import csv
@@ -21,6 +24,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, REPO)
+sys.path.insert(0, HERE)
+
+import ntof_recipe as NR  # noqa: E402  (rerun/ntof/ntof_recipe.py: the switches of each pass, per chamber)
 
 REGISTRY = os.path.join(HERE, 'ntof_registry.csv')
 EOS_RUNS = '/eos/experiment/ntof/data/x17/july_beam/runs/'
@@ -60,11 +66,15 @@ def main():
     ap.add_argument('--hits-dir', default='combined_hits_root', help='hits generation dir name under the sub-run')
     ap.add_argument('--events', default=None, help='text file of event ids: fit only these (studies; seeding still '
                                                    'runs over every tag, so the seeded-but-not-listed count is kept)')
-    ap.add_argument('--ringing', choices=('none', 'deflect_hits'), default='none',
+    ap.add_argument('--recipe', choices=sorted(NR.RECIPES), default=NR.DEFAULT,
+                    help='the pass configuration of the chamber (rerun/ntof/ntof_recipe.py); pass1 = every switch off')
+    ap.add_argument('--ringing', choices=('recipe', 'none', 'deflect_hits'), default='recipe',
                     help='roadmap 4.10: deflect_hits = the gated A/C ringing correction of the waveforms '
-                         '(rerun/ntof/ringing/deflect.py) and the hits it no longer supports dropped')
-    ap.add_argument('--headon-rescue', action='store_true',
-                    help='roadmap 4.5: wft_beam.HEADON_RESCUE_BEAM (2-strip seeds and the whole-plane rescue window)')
+                         '(rerun/ntof/ringing/deflect.py) and the hits it no longer supports dropped. '
+                         'Default: the recipe\'s value for the chamber')
+    ap.add_argument('--headon-rescue', action=argparse.BooleanOptionalAction, default=None,
+                    help='roadmap 4.5: wft_beam.HEADON_RESCUE_BEAM (2-strip seeds and the whole-plane rescue window). '
+                         'Default: the recipe\'s value')
     ap.add_argument('--tc-tol', type=float, default=0.0,
                     help='x-y column-time tolerance [ns] in place of the bundle\'s (wft.reco.TC_TOL_OVERRIDE_NS; the '
                          'n_TOF values are A 151, C 296, D 535). 0 = the bundle\'s')
@@ -77,6 +87,8 @@ def main():
     from ntof_tracking import wft_beam as wb
     import wft.model, wft.seed, wft.io, wft.reco  # noqa: E401,F401  (each applies its WFT_DIAG overrides on import)
     from wft import diag
+    rec = NR.install(a.arm, a.recipe, headon_rescue=a.headon_rescue)
+    ringing = rec['ringing'] if a.ringing == 'recipe' else a.ringing
     rows = registry_rows(a.run, a.subrun)
     rows = [r for r in rows if r['excluded'] != 'True']
     if not rows:
@@ -99,10 +111,10 @@ def main():
                  registry={k: r0[k] for k in r0 if k not in ('tag', 't_local', 'n_dec', 'n_fdf', 'n_hits', 'dec_gb',
                                                               'fdf_gb', 'dec_min_bytes')},
                  tags=tags, base=base, diag=dict(diag.ACTIVE) if hasattr(diag, 'ACTIVE') else {})
-    extra['phase4'] = dict(ringing=a.ringing, headon_rescue=bool(a.headon_rescue), tc_tol=float(a.tc_tol))
-    if a.headon_rescue:
-        wb.HEADON_RESCUE_BEAM = True
-    if a.ringing == 'deflect_hits':
+    extra['recipe'] = dict(name=rec['name'], requested=a.recipe, wft=dict(diag.RECIPE.get('settings', {})),
+                           headon_rescue=bool(wb.HEADON_RESCUE_BEAM), ringing=ringing)
+    extra['phase4'] = dict(ringing=ringing, headon_rescue=bool(wb.HEADON_RESCUE_BEAM), tc_tol=float(a.tc_tol))
+    if ringing == 'deflect_hits':
         from rerun.ntof.ringing import deflect as DF
         if a.arm == 'D':
             raise SystemExit('--ringing deflect_hits is for A and C (rerun/ntof/ringing/README.md: not on D)')

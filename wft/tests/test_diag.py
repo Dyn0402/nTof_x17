@@ -55,3 +55,50 @@ def test_production_refuses_overrides():
         out = subprocess.run([sys.executable, '-c', code], cwd=REPO, env=dict(e, **env), capture_output=True, text=True,
                              check=True).stdout.strip()
         assert out == want, (env, out)
+
+
+RECIPE_PROBE = ('import json, os, wft.model, wft.seed, wft.io, wft.reco, wft.diag as d; '
+                'from wft import seed as s, reco as r; '
+                'd.recipe("ntof_pass2", {"seed.SIG_FLOOR_LOCAL_MM": 30, "reco.TWO_TRACK_T0_PRIOR": True}); '
+                'print(json.dumps(dict(active={k: str(v) for k, v in d.ACTIVE.items()}, recipe=d.RECIPE, '
+                'floor=s.SIG_FLOOR_LOCAL_MM, prior=r.TWO_TRACK_T0_PRIOR, env=os.environ.get("WFT_RECIPE"))))')
+
+
+def _run(code, **env):
+    e = {k: v for k, v in os.environ.items() if not k.startswith('WFT_')}
+    e.update(env)
+    out = subprocess.run([sys.executable, '-c', code], cwd=REPO, env=e, capture_output=True, text=True, check=True)
+    return json.loads(out.stdout.strip().splitlines()[-1])
+
+
+def test_recipe_is_not_an_override():
+    """A dataset recipe sets its constants, is recorded as the recipe, and production accepts it."""
+    p = _run(RECIPE_PROBE)
+    assert p['active'] == {} and p['floor'] == 30.0 and p['prior'] is True
+    assert p['recipe'] == {'name': 'ntof_pass2', 'settings': {'seed.SIG_FLOOR_LOCAL_MM': 30.0,
+                                                               'reco.TWO_TRACK_T0_PRIOR': True}}
+    code = RECIPE_PROBE.rsplit('print', 1)[0] + 'd.require_production("x"); print(json.dumps("ran"))'
+    assert _run(code) == 'ran'
+
+
+def test_recipe_reaches_a_fresh_worker_process():
+    """$WFT_RECIPE, written by recipe(), makes a process that imports wft from scratch apply the same constants."""
+    env = _run(RECIPE_PROBE)['env']
+    code = ('import json, wft.reco, wft.diag as d; from wft import seed as s, reco as r; '
+            'print(json.dumps(dict(active=d.ACTIVE, recipe=d.RECIPE, floor=s.SIG_FLOOR_LOCAL_MM, prior=r.TWO_TRACK_T0_PRIOR)))')
+    p = _run(code, WFT_RECIPE=env)
+    assert p['active'] == {} and p['floor'] == 30.0 and p['prior'] is True and p['recipe']['name'] == 'ntof_pass2'
+
+
+def test_override_of_a_recipe_constant_wins_and_is_recorded():
+    p = _run(RECIPE_PROBE, WFT_DIAG='seed.SIG_FLOOR_LOCAL_MM=0')
+    assert p['floor'] == 0.0 and set(p['active']) == {'seed.SIG_FLOOR_LOCAL_MM'}
+    assert p['recipe']['settings'] == {'reco.TWO_TRACK_T0_PRIOR': True}
+
+
+def test_no_recipe_leaves_the_algorithm_alone():
+    """The bench never calls recipe(): its constants are the module defaults (floor plane-wide, no child t0 prior)."""
+    code = ('import json, wft.reco, wft.diag as d; from wft import seed as s, reco as r; '
+            'print(json.dumps(dict(recipe=d.RECIPE, floor=s.SIG_FLOOR_LOCAL_MM, prior=r.TWO_TRACK_T0_PRIOR, prof=r.STORE_PROFILES)))')
+    p = _run(code)
+    assert p == dict(recipe={}, floor=0.0, prior=False, prof=False)

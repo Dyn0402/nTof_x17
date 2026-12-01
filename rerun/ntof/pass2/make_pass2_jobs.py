@@ -73,6 +73,9 @@ def main():
     ap.add_argument('--code', required=True, help='the deployed code commit (lxplus:~/x17rerun/code_<commit>)')
     ap.add_argument('--switches', default='', help='comma list from: ' + ','.join(SWITCHES) + ' (empty = pass 1)')
     ap.add_argument('--switches-d', default=None, help='the switches of chamber D (and B) if they differ')
+    ap.add_argument('--recipe', action='store_true',
+                    help='the switches are the recipe of the deployed code (rerun/ntof/ntof_recipe.py, pass2): no '
+                         'WFT_DIAG and no ntof_reco arguments.  --switches then only names what the code does, in SUBMIT.txt')
     ap.add_argument('--arms', default='ACD')
     ap.add_argument('--outdir', default='jobs')
     ap.add_argument('--chunk', type=int, default=4000)
@@ -98,7 +101,13 @@ def main():
     sw, sw_d = [s for s in SWITCHES if s in sw], [s for s in SWITCHES if s in sw_d]
     mk = lambda v: ','.join(sum((DIAG[s] for s in v if s in DIAG), []) + [PROF])
     diag, diag_d = mk(sw), mk(sw_d)
-    sw_of = lambda arm: sw if arm in 'AC' else sw_d
+    if a.recipe:
+        # the code applies its own recipe; an empty WFT_DIAG, so that no table records a diagnostic override
+        diag = diag_d = ''
+        sw_args, sw_args_d = [], []
+    else:
+        sw_args, sw_args_d = sw, sw_d
+    sw_of = lambda arm: sw_args if arm in 'AC' else sw_args_d
 
     lines = subprocess.check_output(
         [sys.executable, os.path.join(NT, 'condor', 'make_ntof_jobs.py'), '--bundles', BUNDLES, '--out', 'OUT',
@@ -114,7 +123,7 @@ def main():
         u = L.rule_for(canon, reg[(run, sub, tag)], arm)
         if u and u.get('bundle'):
             bundle = f'{BUNDLES}/{u["bundle"]}'
-        if arm == 'D' and 'osc' in sw_d:
+        if arm == 'D' and 'osc' in sw_d and not a.recipe:
             bundle = f'{a.osc_bundles}/{os.path.basename(bundle)}'
         subdir = '/'.join(u['dir'].split('/')[1:]) if u else ''
         od = '/'.join(filter(None, [f'{EOS}/{a.out_root}/stage2', subdir, f'run_{run}', sub, arm]))
@@ -138,7 +147,8 @@ def main():
             print(f'jobs_{name}.txt  {len(v[k:k + a.chunk]):5d} jobs')
         total += len(v)
     open(f'{a.outdir}/SUBMIT.txt', 'w').write(
-        f'# pass 2, code {a.code}, switches {",".join(sw) or "none (pass 1)"}'
+        f'# pass 2, code {a.code}, ' + ('recipe of the code (no WFT_DIAG, no arguments): ' if a.recipe else '')
+        + f'switches {",".join(sw) or "none (pass 1)"}'
         + (f' (D: {",".join(sw_d) or "none"})' if sw_d != sw else '') + f', arms {a.arms}, {total} jobs\n'
         f'# keep the sum of maxmat over running submissions x 4 cores below 1,000\n' + '\n'.join(cmds) + '\n')
     print(f'{total} jobs; switches: {",".join(sw) or "-"}; diag: {diag}' + (f'; D: {",".join(sw_d) or "-"}; diag_D: {diag_d}' if sw_d != sw else ''))
