@@ -983,9 +983,34 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: test campaign RUNNING, pass 2 prepared — updated 2026-11-30 (dylan-MS-7C84)
+## n_TOF tracking: test campaign JUDGED, pass 2 staged, waiting for Dylan's switch decision — updated 2026-12-01 (dylan-Yoga)
 
-**Resume:** check the phase-4 clusters 4778663-78; post-process (CAMPAIGN.md §6-7), give Dylan the table; pass 2 targeted for 12-01 evening.
+**Resume:** read `rerun/ntof/improve/phase4/results/report.html`; when Dylan has chosen the switches, submit `lxplus:~/x17rerun/ntof/pass2_2026-12-01/SUBMIT.txt`.
+
+**Update 2026-12-01 (session ntof-reprocessing-status, laptop; the desktop was in Windows):**
+- **Test campaign done**: 16 clusters, 1,848 jobs, 1,848 exit 0, no holds, no retries, no error in any stderr; 16,080 core-h.
+- **Post-processing ran on condor**, not on the desktop: `rerun/ntof/improve/phase4/condor_chain/p4chain.sh` (cluster 4781834, 9 jobs,
+  exit 0) does CAMPAIGN section 6 per configuration. Inputs and outputs: EOS `tests/phase4_77fb1d31/chain/` (`stage2_<cfg>.tar`,
+  `inputs_*.tar`, `out/compare_<cfg>.tar`, `out/final_<cfg>.tar` = the analysis views). The laptop cannot run the chain (memory).
+- **Result** (`rerun/ntof/improve/phase4/results/report.html`, from `make_report.py` and the tables in `results/`):
+  `ref` reproduces `stage3_r3_final` (129,585 gated tracks matched, 31 in one set only, 13 differ by > 0.05 mm, scattered: node
+  reproducibility at 3e-4). **Pass their rule: `ringing` (A, C), `headon`, `t0prior`. `floor30`: passes on A and C; on D neutral on
+  single tracks, more pair events at 30-75 ms, fails the literal pooled rule (Dylan's call). Fail: `tctol` (loses 2-3 % of real late
+  tracks, 61 of 1,393 cosmic lines) and `osc` (D loses wall-confirmed events on gated_uncensored). `seedrank`: no change after 16 ms.**
+- **Confirmation runs submitted 12-01 ~16:20** on the 231 test jobs, outputs `tests/phase4_77fb1d31/out/adopt1|adopt2`:
+  `adopt1` = A/C ringing+headon+t0prior+floor30 (4782099), D headon+t0prior (4782100); `adopt2` = D with floor30 too (4782101).
+  When done: pack `stage2_adopt1.tar` on lxplus, add `adopt1` to `p4chain.sub`, run, copy `adopt1_vs_ref_bins.csv` and
+  `adopt1_lines.*` into `results/`, re-run `make_report.py` (it has an `adopt1` section).
+- **Long-row test** 4781570 (`log_long_all`): the 12 longest run_79/81 A/C acquisitions (17-23 h in pass 1) with every switch on,
+  `testmatch`. Check run time and memory (`condor_history 4781570 -af RemoteWallClockTime MemoryUsage`) before trusting the flavours.
+- **Pass 2 staged, NOT submitted**: `lxplus:~/x17rerun/ntof/pass2_2026-12-01/` (11,811 A/C/D jobs, recommended switches,
+  `diag.txt` for A/C and `diag_D.txt` for D, identical strings to adopt1; `alt_D_floor30/` = the D list with floor30; `watch_pass2.sh`).
+  Cost from the measured ratios: about 70,000 core-h (A/C beam x0.28, D x0.81), 3-4 days at 1,000 cores. AFS 53 %, EOS group 19 %,
+  30-day ledger 15,175 core-h estimated, about 25,000 real (the test campaign cost 16,080 against its estimate of 6,600), of 300,000. `make_pass2_jobs.py` now takes `--switches-d`.
+- **Dylan still decides:** (1) the switches (recommendation above; `floor30` on D); (2) run on `77fb1d31` with WFT_DIAG (staged this
+  way) or make the switches code defaults first (~2 h); (3) B stays on pass 1; (4) roadmap 4.8 deferred; (5) chamber distance at stage 3.
+
+**(Below: the 11-30 state.)** Dylan wants pass 2 (if needed) submitted on the evening of 12-01.
 
 **Update 2026-11-30 (session ntof-tracking-rerun):** Dylan wants pass 2 (if needed) submitted on the evening of 12-01.
 - **Test campaign SUBMITTED 11-30 ~09:00** on code `77fb1d31` (still the right code: the later `wft/reco.py` change

@@ -1,0 +1,25 @@
+# The phase-4 comparison chain as condor jobs (p4chain.sh; CAMPAIGN.md section 6).
+#   mkdir log_chain && condor_submit p4chain.sub code=$HOME/x17rerun/code_77fb1d31
+executable     = p4chain.sh
+arguments      = $(code) $(cfg)
+output         = log_chain/$(Cluster).$(ProcId).$(cfg).out
+error          = log_chain/$(Cluster).$(ProcId).$(cfg).err
+log            = log_chain/chain.log
+request_cpus   = 4
+request_memory = 12000
+request_disk   = 12 GB
+environment    = "P4_JOBS=4 PYTHONDONTWRITEBYTECODE=1"
++JobFlavour    = "workday"
+max_retries    = 1
+should_transfer_files = NO
+queue cfg from (
+  ref
+  all
+  ringing
+  floor30
+  t0prior
+  seedrank
+  headon
+  tctol
+  osc
+)

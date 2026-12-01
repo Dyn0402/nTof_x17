@@ -4,6 +4,18 @@ This folder holds what pass 2 needs on top of the pass-1 machinery (`../condor/`
 `../improve/phase4/CAMPAIGN.md` section 8, and the switches are judged by the phase-4 test campaign (sections 6 and 7
 there). Dylan decides whether pass 2 runs and with which switches.
 
+## State on 2026-12-01
+
+- The test campaign finished (1,848 of 1,848 jobs, exit code 0) and is judged in
+  `../improve/phase4/results/report.html`. The comparison chain ran on condor (`../improve/phase4/condor_chain/`).
+- The recommended configuration is `ringing`, `headon`, `t0prior` and `floor30` on A and C, and `headon` and `t0prior`
+  on D. `floor30` on D is Dylan's choice. `tctol`, `osc` and `seedrank` are not adopted.
+- Its job lists are staged in `lxplus:~/x17rerun/ntof/pass2_2026-12-01/` and are not submitted. They were made with
+  `make_pass2_jobs.py --code 77fb1d31 --switches ringing,headon,t0prior,floor30 --switches-d headon,t0prior`.
+  The folder `alt_D_floor30/` there holds the D list with `floor30` on.
+- `watch_pass2.sh` (here, and in that folder) is the pass-1 watch script with the clusters read from the log directories.
+- Measured cost: about 70,000 core-hours for A, C and D with these switches.
+
 ## State on 2026-11-30
 
 - **The phase-4 test campaign was submitted on 2026-11-30 at about 09:00**, on code `77fb1d31` (deployed

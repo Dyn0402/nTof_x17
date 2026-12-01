@@ -2,7 +2,12 @@
 """make_pass2_jobs.py -- job lists of the n_TOF pass 2 (phase4/CAMPAIGN.md section 8), from the switches Dylan adopts.
 
     python rerun/ntof/pass2/make_pass2_jobs.py --code <commit> --switches floor30,seedrank,... [--arms ACD]
+                                                [--switches-d headon,t0prior]
                                                 [--outdir jobs/] [--chunk 4000] [--out-root Analysis_pass2]
+
+--switches-d gives chamber D its own switches (default: those of --switches).  The test campaign of 2026-12-01 judged
+floor30 differently on D than on A and C.  D's WFT_DIAG string then goes to diag_D.txt, and the `tomorrow` chunks
+(chamber D, and B if it is included) use it.
 
 The rows are pass 1's: every non-excluded registry row, per-row bundles, and the ledger's canon (D of run_104 and every
 D beam row of the L2 era on the L1 pin, in the same sub-directories as pass 1, so ntof_stage3 finds them the same way).
@@ -67,6 +72,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--code', required=True, help='the deployed code commit (lxplus:~/x17rerun/code_<commit>)')
     ap.add_argument('--switches', default='', help='comma list from: ' + ','.join(SWITCHES) + ' (empty = pass 1)')
+    ap.add_argument('--switches-d', default=None, help='the switches of chamber D (and B) if they differ')
     ap.add_argument('--arms', default='ACD')
     ap.add_argument('--outdir', default='jobs')
     ap.add_argument('--chunk', type=int, default=4000)
@@ -82,7 +88,17 @@ def main():
         raise SystemExit('osc needs --osc-bundles: the EOS directory holding every D bundle of '
                          '$WORK_DATA/ntof_pass1/bundles/pf_osc (only D_E2_beam_L1 and D_E2_cos were uploaded for the '
                          'test). Upload them with a checksum and check the L1 pins first.')
-    diag = ','.join(sum((DIAG[s] for s in sw if s in DIAG), []) + [PROF])
+    sw_d = sw if a.switches_d is None else [s for s in a.switches_d.split(',') if s]
+    bad = [s for s in sw_d if s not in SWITCHES]
+    if bad:
+        raise SystemExit(f'unknown switches for D {bad}; known: {SWITCHES}')
+    if 'osc' in sw_d and not a.osc_bundles:
+        raise SystemExit('osc on D needs --osc-bundles')
+    # one order whatever the command line gives, so the WFT_DIAG string is the same text as in the test campaign
+    sw, sw_d = [s for s in SWITCHES if s in sw], [s for s in SWITCHES if s in sw_d]
+    mk = lambda v: ','.join(sum((DIAG[s] for s in v if s in DIAG), []) + [PROF])
+    diag, diag_d = mk(sw), mk(sw_d)
+    sw_of = lambda arm: sw if arm in 'AC' else sw_d
 
     lines = subprocess.check_output(
         [sys.executable, os.path.join(NT, 'condor', 'make_ntof_jobs.py'), '--bundles', BUNDLES, '--out', 'OUT',
@@ -98,15 +114,18 @@ def main():
         u = L.rule_for(canon, reg[(run, sub, tag)], arm)
         if u and u.get('bundle'):
             bundle = f'{BUNDLES}/{u["bundle"]}'
-        if arm == 'D' and 'osc' in sw:
+        if arm == 'D' and 'osc' in sw_d:
             bundle = f'{a.osc_bundles}/{os.path.basename(bundle)}'
         subdir = '/'.join(u['dir'].split('/')[1:]) if u else ''
         od = '/'.join(filter(None, [f'{EOS}/{a.out_root}/stage2', subdir, f'run_{run}', sub, arm]))
-        ex = extra_args(sw, arm)
+        ex = extra_args(sw_of(arm), arm)
         out.setdefault(flavour(run, arm), []).append(' '.join([run, sub, tag, arm, bundle, od] + ([ex] if ex else [])))
 
     os.makedirs(a.outdir, exist_ok=True)
     open(f'{a.outdir}/diag.txt', 'w').write(diag + '\n')
+    if diag_d != diag:
+        open(f'{a.outdir}/diag_D.txt', 'w').write(diag_d + '\n')
+    dfile = lambda fl: 'diag_D.txt' if fl == 'tomorrow' and diag_d != diag else 'diag.txt'
     cmds, total = [], 0
     for fl in ('tomorrow', 'testmatch', 'workday'):     # the longest first
         v = out.get(fl, [])
@@ -114,14 +133,15 @@ def main():
             name = f'{fl}_{k // a.chunk}'
             open(f'{a.outdir}/jobs_{name}.txt', 'w').write('\n'.join(v[k:k + a.chunk]) + '\n')
             cmds.append(f'mkdir log_{name} && condor_submit pass2.sub code=$HOME/x17rerun/code_{a.code} '
-                        f'jobfile=jobs_{name}.txt logdir=log_{name} diag="$(cat diag.txt)" cpus=4 mem=4000 '
+                        f'jobfile=jobs_{name}.txt logdir=log_{name} diag="$(cat {dfile(fl)})" cpus=4 mem=4000 '
                         f'flavour={fl} maxmat={a.maxmat}')
             print(f'jobs_{name}.txt  {len(v[k:k + a.chunk]):5d} jobs')
         total += len(v)
     open(f'{a.outdir}/SUBMIT.txt', 'w').write(
-        f'# pass 2, code {a.code}, switches {",".join(sw) or "none (pass 1)"}, arms {a.arms}, {total} jobs\n'
+        f'# pass 2, code {a.code}, switches {",".join(sw) or "none (pass 1)"}'
+        + (f' (D: {",".join(sw_d) or "none"})' if sw_d != sw else '') + f', arms {a.arms}, {total} jobs\n'
         f'# keep the sum of maxmat over running submissions x 4 cores below 1,000\n' + '\n'.join(cmds) + '\n')
-    print(f'{total} jobs; switches: {",".join(sw) or "-"}; diag: {diag}')
+    print(f'{total} jobs; switches: {",".join(sw) or "-"}; diag: {diag}' + (f'; D: {",".join(sw_d) or "-"}; diag_D: {diag_d}' if sw_d != sw else ''))
 
 
 if __name__ == '__main__':
