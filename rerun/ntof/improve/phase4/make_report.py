@@ -375,6 +375,27 @@ def main():
              "which is three to four days at the cap of 1,000 cores. The D reference jobs ran slower than the other D "
              "configurations (ratio 0.8–0.87 for every switch), so the D estimate carries about 15 % uncertainty.</p>")
 
+    if (RES / 'recipe_vs_adopt1_vs_ref_bins.csv').exists():
+        H.append("<h2>7b. The switches as the code's own recipe: equivalence</h2>")
+        H.append("<p>Dylan chose on 2026-12-01 to put the adopted switches into the code instead of passing them as "
+                 "overrides. They are the n_TOF pass-2 recipe (<code>rerun/ntof/ntof_recipe.py</code>), which only the n_TOF "
+                 "driver applies, so the bench reconstruction is unchanged. The same test jobs were run on the new code "
+                 "<code>6561d588</code> with no override and no argument (<code>recipe</code>) and compared with the override "
+                 "run <code>adopt1</code>.</p>")
+        eb = bins('recipe_vs_adopt1'); ds = pd.read_csv(RES / 'recipe_vs_adopt1_diffrows_summary.csv').set_index('arm')
+        rows = []
+        for arm in [x for x in 'ACD' if x in set(eb.arm)]:
+            r = allrow(eb, arm)
+            rows.append([arm, f'{int(r.ref_n_gated):,}', f'{int(r.cfg_n_gated):,}', f'{int(r.n_paired):,}',
+                         int(r.n_only_cfg), int(r.n_only_ref), int(ds.n_big.get(arm, 0)), f'{r.d_x_local_w95:.1e}',
+                         f'{r.d_tanx_w95:.1e}'])
+        H.append(table(['chamber', 'gated, override run', 'gated, recipe', 'matched', 'only in recipe', 'only in override run',
+                        'matched tracks differing by > 0.05 mm or 0.005 in tan', '95 % half-width of Δx [mm]', 'of Δtan x'],
+                       rows, 'num'))
+        H.append("<p>" + (RES / 'recipe_vs_adopt1_lines.txt').read_text().splitlines()[0].replace('recipe_vs_adopt1 vs ref: ', '')
+                 .replace('ref ', 'override run ').replace('recipe_vs_adopt1', 'recipe')
+                 + ". The recipe run records the recipe in every table and no diagnostic override. The few tracks that differ "
+                 "are at the level of the node-to-node reproducibility of Section 2.</p>")
     H.append("<h2>8. What this result does not rule out</h2><ul>"
              "<li>The test covers 15 sub-runs of runs 104, 139, 145 and 149. No sub-run of the first production period "
              "(run_79 and run_81, chamber A x connector 8 dead) is in the comparison. Twelve of their longest acquisitions "
