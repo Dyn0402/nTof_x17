@@ -983,9 +983,48 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: test campaign JUDGED, pass 2 staged, waiting for Dylan's switch decision — updated 2026-12-01 (dylan-Yoga)
+## n_TOF tracking: pass 2 ready to submit once the D checks are in — updated 2026-12-01 (dylan-Yoga)
 
-**Resume:** read `rerun/ntof/improve/phase4/results/report.html`; when Dylan has chosen the switches, submit `lxplus:~/x17rerun/ntof/pass2_2026-12-01/SUBMIT.txt`.
+**Resume:** run `condor_chain/d_checks.sh`, read the three D/long-row checks, then submit `lxplus:~/x17rerun/ntof/pass2_2026-12-01/SUBMIT.txt`.
+
+**Goal:** re-reconstruct the n_TOF tracks of A, C and D (pass 2) with the switches adopted from the phase-4 test campaign.
+
+**State at wrap-up (12-01 22:55; the session moves to the desktop, now on Ubuntu):**
+- **Decided by Dylan:** `ringing` (A, C), `headon`, `t0prior`, `floor30` on A, C and D; `seedrank`, `tctol`, `osc` out; B stays on
+  pass 1; the switches go into the code (option b); "we can start submitting once all the jobs are in".
+- **Code:** the pass-2 recipe is on `main` (`6561d588`, `rerun/ntof/ntof_recipe.py`) and deployed at `lxplus:~/x17rerun/code_6561d588`.
+  Equivalence with the override run on A and C: passed (94,195 gated tracks matched, 1 unmatched, 4 differing; report Section 7b).
+- **Pass-2 lists staged, NOT submitted:** `lxplus:~/x17rerun/ntof/pass2_2026-12-01/` (11,811 jobs, `code_6561d588`, empty `WFT_DIAG`,
+  no reco arguments; `SUBMIT.txt`, `pass2.sub`, `watch_pass2.sh`). About 70,000 core-h, 3-4 days at the 1,000-core cap.
+- **Still running on condor at 22:52** (all exit 0 so far, no holds; logs `lxplus:~/x17rerun/ntof/pass1/p4jobs_77fb1d31/log_*`):
+  4782100 `adopt1` D (headon+t0prior) 67/77; 4782101 `adopt2` D (+floor30) 68/77; 4782804 `recipe` D (new code) 13/77, 53 started;
+  4781570 long run_79/81 rows 5/12. Expected in between 02:00 and about 09:00.
+- **Nothing of this session keeps running locally.** The laptop wait script was stopped before it submitted anything.
+
+**Next steps:**
+1. On the desktop: `nohup bash rerun/ntof/improve/phase4/condor_chain/d_checks.sh > d_checks.log 2>&1 &`. It waits for the four
+   clusters, packs the stage-2 tars and submits the comparison jobs (`adopt1` and `adopt2` against `ref`, `recipeD` against `adopt2`).
+   Results: EOS `tests/phase4_77fb1d31/chain/out/compare_{adopt1,adopt2,recipeD_vs_adopt2}.tar`.
+2. Read three things. (a) `adopt2` D against `ref`: `floor30` together with `headon` and `t0prior` must not hurt D (singles: late
+   count and wall fraction per ToF window as in report Section 4; use `d_gates.py` on the views in `out/final_adopt2.tar`).
+   (b) `recipeD` against `adopt2`: every gated track matched within the node-to-node level (3e-4), as on A and C.
+   (c) The long rows: wall time and memory of the 12 jobs from `log_long_all/pass2.log` (they justify `testmatch` for run_79/81;
+   pass 1 took 17-23 h, the first 5 finished in under 9 h at 1.0 GB). Copy the `*_bins.csv`, `*_lines.*` into `results/`,
+   re-run `make_report.py` (the `adopt1` section then shows D too).
+3. If all three are clean: on lxplus, in `~/x17rerun/ntof/pass2_2026-12-01/`, run the four lines of `SUBMIT.txt` in order (D first).
+   The shim checks the 1,000-core cap (4 x 60 jobs x 4 cores = 960, so the test clusters must be out of the queue first). Then
+   `bash watch_pass2.sh` every few hours (`--fix` repairs the requirements cycle). If any check is not clean, stop and tell Dylan.
+   If `floor30` hurts D: the D list is the same rows, and the recipe of D needs `floor30` off (`ntof_recipe.py`, a new deploy).
+4. After the reconstruction: CAMPAIGN.md section 8 "After the reconstruction" (stage 3 with `context_r2`, `run_r3_chain.sh` to refit the
+   spline map, `quality_join.py apply --low-charge r28 --b-box-cut`, the EOS/ledger switch, `PASS1_DOWNSTREAM.sh`, Geant4 with
+   `ntof_recipe.install`). The stage-3 chain for pass 2 is not scripted as one command yet. Stage 2 goes to EOS `Analysis_pass2/stage2`.
+
+**Gotchas:**
+- The comparison chain runs as condor jobs (`condor_chain/p4chain.sh`); the laptop cannot run it (memory). In a job script never
+  name a variable `BASE`: the LCG setup script overwrites it (cost one failed job).
+- The laptop copy of the chain inputs (`/media/dylan/data/work/ntof_pass1`, 0.7 GB, and `claude-jobs/b7d7b694`) is regenerable from
+  the desktop's `$WORK_DATA/ntof_pass1` and EOS `tests/phase4_77fb1d31/chain/`; it can be deleted.
+- The 30-day condor ledger books estimates: the test campaign was booked at 6,600 core-h and cost 16,080.
 
 **Update 2026-12-01 (session ntof-reprocessing-status, laptop; the desktop was in Windows):**
 - **Test campaign done**: 16 clusters, 1,848 jobs, 1,848 exit 0, no holds, no retries, no error in any stderr; 16,080 core-h.
