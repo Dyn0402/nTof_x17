@@ -240,7 +240,9 @@ def main():
              "The seed ranking changes almost nothing after 16 ms. "
              "<b>Recommended pass-2 configuration: A and C with <code>ringing</code>, <code>headon</code>, <code>t0prior</code> "
              "and <code>floor30</code>; D with <code>headon</code> and <code>t0prior</code>, and <code>floor30</code> on D as "
-             "Dylan's choice.</b></div>")
+             "Dylan's choice.</b> <b>Decision (Dylan, 2026-12-01):</b> these switches, with <code>floor30</code> on D as well, "
+             "so that the three chambers are treated alike. <code>seedrank</code>, <code>tctol</code> and <code>osc</code> are "
+             "left out, and B stays on pass 1.</div>")
     H.append("<h2>1. Verdict per switch</h2>")
     H.append("<p>Each verdict applies the rule of <code>CAMPAIGN.md</code> section 7 to the numbers. "
              "A track is <i>late</i> when it arrives 16 ms or more after the flash and <i>early</i> when it arrives before 12 ms. "
@@ -329,7 +331,22 @@ def main():
              "<code>floor30</code> nor <code>tctol</code>.</p>")
     if adopt1:
         H.append("<h3>The recommended combination, run as one configuration (<code>adopt1</code>)</h3>")
+        H.append("<p>Clusters 4782099 (A, C: <code>ringing</code>, <code>headon</code>, <code>t0prior</code>, <code>floor30</code>) "
+                 "and 4782100 (D), on the same 231 jobs as every other configuration. A chamber appears below once its jobs "
+                 "have finished and its comparison is in <code>results/</code>.</p>")
         H.append(switch_table('adopt1'))
+        ab = bins('adopt1'); rows = []
+        for arm in [x for x in 'ACD' if x in set(ab.arm)]:
+            singles = [n for n in ('ringing', 'headon', 't0prior', 'floor30') if arm in ARMS[n]]
+            add = sum(L[n][arm]['add'] for n in singles); lost = sum(L[n][arm]['lost'] for n in singles)
+            m = win(ab, arm, LATE)
+            rows.append([arm, f"{m['ref']:,}", f'+{add:,} / −{lost:,}', f"{m['ref'] + add - lost:,}",
+                         f"+{m['add']:,} / −{m['lost']:,}", f"{m['cfg']:,}", frac(m['cfg'] - (m['ref'] + add - lost), m['ref'])])
+        H.append(table(['chamber', 'late tracks, ref', 'its single switches summed (added / lost)', 'predicted',
+                        'adopt1 (added / lost)', 'adopt1, measured', 'measured − predicted'], rows, 'num'))
+        H.append("<p>The combination gives the sum of its single switches within 0.1 %. Its added late tracks are "
+                 "wall-confirmed like the matched ones, and the angle resolution on the common cosmic lines is unchanged "
+                 "(table of Section 3). We see no interaction between the adopted switches on these chambers.</p>")
     else:
         H.append("<p><b>The recommended combination has not been run as one configuration yet.</b> It was submitted on "
                  "2026-12-01 at 16:25 as <code>adopt1</code> (clusters 4782099 for A and C, 4782100 for D) on the same 231 "
