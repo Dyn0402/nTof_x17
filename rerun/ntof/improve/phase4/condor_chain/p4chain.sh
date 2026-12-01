@@ -11,9 +11,12 @@
 #   inputs_r3.tar    the 15 baseline tables of stage3_r3_final (cfg = ref only)
 #   stage2_<cfg>.tar the reconstruction outputs of the configuration (tests/phase4_<code>/out/<cfg>)
 # Outputs to $T/chain/out/: compare_<cfg>.tar (the comparison tables and the chain logs), final_<cfg>.tar (the view).
+# P4_BASE=<cfg2> compares <cfg> with <cfg2> instead of ref (an equivalence check: the recipe of a new code against the
+# WFT_DIAG run of the same switches); the outputs are then named <cfg>_vs_<cfg2>.
 # P4_SUBS / P4_JOBS / P4_NOUP=1 (no upload, keep the scratch dir) are for a smoke test on interactive lxplus.
 set -u
 CODE=$1; CFG=$2
+BASE=${P4_BASE:-ref}
 set +u; source /cvmfs/sft.cern.ch/lcg/views/LCG_110/x86_64-el9-gcc14-opt/setup.sh >/dev/null 2>&1; set -u
 export MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1 NTOF_X17_REPO=$CODE WFT_REPO=$CODE
 S=${_CONDOR_SCRATCH_DIR:-/tmp/$USER/p4chain_$$}/w
@@ -71,18 +74,21 @@ cmp_views() {  # cmp_views <cfg view> <ref view> <name>
       || { echo "compare_lines FAILED $3"; tail -5 $S/out/compare/$3.lines.log; rc=4; }
 }
 rc=0
-build ref || { echo "ref build failed"; rc=1; }
-if [ $rc -eq 0 ] && [ $CFG != ref ]; then build $CFG || { echo "$CFG build failed"; rc=1; }; fi
+build $BASE || { echo "$BASE build failed"; rc=1; }
+if [ $rc -eq 0 ] && [ $CFG != $BASE ]; then build $CFG || { echo "$CFG build failed"; rc=1; }; fi
 if [ $rc -eq 0 ]; then
   F=$P/phase4
   if [ $CFG = ref ]; then
     say "compare ref with the baseline stage3_r3_final"
     cmp_views $F/ref/final $P/stage3_r3_final ref_vs_r3final
+  elif [ $BASE != ref ]; then
+    say "compare $CFG with $BASE"
+    cmp_views $F/$CFG/final $F/$BASE/final ${CFG}_vs_$BASE
   else
     say "compare $CFG with ref"
     cmp_views $F/$CFG/final $F/ref/final $CFG
   fi
-  if [ $CFG = ringing ] || [ $CFG = all ]; then
+  if [ $BASE = ref ] && { [ $CFG = ringing ] || [ $CFG = all ]; }; then
     say "ringing rule: $CFG with r28 against ref with q600"
     cp -r $F/$CFG/final $F/$CFG/final_r28 && cp -r $F/ref/final $F/ref/final_q600
     $PY rerun/ntof/stage3/quality_join.py apply --view $F/$CFG/final_r28 --low-charge r28 --jobs $J > $S/out/compare/${CFG}_r28.apply.log 2>&1 || rc=4
@@ -94,7 +100,8 @@ fi
 say "outputs (rc $rc)"
 if [ -z "${P4_NOUP:-}" ]; then
   rm -rf $S/out/compare/lines_*/__pycache__
-  tar -C $S/out -cf $S/compare_$CFG.tar compare && $EOSIO out $S/compare_$CFG.tar $T/chain/out/compare_$CFG.tar || rc=3
+  O=$CFG; [ $BASE != ref ] && O=${CFG}_vs_$BASE
+  tar -C $S/out -cf $S/compare_$O.tar compare && $EOSIO out $S/compare_$O.tar $T/chain/out/compare_$O.tar || rc=3
   if [ -d $P/phase4/$CFG/final ]; then
     tar -C $P/phase4/$CFG -cf $S/final_$CFG.tar final $([ -d $P/phase4/$CFG/final_r28 ] && echo final_r28) \
       && $EOSIO out $S/final_$CFG.tar $T/chain/out/final_$CFG.tar || rc=3

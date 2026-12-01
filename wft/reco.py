@@ -922,7 +922,9 @@ TWO_TRACK_T0 = 'tied'
 #: 2026-11-23): when on, the joint fit adds the parent's own t0 prior, ((t0 - pin) / sigma)^2, for each child (both t0
 #: when untied), so a child cannot slide along the t0 <-> profile valley to the box edge (27-28 % of n_TOF children
 #: railed with it off).  The split statistic and the reported chi2 stay the plain chi2 (no prior), as for the parent.
-#: Off = pass 1.  Only acts where the parent carries a prior (the n_TOF bundles' kept_t0_prior; the bench has none).
+#: Off = pass 1 and the bench.  It acts wherever the parent carries a prior: the n_TOF bundles' kept_t0_prior AND the
+#: bench bundles' t0 pin (t0_abs with t0_prior_sigma 0.05).  It must therefore stay False as the module default; the
+#: n_TOF pass 2 turns it on through its recipe (rerun/ntof/ntof_recipe.py, wft.diag.recipe), not here.
 TWO_TRACK_T0_PRIOR = False
 #: Write each candidate's fitted depth profile (its K-bin charge per drift-depth bin, the '_q' the x-y pairing reads)
 #: as a list column 'q_profile' of the candidates table (roadmap 4.11: lets profile-distance x-y matching run at table

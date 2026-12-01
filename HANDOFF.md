@@ -1011,8 +1011,20 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
   it doesn't hurt": the D confirmation is `adopt2`, 4782101); `seedrank`, `tctol`, `osc` out; B stays on pass 1. The staged lists
   were regenerated to match (`--switches ringing,headon,t0prior,floor30`, one `diag.txt` for all chambers, the same string as
   adopt1 A/C and adopt2 D; the D list without floor30 is kept in `alt_D_nofloor30/`).
-- **Still open:** how the switches enter the code (WFT_DIAG overrides on `77fb1d31`, as staged, or code defaults first); explained to
-  Dylan, waiting for his answer. No submission before that answer and before the adopt1 A/C comparison is read.
+- **Dylan 12-01 ~19:10: option (b)**, the switches in the code, and submit once all the jobs are in.
+  Done as a **dataset recipe**, not as wft module defaults: `rerun/ntof/ntof_recipe.py` + `wft.diag.recipe`; `ntof_reco.py --recipe`
+  (default `pass2`; `pass1` = every switch off). Reason: as wft defaults two switches would change the bench (the bench bundles carry a
+  t0 pin, sigma 0.05, so `TWO_TRACK_T0_PRIOR` would act on bench split children; the bench seeder raises on the local floor). The
+  comment at `wft/reco.py` `TWO_TRACK_T0_PRIOR` ("the bench has none") is wrong on this point. B = pass 1 under the pass-2 recipe.
+  Tables record `recipe`; `diagnostic_overrides` stays empty. Deployed `lxplus:~/x17rerun/code_6561d588` (md5 checked).
+- **Equivalence run** (new code, no WFT_DIAG, no arguments, same 231 jobs): clusters 4782803 (A/C), 4782804 (D), outputs
+  `tests/phase4_77fb1d31/out/recipe`. Compared with `adopt1` (A/C) and `adopt2` (D) by `p4chain.sh` with `P4_BASE`
+  (`p4chain_equiv.sub`). First 9 jobs: same candidate and event counts, recipe recorded, no override.
+- **For the Geant4 digitisation:** every driver that uses `ntof_tracking.wft_beam` on n_TOF data or simulation must call
+  `ntof_recipe.install(arm)` (ringing off for the simulation); `g4_digi` does not yet.
+- **Pass-2 lists for (b)**: `make_pass2_jobs.py --code <hash> --recipe --switches ringing,headon,t0prior,floor30` (6-field job lines,
+  empty `diag.txt`). The lists staged in `lxplus:~/x17rerun/ntof/pass2_2026-12-01/` are still the WFT_DIAG ones of `77fb1d31`:
+  regenerate and restage before submitting.
 
 **(Below: the 11-30 state.)** Dylan wants pass 2 (if needed) submitted on the evening of 12-01.
 
