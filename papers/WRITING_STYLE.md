@@ -1,5 +1,8 @@
 # Writing in Dylan's style (papers)
 
+**Not for text on a slide.** Slide text is fragments, not complete sentences; see `SLIDE_STYLE.md` in this folder
+(Dylan, 2026-12-01). This guide still covers speaker notes, the Details text of a slide note, and all prose.
+
 Dylan, 2026-11-20: Claude's paper prose "comes out too complicated" next to his own, which is simpler and more
 pedagogical. This file is what was learned from his writing, to be read before writing or editing any paper text.
 
