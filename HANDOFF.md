@@ -983,11 +983,27 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 ready to submit once the D checks are in — updated 2026-12-01 (dylan-Yoga)
+## n_TOF tracking: pass 2 ready to submit once the D checks are in — updated 2026-12-01 (dylan-MS-7C84)
 
-**Resume:** run `condor_chain/d_checks.sh`, read the three D/long-row checks, then submit `lxplus:~/x17rerun/ntof/pass2_2026-12-01/SUBMIT.txt`.
+**Resume:** `d_checks.sh` runs on the desktop since 12-01 22:56; read `d_checks.log` and the three checks, then submit `SUBMIT.txt`.
 
 **Goal:** re-reconstruct the n_TOF tracks of A, C and D (pass 2) with the switches adopted from the phase-4 test campaign.
+
+**Update 2026-12-01 23:10 (desktop, Ubuntu):**
+- **`d_checks.sh` started on the desktop at 22:56** (nohup, PID 265959, log `d_checks.log` at the repo root, not tracked). It
+  survives the end of the Claude session but not a reboot or sleep. At 22:55 the four clusters were still running, none
+  held: 4782100 8 left, 4782101 9 left, 4782804 40 left, 4781570 7 left. In the morning: `cat d_checks.log`; it ends with
+  "chain jobs done" and the list of `compare_*` tars. If the process is gone and the log does not end that way, restart it
+  (it re-packs and re-submits; check `condor_q` first that the comparison jobs are not already queued).
+- **The staged pass-2 lists were checked on lxplus and are ready as they are** (step 1 of "Next steps" below is the only
+  thing pass 2 waits for). The older note "regenerate and restage before submitting" is done: lists of 21:51, code
+  `code_6561d588` (deployed), empty `diag.txt` (an empty `WFT_DIAG` records no override, `wft/diag.py:100`), 11,811 jobs
+  = 3,937 each of A, C, D, no B, 6 fields per line, no duplicate output, every bundle directory on EOS, every D beam row on
+  an L1 pin. testmatch 480 (run_79 446, run_81 34; A, C), tomorrow 3,937 (D), workday 4,000 + 3,394. EOS
+  `Analysis_pass2/` does not exist yet. The old WFT_DIAG lists are in `alt_wftdiag_77fb1d31/`.
+  D cosmic rows: 544 on `D_E2_cos`, 145 on `D_E2_cos_L1`, from the same per-row pass-1 generator and ledger canon
+  (`make_pass2_jobs.py:74-86`), so as in pass 1 (not compared row by row). Cosmetic: the header comment of `pass2.sub`
+  still says "plus the WFT_DIAG of the adopted switches".
 
 **State at wrap-up (12-01 22:55; the session moves to the desktop, now on Ubuntu):**
 - **Decided by Dylan:** `ringing` (A, C), `headon`, `t0prior`, `floor30` on A, C and D; `seedrank`, `tctol`, `osc` out; B stays on
