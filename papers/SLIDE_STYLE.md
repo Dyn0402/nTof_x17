@@ -5,6 +5,10 @@ looks very different: it is not made of complete sentences. This guide is what w
 before writing or editing any text that appears **on a slide**: talks, meeting decks, interview decks, and the slide
 face of a slide note.
 
+**Status:** confirmed. The INFN 29230 deck was rewritten with this guide the same evening, and Dylan said "this looks
+much better" and asked that the style be kept (2026-12-01). The rewrite is a worked example:
+`~/Documents/CV/Applications/INFN_Fellowship_29230_LNL_2026/slides/make_deck.py` (README section "Slide-text pass").
+
 `WRITING_STYLE.md` (the paper guide) still applies to everything that is read as prose: speaker notes, the Details
 drop-downs of a slide note, READMEs, and explanations in a session. When the two disagree on a slide, this guide wins.
 
