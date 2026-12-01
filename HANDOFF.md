@@ -1007,8 +1007,12 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
   `diag.txt` for A/C and `diag_D.txt` for D, identical strings to adopt1; `alt_D_floor30/` = the D list with floor30; `watch_pass2.sh`).
   Cost from the measured ratios: about 70,000 core-h (A/C beam x0.28, D x0.81), 3-4 days at 1,000 cores. AFS 53 %, EOS group 19 %,
   30-day ledger 15,175 core-h estimated, about 25,000 real (the test campaign cost 16,080 against its estimate of 6,600), of 300,000. `make_pass2_jobs.py` now takes `--switches-d`.
-- **Dylan still decides:** (1) the switches (recommendation above; `floor30` on D); (2) run on `77fb1d31` with WFT_DIAG (staged this
-  way) or make the switches code defaults first (~2 h); (3) B stays on pass 1; (4) roadmap 4.8 deferred; (5) chamber distance at stage 3.
+- **Dylan decided 12-01 ~17:30:** switches = `ringing` (A, C), `headon`, `t0prior`, `floor30` on A, C **and D** (same treatment, "if
+  it doesn't hurt": the D confirmation is `adopt2`, 4782101); `seedrank`, `tctol`, `osc` out; B stays on pass 1. The staged lists
+  were regenerated to match (`--switches ringing,headon,t0prior,floor30`, one `diag.txt` for all chambers, the same string as
+  adopt1 A/C and adopt2 D; the D list without floor30 is kept in `alt_D_nofloor30/`).
+- **Still open:** how the switches enter the code (WFT_DIAG overrides on `77fb1d31`, as staged, or code defaults first); explained to
+  Dylan, waiting for his answer. No submission before that answer and before the adopt1 A/C comparison is read.
 
 **(Below: the 11-30 state.)** Dylan wants pass 2 (if needed) submitted on the evening of 12-01.
 
