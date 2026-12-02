@@ -983,9 +983,9 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 A and C submitted, D after its checks — updated 2026-12-02 (dylan-MS-7C84)
+## n_TOF tracking: pass 2 A and C running, D (no floor30) after them — updated 2026-12-02 (dylan-MS-7C84)
 
-**Resume:** A and C submitted 12-02 (4783314-6); D's floor30 check failed, Dylan decides D without floor30, then new deploy + submit D.
+**Resume:** A/C pass 2 running (4783314-6); D (no floor30, code 9aef4870) waits: read `d2_checks.log`, then run `SUBMIT_D.txt` after A/C.
 
 **Goal:** re-reconstruct the n_TOF tracks of A, C and D (pass 2) with the switches adopted from the phase-4 test campaign.
 
@@ -1003,10 +1003,17 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
   (a) gated, 16-75 ms, wall-confirmed events vs `ref`: `adopt1` (headon+t0prior) lost 31 / gained 456 (net +425); `adopt2` (+floor30)
   lost 235 / gained 511 (net +276). At 30-75 ms: +205 vs +149. So floor30 costs D ~150 wall-confirmed late events net (~1 %) and raises
   the same-chamber pair fraction 0.0135 -> 0.0168. Same as floor30 alone on D (lost 221 / gained 200): its losses stay, its gains overlap headon's.
-  **Recommendation: D without floor30** (= `adopt1` D). Needs the D recipe in `rerun/ntof/ntof_recipe.py` without floor30, commit, deploy a new
-  `code_<hash>`, regenerate the D list (`make_pass2_jobs.py --code <hash> --recipe`, D only) and an equivalence check of the new code against
-  `adopt1` D (`p4chain_equiv.sub cfg=... base=adopt1`), then submit D (`tomorrow`, 240 cores). `alt_D_nofloor30/` is the old WFT_DIAG form on
-  77fb1d31, not usable as is with the 6-field lists. `make_report.py` has no adopt2/recipeD section yet (tables only).
+- **Dylan 12-02: D without floor30, and D is submitted only after A and C finish.** Done for that:
+  `ntof_recipe.py` D = headon + t0prior (commit `9aef4870`, deployed `lxplus:~/x17rerun/code_9aef4870`; vs 6561d588 only the D recipe and
+  a comment in `wft/reco.py` differ, so A/C on 6561d588 run the same code). The D list is unchanged (same md5); `SUBMIT_D.txt` in
+  `~/x17rerun/ntof/pass2_2026-12-01/` holds the D line on the new code, and line 1 of `SUBMIT.txt` is commented out as superseded.
+  Equivalence test **4783317** = the 77 D test jobs on code_9aef4870 with no override (`out/recipe2`, logs `p4jobs_77fb1d31/log_recipe2_D`).
+  **`d2_checks.sh` runs on the desktop** (started 12-02 ~07:15, log `d2_checks.log` at the repo root, untracked): waits for 4783317, packs
+  `stage2_recipe2D.tar` + `stage2_adopt1D.tar`, submits `p4chain_equiv.sub cfg=recipe2D base=adopt1D`, prints its D summary, then waits for
+  4783314-6 (A/C) and prints their exit counts. It never submits D. Pass bar: like recipeD vs adopt2 (~70 one-set tracks of 26k, D node
+  level ~30). Dies on reboot/sleep/Windows: restart it (check `condor_q` first so nothing is submitted twice).
+- **Next:** when `d2_checks.log` ends with "A/C pass 2 out of the queue": read the equivalence block, check the A/C exit counts
+  (and `bash watch_pass2.sh` for retries/holds), then run `SUBMIT_D.txt` on lxplus (240 cores). Then CAMPAIGN.md section 8 for all three.
 
 **Update 2026-12-01 23:10 (desktop, Ubuntu):**
 - **`d_checks.sh` started on the desktop at 22:56** (nohup, PID 265959, log `d_checks.log` at the repo root, not tracked). It

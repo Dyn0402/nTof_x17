@@ -4,6 +4,13 @@ This folder holds what pass 2 needs on top of the pass-1 machinery (`../condor/`
 `../improve/phase4/CAMPAIGN.md` section 8, and the switches are judged by the phase-4 test campaign (sections 6 and 7
 there). Dylan decides whether pass 2 runs and with which switches.
 
+## State on 2026-12-02
+
+- **A and C are submitted** on code `6561d588`: clusters 4783314 (testmatch), 4783315 and 4783316 (workday), 7,874 jobs.
+- **`floor30` is off on D** (Dylan): with `headon` and `t0prior` it cost D about 150 wall-confirmed late events net
+  (`../improve/phase4/results/d_gates.csv`, rows `adopt1` and `adopt2`). The recipe was changed in code `9aef4870`. D is
+  submitted after A and C finish, with `SUBMIT_D.txt` in the lxplus folder; the D job list itself did not change.
+
 ## State on 2026-12-01
 
 - The test campaign finished (1,848 of 1,848 jobs, exit code 0) and is judged in
