@@ -1,0 +1,3 @@
+adopt2 vs ref: A-C cosmic lines.  ref 0, adopt2 0, in both 0, only ref 0, only adopt2 0
+
+view   sample          n   sig ref   sig cfg      diff      +-   (1e-3 tan)

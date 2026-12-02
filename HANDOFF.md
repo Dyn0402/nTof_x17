@@ -985,7 +985,7 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 
 ## n_TOF tracking: pass 2 A and C submitted, D after its checks — updated 2026-12-02 (dylan-MS-7C84)
 
-**Resume:** A and C submitted 12-02 (4783314-6); read D checks (a) and (b), then submit line 1 of `SUBMIT.txt` (D).
+**Resume:** A and C submitted 12-02 (4783314-6); D's floor30 check failed, Dylan decides D without floor30, then new deploy + submit D.
 
 **Goal:** re-reconstruct the n_TOF tracks of A, C and D (pass 2) with the switches adopted from the phase-4 test campaign.
 
@@ -996,9 +996,17 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - A and C did not wait on (a)/(b) (those are D only). Dylan said go: lines 2-4 of `SUBMIT.txt` (in `submit_AC.sh` there) submitted ~09:00,
   `code_6561d588`: **4783314** testmatch (480), **4783315** workday_0 (4,000), **4783316** workday_1 (3,394) = 7,874 A/C jobs, 3 x 60 x 4 = 720 cores.
   Shim: budget OK, est. 28,153 core-h (the shim's estimates were low before: 6,600 booked against 16,080 spent).
-- **Still to do for D:** read (a) `adopt2` against `ref` on D (`d_gates.py` on `out/final_adopt2.tar`) and (b) `recipeD` against `adopt2`,
-  copy the tables into `results/`, re-run `make_report.py`. If both are clean, run line 1 of `SUBMIT.txt` (D, `tomorrow`, 60 x 4 = 240 cores,
-  so 960 in total, under the cap). If `floor30` hurts D, see step 3 below. `bash watch_pass2.sh` every few hours.
+- **D checks read 12-02: (b) passes, (a) FAILS -> D NOT submitted; Dylan decides.** Tables in `rerun/ntof/improve/phase4/results/`
+  (`adopt2_*`, `recipeD_vs_adopt2_*`, new `adopt1_*` with D, `d_gates.csv` rows `adopt1`/`adopt2`).
+  (b) recipe 6561d588 vs `adopt2` on D: 26,383 paired, 34/37 in one set only, totals/pointing/pairs identical. D's own node level
+  (`ref` vs r3_final) is 14/15, so 2-3x that, scattered over 21 acquisitions: accepted as node scatter.
+  (a) gated, 16-75 ms, wall-confirmed events vs `ref`: `adopt1` (headon+t0prior) lost 31 / gained 456 (net +425); `adopt2` (+floor30)
+  lost 235 / gained 511 (net +276). At 30-75 ms: +205 vs +149. So floor30 costs D ~150 wall-confirmed late events net (~1 %) and raises
+  the same-chamber pair fraction 0.0135 -> 0.0168. Same as floor30 alone on D (lost 221 / gained 200): its losses stay, its gains overlap headon's.
+  **Recommendation: D without floor30** (= `adopt1` D). Needs the D recipe in `rerun/ntof/ntof_recipe.py` without floor30, commit, deploy a new
+  `code_<hash>`, regenerate the D list (`make_pass2_jobs.py --code <hash> --recipe`, D only) and an equivalence check of the new code against
+  `adopt1` D (`p4chain_equiv.sub cfg=... base=adopt1`), then submit D (`tomorrow`, 240 cores). `alt_D_nofloor30/` is the old WFT_DIAG form on
+  77fb1d31, not usable as is with the 6-field lists. `make_report.py` has no adopt2/recipeD section yet (tables only).
 
 **Update 2026-12-01 23:10 (desktop, Ubuntu):**
 - **`d_checks.sh` started on the desktop at 22:56** (nohup, PID 265959, log `d_checks.log` at the repo root, not tracked). It

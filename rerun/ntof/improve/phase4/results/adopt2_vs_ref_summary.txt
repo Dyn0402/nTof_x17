@@ -1,0 +1,24 @@
+adopt2 vs ref.  Gated tracks; paired = same event, nearest position.  Differences config - ref (median / 68 % half-width / 95 % half-width; f>tol = fraction with |d| > 0.0001).
+
+=== chamber D
+ ToF ms  n_trig    cfg    ref  cfg/trg  ref/trg paired  onlyC  onlyR  ev C  ev R  wallP  wallC  wallR   hoC  pairC  pairR
+    all  363766  26420  25724   0.0726   0.0707  25009   1411    715  1299   695  0.688  0.478  0.474  0.52 0.0168 0.0136
+    1-3   29860    109    101   0.0037   0.0034     90     19     11    18    11  0.278  0.316  0.545  0.42 0.0093 0.0000
+    3-5   26681    105    105   0.0039   0.0039    100      5      5     5     5  0.400  0.400  0.400  0.60 0.0096 0.0096
+    5-8   41246    694    751   0.0168   0.0182    655     39     96    37    95  0.289  0.282  0.219  0.59 0.0073 0.0054
+   8-12   49778   1663   1681   0.0334   0.0338   1540    123    141   117   140  0.323  0.341  0.319  0.54 0.0177 0.0145
+  12-16   38844    848    792   0.0218   0.0204    738    110     54   108    53  0.401  0.409  0.444  0.55 0.0168 0.0167
+  16-25   55482   6000   5688   0.1081   0.1025   5433    567    255   508   242  0.534  0.481  0.588  0.54 0.0504 0.0446
+  25-75  116263  13756  13541   0.1183   0.1165  13449    307     92   290    92  0.985  0.964  0.978  0.47 0.0033 0.0021
+  differences (all ToF):
+     x_local: med +0  w68 0  w95 8.242e-13  f>tol 0.0161  max 291.9
+     y_local: med +0  w68 0  w95 0.000122  f>tol 0.0509  max 355.9
+        tanx: med +0  w68 3.331e-16  w95 2.063e-07  f>tol 0.0207  max 0.8201
+        tany: med +0  w68 4.837e-16  w95 1.627e-05  f>tol 0.0302  max 0.9574
+        x_t0: med +0  w68 1.137e-13  w95 4.551e-11  f>tol 0.0152  max 369
+        y_t0: med +0  w68 3.588e-13  w95 9.11e-05  f>tol 0.0429  max 415
+  flags cfg/ref: t0_railed 0.0828/0.0864;  split children t0_railed 0.328/0.390 (n 1828/1702);  low_charge 0.0000/0.0000;  d_faint 0.7541/0.7434;  censored_window 0.4345/0.4185
+  pointing (>= 25 ms) cfg/ref: n 13764/13549;  dca<15 0.585/0.586;  half-width (q68 within 45 mm) 16.18/16.19 mm
+  same-chamber pair events cfg/ref: 436/346 (0.0168/0.0136 of events)
+
+Columns: onlyC/onlyR = tracks only in the config / reference; ev C/R = events with gated tracks only in one set; wallP/C/R = wall fraction of paired / only-config / only-ref tracks; hoC = fraction of the only-config tracks at |tanx| < 0.08; pairC/R = events with >= 2 gated tracks in the chamber.
