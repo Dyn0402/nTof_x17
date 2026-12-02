@@ -4,11 +4,14 @@
 Pass 2 is pass 1 plus the switches adopted from the phase-4 test campaign (rerun/ntof/improve/phase4/results/
 report.html; Dylan, 2026-12-01):
 
-    floor30   seed.SIG_FLOOR_LOCAL_MM = 30      the seeding floor judged within 30 mm (roadmap 4.12)   A, C, D
+    floor30   seed.SIG_FLOOR_LOCAL_MM = 30      the seeding floor judged within 30 mm (roadmap 4.12)   A, C
     t0prior   reco.TWO_TRACK_T0_PRIOR = True    the t0 prior on split children (4.3)                   A, C, D
     headon    wft_beam.HEADON_RESCUE_BEAM       the head-on rescue (4.5)                               A, C, D
     ringing   deflect_hits                      the ringing correction of the waveforms (4.10)         A, C
     reco.STORE_PROFILES = True                  the depth profile of each candidate (4.11; no fit changes)
+
+floor30 is off on D (Dylan, 2026-12-02): run with headon and t0prior, it costs D ~150 wall-confirmed events at
+16-75 ms net (adopt1 D +425 vs adopt2 D +276 against ref; results/d_gates.csv), its gains overlapping headon's.
 
 Not adopted: seedrank (4.4, no change after 16 ms), tctol (4.1, removes 2-3 % of real late tracks; stage 3 keeps the
 flag xy_time_ok), osc (4.9, D loses wall-confirmed events).  Chamber B was not in the test campaign and stays on
@@ -26,7 +29,9 @@ _PASS2 = dict(wft={'seed.SIG_FLOOR_LOCAL_MM': 30.0, 'reco.TWO_TRACK_T0_PRIOR': T
 RECIPES = {
     'pass1': {arm: dict(PASS1) for arm in 'ABCD'},
     'pass2': {'A': dict(_PASS2, ringing='deflect_hits'), 'C': dict(_PASS2, ringing='deflect_hits'),
-              'D': dict(_PASS2, ringing='none'), 'B': dict(PASS1)},
+              'D': dict(_PASS2, wft={k: v for k, v in _PASS2['wft'].items() if k != 'seed.SIG_FLOOR_LOCAL_MM'},
+                        ringing='none'),
+              'B': dict(PASS1)},
 }
 DEFAULT = 'pass2'
 
