@@ -1,5 +1,53 @@
 # Handoff
 
+## γ-flash characterisation (ntof_gamma_flash/) — updated 2026-12-03 (dylan-MS-7C84)
+
+**Resume:** study done and on main; Dylan reads the report, then answer his comments and the three open questions below.
+
+**Goal:** establish what deposits the flash charge in the MM chambers at n_TOF and what the detector and the DREAM
+readout do during and after it, from existing data and simulation only.
+
+**Done:**
+- Nine sub-studies in `ntof_gamma_flash/`, each with a `FINDINGS.md`; entry point `ntof_gamma_flash/README.md`.
+- Result: the charge is deposited by secondaries (mostly protons) of fast neutrons of 10 MeV to a few hundred MeV.
+  Photons deposit < 2 %. No charged particle comes from the target. 3.5e7 primary electrons per dedicated pulse in A.
+- First absolute gas gain: A 2.5e4 at 540 V, C 2.3e4 at 525 V (+35/−25 %); row added to `docs/PARAMETERS.md`.
+- Report: `$WORK_DATA/nTof_x17/gamma_flash/report/report.html`, copied to EOS
+  `/eos/experiment/ntof/data/x17/july_beam/analysis/gamma_flash/`. Not published on the CERN notes site (offered).
+- Geant4 flash sources: `MX17_Full_Geant` branch `gamma-flash` (commits b59ce6a, 6091846), pushed to origin on
+  12-03, **not merged**: origin/main moved since the branch point, so a merge needs a rebuild and a check first.
+
+**In progress / where it stopped:**
+- Nothing running. All simulations and agents finished.
+
+**Next steps:**
+1. Dylan's answers to three questions: where the lead removed on 4 Aug stood and how thick; where the beam pipe
+   ended below and above the setup; whether anything else was in or near the beam in the hall. With them, rerun
+   `hall_g4` with the real pipe ends and material (the no-target level is short by ×1.4–3).
+2. Merge `gamma-flash` into `MX17_Full_Geant` main after a rebuild and a regression run of a standard case; then
+   remove the worktree `~/CLionProjects/MX17_Full_Geant_gflash` (its build is what `g4/run_campaign.py` and
+   `g4/hall_ps_run.py` call).
+3. Delete the intermediates in `$WORK_DATA/nTof_x17/gamma_flash/` (54 GB) once Dylan agrees. Before that, copy to
+   EOS what exists only there: `out/` (figures), `out/hall_g4/station_phase_space_ours_shielding.npy`, and the
+   `g4/` and `hall_g4/` outputs if a rerun is to be avoided.
+4. If wanted: publish the report on the CERN notes page (`publish-note`).
+
+**Gotchas / decisions:**
+- Open physics points (in the report's last section): simulated charge falls with height, data flat; simulation has
+  15 % of the charge in the first 40 ns, data < 2 %; the digitised strip carries 4.2× the average charge; recovery
+  time constant 17 ms + 2 % offset or 60–80 ms; B and D not characterised.
+- The detrended supply-current estimator of the August note reads 15–20 % high (A run_79 = 125 nC, not 143–164).
+  The August note itself was not edited.
+- The hall model's normalisation: ×0.43 brings its in-beam neutrons at 10–200 MeV to the measured flux. Predictions
+  are quoted as a range between ×0.43 and the FLUKA files as they are.
+- Subagents cannot write `.md` files; they write `.txt` and the main session renames.
+- EOS from the desktop: `eosls.py`, `eosget.py`, `eosput.py` with `~/.venvs/xrd/bin/python` (Kerberos ticket).
+
+**Key files & commands:**
+- `ntof_gamma_flash/make_report.py` — builds the report from the result tables and `$WORK_DATA/.../out/` figures.
+- `.venv/bin/python ntof_gamma_flash/synthesis/time_profile.py && .venv/bin/python ntof_gamma_flash/synthesis/budget.py && .venv/bin/python ntof_gamma_flash/make_report.py`
+- `~/.venvs/xrd/bin/python ntof_gamma_flash/eosput.py $WORK_DATA/nTof_x17/gamma_flash/report /eos/experiment/ntof/data/x17/july_beam/analysis/gamma_flash`
+
 ## Paper I length and reorganization: v3, v4, v5 and the technical report — updated 2026-12-01 (dylan-MS-7C84)
 
 **Resume:** Paper I reordered and shortened as `papers/paper1_v5` (body 28 pages); next is Dylan's read of v5, then decide gas-first, the appendices and when v5 replaces v2 on Overleaf.
