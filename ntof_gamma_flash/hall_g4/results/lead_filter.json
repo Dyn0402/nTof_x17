@@ -1,0 +1,192 @@
+{
+ "0-50 ns": {
+  "electrons": {
+   "no_lead": 1262244.954154951,
+   "lead_total_xs": 871972.8332705249,
+   "lead_nonelastic_xs": 935408.9326054433,
+   "factor_total": 0.6908111063547836,
+   "factor_nonelastic": 0.7410676743260833
+  },
+  "photon fluence": {
+   "no_lead": 12.131703957964591,
+   "lead_total_xs": 6.597697438620893,
+   "lead_nonelastic_xs": 6.991222386491875,
+   "factor_total": 0.5438393041473316,
+   "factor_nonelastic": 0.5762770350081008
+  },
+  "neutron fluence >50 keV": {
+   "no_lead": 18.622501097369323,
+   "lead_total_xs": 15.404162689606618,
+   "lead_nonelastic_xs": 16.596134791716338,
+   "factor_total": 0.8271801198488136,
+   "factor_nonelastic": 0.8911872097599588
+  },
+  "charged fluence": {
+   "no_lead": 1.5106281668373818,
+   "lead_total_xs": 0.8896808426935712,
+   "lead_nonelastic_xs": 0.9482345128990599,
+   "factor_total": 0.588947606184378,
+   "factor_nonelastic": 0.627708746411278
+  }
+ },
+ "50-200 ns": {
+  "electrons": {
+   "no_lead": 6382583.394953447,
+   "lead_total_xs": 4854864.495409264,
+   "lead_nonelastic_xs": 5600967.319380415,
+   "factor_total": 0.7606425478510609,
+   "factor_nonelastic": 0.8775392302447568
+  },
+  "photon fluence": {
+   "no_lead": 37.67200999294002,
+   "lead_total_xs": 28.640078543509603,
+   "lead_nonelastic_xs": 33.02066541263623,
+   "factor_total": 0.7602482200678153,
+   "factor_nonelastic": 0.8765304909088873
+  },
+  "neutron fluence >50 keV": {
+   "no_lead": 141.23408249525974,
+   "lead_total_xs": 109.29185554971596,
+   "lead_nonelastic_xs": 125.06930774661197,
+   "factor_total": 0.7738348535905569,
+   "factor_nonelastic": 0.885546218992924
+  },
+  "charged fluence": {
+   "no_lead": 1.8514182679372448,
+   "lead_total_xs": 1.3823231290455935,
+   "lead_nonelastic_xs": 1.5847761113259413,
+   "factor_total": 0.7466293019705952,
+   "factor_nonelastic": 0.8559795151484691
+  }
+ },
+ "200-1000 ns": {
+  "electrons": {
+   "no_lead": 648361.6988895521,
+   "lead_total_xs": 455913.30692852015,
+   "lead_nonelastic_xs": 554226.3772153781,
+   "factor_total": 0.7031774204265335,
+   "factor_nonelastic": 0.8548104833530429
+  },
+  "photon fluence": {
+   "no_lead": 6.331009210224317,
+   "lead_total_xs": 4.358086320203441,
+   "lead_nonelastic_xs": 5.311686503812793,
+   "factor_total": 0.6883715021556615,
+   "factor_nonelastic": 0.8389952261062328
+  },
+  "neutron fluence >50 keV": {
+   "no_lead": 25.817760607643365,
+   "lead_total_xs": 19.288005954423806,
+   "lead_nonelastic_xs": 22.965386394245353,
+   "factor_total": 0.7470828414418553,
+   "factor_nonelastic": 0.8895189146438377
+  },
+  "charged fluence": {
+   "no_lead": 0.0418250868823484,
+   "lead_total_xs": 0.029129108317824774,
+   "lead_nonelastic_xs": 0.034613625409196075,
+   "factor_total": 0.6964506349924222,
+   "factor_nonelastic": 0.8275804783517184
+  }
+ },
+ "1-10 us": {
+  "electrons": {
+   "no_lead": 148705.68790933696,
+   "lead_total_xs": 96952.88071975259,
+   "lead_nonelastic_xs": 135005.86894023136,
+   "factor_total": 0.6519782940573391,
+   "factor_nonelastic": 0.9078729323557676
+  },
+  "photon fluence": {
+   "no_lead": 1.961315874199274,
+   "lead_total_xs": 0.9421609969791913,
+   "lead_nonelastic_xs": 1.1498855776671988,
+   "factor_total": 0.4803718816398392,
+   "factor_nonelastic": 0.5862827058067077
+  },
+  "neutron fluence >50 keV": {
+   "no_lead": 40.44098447842498,
+   "lead_total_xs": 27.20654569353153,
+   "lead_nonelastic_xs": 39.773788673633696,
+   "factor_total": 0.6727468691580952,
+   "factor_nonelastic": 0.983501989049074
+  },
+  "charged fluence": {
+   "no_lead": 0.05629779079130433,
+   "lead_total_xs": 0.02047347187706467,
+   "lead_nonelastic_xs": 0.02047347187706467,
+   "factor_total": 0.36366385943916957,
+   "factor_nonelastic": 0.36366385943916957
+  }
+ },
+ "10-100 us": {
+  "electrons": {
+   "no_lead": 88547.23894863161,
+   "lead_total_xs": 26727.180825870677,
+   "lead_nonelastic_xs": 27719.152978372655,
+   "factor_total": 0.3018409285621628,
+   "factor_nonelastic": 0.313043673721472
+  },
+  "photon fluence": {
+   "no_lead": 3.7284730614725947,
+   "lead_total_xs": 1.12121501236512,
+   "lead_nonelastic_xs": 1.12121501236512,
+   "factor_total": 0.3007169406562068,
+   "factor_nonelastic": 0.3007169406562068
+  },
+  "neutron fluence >50 keV": {
+   "no_lead": 0.0,
+   "lead_total_xs": 0.0,
+   "lead_nonelastic_xs": 0.0,
+   "factor_total": NaN,
+   "factor_nonelastic": NaN
+  },
+  "charged fluence": {
+   "no_lead": 0.2367953169340081,
+   "lead_total_xs": 0.07722698877166109,
+   "lead_nonelastic_xs": 0.07722698877166109,
+   "factor_total": 0.32613393614191827,
+   "factor_nonelastic": 0.32613393614191827
+  }
+ },
+ "0-1000 ns": {
+  "electrons": {
+   "no_lead": 8293190.047997951,
+   "lead_total_xs": 6182750.635608308,
+   "lead_nonelastic_xs": 7090602.629201236,
+   "factor_total": 0.7455213976557644,
+   "factor_nonelastic": 0.8549909730952048
+  },
+  "photon fluence": {
+   "no_lead": 56.13472316112892,
+   "lead_total_xs": 39.59586230233394,
+   "lead_nonelastic_xs": 45.3235743029409,
+   "factor_total": 0.7053720063547497,
+   "factor_nonelastic": 0.8074071047405768
+  },
+  "neutron fluence >50 keV": {
+   "no_lead": 185.67434420027243,
+   "lead_total_xs": 143.9840241937464,
+   "lead_nonelastic_xs": 164.6308289325737,
+   "factor_total": 0.77546537091006,
+   "factor_nonelastic": 0.8866643888883177
+  },
+  "charged fluence": {
+   "no_lead": 3.403871521656975,
+   "lead_total_xs": 2.3011330800569896,
+   "lead_nonelastic_xs": 2.567624249634197,
+   "factor_total": 0.6760340586935014,
+   "factor_nonelastic": 0.7543246662800892
+  }
+ },
+ "in-beam photons": {
+  "no_lead": 4245531.126345337,
+  "factor_total": 0.2058300824513161,
+  "factor_nonelastic": 0.20589447651167256
+ },
+ "in-beam neutrons": {
+  "no_lead": 69213547.91273808,
+  "factor_total": 0.6483751819819319,
+  "factor_nonelastic": 0.9730219251349512
+ }
+}

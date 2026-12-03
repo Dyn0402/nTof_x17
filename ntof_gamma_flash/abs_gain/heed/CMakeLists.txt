@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(heed_muon)
+find_package(Garfield REQUIRED)
+add_executable(heed_muon heed_muon.cc)
+target_link_libraries(heed_muon Garfield::Garfield)

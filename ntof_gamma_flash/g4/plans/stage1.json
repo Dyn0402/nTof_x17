@@ -1,0 +1,347 @@
+{
+ "beam_capsule_g_0.1MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_g_0.3MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_g_1MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_g_3MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_g_10MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_g_30MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_g_100MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_g_1000MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_0.1MeV": {
+  "jobs": 2,
+  "nev": 375000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_1MeV": {
+  "jobs": 2,
+  "nev": 375000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_3MeV": {
+  "jobs": 2,
+  "nev": 375000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_10MeV": {
+  "jobs": 2,
+  "nev": 375000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_30MeV": {
+  "jobs": 2,
+  "nev": 375000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_100MeV": {
+  "jobs": 2,
+  "nev": 135000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_300MeV": {
+  "jobs": 2,
+  "nev": 135000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_n_1000MeV": {
+  "jobs": 2,
+  "nev": 135000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_em_10MeV": {
+  "jobs": 2,
+  "nev": 150000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_em_100MeV": {
+  "jobs": 2,
+  "nev": 45000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_ep_10MeV": {
+  "jobs": 2,
+  "nev": 150000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_ep_100MeV": {
+  "jobs": 2,
+  "nev": 45000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_mum_1000MeV": {
+  "jobs": 2,
+  "nev": 450000,
+  "sec_per_job": 150
+ },
+ "beam_capsule_mum_10000MeV": {
+  "jobs": 2,
+  "nev": 450000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_0.1MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_0.3MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_1MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_3MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_10MeV": {
+  "jobs": 2,
+  "nev": 1500000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_30MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_100MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_none_g_1000MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_0.1MeV": {
+  "jobs": 2,
+  "nev": 750000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_1MeV": {
+  "jobs": 2,
+  "nev": 750000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_3MeV": {
+  "jobs": 2,
+  "nev": 750000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_10MeV": {
+  "jobs": 2,
+  "nev": 750000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_30MeV": {
+  "jobs": 2,
+  "nev": 750000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_100MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_300MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_none_n_1000MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "beam_none_em_10MeV": {
+  "jobs": 2,
+  "nev": 150000,
+  "sec_per_job": 150
+ },
+ "beam_none_em_100MeV": {
+  "jobs": 2,
+  "nev": 45000,
+  "sec_per_job": 150
+ },
+ "beam_none_ep_10MeV": {
+  "jobs": 2,
+  "nev": 150000,
+  "sec_per_job": 150
+ },
+ "beam_none_ep_100MeV": {
+  "jobs": 2,
+  "nev": 45000,
+  "sec_per_job": 150
+ },
+ "beam_none_mum_1000MeV": {
+  "jobs": 2,
+  "nev": 450000,
+  "sec_per_job": 150
+ },
+ "beam_none_mum_10000MeV": {
+  "jobs": 2,
+  "nev": 450000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_mum_300MeV": {
+  "jobs": 2,
+  "nev": 90000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_mum_1000MeV": {
+  "jobs": 2,
+  "nev": 90000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_mum_3000MeV": {
+  "jobs": 2,
+  "nev": 90000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_mum_10000MeV": {
+  "jobs": 2,
+  "nev": 90000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_g_0.3MeV": {
+  "jobs": 2,
+  "nev": 600000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_g_1MeV": {
+  "jobs": 2,
+  "nev": 600000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_g_3MeV": {
+  "jobs": 2,
+  "nev": 600000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_g_10MeV": {
+  "jobs": 2,
+  "nev": 600000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_g_100MeV": {
+  "jobs": 2,
+  "nev": 120000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_n_1MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_n_10MeV": {
+  "jobs": 2,
+  "nev": 300000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_n_100MeV": {
+  "jobs": 2,
+  "nev": 75000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_n_1000MeV": {
+  "jobs": 2,
+  "nev": 75000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_em_10MeV": {
+  "jobs": 2,
+  "nev": 45000,
+  "sec_per_job": 150
+ },
+ "halo_capsule_em_100MeV": {
+  "jobs": 2,
+  "nev": 37500,
+  "sec_per_job": 150
+ },
+ "halo_capsule_p_1000MeV": {
+  "jobs": 2,
+  "nev": 37500,
+  "sec_per_job": 150
+ },
+ "halo_capsule_pim_1000MeV": {
+  "jobs": 2,
+  "nev": 37500,
+  "sec_per_job": 150
+ },
+ "iso_capsule_g_0.3MeV": {
+  "jobs": 2,
+  "nev": 675000,
+  "sec_per_job": 150
+ },
+ "iso_capsule_g_1MeV": {
+  "jobs": 2,
+  "nev": 675000,
+  "sec_per_job": 150
+ },
+ "iso_capsule_g_3MeV": {
+  "jobs": 2,
+  "nev": 675000,
+  "sec_per_job": 150
+ },
+ "iso_capsule_g_10MeV": {
+  "jobs": 2,
+  "nev": 675000,
+  "sec_per_job": 150
+ },
+ "iso_capsule_n_0.1MeV": {
+  "jobs": 2,
+  "nev": 225000,
+  "sec_per_job": 150
+ },
+ "iso_capsule_n_1MeV": {
+  "jobs": 2,
+  "nev": 225000,
+  "sec_per_job": 150
+ },
+ "iso_capsule_n_10MeV": {
+  "jobs": 2,
+  "nev": 225000,
+  "sec_per_job": 150
+ },
+ "iso_capsule_n_100MeV": {
+  "jobs": 2,
+  "nev": 75000,
+  "sec_per_job": 150
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "controls_systematic": {
+  "hours 95/5": {
+   "rms_ln": 0.11975351482238479,
+   "excess_ln": 0.0,
+   "n": 8,
+   "controls": [
+    "ctl_95_5_3He_44_vs_45",
+    "ctl_95_5_Pbin_46_47_vs_48_49"
+   ],
+   "ratios": [
+    1.183,
+    0.837,
+    1.033,
+    1.103,
+    1.031,
+    0.871,
+    1.133,
+    0.911
+   ]
+  },
+  "same evening 95/5 (none)": {
+   "rms_ln": 0.347570940863469,
+   "excess_ln": 0.23838692093684538,
+   "n": 4,
+   "controls": [
+    "ctl_95_5_none_early_late"
+   ],
+   "ratios": [
+    1.04,
+    1.272,
+    0.853,
+    1.88
+   ]
+  },
+  "hours 90/10 (3He, B4C)": {
+   "rms_ln": 0.08977727320623512,
+   "excess_ln": 0.0,
+   "n": 8,
+   "controls": [
+    "ctl_90_10_3He_41_vs_42",
+    "ctl_90_10_B4C_38_vs_39_40"
+   ],
+   "ratios": [
+    0.845,
+    1.098,
+    0.98,
+    0.966,
+    0.914,
+    0.882,
+    0.957,
+    1.005
+   ]
+  },
+  "gas settling day 90/10 (Marex)": {
+   "rms_ln": 0.3705353310708102,
+   "excess_ln": 0.3669194033268841,
+   "n": 4,
+   "controls": [
+    "ctl_90_10_marex_32_33_vs_34_37"
+   ],
+   "ratios": [
+    1.295,
+    1.489,
+    1.6,
+    1.379
+   ]
+  },
+  "production Aug": {
+   "rms_ln": 0.04944448947232143,
+   "excess_ln": 0.03067947093637299,
+   "n": 8,
+   "controls": [
+    "ctl_prod_before_130_vs_132",
+    "ctl_prod_runs_100_to_112"
+   ],
+   "ratios": [
+    0.92,
+    0.951,
+    0.945,
+    0.929,
+    1.03,
+    0.988,
+    1.018,
+    0.99
+   ]
+  }
+ },
+ "systematic_used": {
+  "a_target_vs_none_95_5": "gas settling day 90/10 (Marex)",
+  "a2_target_vs_none_late3He": "gas settling day 90/10 (Marex)",
+  "b_pb_filter": "hours 95/5",
+  "c_b4c_vs_3he": "hours 90/10 (3He, B4C)",
+  "d_lead_removal": "production Aug",
+  "d2_lead_removal_wide": "production Aug",
+  "e1_marex_vs_none": "same evening 95/5 (none)",
+  "e2_gas_3he": "gas settling day 90/10 (Marex)"
+ }
+}

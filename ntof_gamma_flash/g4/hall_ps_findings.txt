@@ -1,0 +1,293 @@
+HALL PHASE SPACE THROUGH THE DETECTOR SIMULATION (2026-12-03)
+==============================================================
+
+What was done
+-------------
+We ran the hall model's station phase space directly through the MX17 detector
+simulation (MX17_Full_Geant, branch gamma-flash, commit 6091846, worktree
+~/CLionProjects/MX17_Full_Geant_gflash). This makes the flash prediction direct:
+no response table and no fold.
+
+The input is station_phase_space_ours_shielding.npy (447,081 records). Each
+record is a particle entering the station cylinder (r < 70 cm about the beam
+axis, 1890 < h < 2010 cm). Its weight is the number of such particles per pulse
+of 8.5e12 protons at the FLUKA-dump normalisation. The sum of the weights is
+8.1e7 particles per pulse. In-beam neutrons carry 7.0e7 of that.
+
+Generator (--flash-ps <file>, --flash-ps-range a b, --flash-ps-h0 cm):
+- The record file is text, written by hall_ps_convert.py. The converter
+  shuffles the records with a fixed seed, so any contiguous range is a fair
+  sample. Each line also carries an in-beam flag (ib).
+- Each event is one record, started on the cylinder surface with its species,
+  kinetic energy and direction.
+- Frame assumption. The schema says x and y are horizontal with the beam axis at
+  x = y = 0, h is the height above the target, and the beam goes along +h. We map
+  hall (x, y, h) to sim (X, Y, Z) = (x, h - 1950 cm, -y), which is right-handed.
+  So the beam axis is sim +Y and 19.5 m is the capsule centre (y = 0).
+- On every use, the record is rotated by a random azimuth about +Y. This
+  assumes the hall field is axially symmetric about the beam. The record keeps
+  its radius, height and polar direction.
+- Time zero. The record's start time is t_hall - 1950 cm / c. This means that
+  t = 0 is the moment an unscattered photon from the target reaches the capsule
+  height. The hall file's own t_rel_ns is t - h/c. It differs from our zero by
+  the record's height offset over c, at most 2 ns.
+- The weight multiplies every scored quantity: histograms, strip bands, and
+  the FlashEvt branch ps_w that the reduction uses.
+- A track that leaves the cylinder is killed. This matches the hall file, in
+  which a particle that leaves and comes back appears again as a new record.
+- The labels kept per event are: entering pdg, energy, radius, start time,
+  creation class, first-interaction class, creator process, source type, entry
+  face, and the in-beam flag. In-beam means r < 4 cm and first-interaction class
+  "none: in-beam, no interaction" (231,577 records, weight 7.4e7).
+
+Runs: gas ArIso9010, two configurations (--target none, and capsule in). The
+records were split into 10 chunks of about 44,700, and each record was used 40
+times. That is 17.9 M events per configuration. We used 10 cores. The runs took
+2.5 min (none) and 4 min (capsule).
+Outputs:
+- /media/ucla/work/nTof_x17/gamma_flash/g4/hall_ps/{none,capsule}/ (237 MB with logs)
+- Converted input: /media/ucla/work/nTof_x17/gamma_flash/g4/hall_ps/station_ps.txt
+
+Hit times are cut at 1e8 ns as before.
+
+Estimator and errors. A per-pulse sum is sum(w q)/40. Its error treats the
+records as independent: err^2 = sum over records of (that record's sum(w q)/40)^2.
+This includes both the sampling of the hall records and our transport.
+Profile and time-histogram errors are the scatter of the 10 chunks.
+Correlations between records from the same hall event (about 10 % of records
+share an event) are ignored.
+
+Code and tables (nTof_x17/ntof_gamma_flash/g4/):
+- Code: hall_ps_convert.py, hall_ps_run.py, hall_ps_reduce.py
+- results/hall_ps_summary.json
+- results/hall_ps_chambers.csv
+- results/hall_ps_entering.csv, hall_ps_beam.csv, hall_ps_face.csv, hall_ps_creation.csv
+- results/hall_ps_time.csv (time bands), hall_ps_time_hist.csv (10 ns bins to 1 us, then log)
+- results/hall_ps_deposit.csv (depositing species x birth location)
+- results/hall_ps_profiles.csv (u, v, and hall-field-only u, v per chamber, 1 cm bins)
+- results/hall_ps_bands.csv (1.56 mm strip bands: mean q, <q^2>/<q>, N_eff)
+Figures in /media/ucla/work/nTof_x17/gamma_flash/out/g4/:
+- hall_ps_profiles_A.png
+- hall_ps_time.png
+- hall_ps_entering.png
+- hall_ps_bands_A.png
+
+1. Primary electrons per chamber per pulse
+------------------------------------------
+Units: primary electrons (W = 26 eV) in the drift gas per 8.5e12-proton pulse.
+The x0.43 column is scaled to the measured in-beam neutron flux above 10 MeV.
+
+                FLUKA norm              x0.43
+no target   D  1.67e7 +- 0.15e7        7.2e6
+            B  1.56e7 +- 0.11e7        6.7e6
+            A  1.64e7 +- 0.13e7        7.0e6
+            C  1.61e7 +- 0.11e7        6.9e6
+            mean 1.62e7 +- 0.09e7      6.95e6 +- 0.39e6
+capsule     D  3.88e7 +- 0.20e7        1.67e7
+            B  4.37e7 +- 0.32e7        1.88e7
+            A  3.85e7 +- 0.22e7        1.66e7
+            C  4.70e7 +- 0.36e7        2.02e7
+            mean 4.20e7 +- 0.15e7      1.81e7 +- 0.06e7
+capsule - none (A)  2.21e7               0.95e7
+
+Comparison with the measurement (chamber A, gain 2.5e4 at 540 V):
+- No target, measured 2.3e7 (1.5-3.4e7). The simulation gives 1.64e7 at the
+  FLUKA normalisation and 7.0e6 at x0.43. At x0.43 the simulation is low by a
+  factor 3.3 (2.1-4.9).
+- Capsule in, measured 3.5e7. The simulation gives 3.85e7 at FLUKA and
+  1.66e7 at x0.43.
+- The part the capsule adds is about 1.2e7 in the data. The simulation gives
+  0.95e7 at x0.43 and 2.2e7 at FLUKA.
+
+The in-beam uncollided part of the capsule run is 3.09e7, or 1.33e7 at x0.43.
+This agrees with the earlier response-table fold (1.03e7 for neutrons only, plus
+the in-beam photons). Therefore the direct run and the fold are consistent.
+
+So the capsule increment, which comes from the in-beam beam, matches the data at
+x0.43. However, the no-target level, which is 75 % hall field, needs a field
+about 3 times larger than the x0.43-scaled hall model, or about 1.4 times its
+FLUKA normalisation. One reading is that the out-of-beam field should not be
+scaled by the in-beam factor. We cannot tell this from the simulation alone.
+
+2. Splits (mean chamber, FLUKA normalisation; multiply by 0.43 for the scaled values)
+--------------------------------------------------------------------------------------
+(a) Entering species, shown as total / of which in-beam uncollided.
+
+                      no target           capsule
+neutron 10-100 MeV    5.1e6 / 2.2e6       1.07e7 / 0.80e7
+neutron >100 MeV      4.1e6 / 0.9e6       9.3e6  / 6.5e6
+proton (all field)    4.6e6 +- 0.8e6      4.2e6
+photon                9.6e5 / 4.7e5       5.3e6  / 4.9e6
+neutron 1-10 MeV      7.8e5 / 2.1e5       4.8e6  / 4.3e6
+neutron <1 MeV        5.4e5 / 2.6e5       7.6e6  / 7.3e6
+e-, e+, pi            1.0e5               1.2e5
+
+Protons entering from the hall field are 28 % of the no-target charge. They come
+from few records, so this number carries the largest error (17 %).
+
+(b) In-beam against hall field.
+- No target: in-beam 4.1e6 (25 %), hall field 1.21e7 (75 %).
+- Capsule: in-beam 3.09e7 (74 %), hall field 1.12e7.
+- The hall field is the same with and without the capsule, within errors, as it
+  should be.
+- Nearly all the charge enters through the bottom face: side 0.7 %, top 0.3 %.
+- By creation volume (no target):
+  - source path 8.0e6 (in-beam plus uncollided high-energy neutrons outside 4 cm)
+  - floor plug 4.3e6
+  - lower pipe and lead insert 2.1e6
+  - collimator 1.6e6
+  - floor concrete 1.1e5
+  - air 1.3e5
+  - walls and roof under 1e5
+
+(c) Time bands after the prompt photon (mean chamber).
+
+                    no target          capsule
+0-50 ns (and <0)    2.8e6  (17 %)      5.8e6  (14 %)
+50-200 ns           1.16e7 (72 %)      2.02e7 (48 %)
+200-1000 ns         1.1e6  (7 %)       3.6e6  (9 %)
+1-10 us             4.5e5  (3 %)       1.01e7 (24 %)
+10-100 us           2.1e5  (1 %)       2.2e6  (5 %)
+>= 100 us           4e4                1.9e5
+
+- The prompt structure peaks at 60-80 ns. Half the charge before 1 us arrives
+  by 90 ns, and 90 % by 180 ns (no target) or 240 ns (capsule). This is the
+  arrival of the 100-1000 MeV neutrons and of the protons they make.
+- The capsule adds a second peak at 1-3 us. It is in-beam neutrons of 3 keV to
+  0.7 MeV (median 80 keV) that scatter in the capsule and then make proton
+  recoils (hadElastic) in the isobutane of the drift gas. These give 7.3e6 of
+  the 1.0e7 in that band.
+- Part of this band (2.0e6) is energy that Geant4 deposits locally at the
+  neutron's own step (sub-threshold nuclear recoils), with no quenching. That
+  part is an upper limit.
+
+(d) What deposits the charge, and where that track was born (mean chamber).
+- No target, by species:
+  - protons 8.2e6
+  - electrons 5.1e6
+  - light ions (d, t, alpha) 1.9e6
+  - heavier recoils 0.8e6
+  - neutron local deposits 0.2e6
+- No target, by birth location:
+  - drift/amp gas 6.1e6 (recoils and fragments made in the gas)
+  - entering particle itself 3.1e6
+  - air inside the station 2.9e6
+  - readout PCB, frame and field cage 2.6e6
+  - cathode 0.55e6
+  - window and flange 0.41e6
+  - mesh 0.24e6
+  - backing 0.12e6
+  - scintillators 0.12e6
+- Capsule, by species: protons 2.2e7, electrons 1.35e7.
+- Capsule, by birth location:
+  - gas 2.0e7
+  - capsule (3He/Al/CFRP) 1.0e7
+  - entering particle 4.8e6
+  - air 2.9e6
+  - PCB 2.7e6
+- The full species x origin table is results/hall_ps_deposit.csv.
+- Nuclear recoils have no quenching. Light ions and heavier recoils are about
+  16 % of the no-target charge and are upper limits.
+
+3. Observables the data constrain
+---------------------------------
+(i) Charge profile across the strips, chamber A (figure hall_ps_profiles_A.png;
+4 cm bins in the figure; the fits use 1 cm bins over |coordinate| < 200 mm).
+
+- Y view (v = y, up), no target. The simulated profile falls with height.
+  - Linear slope: -12 +- 2 % per 10 cm (all charge), -16 +- 2 % per 10 cm
+    (hall field only).
+  - The upper 10 cm collect 0.62 times the charge of the lower 10 cm (0.55 for
+    the hall field only).
+  - The mean over the four chambers falls too: -7 +- 1 % per 10 cm, ratio 0.79.
+  - This follows the factor-2 fall of the field fluence with height. Therefore
+    the simulation is not flat: across 40 cm it falls by about a factor 1.6-1.9.
+  - The data are flat to +-10 %. This is a real tension. The simulation
+    predicts a falling y profile, and the measurement does not show one.
+- Y view, capsule. The in-beam part rises with height (+24 % per 10 cm; upper
+  over lower 10 cm = 1.7). The secondaries from the capsule go forward and
+  upward. The hall-field part still falls (ratio 0.57).
+- X view (u = x). The profile is flat within errors: slope +5 +- 2 % per 10 cm,
+  bin-to-bin scatter 20-30 % at 1 cm, dominated by single large deposits.
+- X edge. There is no excess at either x edge. In the outer 25 mm the charge is
+  0.98 and 0.80 of the centre (no target), and 0.90 and 1.45 (capsule, noisy).
+- The measured 1.9 times excess in the 25 mm at one x edge is not reproduced by
+  the hall field transported through our geometry. Our geometry has no
+  chamber-specific material at the edges beyond the frame, so a local source
+  there is not modelled.
+
+(ii) Campbell <q^2>/<q> per strip band (1.56 mm). The weighted sums give the
+compound-Poisson pulse variance: mean = sum(w q)/L and variance = sum(w q^2)/L.
+"Ratio of sums" is sum(w q^2)/sum(w q) over |coordinate| < 180 mm; "median" is the
+median of the per-band ratios. N_eff = mean^2 / variance (effective deposits
+per strip per pulse).
+
+chamber A, no target:
+- Y view:
+  - mean q per strip 6.3e4 (2.7e4 at x0.43)
+  - <q^2>/<q>: ratio of sums 4.4e3 +- 1.0e3, median 1.8e3
+  - N_eff: 15 from sums, 34 median (6 and 14 at x0.43)
+- X view:
+  - <q^2>/<q>: ratio of sums 1.2e4 +- 0.3e4, median 2.6e3
+  - N_eff: 5 from sums, 21 median
+chamber A, capsule:
+- Y view:
+  - mean q 1.5e5 (6.4e4 at x0.43)
+  - <q^2>/<q>: ratio of sums 4.6e3 +- 1.6e3, median 1.5e3
+  - N_eff: 33 from sums, 85 median (14 and 36 at x0.43)
+- X view:
+  - <q^2>/<q>: ratio of sums 4.1e3 +- 0.4e3
+
+Comparison with the data:
+- The data give 5e3-1e4 electrons per deposit on a Y strip, and about 40
+  effective deposits per strip.
+- The simulated ratio of sums is 4.4e3 (no target) and 4.6e3 (capsule). This is
+  at the low end of the data. It is the right estimator of a many-pulse average.
+- The sum is dominated by rare large deposits: stopping protons and recoils
+  (per-chunk range 1.2e3-1.1e4). The median per strip is 2-3 times lower.
+- At x0.43 the no-target N_eff is 6-14, below the measured 40. If the field is
+  scaled up by the factor of about 3 that the total charge needs, N_eff becomes
+  20-40 and agrees with the data.
+- The quantity q is the primary charge with no quenching. Large recoil deposits,
+  which drive <q^2>, are therefore overestimated if anything.
+
+(iii) Time profile.
+- The table is results/hall_ps_time_hist.csv: 10 ns bins from -20 to 1000 ns,
+  then 0.1-decade bins to 3e8 ns. Each bin gives electrons per ns for the mean
+  chamber and for chamber A, with chunk errors.
+- Shape, no target:
+  - rise within 10 ns of the prompt photon
+  - maximum of about 1.5e5 e/ns at 60-80 ns
+  - falls by a factor of 10 by 220 ns, and by 100 by 400 ns
+- Shape, capsule:
+  - the same prompt structure, about 1.6 times higher
+  - a second component at 1-3 us that carries 24 % of the charge
+  - 5 % at 10-100 us
+
+(iv) Chamber ratios (over the mean).
+- No target: D 1.03 +- 0.06, B 0.96 +- 0.05, A 1.01 +- 0.06, C 0.99 +- 0.05.
+  All four are equal. This is expected, since the azimuth is randomised and the
+  field enters from below.
+- Capsule: D 0.92 +- 0.05, B 1.04 +- 0.06, A 0.92 +- 0.05, C 1.12 +- 0.07.
+  - C/A = 1.22 +- 0.09, a 2.4 sigma difference.
+  - With an axially symmetric source, only the pinwheel offsets and the
+    x/z front-face difference (20.40 against 20.45 cm) break the symmetry.
+  - We read this as mostly statistical. However, we have not checked it with
+    more statistics.
+
+4. Caveats
+----------
+- The hall field is taken as axially symmetric (random azimuth). A real
+  left-right asymmetry of the hall (walls, the dump side) is averaged away.
+  Therefore chamber-to-chamber differences from the hall cannot appear here.
+- Our world is air plus the detector stack. There are no hall structures inside
+  the station cylinder other than what the hall file put there (the pipe pieces
+  inside r < 10 cm exist in the hall model, not in ours). A particle born on the
+  bottom face at r < 10 cm therefore travels through air in our model. In the
+  hall model it may have been inside the pipe.
+- Nuclear recoils are not quenched. Light ions and heavier recoils (16 % no
+  target) and neutron local deposits are upper limits.
+- The x0.43 scale applies the in-beam factor to everything. Section 1 shows that
+  the no-target data prefer a larger field.
+- Statistics: the proton-entering and X-view Campbell numbers are dominated by
+  few records (17 % and 27 % errors).

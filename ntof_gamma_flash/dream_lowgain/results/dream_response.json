@@ -1,0 +1,197 @@
+{
+ "beta_0.0": {
+  "desc": {
+   "peaking_code": 2,
+   "t_peak_ns_5to100": 180.0,
+   "gain_code": 3,
+   "input_range_fC": 600.0,
+   "mV_per_fC": 3.3333333333333335,
+   "filter_model": "sk",
+   "tau_csa_ns": 50000.0,
+   "pzc_residual_beta": 0.0,
+   "undershoot_pred_pct": -1.12,
+   "sk_zeta": 0.75,
+   "w0_rad_per_ns": 0.01005996675266733,
+   "provenance": "topology+tau_csa from DREAM manual and CosmicTb_MX17.cfg state1=0x081FD023; beta is a scan/nuisance parameter (PZC residual, not in the datasheet)"
+  },
+  "area_unit_peak_ns_8us": 306.14918479459095,
+  "area_unit_peak_ns_3us": 306.1491847379025,
+  "rect": {
+   "50": {
+    "peak_over_delta": 0.9938277921060998,
+    "t_peak_ns": 225.0
+   },
+   "100": {
+    "peak_over_delta": 0.9756809637808264,
+    "t_peak_ns": 253.0
+   },
+   "200": {
+    "peak_over_delta": 0.9082156963402499,
+    "t_peak_ns": 313.0
+   },
+   "300": {
+    "peak_over_delta": 0.8119201434350285,
+    "t_peak_ns": 379.0
+   },
+   "500": {
+    "peak_over_delta": 0.601631651004761,
+    "t_peak_ns": 531.0
+   },
+   "700": {
+    "peak_over_delta": 0.4407398733190001,
+    "t_peak_ns": 679.0
+   },
+   "1000": {
+    "peak_over_delta": 0.3085179113233001,
+    "t_peak_ns": 679.0
+   }
+  }
+ },
+ "beta_0.05": {
+  "desc": {
+   "peaking_code": 2,
+   "t_peak_ns_5to100": 180.0,
+   "gain_code": 3,
+   "input_range_fC": 600.0,
+   "mV_per_fC": 3.3333333333333335,
+   "filter_model": "sk",
+   "tau_csa_ns": 50000.0,
+   "pzc_residual_beta": 0.05,
+   "undershoot_pred_pct": -1.15,
+   "sk_zeta": 0.75,
+   "w0_rad_per_ns": 0.01005996675266733,
+   "provenance": "topology+tau_csa from DREAM manual and CosmicTb_MX17.cfg state1=0x081FD023; beta is a scan/nuisance parameter (PZC residual, not in the datasheet)"
+  },
+  "area_unit_peak_ns_8us": 303.9508856532521,
+  "area_unit_peak_ns_3us": 305.32960409835175,
+  "rect": {
+   "50": {
+    "peak_over_delta": 0.9937108633650595,
+    "t_peak_ns": 225.0
+   },
+   "100": {
+    "peak_over_delta": 0.9755611163258232,
+    "t_peak_ns": 253.0
+   },
+   "200": {
+    "peak_over_delta": 0.908086756191816,
+    "t_peak_ns": 313.0
+   },
+   "300": {
+    "peak_over_delta": 0.8117784672966287,
+    "t_peak_ns": 379.0
+   },
+   "500": {
+    "peak_over_delta": 0.6014594778803173,
+    "t_peak_ns": 531.0
+   },
+   "700": {
+    "peak_over_delta": 0.44055273186423016,
+    "t_peak_ns": 678.0
+   },
+   "1000": {
+    "peak_over_delta": 0.3083869123049611,
+    "t_peak_ns": 678.0
+   }
+  }
+ },
+ "beta_0.25": {
+  "desc": {
+   "peaking_code": 2,
+   "t_peak_ns_5to100": 180.0,
+   "gain_code": 3,
+   "input_range_fC": 600.0,
+   "mV_per_fC": 3.3333333333333335,
+   "filter_model": "sk",
+   "tau_csa_ns": 50000.0,
+   "pzc_residual_beta": 0.25,
+   "undershoot_pred_pct": -1.27,
+   "sk_zeta": 0.75,
+   "w0_rad_per_ns": 0.01005996675266733,
+   "provenance": "topology+tau_csa from DREAM manual and CosmicTb_MX17.cfg state1=0x081FD023; beta is a scan/nuisance parameter (PZC residual, not in the datasheet)"
+  },
+  "area_unit_peak_ns_8us": 295.1576890878969,
+  "area_unit_peak_ns_3us": 302.0512815401489,
+  "rect": {
+   "50": {
+    "peak_over_delta": 0.9932431484008981,
+    "t_peak_ns": 225.0
+   },
+   "100": {
+    "peak_over_delta": 0.9750817265058105,
+    "t_peak_ns": 253.0
+   },
+   "200": {
+    "peak_over_delta": 0.90757099559808,
+    "t_peak_ns": 313.0
+   },
+   "300": {
+    "peak_over_delta": 0.8112117627430301,
+    "t_peak_ns": 379.0
+   },
+   "500": {
+    "peak_over_delta": 0.6007707853825426,
+    "t_peak_ns": 531.0
+   },
+   "700": {
+    "peak_over_delta": 0.4398088791894771,
+    "t_peak_ns": 674.0
+   },
+   "1000": {
+    "peak_over_delta": 0.3078662154326339,
+    "t_peak_ns": 674.0
+   }
+  }
+ },
+ "beta_0.75": {
+  "desc": {
+   "peaking_code": 2,
+   "t_peak_ns_5to100": 180.0,
+   "gain_code": 3,
+   "input_range_fC": 600.0,
+   "mV_per_fC": 3.3333333333333335,
+   "filter_model": "sk",
+   "tau_csa_ns": 50000.0,
+   "pzc_residual_beta": 0.75,
+   "undershoot_pred_pct": -1.58,
+   "sk_zeta": 0.75,
+   "w0_rad_per_ns": 0.01005996675266733,
+   "provenance": "topology+tau_csa from DREAM manual and CosmicTb_MX17.cfg state1=0x081FD023; beta is a scan/nuisance parameter (PZC residual, not in the datasheet)"
+  },
+  "area_unit_peak_ns_8us": 273.17469767450893,
+  "area_unit_peak_ns_3us": 293.8554751446417,
+  "rect": {
+   "50": {
+    "peak_over_delta": 0.9920738609904944,
+    "t_peak_ns": 225.0
+   },
+   "100": {
+    "peak_over_delta": 0.9738832519557783,
+    "t_peak_ns": 253.0
+   },
+   "200": {
+    "peak_over_delta": 0.9062815941137399,
+    "t_peak_ns": 313.0
+   },
+   "300": {
+    "peak_over_delta": 0.8097950013590333,
+    "t_peak_ns": 379.0
+   },
+   "500": {
+    "peak_over_delta": 0.5990543789753784,
+    "t_peak_ns": 530.0
+   },
+   "700": {
+    "peak_over_delta": 0.43797990425111377,
+    "t_peak_ns": 664.0
+   },
+   "1000": {
+    "peak_over_delta": 0.30658593297577963,
+    "t_peak_ns": 664.0
+   }
+  }
+ },
+ "adc_per_fc_600fC": 6.826666666666667,
+ "adc_per_fc_200fC": 20.48,
+ "notes": "adc_per_fc is the datasheet chain 4096 ADC / input range (2 V p-p into the 12-bit FEU ADC). TPOT bench (Irakli, MX17_Geant FRESH_LOOK \u00a719): measured gain ~10 % below nominal at 0 pF, falling with input capacitance (\u221219 % at 1000 pF); NSW AC: coupling-capacitor division. Neither measured on MX17 FEUs."
+}

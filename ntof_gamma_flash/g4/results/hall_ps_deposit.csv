@@ -1,0 +1,118 @@
+config,species,origin,e_mean,err,e_mean_inbeam
+none,e-,gas (drift/amp),4.1762e+06,2.7761e+05,9.2753e+05
+none,proton,entering particle itself,2.8505e+06,5.0712e+05,0
+none,proton,air,2.0438e+06,1.3822e+05,1.9053e+06
+none,proton,readout PCB / frame / field cage,1.6753e+06,1.0877e+05,2586.1
+none,proton,gas (drift/amp),8.2542e+05,2.0526e+05,2.529e+05
+none,heavier nucleus (recoil/fragment),gas (drift/amp),7.8511e+05,1.3888e+05,17698
+none,"light ion (d,t,3He,alpha)",readout PCB / frame / field cage,6.2563e+05,1.8156e+05,0
+none,"light ion (d,t,3He,alpha)",air,5.7114e+05,76388,5.1309e+05
+none,e-,air,3.1668e+05,16148,3.0049e+05
+none,"light ion (d,t,3He,alpha)",gas (drift/amp),2.8064e+05,1.101e+05,0
+none,proton,window (mylar) + flange,2.5631e+05,40294,892.82
+none,e-,readout PCB / frame / field cage,2.4368e+05,14768,8725.4
+none,proton,cathode (kapton/Cu),2.207e+05,50016,0
+none,gamma/neutron local deposit,entering particle itself,1.8765e+05,60743,1.1436e+05
+none,"light ion (d,t,3He,alpha)",cathode (kapton/Cu),1.7693e+05,64867,0
+none,e-,cathode (kapton/Cu),1.5392e+05,17108,13395
+none,"light ion (d,t,3He,alpha)",window (mylar) + flange,1.1912e+05,55276,0
+none,proton,backing + Al support plate,1.0443e+05,13407,0
+none,proton,scintillators / LS vessel,98672,15649,0
+none,proton,mesh/pillars/resistive,87721,25265,0
+none,e-,mesh/pillars/resistive,65054,5759.9,2897
+none,e-,entering particle itself,55020,11595,0
+none,heavier nucleus (recoil/fragment),mesh/pillars/resistive,45112,33247,0
+none,"light ion (d,t,3He,alpha)",mesh/pillars/resistive,37719,37719,0
+none,e-,window (mylar) + flange,30263,3274.2,1212.3
+none,"light ion (d,t,3He,alpha)",window-gap gas,26220,26220,0
+none,proton,window-gap gas,24877,22324,0
+none,e-,scintillators / LS vessel,20282,5305.9,5225.5
+none,heavier nucleus (recoil/fragment),readout PCB / frame / field cage,14273,13307,0
+none,e+,readout PCB / frame / field cage,11752,1937,0
+none,"light ion (d,t,3He,alpha)",backing + Al support plate,9249.2,7244.7,0
+none,e+,entering particle itself,8136.6,5679.6,0
+none,e-,backing + Al support plate,7143.7,1350.2,0
+none,e+,air,3319.3,1136.3,3319.3
+none,e+,window (mylar) + flange,2661.5,1248.9,0
+none,gamma/neutron local deposit,air,1397,1332.7,1396.6
+none,pion,readout PCB / frame / field cage,1291,878.98,0
+none,e-,window-gap gas,1274.6,556.43,126.94
+none,muon,air,971.36,971.36,971.36
+none,e+,scintillators / LS vessel,918.93,479.98,29.971
+none,"light ion (d,t,3He,alpha)",scintillators / LS vessel,825.63,645.43,0
+none,gamma/neutron local deposit,scintillators / LS vessel,699.33,511.84,0
+none,gamma/neutron local deposit,readout PCB / frame / field cage,584.08,376.11,0
+none,e+,cathode (kapton/Cu),443.04,192.06,0
+none,gamma/neutron local deposit,backing + Al support plate,440.09,438.45,0
+none,e+,gas (drift/amp),331.74,289.88,0
+none,pion,entering particle itself,331.32,331.32,0
+none,gamma/neutron local deposit,window (mylar) + flange,279.49,278.62,0
+none,e+,backing + Al support plate,273.44,204.6,0
+none,pion,air,272.93,169.22,272.93
+none,e+,mesh/pillars/resistive,260.21,260.21,0
+none,gamma/neutron local deposit,cathode (kapton/Cu),113.02,12.997,5.3566
+none,gamma/neutron local deposit,gas (drift/amp),29.958,5.8385,8.4914
+none,gamma/neutron local deposit,mesh/pillars/resistive,27.308,6.0769,1.0177
+none,gamma/neutron local deposit,window-gap gas,0.52094,0.52094,0
+capsule,e-,gas (drift/amp),8.8524e+06,2.4388e+05,5.8733e+06
+capsule,proton,gas (drift/amp),8.691e+06,1.188e+06,8.1672e+06
+capsule,proton,capsule (3He/Al/CFRP),6.2205e+06,1.3653e+05,6.2148e+06
+capsule,e-,capsule (3He/Al/CFRP),3.0134e+06,79445,3.0112e+06
+capsule,proton,entering particle itself,2.5788e+06,4.1757e+05,0
+capsule,gamma/neutron local deposit,entering particle itself,2.1459e+06,2.6854e+05,2.0634e+06
+capsule,proton,air,1.954e+06,1.1478e+05,1.7991e+06
+capsule,heavier nucleus (recoil/fragment),gas (drift/amp),1.5817e+06,2.6814e+05,7.0313e+05
+capsule,proton,readout PCB / frame / field cage,1.4997e+06,1.0549e+05,1.0192e+05
+capsule,"light ion (d,t,3He,alpha)",capsule (3He/Al/CFRP),8.0943e+05,58858,8.0833e+05
+capsule,"light ion (d,t,3He,alpha)",readout PCB / frame / field cage,7.1948e+05,2.2749e+05,76233
+capsule,"light ion (d,t,3He,alpha)",gas (drift/amp),6.0741e+05,3.0602e+05,2.8415e+05
+capsule,e-,air,4.7021e+05,26844,4.5389e+05
+capsule,"light ion (d,t,3He,alpha)",air,4.3254e+05,57459,4.2538e+05
+capsule,e-,readout PCB / frame / field cage,4.1803e+05,33961,1.8329e+05
+capsule,e-,cathode (kapton/Cu),3.8718e+05,23915,2.5374e+05
+capsule,proton,window (mylar) + flange,3.4786e+05,59442,62675
+capsule,proton,cathode (kapton/Cu),2.3469e+05,41060,40653
+capsule,e-,window (mylar) + flange,1.4339e+05,56431,1.0926e+05
+capsule,e-,mesh/pillars/resistive,1.2476e+05,14515,44654
+capsule,"light ion (d,t,3He,alpha)",cathode (kapton/Cu),1.2214e+05,44384,32556
+capsule,proton,scintillators / LS vessel,1.1779e+05,14180,0
+capsule,proton,backing + Al support plate,1.0491e+05,14848,0
+capsule,e+,capsule (3He/Al/CFRP),86903,11989,86795
+capsule,proton,mesh/pillars/resistive,73977,21114,3369.2
+capsule,e-,entering particle itself,59655,12188,0
+capsule,"light ion (d,t,3He,alpha)",mesh/pillars/resistive,53804,35613,0
+capsule,"light ion (d,t,3He,alpha)",window (mylar) + flange,28541,9804.3,0
+capsule,e-,scintillators / LS vessel,26331,9857.3,10472
+capsule,gamma/neutron local deposit,capsule (3He/Al/CFRP),17752,4604.2,17752
+capsule,e+,readout PCB / frame / field cage,15401,2890.6,466.15
+capsule,e+,entering particle itself,9040.4,6150.3,0
+capsule,e-,backing + Al support plate,7523.9,1639.2,1273.3
+capsule,e+,air,7093,4174.6,6633.6
+capsule,e+,backing + Al support plate,6525.7,5609.5,6013.4
+capsule,heavier nucleus (recoil/fragment),readout PCB / frame / field cage,5445,5445,0
+capsule,heavier nucleus (recoil/fragment),cathode (kapton/Cu),5305.1,5305.1,0
+capsule,pion,capsule (3He/Al/CFRP),3834.5,618.71,3740.9
+capsule,e+,window (mylar) + flange,3604,1575.8,1444.8
+capsule,e+,cathode (kapton/Cu),3590.8,1613.5,868.44
+capsule,"light ion (d,t,3He,alpha)",backing + Al support plate,3474.2,2271.1,0
+capsule,e-,window-gap gas,2194.3,888.13,1380.7
+capsule,gamma/neutron local deposit,readout PCB / frame / field cage,1913.6,933.89,57.391
+capsule,proton,window-gap gas,1653.3,1106.5,0
+capsule,pion,readout PCB / frame / field cage,1460.6,553.36,0
+capsule,"light ion (d,t,3He,alpha)",scintillators / LS vessel,1348.2,1015.5,0
+capsule,gamma/neutron local deposit,backing + Al support plate,888.18,667.05,882.9
+capsule,pion,air,794.96,377.73,219.16
+capsule,gamma/neutron local deposit,window (mylar) + flange,727.96,420.44,219.21
+capsule,e+,gas (drift/amp),668.29,256.06,342.86
+capsule,e+,scintillators / LS vessel,640.22,261.71,0
+capsule,muon,air,395.74,205.71,250.21
+capsule,muon,capsule (3He/Al/CFRP),385.13,385.13,385.13
+capsule,gamma/neutron local deposit,scintillators / LS vessel,358.75,327.3,2.2578
+capsule,gamma/neutron local deposit,cathode (kapton/Cu),320.47,42.053,220.11
+capsule,gamma/neutron local deposit,air,219.21,148.49,216.77
+capsule,pion,entering particle itself,177.17,177.17,0
+capsule,pion,backing + Al support plate,111.75,111.75,0
+capsule,gamma/neutron local deposit,gas (drift/amp),96.901,17.858,80.994
+capsule,pion,window (mylar) + flange,96.524,96.524,0
+capsule,gamma/neutron local deposit,mesh/pillars/resistive,34.899,6.7803,15.814
+capsule,e+,mesh/pillars/resistive,21.513,21.513,0
