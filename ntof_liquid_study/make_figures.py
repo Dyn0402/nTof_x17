@@ -89,13 +89,14 @@ def fig_maps():
 
 
 def fig_profiles(cmp_dir: Path, configs: list[str]):
+    best = pd.read_csv(cmp_dir / 'summary.csv').set_index(['arm', 'config']).sigma
     fig, ax = plt.subplots(2, 3, figsize=(16, 8))
     for j, a in enumerate('ACD'):
         first = True
         for c in configs:
-            if a in 'AD' and c.startswith('C_'):
+            if a in 'AD' and c.startswith('C_') or (a, c) not in best.index:
                 continue
-            f = cmp_dir / f'profile_{a}_{c}.csv'
+            f = cmp_dir / f'profile_{a}_{c}_s{best[(a, c)]:g}.csv'
             if not f.exists():
                 continue
             p = pd.read_csv(f)
@@ -104,7 +105,7 @@ def fig_profiles(cmp_dir: Path, configs: list[str]):
                 ax[0, j].errorbar(p.y, p.eff_data, err, fmt='ko', label='data', zorder=5)
                 ax[1, j].plot(p.y, p.amp_data, 'ko', label='data', zorder=5)
                 first = False
-            ax[0, j].plot(p.y, p.eff_model, '-', label=c)
+            ax[0, j].plot(p.y, p.eff_model, '-', label=f'{c} (σ {best[(a, c)]:g} cm)')
             ax[1, j].plot(p.y, p.amp_model, '-', label=c)
         ax[0, j].set_title(f'cell {a}: muon efficiency along the PMT axis')
         ax[0, j].set_ylim(0, 1)
@@ -120,10 +121,16 @@ def fig_profiles(cmp_dir: Path, configs: list[str]):
 def fig_fits(cmp_dir: Path):
     T = pd.read_csv(cmp_dir / 'summary.csv')
     fig, ax = plt.subplots(1, 2, figsize=(15, 4.6))
+    order = T.groupby('config').d_m2lnL.mean().sort_values().index
+    pos = {c: i for i, c in enumerate(order)}
     for a in 'ACD':
         x = T[T.arm == a]
-        ax[0].plot(x.config, x.d_m2lnL, 'o', color=COL[a], label=a)
-        ax[1].plot(x.config, x.s_best, 'o', color=COL[a], label=a)
+        ax[0].plot(x.config.map(pos), x.d_m2lnL, 'o', color=COL[a], label=a)
+        ax[1].plot(x.config.map(pos), x.s_best, 'o', color=COL[a], label=a)
+    for a_ in ax:
+        a_.set_xticks(range(len(order)), order)
+    ax[1].axhline(1.0, color='k', ls=':', lw=1)
+    ax[1].text(0, 1.05, 'nominal liquid and PMT (s = 1)', fontsize=8)
     ax[0].set_ylabel('Δ(−2 ln L) to the best model of the cell')
     ax[0].set_yscale('symlog', linthresh=10)
     ax[1].set_ylabel('fitted light scale s')
@@ -146,7 +153,7 @@ def fig_pulse():
     for a_ in ax:
         a_.plot(t, z['data'], 'k-', lw=2, label='data, cell A')
         for k in z.files:
-            if k in ('t', 'data', 'spe'):
+            if k not in ('nom', 'nom_t3', 'spec50_t3', 'spec30_t3', 'black_t3', 'scint only, fast 4.4 ns'):
                 continue
             a_.plot(t, z[k], label=k)
         a_.set_xlabel('time from the peak (ns)')
@@ -185,7 +192,7 @@ def fig_designs():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cmp', default=str(WORK / 'compare' / 'all'))
-    ap.add_argument('--configs', default='nom,R70,att07,spec10,C_air1000,C_spec10_air1000')
+    ap.add_argument('--configs', default='nom,nom_t3,R60_t3,spec50_t3,spec30_t3,black_t3,C_spec50_t3,C_spec50_t3_air500')
     args = ap.parse_args()
     FIG.mkdir(parents=True, exist_ok=True)
     fig_spe()

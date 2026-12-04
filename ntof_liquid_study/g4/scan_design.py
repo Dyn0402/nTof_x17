@@ -104,5 +104,13 @@ def main():
         run(name, over, args.n, args.threads, seed=2000 + i)
 
 
+
+
+# thinner acrylic walls: the 1 cm front wall absorbs ~2.5 MeV of an X17 lepton before the liquid
+SETS['e2'] = {f'e_{d}_{e}MeV': dict(**_ELEC, **o, src_E_MeV=e, src_xmin=-25, src_xmax=25, src_ymin=-8.15, src_ymax=8.15)
+              for d, o in {'acr3mm_tyvek_3in_w18': dict(box_y=18.3, acr_t=0.3, **P3),
+                           'acr5mm_tyvek_3in_w18': dict(box_y=18.3, acr_t=0.5, **P3)}.items() for e in E_MEV}
+
+
 if __name__ == '__main__':
     main()

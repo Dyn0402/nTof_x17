@@ -10,18 +10,20 @@ Pierfrancesco. The dataset is final, so nothing here can be measured again on th
 |---|---|---|---|
 | outer slab | 451.2 × 450.6 × 21.2 mm | STEP "LS X17.step" (Shapr3D, 2026-06-10) via MX17_Full_Geant `SimConfig.hh` | good |
 | wall | 2.6 mm CFRP: "2.0 structural + 0.6 liner" | same | the layer order is **unknown** |
-| inner surface | a 40 µm Al liner | `SimConfig.hh` comment | **unknown** whether the liquid touches bare Al, an oxidised or coated Al, or the CFRP/epoxy |
+| inner surface | a 40 µm Al liner | `SimConfig.hh` comment | the photo in `LS_handling.docx` (Figure 1, an opened cell half) shows a **mirror-like lining on the large face**, and **bare black carbon weave at the funnel joint and along the edges**. So part of the wall the liquid touches is dark CFRP |
 | interior slab | 446 × 448 × 16 mm | wall subtracted | good |
 | funnel | 90 mm loft from the slab edge to the neck | STEP | good (modelled as a G4Trd) |
 | neck | Ø50 mm outer, Ø44.8 mm bore, 129.7 mm long | STEP | good |
 | PMT | inserted halfway into the neck, window wetted by the liquid | STEP, MX17 model | the depth is a guess (`ntof_pmt_insert = 0.5`) |
-| PMT model | about 1.5", envelope Ø44 mm | fits the bore | **unknown** model; photocathode Ø34 mm assumed |
-| fill | 6.5 L per cell | MX17 model, run report | how it was measured is **unknown** |
+| PMT model | about 1.5", envelope Ø44 mm | fits the bore | **unknown** model; photocathode Ø34 mm assumed. The handling procedure says "2-inch PMT, plastic housing, 2 per stack", which does not fit a Ø44.8 mm bore |
+| fill | 6.5 L per cell | MX17 model, run report | how it was measured is **unknown**. The handling procedure specifies "≈ 4 L (± 0.25 L), i.e. the internal volume of the cell", plus an expansion volume filled halfway. So either the cells took 2.5 L more than designed (the bulge), or the 6.5 L includes the expansion volume and spills |
 | bulge | the faces swelled; 12.5 mm per face if the 6.5 L is exact | run report ("swelled transversely"), volume arithmetic | the shape of the bulge is **unknown** (modelled as two half-ellipsoids) |
 | liquid thickness | 16 mm at the edges, ~41 mm at the centre (if bulged as modelled) | above | the C4 study assumed 18 mm everywhere |
 
-The STEP file itself was in `/media/dylan/data/x17/LS_Stuff/`, which is no longer on the desktop. It is probably on
-the laptop or on EOS.
+The STEP file itself was in `~/x17/LS_Stuff/LS X17.step` (`MX17_Geant/design/GEOMETRY_FROM_CAD.md`). Searched
+2026-12-04 and **not found** on the desktop, in lxplus home, or as an attachment in the CERN, Hotmail, UCLA and Gmail
+mailboxes (the only STEP from Pierfrancesco is the plastic paddle, "Fwd: Disegni 3D", 25 June). The WeTransfer link of
+"3D drawings of whole apparatus" (30 March) has surely expired. It is probably on the laptop.
 
 ## 2. Orientation and placement (survey of 2026-07-17/18)
 
@@ -38,7 +40,8 @@ maps as cell y = u, cell x = −v. For C, cell x = u, cell y = v.
 | quantity | value | source | confidence |
 |---|---|---|---|
 | name | "the JUNO liquid", collected from Germany in two shipments, at CERN on 13 July | run report | good |
-| recipe | LAB + 2.5 g/L PPO + 3 mg/L bis-MSB (the JUNO recipe) | assumed | **unknown**: no e-mail names the liquid |
+| recipe | LAB + 2.5 g/L PPO + 3 mg/L bis-MSB (the JUNO recipe) | assumed | **in doubt**: the LS handling procedure names only the solvent (below) |
+| solvent | "SASOLAB® C12H Alkylate (linear alkylbenzene, LAB)", 0.86 g/cm³ | `LS_handling.docx` (draft 0.0, 2026-06-17, D. Neff / P.F. Mastinu; CERN mail "LS handling", 17 June) | the document mentions **no fluor** (PPO, bis-MSB). Undoped LAB would give far less light: check what was actually mixed |
 | light yield | ~10 000 photons/MeV for JUNO LS | literature | the n_TOF batch is **unknown** |
 | attenuation | > 20 m at 430 nm for JUNO-grade LAB | literature | the batch after months in a CFRP can is **unknown** |
 | nitrogen purge | | | **unknown** |

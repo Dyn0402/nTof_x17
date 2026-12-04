@@ -1,5 +1,44 @@
 # Handoff
 
+## n_TOF liquid scintillators: what went wrong and the new design (ntof_liquid_study/) — updated 2026-12-04 (dylan-MS-7C84)
+
+**Resume:** diagnosis done (wall R~0.3–0.5, liquid ~3 ns); ask Pierfrancesco about the fluor, volume, PMT, then refit.
+
+**Goal:** understand exactly why the n_TOF liquid cells gave so little light, with full Geant4 optics, and design the
+cells for a new production.
+
+**Done:**
+- SPE from raw waveforms (~15 pe for a muon near the PMT; ZS threshold 8–13 pe). Geant4 optical sim `g4/` (lsopt).
+- The C4 muon table was y-mirrored; rebuilt on y-up tracks (`data/c4_rebuild.py`). All fits redone on it.
+- 39 cell models (h1–h4) fitted per cell A/C/D: clean Al excluded (Δ−2lnL 450/91/148), best = specular R 0.2–0.4 with a
+  3 ns liquid at s 1.6–2.5; pulse shape independently gives R 0.3–0.5. Fully black walls need s 3–7 (unphysical).
+- Design scan d1 + electron response e1/e2: acrylic + air gap + wrap, 3" both ends, 3 mm front wall.
+- `report.html` (verdict + limits), FINDINGS.md, LEDGER.md (incl. facts from the LS handling procedure, CERN mail 17 June).
+
+**In progress / where it stopped:**
+- Nothing running. The open tension: the best models need slightly more light than nominal, but the LS handling
+  procedure names only plain LAB (no fluor). If undoped, no wall model fits. Dylan will ask Pierfrancesco.
+
+**Next steps:**
+1. Get from Pierfrancesco: fluor (PPO/bis-MSB?), fill volume (4 L or 6.5 L), PMT model, what the liquid touches.
+2. Cell STEP is on the laptop (`~/x17/LS_Stuff/LS X17.step`): not on the desktop, lxplus home, n_TOF EOS (except the
+   unreadable `simul/`), dneff EOS, or any mailbox. Check funnel/neck/bore against `g4/SimConfig.hh`.
+3. If undoped LAB: add its emission to lsopt, refit. Then the slow tail (2× model beyond 60 ns) and C's amplitude tail.
+4. Physics with the chosen design in MX17_Full_Geant on lxplus; LNL prototype bench spec.
+
+**Gotchas / decisions:**
+- One `compare_c4` process per `--out` dir (run per arm: `--arms A --out compare/arm_A`), then `merge_compare`.
+  sigma grid 2,4,6 (0 never best); ~40 s per row.
+- Scans run at ly=1000 (×10) or 2000 (×5, subtract (f−1)·mean excess variance); Cherenkov off.
+- `ground` (rough Al) hung at 20k muons: deleted, not rerun.
+- Only the STEP from Pierfrancesco by mail is the plastic paddle ("Fwd: Disegni 3D", 25 June), not the cell.
+
+**Key files & commands:**
+- `ntof_liquid_study/{README,FINDINGS,LEDGER,PLAN}.md` — docs; README has the full pipeline.
+- `$WORK_DATA/ntof_liquid_study/` — 61 GB, mostly regenerable Geant4 ROOT (`g4/scan`, `g4/design`); `report.html`.
+  Small products backed up: `/eos/user/d/dneff/ntof_liquid_study_results_2026-12-04.tgz`.
+- `python -m ntof_liquid_study.merge_compare && python -m ntof_liquid_study.make_figures && python -m ntof_liquid_study.make_report`
+
 ## γ-flash characterisation (ntof_gamma_flash/) — updated 2026-12-04 (dylan-MS-7C84)
 
 **Resume:** study done and on main; Dylan reads the report, then answer his comments and the three open questions below.

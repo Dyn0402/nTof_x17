@@ -57,13 +57,15 @@ not on the n_TOF chambers.
 
 ## 5. Where it stands (2026-12-04, end of the first session)
 
-Done: SPE (step 1); lsopt; the comparison with per-muon light, synthetic pulses from the model's photon times, position
-smearing and an amplitude likelihood (`compare_c4.py`, `ampmodel.py`); pulse shape (`pulse_shape.py`); design scan d1.
+Done: SPE (step 1); lsopt; the comparison on the rebuilt y-up C4 table for every configuration h1–h4 and all three
+cells (`compare_c4.py` per cell, `merge_compare.py`); pulse shape (step 3); the diagnosis (FINDINGS 3–8); design scan
+d1 and the electron response e1/e2 (`eresp_ana.py`); figures; `report.html` with verdict and limits.
 Next:
-1. Rerun `compare_c4.py` on **every** configuration (h1–h4) with the rebuilt C4 table (the summaries in
-   `$WORK_DATA/ntof_liquid_study/compare/all` are on the mirrored table; delete them first).
-2. Fit h4 (3 ns liquid, R 0.3–0.7) and pick the diagnosis; pulse shape for h4.
-3. `ground` (rough Al) hung at 20k muons with no progress output: rerun with fewer events, or drop it.
-4. Analyse e1 (electron response, LY 2000: subtract the excess Poisson variance, (f−1)·mean with f = 5).
-5. `make_figures.py`, `report/verdict.html` + `report/limits.html`, `make_report.py`; LEDGER/README updates.
-6. Physics with the chosen design in MX17_Full_Geant on lxplus (LCG_109 has Geant4 11.4.0).
+1. **Ask Pierfrancesco** what the liquid was (fluor? PPO/bis-MSB concentrations), the fill volume (4 L or 6.5 L),
+   the PMT model, and what the liquid touches inside (Al liner, coating, bare CFRP). Then redo the s prior.
+2. Get the cell STEP (`~/x17/LS_Stuff/LS X17.step`, on the laptop) and check funnel, neck and bore against `SimConfig`.
+3. If no fluor: add an undoped-LAB emission (UV, slower, low yield) to lsopt and refit.
+4. The slow tail (2× the model beyond 60 ns) and the C amplitude tail: PMT afterpulses or a larger slow component.
+5. Physics with the chosen design (3 mm front wall, acrylic + air gap + wrap, 3" both ends) in MX17_Full_Geant on
+   lxplus (LCG_109 has Geant4 11.4.0).
+6. Bench test specification for the first prototype bar at LNL (step 6).

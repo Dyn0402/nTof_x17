@@ -90,7 +90,7 @@ def main():
 
     full = S.copy()
     full['model'] = full.config.map(lambda c: LABELS.get(c, c))
-    full = full[['arm', 'config', 'model', 's_best', 'd_m2lnL', 'eff_data', 'eff_model', 'amp_data', 'amp_model', 'k_centre']]
+    full = full[['arm', 'config', 'model', 's_best', 'd_m2lnL', 'eff_data', 'eff_model', 'amp_q50_data', 'amp_q50_model', 'amp_q90_data', 'amp_q90_model', 'k_centre']]
     full = full.sort_values(['arm', 'd_m2lnL'])
     f3 = lambda x: f'{x:.3f}'  # noqa: E731
     f1 = lambda x: f'{x:.1f}'  # noqa: E731
@@ -137,7 +137,7 @@ between millivolts and photoelectrons.</p>
 roughly two standard deviations for one parameter. The efficiencies are averaged over all the muons of the cell, so
 they agree by construction once s is fitted. The shape along the PMT axis is what separates the models (figure 3).
 The amplitudes are the median amplitude of the muons that passed the threshold.</p>
-{table(full, {'s_best': f3, 'd_m2lnL': f1, 'eff_data': f3, 'eff_model': f3, 'amp_data': f1, 'amp_model': f1,
+{table(full, {'s_best': f3, 'd_m2lnL': f1, 'eff_data': f3, 'eff_model': f3, 'amp_q50_data': f1, 'amp_q50_model': f1, 'amp_q90_data': f1, 'amp_q90_model': f1,
               'k_centre': f1})}
 
 <h2>3. Figures</h2>
