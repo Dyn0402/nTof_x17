@@ -1,6 +1,6 @@
 # Handoff
 
-## γ-flash characterisation (ntof_gamma_flash/) — updated 2026-12-03 (dylan-MS-7C84)
+## γ-flash characterisation (ntof_gamma_flash/) — updated 2026-12-04 (dylan-MS-7C84)
 
 **Resume:** study done and on main; Dylan reads the report, then answer his comments and the three open questions below.
 
