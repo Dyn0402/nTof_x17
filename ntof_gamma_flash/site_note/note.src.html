@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The γ-flash in the MX17 chambers at n_TOF</title>
+<meta name="description" content="What deposits the γ-flash charge in the MX17 Micromegas at n_TOF (fast-neutron secondaries, not photons), where it comes from, and what the chambers and the DREAM readout do during and after it. Overview, the eight datasets, and the eight analyses that combine them.">
+<style>
+:root{
+  --bg:#fbfbfa;--fg:#1d1f23;--muted:#5d6470;--line:#dcdfe4;--card:#fff;--accent:#1f5fa8;--accent-bg:#e8f0fa;
+  --ds:#1f5fa8;--ds-bg:#e8f0fa;--an:#9a4a10;--an-bg:#fbeee3;--ok:#2a7a3b;--warn:#8a5a00;--warn-bg:#fdf4e0;
+  --code:#f1f2f4;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15171a;--fg:#e4e6ea;--muted:#9aa1ab;--line:#30343a;--card:#1c1f23;--accent:#7fb0ec;--accent-bg:#1d2a3a;
+  --ds:#7fb0ec;--ds-bg:#1d2a3a;--an:#f0a868;--an-bg:#3a2a1c;--ok:#7cc48a;--warn:#e8c070;--warn-bg:#3a3020;--code:#24272c;
+}
+  figure img{background:#fff;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header.top{max-width:1180px;margin:0 auto;padding:28px 22px 6px}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 6px}
+.subtitle{color:var(--muted);margin:0 0 4px;font-size:.95rem}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .in{max-width:1180px;margin:0 auto;padding:0 14px;display:flex;gap:2px;overflow-x:auto}
+nav.tabs a{padding:12px 16px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a.on{color:var(--fg);border-bottom-color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:18px 22px 60px}
+section.panel{display:none}
+section.panel.on{display:block}
+.split>*{min-width:0}
+.split{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.subnav{position:sticky;top:62px;display:flex;flex-direction:column;gap:2px}
+.subnav .grp{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 8px 4px}
+.subnav .grp:first-child{margin-top:0}
+.subnav a{display:block;padding:7px 10px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:.93rem;line-height:1.3}
+.subnav a .id{display:inline-block;min-width:2.1em;color:var(--muted);font-weight:600;font-size:.82rem}
+.subnav a:hover{background:var(--code)}
+.subnav a.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.subnav a.on .id{color:var(--accent)}
+article.sub{display:none;min-width:0}
+article.sub.on{display:block}
+@media (max-width:860px){
+  .split{grid-template-columns:minmax(0,1fr);gap:10px}
+  .subnav{position:static;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .subnav .grp{display:none}
+  .subnav a{white-space:nowrap;border:1px solid var(--line)}
+}
+h2{font-size:1.4rem;margin:4px 0 10px;line-height:1.3}
+h3{font-size:1.1rem;margin:26px 0 6px}
+p{margin:8px 0 10px}
+ul,ol{padding-left:1.4em;margin:6px 0 12px}
+li{margin:3px 0}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.87em;word-break:break-word}
+.answer{background:var(--accent-bg);border-left:4px solid var(--accent);padding:12px 18px;border-radius:6px;margin:14px 0}
+.answer p:first-child{margin-top:2px}
+.note{background:var(--warn-bg);border-left:4px solid var(--warn);padding:10px 16px;border-radius:6px;margin:14px 0;font-size:.95rem}
+.lead{font-size:1.04rem}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:.92rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+table.meta{width:auto;max-width:100%}
+table.meta th{white-space:nowrap;width:1%}
+figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border-radius:3px}
+figure.narrow img{max-width:620px;width:100%}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;line-height:1.5}
+figcaption b{color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips .lbl{font-size:.85rem;color:var(--muted);margin-right:2px;align-self:center}
+a.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.84rem;text-decoration:none;font-weight:600;line-height:1.5}
+a.chip.ds{background:var(--ds-bg);color:var(--ds)}
+a.chip.an{background:var(--an-bg);color:var(--an)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card h4{margin:0 0 4px;font-size:1rem}
+.card p{margin:4px 0;font-size:.92rem}
+.card .big{font-size:1.35rem;font-weight:700;margin:2px 0}
+table.matrix td,table.matrix th{text-align:center;padding:5px 6px}
+table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+table.matrix th a,table.matrix td a{text-decoration:none}
+table.matrix th.ds{font-size:.8rem;line-height:1.25;min-width:72px}
+.dot{font-size:1.15rem;line-height:1}
+.dot.main{color:var(--accent)}
+.dot.sup{color:var(--muted)}
+.foot{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb img{max-width:100%;max-height:100%;background:#fff;border-radius:4px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>The γ-flash in the MX17 chambers at n_TOF</h1>
+  <p class="subtitle">What deposits the flash charge in the chambers, where it comes from, and what the chambers and the DREAM readout do during and after it.</p>
+  <p class="subtitle">Study of 2–3 December 2026, from the final n_TOF dataset and simulation. Chambers: A = det3, B = det2, C = det6, D = det7.</p>
+</header>
+
+<nav class="tabs"><div class="in">
+  <a href="#overview" data-top="overview">Overview</a>
+  <a href="#data" data-top="data">Datasets</a>
+  <a href="#ana" data-top="ana">Analyses</a>
+  <a href="#open" data-top="open">Open questions</a>
+</div></nav>
+
+<main>
+
+<!-- ============================================================ OVERVIEW -->
+<section class="panel" id="p-overview">
+
+<h2>The question</h2>
+<p class="lead">At every proton pulse, each Micromegas chamber at n_TOF receives a large and prompt burst of ionisation. We call this burst the γ-flash. The burst saturates the DREAM front end for several milliseconds. Earlier work measured how much avalanche charge the burst delivers to each chamber. It did not establish what deposits that charge.</p>
+<p>This study asks three questions.</p>
+<ol>
+  <li><b>What deposits the charge in the drift gas?</b> The candidates are photons, relativistic charged particles, and fast neutrons that make recoils.</li>
+  <li><b>Where do these particles come from?</b> They can come from the target in the beam, or from a field that the beam line and the hall make.</li>
+  <li><b>What happens in the detector and in the readout during and after the burst?</b></li>
+</ol>
+<p>The detectors are gone, so every answer comes from data we already have, from simulation and from the literature.</p>
+
+<h2>The answer</h2>
+<div class="answer">
+<p><b>The flash charge is deposited by charged particles, mostly protons, that fast neutrons of about 10 MeV to a few hundred MeV knock out of material close to the chambers.</b> This material is the capsule in the beam, the walls of the last collimator and the floor plug below the setup, the air, and the boards and frames of the chambers themselves.</p>
+<p>The photons of the γ-flash deposit less than 2 % of the charge. No charged particle comes from the spallation target. The name "γ-flash" therefore describes when the burst happens. It does not describe what makes the charge in our chambers.</p>
+</div>
+<p>In numbers, one dedicated pulse deposits about 3.5 × 10⁷ primary electrons in the gas of chamber A. This is about 0.9 GeV, or the ionisation of about 1.4 × 10⁵ muons crossing the gap at once. The gas gain of 2.5 × 10⁴ turns these electrons into 142 nC of avalanche charge in about one microsecond. Each readout channel then receives about 120 pC, which is 200 times the range of the DREAM input stage. The input stage can only remove this charge at tens of nA, so the channel is blind for milliseconds. In addition, the charge that sits on the resistive anode lowers the gain by a few percent for tens of milliseconds.</p>
+
+<h3>How we know</h3>
+<p>Three independent observations point to fast neutrons, and a simulation that starts from n_TOF's own FLUKA files reproduces the size of the flash within a factor of about two.</p>
+<div class="cards">
+  <div class="card"><h4>1. When the charge arrives</h4><p class="big">72 % at 50–400 ns</p><p>after the photons. This is the arrival time of 10–200 MeV neutrons. The photons deposit less than 2 %.</p><p><a class="chip an" href="#ana/timing">A2 · Timing</a></p></div>
+  <div class="card"><h4>2. How large one deposit is</h4><p class="big">2 × 10³ – 9 × 10³ e⁻</p><p>per deposit on a strip, 10 to 30 times a muon crossing. In Geant4 only neutron recoils make deposits this large.</p><p><a class="chip an" href="#ana/deposits">A3 · Deposit size</a></p></div>
+  <div class="card"><h4>3. What lead in the beam does</h4><p class="big">× 0.79</p><p>with 20 mm of lead in the beam. Lead removes most photons but only 10–25 % of fast neutrons. A photon flash would fall to 0.2–0.4.</p><p><a class="chip an" href="#ana/configs">A5 · Configurations</a></p></div>
+  <div class="card"><h4>4. The simulation chain</h4><p class="big">1.7 – 3.9 × 10⁷ e⁻</p><p>predicted with the capsule, against 3.5 × 10⁷ measured. With no target it predicts 0.7–1.6 × 10⁷ against 2.3 × 10⁷.</p><p><a class="chip an" href="#ana/budget">A6 · Charge budget</a></p></div>
+</div>
+
+<h3>Headline numbers</h3>
+<p>All numbers are for one dedicated proton pulse (8.5 × 10¹² protons) at the production settings, unless stated otherwise. The production settings of chamber A are drift 700 V, resist 540 V and Ar/iC₄H₁₀ 90/10. A parasitic pulse has half the protons and gives half the charge.</p>
+<div class="tw"><table>
+<tr><th>quantity</th><th>value</th><th>from</th></tr>
+<tr><td>Avalanche charge per pulse, chamber A / C</td><td>142 nC / 99 nC</td><td><a href="#data/hv">D1</a> HV supply current</td></tr>
+<tr><td>Gas gain, A at 540 V / C at 525 V</td><td>2.5 × 10⁴ / 2.3 × 10⁴ (+35 % / −25 %)</td><td><a href="#ana/gain">A1</a>, cosmic muons of run_149</td></tr>
+<tr><td>Primary electrons per pulse, A / C</td><td>3.5 × 10⁷ / 2.6 × 10⁷</td><td><a href="#ana/gain">A1</a>, charge divided by gain</td></tr>
+<tr><td>Primary electrons with no target in the beam (A)</td><td>2.3 × 10⁷ (1.5 × 10⁷ to 3.4 × 10⁷)</td><td><a href="#ana/configs">A5</a>, target-in / target-out ratio 1.54</td></tr>
+<tr><td>Charge deposited in the first 40 ns (photons and the fastest neutrons)</td><td>below 2 % (simulation: 15 %)</td><td><a href="#ana/timing">A2</a>, 1 GS/s strip pulse</td></tr>
+<tr><td>Charge deposited 50–400 ns after the photons (neutrons of 200 to 10 MeV)</td><td>72 %</td><td><a href="#ana/timing">A2</a>, 1 GS/s strip pulse</td></tr>
+<tr><td>Delay from the first charge to half of the early pulse height</td><td>110 ± 3 ns (simulation: 85 ns)</td><td><a href="#ana/timing">A2</a>, needs no cable delay</td></tr>
+<tr><td>Size of one deposit on a strip</td><td>about 2 × 10³ to 9 × 10³ primary electrons</td><td><a href="#ana/deposits">A3</a>, pulse-to-pulse fluctuations</td></tr>
+<tr><td>Number of deposits on one strip</td><td>43 ± 3 (dedicated), 20 ± 3 (parasitic)</td><td><a href="#ana/deposits">A3</a></td></tr>
+<tr><td>Charge profile across chamber A</td><td>flat: 9 % rms along x, 6 % along y</td><td><a href="#ana/profile">A4</a>, DREAM at low gain</td></tr>
+<tr><td>20 mm of lead in the beam</td><td>× 0.79 (0.69–0.90)</td><td><a href="#ana/configs">A5</a></td></tr>
+<tr><td>Lead shielding removed on 4 August</td><td>× 0.995 (0.94–1.05)</td><td><a href="#ana/configs">A5</a></td></tr>
+<tr><td>Charge per readout channel</td><td>about 120 pC, against a range of 0.6 pC</td><td><a href="#ana/readout">A8</a></td></tr>
+<tr><td>Blind time of the DREAM channels (A, C)</td><td>3.7 ms after a parasitic pulse, 8.5–9.8 ms after a dedicated pulse</td><td><a href="#ana/readout">A8</a>, track charge</td></tr>
+<tr><td>Gain after a dedicated pulse relative to a parasitic pulse, at 12 ms</td><td>A 0.946 ± 0.006, C 0.973 ± 0.006</td><td><a href="#ana/detector">A7</a>, track charge</td></tr>
+</table></div>
+
+<h3>How the study is put together</h3>
+<p>The study uses five measured datasets and three simulations. Each dataset was used for several purposes, and most analyses combine several datasets. The table below shows which dataset enters which analysis. A filled dot means that the dataset carries the analysis. An open dot means that it supports or cross-checks it. Each name is a link.</p>
+<div class="tw"><table class="matrix">
+<tr><th>analysis \ dataset</th>
+  <th class="ds"><a href="#data/hv">D1<br>HV current</a></th>
+  <th class="ds"><a href="#data/strip">D2<br>1 GS/s strip</a></th>
+  <th class="ds"><a href="#data/run6">D3<br>DREAM run_6</a></th>
+  <th class="ds"><a href="#data/cosmic">D4<br>cosmics run_149</a></th>
+  <th class="ds"><a href="#data/tracks">D5<br>pass-1 tracks</a></th>
+  <th class="ds"><a href="#data/fluka">S1<br>FLUKA target</a></th>
+  <th class="ds"><a href="#data/g4setup">S2<br>Geant4 setup</a></th>
+  <th class="ds"><a href="#data/g4hall">S3<br>Geant4 hall</a></th></tr>
+<tr><td><a href="#ana/gain">A1 Gas gain and primary electrons</a></td><td><span class="dot main">●</span></td><td></td><td><span class="dot sup">○</span></td><td><span class="dot main">●</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><a href="#ana/timing">A2 When the charge is deposited</a></td><td></td><td><span class="dot main">●</span></td><td></td><td></td><td></td><td><span class="dot main">●</span></td><td><span class="dot main">●</span></td><td><span class="dot main">●</span></td></tr>
+<tr><td><a href="#ana/deposits">A3 Size of the deposits</a></td><td></td><td><span class="dot main">●</span></td><td></td><td><span class="dot sup">○</span></td><td></td><td></td><td><span class="dot main">●</span></td><td><span class="dot sup">○</span></td></tr>
+<tr><td><a href="#ana/profile">A4 Where the charge lands</a></td><td></td><td><span class="dot sup">○</span></td><td><span class="dot main">●</span></td><td></td><td></td><td></td><td><span class="dot main">●</span></td><td><span class="dot main">●</span></td></tr>
+<tr><td><a href="#ana/configs">A5 What changes the charge</a></td><td><span class="dot main">●</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot main">●</span></td></tr>
+<tr><td><a href="#ana/budget">A6 Where the particles come from</a></td><td><span class="dot main">●</span></td><td></td><td></td><td><span class="dot main">●</span></td><td></td><td><span class="dot main">●</span></td><td><span class="dot main">●</span></td><td><span class="dot main">●</span></td></tr>
+<tr><td><a href="#ana/detector">A7 The detector during and after</a></td><td></td><td><span class="dot main">●</span></td><td><span class="dot sup">○</span></td><td></td><td><span class="dot main">●</span></td><td></td><td></td><td></td></tr>
+<tr><td><a href="#ana/readout">A8 What the readout does</a></td><td><span class="dot sup">○</span></td><td></td><td><span class="dot main">●</span></td><td></td><td><span class="dot main">●</span></td><td></td><td></td><td></td></tr>
+</table></div>
+
+<h3>What this means for the n_TOF analysis</h3>
+<ul>
+  <li>After a parasitic pulse the DREAM channels of chambers A and C are blind for about 4 ms. After a dedicated pulse they are blind for about 9–10 ms. In chamber D the blind time is about 25 ms.</li>
+  <li>While the channels come back, the reconstruction finds low-charge objects that are not genuine tracks. Below about 8 ms they are 70–85 % of all reconstructed tracks in A and C. They lie inside the time window used for physics, and the time at which they end depends on the pulse type.</li>
+  <li>At 8–20 ms the gain after a dedicated pulse is 3–5 % lower than after a parasitic pulse. At 66 ms the gain has still not fully returned.</li>
+  <li>The flash charge per proton was stable to a few percent over the 17 days of production, and it did not change when the lead shielding was removed on 4 August.</li>
+</ul>
+
+<h3>Where things are</h3>
+<ul>
+  <li>Code, result tables and a <code>FINDINGS.md</code> for each part: <code>ntof_gamma_flash/&lt;part&gt;/</code> in the nTof_x17 repository. The entry point is <code>ntof_gamma_flash/README.md</code>.</li>
+  <li>The full generated report: <code>ntof_gamma_flash/make_report.py</code>, with a copy on EOS in <code>/eos/experiment/ntof/data/x17/july_beam/analysis/gamma_flash/</code>.</li>
+  <li>This page: <code>ntof_gamma_flash/site_note/</code> (<code>note.src.html</code> and <code>build_note.py</code>).</li>
+  <li>The Geant4 code of the chamber response: <code>MX17_Full_Geant</code>, branch <code>gamma-flash</code> (pushed, not merged). The hall model is a standalone program in <code>ntof_gamma_flash/hall_g4/</code>.</li>
+</ul>
+</section>
+
+<!-- ============================================================ DATASETS -->
+<section class="panel" id="p-data">
+<div class="split">
+<nav class="subnav" data-for="data">
+  <div class="grp">Measured</div>
+  <a href="#data/hv"><span class="id">D1</span> HV supply current, all runs</a>
+  <a href="#data/strip"><span class="id">D2</span> One strip at 1 GS/s</a>
+  <a href="#data/run6"><span class="id">D3</span> DREAM at low gain, run_6</a>
+  <a href="#data/cosmic"><span class="id">D4</span> Cosmic muons, run_149</a>
+  <a href="#data/tracks"><span class="id">D5</span> Pass-1 tracks and pulse intensity</a>
+  <div class="grp">Simulated</div>
+  <a href="#data/fluka"><span class="id">S1</span> FLUKA phase space of the target</a>
+  <a href="#data/g4setup"><span class="id">S2</span> Geant4 model of our setup</a>
+  <a href="#data/g4hall"><span class="id">S3</span> Geant4 model of the collimator and hall</a>
+</nav>
+<div>
+
+<!-- D1 -->
+<article class="sub" id="data/hv">
+<h2>D1 · HV supply current of every run</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/gain">A1 Gas gain</a><a class="chip an" href="#ana/configs">A5 What changes the charge</a><a class="chip an" href="#ana/budget">A6 Charge budget</a><a class="chip an" href="#ana/readout">A8 Readout</a></div>
+<div class="tw"><table class="meta">
+<tr><th>data</th><td><code>hv_monitor.csv</code> of every sub-run, with the pulse log <code>beam_intensity_&lt;date&gt;.csv</code></td></tr>
+<tr><th>coverage</th><td>160 runs of July and August 2026, 2,671 sub-runs, 10,614 (sub-run × chamber) rows</td></tr>
+<tr><th>code</th><td><code>ntof_gamma_flash/charge_configs/</code></td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>The HV supply logged the current of each resist (amplification) channel about once per second in every run. The resist supply collects the avalanche electrons that land on the resistive anode. Therefore the mean current above the baseline, divided by the pulse rate, is the avalanche charge that one proton pulse delivers to the chamber. We divide this charge by the protons of the pulse, so that the quantity we compare is the charge per 10¹² protons.</p>
+<p>The supply current integrates the whole cycle. For this reason it cannot separate the prompt flash from anything that comes later, and it cannot tell which particle made the charge.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>The avalanche charge per dedicated pulse, 142 nC in chamber A and 99 nC in chamber C. This number comes from the August note and is the starting point of the charge budget (<a href="#ana/gain">A1</a>, <a href="#ana/budget">A6</a>).</li>
+  <li>The comparison of the flash charge between configurations of the beam line: target in and out, lead in the beam, the lead shielding, the B₄C target (<a href="#ana/configs">A5</a>).</li>
+  <li>The effect of the mesh charge-injection circuit on the measured charge (<a href="#ana/readout">A8</a>).</li>
+</ul>
+
+<h3>What it shows on its own</h3>
+<p><b>A biased estimator, corrected.</b> Chambers B and D, and chamber A in July, carry 1–5 µA of leakage current. For these channels the baseline has to follow a drift, and the earlier analysis used a rolling 20th percentile for it. The 20th percentile lies 0.84 σ of the noise below the true baseline, so this estimator reads too high on a noisy channel. We tested it on 1,204 beam-off sub-runs, where the answer must be zero. The old estimator returns +0.020 µA at 0.3–1 µA of leakage, and the corrected estimator returns +0.003 ± 0.004 µA. As a consequence, chamber A in run_79 delivers 125 nC per dedicated pulse, not the 143–164 nC of the August note.</p>
+<p><b>The flash charge is stable over the production period.</b> Figure 1 shows the charge per 10¹² protons at the production setpoint for every sub-run from 23 July to 10 August. The run medians are 21.0 nC (A), 15.8 nC (B), 14.6 nC (C) and 51.7 nC (D). The run-to-run rms is 7.3 %, 12 %, 6.8 % and 8.3 %. Nothing changes at the lead removal of 4 August (red line).</p>
+<figure><img data-fig="charge_configs/timeline_production.png" alt="Flash charge per 1e12 protons over the production period, four chambers">
+<figcaption><b>Figure 1.</b> Flash charge per 10¹² protons at the production setpoint (drift 700 V; resist A 540, B 540, C 525, D 520 V; Ar/iC₄H₁₀ 90/10), from top to bottom for chambers A, B, C and D. Grey: single sub-runs. Dark blue: run medians. The red dashed line is the removal of the lead shielding on 4 August.</figcaption></figure>
+<p><b>The gas moves the charge by an order of magnitude.</b> At the same resist voltage, the charge in Ar/iC₄H₁₀ 95/5 is about 10 times the charge in 90/10, because the two gain curves are 80–100 V apart. For this reason every comparison between configurations is made at matched gas, drift voltage and resist voltage. Figure 2 shows one such comparison.</p>
+<figure><img data-fig="charge_configs/b_pb_filter.png" alt="Charge against resist voltage with and without 20 mm of lead in the beam, four chambers">
+<figcaption><b>Figure 2.</b> An example of a comparison between two configurations: the charge per 10¹² protons as a function of the resist voltage, for chambers A to D, without lead in the beam (blue, runs 44–45), with 20 mm of lead in the beam (red, runs 46–49) and without lead again (green, runs 50–51). The lines are fits with a slope common to the configurations. The ratio is read at the dotted voltage.</figcaption></figure>
+<p><b>Two smaller effects.</b> The charge per proton falls with the pulse rate, by −0.40 per Hz (C) to −1.0 per Hz (B). From 0.3 Hz to 0.1 Hz this is +8 % to +20 %. We have not separated a real rate effect from a bias of the estimator at low rate. In addition, the charge depends only weakly on the drift field: between drift 200 V and 700 V it stays flat within 7 % (A), 26 % (C) and 15 % (D).</p>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>The particle type, the origin of the charge, and the split between the prompt flash and later charge.</li>
+  <li>A gain change that is common to all four chambers (gas composition, water, temperature, pressure) cannot be separated from a change of the flux. The July comparisons carry a gain-drift systematic of 9–37 % for this reason. In August it is 5 %.</li>
+  <li>Chambers B and D, and A in July, rely on the corrected detrended estimator.</li>
+</ul>
+</article>
+
+<!-- D2 -->
+<article class="sub" id="data/strip">
+<h2>D2 · One bare strip on the n_TOF digitiser at 1 GS/s</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/timing">A2 Timing</a><a class="chip an" href="#ana/deposits">A3 Deposit size</a><a class="chip an" href="#ana/profile">A4 Profile (depth)</a><a class="chip an" href="#ana/detector">A7 Detector</a></div>
+<div class="tw"><table class="meta">
+<tr><th>main run</th><td>224709 (August, ³He capsule in the beam, 25 HV plateaus: drift 500, 600 and 700 V; resist 500–570 V)</td></tr>
+<tr><th>July runs</th><td>224302 and 224327 (beam on, no target, other gases); 224325 (beam off, the null)</td></tr>
+<tr><th>channel</th><td>strip 32 of chamber A's y view, into 50 Ω with no preamplifier; same clock as the scintillators and the proton pick-up (PKUP)</td></tr>
+<tr><th>code</th><td><code>ntof_gamma_flash/strip_waveform/</code></td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>In these runs one strip of chamber A was connected directly to the n_TOF digitiser. The digitiser samples at 1 GS/s into 50 Ω, and there is no preamplifier in between. The strip current is therefore recorded without saturation, which DREAM cannot do. The same digitiser records the scintillators (walls, liquids and plastics) and the proton pick-up signal on the same clock. We separate dedicated and parasitic bunches by the amplitude of the pick-up signal, whose ratio between the two classes is 2.00.</p>
+<p>The electrons made at the cathode need about 0.8 µs to drift to the mesh. The strip pulse is therefore the deposition-time profile smeared by a box of 0.8 µs. Its leading edge follows the deposition directly.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>When the charge is deposited, compared with the photons seen by the scintillators (<a href="#ana/timing">A2</a>).</li>
+  <li>How large one deposit is, from the fluctuations of the pulse charge from bunch to bunch (<a href="#ana/deposits">A3</a>).</li>
+  <li>The depth profile of the ionisation in the gap, the drift time, and the loss of gain during the pulse (<a href="#ana/profile">A4</a>, <a href="#ana/detector">A7</a>).</li>
+</ul>
+
+<h3>What it shows on its own</h3>
+<p>Figure 1 shows the mean strip pulse at twelve of the 25 voltage settings. The pulse is a box as long as the drift time: 780 ± 10 ns at drift 700 V, 862 ± 25 ns at 600 V and 990 ± 35 ns at 500 V. At high resist voltage the top of the box droops. <a href="#ana/detector">A7</a> explains the droop.</p>
+<figure><img data-fig="strip_waveform/shape_fit_rho4_self_gamma_waveforms.png" alt="Mean strip pulses at twelve voltage settings with the model">
+<figcaption><b>Figure 1.</b> Mean strip pulses for dedicated (blue) and parasitic (orange) bunches at twelve of the 25 voltage settings of run 224709, with the forward model (lines). The pulse is a box as long as the drift time. At high resist voltage the top droops, because the charge already on the anode lowers the gain for the charge that follows.</figcaption></figure>
+<ul>
+  <li><b>The response to one deposit is fast.</b> The average of 293 isolated pulses at 1.6–16 µs has a full width at half maximum of 30–31 ns and a 10–90 % rise of 13 ns. A slow rise of the flash pulse therefore comes from when the charge is deposited, not from the electronics.</li>
+  <li><b>The null run is empty.</b> In 224325 (beam off, 5,277 bunches) the mean charge in the flash window is −0.03 pC, consistent with zero.</li>
+  <li><b>The flash is there without a target.</b> Both July runs with beam and no target show the flash pulse. Their size cannot be compared with August, because the gas, the chamber and the gain are different.</li>
+  <li><b>This strip carries 4.2 times the average strip charge</b> (668 pC per dedicated pulse). We do not know why. The timing and the relative fluctuations do not depend on it, but the absolute deposit size does (<a href="#ana/deposits">A3</a>).</li>
+</ul>
+<p><b>Pulses long after the flash.</b> After the flash the strip shows individual pulses. At 1.6–16 µs their rate falls roughly as t<sup>−3.6</sup>, and they carry 30–75 % of the late charge that the shape fit finds there. Figure 2 shows the rate of the later, zero-suppressed blocks from 30 µs to 20 ms. At high gain the rate rises again at 5–10 ms, which is the arrival time of thermal neutrons (8.9 ms for 25 meV). This rise is absent in 224327, which had no target. These pulses come from neutrons below 2.2 keV, which cannot make MeV recoils. They are therefore capture products or γ-induced electrons. The data do not tell which.</p>
+<figure class="narrow"><img data-fig="strip_waveform/hits_zs_rate.png" alt="Rate of zero-suppressed blocks after the flash">
+<figcaption><b>Figure 2.</b> Rate of zero-suppressed blocks per bunch per ms, as a function of the time after the proton pick-up. Circles: run 224709 in three ranges of resist voltage (blue 500–530 V, green 535–550 V, red 555–570 V). Squares: the July runs 224327 (orange, no target) and 224302 (purple, no target, another chamber and gas), and the beam-off run 224325 (grey).</figcaption></figure>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>The absolute time against the scintillators to better than about ±50 ns, because there is no cable map.</li>
+  <li>The gain at the voltages of the scan, so the deposit size in primary electrons needs the gain of <a href="#ana/gain">A1</a>.</li>
+  <li>Which chamber and strip the July channels were.</li>
+  <li>The forward model of the pulse does not fit within the errors (χ²/ndf ≥ 1.24). The spread between model variants is used as the uncertainty and is a lower bound on it.</li>
+</ul>
+</article>
+
+<!-- D3 -->
+<article class="sub" id="data/run6">
+<h2>D3 · DREAM at low gain on the flash (run_6)</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/gain">A1 Gas gain (cross-check)</a><a class="chip an" href="#ana/profile">A4 Profile</a><a class="chip an" href="#ana/detector">A7 Detector</a><a class="chip an" href="#ana/readout">A8 Readout</a></div>
+<div class="tw"><table class="meta">
+<tr><th>main run</th><td>run_6, 4 July 2026: trigger on the PS pick-up, 400 samples of 20 ns, no zero suppression, <b>no target in the beam</b></td></tr>
+<tr><th>settings</th><td>Ar/CF₄/iC₄H₁₀ 88/10/2, drift 800 V; resist lowered in 10 V steps from 535 V to 225 V (chamber A); about 42 dedicated and 46 parasitic pulses per step</td></tr>
+<tr><th>null runs</th><td>run_4 and run_5, 3 July, Ar/CO₂ 70/30, all HV at 0 V, beam on</td></tr>
+<tr><th>code</th><td><code>ntof_gamma_flash/dream_lowgain/</code></td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>At the production voltage every DREAM channel saturates on the flash. In run_6 the resist voltage was lowered step by step while DREAM was triggered on the flash. At low enough gain the channels do not saturate, and each channel measures the flash charge that lands above it. The null runs, with all voltages at 0 V and the beam on, show what the beam induces in the readout with no gas gain at all.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>The flash charge as a function of the resist voltage, which gives a second route to the number of primary electrons (<a href="#ana/gain">A1</a>).</li>
+  <li>The profile of the flash charge across the chamber (<a href="#ana/profile">A4</a>).</li>
+  <li>The time profile at low gain, as a test for space charge in the drift gap (<a href="#ana/detector">A7</a>).</li>
+  <li>Electromagnetic pickup and saturation of the readout (<a href="#ana/readout">A8</a>).</li>
+</ul>
+
+<h3>What it shows on its own</h3>
+<ul>
+  <li><b>Chamber A leaves saturation completely, D mostly, and B and C never.</b> A starts to rail at 445–455 V. The channels of B and C rail at every voltage of the scan, and they also rail in the 0 V runs. Their saturation is electromagnetic pickup, not avalanche charge.</li>
+  <li><b>The charge of chamber A falls as a single exponential.</b> Figure 1 shows that the charge per channel e-folds every 34–36 V, from 435 V down to about 285 V. Below about 285 V the charge reaches the level of the pickup. We see no plateau at gain 1 above the pickup floor of about 1 fC per channel.</li>
+  <li><b>The charge is flat across chamber A</b>, with 9 % rms along x and 6 % along y (<a href="#ana/profile">A4</a>).</li>
+  <li><b>The pulse shape does not change with the size of the flash.</b> Figure 2 shows the waveforms of chamber A at several voltages. Their shape is the same from 355 V to 435 V, so there is no sign of space charge in the drift gap.</li>
+  <li><b>The flash fluctuates by 10–11 % from pulse to pulse</b> in the sum of a view (dedicated pulses). The two views are correlated at 0.95–0.98, so the fluctuation is real charge or gain. The logged intensity varies by only 0.4–0.8 %. We do not know the cause.</li>
+  <li><b>The supply current is not proportional to the prompt charge here.</b> In this gas the resist current of A e-folds about every 10 V, while the DREAM charge e-folds every 34 V.</li>
+</ul>
+<figure><img data-fig="dream_lowgain/gain_curve_A.png" alt="Chamber A flash charge per channel against resist voltage">
+<figcaption><b>Figure 1.</b> Chamber A read by DREAM on the flash while the resist voltage is lowered (run_6, no target in the beam). Left: mean charge per channel. The channels saturate above about 450 V. Right: the charge after the pickup is subtracted, on a logarithmic scale. It falls as one exponential with an e-folding of 34 V until it reaches the pickup level at about 285 V.</figcaption></figure>
+<figure><img data-fig="dream_lowgain/timeprofile_A.png" alt="Chamber A flash waveforms at several voltages">
+<figcaption><b>Figure 2.</b> Time profile of the flash in chamber A, dedicated pulses, after the pickup is subtracted. Top left and top middle: the waveforms of the x and y views at resist voltages from 475 V to 305 V, each normalised to its peak. Top right: x and y views at 415 V. Bottom: the 415 V waveform (black) with a fit of a rectangular current (red dashed, T = 458 ns in x and 514 ns in y) and the pickup template (grey).</figcaption></figure>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>The primary charge per channel and the absolute gain. The data measure the charge at gain G(V) minus the charge at the lowest voltages, so a plateau at gain 1 would be subtracted with the pickup. The smooth gain models give 1–3 fC per channel, and the result depends on the model.</li>
+  <li>Anything about chambers B and C beyond "railed by pickup", and a usable profile for chamber D.</li>
+  <li>The charge scale to better than ±20 %. It is also not certain whether the DREAM range was 600 fC or 200 fC.</li>
+  <li>Run_6 used a different gas (with CF₄) from production, and it had no target in the beam.</li>
+</ul>
+</article>
+
+<!-- D4 -->
+<article class="sub" id="data/cosmic">
+<h2>D4 · Cosmic muons in raw readout (run_149)</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/gain">A1 Gas gain</a><a class="chip an" href="#ana/deposits">A3 Deposit size</a><a class="chip an" href="#ana/budget">A6 Charge budget</a></div>
+<div class="tw"><table class="meta">
+<tr><th>run</th><td>run_149, 6 August 2026, beam off, at the production voltages of run_79 (A 540 V, C 525 V, D 520 V, drift 700 V, Ar/iC₄H₁₀ 90/10)</td></tr>
+<tr><th>readout</th><td>raw: no zero suppression, 20 samples of 60 ns; trigger on any plastic scintillator; five 15-minute sub-runs</td></tr>
+<tr><th>tracks</th><td>pass-1 tracks with one candidate per view and one track in the chamber: 2,109 in A, 1,846 in C, 558 in D</td></tr>
+<tr><th>code</th><td><code>ntof_gamma_flash/abs_gain/</code></td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>Run_149 is a beam-off cosmic run taken at the production voltages. Unlike the production runs, it was read out without zero suppression. Every strip and every sample is recorded, so no charge is lost to a threshold. This makes it the only dataset in which the full charge of a single muon can be summed. A muon makes a known number of primary electrons in the gas, so the summed charge gives the absolute gas gain.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>The absolute gas gain of chambers A and C at the production voltages, and an indicative value for D (<a href="#ana/gain">A1</a>).</li>
+  <li>With the gain, the conversion of the flash charge into primary electrons, which enters the deposit size (<a href="#ana/deposits">A3</a>) and the charge budget (<a href="#ana/budget">A6</a>).</li>
+  <li>The conversion of the pass-1 fit unit <code>q_total</code> into charge: 1 unit ≈ 0.16 fC on the readout at the nominal electronics scale, 0.18–0.20 fC with the bench correction.</li>
+</ul>
+
+<h3>What it shows on its own</h3>
+<p>The summed charge of one muon (x and y views, scaled to normal incidence) is 768 ± 8 fC in A, 715 ± 9 fC in C and 493 ± 13 fC in D on the mean, at the nominal electronics scale. Figure 1 compares the shape of this distribution with the Heed prediction of the primary ionisation. The shapes agree, so one gain factor describes the chamber. The data are somewhat wider than Heed on the low side. This points to a gain non-uniformity of roughly 20–30 % rms over the chamber area, which does not bias the mean.</p>
+<figure><img data-fig="abs_gain/charge_vs_heed.png" alt="Single-muon charge against Heed prediction for chambers A, C, D">
+<figcaption><b>Figure 1.</b> Charge of single cosmic muons on the readout (blue) for chambers A, C and D, compared with the Heed prediction of the primary ionisation multiplied by one gain factor (orange).</figcaption></figure>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>The electronics scale. No MX17 front-end card was ever calibrated with a pulser, so the charge scale carries about ±15 % and could be off by a factor of 1.2 either way.</li>
+  <li>The momentum spectrum of the selected muons, which sets their primary ionisation to about +15 % / −9 %.</li>
+  <li>The gain during the flash itself, which could be lower than the gain for a single muon.</li>
+  <li>Chamber D is noisier (chip common mode 230–330 ADC rms against 40–90 in A and C), so its gain is indicative only.</li>
+</ul>
+</article>
+
+<!-- D5 -->
+<article class="sub" id="data/tracks">
+<h2>D5 · n_TOF pass-1 tracks with the intensity of their pulse</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/detector">A7 Detector after the flash</a><a class="chip an" href="#ana/readout">A8 Readout</a></div>
+<div class="tw"><table class="meta">
+<tr><th>tracks</th><td>46.7 M tracks of n_TOF pass 1 (<code>stage3_vt</code>), 293 sub-runs</td></tr>
+<tr><th>pulses</th><td>the intensity of each track's proton pulse, from the <code>bunches</code> tree of the slim files on EOS (99.4 % of tracks matched)</td></tr>
+<tr><th>code</th><td><code>ntof_gamma_flash/gain_recovery/</code></td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>Every pass-1 track carries its charge and its time since the flash. We added the intensity of the proton pulse that preceded it. The intensities are bimodal: parasitic pulses have 3–5 × 10¹² protons and dedicated pulses 7–10 × 10¹². A dedicated pulse puts twice the flash charge on the chamber. Comparing tracks after the two pulse types, at the same time since the flash, therefore isolates what depends on the size of the flash.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>The gain of the chamber as a function of the time since the flash (<a href="#ana/detector">A7</a>).</li>
+  <li>How long the readout needs to recover, and what the reconstruction finds during that time (<a href="#ana/readout">A8</a>).</li>
+</ul>
+
+<h3>What it shows on its own</h3>
+<p>Figure 1 shows the median charge of all reconstructed tracks as a function of the time since the flash. For the first milliseconds, 70–85 % of the tracks in A and C are a low-charge population. Their median charge is 0.15–0.17 of the late-time value, they have about twice the strips of genuine tracks (50–64 against 28), and they have almost no angle (|tan y| of 0.03–0.05 against 0.19). We read them as an artefact of the readout coming back, not as tracks at low gain. The median charge crosses half of its late value 3.7 ms after a parasitic pulse and 8.5–9.8 ms after a dedicated pulse.</p>
+<figure><img data-fig="gain_recovery/fig_q_vs_t.png" alt="Median track charge against time since the flash">
+<figcaption><b>Figure 1.</b> Top: median charge of all reconstructed tracks as a function of the time since the flash, relative to the late-time value, after parasitic (blue) and dedicated (red) pulses. Bottom: the gain fitted to the tracks with normal charge.</figcaption></figure>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>Chamber B, which has no <code>q_per_len</code>, and chamber D before about 25 ms.</li>
+  <li>The absolute gain deficit. Only the ratio between the two pulse types is measured.</li>
+  <li>The nature of the low-charge population below 8 ms.</li>
+</ul>
+</article>
+
+<!-- S1 -->
+<article class="sub" id="data/fluka">
+<h2>S1 · n_TOF's FLUKA phase space of the target</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/timing">A2 Timing</a><a class="chip an" href="#ana/budget">A6 Charge budget</a></div>
+<div class="tw"><table class="meta">
+<tr><th>source</th><td>n_TOF's phase-4 FLUKA simulation of the third-generation target, 559 runs of 50,000 protons (2.8 × 10⁷ protons), from <code>/eos/experiment/ntof/simul/phase4/</code></td></tr>
+<tr><th>also</th><td>the evaluated phase-4 EAR2 neutron flux (<code>Final_evaluated_flux_Phase4_EAR2.root</code>)</td></tr>
+<tr><th>code</th><td><code>ntof_gamma_flash/source_terms/</code></td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>n_TOF's simulation writes every particle that leaves the target assembly upward, inside the 16 cm radius EAR2 tube and within 5° of the vertical. The user routine writes any particle type, so a charged particle that left the target toward EAR2 would be in the files. We carry each particle to our station at 19.5 m with straight rays through the collimator apertures.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>What is in the beam at our station: species, energy and arrival time (<a href="#ana/timing">A2</a>, <a href="#ana/budget">A6</a>).</li>
+  <li>The source of the Geant4 hall model (<a href="#data/g4hall">S3</a>).</li>
+</ul>
+
+<h3>What it shows on its own</h3>
+<p><b>The files hold neutrons and photons only.</b> There are 0.252 neutrons and 0.0147 photons per proton. No charged particle leaves the target toward EAR2 in 2.8 × 10⁷ simulated protons. A charged particle at our station is therefore made on the way or in the hall.</p>
+<p><b>The straight-ray transport overestimates the measured flux.</b> It gives 1.0 × 10⁸ neutrons per dedicated pulse, while the measured flux with the small collimator is 2.7 × 10⁷. At 10–200 MeV the overestimate is a factor of about 2. Rescaled to the measurement, a dedicated pulse brings about 2.0 × 10⁶ neutrons of 10–100 MeV, 5.6 × 10⁵ of 100–200 MeV and roughly 1.5 × 10⁵ above 200 MeV. Figure 1 shows the spectrum.</p>
+<p><b>The energy in the beam is in the fast neutrons.</b> The prompt photons are about 2.2 × 10⁶ per pulse with a mean energy of 1.7 MeV (before any rescaling). The neutrons above 10 MeV carry about 2 × 10⁸ MeV per pulse, against 4 × 10⁶ MeV for the prompt photons, which is about 50 times more.</p>
+<div class="tw"><table>
+<tr><th>particle</th><th class="num">arrival at 19.5 m after the protons hit the target</th></tr>
+<tr><td>photon</td><td class="num">65 ns</td></tr>
+<tr><td>neutron, 300 MeV</td><td class="num">65 + 35 ns</td></tr>
+<tr><td>neutron, 100 MeV</td><td class="num">65 + 86 ns</td></tr>
+<tr><td>neutron, 20 MeV</td><td class="num">65 + 260 ns</td></tr>
+<tr><td>neutron, 10 MeV</td><td class="num">65 + 380 ns</td></tr>
+<tr><td>neutron, 1 MeV</td><td class="num">65 + 1,350 ns</td></tr>
+</table></div>
+<figure class="narrow"><img data-fig="hall_g4/inbeam_neutron_spectrum.png" alt="Neutron spectrum in the beam at 19.5 m">
+<figcaption><b>Figure 1.</b> Neutrons in the beam at 19.5 m per dedicated pulse, per unit of ln E, with the absolute normalisation of the FLUKA files. Grey: straight rays through the collimators. Blue: the Geant4 hall model (<a href="#data/g4hall">S3</a>), within 4.5 cm of the axis. The two agree within 5 % from 1 keV to 100 MeV.</figcaption></figure>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>The field outside the beam. Straight rays give only what passes every aperture without touching anything. The Geant4 hall model (<a href="#data/g4hall">S3</a>) supplies the rest.</li>
+  <li>The absolute number of photons in the beam, which has no measurement to check it.</li>
+</ul>
+</article>
+
+<!-- S2 -->
+<article class="sub" id="data/g4setup">
+<h2>S2 · Geant4 model of our setup</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/timing">A2 Timing</a><a class="chip an" href="#ana/deposits">A3 Deposit size</a><a class="chip an" href="#ana/profile">A4 Profile</a><a class="chip an" href="#ana/budget">A6 Charge budget</a></div>
+<div class="tw"><table class="meta">
+<tr><th>code</th><td><code>MX17_Full_Geant</code>, branch <code>gamma-flash</code> (commits b59ce6a, 6091846; pushed, not merged); analysis in <code>ntof_gamma_flash/g4/</code></td></tr>
+<tr><th>runs</th><td>71 single-particle cases (about 31 core-hours), plus the hall model's particles with no target and with the capsule</td></tr>
+<tr><th>gas</th><td>Ar/iC₄H₁₀ 90/10; 26 eV per electron on the deposited energy; no quenching of nuclear recoils</td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>This is our full Geant4 model of the setup (capsule, four chambers, scintillators), extended with sources for the flash. A particle can start in the EAR2 beam with the measured beam profile, in a halo parallel to the beam, or in an isotropic field. A second generator starts every particle that the hall model (<a href="#data/g4hall">S3</a>) sends into the region of the setup, with its position, direction, energy, time and weight. For each event the model records the primary electrons per chamber, which particle deposited them, where its track was born, and the charge on each strip band.</p>
+<p>As a check, a 1 GeV muon that crosses the gas perpendicularly leaves 298 primary electrons.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>The response of a chamber: primary electrons per photon, neutron or charged particle, in the beam or outside it (<a href="#ana/budget">A6</a>).</li>
+  <li>The size of one deposit for each kind of particle (<a href="#ana/deposits">A3</a>).</li>
+  <li>The full chain with the hall model's particles: the charge budget, its time profile and its profile across the chamber (<a href="#ana/timing">A2</a>, <a href="#ana/profile">A4</a>, <a href="#ana/budget">A6</a>).</li>
+</ul>
+
+<h3>What it shows on its own</h3>
+<p>Figure 1 shows the response to particles in the beam. With the capsule in the beam, a neutron of 30, 100 or 300 MeV leaves 1.6, 3.2 or 5.4 primary electrons per chamber on average, and a photon of 1–10 MeV leaves 1–2. With no target the numbers are 5 to 50 times smaller. With the capsule, 55–64 % of the charge comes from tracks born in the capsule. With no target, 65–75 % comes from tracks born in the air.</p>
+<figure><img data-fig="g4/response_beam.png" alt="Primary electrons per chamber per particle in the beam">
+<figcaption><b>Figure 1.</b> Primary electrons per chamber (mean of the four chambers) per particle in the beam, as a function of its kinetic energy. Left: photons. Right: neutrons. Blue: with the capsule in the beam. Orange: no target.</figcaption></figure>
+<p>Figure 2 shows which particle deposits the charge in the gas. Photons deposit their charge through electrons. Neutrons above about 10 MeV deposit most of it through protons, light ions and heavier recoils. This is why a neutron makes much larger deposits than a photon: 2 × 10³ to 2 × 10⁴ electrons on a strip band, against 150–450 for photons and relativistic charged particles.</p>
+<figure><img data-fig="g4/breakdown_species.png" alt="Fraction of drift-gas charge by depositing species">
+<figcaption><b>Figure 2.</b> Fraction of the charge in the drift gas by the species that deposits it, for a selection of sources. The labels give the source (beam, halo or isotropic), the target (capsule or none), the particle (g = photon, n = neutron, mum = μ⁻) and its energy.</figcaption></figure>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>On its own, the model has no hall, floor, collimator, beam pipe or dump. The world is air out to 1.1 m. The field these make comes from <a href="#data/g4hall">S3</a>.</li>
+  <li>Nuclear recoils are not quenched, so the neutron responses below about 3 MeV, and the ion parts of the charge, are upper limits.</li>
+  <li>Gas gain and attachment are not modelled. The model gives primary electrons only.</li>
+</ul>
+</article>
+
+<!-- S3 -->
+<article class="sub" id="data/g4hall">
+<h2>S3 · Geant4 model of the last collimator and the hall</h2>
+<div class="chips"><span class="lbl">Used in</span><a class="chip an" href="#ana/timing">A2 Timing</a><a class="chip an" href="#ana/profile">A4 Profile</a><a class="chip an" href="#ana/configs">A5 Lead in the beam</a><a class="chip an" href="#ana/budget">A6 Charge budget</a></div>
+<div class="tw"><table class="meta">
+<tr><th>geometry</th><td>from the active regions of n_TOF's FLUKA input of EAR2 (<code>bkg_EAR2/ntof.inp</code>): second collimator, floor plug, bunker, beam dump, lead insert in the pipe</td></tr>
+<tr><th>source</th><td>all 559 FLUKA files of <a href="#data/fluka">S1</a></td></tr>
+<tr><th>physics</th><td><code>Shielding</code>; <code>QGSP_INCLXX_HP</code> as the model systematic</td></tr>
+<tr><th>code</th><td>standalone program in <code>ntof_gamma_flash/hall_g4/</code></td></tr>
+</table></div>
+
+<h3>What it is</h3>
+<p>The flash is present with no target in the beam, and no charged particle leaves the spallation target toward EAR2. The neutrons and photons in the beam must therefore make a field outside the beam somewhere near the hall. This model follows the FLUKA particles from below the second collimator through the collimator, the floor plug, the pipe and the hall. It records every particle that enters a cylinder of 70 cm radius around our setup.</p>
+<p>We do not know where the beam pipe ended around our setup. The model therefore has three pipe configurations: our best guess (pipe ends at 19.0 m with a 0.1 mm aluminium window and restarts at 20.0 m), n_TOF's windows at 19.23 m and 20.76 m, and no pipe above the floor plug.</p>
+
+<h3>What we used it for</h3>
+<ul>
+  <li>The prompt field outside the beam at the chambers: species, energies, directions, and where it is made (<a href="#ana/budget">A6</a>).</li>
+  <li>The input of the full chain in the Geant4 model of our setup (<a href="#data/g4setup">S2</a>), for the time profile and the profile across the chamber (<a href="#ana/timing">A2</a>, <a href="#ana/profile">A4</a>).</li>
+  <li>The prediction for 20 mm of lead in the beam (<a href="#ana/configs">A5</a>).</li>
+</ul>
+
+<h3>Validation and normalisation</h3>
+<p>The model reproduces the beam at 19.5 m. The neutrons in the beam agree with the straight-ray transport within 5 % from 1 keV to 100 MeV, and half of them are within 10.8 mm of the axis, against 10.9 mm. Outside the beam, at 20–30 cm from the axis, the model gives 140–150 neutrons per cm² per 7 × 10¹² protons in the first microsecond. The published FLUKA value is about 80 (Weiß et al., NIM A 799).</p>
+<p>The model has 9.9 × 10⁷ neutrons in the beam, while the measurement has 2.7 × 10⁷. At 10–200 MeV the model is high by a factor 1/0.43. Since neutrons above 10 MeV make the field, we multiply by 0.43 to compare with data. We quote every prediction as a range between this normalisation and the FLUKA files as they are.</p>
+
+<h3>What it shows on its own</h3>
+<div class="tw"><table>
+<tr><th>species at the chambers, first microsecond</th><th class="num">fluence per cm² (FLUKA normalisation)</th></tr>
+<tr><td>photons</td><td class="num">56</td></tr>
+<tr><td>neutrons 0.05–1 MeV</td><td class="num">30</td></tr>
+<tr><td>neutrons 1–10 MeV</td><td class="num">39</td></tr>
+<tr><td>neutrons 10–100 MeV</td><td class="num">62</td></tr>
+<tr><td>neutrons above 100 MeV</td><td class="num">55</td></tr>
+<tr><td>protons (mostly 10–300 MeV)</td><td class="num">1.9</td></tr>
+<tr><td>electrons and positrons</td><td class="num">1.5</td></tr>
+</table></div>
+<p>Figure 1 shows the energy spectra of this field. 80–100 % of the field goes upward. The field is roughly flat in radius from 5 cm to 50 cm (Figure 2), but it falls with height: the prompt neutron fluence is about 650 per cm² at 19.0 m, 180 at 19.5 m and 97 at 20.0 m.</p>
+<figure class="narrow"><img data-fig="hall_g4/chamber_field_spectra.png" alt="Energy spectra of the prompt field at the chambers">
+<figcaption><b>Figure 1.</b> Energy spectra of the prompt field (first microsecond) at the chambers, per cm² and per dedicated pulse, by species, with no target and the FLUKA normalisation.</figcaption></figure>
+<figure><img data-fig="hall_g4/prompt_fluence_vs_radius.png" alt="Prompt fluence against distance from the beam axis">
+<figcaption><b>Figure 2.</b> Fluence in the first microsecond as a function of the distance from the beam axis at 19.5 m, with no target. The grey band is where the chambers are. Outside the beam the field is flat in radius.</figcaption></figure>
+<p><b>Where the field is made.</b> Source neutrons above 20 MeV make about 92 % of it. Prompt photons in the beam make about 4 %. The walls of the collimator aperture produce 90 of the 147 field neutrons per cm² that arrive at 50–200 ns, and about half of the ionisation. The lower pipe with its lead insert produces 38 neutrons per cm², and the floor plug 12 per cm². Interactions in the air of the hall give about a third of the ionisation. Two thirds of the protons are created in the lithiated polyethylene of the floor plug. The walls, the roof and the beam dump give less than 1 %.</p>
+
+<h3>What it cannot tell</h3>
+<ul>
+  <li>The absolute field to better than a factor of a few. The three pipe configurations differ by a factor 1.6 in ionisation, and INCL++ instead of the default physics lowers the neutron fluence by 20 % and the photon fluence by 47 %.</li>
+  <li>Not modelled: the door, the maze, ducts, other equipment in the hall, our own detectors and their supports, and the first collimator.</li>
+  <li>The dimensions of the floor plug and the insert come from the FLUKA input and were not checked against a drawing.</li>
+</ul>
+</article>
+
+</div></div>
+</section>
+
+<!-- ============================================================ ANALYSES -->
+<section class="panel" id="p-ana">
+<div class="split">
+<nav class="subnav" data-for="ana">
+  <div class="grp">What and how much</div>
+  <a href="#ana/gain"><span class="id">A1</span> Gas gain and primary electrons</a>
+  <a href="#ana/timing"><span class="id">A2</span> When the charge is deposited</a>
+  <a href="#ana/deposits"><span class="id">A3</span> Size of the individual deposits</a>
+  <a href="#ana/profile"><span class="id">A4</span> Where the charge lands</a>
+  <div class="grp">Where from</div>
+  <a href="#ana/configs"><span class="id">A5</span> What changes the charge</a>
+  <a href="#ana/budget"><span class="id">A6</span> Where the particles come from</a>
+  <div class="grp">Consequences</div>
+  <a href="#ana/detector"><span class="id">A7</span> The detector during and after</a>
+  <a href="#ana/readout"><span class="id">A8</span> What the readout does</a>
+</nav>
+<div>
+
+<!-- A1 -->
+<article class="sub" id="ana/gain">
+<h2>A1 · Gas gain and the number of primary electrons</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/cosmic">D4 Cosmics run_149</a><a class="chip ds" href="#data/hv">D1 HV current</a><a class="chip ds" href="#data/run6">D3 DREAM run_6</a><span class="lbl">and Heed, Garfield++</span></div>
+
+<h3>Why we need it</h3>
+<p>The HV supply current gives the avalanche charge of the flash: 142 nC in chamber A and 99 nC in chamber C per dedicated pulse. To know what happens in the gas we need the number of primary electrons, which is this charge divided by the gas gain. The repository had no absolute gain. The value assumed until now was 3 × 10³ to 10⁴. We therefore measured it.</p>
+
+<h3>How</h3>
+<p>We use the cosmic muons of run_149, which was read out without zero suppression (<a href="#data/cosmic">D4</a>). For each clean track we sum the area of the raw waveforms of all strips within 5 mm of the track, in both views. We subtract the common mode of each DREAM chip and correct for the part of the signal that falls after the end of the record (3 % in A, 10 % in C). We convert the area into charge with the nominal DREAM calibration (600 fC range, 180 ns peaking) and the 10–19 % lower gain measured on the TPOT bench. Then we divide by 0.85, the fraction of the avalanche charge that the readout pads collect. Finally we divide by the number of primary electrons that a muon makes in the gap. Heed gives about 260 electrons for 1–10 GeV muons crossing 28.4 mm of Ar/iC₄H₁₀ 90/10.</p>
+
+<h3>Result</h3>
+<p><b>The gas gain is 2.5 × 10⁴ in chamber A at 540 V and 2.3 × 10⁴ in chamber C at 525 V</b>, with an uncertainty of about +35 % / −25 %. Chamber D gives about 1.6 × 10⁴ at 520 V, which is indicative only. The ratio of A to C is known better, to about ±7 %, because the largest uncertainties are common to both chambers. Garfield++ with Magboltz and Penning transfer gives 25,200 at 540 V, which agrees with chamber A. The measured gain is 2.5 to 8 times higher than the value assumed until now.</p>
+<div class="tw"><table>
+<tr><th>part of the uncertainty on the gain</th><th class="num">size</th></tr>
+<tr><td>DREAM charge scale (never calibrated with a pulser)</td><td class="num">±15 %</td></tr>
+<tr><td>fraction of the avalanche charge collected by the pads (0.85)</td><td class="num">+28 % / −5 %</td></tr>
+<tr><td>primary ionisation: muon momentum (minimum ionising to 10 GeV)</td><td class="num">+15 % / −9 %</td></tr>
+<tr><td>primary ionisation: Heed model and delta rays</td><td class="num">±10 %</td></tr>
+<tr><td>gap (28.4–31.1 mm)</td><td class="num">±5 %</td></tr>
+<tr><td>record-window completion</td><td class="num">A ±1.5 %, C ±5 %</td></tr>
+<tr><td>combined</td><td class="num">about +35 % / −25 %</td></tr>
+</table></div>
+
+<h3>The number of primary electrons</h3>
+<p>The flash therefore deposits <b>3.5 × 10⁷ primary electrons in chamber A per dedicated pulse</b> (142 nC divided by 2.5 × 10⁴ and by the electron charge), and 2.6 × 10⁷ in chamber C. In chamber A this is about 0.9 GeV deposited in 7 g of gas. A muon that crosses the gap leaves about 260 electrons, so the flash equals about 1.4 × 10⁵ muons crossing the chamber at once.</p>
+
+<h3>A second route, and a check</h3>
+<p>Run_6 gives an independent number (<a href="#data/run6">D3</a>). There the charge of chamber A at 415 V is about 300 pC in total, after the pad fraction. With the shape of the Garfield gain curve, the extrapolation to gain 1 gives 1.6–2.2 × 10⁷ primary electrons per chamber. Run_6 had no target in the beam. The supply-current number divided by the measured effect of the target (<a href="#ana/configs">A5</a>) is 2.3 × 10⁷. The two routes agree.</p>
+<p>Dividing the flash charge by the gain of a single muon is allowed only if the flash charge follows the gain. The flash charge rises with the resist voltage by a factor e every 20 V (run_57), and the muon charge rises by a factor e every 22 V (bench). The flash charge therefore follows the gain.</p>
+<figure><img data-fig="dream_lowgain/gain_curve_A.png" alt="Chamber A flash charge against resist voltage">
+<figcaption><b>Figure 1.</b> The second route: chamber A read by DREAM on the flash while the resist voltage is lowered (run_6, no target). Left: mean charge per channel; the channels saturate above about 450 V. Right: the charge after the pickup is subtracted, on a logarithmic scale; it falls with an e-folding of 34 V until it reaches the pickup level at about 285 V.</figcaption></figure>
+
+<h3>Limits</h3>
+<p>The flash deposits about 10⁵ muon-equivalents within a microsecond. The charge on the resistive layer can lower the effective gain during the flash (<a href="#ana/detector">A7</a>). If the effective gain during the flash is lower than the gain for a single muon, the numbers of primary electrons above are lower limits.</p>
+</article>
+
+<!-- A2 -->
+<article class="sub" id="ana/timing">
+<h2>A2 · When the charge is deposited</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/strip">D2 1 GS/s strip and scintillators</a><a class="chip ds" href="#data/fluka">S1 FLUKA target</a><a class="chip ds" href="#data/g4setup">S2 Geant4 setup</a><a class="chip ds" href="#data/g4hall">S3 Geant4 hall</a></div>
+
+<h3>The idea</h3>
+<p>A photon from the target reaches our setup 65 ns after the protons hit. A neutron needs longer: 35 ns more at 300 MeV, 86 ns at 100 MeV, 260 ns at 20 MeV, 380 ns at 10 MeV and 1.35 µs at 1 MeV (<a href="#data/fluka">S1</a>). The time at which the charge is deposited therefore separates photons from neutrons, and for neutrons it gives their energy. The bare strip on the n_TOF digitiser (<a href="#data/strip">D2</a>) records this time without saturation.</p>
+
+<h3>Step 1: the pulse starts with the photons</h3>
+<p>Figure 1 compares the leading edge of the strip pulse with the γ-flash seen by the scintillators on the same clock. The first charge on the strip appears 11 to 18 ns after the edge of the γ-flash in the liquid scintillators and the walls. We have no cable map, so this comparison is good to about ±50 ns. It shows that the pulse starts with the photons, not hundreds of nanoseconds later.</p>
+<figure><img data-fig="strip_waveform/timing_leading_edge.png" alt="Leading edge of the strip pulse with scintillator edges">
+<figcaption><b>Figure 1.</b> Left: leading edge of the mean strip pulse at five resist voltages, together with the γ-flash seen by a liquid scintillator, a plastic scintillator and a wall, on the same clock (time relative to the proton pick-up). Right: start time of the strip pulse for single bunches; the vertical lines are the scintillator edges.</figcaption></figure>
+
+<h3>Step 2: the bulk arrives 110 ns later, with no cable involved</h3>
+<p>The second observation uses only the strip. The first charge is small. The pulse then reaches half of its early height 110 ± 3 ns after the first charge. This delay is the same at drift voltages of 500, 600 and 700 V, so it is not a drift time. The response to a single deposit rises in 13 ns, so the delay is not an electronics effect either. Since the pulse is the running sum of the deposited charge, this is the time at which half of the early charge has been deposited. Over 19.5 m, a delay of 110 ns corresponds to neutrons of about 70 MeV. The full simulation gives 85 ns for the same quantity.</p>
+
+<h3>Step 3: the deposition-time profile</h3>
+<p>A forward model of all 50 mean pulses (25 voltage settings, two pulse types) gives the deposition-time profile. Time zero is the start of the γ-flash in the scintillators. Figure 2 compares this profile with the full simulation (FLUKA → hall model → setup model), and the table gives the fractions.</p>
+<div class="tw"><table>
+<tr><th>time after the first photons</th><th>neutron energy with this delay</th><th class="num">measured</th><th class="num">full simulation, capsule</th></tr>
+<tr><td>−60 to 50 ns</td><td>photons, and neutrons above 200 MeV</td><td class="num">below 1 %</td><td class="num">14 %</td></tr>
+<tr><td>50 to 400 ns</td><td>200 to 10 MeV</td><td class="num">72 %</td><td class="num">53 %</td></tr>
+<tr><td>0.4 to 1.5 µs</td><td>10 to 0.8 MeV</td><td class="num">15 %</td><td class="num">14 %</td></tr>
+<tr><td>above 1.5 µs</td><td>below 0.8 MeV</td><td class="num">11 %</td><td class="num">15 %</td></tr>
+</table></div>
+<figure><img data-fig="synthesis/time_profile_vs_inbeam_neutrons.png" alt="Deposition-time profile, measured and simulated">
+<figcaption><b>Figure 2.</b> Fraction of the charge deposited per unit time. Black: measured on the strip (thin lines: other variants of the fit). Dashed: the full simulation (field of the hall and particles in the beam, all species), with the capsule (red) and with no target (blue). Faint solid lines: neutrons in the beam only, from the evaluated EAR2 flux. The top axis gives the neutron energy that has each delay. Left: linear, first microsecond. Right: logarithmic.</figcaption></figure>
+<p>About 70 % of the charge arrives at 50–400 ns, where neutrons of 10 to 200 MeV arrive. The measured profile has the width of the simulated one, the same tail, and the same bump at 1–2 µs, which is where neutrons of about 1 MeV arrive. Figure 3 shows the simulated profile on its own. With the capsule, the bump at 1–3 µs carries 24 % of the simulated charge. It comes from neutrons below 1 MeV that scatter in the capsule and make proton recoils in the isobutane.</p>
+<figure><img data-fig="g4/hall_ps_time.png" alt="Simulated time profile of the charge, no target and capsule">
+<figcaption><b>Figure 3.</b> Simulated primary electrons per chamber as a function of time, with no target (blue) and with the capsule (red). Left: per ns, first microsecond after the prompt photon. Right: per decade of time, from 1 ns to 1 ms.</figcaption></figure>
+
+<h3>Step 4: the photons deposit less than 2 %</h3>
+<p>The first 50 ns differ between data and simulation, and the leading edge of the strip pulse shows this without the fit and without any cable. The height of the pulse at a given time is the running sum of the charge deposited until then. The measured pulse reaches 2 % of its maximum 41 ns after its own first charge, 10 % after 72 ns and 20 % after 91 ns. The photons arrive within a few ns of each other. Therefore the photons deposit less than 2 % of the charge of the first microsecond (the fit gives 0.2–0.7 %).</p>
+<p>In the simulation with the capsule, 6 % of the charge is deposited in the first 10 ns, which is the photons in the beam that hit the capsule, 10 % in the first 30 ns and 20 % in the first 50 ns. The simulation therefore has too much charge from the photons and from the fastest neutrons (above about 200 MeV), and its leading edge is about 40 ns earlier than the measured one. The number of photons in the FLUKA files has no measurement to check it, and the measured neutron flux has large uncertainties above 200 MeV.</p>
+
+<h3>Limits</h3>
+<p>The forward model does not fit the pulses within the errors (χ²/ndf = 1.7). It underestimates the first 300 ns of the pulse at high gain. The fractions in the table change by a few percent between variants of the fit. The conclusion that the bulk arrives at neutron times does not depend on the fit, because the cable-free delay of 110 ns shows it directly.</p>
+</article>
+
+<!-- A3 -->
+<article class="sub" id="ana/deposits">
+<h2>A3 · Size of the individual deposits</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/strip">D2 1 GS/s strip</a><a class="chip ds" href="#data/g4setup">S2 Geant4 setup</a><a class="chip ds" href="#data/g4hall">S3 Geant4 hall</a><a class="chip ds" href="#data/cosmic">D4 gain from run_149</a></div>
+
+<h3>The idea</h3>
+<p>The charge of a strip changes from one pulse to the next. If the charge is the sum of many independent deposits, the variance of the charge divided by its mean gives the size of one deposit. This is Campbell's theorem. The mean divided by that size then gives the number of deposits. Many small deposits give a smooth pulse, and a few large deposits give a pulse that fluctuates. Photons and relativistic charged particles make small deposits. Neutrons make large ones, because a recoil proton or a nuclear fragment ionises heavily (<a href="#data/g4setup">S2</a>).</p>
+
+<h3>Result</h3>
+<p>Figure 1 shows the result for the strip of <a href="#data/strip">D2</a>. One deposit carries 2.4 % of the charge of a dedicated pulse on the strip, so a dedicated pulse is 43 ± 3 deposits and a parasitic pulse is 20 ± 3.</p>
+<figure><img data-fig="strip_waveform/fluct_qeff.png" alt="Size of one deposit against resist voltage">
+<figcaption><b>Figure 1.</b> Left: size of one deposit on the strip (variance over mean of the pulse charge) as a function of the resist voltage, for dedicated and parasitic pulses. Middle: the same as a fraction of the pulse charge, which is one over the number of deposits. Right: ratios between dedicated and parasitic pulses. Independent deposits put the black points at 1 and the red points at 0.5.</figcaption></figure>
+<p><b>The deposits are independent.</b> The deposit has the same size for both pulse types (ratio 0.90 at low gain), and the number of deposits follows the number of protons (the ratio of 1/N is 0.43). This is what independent deposits do. A common fluctuation of the beam or of the gain would instead keep the relative fluctuation the same for both pulse types. The noise and the bunch-intensity jitter remove less than 10 % of the variance.</p>
+
+<h3>In primary electrons</h3>
+<p>With the gain of <a href="#ana/gain">A1</a>, one deposit is about <b>2 × 10³ to 9 × 10³ primary electrons</b> in the 0.78 mm band of one strip. The lower number takes the deposit as a fraction of the average strip charge. The higher number takes the absolute charge of this strip, which is 4.2 times the average for a reason we do not know. A muon that crosses the whole gap leaves about 260 electrons. The deposits are therefore 10 to 30 times a muon crossing.</p>
+<div class="tw"><table>
+<tr><th>source of the deposit</th><th class="num">size on one strip band (primary electrons)</th></tr>
+<tr><td>photons, relativistic charged particles (Geant4)</td><td class="num">150–450</td></tr>
+<tr><td>neutrons (Geant4)</td><td class="num">2 × 10³ – 2 × 10⁴</td></tr>
+<tr><td>full chain, no target / capsule (Geant4, y view)</td><td class="num">4.4 × 10³ ± 1.0 × 10³ / 4.6 × 10³ ± 1.6 × 10³</td></tr>
+<tr><td><b>measured</b></td><td class="num"><b>2 × 10³ – 9 × 10³</b></td></tr>
+</table></div>
+<p>The measured size is the neutron size. The full chain also gives 14–36 deposits per strip with the capsule at the lower normalisation and 33–85 at the absolute one, which brackets the measured 43.</p>
+
+<h3>Early and late deposits</h3>
+<p>Slices of 100 ns show that the deposits in the first 300 ns are about twice as large as the average, and the deposits at 0.3–1.5 µs are somewhat smaller. The charge of the first 500 ns and the charge of the rest of the pulse are not correlated (correlation 0.01). This is what separate deposits give.</p>
+</article>
+
+<!-- A4 -->
+<article class="sub" id="ana/profile">
+<h2>A4 · Where the charge lands on the chamber</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/run6">D3 DREAM run_6</a><a class="chip ds" href="#data/strip">D2 1 GS/s strip (depth)</a><a class="chip ds" href="#data/g4setup">S2 Geant4 setup</a><a class="chip ds" href="#data/g4hall">S3 Geant4 hall</a></div>
+
+<h3>Measured across the chamber</h3>
+<p>At low gain the DREAM channels of chamber A do not saturate, and each channel measures the flash charge above it (<a href="#data/run6">D3</a>). Figure 1 shows the profile. The charge is flat over the 40 cm of the chamber in both views: 9 % rms along x and 6 % along y. Run_6 had no target in the beam.</p>
+<figure><img data-fig="dream_lowgain/profile_AD_ded.png" alt="Flash charge per channel across chambers A and D">
+<figcaption><b>Figure 1.</b> Flash charge per channel across chamber A (top) and chamber D (bottom) with DREAM at low gain (run_6, no target). Left: x view. Right: y view; y is the beam direction. The blue dotted line is the projection of the beam axis. The yellow bands are passivated. Chamber D is dominated by pickup and by steps between connectors and is not used.</figcaption></figure>
+<p>A source on the beam axis at the height of the chambers, 24 cm away, would give a profile that falls by about a factor two from the centre to the edges. The flat profile therefore says that the particles do not come from a point in front of the chamber. They come from far away compared with the size of the chamber, or they are made over the whole chamber.</p>
+<p>The 25 mm at one edge of the x view carry 1.9 times the charge of the interior. We do not know the cause. A higher gain at the edge and particles made in the frame are both possible.</p>
+
+<h3>Measured in depth</h3>
+<p>The forward model of the strip pulse (<a href="#data/strip">D2</a>) lets the density of primary electrons vary in four bins of depth. The density goes from 0.90 near the mesh to 1.12 near the cathode, so the ionisation is uniform within about ±10 % over the 30 mm gap.</p>
+
+<h3>Simulated</h3>
+<p>Figure 2 shows the simulated profile of the charge across chamber A from the full chain (<a href="#data/g4hall">S3</a> into <a href="#data/g4setup">S2</a>). Along x the simulation is flat within its errors, as the data are. Along the height the simulated charge falls by 12 ± 2 % per 10 cm with no target. The top 10 cm get 0.62 times the charge of the bottom 10 cm. The reason is that the simulated field comes from the collimator, the floor and the pipe end, 0.5 to 1.5 m below the chambers.</p>
+<figure><img data-fig="g4/hall_ps_profiles_A.png" alt="Simulated charge profile across chamber A">
+<figcaption><b>Figure 2.</b> Simulated profile of the charge across chamber A, along x (left) and along the height y (right), with no target (blue) and with the capsule (red). The grey band is the measured flatness of ±10 % (no target).</figcaption></figure>
+
+<h3>What it means</h3>
+<p>The measured profile along the height is flat within 10 %. The real field with no target is therefore more uniform than the simulated one. A component that is uniform over the chamber and is missing in the model would explain both this flatness and the charge that the simulation is missing with no target (<a href="#ana/budget">A6</a>). The simulation also does not reproduce the excess at the edge of chamber A.</p>
+</article>
+
+<!-- A5 -->
+<article class="sub" id="ana/configs">
+<h2>A5 · What changes the charge: target, lead in the beam, lead shielding</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/hv">D1 HV current, all runs</a><a class="chip ds" href="#data/g4hall">S3 Geant4 hall (lead prediction)</a></div>
+
+<h3>How we compare configurations</h3>
+<p>The HV supply current was logged in every run, so the flash charge can be compared between configurations of the beam line (<a href="#data/hv">D1</a>). For each chamber we take all usable sub-runs of the two configurations at the same gas and drift voltage, inside the common range of resist voltage. We fit the logarithm of the charge as a function of the voltage with a slope common to both configurations, and we read the ratio in the middle of the common range. The four chambers are then combined. Each comparison carries a systematic error from control pairs, which are pairs of runs in the same configuration at two times. This systematic is 5 % in the stable August gas and 9–37 % in July.</p>
+
+<h3>Results</h3>
+<figure><img data-fig="charge_configs/ratios_overview.png" alt="Ratio of the flash charge between configurations">
+<figcaption><b>Figure 1.</b> Ratio of the flash charge between two configurations, per chamber (colours) and combined (black bar, statistical and systematic error).</figcaption></figure>
+<div class="tw"><table>
+<tr><th>change</th><th class="num">charge ratio (68 % range)</th><th>what it says</th></tr>
+<tr><td>20 mm of lead in the beam, far upstream</td><td class="num">0.79 (0.69–0.90)</td><td>The same in all four chambers. The charge went out, in, out as 1 / 0.79 / 1.04, so a drift of the gas cannot fake it.</td></tr>
+<tr><td>lead shielding removed on 4 August</td><td class="num">0.995 (0.94–1.05)</td><td>That lead did not stand between the source of the flash and the chambers.</td></tr>
+<tr><td>³He capsule in the beam / no target</td><td class="num">1.54 (1.04–2.29)</td><td>The flash is there without a target. The runs are 6–8 days apart across a gas change, which limits the precision.</td></tr>
+<tr><td>B₄C target / ³He capsule</td><td class="num">0.81 (0.73–0.90)</td><td>The target matters a little.</td></tr>
+<tr><td>mesh charge-injection circuit on / off (run_71)</td><td class="num">C 0.82 ± 0.01, A 0.93 ± 0.04</td><td>B and D, which had no circuit, read 1.00. See <a href="#ana/readout">A8</a>.</td></tr>
+</table></div>
+
+<h3>The lead in the beam tells photons from neutrons</h3>
+<p>The lead in the beam is the most telling comparison. 20 mm of lead transmits about 20 % of the photons of the flash and about 75–90 % of the neutrons above 10 MeV. The flash charge falls to 0.79. The flash therefore follows the neutrons. The Geant4 model of the hall (<a href="#data/g4hall">S3</a>), in which neutrons make the field, predicts 0.75–0.85. A field made by the prompt photons would fall to about 0.2–0.4.</p>
+
+<h3>The flash does not need a target</h3>
+<p>With the capsule in the beam the charge is 1.54 times the charge with no target. At one standard deviation, at least about 45 % of the charge is therefore present with no target in the beam. This is the weakest comparison, because the two sets of runs are days apart across a change of gas. It is nevertheless enough to show that most of the flash is not made in the target. <a href="#ana/budget">A6</a> uses this ratio to split the measured charge into the part with no target (2.3 × 10⁷ primary electrons in A) and the part the capsule adds (1.2 × 10⁷).</p>
+
+<h3>Side results</h3>
+<p>The estimator that the August note used for chambers with a leakage current reads 15–20 % too high. Chamber A in run_79 delivers 125 nC per dedicated pulse, not 143–164 nC. In addition, the charge per proton is 8–20 % higher at a pulse rate of 0.1 Hz than at 0.3 Hz. We have not separated a real rate effect from a bias of the estimator at low rate.</p>
+</article>
+
+<!-- A6 -->
+<article class="sub" id="ana/budget">
+<h2>A6 · Where the particles come from: the charge budget</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/fluka">S1 FLUKA target</a><a class="chip ds" href="#data/g4setup">S2 Geant4 setup</a><a class="chip ds" href="#data/g4hall">S3 Geant4 hall</a><a class="chip ds" href="#data/hv">D1 HV current</a><a class="chip ds" href="#data/cosmic">D4 gain from run_149</a></div>
+
+<p>This analysis builds the flash charge from the proton pulse up, and compares it with the measured number of primary electrons of <a href="#ana/gain">A1</a> and the target ratio of <a href="#ana/configs">A5</a>. It proceeds in four steps.</p>
+
+<h3>Step 1: what is in the beam</h3>
+<p>n_TOF's FLUKA simulation of the target writes every particle that leaves the target toward EAR2 (<a href="#data/fluka">S1</a>). In 2.8 × 10⁷ simulated protons these are neutrons and photons only. No charged particle leaves the target toward EAR2. At 19.5 m the beam carries, per dedicated pulse, about 2 × 10⁶ neutrons of 10–100 MeV, 6 × 10⁵ of 100–200 MeV, and about 10⁶ prompt photons with a mean energy of 1.7 MeV. The neutrons above 10 MeV carry about 50 times more energy than the prompt photons.</p>
+
+<h3>Step 2: the prompt photons cannot make the flash</h3>
+<p>The chambers stand outside the beam, 24 cm from the axis. A particle in the beam deposits nothing in a chamber unless something scatters it or converts it. In the Geant4 model of our setup (<a href="#data/g4setup">S2</a>), a prompt photon in the beam leaves at most 2 primary electrons per chamber with the capsule. The 0.5–2 × 10⁶ prompt photons of a pulse therefore give about 10⁶ electrons, which is at most 3 % of the flash. In addition the flash is present with no target in the beam (<a href="#ana/configs">A5</a>).</p>
+
+<h3>Step 3: the neutrons in the beam explain what the capsule adds</h3>
+<p>The Geant4 model of our setup gives the primary electrons that one particle in the beam leaves in a chamber. With the capsule in the beam, a neutron of 30, 100 or 300 MeV leaves 1.6, 3.2 or 5.4 electrons per chamber on average. The evaluated neutron flux folded with this response gives 1.0 × 10⁷ primary electrons per chamber per dedicated pulse. Two thirds come from neutrons above 10 MeV. In the data the capsule adds 1.2 × 10⁷ electrons (3.5 × 10⁷ with the capsule against 2.3 × 10⁷ without). The fast neutrons that scatter and react in the capsule therefore explain the part of the flash that the capsule adds.</p>
+<p>With no target, the neutrons in the beam that interact in the air give only 1.6 × 10⁶ electrons, 14 times too few. The part with no target must come from a field outside the beam.</p>
+
+<h3>Step 4: the field with no target, and the full chain</h3>
+<p>The Geant4 model of the collimator and the hall (<a href="#data/g4hall">S3</a>) starts the FLUKA particles below the last collimator and follows them through the collimator, the floor plug, the pipe and the hall, with n_TOF's own geometry. At the chambers it predicts, in the first microsecond, about 120 neutrons above 10 MeV per cm², 56 photons per cm² and 2 protons per cm² (FLUKA normalisation). This field is made by neutrons above 20 MeV (92 %) that graze the walls of the collimator aperture, the floor plug and the lower pipe, or interact in the air. It goes upward.</p>
+<p>Finally we started every particle that the hall model sends into the region of the setup, both the field outside the beam and the beam itself, in the Geant4 model of our setup. We did this once with no target and once with the capsule. This is the complete prediction: FLUKA target, then collimator and hall, then chambers. Figure 1 shows which entering particles make the charge.</p>
+<figure><img data-fig="g4/hall_ps_entering.png" alt="Simulated primary electrons per chamber by entering species">
+<figcaption><b>Figure 1.</b> Primary electrons per chamber per dedicated pulse in the full chain, split by the species and energy of the particle that enters the region of the setup, with no target (blue) and with the capsule (red). FLUKA normalisation.</figcaption></figure>
+<ul>
+  <li>With no target, 79 % of the charge in chamber A comes from the field outside the beam and 21 % from particles in the beam that interact in the air. With the capsule, 73 % comes from particles in the beam. The field outside the beam is the same in both cases.</li>
+  <li>With no target, the charge in the gas is deposited by protons (51 %), electrons (31 %, mostly knocked out by the protons, and from photons), light ions such as d, t and α (11 %), and heavier recoils (5 %).</li>
+  <li>The tracks are born in the gas itself (38 %), in the air (18 %), and in the readout board, the frame and the field cage (16 %). In 19 % of the charge the entering charged particle itself deposits it.</li>
+  <li>The four chambers get the same charge within 5 % with no target.</li>
+</ul>
+
+<h3>The budget</h3>
+<figure class="narrow"><img data-fig="synthesis/budget.png" alt="Charge budget, measured against simulated">
+<figcaption><b>Figure 2.</b> Primary electrons in chamber A per dedicated pulse: measured (grey) and simulated (colours), with the capsule in the beam and with no target. The coloured bar is the simulation normalised to the measured neutron flux in the beam (factor 0.43). The error bar reaches the absolute normalisation of the FLUKA files.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>chamber A, per dedicated pulse</th><th class="num">primary electrons</th><th class="num">simulation / measurement</th></tr>
+<tr><td>measured, capsule in the beam</td><td class="num">3.5 × 10⁷</td><td></td></tr>
+<tr><td>simulated, capsule in the beam</td><td class="num">1.7 × 10⁷ to 3.9 × 10⁷</td><td class="num">0.47 to 1.09</td></tr>
+<tr><td>measured, no target</td><td class="num">2.3 × 10⁷ (1.5 to 3.4 × 10⁷)</td><td></td></tr>
+<tr><td>simulated, no target</td><td class="num">7.0 × 10⁶ to 1.6 × 10⁷</td><td class="num">0.31 to 0.71</td></tr>
+<tr><td>measured, what the capsule adds</td><td class="num">1.2 × 10⁷</td><td></td></tr>
+<tr><td>simulated, what the capsule adds</td><td class="num">9.5 × 10⁶ to 2.2 × 10⁷</td><td></td></tr>
+</table></div>
+<p>The lower number of each prediction is normalised to the measured neutron flux in the beam, and the higher number uses the FLUKA files as they are. With the capsule, the measurement lies between the two. What the capsule adds agrees with the lower normalisation. With no target, the simulation gives 31 to 71 % of the measurement. For the simulation to match, the field outside the beam would have to be about three times stronger than the model with the lower normalisation, or the lower normalisation does not apply to the field outside the beam.</p>
+<p>As a cross-check, the hall model's field folded with the response tables of <a href="#data/g4setup">S2</a> gives 9.3 × 10⁶ electrons, and the full chain gives 1.3 × 10⁷ for the same field. The fold is lower because it has no response for neutrons that enter at an angle through the frames.</p>
+
+<h3>What could be missing with no target</h3>
+<ul>
+  <li>We do not know where the beam pipe ended around our setup. The three pipe configurations we tried differ by a factor 1.6.</li>
+  <li>Our supports are not in the hall model, and the hall model has no door, maze or other equipment.</li>
+  <li>The two hadronic models of Geant4 differ by 25 %.</li>
+  <li>The measured charge with no target has a wide error, and the gain carries the uncalibrated charge scale of DREAM.</li>
+</ul>
+</article>
+
+<!-- A7 -->
+<article class="sub" id="ana/detector">
+<h2>A7 · What the detector does during and after the flash</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/strip">D2 1 GS/s strip</a><a class="chip ds" href="#data/tracks">D5 Pass-1 tracks</a><a class="chip ds" href="#data/run6">D3 DREAM run_6</a></div>
+
+<h3>During the burst</h3>
+<p>The primary electrons are spread over the whole 30 mm gap, uniform to ±10 % (<a href="#ana/profile">A4</a>). They drift to the mesh in about 0.8 µs at 700 V and are amplified. The avalanche charge lands on the resistive anode as about 90 pC/cm². The anode cannot drain this charge within a microsecond. The charge therefore lowers the amplification voltage under it by about 2 V while the pulse is still arriving. The gain e-folds every 22 V, so the electrons that arrive last see a gain that is about 8 % lower. This is why the top of the strip pulse droops, and droops more at higher gain (Figure 1).</p>
+<figure><img data-fig="strip_waveform/shape_fit_rho4_self_gamma_waveforms.png" alt="Mean strip pulses with the model">
+<figcaption><b>Figure 1.</b> Mean strip pulses for dedicated (blue) and parasitic (orange) bunches at twelve of the 25 voltage settings, with the model (lines). The pulse is a box as long as the drift time. At high resist voltage the top droops, because the charge already on the anode lowers the gain for the charge that follows.</figcaption></figure>
+<p>Two direct observations show the droop before any fit. The fraction of the charge in the first 300 ns rises from 0.09–0.11 at resist 500–510 V to 0.25 at 565–570 V. The ratio of the dedicated to the parasitic charge falls from 2.0–2.2 at low gain to 1.4–1.5 at 565–570 V. The gain loss per unit charge that the fit needs is 0.8 to 2.1 times the value computed from the capacitance of the board, so the mechanism has the right size.</p>
+<p>The fitted drift time gives the drift velocity, with a 30 mm gap.</p>
+<div class="tw"><table>
+<tr><th>drift voltage</th><th class="num">drift time</th><th class="num">velocity</th><th class="num">Magboltz, Ar/iC₄H₁₀ 90/10</th></tr>
+<tr><td>700 V</td><td class="num">780 ± 10 ns</td><td class="num">38.5 ± 0.5 µm/ns</td><td class="num">42.6 µm/ns</td></tr>
+<tr><td>600 V</td><td class="num">862 ± 25 ns</td><td class="num">34.8 ± 1.0 µm/ns</td><td class="num">40.5 µm/ns</td></tr>
+<tr><td>500 V</td><td class="num">990 ± 35 ns</td><td class="num">30.3 ± 1.1 µm/ns</td><td class="num">37.3 µm/ns</td></tr>
+</table></div>
+<p>At 700 V the velocity agrees with chamber A's timing velocity of 40.0 µm/ns within the uncertainty of the gap. At 500 V it is 19 % below Magboltz, and we do not know why. We see no sign of space charge in the drift gap: at low gain the pulse shape does not change with the size of the flash, both on the strip and in run_6 (<a href="#data/run6">D3</a>).</p>
+
+<h3>After the burst</h3>
+<p>The charge on the anode drains through the resistive strips, and the gain comes back. We measured this with the charge of tracks (<a href="#data/tracks">D5</a>). A dedicated pulse puts twice the charge on the anode. The ratio of the track charge after dedicated and after parasitic pulses, at the same time since the flash, therefore isolates the effect. We estimate the gain from the tracks with normal charge only, because the low-charge objects of the first milliseconds are not genuine tracks (<a href="#ana/readout">A8</a>).</p>
+<figure><img data-fig="gain_recovery/fig_gain_ratio.png" alt="Gain after dedicated over parasitic pulses against time">
+<figcaption><b>Figure 2.</b> Gain after dedicated pulses divided by gain after parasitic pulses, as a function of the time since the flash, for chambers A, C and D. Green dotted: the prediction from the board (4.5 % and a drain time of 17 ms). Red and blue: fits. Points left of the grey line are in the period where the readout is still recovering and are not used.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>time since the flash</th><th class="num">chamber A</th><th class="num">chamber C</th></tr>
+<tr><td>11.6 ms</td><td class="num">0.946 ± 0.006</td><td class="num">0.973 ± 0.006</td></tr>
+<tr><td>27.7 ms</td><td class="num">0.972 ± 0.004</td><td class="num">0.967 ± 0.005</td></tr>
+<tr><td>65.8 ms</td><td class="num">0.982 ± 0.004</td><td class="num">0.985 ± 0.004</td></tr>
+</table></div>
+<p>The size of the effect agrees with the prediction of 4.5 % at t = 0 for a drain time of 17 ms. The time dependence does not agree: the ratio is still 0.98 at 66 ms. Either the drain is slower (a single exponential with no offset fits with 58 ± 17 ms in chamber A), or there is a second, slower contribution. The gain loss at 1 ms after a dedicated pulse is not measured. Under the model it is about 9 % in A and 5 % in C.</p>
+<p>The late gain (40–76 ms) depends on the type of the current pulse and not on the type of the previous pulse, so there is no carry-over from one pulse to the next.</p>
+</article>
+
+<!-- A8 -->
+<article class="sub" id="ana/readout">
+<h2>A8 · What the readout does</h2>
+<div class="chips"><span class="lbl">Datasets</span><a class="chip ds" href="#data/run6">D3 DREAM run_6</a><a class="chip ds" href="#data/tracks">D5 Pass-1 tracks</a><a class="chip ds" href="#data/hv">D1 HV current</a><span class="lbl">and the July run_57 recovery map</span></div>
+
+<h3>The input stage is filled 200 times over</h3>
+<p>The pads collect 85 % of the avalanche charge, half on each view. One channel of chamber A therefore receives 142 nC × 0.85 × ½ / 512 ≈ 120 pC within a microsecond. The charge-sensitive amplifier of DREAM was set to its largest range, 600 fC. The flash is 200 times this range. The primary charge alone, before any gain, is about 5 fC per channel.</p>
+
+<h3>The amplifier can only remove the charge slowly</h3>
+<p>The feedback of the DREAM amplifier can sink a few tens of nA (9–90 nA in the manual, depending on the setting). Removing 120 pC at 25 nA takes 5 ms. During this time the amplifier sits against its rail and has almost no gain. The shaper after it is AC-coupled, so the ADC shows a flat and quiet baseline during this time. A flat baseline therefore does not mean that the channel has recovered.</p>
+<p>The measured blind time agrees with this picture. The July run_57 map gave a recovery time of 5 ms for chamber A at 540 V, 0.9 ms at 520 V and 14 ms at 560 V. With the charge per channel at each voltage, these times correspond to a discharge current of 20–50 nA at every voltage. The blind time is therefore the charge divided by the largest current the amplifier can sink.</p>
+
+<h3>What the reconstruction finds meanwhile</h3>
+<p>Figure 1 shows the same recovery in the production data (<a href="#data/tracks">D5</a>). For the first milliseconds, 70–85 % of the reconstructed tracks have only 15–20 % of the normal charge, about twice the normal number of strips, and almost no angle. The median charge then jumps to its normal value 3.7 ms after a parasitic pulse and 8.5–9.8 ms after a dedicated pulse in chambers A and C (about 25 ms in D). Twice the charge gives 2.5 times the blind time. These low-charge objects are what the reconstruction finds while the channels come back. They lie inside the time window used for physics, and the time at which they end depends on the pulse type.</p>
+<figure><img data-fig="gain_recovery/fig_q_vs_t.png" alt="Median track charge against time since the flash">
+<figcaption><b>Figure 1.</b> Top: median charge of all reconstructed tracks as a function of the time since the flash, relative to the late-time value, after parasitic (blue) and dedicated (red) pulses. Bottom: the gain fitted to the tracks with normal charge.</figcaption></figure>
+
+<h3>Electromagnetic pickup on chambers B and C</h3>
+<p>In run_6 the channels of chambers B and C hit both rails at every resist voltage down to 220 V, and also in the runs with all voltages at 0 V (<a href="#data/run6">D3</a>). A trigger without a proton pulse shows nothing. The beam pulse therefore induces a signal on these chambers electromagnetically. This pickup alone rails the channels for about 2 µs. It does not explain the milliseconds of blind time, which need the avalanche charge. Chamber A has a pickup of a few fC per channel, and chamber D of 50–170 fC.</p>
+
+<h3>The mesh charge-injection circuit</h3>
+<p>In run_71 the mesh charge-injection circuit was wired to chambers A and C only, and it was switched on and off every 15 minutes. With the circuit on, the supply-current charge of chamber C was 0.82 ± 0.01 of the charge with the circuit off, and that of chamber A was 0.93 ± 0.04 (<a href="#data/hv">D1</a>). Chambers B and D, which had no circuit, read 1.00. We do not know whether the circuit removes charge from the resistive layer or only shifts the reading of the monitor.</p>
+</article>
+
+</div></div>
+</section>
+
+<!-- ============================================================ OPEN -->
+<section class="panel" id="p-open">
+<h2>What the result does not establish</h2>
+<p>The study answers what deposits the flash charge and shows that most of it does not need a target. The following points remain open. None of them changes the main conclusion, but each limits a number above.</p>
+
+<h3>The size and the shape of the part with no target</h3>
+<p>The simulation gives 30 to 70 % of the charge measured with no target, and it predicts a fall of the charge with height that the data do not show (<a href="#ana/profile">A4</a>, <a href="#ana/budget">A6</a>). The missing part has the same timing, deposit size and response to lead as the explained part, so it is very likely also made by fast neutrons. Where it is made is not shown. A source that is more uniform over the chamber than the collimator exit is needed.</p>
+
+<h3>The pipe and the material around our setup</h3>
+<p>We do not know where the beam pipe ended below and above the setup, or what else stood near the beam. The prediction changes by a factor 1.6 between the pipe configurations we tried (<a href="#data/g4hall">S3</a>).</p>
+
+<h3>The charge scale</h3>
+<p>DREAM was never calibrated with a pulser. The gain and every number of primary electrons carry this scale (±15 % assumed, a factor of 2 not excluded). The simulation and the data are compared through it (<a href="#ana/gain">A1</a>).</p>
+
+<h3>The strip on the n_TOF digitiser carries 4.2 times the average charge</h3>
+<p>The August note explained this with a locally denser flash. The low-gain profile shows that region only 8 % above the average, in another gas and at low gain. The excess is therefore open again. A higher gain near the passivated edge at full voltage, or charge collected from neighbouring strips that were not connected, are candidates. The timing and the relative fluctuations do not depend on it (<a href="#data/strip">D2</a>).</p>
+
+<h3>The first 50 ns</h3>
+<p>The data have less than 2 % of the charge in the first 40 ns. The simulation has 15 % there (photons in the beam on the capsule, and neutrons above about 200 MeV), and its leading edge is about 40 ns earlier than the measured one. The photon number in the FLUKA files and the neutron flux above 200 MeV are not well known. The time against the scintillators cannot settle it, because the cables are known to ±50 ns only (<a href="#ana/timing">A2</a>).</p>
+
+<h3>The gain in the first milliseconds</h3>
+<p>The readout is blind in the first milliseconds, so the gain loss right after the flash is an extrapolation. The time constant of the recovery is not determined: it is 17 ms with an unexplained 2 % offset, or 60–80 ms (<a href="#ana/detector">A7</a>).</p>
+
+<h3>Chambers B and D</h3>
+<p>Chamber B has no usable track charge, and its supply current is dominated by leakage. Chamber D is dominated by pickup at low gain. Their flash is not characterised beyond the supply current.</p>
+
+<h3>Smaller unexplained observations</h3>
+<ul>
+  <li>The edge of chamber A carries 1.9 times the charge of the interior over 25 mm (<a href="#ana/profile">A4</a>).</li>
+  <li>The whole chamber A varies by 10 % from pulse to pulse in run_6 (<a href="#data/run6">D3</a>).</li>
+  <li>The charge per proton depends on the pulse rate (<a href="#data/hv">D1</a>).</li>
+  <li>The drift velocity at 500 V is 19 % below Magboltz (<a href="#ana/detector">A7</a>).</li>
+  <li>Through-going muons under beam have 20–25 % less charge at 40–76 ms than in beam-off runs, for both pulse types. This does not behave like the gain loss of <a href="#ana/detector">A7</a>, and its cause was not found.</li>
+</ul>
+
+<h3>Information about the setup that would help</h3>
+<p>The following facts about the setup would let us rerun the hall model with the real geometry. They are questions about what was there, not requests for new data.</p>
+<ul>
+  <li>Where the lead that was removed on 4 August stood, and how thick it was.</li>
+  <li>Where the beam pipe ended below and above our setup.</li>
+  <li>Whether anything else stood in or near the beam in the hall.</li>
+</ul>
+</section>
+
+<p class="foot">Built from <code>ntof_gamma_flash/site_note/note.src.html</code> by <code>build_note.py</code> (nTof_x17). The numbers come from the <code>FINDINGS.md</code> of each part of the study and from the generated report of 3 December 2026.</p>
+</main>
+
+<div id="lb"><img alt=""></div>
+
+<!--FIGS-->
+<script>
+(function(){
+  // figures
+  document.querySelectorAll('img[data-fig]').forEach(function(im){
+    var u = (typeof FIGS!=='undefined') && FIGS[im.dataset.fig];
+    if(u){ im.src = u; im.loading = 'lazy'; im.decoding = 'async'; }
+  });
+  // lightbox
+  var lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.tagName==='IMG' && t.closest('figure')){ lbi.src = t.src; lb.style.display='flex'; }
+  });
+  lb.addEventListener('click', function(){ lb.style.display='none'; });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') lb.style.display='none'; });
+
+  // tabs
+  var tops = ['overview','data','ana','open'];
+  var lastSub = {data:'data/hv', ana:'ana/gain'};
+  function show(){
+    var h = decodeURIComponent(location.hash.slice(1)) || 'overview';
+    var parts = h.split('/'), top = parts[0];
+    if(tops.indexOf(top) < 0){ top = 'overview'; }
+    var sub = null;
+    if(top==='data' || top==='ana'){
+      sub = parts.length > 1 ? h : lastSub[top];
+      if(!document.getElementById(sub)) sub = lastSub[top];
+      lastSub[top] = sub;
+    }
+    tops.forEach(function(t){
+      document.getElementById('p-'+t).classList.toggle('on', t===top);
+    });
+    document.querySelectorAll('nav.tabs a').forEach(function(a){
+      a.classList.toggle('on', a.dataset.top===top);
+      if(a.dataset.top==='data') a.href = '#'+lastSub.data;
+      if(a.dataset.top==='ana') a.href = '#'+lastSub.ana;
+    });
+    if(sub){
+      var panel = document.getElementById('p-'+top);
+      panel.querySelectorAll('article.sub').forEach(function(ar){ ar.classList.toggle('on', ar.id===sub); });
+      panel.querySelectorAll('.subnav a').forEach(function(a){
+        var on = a.getAttribute('href')==='#'+sub;
+        a.classList.toggle('on', on);
+        if(on && a.parentNode.scrollWidth > a.parentNode.clientWidth){
+          a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 20;
+        }
+      });
+      document.title = panel.querySelector('article.sub.on h2').textContent + ' — γ-flash at n_TOF';
+    } else {
+      document.title = 'The γ-flash in the MX17 chambers at n_TOF';
+    }
+    var nav = document.querySelector('nav.tabs');
+    if(window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
+  }
+  // previous / next links under each sub-page
+  ['data','ana'].forEach(function(top){
+    var arts = Array.prototype.slice.call(document.querySelectorAll('#p-'+top+' article.sub'));
+    arts.forEach(function(ar, i){
+      var d = document.createElement('div'); d.className='pn';
+      var p = arts[i-1], n = arts[i+1];
+      d.innerHTML = (p ? '<a href="#'+p.id+'">← '+p.querySelector('h2').textContent+'</a>' : '<span></span>') +
+                    (n ? '<a href="#'+n.id+'">'+n.querySelector('h2').textContent+' →</a>' : '<span></span>');
+      ar.appendChild(d);
+    });
+  });
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>

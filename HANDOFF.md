@@ -13,7 +13,9 @@ readout do during and after it, from existing data and simulation only.
   Photons deposit < 2 %. No charged particle comes from the target. 3.5e7 primary electrons per dedicated pulse in A.
 - First absolute gas gain: A 2.5e4 at 540 V, C 2.3e4 at 525 V (+35/−25 %); row added to `docs/PARAMETERS.md`.
 - Report: `$WORK_DATA/nTof_x17/gamma_flash/report/report.html`, copied to EOS
-  `/eos/experiment/ntof/data/x17/july_beam/analysis/gamma_flash/`. Not published on the CERN notes site (offered).
+  `/eos/experiment/ntof/data/x17/july_beam/analysis/gamma_flash/`.
+- Tabbed site note (Overview / Datasets / Analyses / Open questions), published 12-04:
+  https://dylan-neff.web.cern.ch/notes/ntof-gamma-flash.html, source `ntof_gamma_flash/site_note/` (`build_note.py`).
 - Geant4 flash sources: `MX17_Full_Geant` branch `gamma-flash` (commits b59ce6a, 6091846), pushed to origin on
   12-03, **not merged**: origin/main moved since the branch point, so a merge needs a rebuild and a check first.
 
@@ -30,7 +32,8 @@ readout do during and after it, from existing data and simulation only.
 3. Delete the intermediates in `$WORK_DATA/nTof_x17/gamma_flash/` (54 GB) once Dylan agrees. Before that, copy to
    EOS what exists only there: `out/` (figures), `out/hall_g4/station_phase_space_ours_shielding.npy`, and the
    `g4/` and `hall_g4/` outputs if a rerun is to be avoided.
-4. If wanted: publish the report on the CERN notes page (`publish-note`).
+4. After any change to the study, update `ntof_gamma_flash/site_note/note.src.html`, rebuild with `build_note.py`,
+   and republish with `add-note.py ... --slug ntof-gamma-flash --force --deploy`.
 
 **Gotchas / decisions:**
 - Open physics points (in the report's last section): simulated charge falls with height, data flat; simulation has
