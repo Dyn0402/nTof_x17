@@ -54,6 +54,12 @@ The dataset is final. Every answer comes from existing data, simulation and the 
 
 Each directory has a `FINDINGS.md` with its numbers, its assumptions and what it does not establish.
 
+## Extension: the earlier tests (Nov 2025, Feb 2026, May 2026)
+
+`earlier_tests/` uses the three earlier test beams (drift gaps 6–30 mm, drift field off, two frames, six gases,
+chambers at 5–55 cm, many targets, a 1 GS/s strip in a 6 mm gap) to test the picture above again. Entry point and
+synthesis: `earlier_tests/README.md`; report built by `earlier_tests/make_report.py`.
+
 ## How to rebuild the report
 
 ```

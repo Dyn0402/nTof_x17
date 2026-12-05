@@ -1,0 +1,6 @@
+pair,feu,Q_target,Q_ref,ref_t10,ref_t50,ref_t90,excess_t10,excess_t50,excess_t90,late_frac_ref,late_frac_excess,t_end
+"carbon - empty, 6 mm carbon frame",4,16.51,6.07,596.4,784.5,1063,618.1,741.5,1154,0.1268,0.4179,1400
+"B4C - empty, 6 mm carbon frame",4,10.35,6.07,596.4,784.5,1063,469.9,630.6,963,0.1268,0.3899,1400
+"carbon - lead, 6 mm Al frame",4,27.44,7.223,530.5,740.1,1008,542.6,743,1039,0.1052,0.3288,1400
+"B4C - lead, 6 mm Al frame",4,10.5,7.223,530.5,740.1,1008,553.2,722.8,946.3,0.1052,0.5751,1400
+"carbon - none, 30 mm Al frame",4,69.12,15.56,536.8,1716,2869,707,1938,2966,0.0245,0.09672,3500

@@ -1,0 +1,43 @@
+{
+ "cosmics_run_37": {
+  "n_events": 171,
+  "n_clean": 169,
+  "median_span_feu4_mm": 24.180000000000007,
+  "median_span_feu5_mm": 14.039999999999992,
+  "median_nstrips_feu4": 30.0,
+  "median_nstrips_feu5": 15.0,
+  "frac_span4_gt_span5": 0.8757396449704142,
+  "median_tspan_samples_feu4": 15.83549690246582,
+  "median_tspan_samples_feu5": 38.748043060302734
+ },
+ "sources_run_38": {
+  "label": "sources hung at the TOP",
+  "n_events": 8516,
+  "n_used": 3702,
+  "frac_feu4_below_130": 0.08400864397622906,
+  "frac_feu4_above_270": 0.27255537547271746,
+  "mean_cen_feu4": 239.69006400903197,
+  "median_cen_feu4": 250.9966447368421,
+  "mean_cen_feu5": 179.5416539703088,
+  "median_cen_feu5": 191.2049732620321,
+  "frac_feu4_below_100": 0.05672609400324149,
+  "frac_feu4_above_300": 0.11804430037817396,
+  "frac_feu5_below_100": 0.1685575364667747,
+  "frac_feu5_above_300": 0.03511615343057806
+ },
+ "sources_run_39": {
+  "label": "sources directly BELOW",
+  "n_events": 12941,
+  "n_used": 9252,
+  "frac_feu4_below_130": 0.27658884565499353,
+  "frac_feu4_above_270": 0.0851707738867272,
+  "mean_cen_feu4": 188.9891317896758,
+  "median_cen_feu4": 221.69333333333333,
+  "mean_cen_feu5": 197.22155299716292,
+  "median_cen_feu5": 203.1705889057751,
+  "frac_feu4_below_100": 0.18039342844790315,
+  "frac_feu4_above_300": 0.02648076091655858,
+  "frac_feu5_below_100": 0.08646779074794639,
+  "frac_feu5_above_300": 0.04517942066580199
+ }
+}

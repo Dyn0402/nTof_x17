@@ -1,0 +1,102 @@
+{
+ "gap_fit": {
+  "Ar/CO2 B4C (Feb, 1 chamber)": {
+   "offset_fraction_of_30mm": -0.026303822460652625,
+   "slope_per_mm": 0.033574317249357194,
+   "offset_in_mm_of_gap": -0.783450703265045
+  },
+  "ArIso capsule (July 4 chambers)": {
+   "offset_fraction_of_30mm": -0.027189026419209335,
+   "slope_per_mm": 0.03441504481428899,
+   "offset_in_mm_of_gap": -0.7900331545673467
+  },
+  "ArIso no target (July)": {
+   "offset_fraction_of_30mm": -0.02356161202178736,
+   "slope_per_mm": 0.03379497640182578,
+   "offset_in_mm_of_gap": -0.697192734850214
+  },
+  "He/Eth empty capsule (Feb, 1 chamber)": {
+   "offset_fraction_of_30mm": -0.029214954131473295,
+   "slope_per_mm": 0.03511582802210148,
+   "offset_in_mm_of_gap": -0.8319597109624114
+  }
+ },
+ "origin_share": {
+  "J_ref": {
+   "gas": 0.4551123279138309,
+   "target": 0.2509645006196966,
+   "entering particle": 0.11928483009248074,
+   "air": 0.06825752200126407,
+   "readout board": 0.02753862637948283,
+   "cathode": 0.023685778945868336,
+   "field cage": 0.01651139459785231,
+   "gas frame": 0.012142974412658753,
+   "window": 0.009082297450408004,
+   "mesh/resistive": 0.006985855584212599,
+   "window flange": 0.0043405509640420045,
+   "scintillators": 0.0037938174794645545,
+   "support plate": 0.0021512040359458395,
+   "window-gap gas": 0.00014831952279256775
+  },
+  "J_none": {
+   "gas": 0.3879451835200578,
+   "entering particle": 0.2020258006911715,
+   "air": 0.19589454484591948,
+   "readout board": 0.06810911909913339,
+   "field cage": 0.03555337167908645,
+   "gas frame": 0.0326814491324572,
+   "cathode": 0.027165194101728872,
+   "mesh/resistive": 0.01544522423815242,
+   "window flange": 0.010952933880104869,
+   "scintillators": 0.010093196566899042,
+   "window": 0.008062820028944838,
+   "support plate": 0.00590906568323718,
+   "window-gap gas": 0.00016209653310697054
+  },
+  "E_ref": {
+   "gas": 0.4552755549313327,
+   "target": 0.25593653297053803,
+   "entering particle": 0.12340299298643864,
+   "air": 0.07197133522180588,
+   "readout board": 0.025964030533530722,
+   "cathode": 0.021325523353731248,
+   "field cage": 0.014753175529933275,
+   "gas frame": 0.01218087401128091,
+   "window": 0.0067436674755811535,
+   "mesh/resistive": 0.005089024604963743,
+   "window flange": 0.0035762184258612832,
+   "window-gap gas": 0.0026891955377568062,
+   "support plate": 0.0010918744172456467
+  },
+  "E_none": {
+   "gas": 0.4140915478754754,
+   "entering particle": 0.21783470541124234,
+   "air": 0.1882853030440668,
+   "readout board": 0.06267882286077182,
+   "field cage": 0.03351473667677798,
+   "gas frame": 0.030851503842848974,
+   "cathode": 0.02635535096098426,
+   "mesh/resistive": 0.009944615223259198,
+   "window flange": 0.007977673514716952,
+   "window": 0.005041261322957228,
+   "support plate": 0.0028352169190012555,
+   "window-gap gas": 0.0005892623478977594
+  },
+  "F_He_empty_30": {
+   "gas": 0.6070436120340648,
+   "target": 0.15817779279576763,
+   "entering particle": 0.09804692773264084,
+   "air": 0.05592795724612383,
+   "readout board": 0.023972586254390936,
+   "field cage": 0.014131952179384599,
+   "cathode": 0.012983497426835312,
+   "mesh/resistive": 0.010982139120109712,
+   "gas frame": 0.008687047428269428,
+   "window": 0.006109865278014464,
+   "window flange": 0.002608461326734138,
+   "support plate": 0.0012939977929131087,
+   "window-gap gas": 3.416338475131879e-05
+  }
+ },
+ "n_configs_available": 52
+}

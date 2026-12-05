@@ -74,6 +74,18 @@ readout do during and after it, from existing data and simulation only.
 4. After any change to the study, update `ntof_gamma_flash/site_note/note.src.html`, rebuild with `build_note.py`,
    and republish with `add-note.py ... --slug ntof-gamma-flash --force --deploy`.
 
+**Extension 2026-12-05: the earlier tests (Nov 2025, Feb 2026, May 2026)** — `ntof_gamma_flash/earlier_tests/`
+(README.md = synthesis; five parts `hv_current`, `strip_feb`, `dream_lowhv`, `nov25`, `g4_configs`, each with FINDINGS.md).
+Report `$WORK_DATA/nTof_x17/gamma_flash/earlier/report/report.html` (`earlier_tests/make_report.py`), EOS copy
+`july_beam/analysis/gamma_flash/earlier/`. Results: the ~100 ns delay is confirmed in a 6 mm He/Eth gap (strip and
+DREAM); the charge is drift-gas ionisation (drift-field dependence); light targets add late charge (1–2 MeV neutrons);
+the flash is not a point source (20→5 cm ×1.40 no target, 20→55 cm ÷1.6–3); without a target the charge falls with
+height as simulated, the capsule's added charge rises with height. New tensions: one scaling of beam/hall parts cannot
+fit both argon (rescaled) and He/Eth (own FLUKA normalisation); drift-off keeps 0.3–0.5 of the charge vs a few % in
+Geant4. Geant4 options for these configurations: commit `aaf605a` on `gamma-flash`, pushed 12-05, not merged.
+The Nov 2025 n_TOF-DAQ MM strips are runs 222708–222715 (EAR2/X17_TEST, 19.5 GB): no flash signal, pickup only.
+Not yet in the site note (step 4 above, if Dylan wants it there).
+
 **Gotchas / decisions:**
 - Open physics points (in the report's last section): simulated charge falls with height, data flat; simulation has
   15 % of the charge in the first 40 ns, data < 2 %; the digitised strip carries 4.2× the average charge; recovery

@@ -1,0 +1,57 @@
+COMMON BRIEF — γ-flash: what the three earlier n_TOF tests (Nov 2025, Feb 2026, May 2026) add
+
+Context. On 2026-12-03 we finished a study of the "γ-flash" in the MX17 Micromegas at n_TOF EAR2, using the
+July–August 2026 campaign: /home/dylan/PycharmProjects/nTof_x17/ntof_gamma_flash/ (README.md, and each sub-study's
+FINDINGS.md). Its conclusion: the flash charge is deposited by protons/fragments that FAST NEUTRONS (10 MeV – few
+hundred MeV) knock out of material near the chambers (capsule, last collimator, floor plug, air, the chambers'
+own boards/frames); photons < 2 %. Evidence: 72 % of the charge arrives 50–400 ns after the photons (1 GS/s strip,
+30 mm gap); deposits 2e3–9e3 e each; 20 mm Pb in beam → ×0.79; capsule/no-target 1.54. Absolute gain A 2.5e4 at
+540 V (Ar/iso). Open questions: simulated no-target part short ×1.4–3; simulated charge falls with height but data
+are flat; simulation has 15 % of the charge in the first 40 ns vs data < 2 %; strip on digitiser carries 4.2× the
+average; recovery time constant.
+
+Now we look at the three EARLIER test beams, which had configurations July never had (drift gaps 30/16/11/6 mm,
+drift field off, Al vs carbon frame, five gases, chambers at 5/20/55 cm from the beam, many targets, a 1 GS/s strip
+in a 6 mm gap). Goal: test the fast-neutron picture and attack the open questions with these data.
+
+Records (text extracted from Dylan's logbooks/status docs; READ the relevant ones carefully, configurations change
+often and the run tables contain mistakes):
+  $WORK_DATA/nTof_x17/gamma_flash/earlier/logbooks/
+     nov25_logbook.txt (+ .pdf)   feb26_logbook.txt   feb26_status_compiled.txt   may26_logbook.txt   may26_status.txt
+Original docs: ~/PycharmProjects/MX17_Documentation/ (docx with figures; deck/HANDOFF.md summarises).
+Old Feb/May analysis code (Dylan's, from the time): repo root scripts, e.g. plot_hits_vs_time_hv_scan.py,
+analyze_ntof_daq_mm_flashes.py, plot_hv_current.py, plotting/plot_calibration_vs_turn_off_He_Carbon.py,
+ntof_may_analysis/. Local partial copies: ~/x17/feb_beam (ntof_daq_data/run223049, ntof_bunch_intensities,
+Analysis), ~/x17/may_beam/ntof_bunch_intensities. These are read-only inputs.
+
+Data on EOS (/eos/experiment/ntof/data/x17/):
+  ntof_x17_nov_25/dream_run/run_N/*.fdf  (raw DREAM, FEU 05 = MMs, 06 = SiPMs; no decoded files), logbook pdf
+  feb_beam/runs/run_N/<subrun>/{hv_monitor.csv, decoded_root, hits_root, combined_hits_root, raw_daq_data}, run_config.json
+  feb_beam/dream_run/run_N/<subrun>/*.cfg_cpy (DREAM configs), feb_beam/pedestals
+  may_beam/runs/run_N/<subrun>/... same layout; may_beam/ntof_bunch_intensities; may_beam/analysis
+Access from the desktop without lxplus: ~/.venvs/xrd/bin/python ntof_gamma_flash/eosls.py DIR ; eosget.py SRC DST
+(adler32 checked) ; XRootD root://eospublic.cern.ch with the Kerberos ticket. You may also open root:// URLs with uproot.
+Do NOT use lxplus for this. Read-only on EOS (do not write to EOS).
+
+Rules.
+- THE DATASET IS FINAL. The detectors are gone. Never propose new runs, scans, re-measurements or hardware checks.
+  If something cannot be answered from existing data + simulation + literature, say so as a stated limitation.
+- Python: /home/dylan/PycharmProjects/nTof_x17/.venv/bin/python (uproot, numpy, scipy, matplotlib, pandas).
+- Code goes in your sub-directory of /home/dylan/PycharmProjects/nTof_x17/ntof_gamma_flash/earlier_tests/<name>/.
+  Data, caches and figures go in $WORK_DATA/nTof_x17/gamma_flash/earlier/<name>/ (WORK_DATA=/media/ucla/work).
+  The ucla disk is 87 % full: keep YOUR total footprint there under 15 GB, prefer streaming/partial reads, delete
+  raw copies you no longer need at the end. Small result tables (csv/json) go in <code dir>/results/.
+- Do not git commit; the coordinating session commits.
+- You cannot create .md files: write your findings as <code dir>/FINDINGS.txt (it will be renamed to .md).
+- Findings style (Dylan's): simple, pedagogical, one claim per sentence, full literal sentences naming the quantity,
+  define terms before use, plain verbs, state limits plainly, hedge honestly. Lead with the answer. Give numbers with
+  uncertainties and say how each was obtained. Include a table of every comparison and a section "What this does not
+  establish". List figures (path + one-line caption) and scripts.
+- A configuration difference is not a cause: check the logbook for simultaneous changes (gas still flushing, cap on
+  the beam pipe, grounding changes, misaligned target, detector moved, ZS mode left on in May from run 36, etc.) and
+  build controls (the same configuration at two times) to measure drift of the gain. In earlier-test data the gas was
+  often still flushing after a change: that biases any comparison across a gas change or near one.
+- Do not take the logbooks' interpretations ("argon is photon-sensitive", "Al plate shows MeV photons") as facts;
+  they predate the July study. Test them.
+- Final reply to the coordinator: a concise summary (≤ 40 lines) of the numbers found, what they mean for the
+  fast-neutron picture and the open questions, the caveats, and the paths of FINDINGS.txt, scripts and figures.

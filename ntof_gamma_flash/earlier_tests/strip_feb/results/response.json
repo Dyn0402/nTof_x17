@@ -1,0 +1,140 @@
+{
+ "223009_MGAS1": {
+  "label": "223009_MGAS1",
+  "n": 179,
+  "fwhm_ns": 46,
+  "rise1090_ns": 38,
+  "area_over_peak_ns": 32.618712332822795,
+  "fast_fwhm_ns": 36,
+  "fast_rise1090_ns": 24,
+  "fast_area_over_peak_ns": 10.358440803354142,
+  "fwhm_pct_10_50_90": [
+   36.0,
+   45.0,
+   67.0
+  ],
+  "tail_300_1000_over_area": -1.0311185787923431,
+  "peak_counts_pct_10_50_90": [
+   354.12,
+   783.4,
+   2665.2000000000016
+  ],
+  "peak_mV_median": 60.29214880615473,
+  "charge_pC_median_into50ohm": 40.34817709103228
+ },
+ "223009_MGAS4": {
+  "label": "223009_MGAS4",
+  "n": 226,
+  "fwhm_ns": 89,
+  "rise1090_ns": 42,
+  "area_over_peak_ns": 79.93754754773414,
+  "fast_fwhm_ns": 60,
+  "fast_rise1090_ns": 37,
+  "fast_area_over_peak_ns": 53.93662209302746,
+  "fwhm_pct_10_50_90": [
+   61.0,
+   88.0,
+   128.5
+  ],
+  "tail_300_1000_over_area": -0.6794913891887846,
+  "peak_counts_pct_10_50_90": [
+   2133.3,
+   6855.200000000001,
+   32737.9
+  ],
+  "peak_mV_median": 52.624092118814595,
+  "charge_pC_median_into50ohm": 77.17614202930126
+ },
+ "223011_MGAS1": {
+  "label": "223011_MGAS1",
+  "n": 175,
+  "fwhm_ns": 44,
+  "rise1090_ns": 35,
+  "area_over_peak_ns": 24.320133707999815,
+  "fast_fwhm_ns": 37,
+  "fast_rise1090_ns": 25,
+  "fast_area_over_peak_ns": 11.407088834879005,
+  "fwhm_pct_10_50_90": [
+   37.0,
+   44.0,
+   64.6
+  ],
+  "tail_300_1000_over_area": -1.300214495650452,
+  "peak_counts_pct_10_50_90": [
+   306.08000000000004,
+   757.8,
+   2874.519999999999
+  ],
+  "peak_mV_median": 58.32191774994135,
+  "charge_pC_median_into50ohm": 24.73871369957924
+ },
+ "223011_MGAS4": {
+  "label": "223011_MGAS4",
+  "n": 280,
+  "fwhm_ns": 87,
+  "rise1090_ns": 42,
+  "area_over_peak_ns": 75.91073966562075,
+  "fast_fwhm_ns": 61,
+  "fast_rise1090_ns": 34,
+  "fast_area_over_peak_ns": 54.5334254455402,
+  "fwhm_pct_10_50_90": [
+   61.0,
+   87.0,
+   118.0
+  ],
+  "tail_300_1000_over_area": -0.7302803344645644,
+  "peak_counts_pct_10_50_90": [
+   2214.26,
+   5656.049999999999,
+   26252.72
+  ],
+  "peak_mV_median": 43.41879102413076,
+  "charge_pC_median_into50ohm": 60.735028268280445
+ },
+ "223009_MGAS2": {
+  "label": "223009_MGAS2",
+  "n": 218,
+  "fwhm_ns": 49,
+  "rise1090_ns": 42,
+  "area_over_peak_ns": 60.68025967716817,
+  "fast_fwhm_ns": 38,
+  "fast_rise1090_ns": 24,
+  "fast_area_over_peak_ns": 46.84472989043156,
+  "fwhm_pct_10_50_90": [
+   37.0,
+   48.0,
+   75.0
+  ],
+  "tail_300_1000_over_area": 0.028818783785688196,
+  "peak_counts_pct_10_50_90": [
+   517.5,
+   982.4000000000001,
+   6423.46
+  ],
+  "peak_mV_median": 15.125366067886354,
+  "charge_pC_median_into50ohm": 18.71687069192529
+ },
+ "223049_MGAS2": {
+  "label": "223049_MGAS2",
+  "n": 35,
+  "fwhm_ns": 75,
+  "rise1090_ns": 49,
+  "area_over_peak_ns": 99.7534399606301,
+  "fast_fwhm_ns": 55,
+  "fast_rise1090_ns": 36,
+  "fast_area_over_peak_ns": 90.30312846399084,
+  "fwhm_pct_10_50_90": [
+   60.4,
+   75.0,
+   114.2
+  ],
+  "tail_300_1000_over_area": -0.05299842472931719,
+  "peak_counts_pct_10_50_90": [
+   1400.92,
+   2869.4,
+   4473.4800000000005
+  ],
+  "peak_mV_median": 44.17826282083988,
+  "charge_pC_median_into50ohm": 74.64177239865064
+ }
+}

@@ -1,0 +1,15 @@
+ratio,num,den,tests,tilt_4,tilt_err_4,chi2ndf_4,rms_4,tilt_5,tilt_err_5,chi2ndf_5,rms_5,mean_ratio_q_hi_4,Vh_num,Vh_den
+20cm/55cm B4C,cf6_b4c_20,cf6_b4c_55,distance,0.1837,0.03242,5.304,0.229,-0.05958,0.03593,10.42,0.2149,,470,490
+20cm/55cm lead,cf6_lead_20,cf6_lead_55,distance,0.007956,0.03258,6.782,0.119,0.1566,0.05092,11.22,0.245,,480,495
+control B4C 55cm run_130/run_128,cf6_b4c_55b,cf6_b4c_55,repeatability (2.5 h),-0.04037,0.04293,12.34,0.2216,-0.07402,0.05896,7.216,0.2095,0.9672,490,490
+lead/B4C at 55cm,cf6_lead_55,cf6_b4c_55,target (55 cm),-0.05379,0.03906,9.805,0.1943,-0.05392,0.03779,9.991,0.1955,,495,490
+lead/B4C at 20cm,cf6_lead_20,cf6_b4c_20,target (20 cm),-0.1171,0.03293,9.561,0.2315,0.1137,0.03574,7.576,0.1515,,480,470
+empty/B4C at 20cm,cf6_empty_20,cf6_b4c_20,target,-0.1493,0.02482,5.486,0.2033,0.1019,0.03962,14.76,0.2413,,480,470
+carbon/empty at 20cm,cf6_carbon_20,cf6_empty_20,target (capsule vs none),0.1336,0.02234,4.841,0.1961,-0.0188,0.03584,14.76,0.2421,,460,480
+11mm/6mm carbon 20cm,cf11_carbon_20,cf6_carbon_20,gap (11 vs 6 mm; detector reopened),-0.04743,0.04489,10.37,0.1586,-0.006522,0.04499,15.34,0.2033,,430,460
+30mm/6mm(Al) carbon,al30_carbon_20,al6_carbon_20,"gap (30 vs 6 mm, Al frame)",-0.02462,0.01809,9.154,0.08904,-0.01323,0.01758,13.68,0.07318,,400,460
+carbon/none 30mm,al30_carbon_20,al30_none_20,target (30 mm),0.1543,0.01613,10.98,0.1645,-0.01753,0.01102,8.475,0.06915,3.907,400,400
+lead/none 30mm,al30_lead_20,al30_none_20,target (30 mm),0.01089,0.0145,9.697,0.07238,-0.03908,0.01247,7.063,0.07967,,420,400
+B4C/none 30mm,al30_b4c_20,al30_none_20,target (30 mm),0.1027,0.02618,4.073,0.1672,-0.02242,0.05023,14.25,0.249,,420,400
+carbon frame/Al frame 6mm carbon,cf6_carbon_20,al6_carbon_20,"frame (+ remounting, 8 days)",0.03576,0.01586,4.027,0.08621,0.07433,0.0265,7.152,0.1292,0.7172,460,460
+carbon frame/Al frame 6mm lead,cf6_lead_20,al6_lead_20,frame,0.07467,0.03727,10.59,0.1281,0.1134,0.04838,10.43,0.1593,,480,470

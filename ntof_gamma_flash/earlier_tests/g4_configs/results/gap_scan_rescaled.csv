@@ -1,0 +1,89 @@
+series,method,gap,time,ratio,err
+ArIso capsule (July 4 chambers),depth cut,0.5,all,0.01503,0.0009586
+ArIso capsule (July 4 chambers),depth cut,0.5,prompt,0.01508,0.0006448
+ArIso capsule (July 4 chambers),depth cut,1,all,0.03036,0.001587
+ArIso capsule (July 4 chambers),depth cut,1,prompt,0.03152,0.001469
+ArIso capsule (July 4 chambers),depth cut,2,all,0.05977,0.002487
+ArIso capsule (July 4 chambers),depth cut,2,prompt,0.06233,0.002281
+ArIso capsule (July 4 chambers),depth cut,3.6,all,0.1077,0.00374
+ArIso capsule (July 4 chambers),depth cut,3.6,prompt,0.1122,0.003446
+ArIso capsule (July 4 chambers),depth cut,6,all,0.184,0.005971
+ArIso capsule (July 4 chambers),depth cut,6,prompt,0.1895,0.00499
+ArIso capsule (July 4 chambers),depth cut,11,all,0.3509,0.009195
+ArIso capsule (July 4 chambers),depth cut,11,prompt,0.3576,0.007932
+ArIso capsule (July 4 chambers),depth cut,16,all,0.529,0.01008
+ArIso capsule (July 4 chambers),depth cut,16,prompt,0.5369,0.008695
+ArIso capsule (July 4 chambers),depth cut,20,all,0.6684,0.008661
+ArIso capsule (July 4 chambers),depth cut,20,prompt,0.6682,0.007507
+ArIso capsule (July 4 chambers),depth cut,25,all,0.8352,0.005409
+ArIso capsule (July 4 chambers),depth cut,25,prompt,0.8312,0.005076
+ArIso capsule (July 4 chambers),drop-in,6,all,0.1913,0.01141
+ArIso capsule (July 4 chambers),drop-in,6,prompt,0.2061,0.01277
+ArIso capsule (July 4 chambers),drop-in,11,all,0.3628,0.01581
+ArIso capsule (July 4 chambers),drop-in,11,prompt,0.3874,0.01702
+ArIso capsule (July 4 chambers),drop-in,16,all,0.534,0.02001
+ArIso capsule (July 4 chambers),drop-in,16,prompt,0.5586,0.01981
+ArIso no target (July),depth cut,0.5,all,0.01493,0.0008094
+ArIso no target (July),depth cut,0.5,prompt,0.01519,0.0008279
+ArIso no target (July),depth cut,1,all,0.03106,0.001782
+ArIso no target (July),depth cut,1,prompt,0.03164,0.001825
+ArIso no target (July),depth cut,2,all,0.06166,0.002825
+ArIso no target (July),depth cut,2,prompt,0.06247,0.002865
+ArIso no target (July),depth cut,3.6,all,0.1114,0.00423
+ArIso no target (July),depth cut,3.6,prompt,0.1127,0.004274
+ArIso no target (July),depth cut,6,all,0.1869,0.006055
+ArIso no target (July),depth cut,6,prompt,0.1893,0.006085
+ArIso no target (July),depth cut,11,all,0.3566,0.01021
+ArIso no target (July),depth cut,11,prompt,0.3613,0.01023
+ArIso no target (July),depth cut,16,all,0.5325,0.01138
+ArIso no target (July),depth cut,16,prompt,0.54,0.01116
+ArIso no target (July),depth cut,20,all,0.6625,0.009882
+ArIso no target (July),depth cut,20,prompt,0.6701,0.009656
+ArIso no target (July),depth cut,25,all,0.8276,0.006537
+ArIso no target (July),depth cut,25,prompt,0.8316,0.006477
+ArIso no target (July),drop-in,6,all,0.2114,0.01632
+ArIso no target (July),drop-in,6,prompt,0.2105,0.01636
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,0.5,all,0.01498,0.001231
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,0.5,prompt,0.0169,0.00125
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,1,all,0.02997,0.002394
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,1,prompt,0.03407,0.002397
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,2,all,0.06105,0.004759
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,2,prompt,0.06869,0.004588
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,3.6,all,0.1126,0.008265
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,3.6,prompt,0.1264,0.007668
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,6,all,0.1845,0.01167
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,6,prompt,0.2035,0.009838
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,11,all,0.3598,0.01852
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,11,prompt,0.3797,0.01417
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,16,all,0.5269,0.0228
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,16,prompt,0.5493,0.01605
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,20,all,0.667,0.02102
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,20,prompt,0.6815,0.0145
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,25,all,0.8562,0.01353
+"He/Eth empty capsule (Feb, 1 chamber)",depth cut,25,prompt,0.8526,0.008322
+"He/Eth empty capsule (Feb, 1 chamber)",drop-in,16,all,0.4566,0.03661
+"He/Eth empty capsule (Feb, 1 chamber)",drop-in,16,prompt,0.4844,0.03036
+"He/Eth empty capsule (Feb, 1 chamber)",drop-in,11,all,0.3134,0.02883
+"He/Eth empty capsule (Feb, 1 chamber)",drop-in,11,prompt,0.3363,0.02236
+"He/Eth empty capsule (Feb, 1 chamber)",drop-in,6,all,0.148,0.01496
+"He/Eth empty capsule (Feb, 1 chamber)",drop-in,6,prompt,0.1631,0.01068
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,0.5,all,0.01363,0.001056
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,0.5,prompt,0.01383,0.001092
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,1,all,0.02932,0.002162
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,1,prompt,0.02986,0.002243
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,2,all,0.06365,0.005284
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,2,prompt,0.06478,0.005477
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,3.6,all,0.123,0.01839
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,3.6,prompt,0.1259,0.01912
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,6,all,0.1919,0.01897
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,6,prompt,0.1968,0.01969
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,11,all,0.3468,0.02064
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,11,prompt,0.3551,0.02131
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,16,all,0.5098,0.02035
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,16,prompt,0.5214,0.02076
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,20,all,0.6454,0.01865
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,20,prompt,0.6565,0.01879
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,25,all,0.8259,0.01404
+"Ar/CO2 B4C (Feb, 1 chamber)",depth cut,25,prompt,0.832,0.014
+"Ar/CO2 B4C (Feb, 1 chamber)",drop-in,6,all,0.1932,0.01987
+"Ar/CO2 B4C (Feb, 1 chamber)",drop-in,6,prompt,0.1952,0.02055

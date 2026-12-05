@@ -1,0 +1,106 @@
+{
+ "WALL2_edges_ns_after_PKUP": [
+  [
+   223009,
+   0.02,
+   -2842.0
+  ],
+  [
+   223009,
+   0.1,
+   -1743.0
+  ],
+  [
+   223009,
+   0.5,
+   -1730.0
+  ],
+  [
+   223011,
+   0.02,
+   -2842.0
+  ],
+  [
+   223011,
+   0.1,
+   -1743.0
+  ],
+  [
+   223011,
+   0.5,
+   -1730.0
+  ]
+ ],
+ "MGAS1_ded": {
+  "n": 3607,
+  "t_mean_onset": -1678.0,
+  "t_V10": -1659.0,
+  "t_V10_err": 8.212781197621181,
+  "t_V50": -1557.0,
+  "t_V50_err": 40.87430458124028,
+  "t_floor_removed_onset": -1678.0,
+  "bulk_half": -1533.0,
+  "V10_minus_mean_onset": 19.0,
+  "V50_minus_mean_onset": 121.0
+ },
+ "MGAS1_low": {
+  "n": 583,
+  "t_mean_onset": -1678.0,
+  "t_V10": -1631.0,
+  "t_V10_err": 20.3457391116666,
+  "t_V50": -1578.0,
+  "t_V50_err": 22.583115374101958,
+  "t_floor_removed_onset": -1678.0,
+  "bulk_half": -1652.0,
+  "V10_minus_mean_onset": 47.0,
+  "V50_minus_mean_onset": 100.0
+ },
+ "MGAS1_par": {
+  "n": 814,
+  "t_mean_onset": -1678.0,
+  "t_V10": -1624.0,
+  "t_V10_err": 20.564182453965927,
+  "t_V50": -1563.0,
+  "t_V50_err": 14.39617657574399,
+  "t_floor_removed_onset": -1678.0,
+  "bulk_half": -1532.0,
+  "V10_minus_mean_onset": 54.0,
+  "V50_minus_mean_onset": 115.0
+ },
+ "MGAS4_ded": {
+  "n": 3379,
+  "t_mean_onset": -1621.0,
+  "t_V10": -1578.0,
+  "t_V10_err": 3.952163964209988,
+  "t_V50": -1517.0,
+  "t_V50_err": 11.556279678166327,
+  "t_floor_removed_onset": -1621.0,
+  "bulk_half": -1421.0,
+  "V10_minus_mean_onset": 43.0,
+  "V50_minus_mean_onset": 104.0
+ },
+ "MGAS4_low": {
+  "n": 573,
+  "t_mean_onset": -1620.0,
+  "t_V10": -1579.0,
+  "t_V10_err": 10.582362685147396,
+  "t_V50": -1502.0,
+  "t_V50_err": 19.63612996493963,
+  "t_floor_removed_onset": -1620.0,
+  "bulk_half": -1449.0,
+  "V10_minus_mean_onset": 41.0,
+  "V50_minus_mean_onset": 118.0
+ },
+ "MGAS4_par": {
+  "n": 799,
+  "t_mean_onset": -1620.0,
+  "t_V10": -1579.0,
+  "t_V10_err": 8.174417410433602,
+  "t_V50": -1491.0,
+  "t_V50_err": 27.173148510984145,
+  "t_floor_removed_onset": -1620.0,
+  "bulk_half": -1434.0,
+  "V10_minus_mean_onset": 41.0,
+  "V50_minus_mean_onset": 129.0
+ }
+}
