@@ -1085,9 +1085,21 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 A and C running, D (no floor30) after them — updated 2026-12-02 (dylan-MS-7C84)
+## n_TOF tracking: pass 2 A and C done, D running — updated 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** A/C pass 2 running (4783314-6); D (no floor30, code 9aef4870) waits: read `d2_checks.log`, then run `SUBMIT_D.txt` after A/C.
+**Resume:** D pass 2 running (cluster **4824386**, 3,937 jobs, code 9aef4870, `tomorrow`, maxmat 60 = 240 cores, logs
+`~/x17rerun/ntof/pass2_2026-12-01/log_tomorrow_0`). Check it with `bash watch_pass2.sh` there; when it is out of the queue,
+compare 001 and 005 events in its user log, then CAMPAIGN.md section 8 for A, C and D.
+
+**Update 2026-12-07 (desktop):**
+- **A/C pass 2 done 12-05 17:10:** 7,874 of 7,874 exit 0, no holds. One attempt (4783315.3248, node b9p16p3387, 12-05 02:22) died
+  with exit 135 (SIGBUS), was requeued and finished with exit 0. Cause unknown: the retry overwrote its stderr and its five core
+  files (in the submit dir) are empty. EOS `Analysis_pass2/stage2`: 31,495 files, 16 GB = 4 per job, less the `splits.parquet`
+  of `run_156 ... 07H37_004_A` (3 events, no splits, none in pass 1 either).
+- **D equivalence passed** (`compare_recipe2D_vs_adopt1D.tar`, read by hand because `d2_checks.sh` lost its AFS token on 12-05):
+  26,620 paired, 25/43 in one set only (bar ~70), pointing 16.17/16.17 mm, pair fraction 0.0134/0.0135.
+- **D submitted 12-07** by Dylan's go: cluster 4824386 (shim: budget OK, est. 14,077 core-h; memory raised 4000 -> 12000 MB by the
+  3 GB/core rule, as for A/C).
 
 **Goal:** re-reconstruct the n_TOF tracks of A, C and D (pass 2) with the switches adopted from the phase-4 test campaign.
 
