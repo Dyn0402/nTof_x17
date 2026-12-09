@@ -152,6 +152,10 @@ from the control-room browser with no file-system access.
 
 ## Conventions
 
+- **X17 lifetime (since 2026-12-09):** new X17 signal simulations include the decay length, τ = 4.9 ± 1.2 ps
+  (arXiv:2612.11335) as the baseline, with the prompt case next to it. In the ³He capsule about 6 % of the X17 decay
+  outside the gas at 4.9 ps (toy), so the paper's acceptance needs one check, not a redo. Plan:
+  `~/PycharmProjects/lnl_x17/lifetime/X17_LIFETIME_PLAN.md` §8.
 - The M3 reference recipe lives in `qa_config.py` (χ² < 1.0 and NClus = 4) —
   pass `M3_MIN_NCLUS` explicitly to every `M3RefTracking(...)` call; the class
   default is shared with other packages.
