@@ -1087,6 +1087,26 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 
 ## n_TOF tracking: pass 2 A and C done, D running — updated 2026-12-07 (dylan-MS-7C84)
 
+**Update 2026-12-10 15:30 (desktop): D sped up for Wednesday 12-16, longest jobs first (Dylan's go).**
+- At 12-10 noon D had 686 of 3,937 jobs done. Its jobs take 5.9 h on average (A/C took 0.9 h). At its fixed cap of
+  60 jobs it would have finished around 12-21 to 12-23.
+- Cluster 4824386 is **paused at proc 763** (`condor_qedit 4824386 JobMaterializePaused 1`). This was tested first on a
+  throwaway cluster: the edit pauses the factory and leaves running jobs alone, while `condor_hold <cluster>` also
+  holds the running jobs. Its 60 running jobs finish on their own. Then `condor_rm 4824386` removes the paused factory
+  (its unmaterialized procs 763-3936 are the ones resubmitted below).
+- `rerun/ntof/pass2/sort_d.py` wrote `jobs_D_rest_sorted.txt` (lines 764-3937 of `jobs_tomorrow_0.txt`, same set, sorted
+  by pass-1 wall time, longest first; pass-1 vs pass-2 time on 703 finished D jobs: correlation 0.76, median ratio 1.02).
+  The rest is about 14,200 pass-1 job-hours, so about 57,000 core-hours.
+- `rerun/ntof/pass2/feed_d.sh` runs from acrontab every 10 min on lxplus. It submits the next min(room/4, 100) jobs as
+  one cluster `log_Dsort_NNN` through the shim, where room = 1,000 minus our running and idle cores. It keeps the
+  1,000-core cap and fills cores as R12 and the paused cluster drain. State: `feed_d.next`, `feed_d.log`,
+  `feed_d.heartbeat`. Stop it with `touch feed_d.stop`. When `feed_d.done` exists, remove its acrontab line.
+  First cluster: 4847928 (73 jobs).
+- Expected end: Tuesday night 12-15 to Wednesday 12-16, if condor gives the slots (n_TOF `user` was at ~160 % of its
+  quota on 12-10, running on surplus).
+- When all D clusters are done: compare 001/005 per `log_Dsort_*` and `log_tomorrow_0` (`watch_pass2.sh` lists them
+  all), then CAMPAIGN.md section 8.
+
 **Resume:** D pass 2 running (cluster **4824386**, 3,937 jobs, code 9aef4870, `tomorrow`, maxmat 60 = 240 cores, logs
 `~/x17rerun/ntof/pass2_2026-12-01/log_tomorrow_0`). Check it with `bash watch_pass2.sh` there; when it is out of the queue,
 compare 001 and 005 events in its user log, then CAMPAIGN.md section 8 for A, C and D.
