@@ -5,6 +5,8 @@ gain looked different from the others (maybe the wall tested in February/May?). 
 the SiPMs over the July–August beam time?
 
 Report: `$WORK_DATA/ntof_sipm_aging/report.html` (generated; figures with their CSVs in `figures/`).
+Status page (every SiPM, start against end, reuse outlook): <https://dylan-neff.web.cern.ch/x17/sipm.html>, drawn by
+the site's `js/x17-sipm.js` from `data/x17-sipm.json`, which `export_site.py` writes into the site repo.
 
 ## The answer in short
 
@@ -35,6 +37,9 @@ PYTHONPATH=. .venv/bin/python -m ntof_sipm_aging.ntof_side
 PYTHONPATH=. .venv/bin/python -m ntof_sipm_aging.trends
 PYTHONPATH=. .venv/bin/python -m ntof_sipm_aging.make_figures
 PYTHONPATH=. .venv/bin/python -m ntof_sipm_aging.make_report
+PYTHONPATH=. .venv/bin/python -m ntof_sipm_aging.start_end     # ~3 min: spectra, medians, wall efficiency
+PYTHONPATH=. .venv/bin/python -m ntof_sipm_aging.export_site   # -> dylan-cern-site/data/x17-sipm.json
+# then in dylan-cern-site: python3 scripts/build.py && ./scripts/deploy-eos.sh
 ```
 
 Outputs go to `$WORK_DATA/ntof_sipm_aging/` (override `X17_SIPM_AGING_OUT`).
