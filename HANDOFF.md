@@ -1,5 +1,35 @@
 # Handoff
 
+## SiPM-wall ageing and the status page (ntof_sipm_aging/) — updated 2026-12-10 (dylan-MS-7C84)
+
+**Resume:** finished; status page live at /x17/sipm.html. Only optional follow-ups below (wall D group-4 efficiency).
+
+**Goal:** did the 32 wall SiPMs age over the July–August beam time, and can the walls be reused (LNL, n_TOF in ~3 y)?
+
+**Done:**
+- `ntof_sipm_aging/` (README has every command): trigger-free bar coincidences, MM-tagged residuals, pre-flash noise,
+  trends, figures, `$WORK_DATA/ntof_sipm_aging/report.html`; `start_end.py` (spectra, medians, wall efficiency on
+  other-arm triggers); `export_site.py` → `dylan-cern-site/data/x17-sipm.json`.
+- Status page <https://dylan-neff.web.cern.ch/x17/sipm.html> (site: `pages/x17/sipm.html`, `js/x17-sipm.js`), linked
+  from the /x17/ hub. Dylan: "looks good for now".
+- Results: 30 SiPMs −3.4…+3.0 % in 24 d; C2 −14 %, D7 −15 % (weakest from the start, no noise growth → bias/coupling,
+  not radiation); noise growth 0.05–0.08 mV²/1e18 p; wall A pre-irradiated (3–4e18 p worth) and 0.68 signal;
+  efficiency unchanged start→end (A 97.7→97.0, C 97.8→96.8, B 83–90, D 81–83 %).
+
+**Next steps (optional):**
+1. Show whether wall D's lower efficiency is group 4 at threshold (needs a predicted group per track; page says "not shown").
+2. After any change to the inputs: `start_end` → `export_site` → site `build.py` → deploy (see README).
+
+**Gotchas / decisions:**
+- Site deploy on 12-10 was a targeted rsync of the 4 page files, because another session had uncommitted
+  `facilities/lnl-*.html` edits that a full `deploy-eos.sh` would have published.
+- Wall D group 4 sits on its 37 mV threshold: use trigger-free numbers for D7/D8, not MM-tagged.
+- Efficiency fractions include geometry: for start-vs-end comparison only.
+- Runs 224533/224534 (first of epoch 2) still show low wall excess (change-over tail); kept, as in the fits.
+
+**Key files & commands:**
+- `ntof_sipm_aging/README.md` — commands and gotchas; `ntof_sipm_aging/export_site.py` — the page data.
+
 ## n_TOF liquid scintillators: what went wrong and the new design (ntof_liquid_study/) — updated 2026-12-04 (dylan-MS-7C84)
 
 **Resume:** diagnosis done (wall R~0.3–0.5, liquid ~3 ns); ask Pierfrancesco about the fluor, volume, PMT, then refit.
