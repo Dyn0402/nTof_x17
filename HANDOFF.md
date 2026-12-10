@@ -1085,7 +1085,11 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 A and C done, D running — updated 2026-12-07 (dylan-MS-7C84)
+## n_TOF tracking: pass 2 A and C done, D running — updated 2026-12-10 (dylan-Yoga)
+
+**Resume:** D pass 2 fed longest-first by `feed_d.sh` (acrontab, Dsort clusters), target 12-16; check `feed_d.log`, rm 4824386 when empty.
+
+**Earlier resume (12-07):** cluster 4824386 (3,937 D jobs, code 9aef4870, `tomorrow`, maxmat 60, logs `log_tomorrow_0`), now paused (below).
 
 **Update 2026-12-10 15:30 (desktop): D sped up for Wednesday 12-16, longest jobs first (Dylan's go).**
 - At 12-10 noon D had 686 of 3,937 jobs done. Its jobs take 5.9 h on average (A/C took 0.9 h). At its fixed cap of
@@ -1101,7 +1105,8 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
   one cluster `log_Dsort_NNN` through the shim, where room = 1,000 minus our running and idle cores. It keeps the
   1,000-core cap and fills cores as R12 and the paused cluster drain. State: `feed_d.next`, `feed_d.log`,
   `feed_d.heartbeat`. Stop it with `touch feed_d.stop`. When `feed_d.done` exists, remove its acrontab line.
-  First cluster: 4847928 (73 jobs).
+  First cluster: 4847928 (73 jobs). By 16:00 five Dsort clusters (117 jobs) were in, 54 of the first 73 running
+  (matching was slow for the first ~10 min: n_TOF is over quota). If most D jobs sit idle for hours, Wednesday slips.
 - Expected end: Tuesday night 12-15 to Wednesday 12-16, if condor gives the slots (n_TOF `user` was at ~160 % of its
   quota on 12-10, running on surplus).
 - When all D clusters are done: compare 001/005 per `log_Dsort_*` and `log_tomorrow_0` (`watch_pass2.sh` lists them
