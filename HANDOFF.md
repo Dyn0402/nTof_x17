@@ -1091,7 +1091,7 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 
 **Earlier resume (12-07):** cluster 4824386 (3,937 D jobs, code 9aef4870, `tomorrow`, maxmat 60, logs `log_tomorrow_0`), now paused (below).
 
-**Update 2026-12-10 15:30 (desktop): D sped up for Wednesday 12-16, longest jobs first (Dylan's go).**
+**Update 2026-12-10 15:30 (laptop, dylan-Yoga): D sped up for Wednesday 12-16, longest jobs first (Dylan's go).**
 - At 12-10 noon D had 686 of 3,937 jobs done. Its jobs take 5.9 h on average (A/C took 0.9 h). At its fixed cap of
   60 jobs it would have finished around 12-21 to 12-23.
 - Cluster 4824386 is **paused at proc 763** (`condor_qedit 4824386 JobMaterializePaused 1`). This was tested first on a
