@@ -87,25 +87,27 @@ ELEMENTS = [
                "kapton → mesh at exactly 30.000 mm (NEEDED_INPUTS §8).",
          questions=["q_drift"]),
     dict(id="mesh", group="amp", name="Micromesh", color="mesh",
-         short="woven SS 45/19, calendered",
-         params=[P("Type", "woven stainless steel (AISI 316), ASADA 45/19", "ok", "S. Aune, 2026-11-24"),
-                 P("Wire diameter", "19 µm before calendering", "ok", "S. Aune, 2026-11-24"),
-                 P("Opening", "45 µm → pitch 64 µm (≈ 400 lines/inch)", "ok", "S. Aune, 2026-11-24"),
-                 P("Thickness", "calendered to 20 µm", "ok", "S. Aune, 2026-11-24"),
+         short="Asada MS-400/19, calendered to 23 µm",
+         params=[P("Type", "Asada MS-400/19, woven stainless steel (hard mesh type MS)", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
+                 P("Steel grade", "AISI 316", "asm", "S. Aune, 2026-11-24; the catalogue page does not give the grade"),
+                 P("Wire diameter", "19 µm", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
+                 P("Opening", "45 µm → pitch 63.5 µm (400 wires per inch)", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
+                 P("Thickness", "23 ± 1 µm (middle calender); 42 ± 2 µm as woven", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
                  P("Tension", "12 N/cm", "ok", "S. Aune, 2026-11-24"),
-                 P("Measured sample", "18 µm wire width, 50 µm opening (68 µm pitch), 11 µm thick", "asm",
-                   "microscope, Alexandra, 2026-11-18; it does not agree with the 20 µm of the line above"),
-                 P("Areal mass", "about 0.007 g/cm² for 19 µm round wires on a 64 µm pitch; 0.0018 g/cm² in the Geant4 model", "open",
-                   "calendering does not remove steel, so the two differ by a factor 3 to 4"),
-                 P("Geant4 model", "the measured sample: 11 µm slab at the fill factor of the weave", "asm", "MX17ModuleGeometry.hh, 2026-11-18"),
-                 P("Garfield model", "woven 19 µm wires; electron transparency 0.990 at 333 V/cm (null-collision tracking)", "asm"),
-                 P("Optical transparency", "(45/64)² ≈ 0.49", "asm"),
+                 P("Areal mass", "0.0071 g/cm² = 8.9 µm of solid steel, 0.05 % X0", "asm",
+                   "π·19²/(2·63.5); calendering removes no steel; the crimp of the wires (about +5 %) is not included"),
+                 P("Geant4 model", "23 µm slab of steel at fill 0.388 (the areal mass of the weave)", "ok",
+                   "MX17ModuleGeometry.hh, 2026-12-14; it was an 11 µm slab with 0.0018 g/cm² from 2026-11-18"),
+                 P("Garfield model", "woven 19 µm wires on a 67 µm pitch, not calendered; electron transparency 0.990 at 333 V/cm", "asm",
+                   "not redone for the 63.5 µm pitch and the 23 µm thickness"),
+                 P("Optical transparency", "49 % (catalogue; (44.5/63.5)²)", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
                  P("Face", "410 × 410 mm", "cad"),
                  P("Potential", "ground; the resistive strips carry +HV", "ok")],
          notes="The mesh spec moves three things: its areal mass (backscatter and conversions next to the gap), "
                "the electron transparency, and where the effective electrode plane sits. In the woven field map the "
-               "equivalent plane is ~8 µm inside the weave, so the effective gap is 158 µm. A calendered mesh moves "
-               "that plane down a few µm and raises the gap field by ~1–2 %.",
+               "equivalent plane is ~8 µm inside the weave, so the effective gap is 158 µm. That map is for an uncalendered "
+               "weave on a 67 µm pitch. Our mesh is calendered to 23 µm on a 63.5 µm pitch, which moves that plane down "
+               "a few µm and raises the gap field by ~1–2 %. The map is not redone.",
          questions=["q_mesh", "q_calender"]),
     dict(id="ampgap", group="amp", name="Amplification gap", color="amp",
          short="150 µm",
@@ -261,7 +263,7 @@ STACK = [
     ("cathode", 0.050, -203, 203, "Kapton cathode"),
     ("cathode", 0.009, -203, 203, "Cu cladding"),
     ("drift", 29.991, -203.38, 203.38, "Drift gas"),
-    ("mesh", 0.038, -205, 205, "Micromesh"),
+    ("mesh", 0.023, -205, 205, "Micromesh"),
     ("ampgap", 0.150, -205, 205, "Amplification gap"),
     ("esl", 0.010, -206, 206, "Resistive strips (ESL)"),
     ("pcb_l3", 0.030, B0, B1, "Cu L3 top copper (outside the active area)"),
@@ -308,12 +310,12 @@ QUESTIONS = [
       "This and the sheet resistance trade off exactly in the spreading time, so the data cannot separate them."),
     Q("q_mesh", "mesh", 1,
       "What mesh is on these detectors: material, wire diameter, opening (or lines per inch), thickness, supplier?",
-      "Answered by Stephan on 2026-11-24: ASADA 45/19 (45 µm opening, 19 µm wire), AISI 316. Still open: the sample measured under "
-      "the microscope is 11 µm thick with 18 µm wide wires, which is 3 to 4 times less steel than a 45/19 weave. Which one is on the chambers?",
+      "Answered: Asada MS-400/19 (19 µm wire, 45 µm opening, 400 wires per inch; Dylan, 2026-12-14, in agreement with Stephan's "
+      "45/19 of 2026-11-24). Still open: the catalogue does not give the steel grade. Is AISI 316 right?",
       "It sets the electron transparency, the effective gap (where the mesh electrode plane is) and the mesh's material."),
     Q("q_calender", "mesh", 2,
       "Is the mesh calendered? If so, what is its thickness after calendering?",
-      "Answered by Stephan on 2026-11-24: calendered to 20 µm. The measured sample is 11 µm thick.",
+      "Answered: yes, with the middle calender, 23 ± 1 µm (42 µm as woven). Stephan had given 20 µm.",
       "A calendered mesh is thinner and flatter: the effective electrode plane moves a few µm and the gap field rises ~1–2 %."),
     Q("q_window", "window", 2,
       "The front window: is it 60 µm mylar? Aluminised on one side or both, and how thick is the aluminium (nm)? Which side faces the gas?",
@@ -366,7 +368,7 @@ QUESTIONS = [
 GLOSSARY = [
     ("Calendering", "A finishing step for woven mesh: the mesh is pressed between heavy polished rollers, which "
      "flattens the wires where they cross (the knuckles). The mesh comes out thinner than twice the wire diameter "
-     "(a 2 × 19 = 38 µm weave might end up ~25–30 µm) with flat, smooth faces. It is done so the mesh lies flat and "
+     "(ours goes from 42 µm as woven to 23 µm) with flat, smooth faces. It is done so the mesh lies flat and "
      "laminates evenly in the bulk process. For us it changes the mesh thickness and material, slightly changes the "
      "opening, and moves the effective electrode plane, so the effective amplification gap and field change."),
     ("ESL", "The screen-printed resistive paste the resistive strips are made of (named after the paste maker, "

@@ -119,7 +119,7 @@ Det-3 board is the June chamber A.
 | drift cathode | Kapton 50 µm + Cu; "double copper drift" in Stephan's outline | Cu thickness and sides [?] | spec.py; [S] test-report outline says "Double copper drift + mylar window" |
 | drift gap | 30.000 mm design (Al frame is the spacer); 28.2 mm measured on A | CAD, [M] | §5.1 |
 | field cage | 4 PCBs 408.4 × 1.62 mm; divider 3 × 1.30 GΩ; chamber B no ring chain | CAD, [M] | spec.py |
-| mesh | ASADA 45/19 (45 µm opening, 19 µm wire), AISI 316 stainless steel, **calendered to 20 µm**, 1.2 × 20 m rolls | [S] | replaces the P2 placeholder (48 µm opening, 38 µm, uncalendered) |
+| mesh | Asada MS-400/19 (400 wires per inch, 19 µm wire, 45 µm opening, 49 % open), **calendered to 23 ± 1 µm** (middle calender, 42 µm as woven), 0.0071 g/cm²; AISI 316 stainless steel and 1.2 × 20 m rolls from Stephan, who gave "45/19 calendered to 20 µm" | Dylan 2026-12-14 (Asada catalogue), [S] | replaces the P2 placeholder (48 µm opening, 38 µm, uncalendered) |
 | mesh tension | 12 N/cm (nominal ~8 N/cm gave waves; 2 N/cm was fine but hard on the CLAS12 stretching bench) | [S] | |
 | amplification gap | 150 µm: two Dynamask layers (2 × 75 µm) laminated, the mesh on them, one more Dynamask layer (75 µm) on top | [S], confirmed by the pillar Gerber | |
 | pillars | [≠] Stephan: Ø 500 µm on a 5 mm pitch. Bulk Gerber: Ø 0.6 mm on a 4.68 mm grid (85 × 85). | [S] vs [G] | ask which is as built |

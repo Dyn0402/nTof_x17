@@ -334,4 +334,4 @@ title = "Sec. 3: the chamber as a stack of layers: thickness, x/X0 and multiple-
 state = "current"
 source = "papers/paper1_v2/figs/out/material_stack.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_material_stack.py"
-note = "2026-11-25: Stephan's stack-diagram idea. Board from the 3498-A production stack-up (Bertrand Mehl, 2026-12-14; 500 um in the active area), mesh ASADA 45/19 calendered (Stephan 11-24). Also writes out/material_stack_table.tex, copied into sections/material_table.tex."
+note = "2026-11-25: Stephan's stack-diagram idea. Board from the 3498-A production stack-up (Bertrand Mehl, 2026-12-14; 500 um in the active area), mesh Asada MS-400/19 calendered to 23 um (2026-12-14). Also writes out/material_stack_table.tex, copied into sections/material_table.tex."

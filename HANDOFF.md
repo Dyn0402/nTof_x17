@@ -349,8 +349,13 @@ the Geant4 material model.
   third naming (ltop, L2 to L5, Bot). The table in the README maps the three.
 - The copper areas on the production sheet are larger than the Gerber areas by a constant ~9.5 dm² on the inner layers.
   We read this as copper on the production panel border. This is our inference, not Bertrand's statement.
-- The Paper I mesh (19/45 µm, 20 µm) differs from the measured mesh in MX17_Geant (18/50 µm, 11 µm), by a factor 3 to 4 in
-  steel mass. Not changed. It is question 14 for Stephan.
+- Mesh settled 2026-12-14 (Dylan): Asada MS-400/19, 19 µm wire, 45 µm opening, 63.5 µm pitch, calendered to 23 µm
+  (https://asadamesh-global.com/en/product-introduction/product_information/hardmesh_type_ms/). Paper I (text, material
+  table, figure), the spec and the dossier have it. MX17_Geant had an 11 µm slab with four times too little steel
+  (0.0018 against 0.0071 g/cm²) and is corrected, commit `1eaefe9`. Effect in Geant4: drift-gas deposit +0.5 %, events
+  with a returning track 0.44 → 0.56 % (`MX17_Geant/reports/mesh_2026-12-14/REPORT.md`). Not redone: the Garfield
+  field maps (19/48 µm uncalendered weave) and the mesh drawing in Paper I Fig. 3(c). The steel grade (AISI 316, from
+  Stephan) is not on the catalogue page.
 - The kernel model treats L5 as a grounded plane. With the production board this moves the prompt capture by a few
   percent, so model the Y strips before making the production stack the default.
 - Sub-sessions cannot write Markdown reports. Two reports (capacitance, Geant4 scan) were saved by the orchestrating

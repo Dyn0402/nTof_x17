@@ -71,7 +71,7 @@ RESIST_WIDTH_MM = 0.550       # 550 um wide, 250 um gaps (confirmed 2026-08-06)
 PAD_PITCH_MM = 0.780          # L4: 0.68 mm square pads on the readout grid
 PAD_SIZE_MM = 0.680
 
-MESH_WIRE_MM, MESH_OPEN_MM = 0.019, 0.048   # placeholder weave, NEEDED_INPUTS
+MESH_WIRE_MM, MESH_OPEN_MM = 0.019, 0.0445  # Asada MS-400/19 (63.5 um pitch), calendered to 23 um (2026-12-14)
 PCB_TOTAL_MM = 0.53           # the whole board (production stack-up of 2026-12-14, B. Mehl)
 PCB_TOTAL_CAD_MM = 1.70       # what this figure labelled until 2026-12-14: the CAD's board body
 

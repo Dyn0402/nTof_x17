@@ -71,10 +71,10 @@ which, because two inputs are unknown. They are the overpressure and the way the
 
 ## 3. Mesh (changes the material next to the gas)
 
-14. **Which mesh is on the chambers?** Stephan said ASADA 45/19 calendered to 20 µm (2026-11-24). The sample under the
-    microscope shows wires 18 µm wide on a 68 µm pitch and a thickness of 11 µm. Calendering does not remove steel, so
-    these two differ by a factor 3 to 4 in mass (about 0.007 against 0.0018 g/cm²). The paper uses Stephan's values
-    and the Geant4 model uses the sample. Is 20 µm measured or nominal, and is the sample the same mesh?
+14. **Mesh: settled on 2026-12-14.** It is Asada MS-400/19 (19 µm wire, 45 µm opening, 400 wires per inch) with the
+    23 µm calender. This agrees with Stephan's "45/19", and the thickness is 23 µm and not 20 µm. The Geant4 model had
+    four times too little steel and is corrected (`MX17_Geant/reports/mesh_2026-12-14/REPORT.md`). One point is left:
+    **the catalogue does not give the steel grade. Is AISI 316 right?**
 15. **Is the mesh of chambers A to E floating or grounded at the board?**
 16. **Pillars:** Ø 500 µm on 5 mm, or Ø 0.6 mm on the 4.68 mm grid of the Gerber?
 
