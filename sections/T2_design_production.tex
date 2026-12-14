@@ -42,7 +42,7 @@ for an earlier project, taped down to the $40\times40$\,cm$^2$ area of the board
 800\,\textmu m). Strip thickness after curing, and the resistance per strip or per square (you mentioned the bulk-lab
 values).}
 
-\emph{The readout board.} The readout board has six copper layers and is 0.53\,mm thick
+\emph{The readout board.} The readout board has five copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
 resistive strips, and it has no copper inside the active area. Under it, 25\,\textmu m of polyimide and
 28\,\textmu m of prepreg separate the resistive strips from the pads. The $512\times512$ pads are 0.68\,mm squares on a 0.78\,mm pitch, so
@@ -62,10 +62,10 @@ $359.9\pm1.8$\,mm.
 chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm in the beam). Strip coordinates run from 0 to
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 
-\askDylan{Fig.~3(a) now draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (b) still
-draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.
-Panel (c) also draws the resistive strips 550\,\textmu m wide on 800\,\textmu m, and the mesh as the old uncalendered
-placeholder (19\,\textmu m wires on a 67\,\textmu m pitch, two wires thick). The caption calls both schematic.}
+\askDylan{Fig.~3(a) draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (c) draws the
+mesh as the Asada MS-400/19. Its wires are 19\,\textmu m thick on a 63.5\,\textmu m pitch, and the mesh is 23\,\textmu m
+thick. Panels (b) and (c) still draw the resistive strips 550\,\textmu m wide on an 800\,\textmu m pitch. We will redraw
+them once Stephan confirms the width and pitch of the resistive strips.}
 
 \subsection{Resistive strips rather than a uniform resistive layer}\label{app:resistivechoice}
 \sectionstate{partial}{TR 2026-11-30: design choice (3) of Paper~I in its full v2 wording; Paper~I keeps a shorter version.}
@@ -98,8 +98,8 @@ strips run straight to two edges of the board. The price is one via per pad, whi
 
 \subsection{The readout board}\label{app:boardstack}
 \Cref{tab:boardstack} gives the layers of the readout board as they were produced at the CERN MPT workshop (offer
-3498-A). The board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
-and of the resistive print). The copper of L8 is removed during the production. The layers add up to 530\,\textmu m.
+3498-A). The board was laid out with six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
+and of the resistive print). The copper of L8 is removed during the production, so the board has five copper layers. The layers add up to 530\,\textmu m.
 Under the active area, L3 has no copper, so the board is 500\,\textmu m thick there, and L7 carries only the land at
 the foot of each via. The vias from L3 to L4 are not filled, and we assume that the vias of the pads are not filled
 either.
@@ -133,11 +133,13 @@ either.
   \end{tabular}
 \end{table}
 \askStephan{This table is the production stack-up that Bertrand Mehl sent on 2026-12-14 (before, it was the design
-sheet). Two disagreements with what we used so far remain. The insulator between the resistive strips and the pads is
-53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue, 70.5\,\textmu m
-effective). The board is 0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the
-board at Saclay? Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness after pressing, or whether
-the resin still flows into the gaps between the pads and into the open vias, which would leave 20.8\,\textmu m over the pads. Do you know?}
+sheet). The insulator between the resistive strips and the pads is 53\,\textmu m here, while our charge-spreading model
+assumed 70.5\,\textmu m (50\,\textmu m Kapton and 25\,\textmu m glue). We have solved that model again for the
+production insulator. Paper~I quotes no number that depends on it, since the reconstruction calibrates the charge
+spreading on data. Two questions remain. (1) Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness
+after pressing, or whether the resin still flows into the gaps between the pads and into the open vias, which would
+leave 20.8\,\textmu m over the pads. Do you know? (2) The board is 0.53\,mm, and the mechanical CAD has a 1.70\,mm slot
+for it. Is anything glued under the board at Saclay?}
 
 The thickness, the radiation length and the multiple scattering of every layer of the chamber are given in
 \cref*{I-tab:material}\ofI{}.
