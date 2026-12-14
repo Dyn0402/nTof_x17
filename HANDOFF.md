@@ -308,8 +308,9 @@ the Geant4 material model.
 3. Optional follow-up to Bertrand (Dylan's call): is 28 µm the prepreg before or after pressing, are the pad vias (L4 to L7)
    open too, are the Gerbers of 2025-05-23 the production revision. `followup_questions_draft.txt` is partly answered
    (copper thicknesses, Ni/Au, via fill).
-4. Not republished: the specification page (`docs/detector_spec/build_page.py --publish`; built locally) and the site copy
-   of the 3D readout note (the paper's copy in `papers/paper1_v2/figs/render3d/` is updated).
+4. Republished on 2026-12-14 with the production stack-up: the specification page (`/notes/mx17-detector-spec.html`) and the
+   3D readout note (`/notes/mx17-readout-stack-3d.html`, site commit `7c9e5e0`). Not updated: the published bow note
+   (`/notes/mx17-board-mechanics.html`), which still describes a 1.6 mm board.
 5. Simulations made before MX17_Geant `e932346` are on the 1.70 mm board. The lxplus clones are not updated.
 
 **Gotchas / decisions:**
