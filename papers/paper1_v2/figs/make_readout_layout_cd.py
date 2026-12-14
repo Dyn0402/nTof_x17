@@ -69,6 +69,8 @@ if ALLPADS:       # every pad, to scale: 0.68 mm squares on a 0.78 mm pitch (thi
 lo, hi = PASSIVATION_Y_LOW_MM, STRIP_MAX_MM - PASSIVATION_Y_HIGH_MM
 # resistive strips run along y (0.8 mm pitch): every 25th drawn as a faint line, under the passivation hatching
 # (Dylan, v2 feedback note Fig. 3, 2026-11-12: show their direction subtly)
+# RS_PITCH WAITS FOR STEPHAN (Aune): drawn 800 um (spec.py, width 550 um, not drawn here); the paper text says 100 um
+# on 488 um "to be confirmed".  Change it only when he answers.
 RS_PITCH, RS_EVERY = 0.800, 25
 xr = np.arange(mx0 + RS_PITCH * RS_EVERY / 2, mx1, RS_PITCH * RS_EVERY)
 axa.add_collection(LineCollection([[(x, mx0), (x, mx1)] for x in xr], colors='#b3bcc7', linewidths=0.35, zorder=4))

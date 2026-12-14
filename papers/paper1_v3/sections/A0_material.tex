@@ -13,14 +13,24 @@ deflects an 8\,MeV electron by 2.9\textdegree{} rms in each projection. This is 
 angular resolution of the chamber, so for leptons of a few MeV the scattering in front of the chamber, and not the
 chamber itself, limits the angle measurement (\cref{sec:requirement}). Third, the readout board is the heaviest part of
 the chamber, mostly because of its copper. However, the board lies behind the drift gas, where the track has already
-been measured, so it matters only through particles that scatter back into the drift gas. \Cref{tab:material} gives the numbers drawn in \cref{fig:stack}.
+been measured, so it matters only through particles that scatter back into the drift gas. A Geant4 simulation of a chamber shows that such particles are rare. For
+electrons and positrons of 2 to 18\,MeV, 0.6\,\% of the events have a track that returns into the drift gas. This
+fraction does not change when the board is made three times thicker.
+\askDylan{New 2026-12-14, keep or drop. Sources: \texttt{MX17\_Geant/reports/mesh\_2026-12-14/REPORT.md} (0.556\,\%
+with the production board and the MS-400/19 mesh, 2--18\,MeV at 0, 20 and 30\textdegree) and
+\texttt{reports/board\_2026-12-14/REPORT.md} (0.47 against 0.46\,\% for the 1.53\,mm and the 0.50\,mm board in the
+active area, old mesh, 4--18\,MeV). The mesh does change it (0.44 to 0.56\,\% for 4 times more steel). Caveat: the
+``returning track'' flag does not separate a particle scattered back from a delta ray thrown backward in the gas, so
+the sentences say only that the board does not set the fraction. Geant4 is not in \texttt{refs.bib} yet
+(Agostinelli et al., NIM A 506 (2003) 250).}
+\Cref{tab:material} gives the numbers drawn in \cref{fig:stack}.
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{material_stack}
   \caption{The layers of a chamber at the center of the active area, from the target (top) to the back of the chamber
   (bottom). (a) The thickness of each layer. (b) Its thickness in radiation lengths; for a patterned layer (mesh,
-  resistive strips, pads, strips and via lands) this is averaged over the pattern. (c) The rms multiple-scattering
+  resistive strips, pads, strips, via lands and via barrels) this is averaged over the pattern. (c) The rms multiple-scattering
   angle per projection that the layer alone causes for electrons of 4, 8 and 16\,MeV kinetic energy (Highland formula),
   with the 1\textdegree{} angular resolution of chamber~A (dotted). The shaded row is the drift gas, the part of the
   chamber where the track is measured. The two rows at the bottom sum the layers in front of the drift gas, and add
@@ -29,8 +39,12 @@ been measured, so it matters only through particles that scatter back into the d
   \label{fig:stack}
 \end{figure}
 \input{sections/material_table}
-\askDylan{\Cref{tab:material} leaves out the copper of the 262\,144 via barrels (0.25\,mm drill, from L4 to L7, not
-filled). With 20\,\textmu m of plating (our assumption), the barrels hold about 8\,\textmu m of copper averaged over the
-area, which is about 0.055\,\% of a radiation length (0.04 to 0.08\,\% for 15 to 25\,\textmu m of plating). This would
-raise the material behind the drift gas from 0.71 to about 0.77\,\%. Add a row with a dagger, or say in the caption
-that the barrels are not included?}
+\askDylan{The via barrels are now a row of \cref{tab:material}. Their plating is assumed to be 20\,\textmu m, since
+Bertrand gave no plating thickness for the barrels (the foils are plated from 9 to about 30\,\textmu m). They add
+0.055\,\% of a radiation length (0.042 to 0.068\,\% for 15 to 25\,\textmu m), and the material behind the drift gas
+is 0.77\,\% with them (0.71\,\% without). We also assume that the pad vias are not filled, like the L3--L4 vias.}
+\askDylan{The glass-epoxy of \cref{tab:material} has $X_0=19.4$\,cm (33.0\,g/cm$^2$ at 1.70\,g/cm$^3$, the usual value
+for G10). The FR4 of our Geant4 model has 16.9\,cm (1.85\,g/cm$^3$). Bertrand gave no composition for EM-370 or EM-528,
+and the thin EM-528 prepreg is rich in resin, so lighter than a standard laminate. We keep 19.4\,cm. With 16.9\,cm the
+material behind the drift gas would be larger by 0.03\,\% of a radiation length (0.80 instead of 0.77\,\%). Nothing in
+front of the drift gas changes.}

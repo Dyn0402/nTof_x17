@@ -2,7 +2,7 @@
 
 The ledger of the changes is `docs/detector_spec/CHANGES_2026-12-14.md`. This page is the audit of Paper I against
 it (v2 is the version on Overleaf; v3, v4, v5 and the technical report carry copies of the same text). It lists what
-is done, what is in work, and what waits for an answer.
+is done and what waits for an answer.
 
 ## Result of the audit
 
@@ -26,21 +26,31 @@ paragraph of the tracking section, the construction appendix and the bow appendi
 | capacitance note (+10 %) | `sections/A6_moved.tex`, `T6_parked.tex` |
 | `chamber_stack` panels redrawn with the 0.53 mm board | `figs/make_chamber_stack.py` |
 
-## In work (sub-sessions started 2026-12-14, evening)
+## Done (2026-12-14, evening): the drawings
 
-1. Drawings: the mesh in `chamber_stack` (19 µm wires on a 67 µm pitch, round) and in `readout_stack_3d` and its
-   3D page (19/67 µm, two wires thick) is the old placeholder. Labels still say "kapton".
-2. Text audit of v2 against the regenerated numbers, and the same edits in v3 to v5 and the technical report:
-   - every number taken from `material_stack.json` (material subsection, pointing paragraph, introduction,
-     conclusions, captions);
-   - the via barrels (about 0.06 % X0 with 20 µm of plating) are not in the material table;
-   - the glass-epoxy radiation length (19.4 cm in the table, 16.9 cm in the Geant4 material);
-   - the sentence on the material behind the drift gas ("matters only through particles that scatter back"), which
-     can now quote the Geant4 result;
-   - the construction appendix sentence "Two disagreements with what we used so far remain", which is now resolved;
-   - the "simulation of ideal events" (0.3 to 0.5°) in the tracking section: check which simulation it is and whether
-     it uses the response kernels;
-   - notes to Stephan and Dylan that the new information answers or makes stale.
+| figure | result |
+|---|---|
+| `readout_stack_3d` (Fig. 3(c)) and its 3D page | Mesh redrawn as the Asada MS-400/19 (19 µm wire, 63.5 µm pitch, 23 µm thick, flattening schematic). Labels "kapton" and "FR4" are now "polyimide + prepreg" and "glass-epoxy". |
+| `chamber_stack` panel (b) (not used in the paper at present) | Was still the 1.40 mm board with a 70.5 µm insulator. Now the production stack (0.50 mm) and the real mesh. |
+| `chamber_stack_a` (Fig. 3(a)), `readout_layout_b` (Fig. 3(b)), `readout_layout_cd`, `experiment_layout`, `setups` | Checked. They depend on none of the changed numbers and are identical to before. |
+
+The resistive strips are still drawn 550 µm wide on an 800 µm pitch. Each script has the constants `RS_WIDTH` and
+`RS_PITCH` for them.
+
+## Done (2026-12-14, evening): the text audit, in v2, v3, v4, v5 and the technical report
+
+| item | result |
+|---|---|
+| numbers from `material_stack.json` | Material subsection (0.17 %, 2.9°, air and cathode copper 1.7°), v3–v5 layout paragraph, introduction, requirement and conclusions: all agree with the JSON. The pointing numbers of the tracking section (4.5 / 8.8 / 17 mm) come from `figs/out/pointing.json` (`make_pointing.py`, material in front of the drift gas only), which none of the three changes touches. Unchanged. |
+| via barrels | New row of the material table (20 µm of plating assumed, dagger): 334 µm long between the L4 and L7 copper, fill 0.0238, 7.9 µm of copper, 0.055 % X0 (0.042–0.068 % for 15–25 µm). Material behind the drift gas 0.713 → 0.769 % X0. Formula in the docstring of `figs/make_material_stack.py`. Table, JSON, figure and `sections/material_table.tex` (v2–v5) regenerated; the old `\askDylan` replaced by a note on the assumption. |
+| glass-epoxy X0 | Kept at 19.4 cm (G10, 33.0 g/cm² at 1.70 g/cm³); the Geant4 FR4 has 16.9 cm. Effect +0.03 % X0 behind the drift gas. Docstring comment and an `\askDylan` where the table is discussed. |
+| material behind the drift gas | Three sentences with the Geant4 result (0.6 % returning tracks, independent of the board thickness), with an `\askDylan` to keep or drop, and the caveat of the returning-track flag. |
+| construction appendix | The `\askStephan` now says the insulator is solved and not quoted in Paper I; two questions remain (28 µm before or after pressing; what fills the 1.70 mm slot). Board table checked row by row against `stackup_3498A/README.md`. |
+| "five copper layers" | The board as produced has five copper layers (L8 copper removed); "six" corrected in the design text, the parameter table and the board appendix. |
+| simulation of ideal events | The toy of `rerun/model_audit/ws_floor/floor_toy.py` fitted by `wft.reco.fit_plane` (`rerun/model_audit/followups/fd_floor_realism/ladder.py`, `rerun/paper1_floor`). All inputs are data-calibrated bundles or Magboltz and Fischle; no response kernel, no insulator thickness, no Geant4. Unchanged, nothing to rerun. |
+| bow appendix | Numbers agree with `MX17_Geant/mechanics/pcb_bow/REPORT.md`. The last sentence now says the overpressure can explain a large part of the dish or all of it, and that a built-in shape cannot be computed. No stiff-board or "third of the dish" statement is left; no hardware check suggested. The technical report has no bow-plausibility passage. |
+| capacitance note | Numbers agree with `stackup_3498A/capacitance/REPORT.md`; the note now says the factor against the measured 0.13 copy is about 5–6, not 10, and that the direct coupling leads the peak. |
+| Fig. 3 caption and drawing note | Updated after the drawings session (mesh to scale, flattening schematic; resistive strips still 550/800 µm). |
 
 ## Waits for an answer (do not change before)
 
@@ -51,6 +61,16 @@ paragraph of the tracking section, the construction appendix and the bow appendi
 - The overpressure and the mounting of the board (bow paragraph range).
 - The steel grade of the mesh (the paper says AISI 316, from Stephan).
 - Pillar diameter and pitch, window, cathode copper, field cage: older notes in the draft, not affected by 12-14.
+- Whether the 28 µm prepreg over the pads is the thickness after pressing (Stephan or Bertrand).
+- Plating thickness of the pad via barrels and whether the pad vias are open (Bertrand). The table assumes 20 µm, open.
+- Composition or density of EM-370 and EM-528 (Bertrand). Decides 19.4 or 16.9 cm (±0.03 % X0 behind the gas).
+- Dylan: keep or drop the Geant4 sentences on returning tracks; add a Geant4 entry to `refs.bib` if kept.
+
+## Would have to be rerun
+
+Nothing in Paper I. If Dylan switches the glass-epoxy X0 to 16.9 cm, change `mc.MAT['fr4']` in
+`figs/make_material_stack.py`, rerun it, copy the figure (`make_figures.py paper1_v2 --only material_stack`) and the
+tabular into `sections/material_table.tex` of v2–v5.
 
 ## Not needed for Paper I
 
