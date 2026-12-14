@@ -1,0 +1,49 @@
+DREAM ENC model at 600 fC, 180 ns (TWEPP 2014 parametrisation):
+  C =    0 pF   ENC =   2495 e  =  2.73 ADC (nominal scale)
+  C =   50 pF   ENC =   2586 e  =  2.83 ADC (nominal scale)
+  C =  100 pF   ENC =   2751 e  =  3.01 ADC (nominal scale)
+  C =  150 pF   ENC =   2979 e  =  3.26 ADC (nominal scale)
+  C =  200 pF   ENC =   3255 e  =  3.56 ADC (nominal scale)
+  C =  250 pF   ENC =   3569 e  =  3.90 ADC (nominal scale)
+  C =  300 pF   ENC =   3911 e  =  4.28 ADC (nominal scale)
+  C =  400 pF   ENC =   4656 e  =  5.09 ADC (nominal scale)
+  slope near 200 pF: 5.93 e/pF
+
+Disconnected chip 7 (common mode < 5 ADC while its neighbours carry > 10 ADC):
+  FEU  pedestal          clock chip7 res chips0-6 res
+  Ax   2026-07-22T10:13  6/6        2.63         5.29
+  Ax   2026-07-22T16:51  6/6        2.62         5.07
+  Ax   2026-07-23T10:05  6/6        2.61         5.03
+  Ax   2026-07-23T16:47  4/6        5.70        10.10
+  Ax   2026-07-23T16:55  4/6        5.75        10.30
+  Ax   2026-07-24T11:25  4/6        5.72        10.20
+  Ax   2026-07-24T14:50  4/6        5.73        10.20
+  Ax   2026-07-24T15:35  4/6        5.70        10.20
+  Ax   2026-07-24T17:08  4/6        5.76        10.20
+  Ax   2026-07-24T17:49  4/6        5.76        10.20
+  Ax   2026-07-24T22:14  4/6        5.72        10.30
+  Ax   2026-07-27T11:23  4/6        5.80        10.20
+  Ay   2026-07-03T12:21  4/2        2.52         3.68
+  Ay   2026-07-03T12:58  4/2        2.53         3.66
+  Ay   2026-07-04T11:24  4/2        2.51         3.68
+  Ay   2026-07-05T19:32  4/2        2.51         3.79
+  Ay   2026-08-09T16:21  4/6        6.88         9.17
+  Ay   2026-08-09T19:38  4/6        6.84         9.06
+  By   2026-07-03T12:21  4/2        2.58         5.95
+  By   2026-07-03T12:58  4/2        2.58         6.01
+  By   2026-07-04T11:24  4/2        2.58         5.35
+  By   2026-07-05T19:32  4/2        2.58         5.36
+  By   2026-07-08T16:13  6/6        2.33         4.16
+  By   2026-07-08T18:56  6/6        2.33         4.56
+  By   2026-07-09T09:07  6/6        2.33         3.97
+
+Summary per clock epoch (median over acquisitions):
+  4/2: disconnected 2.55 ADC (2336 e nominal), connected A/C 3.85 ADC (3520 e), ratio 1.51, quadrature difference 2.88 ADC
+       if the disconnected input has C = 0:  C(connected) from the ratio = 278 pF; from the absolute noise = 243 pF (nominal scale), 319 pF (scale +15 %), 153 pF (-15 %)
+       model ENC at C = 0: 2495 e = 2.73 ADC (measured disconnected 2.55)
+  6/6: disconnected 2.47 ADC (2258 e nominal), connected A/C 3.59 ADC (3287 e), ratio 1.46, quadrature difference 2.61 ADC
+       if the disconnected input has C = 0:  C(connected) from the ratio = 259 pF; from the absolute noise = 205 pF (nominal scale), 281 pF (scale +15 %), 110 pF (-15 %)
+       model ENC at C = 0: 2495 e = 2.73 ADC (measured disconnected 2.47)
+  4/6: disconnected 5.75 ADC (5257 e nominal), connected A/C 9.38 ADC (8576 e), ratio 1.63, quadrature difference 7.41 ADC
+
+Bench, 2026-10-05, FEUs with no chamber, clock 4/2 (dream-pedestal-check-2026-10-05): median sub sigma 2.42-2.50 ADC

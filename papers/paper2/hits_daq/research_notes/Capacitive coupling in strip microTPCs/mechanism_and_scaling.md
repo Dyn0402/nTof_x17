@@ -2,7 +2,27 @@
 
 Labels used on every number: **[measured]**, **[simulated]** (by the cited authors), **[mine]** (my own calculation or estimate), **[assumed]** (MX17 input not verified).
 Local source texts: `/media/ucla/work/litmix/txt/` (fetched earlier) and `/media/ucla/work/capcoupling/` (fetched for this note). They are given as links below.
-My calculations: `/home/dylan/.claude/jobs/49a04248/tmp/capcalc/cap3d.py` (3D capacitance) and `net.py` (pulse model). Output of the first is `cap3d.json` in the same folder. That folder is session scratch and may be cleaned.
+My calculations: `/home/dylan/.claude/jobs/49a04248/tmp/capcalc/cap3d.py` (3D capacitance) and `net.py` (pulse model). Output of the first is `cap3d.json` in the same folder. That folder is session scratch and may be cleaned. (2026-12-14: the same three files are in the repo, in `papers/paper2/hits_daq/coupling/physics/`. Re-running `cap3d.py` there reproduces `cap3d.json` exactly.)
+
+## Update 2026-12-14: the production stack-up of the readout board
+
+**What changed.** Bertrand Mehl (CERN MPT) sent the production stack-up of readout board 3498-A on 2026-12-14 (`docs/detector_spec/stackup_3498A/README.md`). The copper layers L4 to L7 are 100 µm apart, not the 264 µm that this note assumed. The insulator between the resistive strips and the pads is 25 µm of Upilex and 28 µm of EM-528 prepreg (44 to 58 µm effective as kapton), not 70.5 µm. The 0.53 mm board sits on 5 mm of Rohacell, so L7 has no ground plane under it. L7 carries only a 0.65 mm land under every pad.
+
+**What we did.** We recomputed every capacitance of Step 1 with a new solver, `docs/detector_spec/stackup_3498A/capacitance/cap_stack.py`. The solver first reproduces `cap3d.json` to 0.004 pF when it is given the old geometry. It then uses the copper of the gerbers: pads 30 µm thick, a 0.25 mm via barrel from L4 to L7 under every pad, the 0.5 mm lands on L5 and L6, the stubs, and the L7 lands. It also uses a 4 × 4 pad cell, so that the first and second same-view neighbours are separate conductors. Full report: `docs/detector_spec/stackup_3498A/capacitance/REPORT.md`. Every new number below is labelled **[mine, production 2026-12-14]**. The old numbers are kept next to them.
+
+**What it means.** The capacitances do not grow by the factor 2.5 that 264/100 suggests. The layout keeps the buried copper of each pad (its L5 and L6 lands, its stub, its L7 land) under that pad, and the buses run under the gaps between pads. Different strips therefore face each other across 100 µm of glass-epoxy only where an L5 bus crosses an L6 bus (98 × 98 µm, about 1.8 pF per strip in total). Most of the capacitance is the edge-to-edge coupling between neighbouring pads on L4 and, with the resistive strips, the coupling through the thin insulator. Per strip (256 pads, 399 mm), with the resistive strips floating:
+
+| quantity, per strip | this note (264 µm) | rebuilt, old stack | production, nominal ε (bracket) |
+|---|---|---|---|
+| total capacitance, no resistive strips [pF] | 99-112 | 96-110 | 106-109 (101-116) |
+| total capacitance, resistive strips floating [pF] | 149 (with the resistive strips held at 0 V) | 121-138 | 134-147 (127-164) |
+| to all strips of the other view, no resistive strips [pF] | 64-72 | 62-70 | 78 (74-84) |
+| to one same-view neighbour, resistive strips floating [pF] | 6.8 (6.6-9.5) | 6.9-9.8 | 10.4-11.5 (9.9-12.3) |
+| resistive strip to the comb under it [pF] | 48 | 51 | 66 (62-80) |
+| image of a resistive strip's charge on the pads | 0.87 | 0.870 | 0.899 (0.892-0.916) |
+| direct-coupling neighbour pulse, peak / main peak | 0.3-4.5 %, best 1-2 % | 0.5-4.2 % | 0.7-4.7 %, best 1.9-2.6 % |
+
+So the direct coupling between strips grows by about a factor 1.5, and it stays a derivative-like pulse that leads the main peak by 40-120 ns. The ranking of the mechanisms in the summary table at the end does not change. The geometric sharing from the 0.80/0.78 beat is unchanged (straddling strip still shared about 1:1). The coupling of a resistive strip to the next column falls from about 1.3 % to about 0.8 % per side, because the thinner insulator localises the image. The time constants set by R□c′ do not change if R□ is re-inferred from the measured spreading, since the data fix the product R□c′. Only the inferred R□ drops, by the factor 1.19-1.53 of c′.
 
 ## What is the difference between weighting-field induction, inter-strip capacitance, resistive-layer coupling and front-end cross-talk, and which are same-time, bipolar, derivative-shaped or delayed?
 
@@ -175,7 +195,18 @@ Resistive-strip signals are understood as capacitive pick-up from charge on the 
 | C to ESL over own column [pF] | n/a | n/a | n/a | 48 | 78 |
 | ESL to ESL, both neighbours [pF per 400 mm] | n/a | n/a | n/a | 0.33 | 0.17 |
 
-Add 5-20 pF for connector and flex per channel **[assumed; nothing measured for MX17]**. C_node ≈ 100-200 pF is inside DREAM's design range (ENC specified to 230 pF, cited above). C_is is defined as C_AD/2 because the periodic cell sees both ±1 neighbours as one conductor.
+**[mine, production 2026-12-14]** The same quantities with the production stack-up (100 µm between copper layers, 53 µm insulator, 30 µm pad copper, via barrels, L5/L6/L7 lands, stubs, 5 mm Rohacell to ground, 4 × 4 pad cell, 20 µm grid), per strip. Column combs (bus along y, on L5 in the gerbers) / row combs (bus along x, on L6). Note that this table put the column combs on L6, while the gerbers put them on L5.
+
+| Quantity (one 400 mm comb) | No ESL | ESL floating, aligned | ESL held at 0 V, aligned | ESL held at 0 V, straddling |
+|---|---|---|---|---|
+| C_node (total self) [pF] | 108.8 / 106.5 | 134.5 / 146.8 | 163.8 / 161.4 | 155.4 / 152.2 |
+| C_is, to one same-view neighbour [pF] | 11.3 / 10.2 | 11.5 / 10.4 | 11.0 / 10.0 | 10.6 / 9.9 |
+| C to all other-view combs [pF] | 78.2 | 103.0 | 72.9 | 69.9 |
+| C to the ESL over own column [pF] | n/a | n/a | 66.1 | 32.4 |
+
+The permittivity bracket (EM-370 3.9-4.4, EM-528 3.2-3.8, Upilex 3.2-3.5) and the prepreg thickness over the pads (20.8 or 28 µm) move the totals by −5 % to +12 % and the capacitance to the resistive strips by −7 % to +21 %. A ground plane pressed against the back face would add 51-55 pF to ground. There is no such plane in the chamber (5 mm of Rohacell lies between the board and the aluminium). The rebuilt old-stack values differ from the table above by −4 % to +4 % for a comb on the same layer, from the rasterisation of the copper. Where this table put a comb on the other layer than the gerbers do, the difference reaches −7 %. We carry ±7 % as the uncertainty of comparing the two solvers. Refining the grid from 20 to 10 µm raises every total by about 5 % for both stacks (the old stack 103.6 → 108.3 pF, the production stack 108.6 → 113.8 pF), so the absolute values at 20 µm are probably 5-10 % low. The ratio between the stacks changes by less than 0.5 %, and the neighbour capacitance by less than 2 %.
+
+Add 5-20 pF for connector and flex per channel **[assumed; nothing measured for MX17]**. (2026-12-14: the n_TOF pedestals suggest 205-280 pF in total at the DREAM input, so the off-board part may be closer to 60-140 pF. See `docs/detector_spec/stackup_3498A/capacitance/REPORT.md`.) C_node ≈ 100-200 pF is inside DREAM's design range (ENC specified to 230 pF, cited above). C_is is defined as C_AD/2 because the periodic cell sees both ±1 neighbours as one conductor.
 
 Check on the model: with ESL floating and pads at virtual ground, the image fraction on pads is (48.4 + 49.9 + 1.3 + 1.0)/115.3 = **0.87**, split evenly between the X comb and the Y combs. The repo's board accounting gets 0.85, and the Alexopoulos ratio 1:8 implies 0.89.
 
@@ -192,15 +223,21 @@ Check on the model: with ESL floating and pads at virtual ground, the image frac
 | 9.5, 100 (extreme high) | 1000 | 200 | 230 | 4.5 % | 4.0 % | −0.4 % | 68 |
 | 4.6, 200 (extreme low) | 100 | 4000 | 230 | 0.3 % | 0.1 % | −0.1 % | 116 |
 
+**[mine, production 2026-12-14]** The same circuit with the production capacitances, resistive strips floating, aligned: C_is, C_node = 11.5, 134 pF (column combs) and 10.4, 147 pF (row combs). Over the same eight (R_in, C_in, t_p) rows the neighbour maximum is 0.7-4.7 % of the main maximum (1.9-2.6 % at R_in 300 Ω, C_in 1000 pF), the undershoot −0.1 to −1.4 %, and the lead 37-121 ns. Where a resistive strip straddles two columns, C_is rises to 16.5-17.6 pF and the neighbour maximum to 1.1-7.0 %. The second neighbour stays ≤ 0.5 %. Full table: `docs/detector_spec/stackup_3498A/capacitance/pulse_coupling.md`. The n_TOF pedestals were taken at a 180 ns peaking time (DREAM register 1 = 0x891F), inside the t_p bracket used here.
+
 Second neighbour ≤ 0.2 % in all cases. With these inputs the neighbour signal is a prompt, partly bipolar pulse that peaks 40-115 ns **before** the main peak. So direct coupling cannot be a same-time copy at the 20 % level.
 
 **Step 3: coupling through the ESL (floating strip, along-column).** With a strip centred on a column, the neighbour comb sees 1.0 pF of the 48.4 pF on the near column (both sides together): **~1 % per side**, same-time, same polarity, independent of the amplifier. ESL-to-ESL capacitance is 0.33 pF over 400 mm for both sides, which is negligible against 115 pF total (0.3 % of V on the next strip). This does not reproduce Lösel's 29 % strip-to-strip figure, and I cannot explain the difference without his values. A possible reason is that the pads under the strip here act as a low-impedance plane, but this is a guess.
+
+**[mine, production 2026-12-14]** With the production insulator, a resistive strip centred on a column images 0.443 of its charge on that column comb and 0.0024 + 0.0045 on the two neighbouring column combs, so about 0.8 % per side of the main image (1.3 % per side in the rebuilt old stack, from 0.0044 + 0.0065 against 0.426). The fraction imaged on all pads rises from 0.870 to 0.899 (0.892-0.916 over the bracket). The ESL-to-ESL capacitance falls (the charge fraction on the other resistive strips goes from 0.0042 to 0.0023).
 
 **Step 4: geometric sharing from the 0.80/0.78 beat.** The relevant time constant is the charge equalisation across a 550 µm strip:
 
 τ_w ≈ R□·c′·w²/π² = 2×10⁶ Ω/□ × 4.3×10⁻⁷ F/m² × (5.5×10⁻⁴ m)² / 9.87 ≈ **26 ns** (with c′ = ε₀ × 3.4 / 70.5 µm).
 
 Along the strip, D = 1/(R□c′) ≈ 1.2 mm²/µs, which gives σ ≈ 1.5 mm at 1 µs: the Y spreading known in the repo. For comparison Riegler's T₀ = ε₀R□g is 2.7 ns with g = 150 µm: that is his geometry's constant, not the across-width one.
+
+**[mine, production 2026-12-14]** With the production insulator c′ is 1.19 to 1.53 times larger (44-58 µm effective instead of 70.5 µm). The repo infers R□ from the measured spreading, which fixes D = 1/(R□c′). If R□ is re-inferred, R□ falls to about 0.9-2.2 MΩ/□ and τ_w = w²/(π²D) stays at about 26 ns, because it depends only on D. If instead R□ is held at 2 MΩ/□, τ_w becomes 31-40 ns. Riegler's T₀ scales with R□ and so falls to about 1.8-2.3 ns in the first case. The 31.2 mm beat and the straddling ratio do not depend on the stack (production straddling solution: 0.236 against 0.219 of the charge on the two columns).
 
 The beat period is 0.78 × 0.80/0.02 = **31.2 mm** (≈ 40 strips). Let δ be the offset of a strip from its column centre, |δ| ≤ 0.39 mm. Overlap with the neighbouring pad column begins at |δ| = 0.165 mm. Using projected area with charge uniform across the strip:
 
@@ -219,9 +256,9 @@ Time structure: same-time to within τ_w ≈ 26 ns, same polarity, net charge no
 
 | Term | Size at neighbour (of main) | Time structure | Confidence |
 |---|---|---|---|
-| Direct C between combs (X-X) | 0.3-4.5 % peak; best ~1-2 % | Prompt derivative-like, 40-115 ns lead, undershoot | Medium; R_in, C_in unknown |
-| ESL over own column to next comb | ~1 % per side | Same-time, scaled copy | Medium |
-| ESL-to-ESL (Lösel type) | ≲ 0.3 % | Same-time | Low; disagrees with Lösel by ~×100, unexplained |
+| Direct C between combs (X-X) | 0.3-4.5 % peak; best ~1-2 %. **Production 2026-12-14: 0.7-4.7 %, best ~2-2.5 %** | Prompt derivative-like, 40-115 ns lead, undershoot | Medium; R_in, C_in unknown |
+| ESL over own column to next comb | ~1 % per side. **Production 2026-12-14: ~0.8 % per side** | Same-time, scaled copy | Medium |
+| ESL-to-ESL (Lösel type) | ≲ 0.3 %. **Production 2026-12-14: ≲ 0.2 %** | Same-time | Low; disagrees with Lösel by ~×100, unexplained |
 | ESL straddling two columns (beat) | 0 to ~100 %, mean ~22 %, 31.2 mm period | Same-time within ~26 ns | Hypothesis; projected-area only |
 | Weighting-field prompt on neighbour | ≈ 0 net | Bipolar, small | Consistent with repo |
 | Y-view RC spreading | Large, delayed | Delayed, slow | Established in repo |
@@ -229,7 +266,7 @@ Time structure: same-time to within τ_w ≈ 26 ns, same polarity, net charge no
 ### Gaps
 - DREAM C_f, A₀ (read from a garbled poster extraction), ω_T, R_in and C_in: unknown, bracketed here. No DREAM crosstalk measurement found.
 - MX17 peaking time used for these runs: not found in the files searched, so t_p is bracketed.
-- The MX17 board stack is the repo's "residual" assumption (FR4 thickness, L3 position, L7 not a plane). This is why the table gives ranges.
+- The MX17 board stack is the repo's "residual" assumption (FR4 thickness, L3 position, L7 not a plane). This is why the table gives ranges. (2026-12-14: resolved by the production stack-up, see the update at the top. What remains open is whether the 28 µm prepreg over the pads is before or after pressing, and the permittivities at the DREAM frequencies. Both are inside the bracket.)
 - The Stage-B model's treatment of across-width equalisation was not checked.
 - Lösel's LTspice element values are in a screenshot and were not extracted, so the ×100 disagreement with Step 3 stays unexplained.
 - Not accessed: Klitzner PhD, Bortfeldt NIM A paper, Riegler 2004 full text, Blum-Riegler-Rolandi, Kaplon's cross-talk note, Flouzat/Baron DREAM papers. Alexopoulos was read in the arXiv version.

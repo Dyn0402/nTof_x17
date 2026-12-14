@@ -180,13 +180,11 @@ of the dish at most does not hold for the production board.
 These analyses were made with the old numbers. They are not redone here. Each line says which old number the analysis
 uses, so that we know what to check when one of them is used again.
 
-- `ntof_processing/mm_flash/board_accounting.py` (the γ-flash charge accounting) uses the capacitance per area of the
-  shipped response model, 0.4985 µF/m² (`CPRIME_F_M2`), and the charge diffusion constant that follows from it. With
-  the production insulator the capacitance is 1.2 to 1.5 times larger.
-- `papers/paper2/hits_daq/research_notes/Capacitive coupling in strip microTPCs/mechanism_and_scaling.md` computes the
-  capacitances between the pads and the strips with 264 µm of glass-epoxy between the copper layers and an insulator
-  of 70.5 µm. The board has 100 µm between the copper layers, so the capacitances between layers are larger than the
-  note says.
+- Redone 2026-12-14: the capacitances between the pads and the strips
+  (`papers/paper2/hits_daq/research_notes/Capacitive coupling in strip microTPCs/mechanism_and_scaling.md`). The new
+  solve and its report are in `capacitance/REPORT.md` in this folder. The capacitances grow by about 10 %, not by the
+  factor 2.5 that the layer spacing suggests, because each pad's buried copper sits under that same pad.
+- Redone 2026-12-14: the γ-flash charge accounting (`ntof_processing/mm_flash/production_insulator_table.md`).
 - `rerun/model_audit/followups/fb_bow_maps/physmodel.py` and `make_bow_deck.py` estimate the bow of a 1.70 mm board.
   The plate model in `MX17_Geant/mechanics/pcb_bow` has the addendum for the 0.50 mm board. The published note
   (`/notes/mx17-board-mechanics.html`) still describes the 1.6 mm board.
