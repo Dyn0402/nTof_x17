@@ -30,8 +30,12 @@ and a third layer is laminated over it. The pillars are then exposed through a m
 mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$.
 \askStephan{Pillars: your note says \O\,500\,\textmu m on a 5\,mm pitch; the bulk Gerber has \O\,0.6\,mm on a
 4.68\,mm grid. Which is as built?}
+\askStephan{Mesh: a microscope image of a calendered mesh (2026-11-18, used in our Geant4 model) gives wires 18\,\textmu m
+wide seen from above, 50\,\textmu m openings (a 68\,\textmu m pitch) and 11\,\textmu m thickness. ASADA 45/19 has a
+64\,\textmu m pitch, and you gave 20\,\textmu m after calendering. Was that sample the mesh of these chambers? Is
+20\,\textmu m measured or nominal? The text and the material table use your values.}
 
-\emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the Kapton
+\emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
 that covers the pads. They are 100\,\textmu m wide on a 488\,\textmu m pitch. This pattern comes from a screen made
 for an earlier project, taped down to the $40\times40$\,cm$^2$ area of the board.
 \askStephan{Strip width and pitch (100 on 488\,\textmu m, ``tbc'' in your note; our old table said 550 on
@@ -59,7 +63,9 @@ chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm 
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 
 \askDylan{Fig.~3(a) now draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (b) still
-draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.}
+draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.
+Panel (c) also draws the resistive strips 550\,\textmu m wide on 800\,\textmu m, and the mesh as the old uncalendered
+placeholder (19\,\textmu m wires on a 67\,\textmu m pitch, two wires thick). The caption calls both schematic.}
 
 \subsection{Resistive strips rather than a uniform resistive layer}\label{app:resistivechoice}
 \sectionstate{partial}{TR 2026-11-30: design choice (3) of Paper~I in its full v2 wording; Paper~I keeps a shorter version.}
@@ -95,7 +101,8 @@ strips run straight to two edges of the board. The price is one via per pad, whi
 3498-A). The board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
 and of the resistive print). The copper of L8 is removed during the production. The layers add up to 530\,\textmu m.
 Under the active area, L3 has no copper, so the board is 500\,\textmu m thick there, and L7 carries only the land at
-the foot of each via. The vias are not filled.
+the foot of each via. The vias from L3 to L4 are not filled, and we assume that the vias of the pads are not filled
+either.
 
 \begin{table}[tbp]
   \centering\small
@@ -127,8 +134,10 @@ the foot of each via. The vias are not filled.
 \end{table}
 \askStephan{This table is the production stack-up that Bertrand Mehl sent on 2026-12-14 (before, it was the design
 sheet). Two disagreements with what we used so far remain. The insulator between the resistive strips and the pads is
-53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue). The board is
-0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the board at Saclay?}
+53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue, 70.5\,\textmu m
+effective). The board is 0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the
+board at Saclay? Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness after pressing, or whether
+the resin still flows into the gaps between the pads and into the open vias, which would leave 20.8\,\textmu m over the pads. Do you know?}
 
 The thickness, the radiation length and the multiple scattering of every layer of the chamber are given in
 \cref*{I-tab:material}\ofI{}.
@@ -155,7 +164,7 @@ uniform. Chambers C and D discharge over their whole area, and chamber~E has ban
 (resistances, HV-test currents per board, photos) would help.}
 
 \subsection{Production at Saclay}\label{app:process}
-\emph{Resistive strips.} The resistive strips are screen printed on the Kapton of the board and cured. Two pastes were
+\emph{Resistive strips.} The resistive strips are screen printed on the polyimide of the board and cured. Two pastes were
 used during the production. The first, from Saral, is soft. It is easy to remove, which matters when a board has to be
 printed again, but it did not hold at the step from the copper HV contact down to the board. Strips printed with it
 broke there, and the contact had to be repaired with silver glue. Silver is known to migrate under an electric field,
@@ -168,7 +177,7 @@ pastes and the uniform, strip and grid patterns were compared on small boards
 
 \emph{Bulk process.} Two layers of Dynamask photoresist (75\,\textmu m each) are laminated on the board, the mesh is laid
 on them, and a third layer is laminated over it. The pillars are exposed through a mask with UV light for 20 minutes, so
-that the layer next to the Kapton polymerizes fully under the mesh. The board is then developed with a chemical spray from
+that the layer next to the polyimide polymerizes fully under the mesh. The board is then developed with a chemical spray from
 below, rinsed in de-ionized water, and cured at 145\,\textdegree C, reached in steps of 10\,\textdegree C. Three problems
 appeared in this process:
 \begin{itemize}
