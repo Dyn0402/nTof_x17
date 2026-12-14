@@ -46,7 +46,7 @@ The view read along the resistive strips is not systematically worse than the ot
   from above, from the production Gerber files: $512\times512$ pads, the Y strips running along $y$ to two connectors on
   the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge; the resistive strips run along $y$ (faint
   lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
-  from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 2.2 times against $x$ and $y$:
+  from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 4 times against $x$ and $y$:
   mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, kapton, pads, and the Y and X strips. Each layer
   above the pads starts one pad row further back, and the FR4 between the copper layers is not drawn. Every pad has one
   plated via, drilled from the pad layer to L7, with a copper land on each layer it crosses; a land joins a strip, by a
@@ -104,7 +104,7 @@ cathode is at $HV_\mathrm{drift}$, which sets the drift field $E=HV_\mathrm{drif
     mesh & woven stainless steel, 19\,\textmu m wires, 45\,\textmu m openings, calendered to 20\,\textmu m \\
     amplification gap & 150\,\textmu m, bulk process with photoresist pillars \\
     resistive strips & along $y$, 100\,\textmu m wide on a 488\,\textmu m pitch$^\dagger$ \\
-    insulator between resistive strips and pads & 50\,\textmu m, polyimide and prepreg \\
+    insulator between resistive strips and pads & 53\,\textmu m, polyimide and prepreg \\
     pads & $512\times512$, 0.68\,mm squares on a 0.78\,mm pitch \\
     readout strips & 512 X and 512 Y, 0.78\,mm pitch, one via per pad \\
     readout board & six copper layers, 0.53\,mm thick \\
@@ -119,8 +119,8 @@ $359.9\pm1.8$\,mm.
 \askDylan{Rundown item 3: $359.9\pm1.8$\,mm is the mean of seven measurements over several chambers (bench and beam), not
 chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm in the beam). Strip coordinates run from 0 to
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
-\askDylan{Fig.~3(a) still draws the board as the 1.70\,mm of the CAD, and (b) draws the resistive strips on the
-0.8\,mm pitch we assumed. I will redraw both once Stephan and Bertrand confirm the board thickness and the strip pitch.}
+\askDylan{Fig.~3(a) now draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (b) still
+draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.}
 
 \subsection{Production and quality control}\label{sec:production}
 The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
