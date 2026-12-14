@@ -339,3 +339,24 @@ What is still open, and would each close it further:
 - The 40 % gap between the two local densitometers (4.1 vs 2.9) is booked to
   the sheet-charging model's roughness (uniform-in-time delivery, e-fold band
   20–24 V, spreading during the ~2 µs sweep) and not chased.
+
+---
+
+## Production insulator (2026-12-14)
+
+The board accounting above used the shipped insulator (50 µm Kapton + 18.8 µm glue, 70.5 µm Kapton-equivalent, c′ =
+0.4985 µF/m²). The production board has 25 µm polyimide + 28 µm prepreg: 53.0 µm (44 to 58 µm), c′ = 0.644 µF/m² (1.29 times,
+bracket 1.19 to 1.53).
+
+- The insulator is a parameter: `insulator.py` (defined once, checked against `MX17_Geant/response/common/constants.py`),
+  `board_accounting.py --insulator shipped|prod_c_low|prod_central|prod_c_high [--hold D|rho]`, results in
+  `results_board_<case>.json`, collected by `production_insulator.py` into `results_production_insulator.json` and
+  `production_insulator_table.md`. The shipped case reproduces `results_board.json` exactly.
+- The raw run 224709 moved to `$WORK_DATA/nTof_x17/gamma_flash/mm/`. `imon_224709.csv` is not there, so the four blocks that
+  read it (cycle budget, leakage, class split, drift supply) are copied from `results_board.json`. None of them involves the insulator.
+- The data fix D = 1/(ρ_s c′). With D kept, ρ_s is 1.55 MΩ/sq (band 1.10 to 1.98), the drain time stays 17 ms, and the quantities
+  that depend only on c′ change: the compression density at strip 32 goes from 2.9 to 3.8 times the chamber average (the lobe gives 4.1),
+  the per-proton deficit predicted from the lobe density from 10.1 % to 8.2 % (measured 7.6 %), the chamber-average sag from 1.33 V to 1.03 V.
+  The measured sag at strip 32 (3.9 V, from the deficit) does not involve c′.
+- The pad capture 0.85 is the named input `insulator.CAPTURE`. It moves by a few per cent with the new kernels.
+- The report has the section "Production insulator (2026-12-14)"; the old page is `report_pre_2026-12-14.html`.

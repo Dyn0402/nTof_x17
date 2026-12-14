@@ -34,6 +34,8 @@ h4 { font-size:.95rem; margin:1.2rem 0 .3rem; color:var(--fg); font-weight:640; 
 .verdict { background:var(--panel); border-left:4px solid var(--accent);
   padding:1rem 1.15rem; border-radius:0 6px 6px 0; margin:1.4rem 0; }
 .verdict p { margin:.4rem 0; }
+.grp { text-align:left; background:var(--panel); font-weight:640; }
+td.dep { color:var(--muted); font-size:.85em; }
 .kpis { display:flex; flex-wrap:wrap; gap:.8rem; margin:1.4rem 0; }
 .kpi { flex:1 1 10rem; background:var(--panel); border:1px solid var(--line);
   border-radius:7px; padding:.75rem .9rem; }
@@ -75,6 +77,7 @@ var { font-style:italic; }
 <p class="sub">Dylan Neff &middot; 11 August 2026 &middot; n_TOF EAR2 run 224709
 (9 August, detector-A HV scan) &middot; July runs 224302 / 224325 / 224327 in Appendix A</p>
 
+<div class="verdict"><p><strong>2026-12-14.</strong> This page was written for the shipped insulator (70.5 &micro;m, c&prime; = 0.4985 &micro;F/m&sup2;). The production board has 53.0 &micro;m (44 to 58 &micro;m) and c&prime; larger by a factor 1.29 (1.19 to 1.53). The section <a href="#production-insulator">Production insulator (2026-12-14)</a> gives each number before and after. The page as it was is kept in <code>report_pre_2026-12-14.html</code>.</p></div>
 <div class="verdict">
 <p><strong>The gamma flash puts about a thousand times the DREAM front end's
 full-scale input charge onto a single strip.</strong> Measured directly, on
@@ -813,6 +816,176 @@ charge, and agrees with the parallel result that dead time follows delivered cha
 chamber itself is clear within microseconds, so all of that millisecond structure lives in
 the front end.</p>
 
+
+<h2 id="production-insulator">Production insulator (2026-12-14)</h2>
+
+<div class="verdict">
+<p><strong>The accounting above was done for an insulator that the boards do not have.</strong> It used 50 &micro;m of
+Kapton and 18.8 &micro;m of glue under the resistive strips, which is 70.5 &micro;m of Kapton-equivalent insulator and a
+sheet capacitance c&prime; = 0.4985 &micro;F/m&sup2;. Bertrand Mehl's production stack-up
+(2026-12-14) has 25 &micro;m of polyimide and 28 &micro;m of prepreg there. That is
+53.0 &micro;m Kapton-equivalent (between 44.2 and
+58.0 &micro;m for the permittivities and the resin flow we do not know) and
+c&prime; = 0.644 &micro;F/m&sup2;, which is
+<strong>1.29 times</strong> the old value (bracket 1.19 to 1.53).</p>
+<p><strong>What does not change.</strong> Every measured number: the 143 nC per pulse from the HV
+current, the charge on strip 32, the 7.6 % deficit per proton, the gain e-fold. The
+quantities that depend only on the diffusivity D = 1/(&rho;<sub>s</sub>c&prime;) also stay: the drain time of
+17.1 ms, the 4.25 mm spread in the flash window and the return current. The
+reason is that the charge spread measured on the waveforms fixes D, and not &rho;<sub>s</sub> and c&prime; separately.
+The gain of chamber A and the charge per flash do not involve c&prime; at all.</p>
+<p><strong>What changes.</strong> Every place where charge per area is turned into volts, or volts into charge per area.
+The sag for a given density is 1.29 times smaller. The flash density at strip 32 that the compression implies is
+1.29 times larger, so it moves from 2.92 to
+3.77 times the chamber average
+(3.48 to
+4.46). The waveform lobe gives
+4.14. The lobe was
+1.41 times the compression before and is
+1.10 times now. The sheet resistance that goes with the measured D falls from
+2.00 to 1.55 M&Omega;/sq. The predicted gain
+deficit after a dedicated pulse falls from 4.5 % to
+3.5 %, and the measured 3.9 &plusmn; 0.7 %
+(our weighted mean of chambers A and C) agrees with both.</p>
+</div>
+
+<h3>Why the two changes are coupled</h3>
+<p>The sheet resistance band of 1.42 to 2.56 M&Omega;/sq was not measured on a board. It was inferred from the charge
+spread seen on the waveforms, with the c&prime; of the old insulator. That spread is a diffusion. Its rate is the
+diffusivity D = 1/(&rho;<sub>s</sub>c&prime;). The waveforms therefore fix the product &rho;<sub>s</sub>c&prime;, and not
+the two factors.</p>
+<p>We keep D at its shipped value, 1.003 m&sup2;/s. Then &rho;<sub>s</sub> becomes
+1.55 M&Omega;/sq, with a band of 1.10-1.98. Every
+quantity that depends on D alone keeps its value. This is the drain time, the spread in the 9 &micro;s window and the
+image-return current.</p>
+<p>A quantity that depends on c&prime; alone changes. This is the voltage that a charge density puts on the sheet
+(&Delta;V = &sigma;/c&prime;), the stored energy, the sag of the gain and the amplification-voltage drop under the flash current.
+A quantity that depends on &rho;<sub>s</sub> alone, such as the resistance of one strip
+(1.50 G&Omega; before, 1.16 G&Omega; now), is not
+measured by us in either case.</p>
+<p>The alternative is to keep &rho;<sub>s</sub> at the frozen 2 M&Omega;/sq. Then D falls to
+0.777 m&sup2;/s and the drain time rises to
+22.1 ms (20.4
+to 26.2 ms in the bracket). We do not use this. The data do not fix
+&rho;<sub>s</sub>, and they do fix D.</p>
+
+<h3>Every number, before and after</h3>
+<p>The table lists each quantity of the accounting and of the gamma-flash study that involves the insulator. The column
+&ldquo;depends on&rdquo; says whether it follows from c&prime;, from D, from &rho;<sub>s</sub> or from the capture fraction. The
+columns are computed by <code>production_insulator.py</code> from <code>board_accounting.py --insulator &lt;case&gt;</code>. The
+shipped column reproduces the numbers above exactly. The capture fraction is the present value, 0.85, in every column.</p>
+<details><summary>Table 9 &mdash; 56 rows</summary>
+<div class="scroll"><table><thead><tr><th>quantity</th><th>depends on</th><th>shipped<br>(70.5 &micro;m)</th><th>production,<br>smallest c&prime;</th><th>production,<br>central (53.0 &micro;m)</th><th>production,<br>largest c&prime;</th></tr></thead><tbody><tr><th colspan="7" class="grp">The insulator</th></tr>
+<tr><td>effective insulator thickness d_eff (um)</td><td class="dep">c&prime;</td><td>70.5</td><td>58.0</td><td>53.0</td><td>44.2</td></tr>
+<tr><td>c&prime; (uF/m2)</td><td class="dep">c&prime;</td><td>0.4985</td><td>0.5936</td><td>0.6437</td><td>0.7608</td></tr>
+<tr><td>c&prime; relative to shipped</td><td class="dep">c&prime;</td><td>1.000</td><td>1.191</td><td>1.291</td><td>1.526</td></tr>
+<tr><td>pad share of c&prime;, (eps/d_eff)/(1/g + eps/d_eff) = S(0)/C(0) of a continuous sheet</td><td class="dep">capture</td><td>0.882</td><td>0.901</td><td>0.908</td><td>0.922</td></tr>
+<tr><th colspan="7" class="grp">Diffusion and drain (D and &rho;<sub>s</sub>)</th></tr>
+<tr><td>sheet diffusivity D = 1/(&rho;<sub>s</sub> c&prime;) (m2/s), data fix it</td><td class="dep">D</td><td>1.003</td><td>1.003</td><td>1.003</td><td>1.003</td></tr>
+<tr><td>drain time tau = L^2/(pi^2 D) (ms)</td><td class="dep">D</td><td>17.1</td><td>17.1</td><td>17.1</td><td>17.1</td></tr>
+<tr><td>spread in the 9 us flash window sqrt(2 D t) (mm)</td><td class="dep">D</td><td>4.25</td><td>4.25</td><td>4.25</td><td>4.25</td></tr>
+<tr><td>image-return current Q/tau at 700/540 V (nA)</td><td class="dep">D</td><td>31.6</td><td>31.6</td><td>31.6</td><td>31.6</td></tr>
+<tr><td>sheet resistance &rho;<sub>s</sub> = 1/(D c&prime;), central (MOhm/sq)</td><td class="dep">&rho;<sub>s</sub></td><td>2.00</td><td>1.68</td><td>1.55</td><td>1.31</td></tr>
+<tr><td>&rho;<sub>s</sub> band from the charge spread (MOhm/sq)</td><td class="dep">&rho;<sub>s</sub></td><td>1.42-2.56</td><td>1.19-2.15</td><td>1.10-1.98</td><td>0.93-1.68</td></tr>
+<tr><td>resistance of one strip &rho;<sub>s</sub> L/w, w = 550 um (GOhm)</td><td class="dep">&rho;<sub>s</sub></td><td>1.50</td><td>1.26</td><td>1.16</td><td>0.98</td></tr>
+<tr><td>ALTERNATIVE, &rho;<sub>s</sub> held at 2 MOhm/sq: D (m2/s)</td><td class="dep">&rho;<sub>s</sub></td><td>1.003</td><td>0.842</td><td>0.777</td><td>0.657</td></tr>
+<tr><td>ALTERNATIVE, &rho;<sub>s</sub> held at 2 MOhm/sq: drain time (ms)</td><td class="dep">&rho;<sub>s</sub></td><td>17.1</td><td>20.4</td><td>22.1</td><td>26.2</td></tr>
+<tr><td>&rho;<sub>s</sub> needed for the fitted recovery tau = 58 +- 17 ms, chamber A (MOhm/sq)</td><td class="dep">&rho;<sub>s</sub> (with D from the fit)</td><td>6.8</td><td>5.7</td><td>5.2</td><td>4.4</td></tr>
+<tr><td>&rho;<sub>s</sub> needed for the fitted recovery tau = 82 +- 48 ms, chamber C (MOhm/sq)</td><td class="dep">&rho;<sub>s</sub> (with D from the fit)</td><td>9.6</td><td>8.0</td><td>7.4</td><td>6.3</td></tr>
+<tr><th colspan="7" class="grp">Charge to voltage (c&prime;)</th></tr>
+<tr><td>charge density per e-fold, sig0 = c&prime; V_e (pC/cm2), V_e = 21.7 V</td><td class="dep">c&prime;</td><td>1082</td><td>1288</td><td>1397</td><td>1651</td></tr>
+<tr><td>sag from the chamber-average parasitic density, 66 pC/cm2 (V)</td><td class="dep">c&prime;</td><td>1.33</td><td>1.12</td><td>1.03</td><td>0.87</td></tr>
+<tr><td>sag at strip 32 from the waveform lobe, dedicated (V)</td><td class="dep">c&prime;</td><td>10.2</td><td>8.5</td><td>7.9</td><td>6.7</td></tr>
+<tr><td>sag at strip 32 from the compression, parasitic (V) = V_e ln(1+x)</td><td class="dep">none</td><td>3.88</td><td>3.88</td><td>3.88</td><td>3.88</td></tr>
+<tr><td>density at strip 32 from the compression, parasitic (pC/cm2)</td><td class="dep">c&prime;</td><td>194</td><td>230</td><td>250</td><td>295</td></tr>
+<tr><td>enhancement over the chamber average, from the compression</td><td class="dep">c&prime;</td><td>2.92</td><td>3.48</td><td>3.77</td><td>4.46</td></tr>
+<tr><td>enhancement over the chamber average, from the waveform lobe</td><td class="dep">capture</td><td>4.14</td><td>4.14</td><td>4.14</td><td>4.14</td></tr>
+<tr><td>compression / lobe (the two densitometers)</td><td class="dep">c&prime;</td><td>0.71</td><td>0.84</td><td>0.91</td><td>1.08</td></tr>
+<tr><td>per-proton deficit predicted from the lobe density (%)  [measured 7.6]</td><td class="dep">c&prime;</td><td>10.1</td><td>8.8</td><td>8.2</td><td>7.1</td></tr>
+<tr><td>per-proton deficit predicted from the chamber average (%)  [measured 7.6]</td><td class="dep">c&prime;</td><td>2.9</td><td>2.4</td><td>2.3</td><td>1.9</td></tr>
+<tr><td>stored energy of the sheet, parasitic average 66 pC/cm2, whole chamber (uJ)</td><td class="dep">c&prime;</td><td>0.064</td><td>0.053</td><td>0.049</td><td>0.042</td></tr>
+<tr><td>deficit measured at strip 32 (%)</td><td class="dep">none</td><td>7.6</td><td>7.6</td><td>7.6</td><td>7.6</td></tr>
+<tr><th colspan="7" class="grp">What the gamma-flash study quotes from c&prime;</th></tr>
+<tr><td>sag at the end of a 90 pC/cm2 pulse (V)</td><td class="dep">c&prime;</td><td>1.81</td><td>1.52</td><td>1.40</td><td>1.18</td></tr>
+<tr><td>gain lower for the last electrons, 1-exp(-dV/22 V) (%)</td><td class="dep">c&prime;</td><td>7.9</td><td>6.7</td><td>6.2</td><td>5.2</td></tr>
+<tr><td>dedicated-minus-parasitic gain deficit at t = 0, predicted (%)</td><td class="dep">c&prime; (D for the time)</td><td>4.5</td><td>3.8</td><td>3.5</td><td>2.9</td></tr>
+<tr><td>the same, both pulse types: gain lower after a dedicated pulse, average (%)</td><td class="dep">c&prime;</td><td>9.0</td><td>7.6</td><td>7.0</td><td>5.9</td></tr>
+<tr><td>measured minus prediction at t = 0, chamber A (4.6 +- 0.9 %), in sigma</td><td class="dep">c&prime;</td><td>+0.1</td><td>+0.9</td><td>+1.2</td><td>+1.8</td></tr>
+<tr><td>measured minus prediction at t = 0, chamber C (2.7 +- 1.2 %), in sigma</td><td class="dep">c&prime;</td><td>-1.5</td><td>-0.9</td><td>-0.7</td><td>-0.2</td></tr>
+<tr><td>A and C combined (3.92 +- 0.72 %), in sigma</td><td class="dep">c&prime;</td><td>-0.8</td><td>+0.2</td><td>+0.6</td><td>+1.3</td></tr>
+<tr><td>gain deficit at 1 ms after a dedicated pulse, chamber A (%)</td><td class="dep">none</td><td>9.2</td><td>9.2</td><td>9.2</td><td>9.2</td></tr>
+<tr><td>in-pulse sag coefficient k predicted, band 3.10 cm2 (1e-4 per pC)</td><td class="dep">c&prime;</td><td>6.92</td><td>5.81</td><td>5.36</td><td>4.53</td></tr>
+<tr><td>same with the brief's band 5.65 cm2 (1e-4 per pC)</td><td class="dep">c&prime;</td><td>3.80</td><td>3.19</td><td>2.94</td><td>2.49</td></tr>
+<tr><td>fitted k (0.55-1.46e-3) over the prediction, band 3.10 cm2</td><td class="dep">c&prime;</td><td>0.8-2.1</td><td>0.9-2.5</td><td>1.0-2.7</td><td>1.2-3.2</td></tr>
+<tr><td>fitted k + k_s (1.27e-3) over the prediction, band 3.10 cm2</td><td class="dep">c&prime;</td><td>1.83</td><td>2.18</td><td>2.36</td><td>2.79</td></tr>
+<tr><td>sheet c&prime; that the fitted k would need, band 3.10 cm2 (uF/m2)</td><td class="dep">c&prime;</td><td>0.24-0.63</td><td>0.24-0.63</td><td>0.24-0.63</td><td>0.24-0.63</td></tr>
+<tr><th colspan="7" class="grp">What the capture fraction moves (named input, not yet re-solved)</th></tr>
+<tr><td>capture fraction used (named input)</td><td class="dep">capture</td><td>0.850</td><td>0.850</td><td>0.850</td><td>0.850</td></tr>
+<tr><td>capture if it scales with the pad share (inference, not a solver result)</td><td class="dep">capture</td><td>0.850</td><td>0.868</td><td>0.876</td><td>0.889</td></tr>
+<tr><td>gain of chamber A at 540 V (10^4), measured through the capture</td><td class="dep">capture</td><td>2.50</td><td>2.45</td><td>2.43</td><td>2.39</td></tr>
+<tr><td>primary electrons per dedicated pulse in A (10^7)</td><td class="dep">capture</td><td>3.50</td><td>3.58</td><td>3.61</td><td>3.66</td></tr>
+<tr><td>charge per readout channel in A (pC)</td><td class="dep">capture</td><td>120</td><td>123</td><td>124</td><td>126</td></tr>
+<tr><td>uniform strip share at 700/540 V (pC)</td><td class="dep">capture</td><td>131</td><td>134</td><td>135</td><td>137</td></tr>
+<tr><td>strip 32 over the uniform share</td><td class="dep">capture</td><td>4.14</td><td>4.05</td><td>4.02</td><td>3.95</td></tr>
+<tr><th colspan="7" class="grp">Measured, no insulator in it</th></tr>
+<tr><td>charge of the chamber per pulse from the HV current (nC)</td><td class="dep">none</td><td>143.4</td><td>143.4</td><td>143.4</td><td>143.4</td></tr>
+<tr><td>chamber-average parasitic density (pC/cm2)</td><td class="dep">none</td><td>66.3</td><td>66.3</td><td>66.3</td><td>66.3</td></tr>
+<tr><td>gain e-fold (V)</td><td class="dep">none</td><td>21.7</td><td>21.7</td><td>21.7</td><td>21.7</td></tr></tbody></table></div>
+</details>
+
+<h3>Reading the table</h3>
+<ul>
+<li><strong>The two densitometers agree better.</strong> With the old c&prime; the compression gave
+2.92 times the average and the lobe
+4.14. With the production c&prime; the compression gives
+3.77. The lobe lies inside the production bracket
+(3.48 to
+4.46). The conclusion that the flash is about four times
+denser at strip 32 than the chamber average stays. We take the better agreement as consistent with the production stack. We do not
+take it as a proof, because the gain e-fold (20.2 to 24.1 V) moves the compression route by &plusmn;10 % by itself.</li>
+<li><strong>The predicted gain deficit after a dedicated pulse is smaller.</strong> It is
+3.5 % at the central value, against 4.5 % before. The measurement in chamber A is
+4.6 &plusmn; 0.9 % and in chamber C 2.7 &plusmn; 1.2 %. The old prediction was +0.1 &sigma;
+from A and -1.5 &sigma; from C. The new one is
++1.2 &sigma; from A and
+-0.7 &sigma; from C. Both agree. The data cannot tell the
+two insulators apart.</li>
+<li><strong>The recovery time does not move, and its problem stays.</strong> The fitted time without an offset is 58 &plusmn; 17 ms in
+chamber A. At the measured D this needs &rho;<sub>s</sub> of 5.2
+M&Omega;/sq with the production c&prime; (6.8 before). The band is
+1.10-1.98 M&Omega;/sq. The tension between the drain time of the board and the recovery time of the gain
+is therefore the same as before.</li>
+<li><strong>The in-pulse sag is under-predicted by a little more.</strong> The fitted coefficient k is
+0.8-2.1 times the prediction with the old c&prime; and 1.0-2.7 times with the
+production c&prime; (collection band 3.10 cm&sup2;). The fit asks for a sheet c&prime; of
+0.24-0.63 &micro;F/m&sup2;, which is below both. The mechanism still has the right size, within a factor 2 to 3,
+and the unresolved collection band (3.10 or 5.65 cm&sup2;) is a larger uncertainty than the insulator.</li>
+<li><strong>The gain of 2.5&times;10<sup>4</sup> and the charge per flash do not depend on c&prime;.</strong> They depend on the
+capture fraction only. If the capture follows the pad share of the capacitance (our inference), it goes from 0.85 to
+0.876. The gain of chamber A becomes 2.43&times;10<sup>4</sup>
+and the number of primary electrons per dedicated pulse 3.61&times;10<sup>7</sup>.
+Both are far inside the +35 / &minus;25 % of the gain. The new response kernels will give the real value.</li>
+</ul>
+
+<h3>The capture fraction is a named input</h3>
+<p>The fraction of the charge on the resistive layer that appears on the pads, 0.85, comes from the
+weighting-potential solver of the shipped insulator. It is the constant <code>CAPTURE</code> in <code>insulator.py</code>. The response
+kernels are being regenerated on the production insulator. The prompt sum rule S(0)/C(0) goes from
+0.882 to between 0.90 and 0.92, and the capture will move by a few per cent with it. We use the present
+value everywhere. When the new kernels are in, change the constant and run <code>production_insulator.py</code> again.</p>
+
+<h3>What this does not establish</h3>
+<ul>
+<li>That D is exactly unchanged. The charge spread was read with the prompt width of the shipped kernels. The thinner insulator
+makes the prompt image narrower, so the D inferred from the same waveforms can shift by a small amount. The regenerated kernels
+will show it.</li>
+<li>The value of &rho;<sub>s</sub>. We have no measurement of the paste on our boards. The value 1.55
+M&Omega;/sq is an inference from D and c&prime;.</li>
+<li>The size of the board-born part of the charge in the Geant4 flash simulation (30 to 50 % of the charge of particles from outside the
+beam, 16 % in the hall model). The simulation used the 1.70 mm board of the CAD. The production board is 0.53 mm. This is a separate
+dependence of the gamma-flash study. It is not a c&prime; effect, and the accounting here does not address it.</li>
+</ul>
+
 <h2>What this does not establish</h2>
 <div class="caveat">
 <ul>
@@ -947,7 +1120,7 @@ effect and rises with frequency:</p>
 RG-58C/U catalogue values (1.6 / 5.3 / 12.5 / 18.4 dB per 100 m at 1 / 10 / 50 / 100 MHz)</span>
 </div>
 
-<details><summary>Table 9 &mdash; 6 rows</summary>
+<details><summary>Table 10 &mdash; 6 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>frequency (MHz)</th><th>10 m (dB)</th><th>10 m amplitude loss</th>
 <th>20 m (dB)</th><th>20 m amplitude loss</th></tr></thead>
@@ -975,7 +1148,7 @@ copper-cored RG-58C/U, up to 0.165 &Omega;/m if the centre conductor is copper-c
 steel), <var>Z</var><sub>0</sub> = 50 &Omega;</span>
 </div>
 
-<details><summary>Table 10 &mdash; 4 rows</summary>
+<details><summary>Table 11 &mdash; 4 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>cable</th><th>charge lost</th></tr></thead>
 <tbody>
@@ -1090,7 +1263,7 @@ mandatory un-suppressed 30 &micro;s block covering the flash, then zero-suppress
 for the rest of the cycle. Two inputs exist, <code>MMA</code> and <code>MMB</code>; which
 one is live changes between runs, so each run is analysed on its own live channel.</p>
 
-<details><summary>Table 11 &mdash; 3 rows</summary>
+<details><summary>Table 12 &mdash; 3 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>run</th><th>span</th><th>beam</th><th>DREAM</th><th>gas</th>
 <th>live channel</th><th>HV during overlap</th></tr></thead>
@@ -1126,7 +1299,7 @@ damped ringing on the MMA input &mdash; a channel/cabling artefact, not detector
 is flat.</figcaption>
 </figure>
 
-<details><summary>Table 12 &mdash; 3 rows</summary>
+<details><summary>Table 13 &mdash; 3 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>run</th><th>chan</th><th>peak p50<br>(mV)</th><th>p99<br>(mV)</th>
 <th>max<br>(mV)</th><th>bunches with a<br>railed sample</th><th>charge p50<br>(pC)</th>
@@ -1170,7 +1343,7 @@ has no time structure. Note the two inputs run different zero-suppression thresh
 compare shapes rather than absolute levels.</figcaption>
 </figure>
 
-<details><summary>Table 13 &mdash; 9 rows</summary>
+<details><summary>Table 14 &mdash; 9 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>time after pulse (ms)</th><th>224302 (beam, 4 mV)</th>
 <th>224325 (beam off, 0.01 mV)</th><th>224327 (beam, 0.01 mV)</th></tr></thead>
@@ -1217,7 +1390,7 @@ not an ADC limit.</figcaption>
 </figure>
 
 <h4>224302 &mdash; drift 800 V fixed</h4>
-<details><summary>Table 14 &mdash; 14 rows</summary>
+<details><summary>Table 15 &mdash; 14 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>pulse</th><th>drift (V)</th><th>amplification (V)</th><th>n</th>
 <th>charge (pC)</th><th>peak (mV)</th></tr></thead>
@@ -1266,7 +1439,7 @@ not an ADC limit.</figcaption>
 </details>
 
 <h4>224327 &mdash; drift 600 and 800 V</h4>
-<details><summary>Table 15 &mdash; 10 rows</summary>
+<details><summary>Table 16 &mdash; 10 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>pulse</th><th>drift (V)</th><th>amplification (V)</th><th>n</th>
 <th>charge (pC)</th><th>peak (mV)</th></tr></thead>
@@ -1314,7 +1487,7 @@ grows over a factor of 20 &mdash; the response compresses, and at the top of the
 ladder the flash charge no longer depends on beam intensity at all.</figcaption>
 </figure>
 
-<details><summary>Table 16 &mdash; 12 rows</summary>
+<details><summary>Table 17 &mdash; 12 rows</summary>
 <div class="scroll"><table>
 <thead><tr><th>run</th><th>parasitic charge (pC)</th><th>dedicated / parasitic</th></tr></thead>
 <tbody><tr><th>224302</th><td>388</td><td>1.25</td></tr>

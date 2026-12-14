@@ -585,6 +585,84 @@ def build(out: Path):
         'chamber A to 0.93 ± 0.04 in run_71 (on/off pairs 15 minutes apart). Chambers B and D, which had no circuit, '
         'read 1.00.')
 
+    # ------------------------------------------------------------------ production insulator
+    # Numbers from ntof_processing/mm_flash/production_insulator.py (results_production_insulator.json).
+    pf = HERE.parent / 'ntof_processing/mm_flash/results_production_insulator.json'
+    if pf.exists():
+        PI = json.load(open(pf))
+        pr = {r['name'][:40]: r['text'] for r in PI['rows']}
+
+        def pv(prefix, case):
+            for r in PI['rows']:
+                if r['name'].startswith(prefix):
+                    return r['text'][case]
+            raise KeyError(prefix)
+
+        ins = PI['insulator']
+        d.h2('production', 'Production insulator (2026-12-14)')
+        d.p('<b>What changed.</b> The sections above use an insulator of 50 µm Kapton and 18.8 µm glue under the resistive '
+            f'strips. This is {ins["shipped"]["d_eff_um"]:.1f} µm of Kapton-equivalent insulator and a capacitance per area of '
+            f'the sheet c′ = {ins["shipped"]["cprime_uF_m2"]:.4f} µF/m². The production board has 25 µm of polyimide and 28 µm of '
+            f'prepreg. This is {ins["prod_central"]["d_eff_um"]:.1f} µm (bracket {ins["prod_c_high"]["d_eff_um"]:.1f} to '
+            f'{ins["prod_c_low"]["d_eff_um"]:.1f} µm) and c′ = {ins["prod_central"]["cprime_uF_m2"]:.3f} µF/m², which is '
+            f'{ins["prod_central"]["ratio"]:.2f} times larger (bracket {ins["prod_c_low"]["ratio"]:.2f} to '
+            f'{ins["prod_c_high"]["ratio"]:.2f}). The table gives every number of this report that depends on it. The full list is in '
+            '<code>ntof_processing/mm_flash/report.html</code> and <code>production_insulator_table.md</code>.',
+            '<b>The coupling.</b> The sheet resistance was inferred from the charge spread on the waveforms, with the old c′. The '
+            'spread fixes the diffusivity D = 1/(ρ<sub>s</sub> c′). It does not fix ρ<sub>s</sub> and c′ separately. We keep D. Then '
+            f'ρ<sub>s</sub> falls from {pv("sheet resistance rho_s", "shipped")} to {pv("sheet resistance rho_s", "prod_central")} MΩ/sq, '
+            'and every quantity that depends on D alone keeps its value.')
+        hd = ['quantity', 'depends on', 'shipped', 'production, central', 'production, bracket (smallest to largest c′)']
+        sel = [
+            ('drain time of the sheet (ms)', 'drain time tau', 'D'),
+            ('spread of the charge in the 9 µs window (mm)', 'spread in the 9 us', 'D'),
+            ('sag at the end of a 90 pC/cm² pulse (V)', 'sag at the end of a 90', 'c′'),
+            ('gain lower for the last electrons (%)', 'gain lower for the last', 'c′'),
+            ('predicted gain deficit after a dedicated pulse minus after a parasitic one, t = 0 (%)',
+             'dedicated-minus-parasitic', 'c′'),
+            ('predicted in-pulse sag coefficient k (10⁻⁴ per pC, band 3.10 cm²)', 'in-pulse sag coefficient k predicted', 'c′'),
+            ('density at strip 32 over the chamber average, from the compression', 'enhancement over the chamber average, from the compression', 'c′'),
+            ('sheet resistance ρ<sub>s</sub> that goes with the measured D (MΩ/sq)', 'sheet resistance rho_s', 'ρ<sub>s</sub>'),
+            ('gain of chamber A at 540 V (10⁴), if the capture follows the pad share', 'gain of chamber A', 'capture'),
+            ('primary electrons per dedicated pulse in A (10⁷), the same', 'primary electrons per dedicated', 'capture'),
+            ('charge per readout channel in A (pC), the same', 'charge per readout channel', 'capture'),
+            ('measured: gain deficit at t = 0, chamber A 4.6 ± 0.9 %, C 2.7 ± 1.2 %', None, 'none'),
+        ]
+        rws = []
+        for lab, pre, dep in sel:
+            if pre is None:
+                rws.append([lab, dep, 'unchanged', 'unchanged', 'unchanged'])
+                continue
+            br = f'{pv(pre, "prod_c_low")} to {pv(pre, "prod_c_high")}'
+            rws.append([lab, dep, pv(pre, 'shipped'), pv(pre, 'prod_central'), br])
+        d.table(hd, rws)
+        d.p('<b>Which conclusions change.</b> None of the headline results changes. The charge comes from fast-neutron '
+            'secondaries and photons deposit less than 2 %. This follows from the deposition, the timing and the lead test, and '
+            'none of them involves the insulator. The gas gain of chamber A, 2.5 × 10⁴ at 540 V, and the 3.5 × 10⁷ primary '
+            'electrons per dedicated pulse come from the charge on the pads, the Heed ionisation and the capture fraction. They do '
+            'not involve c′. If the capture fraction follows the pad share of the new capacitance, both change by 3 % and stay far '
+            'inside the +35 / −25 % of the gain. The charge per flash is measured and does not change.',
+            '<b>What changes.</b> The sag is smaller for the same charge. The drop of the amplification voltage '
+            f'at the end of a 90 pC/cm² pulse is {pv("sag at the end of a 90", "prod_central")} V, and the gain of the last electrons is '
+            f'lower by {pv("gain lower for the last", "prod_central")} % (before {pv("sag at the end of a 90", "shipped")} V and '
+            f'{pv("gain lower for the last", "shipped")} %). The predicted gain deficit after a dedicated pulse falls from 4.5 % to '
+            f'{pv("dedicated-minus-parasitic", "prod_central")} %. The measurement, 4.6 ± 0.9 % in A and 2.7 ± 1.2 % in C, agrees with both. '
+            'The measured amplitude is what we use to extrapolate to 1 ms (9 % in A, 5 % in C), so that extrapolation does not change.',
+            '<b>The recovery time does not change, and neither does its problem.</b> The drain time of the sheet depends on D, '
+            'which the data fix. It stays at 17 ms. The fitted recovery of 58 ± 17 ms (A) would need ρ<sub>s</sub> of '
+            f'{pv("rho_s needed for the fitted recovery tau = 58", "prod_central")} MΩ/sq with the new c′ '
+            f'({pv("rho_s needed for the fitted recovery tau = 58", "shipped")} before), against a band of '
+            f'{pv("rho_s band", "prod_central")}. If instead ρ<sub>s</sub> were held at 2 MΩ/sq, the drain time would be '
+            f'{pv("ALTERNATIVE, rho_s held at 2 MOhm/sq: drain", "prod_central")} ms. We do not do this, since the data fix D and not ρ<sub>s</sub>.',
+            '<b>The sag inside the pulse is under-predicted a little more.</b> The fitted coefficient is '
+            f'{pv("fitted k (0.55", "shipped")} times the prediction with the old c′ and {pv("fitted k (0.55", "prod_central")} times with '
+            'the new one. The unresolved collection band (3.10 or 5.65 cm²) matters more than the insulator.',
+            '<b>What the new kernels will change.</b> The capture fraction of 0.85 is the value of the shipped kernels. It is a named '
+            'input (<code>insulator.CAPTURE</code>). With the production kernels the prompt sum rule S(0)/C(0) goes from 0.882 to '
+            'between 0.90 and 0.92, so the capture will rise by a few per cent. The Geant4 flash simulation also used the 1.70 mm '
+            'board of the CAD, and 16 to 50 % of its charge comes from tracks born in the board. The production board is 0.53 mm. This is '
+            'a separate question from c′ and it is not answered here.')
+
     # ------------------------------------------------------------------ open
     d.h2('open', 'What the result does not establish')
     d.add('<div class="verdict open">')

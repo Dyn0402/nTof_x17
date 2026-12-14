@@ -78,3 +78,22 @@ Checks:
 - The nature of the low-charge population below 8 ms.
 - Why through-going muons under beam have 20–25 % less charge at 40–76 ms than in beam-off runs, for both pulse
   types. This level shift does not behave like the sag, and its cause was not found.
+
+## Production insulator (2026-12-14)
+
+The prediction above used c′ = 0.50 µF/m² (50 pF/cm²), which comes from the shipped insulator (70.5 µm of Kapton-equivalent).
+The production insulator (53.0 µm, bracket 44 to 58 µm) gives c′ = 0.644 µF/m², which is 1.29 times larger (1.19 to 1.53).
+The voltage that a charge density puts on the sheet is σ/c′, so the predicted deficit is smaller by the same factor.
+
+| | shipped | production, central | bracket |
+|---|---|---|---|
+| prediction, dedicated minus parasitic, t = 0 | 4.5 % | 3.5 % | 2.9 to 3.8 % |
+| gain lower after a dedicated pulse, average | about 9 % | 7.0 % | 5.9 to 7.6 % |
+| measured minus prediction, A (4.6 ± 0.9 %) | +0.1 σ | +1.2 σ | +0.9 to +1.8 σ |
+| measured minus prediction, C (2.7 ± 1.2 %) | −1.5 σ | −0.7 σ | −0.9 to −0.2 σ |
+
+The conclusion "the size agrees with the prediction" stays. The data cannot tell the two insulators apart. The drain time
+of 17 ms depends on D = 1/(ρ_s c′), which the charge spread on the waveforms fixes, so it does not change. The fitted
+recovery of 58 ± 17 ms would need ρ_s = 5.2 MΩ/sq with the production c′ (6.8 before), against a band of 1.10 to 1.98. The
+deficit at 1 ms (9 % in A, 5 % in C) is the measured amplitude doubled, so it does not involve c′. The numbers come from
+`ntof_processing/mm_flash/production_insulator.py`.

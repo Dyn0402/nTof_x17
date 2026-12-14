@@ -162,3 +162,13 @@ measured.
 - D is only indicative.
 - The gain is an average over the illuminated area and the 75 minutes of data. The cosmic spectrum is broader than
   Heed's, which suggests a 20-30 % rms spread of gain across the chamber. We did not map that spread.
+
+## Production insulator (2026-12-14)
+
+The gas gain does not involve the sheet capacitance c′ or the drain time. It involves the pad capture fraction (0.85, the
+shipped kernels). The production insulator is thinner, so the pad share of the capacitance rises from 0.882 to about 0.908
+(0.90 to 0.92 for the sum rule S(0)/C(0) of the new kernels). If the capture follows it (our inference, the solver has not
+been run), the capture is about 0.876 and G_A(540 V) is 2.43 × 10⁴ instead of 2.5 × 10⁴, and the number of primary electrons
+per dedicated pulse is 3.6 × 10⁷ instead of 3.5 × 10⁷. Both are inside the +35 / −25 % of the budget. The capture is the
+constant `CAPTURE` of `ntof_processing/mm_flash/insulator.py`, and the budget line "imaging fraction 0.85" should be
+updated when the new kernels are in. The numbers in this file are unchanged until then.

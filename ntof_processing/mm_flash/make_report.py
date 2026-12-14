@@ -199,6 +199,8 @@ h4 { font-size:.95rem; margin:1.2rem 0 .3rem; color:var(--fg); font-weight:640; 
 .verdict { background:var(--panel); border-left:4px solid var(--accent);
   padding:1rem 1.15rem; border-radius:0 6px 6px 0; margin:1.4rem 0; }
 .verdict p { margin:.4rem 0; }
+.grp { text-align:left; background:var(--panel); font-weight:640; }
+td.dep { color:var(--muted); font-size:.85em; }
 .kpis { display:flex; flex-wrap:wrap; gap:.8rem; margin:1.4rem 0; }
 .kpi { flex:1 1 10rem; background:var(--panel); border:1px solid var(--line);
   border-radius:7px; padding:.75rem .9rem; }
@@ -1429,6 +1431,181 @@ def reorder(body):
             + tail)
 
 
+
+# ---------------------------------------------------------------------------------------------------
+# Production insulator (2026-12-14). Generated from results_production_insulator.json, which is made by
+# production_insulator.py from results_board_<case>.json (board_accounting.py --insulator <case>).
+# The sections above are the 2026-08 result at the shipped insulator and are not touched.
+# ---------------------------------------------------------------------------------------------------
+def production_section():
+    f = HERE / 'results_production_insulator.json'
+    if not f.exists():
+        return '', ''
+    P = json.load(open(f))
+    order = P['cases']
+    rows = P['rows']
+    cs = ['shipped', 'prod_c_low', 'prod_central', 'prod_c_high']
+    heads = ['shipped<br>(70.5 &micro;m)', 'production,<br>smallest c&prime;', 'production,<br>central (53.0 &micro;m)',
+             'production,<br>largest c&prime;']
+
+    def row(prefix):
+        for r in rows:
+            if r['name'].startswith(prefix):
+                return r
+        raise KeyError(prefix)
+
+    def t(prefix, case):
+        return row(prefix)['text'][case]
+
+    ins = P['insulator']
+    ratio = ins['prod_central']['ratio']
+    depname = {"c'": "c&prime;", 'D': 'D', 'rho_s': '&rho;<sub>s</sub>', 'capture': 'capture', 'none': 'none'}
+    body = []
+    last = None
+    titles = {'stack': 'The insulator', 'diffusion': 'Diffusion and drain (D and &rho;<sub>s</sub>)',
+              "c'": 'Charge to voltage (c&prime;)', 'gamma-flash': 'What the gamma-flash study quotes from c&prime;',
+              'capture': 'What the capture fraction moves (named input, not yet re-solved)',
+              'none': 'Measured, no insulator in it'}
+    for r in rows:
+        if r['group'] != last:
+            body.append(f'<tr><th colspan="7" class="grp">{titles[r["group"]]}</th></tr>')
+            last = r['group']
+        dep = r['dep'].replace("c'", 'c&prime;').replace('rho_s', '&rho;<sub>s</sub>')
+        body.append('<tr><td>' + r['name'].replace("c'", 'c&prime;').replace('rho_s', '&rho;<sub>s</sub>')
+                    + '</td><td class="dep">' + dep + '</td>'
+                    + ''.join(f'<td>{r["text"][c]}</td>' for c in cs) + '</tr>')
+    table = ('<div class="scroll"><table><thead><tr><th>quantity</th><th>depends on</th>'
+             + ''.join(f'<th>{h}</th>' for h in heads) + '</tr></thead><tbody>' + '\n'.join(body)
+             + '</tbody></table></div>')
+    wp = {c: json.load(open(HERE / ('results_board.json' if c == 'shipped' else f'results_board_{c}.json')))
+          ['working_point'] for c in cs}
+    comb = P['combined_recovery']
+    sec = f"""
+<h2 id="production-insulator">Production insulator (2026-12-14)</h2>
+
+<div class="verdict">
+<p><strong>The accounting above was done for an insulator that the boards do not have.</strong> It used 50 &micro;m of
+Kapton and 18.8 &micro;m of glue under the resistive strips, which is 70.5 &micro;m of Kapton-equivalent insulator and a
+sheet capacitance c&prime; = {ins['shipped']['cprime_uF_m2']:.4f} &micro;F/m&sup2;. Bertrand Mehl's production stack-up
+(2026-12-14) has 25 &micro;m of polyimide and 28 &micro;m of prepreg there. That is
+{ins['prod_central']['d_eff_um']:.1f} &micro;m Kapton-equivalent (between {ins['prod_c_high']['d_eff_um']:.1f} and
+{ins['prod_c_low']['d_eff_um']:.1f} &micro;m for the permittivities and the resin flow we do not know) and
+c&prime; = {ins['prod_central']['cprime_uF_m2']:.3f} &micro;F/m&sup2;, which is
+<strong>{ratio:.2f} times</strong> the old value (bracket {ins['prod_c_low']['ratio']:.2f} to {ins['prod_c_high']['ratio']:.2f}).</p>
+<p><strong>What does not change.</strong> Every measured number: the {wp['shipped']['q_imon_nC']:.0f} nC per pulse from the HV
+current, the charge on strip 32, the {100*wp['shipped']['deficit']['measured']:.1f} % deficit per proton, the gain e-fold. The
+quantities that depend only on the diffusivity D = 1/(&rho;<sub>s</sub>c&prime;) also stay: the drain time of
+{t('drain time', 'shipped')} ms, the {t('spread in the 9', 'shipped')} mm spread in the flash window and the return current. The
+reason is that the charge spread measured on the waveforms fixes D, and not &rho;<sub>s</sub> and c&prime; separately.
+The gain of chamber A and the charge per flash do not involve c&prime; at all.</p>
+<p><strong>What changes.</strong> Every place where charge per area is turned into volts, or volts into charge per area.
+The sag for a given density is {ratio:.2f} times smaller. The flash density at strip 32 that the compression implies is
+{ratio:.2f} times larger, so it moves from {t('enhancement over the chamber average, from the compression', 'shipped')} to
+{t('enhancement over the chamber average, from the compression', 'prod_central')} times the chamber average
+({t('enhancement over the chamber average, from the compression', 'prod_c_low')} to
+{t('enhancement over the chamber average, from the compression', 'prod_c_high')}). The waveform lobe gives
+{t('enhancement over the chamber average, from the waveform lobe', 'shipped')}. The lobe was
+{1/float(t('compression / lobe', 'shipped')):.2f} times the compression before and is
+{1/float(t('compression / lobe', 'prod_central')):.2f} times now. The sheet resistance that goes with the measured D falls from
+{t('sheet resistance rho_s = 1/(D', 'shipped')} to {t('sheet resistance rho_s = 1/(D', 'prod_central')} M&Omega;/sq. The predicted gain
+deficit after a dedicated pulse falls from {t('dedicated-minus-parasitic', 'shipped')} % to
+{t('dedicated-minus-parasitic', 'prod_central')} %, and the measured {comb['mean_pct']:.1f} &plusmn; {comb['err_pct']:.1f} %
+(our weighted mean of chambers A and C) agrees with both.</p>
+</div>
+
+<h3>Why the two changes are coupled</h3>
+<p>The sheet resistance band of 1.42 to 2.56 M&Omega;/sq was not measured on a board. It was inferred from the charge
+spread seen on the waveforms, with the c&prime; of the old insulator. That spread is a diffusion. Its rate is the
+diffusivity D = 1/(&rho;<sub>s</sub>c&prime;). The waveforms therefore fix the product &rho;<sub>s</sub>c&prime;, and not
+the two factors.</p>
+<p>We keep D at its shipped value, {t('sheet diffusivity', 'shipped')} m&sup2;/s. Then &rho;<sub>s</sub> becomes
+{t('sheet resistance rho_s = 1/(D', 'prod_central')} M&Omega;/sq, with a band of {t('rho_s band', 'prod_central')}. Every
+quantity that depends on D alone keeps its value. This is the drain time, the spread in the 9 &micro;s window and the
+image-return current.</p>
+<p>A quantity that depends on c&prime; alone changes. This is the voltage that a charge density puts on the sheet
+(&Delta;V = &sigma;/c&prime;), the stored energy, the sag of the gain and the amplification-voltage drop under the flash current.
+A quantity that depends on &rho;<sub>s</sub> alone, such as the resistance of one strip
+({t('resistance of one strip', 'shipped')} G&Omega; before, {t('resistance of one strip', 'prod_central')} G&Omega; now), is not
+measured by us in either case.</p>
+<p>The alternative is to keep &rho;<sub>s</sub> at the frozen 2 M&Omega;/sq. Then D falls to
+{t('ALTERNATIVE, rho_s held at 2 MOhm/sq: D', 'prod_central')} m&sup2;/s and the drain time rises to
+{t('ALTERNATIVE, rho_s held at 2 MOhm/sq: drain', 'prod_central')} ms ({t('ALTERNATIVE, rho_s held at 2 MOhm/sq: drain', 'prod_c_low')}
+to {t('ALTERNATIVE, rho_s held at 2 MOhm/sq: drain', 'prod_c_high')} ms in the bracket). We do not use this. The data do not fix
+&rho;<sub>s</sub>, and they do fix D.</p>
+
+<h3>Every number, before and after</h3>
+<p>The table lists each quantity of the accounting and of the gamma-flash study that involves the insulator. The column
+&ldquo;depends on&rdquo; says whether it follows from c&prime;, from D, from &rho;<sub>s</sub> or from the capture fraction. The
+columns are computed by <code>production_insulator.py</code> from <code>board_accounting.py --insulator &lt;case&gt;</code>. The
+shipped column reproduces the numbers above exactly. The capture fraction is the present value, {P['inputs']['CAPTURE']}, in every column.</p>
+{table}
+
+<h3>Reading the table</h3>
+<ul>
+<li><strong>The two densitometers agree better.</strong> With the old c&prime; the compression gave
+{t('enhancement over the chamber average, from the compression', 'shipped')} times the average and the lobe
+{t('enhancement over the chamber average, from the waveform lobe', 'shipped')}. With the production c&prime; the compression gives
+{t('enhancement over the chamber average, from the compression', 'prod_central')}. The lobe lies inside the production bracket
+({t('enhancement over the chamber average, from the compression', 'prod_c_low')} to
+{t('enhancement over the chamber average, from the compression', 'prod_c_high')}). The conclusion that the flash is about four times
+denser at strip 32 than the chamber average stays. We take the better agreement as consistent with the production stack. We do not
+take it as a proof, because the gain e-fold (20.2 to 24.1 V) moves the compression route by &plusmn;10 % by itself.</li>
+<li><strong>The predicted gain deficit after a dedicated pulse is smaller.</strong> It is
+{t('dedicated-minus-parasitic', 'prod_central')} % at the central value, against 4.5 % before. The measurement in chamber A is
+4.6 &plusmn; 0.9 % and in chamber C 2.7 &plusmn; 1.2 %. The old prediction was {t('measured minus prediction at t = 0, chamber A', 'shipped')} &sigma;
+from A and {t('measured minus prediction at t = 0, chamber C', 'shipped')} &sigma; from C. The new one is
+{t('measured minus prediction at t = 0, chamber A', 'prod_central')} &sigma; from A and
+{t('measured minus prediction at t = 0, chamber C', 'prod_central')} &sigma; from C. Both agree. The data cannot tell the
+two insulators apart.</li>
+<li><strong>The recovery time does not move, and its problem stays.</strong> The fitted time without an offset is 58 &plusmn; 17 ms in
+chamber A. At the measured D this needs &rho;<sub>s</sub> of {t('rho_s needed for the fitted recovery tau = 58', 'prod_central')}
+M&Omega;/sq with the production c&prime; ({t('rho_s needed for the fitted recovery tau = 58', 'shipped')} before). The band is
+{t('rho_s band', 'prod_central')} M&Omega;/sq. The tension between the drain time of the board and the recovery time of the gain
+is therefore the same as before.</li>
+<li><strong>The in-pulse sag is under-predicted by a little more.</strong> The fitted coefficient k is
+{t('fitted k (0.55', 'shipped')} times the prediction with the old c&prime; and {t('fitted k (0.55', 'prod_central')} times with the
+production c&prime; (collection band 3.10 cm&sup2;). The fit asks for a sheet c&prime; of
+{t('sheet c', 'shipped')} &micro;F/m&sup2;, which is below both. The mechanism still has the right size, within a factor 2 to 3,
+and the unresolved collection band (3.10 or 5.65 cm&sup2;) is a larger uncertainty than the insulator.</li>
+<li><strong>The gain of 2.5&times;10<sup>4</sup> and the charge per flash do not depend on c&prime;.</strong> They depend on the
+capture fraction only. If the capture follows the pad share of the capacitance (our inference), it goes from 0.85 to
+{t('capture if it scales', 'prod_central')}. The gain of chamber A becomes {t('gain of chamber A', 'prod_central')}&times;10<sup>4</sup>
+and the number of primary electrons per dedicated pulse {t('primary electrons per dedicated pulse', 'prod_central')}&times;10<sup>7</sup>.
+Both are far inside the +35 / &minus;25 % of the gain. The new response kernels will give the real value.</li>
+</ul>
+
+<h3>The capture fraction is a named input</h3>
+<p>The fraction of the charge on the resistive layer that appears on the pads, {P['inputs']['CAPTURE']}, comes from the
+weighting-potential solver of the shipped insulator. It is the constant <code>CAPTURE</code> in <code>insulator.py</code>. The response
+kernels are being regenerated on the production insulator. The prompt sum rule S(0)/C(0) goes from
+{t('pad share of c', 'shipped')} to between 0.90 and 0.92, and the capture will move by a few per cent with it. We use the present
+value everywhere. When the new kernels are in, change the constant and run <code>production_insulator.py</code> again.</p>
+
+<h3>What this does not establish</h3>
+<ul>
+<li>That D is exactly unchanged. The charge spread was read with the prompt width of the shipped kernels. The thinner insulator
+makes the prompt image narrower, so the D inferred from the same waveforms can shift by a small amount. The regenerated kernels
+will show it.</li>
+<li>The value of &rho;<sub>s</sub>. We have no measurement of the paste on our boards. The value {t('sheet resistance rho_s = 1/(D', 'prod_central')}
+M&Omega;/sq is an inference from D and c&prime;.</li>
+<li>The size of the board-born part of the charge in the Geant4 flash simulation (30 to 50 % of the charge of particles from outside the
+beam, 16 % in the hall model). The simulation used the 1.70 mm board of the CAD. The production board is 0.53 mm. This is a separate
+dependence of the gamma-flash study. It is not a c&prime; effect, and the accounting here does not address it.</li>
+</ul>
+"""
+    notice = ('<div class="verdict"><p><strong>2026-12-14.</strong> This page was written for the shipped insulator '
+              '(70.5 &micro;m, c&prime; = 0.4985 &micro;F/m&sup2;). The production board has 53.0 &micro;m '
+              '(44 to 58 &micro;m) and c&prime; larger by a factor 1.29 (1.19 to 1.53). The section '
+              '<a href="#production-insulator">Production insulator (2026-12-14)</a> gives each number before and after. '
+              'The page as it was is kept in <code>report_pre_2026-12-14.html</code>.</p></div>\n')
+    return sec, notice
+
+
+_PROD, _NOTICE = production_section()
+if _PROD:
+    BODY = BODY.replace('<h2>Decoding integrity</h2>', _PROD + '\n<h2>Decoding integrity</h2>', 1)
+    BODY = BODY.replace('<div class="verdict">', _NOTICE + '<div class="verdict">', 1)
+
 BODY = collapse_tables(reorder(BODY))
 
 # In-repo copy: relative figure links, so the DAQ analysis page can serve it.
@@ -1449,11 +1626,21 @@ tags: X17, nTOF, micromegas, gamma flash, DAQ
 """
 
 
+_MISSING = []
+
+
 def _inline(m):
-    data = base64.b64encode((HERE / m.group(1)).read_bytes()).decode()
+    f = HERE / m.group(1)
+    if not f.exists():          # the figures are git-ignored; they are made by the analysis scripts
+        _MISSING.append(m.group(1))
+        return m.group(0)
+    data = base64.b64encode(f.read_bytes()).decode()
     return f'src="data:image/png;base64,{data}"'
 
 
 standalone = META + document(_re.sub(r'src="(figures/[^"]+)"', _inline, BODY))
-(HERE / 'report_standalone.html').write_text(standalone)
-print('wrote', HERE / 'report_standalone.html', len(standalone) // 1024, 'KiB')
+if _MISSING:
+    print('NOT writing report_standalone.html: figures missing (', len(_MISSING), '):', sorted(set(_MISSING))[:4], '...')
+else:
+    (HERE / 'report_standalone.html').write_text(standalone)
+    print('wrote', HERE / 'report_standalone.html', len(standalone) // 1024, 'KiB')

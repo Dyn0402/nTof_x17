@@ -1,0 +1,1049 @@
+{
+ "cases": [
+  "shipped",
+  "prod_c_low",
+  "prod_central",
+  "prod_c_high"
+ ],
+ "insulator": {
+  "shipped": {
+   "d_eff_um": 70.51949786324786,
+   "cprime_uF_m2": 0.49849999999999994,
+   "ratio": 1.0,
+   "pad_share": 0.8815832258787913
+  },
+  "prod_c_low": {
+   "d_eff_um": 57.96875,
+   "cprime_uF_m2": 0.5936203904682266,
+   "ratio": 1.190813220598248,
+   "pad_share": 0.900562851782364
+  },
+  "prod_central": {
+   "d_eff_um": 53.0,
+   "cprime_uF_m2": 0.6437384346916227,
+   "ratio": 1.2913509221496946,
+   "pad_share": 0.9083044982698961
+  },
+  "prod_c_high": {
+   "d_eff_um": 44.158621405584974,
+   "cprime_uF_m2": 0.7608083719995866,
+   "ratio": 1.5261953299891406,
+   "pad_share": 0.9224142097741899
+  }
+ },
+ "mx17_geant_check": {
+  "cprime_shipped": {
+   "mx17_geant": 4.984759903320822e-07,
+   "here": 4.985e-07
+  },
+  "d_eff_shipped_um": {
+   "mx17_geant": 70.51949786324785,
+   "here": 70.51949786324786
+  },
+  "prod_central_d_eff_um": {
+   "mx17_geant": 53.0,
+   "here": 53.0
+  },
+  "prod_central_cprime": {
+   "mx17_geant": 6.437384346916227e-07,
+   "here": 6.437384346916227e-07
+  },
+  "prod_c_low": {
+   "mx17_geant": 5.936203904682266e-07,
+   "here": 5.936203904682266e-07
+  },
+  "prod_c_high": {
+   "mx17_geant": 7.608083719995866e-07,
+   "here": 7.608083719995866e-07
+  }
+ },
+ "rows": [
+  {
+   "group": "stack",
+   "name": "effective insulator thickness d_eff (um)",
+   "where": "board_accounting SOURCES",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 70.51949786324786,
+    "prod_c_low": 57.96875,
+    "prod_central": 53.0,
+    "prod_c_high": 44.158621405584974
+   },
+   "text": {
+    "shipped": "70.5",
+    "prod_c_low": "58.0",
+    "prod_central": "53.0",
+    "prod_c_high": "44.2"
+   }
+  },
+  {
+   "group": "stack",
+   "name": "c' (uF/m2)",
+   "where": "accounting, report, gain_recovery, strip_waveform",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 0.49849999999999994,
+    "prod_c_low": 0.5936203904682266,
+    "prod_central": 0.6437384346916227,
+    "prod_c_high": 0.7608083719995866
+   },
+   "text": {
+    "shipped": "0.4985",
+    "prod_c_low": "0.5936",
+    "prod_central": "0.6437",
+    "prod_c_high": "0.7608"
+   }
+  },
+  {
+   "group": "stack",
+   "name": "c' relative to shipped",
+   "where": "",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 1.0,
+    "prod_c_low": 1.190813220598248,
+    "prod_central": 1.2913509221496946,
+    "prod_c_high": 1.5261953299891406
+   },
+   "text": {
+    "shipped": "1.000",
+    "prod_c_low": "1.191",
+    "prod_central": "1.291",
+    "prod_c_high": "1.526"
+   }
+  },
+  {
+   "group": "stack",
+   "name": "pad share of c', (eps/d_eff)/(1/g + eps/d_eff) = S(0)/C(0) of a continuous sheet",
+   "where": "kernels",
+   "dep": "capture",
+   "note": "shipped 0.882 is the sum-rule value quoted for the kernels; the new kernels give 0.90 to 0.92",
+   "values": {
+    "shipped": 0.8815832258787913,
+    "prod_c_low": 0.900562851782364,
+    "prod_central": 0.9083044982698961,
+    "prod_c_high": 0.9224142097741899
+   },
+   "text": {
+    "shipped": "0.882",
+    "prod_c_low": "0.901",
+    "prod_central": "0.908",
+    "prod_c_high": "0.922"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "sheet diffusivity D = 1/(rho_s c') (m2/s), data fix it",
+   "where": "board_accounting",
+   "dep": "D",
+   "note": "",
+   "values": {
+    "shipped": 1.003009027081244,
+    "prod_c_low": 1.003009027081244,
+    "prod_central": 1.003009027081244,
+    "prod_c_high": 1.003009027081244
+   },
+   "text": {
+    "shipped": "1.003",
+    "prod_c_low": "1.003",
+    "prod_central": "1.003",
+    "prod_c_high": "1.003"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "drain time tau = L^2/(pi^2 D) (ms)",
+   "where": "report, gain_recovery, make_report section 7",
+   "dep": "D",
+   "note": "",
+   "values": {
+    "shipped": 17.147067007196423,
+    "prod_c_low": 17.147067007196423,
+    "prod_central": 17.147067007196423,
+    "prod_c_high": 17.147067007196423
+   },
+   "text": {
+    "shipped": "17.1",
+    "prod_c_low": "17.1",
+    "prod_central": "17.1",
+    "prod_c_high": "17.1"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "spread in the 9 us flash window sqrt(2 D t) (mm)",
+   "where": "board_accounting",
+   "dep": "D",
+   "note": "",
+   "values": {
+    "shipped": 4.249019002953787,
+    "prod_c_low": 4.249019002953787,
+    "prod_central": 4.249019002953787,
+    "prod_c_high": 4.249019002953787
+   },
+   "text": {
+    "shipped": "4.25",
+    "prod_c_low": "4.25",
+    "prod_central": "4.25",
+    "prod_c_high": "4.25"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "image-return current Q/tau at 700/540 V (nA)",
+   "where": "report, board_stack caption",
+   "dep": "D",
+   "note": "",
+   "values": {
+    "shipped": 31.639245099334524,
+    "prod_c_low": 31.639245099334524,
+    "prod_central": 31.639245099334524,
+    "prod_c_high": 31.639245099334524
+   },
+   "text": {
+    "shipped": "31.6",
+    "prod_c_low": "31.6",
+    "prod_central": "31.6",
+    "prod_c_high": "31.6"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "sheet resistance rho_s = 1/(D c'), central (MOhm/sq)",
+   "where": "report (\"frozen 2 MOhm/sq\")",
+   "dep": "rho_s",
+   "note": "",
+   "values": {
+    "shipped": 1.9999999999999998,
+    "prod_c_low": 1.6795245177033118,
+    "prod_central": 1.5487656884703553,
+    "prod_c_high": 1.3104482504308477
+   },
+   "text": {
+    "shipped": "2.00",
+    "prod_c_low": "1.68",
+    "prod_central": "1.55",
+    "prod_c_high": "1.31"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "rho_s band from the charge spread (MOhm/sq)",
+   "where": "RESPONSE_SIM_PLAN T14",
+   "dep": "rho_s",
+   "note": "",
+   "values": {
+    "shipped": "1.42-2.56",
+    "prod_c_low": "1.19-2.15",
+    "prod_central": "1.10-1.98",
+    "prod_c_high": "0.93-1.68"
+   },
+   "text": {
+    "shipped": "1.42-2.56",
+    "prod_c_low": "1.19-2.15",
+    "prod_central": "1.10-1.98",
+    "prod_c_high": "0.93-1.68"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "resistance of one strip rho_s L/w, w = 550 um (GOhm)",
+   "where": "",
+   "dep": "rho_s",
+   "note": "",
+   "values": {
+    "shipped": 1.4981818181818178,
+    "prod_c_low": 1.2581165478068443,
+    "prod_central": 1.160166297545066,
+    "prod_c_high": 0.981644871231835
+   },
+   "text": {
+    "shipped": "1.50",
+    "prod_c_low": "1.26",
+    "prod_central": "1.16",
+    "prod_c_high": "0.98"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "ALTERNATIVE, rho_s held at 2 MOhm/sq: D (m2/s)",
+   "where": "not supported by the data",
+   "dep": "rho_s",
+   "note": "",
+   "values": {
+    "shipped": 1.003009027081244,
+    "prod_c_low": 0.842289126230347,
+    "prod_central": 0.7767129831847319,
+    "prod_c_high": 0.6571957123524814
+   },
+   "text": {
+    "shipped": "1.003",
+    "prod_c_low": "0.842",
+    "prod_central": "0.777",
+    "prod_c_high": "0.657"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "ALTERNATIVE, rho_s held at 2 MOhm/sq: drain time (ms)",
+   "where": "not supported by the data",
+   "dep": "rho_s",
+   "note": "",
+   "values": {
+    "shipped": 17.147067007196423,
+    "prod_c_low": 20.418954086653535,
+    "prod_central": 22.142880791905707,
+    "prod_c_high": 26.169773589394058
+   },
+   "text": {
+    "shipped": "17.1",
+    "prod_c_low": "20.4",
+    "prod_central": "22.1",
+    "prod_c_high": "26.2"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "rho_s needed for the fitted recovery tau = 58 +- 17 ms, chamber A (MOhm/sq)",
+   "where": "gain_recovery",
+   "dep": "rho_s (with D from the fit)",
+   "note": "compare with the band above; D = 0.30 m2/s is below the band for every insulator",
+   "values": {
+    "shipped": 6.765005347638528,
+    "prod_c_low": 5.680996171876463,
+    "prod_central": 5.238704082370511,
+    "prod_c_high": 4.43259471098412
+   },
+   "text": {
+    "shipped": "6.8",
+    "prod_c_low": "5.7",
+    "prod_central": "5.2",
+    "prod_c_high": "4.4"
+   }
+  },
+  {
+   "group": "diffusion",
+   "name": "rho_s needed for the fitted recovery tau = 82 +- 48 ms, chamber C (MOhm/sq)",
+   "where": "gain_recovery",
+   "dep": "rho_s (with D from the fit)",
+   "note": "compare with the band above; D = 0.21 m2/s is below the band for every insulator",
+   "values": {
+    "shipped": 9.564317905282058,
+    "prod_c_low": 8.031753208515,
+    "prod_central": 7.4064437026617576,
+    "prod_c_high": 6.266771832770651
+   },
+   "text": {
+    "shipped": "9.6",
+    "prod_c_low": "8.0",
+    "prod_central": "7.4",
+    "prod_c_high": "6.3"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "charge density per e-fold, sig0 = c' V_e (pC/cm2), V_e = 21.7 V",
+   "where": "board_accounting",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 1081.745,
+    "prod_c_low": 1288.1562473160516,
+    "prod_central": 1396.9124032808213,
+    "prod_c_high": 1650.9541672391026
+   },
+   "text": {
+    "shipped": "1082",
+    "prod_c_low": "1288",
+    "prod_central": "1397",
+    "prod_c_high": "1651"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "sag from the chamber-average parasitic density, 66 pC/cm2 (V)",
+   "where": "report, cartoon",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 1.3291820064679272,
+    "prod_c_low": 1.1161968841764829,
+    "prod_central": 1.029295742674854,
+    "prod_c_high": 0.8709121174400295
+   },
+   "text": {
+    "shipped": "1.33",
+    "prod_c_low": "1.12",
+    "prod_central": "1.03",
+    "prod_c_high": "0.87"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "sag at strip 32 from the waveform lobe, dedicated (V)",
+   "where": "board_accounting",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 10.15964802312341,
+    "prod_c_low": 8.531688973035875,
+    "prod_central": 7.867457132574606,
+    "prod_c_high": 6.6568464884476475
+   },
+   "text": {
+    "shipped": "10.2",
+    "prod_c_low": "8.5",
+    "prod_central": "7.9",
+    "prod_c_high": "6.7"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "sag at strip 32 from the compression, parasitic (V) = V_e ln(1+x)",
+   "where": "report step 3",
+   "dep": "none",
+   "note": "measured: the deficit gives the sag directly, c' cancels",
+   "values": {
+    "shipped": 3.882065917156388,
+    "prod_c_low": 3.8820659171563876,
+    "prod_central": 3.882065917156388,
+    "prod_c_high": 3.8820659171563863
+   },
+   "text": {
+    "shipped": "3.88",
+    "prod_c_low": "3.88",
+    "prod_central": "3.88",
+    "prod_c_high": "3.88"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "density at strip 32 from the compression, parasitic (pC/cm2)",
+   "where": "report step 3",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 193.5209859702459,
+    "prod_c_low": 230.44734855657688,
+    "prod_central": 249.90350368799517,
+    "prod_c_high": 295.35082504268325
+   },
+   "text": {
+    "shipped": "194",
+    "prod_c_low": "230",
+    "prod_central": "250",
+    "prod_c_high": "295"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "enhancement over the chamber average, from the compression",
+   "where": "report (\"~3x\")",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 2.9206428451979356,
+    "prod_c_low": 3.477940112707384,
+    "prod_central": 3.7715748314162623,
+    "prod_c_high": 4.457471470907286
+   },
+   "text": {
+    "shipped": "2.92",
+    "prod_c_low": "3.48",
+    "prod_central": "3.77",
+    "prod_c_high": "4.46"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "enhancement over the chamber average, from the waveform lobe",
+   "where": "report (\"~4x\")",
+   "dep": "capture",
+   "note": "",
+   "values": {
+    "shipped": 4.136710182945525,
+    "prod_c_low": 4.136710182945525,
+    "prod_central": 4.136710182945525,
+    "prod_c_high": 4.136710182945525
+   },
+   "text": {
+    "shipped": "4.14",
+    "prod_c_low": "4.14",
+    "prod_central": "4.14",
+    "prod_c_high": "4.14"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "compression / lobe (the two densitometers)",
+   "where": "report (\"same answer to ~40 %\")",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 0.7060303274904082,
+    "prod_c_low": 0.8407502481188888,
+    "prod_central": 0.9117329144703896,
+    "prod_c_high": 1.0775401886465645
+   },
+   "text": {
+    "shipped": "0.71",
+    "prod_c_low": "0.84",
+    "prod_central": "0.91",
+    "prod_c_high": "1.08"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "per-proton deficit predicted from the lobe density (%)  [measured 7.6]",
+   "where": "report, board_compression",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 10.139883830233709,
+    "prod_c_low": 8.792753408402431,
+    "prod_central": 8.217820064655879,
+    "prod_c_high": 7.129383601684358
+   },
+   "text": {
+    "shipped": "10.1",
+    "prod_c_low": "8.8",
+    "prod_central": "8.2",
+    "prod_c_high": "7.1"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "per-proton deficit predicted from the chamber average (%)  [measured 7.6]",
+   "where": "report",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 2.8858657163307266,
+    "prod_c_low": 2.445868303995613,
+    "prod_central": 2.264003129529113,
+    "prod_c_high": 1.9289775259319297
+   },
+   "text": {
+    "shipped": "2.9",
+    "prod_c_low": "2.4",
+    "prod_central": "2.3",
+    "prod_c_high": "1.9"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "stored energy of the sheet, parasitic average 66 pC/cm2, whole chamber (uJ)",
+   "where": "new",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 0.06351965927955931,
+    "prod_c_low": 0.05334141255809027,
+    "prod_central": 0.04918853441775454,
+    "prod_c_high": 0.04161961318543104
+   },
+   "text": {
+    "shipped": "0.064",
+    "prod_c_low": "0.053",
+    "prod_central": "0.049",
+    "prod_c_high": "0.042"
+   }
+  },
+  {
+   "group": "c'",
+   "name": "deficit measured at strip 32 (%)",
+   "where": "report",
+   "dep": "none",
+   "note": "",
+   "values": {
+    "shipped": 7.600062350626335,
+    "prod_c_low": 7.600062350626335,
+    "prod_central": 7.600062350626335,
+    "prod_c_high": 7.600062350626335
+   },
+   "text": {
+    "shipped": "7.6",
+    "prod_c_low": "7.6",
+    "prod_central": "7.6",
+    "prod_c_high": "7.6"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "sag at the end of a 90 pC/cm2 pulse (V)",
+   "where": "report section 7 (\"about 2 V\")",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 1.8054162487462388,
+    "prod_c_low": 1.516120427214625,
+    "prod_central": 1.3980833697325177,
+    "prod_c_high": 1.1829522822344667
+   },
+   "text": {
+    "shipped": "1.81",
+    "prod_c_low": "1.52",
+    "prod_central": "1.40",
+    "prod_c_high": "1.18"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "gain lower for the last electrons, 1-exp(-dV/22 V) (%)",
+   "where": "report section 7 (\"about 8 %\")",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 7.878734622459405,
+    "prod_c_low": 6.659357763237117,
+    "prod_central": 6.157209385490092,
+    "prod_c_high": 5.235048810933051
+   },
+   "text": {
+    "shipped": "7.9",
+    "prod_c_low": "6.7",
+    "prod_central": "6.2",
+    "prod_c_high": "5.2"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "dedicated-minus-parasitic gain deficit at t = 0, predicted (%)",
+   "where": "gain_recovery, report figure 11",
+   "dep": "c' (D for the time)",
+   "note": "quoted 4.5 % for the shipped c', scaled by c'(shipped)/c'; the time dependence follows D",
+   "values": {
+    "shipped": 4.5,
+    "prod_c_low": 3.7789301648324516,
+    "prod_central": 3.4847227990582996,
+    "prod_c_high": 2.948508563469408
+   },
+   "text": {
+    "shipped": "4.5",
+    "prod_c_low": "3.8",
+    "prod_central": "3.5",
+    "prod_c_high": "2.9"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "the same, both pulse types: gain lower after a dedicated pulse, average (%)",
+   "where": "gain_recovery/FINDINGS.md (\"about 9 %\")",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 9.0,
+    "prod_c_low": 7.557860329664903,
+    "prod_central": 6.969445598116599,
+    "prod_c_high": 5.897017126938816
+   },
+   "text": {
+    "shipped": "9.0",
+    "prod_c_low": "7.6",
+    "prod_central": "7.0",
+    "prod_c_high": "5.9"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "measured minus prediction at t = 0, chamber A (4.6 +- 0.9 %), in sigma",
+   "where": "gain_recovery",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 0.11111111111111072,
+    "prod_c_low": 0.9122998168528311,
+    "prod_central": 1.2391968899352221,
+    "prod_c_high": 1.8349904850339906
+   },
+   "text": {
+    "shipped": "+0.1",
+    "prod_c_low": "+0.9",
+    "prod_central": "+1.2",
+    "prod_c_high": "+1.8"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "measured minus prediction at t = 0, chamber C (2.7 +- 1.2 %), in sigma",
+   "where": "gain_recovery",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": -1.5,
+    "prod_c_low": -0.8991084706937096,
+    "prod_central": -0.6539356658819162,
+    "prod_c_high": -0.2070904695578398
+   },
+   "text": {
+    "shipped": "-1.5",
+    "prod_c_low": "-0.9",
+    "prod_central": "-0.7",
+    "prod_c_high": "-0.2"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "A and C combined (3.92 +- 0.72 %), in sigma",
+   "where": "gain_recovery",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": -0.8111111111111112,
+    "prod_c_low": 0.19037477106603937,
+    "prod_central": 0.5989961124190282,
+    "prod_c_high": 1.343738106292489
+   },
+   "text": {
+    "shipped": "-0.8",
+    "prod_c_low": "+0.2",
+    "prod_central": "+0.6",
+    "prod_c_high": "+1.3"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "gain deficit at 1 ms after a dedicated pulse, chamber A (%)",
+   "where": "report, FINDINGS",
+   "dep": "none",
+   "note": "extrapolated from the measured amplitude (2 x 4.6 %), not from c'",
+   "values": {
+    "shipped": 9.2,
+    "prod_c_low": 9.2,
+    "prod_central": 9.2,
+    "prod_c_high": 9.2
+   },
+   "text": {
+    "shipped": "9.2",
+    "prod_c_low": "9.2",
+    "prod_central": "9.2",
+    "prod_c_high": "9.2"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "in-pulse sag coefficient k predicted, band 3.10 cm2 (1e-4 per pC)",
+   "where": "strip_waveform/FINDINGS.md 2.4",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 6.920883402320123,
+    "prod_c_low": 5.81189667918128,
+    "prod_central": 5.35941337370869,
+    "prod_c_high": 4.53472977300315
+   },
+   "text": {
+    "shipped": "6.92",
+    "prod_c_low": "5.81",
+    "prod_central": "5.36",
+    "prod_c_high": "4.53"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "same with the brief's band 5.65 cm2 (1e-4 per pC)",
+   "where": "strip_waveform/FINDINGS.md 2.4",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 3.797298857910156,
+    "prod_c_low": 3.1888282664534455,
+    "prod_central": 2.9405630899994577,
+    "prod_c_high": 2.4880818223557104
+   },
+   "text": {
+    "shipped": "3.80",
+    "prod_c_low": "3.19",
+    "prod_central": "2.94",
+    "prod_c_high": "2.49"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "fitted k (0.55-1.46e-3) over the prediction, band 3.10 cm2",
+   "where": "strip_waveform/FINDINGS.md",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": "0.8-2.1",
+    "prod_c_low": "0.9-2.5",
+    "prod_central": "1.0-2.7",
+    "prod_c_high": "1.2-3.2"
+   },
+   "text": {
+    "shipped": "0.8-2.1",
+    "prod_c_low": "0.9-2.5",
+    "prod_central": "1.0-2.7",
+    "prod_c_high": "1.2-3.2"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "fitted k + k_s (1.27e-3) over the prediction, band 3.10 cm2",
+   "where": "strip_waveform/FINDINGS.md",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": 1.82780134625,
+    "prod_c_low": 2.176570007741776,
+    "prod_central": 2.360332953986391,
+    "prod_c_high": 2.789581878794614
+   },
+   "text": {
+    "shipped": "1.83",
+    "prod_c_low": "2.18",
+    "prod_central": "2.36",
+    "prod_c_high": "2.79"
+   }
+  },
+  {
+   "group": "gamma-flash",
+   "name": "sheet c' that the fitted k would need, band 3.10 cm2 (uF/m2)",
+   "where": "new",
+   "dep": "c'",
+   "note": "",
+   "values": {
+    "shipped": "0.24-0.63",
+    "prod_c_low": "0.24-0.63",
+    "prod_central": "0.24-0.63",
+    "prod_c_high": "0.24-0.63"
+   },
+   "text": {
+    "shipped": "0.24-0.63",
+    "prod_c_low": "0.24-0.63",
+    "prod_central": "0.24-0.63",
+    "prod_c_high": "0.24-0.63"
+   }
+  },
+  {
+   "group": "capture",
+   "name": "capture fraction used (named input)",
+   "where": "everywhere",
+   "dep": "capture",
+   "note": "the table is computed with the present value in every column",
+   "values": {
+    "shipped": 0.85,
+    "prod_c_low": 0.85,
+    "prod_central": 0.85,
+    "prod_c_high": 0.85
+   },
+   "text": {
+    "shipped": "0.850",
+    "prod_c_low": "0.850",
+    "prod_central": "0.850",
+    "prod_c_high": "0.850"
+   }
+  },
+  {
+   "group": "capture",
+   "name": "capture if it scales with the pad share (inference, not a solver result)",
+   "where": "",
+   "dep": "capture",
+   "note": "",
+   "values": {
+    "shipped": 0.8499999999999999,
+    "prod_c_low": 0.8682996698944164,
+    "prod_central": 0.8757639674459526,
+    "prod_c_high": 0.8893681904241001
+   },
+   "text": {
+    "shipped": "0.850",
+    "prod_c_low": "0.868",
+    "prod_central": "0.876",
+    "prod_c_high": "0.889"
+   }
+  },
+  {
+   "group": "capture",
+   "name": "gain of chamber A at 540 V (10^4), measured through the capture",
+   "where": "abs_gain/FINDINGS.md",
+   "dep": "capture",
+   "note": "present value 2.5e4; independent of c' and D",
+   "values": {
+    "shipped": 2.5000000000000004,
+    "prod_c_low": 2.4473117676739364,
+    "prod_central": 2.42645287884734,
+    "prod_c_high": 2.389336635692673
+   },
+   "text": {
+    "shipped": "2.50",
+    "prod_c_low": "2.45",
+    "prod_central": "2.43",
+    "prod_c_high": "2.39"
+   }
+  },
+  {
+   "group": "capture",
+   "name": "primary electrons per dedicated pulse in A (10^7)",
+   "where": "abs_gain/FINDINGS.md",
+   "dep": "capture",
+   "note": "N = Q/(G e) and G ~ 1/capture",
+   "values": {
+    "shipped": 3.5,
+    "prod_c_low": 3.575351581918185,
+    "prod_central": 3.606086924777452,
+    "prod_c_high": 3.6621043135110005
+   },
+   "text": {
+    "shipped": "3.50",
+    "prod_c_low": "3.58",
+    "prod_central": "3.61",
+    "prod_c_high": "3.66"
+   }
+  },
+  {
+   "group": "capture",
+   "name": "charge per readout channel in A (pC)",
+   "where": "report section 8",
+   "dep": "capture",
+   "note": "",
+   "values": {
+    "shipped": 119.99999999999999,
+    "prod_c_low": 122.5834828086235,
+    "prod_central": 123.63726599236979,
+    "prod_c_high": 125.55786217752001
+   },
+   "text": {
+    "shipped": "120",
+    "prod_c_low": "123",
+    "prod_central": "124",
+    "prod_c_high": "126"
+   }
+  },
+  {
+   "group": "capture",
+   "name": "uniform strip share at 700/540 V (pC)",
+   "where": "board_accounting",
+   "dep": "capture",
+   "note": "",
+   "values": {
+    "shipped": 131.1073228403395,
+    "prod_c_low": 133.92993546236173,
+    "prod_central": 135.0812578963213,
+    "prod_c_high": 137.17962643042475
+   },
+   "text": {
+    "shipped": "131",
+    "prod_c_low": "134",
+    "prod_central": "135",
+    "prod_c_high": "137"
+   }
+  },
+  {
+   "group": "capture",
+   "name": "strip 32 over the uniform share",
+   "where": "board_accounting (\"4.1\")",
+   "dep": "capture",
+   "note": "",
+   "values": {
+    "shipped": 4.137985918880162,
+    "prod_c_low": 4.0507766534977865,
+    "prod_central": 4.016251138198609,
+    "prod_c_high": 3.9548165415843113
+   },
+   "text": {
+    "shipped": "4.14",
+    "prod_c_low": "4.05",
+    "prod_central": "4.02",
+    "prod_c_high": "3.95"
+   }
+  },
+  {
+   "group": "none",
+   "name": "charge of the chamber per pulse from the HV current (nC)",
+   "where": "report",
+   "dep": "none",
+   "note": "",
+   "values": {
+    "shipped": 143.44683557825383,
+    "prod_c_low": 143.44683557825383,
+    "prod_central": 143.44683557825383,
+    "prod_c_high": 143.44683557825383
+   },
+   "text": {
+    "shipped": "143.4",
+    "prod_c_low": "143.4",
+    "prod_central": "143.4",
+    "prod_c_high": "143.4"
+   }
+  },
+  {
+   "group": "none",
+   "name": "chamber-average parasitic density (pC/cm2)",
+   "where": "report",
+   "dep": "none",
+   "note": "",
+   "values": {
+    "shipped": 66.25972302242616,
+    "prod_c_low": 66.25972302242616,
+    "prod_central": 66.25972302242616,
+    "prod_c_high": 66.25972302242616
+   },
+   "text": {
+    "shipped": "66.3",
+    "prod_c_low": "66.3",
+    "prod_central": "66.3",
+    "prod_c_high": "66.3"
+   }
+  },
+  {
+   "group": "none",
+   "name": "gain e-fold (V)",
+   "where": "report",
+   "dep": "none",
+   "note": "",
+   "values": {
+    "shipped": 21.7,
+    "prod_c_low": 21.7,
+    "prod_central": 21.7,
+    "prod_c_high": 21.7
+   },
+   "text": {
+    "shipped": "21.7",
+    "prod_c_low": "21.7",
+    "prod_central": "21.7",
+    "prod_c_high": "21.7"
+   }
+  }
+ ],
+ "combined_recovery": {
+  "mean_pct": 3.916,
+  "err_pct": 0.72
+ },
+ "inputs": {
+  "V_E": 22.0,
+  "SIGMA_REPORT": 90.0,
+  "SIGMA_RECOVERY": 100.0,
+  "R_DEFICIT_QUOTED": 4.5,
+  "R_MEAS": {
+   "A": [
+    4.6,
+    0.9
+   ],
+   "C": [
+    2.7,
+    1.2
+   ]
+  },
+  "TAU_FIT_MS": {
+   "A": [
+    58.0,
+    17.0
+   ],
+   "C": [
+    82.0,
+    48.0
+   ]
+  },
+  "K_MEAS_RANGE": [
+   0.00055,
+   0.00146
+  ],
+  "A_BAND_REPO_CM2": 3.1,
+  "A_BAND_BRIEF_CM2": 5.65,
+  "CAPTURE": 0.85
+ }
+}

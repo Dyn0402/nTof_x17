@@ -86,3 +86,73 @@ Everything bulky is under `$WORK_DATA/nTof_x17/gamma_flash/` on the desktop (ucl
 
 - `eosls.py`, `eosget.py`, `eosput.py`: list, fetch and upload EOS files from the desktop through XRootD
   (`~/.venvs/xrd/bin/python ntof_gamma_flash/eosget.py SRC DST ...`, adler32 checked).
+
+## Production insulator (2026-12-14)
+
+The accounting of the board in this study (`ntof_processing/mm_flash/board_accounting.py`) used the insulator of the
+shipped response model: 50 µm Kapton and 18.8 µm glue under the resistive strips. This is 70.5 µm of Kapton-equivalent
+insulator, and a capacitance per area of the resistive layer c′ = 0.4985 µF/m². Bertrand Mehl's production stack-up
+(2026-12-14) has 25 µm of polyimide and 28 µm of prepreg there. This is 53.0 µm of Kapton-equivalent insulator
+(44 to 58 µm for the permittivities and the resin flow that we do not know), and c′ = 0.644 µF/m². This is 1.29 times
+the old value (bracket 1.19 to 1.53).
+
+The insulator is now a parameter. `ntof_processing/mm_flash/insulator.py` defines the shipped value and the production
+central value and bracket once, with their source. `board_accounting.py --insulator <case>` reruns the accounting,
+`production_insulator.py` collects every number, and the report `ntof_processing/mm_flash/report.html` has the section
+"Production insulator (2026-12-14)". The old report is kept as `report_pre_2026-12-14.html`. The report of this study has
+the same section, and its old version is next to it as `report_pre_2026-12-14.html` in
+`$WORK_DATA/nTof_x17/gamma_flash/report/`.
+
+**The two changes are coupled.** The sheet resistance band of 1.42 to 2.56 MΩ/sq was inferred from the charge spread on the
+waveforms with the old c′. That spread is a diffusion, with diffusivity D = 1/(ρ_s c′). The data therefore fix the product
+ρ_s c′, and not ρ_s and c′ separately. We keep D and let ρ_s follow: it falls from 2.0 to 1.55 MΩ/sq (band 1.10 to 1.98).
+We have no measurement of ρ_s on our boards.
+
+| quantity | depends on | shipped | production, central (bracket) |
+|---|---|---|---|
+| drain time of the sheet | D | 17.1 ms | 17.1 ms (unchanged) |
+| spread of the charge in the 9 µs window | D | 4.25 mm | 4.25 mm (unchanged) |
+| image-return current | D | 32 nA | 32 nA (unchanged) |
+| ρ_s that goes with the measured D | ρ_s | 2.00 MΩ/sq (1.42–2.56) | 1.55 (1.31–1.68), band 1.10–1.98 |
+| sag at the end of a 90 pC/cm² pulse | c′ | 1.81 V | 1.40 V (1.52–1.18) |
+| gain of the last electrons of the pulse | c′ | 7.9 % lower | 6.2 % lower (6.7–5.2) |
+| predicted gain deficit, dedicated minus parasitic, t = 0 | c′ | 4.5 % | 3.5 % (3.8–2.9); measured 4.6 ± 0.9 (A), 2.7 ± 1.2 (C) |
+| predicted in-pulse sag coefficient k (band 3.10 cm²) | c′ | 6.9 × 10⁻⁴ per pC | 5.4 × 10⁻⁴ (5.8–4.5); fitted 5.5–14.6 × 10⁻⁴ |
+| density at strip 32 over the chamber average, from the compression | c′ | 2.9 | 3.8 (3.5–4.5); the lobe gives 4.1 |
+| per-proton deficit predicted from the lobe density | c′ | 10.1 % | 8.2 % (8.8–7.1); measured 7.6 % |
+| deficit measured at strip 32, sag at strip 32 from it | none | 7.6 %, 3.9 V | the same |
+| gas gain of A at 540 V | capture | 2.5 × 10⁴ | 2.43 × 10⁴ if the capture follows the pad share (inference) |
+| primary electrons per dedicated pulse in A | capture | 3.5 × 10⁷ | 3.6 × 10⁷, the same assumption |
+| charge per flash (HV current), charge per strip | none | 143 nC, 542 pC | the same |
+
+**Which conclusions change.** None of the headline results. The charge is deposited by fast-neutron secondaries and photons
+deposit less than 2 %. This rests on the timing, the size of the deposits and the lead test, and none of them involves the
+insulator. The gas gain of chamber A and the charge per flash depend on the pad capture fraction and not on c′. What changes
+is every place where a charge density is turned into volts: the sag is 1.29 times smaller for the same charge, the
+density at strip 32 that the compression implies is 1.29 times larger, and the predicted gain deficit after a dedicated
+pulse is 3.5 % instead of 4.5 %. The measured deficit agrees with both. The two densitometers of the strip, the
+compression and the waveform lobe, agreed to a factor 1.4 before and agree to a factor 1.1 now.
+
+**Open and unchanged.** The recovery time is not determined (17 ms with an offset, or 58 ± 17 ms in A). The drain time
+depends on D and stays at 17 ms. To explain 58 ms the sheet needs ρ_s = 5.2 MΩ/sq with the production c′, against a band of
+1.10 to 1.98. The in-pulse sag that the fit needs is 1.0 to 2.7 times the prediction with the production c′ (0.8 to 2.1
+before). The collection band of 3.10 or 5.65 cm² matters more than the insulator.
+
+**The capture fraction is a named input.** The fraction of the charge on the resistive layer that appears on the pads,
+0.85, is `insulator.CAPTURE`. It comes from the kernels of the shipped insulator. The response kernels are being regenerated
+on the production insulator, and the prompt sum rule S(0)/C(0) goes from 0.882 to between 0.90 and 0.92. The capture will
+therefore rise by a few per cent. We use 0.85 everywhere. When the kernels are in, change the constant and run
+`production_insulator.py` again.
+
+**Not a c′ effect, but a board effect.** The Geant4 flash model of this study has the 1.70 mm board of the mechanical CAD.
+It gives 30 to 50 % of the charge of photons and neutrons from outside the beam (16 % in the hall model) to tracks born in the
+readout board. The production board is 0.53 mm. This changes the simulated board-born part, and it needs a new Geant4 run.
+It is not done here.
+
+**The published site note** (`site_note/note.src.html`, https://dylan-neff.web.cern.ch/notes/ntof-gamma-flash.html) is not
+rebuilt. Four passages would change. (1) Line 786, section "detector": "lowers the amplification voltage by about 2 V ... about
+8 % lower" becomes 1.4 V and 6 % with the production c′. (2) Line 789: "0.8 to 2.1 times the value computed from the capacitance
+of the board" becomes 1.0 to 2.7 times. (3) Line 802 and line 809: the prediction "4.5 %" becomes 3.5 %, and the sentence
+"agrees with the prediction" stays true. (4) The pad capture of 0.85 (lines 584 and 819) moves with the new kernels. The
+drain time of 17 ms, the 58 ± 17 ms, the extrapolation of 9 % and 5 % at 1 ms, the gas gain and the number of primary electrons
+do not change.

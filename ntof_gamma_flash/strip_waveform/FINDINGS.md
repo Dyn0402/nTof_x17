@@ -355,3 +355,14 @@ with its model uncertainty. The pulses check D(t) only from 1.6 µs on, where th
 
 The July raw files (24 GB) are in `/media/ucla/work/nTof_x17/gamma_flash/mm/raw_2026-07/`. They are also on EOS and
 the extraction is done (`mm/july/mm_<run>.npz`), so they can be deleted when this study is closed.
+
+## Production insulator (2026-12-14)
+
+The sag prediction of section 2.4 is k_pred = 1/(0.425 A_band c′ V_e). With the production c′ = 0.644 µF/m² (shipped 0.4985, ratio
+1.29, bracket 1.19 to 1.53) and the repo band of 3.10 cm², k_pred is 5.4 × 10⁻⁴ per pC (4.5 to 5.8), against 6.9 × 10⁻⁴. The
+mean-field k of the fits (0.55 to 1.46 × 10⁻³) is then 1.0 to 2.7 times the prediction (0.8 to 2.1 before), and k + k_s
+(1.27 × 10⁻³) is 2.4 times (1.8 before). With the band of the brief (5.65 cm²) the prediction is 2.9 × 10⁻⁴ (3.8 × 10⁻⁴ before).
+The sheet c′ that the fitted k alone would need is 0.24 to 0.63 µF/m² for the band of 3.10 cm². The shipped c′ lies inside this range
+and the production c′ is just above its top. The mechanism has the right size within a factor 2 to 3. The unresolved collection band is a larger
+uncertainty than the insulator. The fitted values themselves, and the sag-corrected fractions of section 2.5, do not involve
+c′. The image fraction 0.85 is a named input that will move by a few per cent with the new kernels.
