@@ -1132,7 +1132,16 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 A and C done, D running — updated 2026-12-10 (dylan-Yoga)
+## n_TOF tracking: pass 2 A, C and D done — updated 2026-12-14 (dylan-MS-7C84)
+
+**Resume:** pass 2 finished; write CAMPAIGN.md section 8 for A, C and D; remove the feed_d.sh acrontab line.
+
+**Update 2026-12-14:** `feed_d.sh` submitted its last batch (Dsort_253) at 05:00 and wrote `feed_d.done`. All 3,937 D jobs
+(763 in cluster 4824386 + 3,174 in the Dsort clusters) ended with exit 0: 3,937 `001` and 3,937 `005` events, no
+retries or aborts. Nothing of pass 2 is in the queue. The "2 failed" on the ops page are the removed factory-test jobs.
+Left to do: CAMPAIGN.md section 8; remove the `feed_d.sh` line from `acrontab` (it exits at once now, harmless); close
+the lxops run `ntof/ntof/pass2_2026-12-01`.
+
 
 **Resume:** D pass 2 fed longest-first by `feed_d.sh` (acrontab, Dsort clusters), target 12-16; check `feed_d.log`, rm 4824386 when empty.
 
