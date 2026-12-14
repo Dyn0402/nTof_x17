@@ -29,9 +29,12 @@ statement the data support.
 
 CAPTURE is a NAMED INPUT. It is the fraction of the charge on the resistive layer that is imaged on the pad
 plane (the mesh takes the rest). It comes from the weighting-potential solver of the SHIPPED insulator. The
-response kernels are being regenerated on the production insulator on 2026-12-14. The prompt sum rule
-S(0)/C(0) goes from 0.882 to between 0.90 and 0.92 there, so CAPTURE will move by a few percent
-(CAPTURE_SENSITIVITY below is our inference of the size, not a result of that solver).
+solver was run on the production insulator on 2026-12-14
+(MX17_Geant design/report/PRODUCTION_INSULATOR_2026-12-14.md). The prompt sum rule S(0)/C(0) goes from 0.882 to
+between 0.90 and 0.92, but the capture goes from 0.853 to 0.860 only (0.850 to 0.875 over the bracket). The
+first copper layer under the pads is 100 um below them in the production board, not 264 um, and it takes back
+most of the gain. CAPTURE_SENSITIVITY below holds these solver ratios. The same report redid the T2b
+sheet-resistance band with each stack's own kernels (RHO_S_BAND_REDO_MOHM).
 """
 import os
 import sys
@@ -99,13 +102,19 @@ ORDER = ['shipped', 'prod_c_low', 'prod_central', 'prod_c_high']
 # ---- named input: the pad-plane capture fraction -------------------------------------------------
 CAPTURE = 0.85                   # W2 solver of the shipped insulator (0.842-0.853)
 CAPTURE_W1 = 0.665               # W1 (grounded inter-pad gaps), kept for the sensitivity
-# Our inference of where it goes with the new kernels: scale with the pad share of c'. The kernels
-# will give the real number (0.90 to 0.92 for S(0)/C(0)).
-CAPTURE_SENSITIVITY = {k: CAPTURE * CASES[k].pad_share / CASES['shipped'].pad_share for k in CASES}
+# Converged static solve of the prompt capture for each stack (V6, Richardson limit of 10 and 5 um
+# cells; PRODUCTION_INSULATOR_2026-12-14.md Table 2). prod_c_low is the solver's "thick" corner and
+# prod_c_high its "thin" corner. Before these solves we scaled CAPTURE with the pad share of c'
+# (0.868 / 0.876 / 0.889), which overestimated the change.
+CAPTURE_V6 = dict(shipped=0.8530, prod_c_low=0.8501, prod_central=0.8600, prod_c_high=0.8750)
+CAPTURE_SENSITIVITY = {k: CAPTURE * CAPTURE_V6[k] / CAPTURE_V6['shipped'] for k in CASES}
 
 # ---- the sheet diffusion --------------------------------------------------------------------------
 RHO_S_FROZEN_MOHM = 2.0          # the frozen choice of the study
 RHO_S_BAND_MOHM = (1.42, 2.56)   # T2b band for the shipped c' (RESPONSE_SIM_PLAN section 3, T14)
+# T2b redone with the W1 kernels of each production stack (PRODUCTION_INSULATOR_2026-12-14.md Table 4).
+# The c' scaling of the shipped band (1.10-1.98 central) agrees with the redo to 3-5 %.
+RHO_S_BAND_REDO_MOHM = dict(prod_c_low=(1.24, 2.21), prod_central=(1.14, 2.04), prod_c_high=(0.98, 1.74))
 ESL_LEN_M = 0.412                # strips are bused at both y-ends only
 
 
@@ -124,7 +133,7 @@ def sheet(case, hold='D'):
     if hold == 'D':
         d = diffusivity_shipped()
         rho = 1.0 / (d * c) / 1e6
-        band = tuple(b * SHIPPED_CPRIME_F_M2 / c for b in RHO_S_BAND_MOHM)
+        band = RHO_S_BAND_REDO_MOHM.get(case, tuple(b * SHIPPED_CPRIME_F_M2 / c for b in RHO_S_BAND_MOHM))
     elif hold == 'rho':
         rho = RHO_S_FROZEN_MOHM
         d = 1.0 / (rho * 1e6 * c)
@@ -145,8 +154,15 @@ def check_against_mx17_geant(root='/home/dylan/CLionProjects/MX17_Geant'):
         from response.common import constants as K
     finally:
         sys.path.pop(0)
-    out = dict(cprime_shipped=(K.c_prime(), CASES['shipped'].cprime),
-               d_eff_shipped_um=(K.insulator_d_eff_m() * 1e6, CASES['shipped'].d_eff_um),
+    # The shipped values are read from the named stack when the solver has one, so that this check
+    # does not depend on which stack is the solver's default.
+    if hasattr(K, 'get_stack'):
+        st = K.get_stack('shipped')
+        c_ship, d_ship = st.c_prime(), st.d_eff_um()
+    else:
+        c_ship, d_ship = K.c_prime(), K.insulator_d_eff_m() * 1e6
+    out = dict(cprime_shipped=(c_ship, CASES['shipped'].cprime),
+               d_eff_shipped_um=(d_ship, CASES['shipped'].d_eff_um),
                prod_central_d_eff_um=(K.prod_insulator_d_eff_um(False, 3.5, 3.5), CASES['prod_central'].d_eff_um),
                prod_central_cprime=(K.prod_c_prime(False, 3.5, 3.5), CASES['prod_central'].cprime),
                prod_c_low=(K.prod_c_prime(False, 3.2, 3.2), CASES['prod_c_low'].cprime),

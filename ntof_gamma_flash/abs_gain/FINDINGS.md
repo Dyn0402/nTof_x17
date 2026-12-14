@@ -167,8 +167,10 @@ measured.
 
 The gas gain does not involve the sheet capacitance c′ or the drain time. It involves the pad capture fraction (0.85, the
 shipped kernels). The production insulator is thinner, so the pad share of the capacitance rises from 0.882 to about 0.908
-(0.90 to 0.92 for the sum rule S(0)/C(0) of the new kernels). If the capture follows it (our inference, the solver has not
-been run), the capture is about 0.876 and G_A(540 V) is 2.43 × 10⁴ instead of 2.5 × 10⁴, and the number of primary electrons
-per dedicated pulse is 3.6 × 10⁷ instead of 3.5 × 10⁷. Both are inside the +35 / −25 % of the budget. The capture is the
-constant `CAPTURE` of `ntof_processing/mm_flash/insulator.py`, and the budget line "imaging fraction 0.85" should be
-updated when the new kernels are in. The numbers in this file are unchanged until then.
+(0.90 to 0.92 for the sum rule S(0)/C(0) of the new kernels). The capture does not follow it. The weighting-potential solver
+was run on the production insulator on 2026-12-14 (MX17_Geant `design/report/PRODUCTION_INSULATOR_2026-12-14.md`), and the
+capture rises by 0.8 % only, from 0.853 to 0.860 (0.850 to 0.875 over the production bracket). The first copper layer under
+the pads is 100 µm below them in the production board, where the old model had it 264 µm below, and it takes back most of
+the gain. G_A(540 V) is therefore 2.48 × 10⁴ instead of 2.5 × 10⁴, and the number of primary electrons per dedicated pulse is
+3.53 × 10⁷ instead of 3.5 × 10⁷. Both are far inside the +35 / −25 % of the budget. The capture is the constant `CAPTURE` of
+`ntof_processing/mm_flash/insulator.py`. The numbers in this file keep the imaging fraction 0.85.

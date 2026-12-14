@@ -37,7 +37,7 @@
    "here": 4.985e-07
   },
   "d_eff_shipped_um": {
-   "mx17_geant": 70.51949786324785,
+   "mx17_geant": 70.51949786324786,
    "here": 70.51949786324786
   },
   "prod_central_d_eff_um": {
@@ -232,20 +232,20 @@
   {
    "group": "diffusion",
    "name": "rho_s band from the charge spread (MOhm/sq)",
-   "where": "RESPONSE_SIM_PLAN T14",
+   "where": "RESPONSE_SIM_PLAN T14; production redone with each stack's own kernels",
    "dep": "rho_s",
    "note": "",
    "values": {
     "shipped": "1.42-2.56",
-    "prod_c_low": "1.19-2.15",
-    "prod_central": "1.10-1.98",
-    "prod_c_high": "0.93-1.68"
+    "prod_c_low": "1.24-2.21",
+    "prod_central": "1.14-2.04",
+    "prod_c_high": "0.98-1.74"
    },
    "text": {
     "shipped": "1.42-2.56",
-    "prod_c_low": "1.19-2.15",
-    "prod_central": "1.10-1.98",
-    "prod_c_high": "0.93-1.68"
+    "prod_c_low": "1.24-2.21",
+    "prod_central": "1.14-2.04",
+    "prod_c_high": "0.98-1.74"
    }
   },
   {
@@ -839,21 +839,21 @@
   },
   {
    "group": "capture",
-   "name": "capture if it scales with the pad share (inference, not a solver result)",
-   "where": "",
+   "name": "capture with the solver ratios of each stack (static solve, 2026-12-14)",
+   "where": "MX17_Geant PRODUCTION_INSULATOR_2026-12-14.md",
    "dep": "capture",
-   "note": "",
+   "note": "solver 0.8530 shipped, 0.8501 / 0.8600 / 0.8750 production",
    "values": {
-    "shipped": 0.8499999999999999,
-    "prod_c_low": 0.8682996698944164,
-    "prod_central": 0.8757639674459526,
-    "prod_c_high": 0.8893681904241001
+    "shipped": 0.85,
+    "prod_c_low": 0.8471101992966001,
+    "prod_central": 0.8569753810082064,
+    "prod_c_high": 0.8719226260257914
    },
    "text": {
     "shipped": "0.850",
-    "prod_c_low": "0.868",
-    "prod_central": "0.876",
-    "prod_c_high": "0.889"
+    "prod_c_low": "0.847",
+    "prod_central": "0.857",
+    "prod_c_high": "0.872"
    }
   },
   {
@@ -863,16 +863,16 @@
    "dep": "capture",
    "note": "present value 2.5e4; independent of c' and D",
    "values": {
-    "shipped": 2.5000000000000004,
-    "prod_c_low": 2.4473117676739364,
-    "prod_central": 2.42645287884734,
-    "prod_c_high": 2.389336635692673
+    "shipped": 2.5,
+    "prod_c_low": 2.5085284084225385,
+    "prod_central": 2.479651162790698,
+    "prod_c_high": 2.437142857142857
    },
    "text": {
     "shipped": "2.50",
-    "prod_c_low": "2.45",
-    "prod_central": "2.43",
-    "prod_c_high": "2.39"
+    "prod_c_low": "2.51",
+    "prod_central": "2.48",
+    "prod_c_high": "2.44"
    }
   },
   {
@@ -883,15 +883,15 @@
    "note": "N = Q/(G e) and G ~ 1/capture",
    "values": {
     "shipped": 3.5,
-    "prod_c_low": 3.575351581918185,
-    "prod_central": 3.606086924777452,
-    "prod_c_high": 3.6621043135110005
+    "prod_c_low": 3.48810082063306,
+    "prod_central": 3.5287221570926146,
+    "prod_c_high": 3.5902696365767883
    },
    "text": {
     "shipped": "3.50",
-    "prod_c_low": "3.58",
-    "prod_central": "3.61",
-    "prod_c_high": "3.66"
+    "prod_c_low": "3.49",
+    "prod_central": "3.53",
+    "prod_c_high": "3.59"
    }
   },
   {
@@ -901,16 +901,16 @@
    "dep": "capture",
    "note": "",
    "values": {
-    "shipped": 119.99999999999999,
-    "prod_c_low": 122.5834828086235,
-    "prod_central": 123.63726599236979,
-    "prod_c_high": 125.55786217752001
+    "shipped": 120.0,
+    "prod_c_low": 119.59202813599062,
+    "prod_central": 120.98475967174679,
+    "prod_c_high": 123.09495896834703
    },
    "text": {
     "shipped": "120",
-    "prod_c_low": "123",
-    "prod_central": "124",
-    "prod_c_high": "126"
+    "prod_c_low": "120",
+    "prod_central": "121",
+    "prod_c_high": "123"
    }
   },
   {
@@ -921,15 +921,15 @@
    "note": "",
    "values": {
     "shipped": 131.1073228403395,
-    "prod_c_low": 133.92993546236173,
-    "prod_central": 135.0812578963213,
-    "prod_c_high": 137.17962643042475
+    "prod_c_low": 130.66158868296904,
+    "prod_central": 132.1832328753716,
+    "prod_c_high": 134.4887543790118
    },
    "text": {
     "shipped": "131",
-    "prod_c_low": "134",
-    "prod_central": "135",
-    "prod_c_high": "137"
+    "prod_c_low": "131",
+    "prod_central": "132",
+    "prod_c_high": "134"
    }
   },
   {
@@ -939,16 +939,16 @@
    "dep": "capture",
    "note": "",
    "values": {
-    "shipped": 4.137985918880162,
-    "prod_c_low": 4.0507766534977865,
-    "prod_central": 4.016251138198609,
-    "prod_c_high": 3.9548165415843113
+    "shipped": 4.137985918880161,
+    "prod_c_low": 4.152102092465331,
+    "prod_central": 4.10430463814509,
+    "prod_c_high": 4.033945130062602
    },
    "text": {
     "shipped": "4.14",
-    "prod_c_low": "4.05",
-    "prod_central": "4.02",
-    "prod_c_high": "3.95"
+    "prod_c_low": "4.15",
+    "prod_central": "4.10",
+    "prod_c_high": "4.03"
    }
   },
   {

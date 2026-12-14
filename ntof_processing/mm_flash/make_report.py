@@ -1464,7 +1464,7 @@ def production_section():
     last = None
     titles = {'stack': 'The insulator', 'diffusion': 'Diffusion and drain (D and &rho;<sub>s</sub>)',
               "c'": 'Charge to voltage (c&prime;)', 'gamma-flash': 'What the gamma-flash study quotes from c&prime;',
-              'capture': 'What the capture fraction moves (named input, not yet re-solved)',
+              'capture': 'What the capture fraction moves (named input, solved for each stack on 2026-12-14)',
               'none': 'Measured, no insulator in it'}
     for r in rows:
         if r['group'] != last:
@@ -1568,18 +1568,21 @@ production c&prime; (collection band 3.10 cm&sup2;). The fit asks for a sheet c&
 {t('sheet c', 'shipped')} &micro;F/m&sup2;, which is below both. The mechanism still has the right size, within a factor 2 to 3,
 and the unresolved collection band (3.10 or 5.65 cm&sup2;) is a larger uncertainty than the insulator.</li>
 <li><strong>The gain of 2.5&times;10<sup>4</sup> and the charge per flash do not depend on c&prime;.</strong> They depend on the
-capture fraction only. If the capture follows the pad share of the capacitance (our inference), it goes from 0.85 to
-{t('capture if it scales', 'prod_central')}. The gain of chamber A becomes {t('gain of chamber A', 'prod_central')}&times;10<sup>4</sup>
-and the number of primary electrons per dedicated pulse {t('primary electrons per dedicated pulse', 'prod_central')}&times;10<sup>7</sup>.
-Both are far inside the +35 / &minus;25 % of the gain. The new response kernels will give the real value.</li>
+capture fraction only. The weighting-potential solver was run on the production insulator on 2026-12-14. The capture
+goes from 0.85 to {t('capture with the solver ratios', 'prod_central')} ({t('capture with the solver ratios', 'prod_c_low')} to
+{t('capture with the solver ratios', 'prod_c_high')} over the production bracket). The gain of chamber A becomes
+{t('gain of chamber A', 'prod_central')}&times;10<sup>4</sup> and the number of primary electrons per dedicated pulse
+{t('primary electrons per dedicated pulse', 'prod_central')}&times;10<sup>7</sup>. Both are far inside the +35 / &minus;25 % of the gain.</li>
 </ul>
 
 <h3>The capture fraction is a named input</h3>
 <p>The fraction of the charge on the resistive layer that appears on the pads, {P['inputs']['CAPTURE']}, comes from the
-weighting-potential solver of the shipped insulator. It is the constant <code>CAPTURE</code> in <code>insulator.py</code>. The response
-kernels are being regenerated on the production insulator. The prompt sum rule S(0)/C(0) goes from
-{t('pad share of c', 'shipped')} to between 0.90 and 0.92, and the capture will move by a few per cent with it. We use the present
-value everywhere. When the new kernels are in, change the constant and run <code>production_insulator.py</code> again.</p>
+weighting-potential solver of the shipped insulator. It is the constant <code>CAPTURE</code> in <code>insulator.py</code>. The solver
+was run on the production insulator on 2026-12-14 (MX17_Geant <code>design/report/PRODUCTION_INSULATOR_2026-12-14.md</code>). The prompt
+sum rule S(0)/C(0) goes from {t('pad share of c', 'shipped')} to between 0.90 and 0.92. The capture changes much less, by +0.8 % in the
+central case and by &minus;0.3 to +2.6 % over the bracket. The reason is the first copper layer under the pads. It is 100 &micro;m below
+them in the production board, where the old model had it 264 &micro;m below, and it takes back most of the gain. The table is computed
+with the shipped value in every column, and the capture rows give the change for each production case.</p>
 
 <h3>What this does not establish</h3>
 <ul>

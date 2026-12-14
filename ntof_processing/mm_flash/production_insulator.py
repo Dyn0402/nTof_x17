@@ -81,7 +81,8 @@ def main():
         per(lambda c: W[c]['drain_return']['current_nA']), '{:.1f}')
     add('diffusion', 'sheet resistance rho_s = 1/(D c\'), central (MOhm/sq)', 'report ("frozen 2 MOhm/sq")', 'rho_s',
         per(lambda c: S[c]['rho_s_MOhm']), '{:.2f}')
-    add('diffusion', 'rho_s band from the charge spread (MOhm/sq)', 'RESPONSE_SIM_PLAN T14', 'rho_s',
+    add('diffusion', 'rho_s band from the charge spread (MOhm/sq)',
+        'RESPONSE_SIM_PLAN T14; production redone with each stack\'s own kernels', 'rho_s',
         per(lambda c: f"{S[c]['rho_s_band_MOhm'][0]:.2f}-{S[c]['rho_s_band_MOhm'][1]:.2f}"))
     add('diffusion', 'resistance of one strip rho_s L/w, w = 550 um (GOhm)', '', 'rho_s',
         per(lambda c: S[c]['rho_s_MOhm'] * 1e6 * INS.ESL_LEN_M / 550e-6 / 1e9), '{:.2f}')
@@ -164,8 +165,9 @@ def main():
     cs = INS.CAPTURE_SENSITIVITY
     add('capture', 'capture fraction used (named input)', 'everywhere', 'capture', [INS.CAPTURE] * 4, '{:.3f}',
         'the table is computed with the present value in every column')
-    add('capture', 'capture if it scales with the pad share (inference, not a solver result)', '', 'capture',
-        per(lambda c: cs[c]), '{:.3f}')
+    add('capture', 'capture with the solver ratios of each stack (static solve, 2026-12-14)',
+        'MX17_Geant PRODUCTION_INSULATOR_2026-12-14.md', 'capture',
+        per(lambda c: cs[c]), '{:.3f}', 'solver 0.8530 shipped, 0.8501 / 0.8600 / 0.8750 production')
     add('capture', 'gain of chamber A at 540 V (10^4), measured through the capture', 'abs_gain/FINDINGS.md',
         'capture', per(lambda c: GAIN_A * INS.CAPTURE / cs[c] / 1e4), '{:.2f}',
         'present value 2.5e4; independent of c\' and D')

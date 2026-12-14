@@ -118,12 +118,22 @@ thin the layer further. The glass cloth of the prepreg sets a floor near 40 µm.
 | production, 28 µm of prepreg over the pads | 51 to 58 | 1.19 to 1.34 | 0.901 to 0.912 |
 | production, resin fills the pad gaps (20.8 µm over the pads) | 44 to 50 | 1.36 to 1.53 | 0.913 to 0.922 |
 
-This means three things for the response model. The prompt signal induced on the pads is 2 to 5 % larger than the
-model says. The capacitance of the resistive layer to the pads is 1.2 to 1.5 times larger. The sheet resistance that
-we inferred from the charge spread (1.4 to 2.6 MΩ/□) was inferred with the smaller capacitance, so with the production
-stack-up it becomes 1.2 to 1.5 times smaller, about 0.9 to 2.2 MΩ/□. The reconstruction (`wft/`) does not use the
-insulator thickness: its spreading kernel is calibrated on data. The shipped response kernels are not regenerated.
-Whether to regenerate them is Dylan's decision.
+We solved the response kernels for the production insulator on 2026-12-14
+(`MX17_Geant/design/report/PRODUCTION_INSULATOR_2026-12-14.md`). Three things follow for the response model.
+
+1. The capacitance of the resistive layer per unit area is 1.29 times larger (1.19 to 1.53 over the bracket).
+2. The prompt signal induced on the pads hardly changes. The captured fraction goes from 0.853 to 0.860, which is
+   +0.8 % (−0.3 to +2.6 % over the bracket). The sum rule alone suggested 2 to 5 %. The thinner insulator does give
+   +3 %, but the first copper layer under the pads (L5) is 100 µm below them and not 264 µm, and it takes most of
+   that back. The model treats L5 as a grounded plane, while it is the Y-strip layer, so this number is uncertain at
+   the level of 1 to 2 %.
+3. The sheet resistance that we inferred from the charge spread was 1.4 to 2.6 MΩ/□ with the smaller capacitance.
+   Redone with the kernels of the production insulator it is 1.1 to 2.0 MΩ/□ (1.0 to 2.2 over the bracket).
+
+The reconstruction (`wft/`) does not use the insulator thickness, since its spreading kernel is calibrated on data.
+The shipped kernels stay the default of the solver. The production stack is selectable by name, and kernels of its
+central case are on EOS (`response_sim/s1_w2_prod3498A_nx1560/`). We do not switch the default before we know which
+corner of the production bracket is real.
 
 The material data come from the manufacturers' data sheets found online, not from Bertrand: EM-370(D) has a relative
 permittivity of 4.1 at 1 GHz, EM-528 has 3.5 to 3.8 depending on the resin content, and Upisel-N (on Upilex-VT) has
@@ -157,9 +167,12 @@ permittivity of 4.1 at 1 GHz, EM-528 has 3.5 to 3.8 depending on the resin conte
   and the sentences on the board in the design sections of v2 to v5.
 - Geant4: `MX17_Geant/shared/MX17ModuleGeometry.hh` (`AsBuiltSpec`, MX17_Geant commit `e932346`). The old 1.70 mm
   board is still available as `mm_sim --cad-board`. `MX17_Geant/design/NEEDED_INPUTS.md` §6 has the model table.
-- Response model: `MX17_Geant/response/common/constants.py` records the production values (`PROD_*`) next to the
-  shipped ones. The shipped kernels are unchanged.
-- Board bow: `MX17_Geant/mechanics/pcb_bow/REPORT.md` has an addendum for the 0.50 mm board.
+- Response model: `MX17_Geant/response/common/constants.py` has the production insulator as a named stack next to the
+  shipped one, and `MX17_Geant/design/report/PRODUCTION_INSULATOR_2026-12-14.md` compares the two. The shipped kernels
+  are unchanged and stay the default.
+- Board bow: `MX17_Geant/mechanics/pcb_bow/REPORT.md` is rewritten for the 0.50 mm board.
+- Geant4 comparison of the old and new boards: `MX17_Geant/reports/board_2026-12-14/REPORT.md`.
+- Questions for Stephan and Bertrand that came out of this work: `QUESTIONS_STEPHAN_2026-12-15.md` in this folder.
 
 ## What the thinner board changes in the simulation
 
@@ -191,5 +204,14 @@ uses, so that we know what to check when one of them is used again.
   `rerun/model_audit/followups/fb_bow_maps/physmodel.py` and `make_bow_deck.py` is corrected). The tracked HTML of the
   bow-maps deck is not regenerated, because some bench inputs are not on this machine.
 - The MPGD slides draw the board at 1.70 mm (the constant in `mpgd26/scenes_chamber.py` is corrected, the slides are not rebuilt).
-- Every Geant4 production made before MX17_Geant commit `e932346` has the 1.70 mm board.
+- Every Geant4 production made between 2026-08-06 and MX17_Geant commit `e932346` has the 1.70 mm board. The
+  productions made before 2026-08-06 have the legacy module, a 554 µm board with 104 µm of solid copper. The n_TOF
+  neutron campaign of 23 July is one of them, and `ntof_calorimetry/wall_plastic.py` reads it. A scan of the three
+  boards (`MX17_Geant/reports/board_2026-12-14/REPORT.md`) estimates what changes. The chamber signal does not
+  change. Behind the chamber an electron keeps 0.15 MeV more than with the legacy board and 0.36 MeV more than with
+  the 1.70 mm board, and it scatters about 0.7 times as much. The data-to-Geant4 ratios of the plastic counters
+  (1.02 to 1.05, C1 1.15) would fall by about 0.03, and those of the walls (0.95, 0.96) would rise to about 0.98
+  to 1.01. These are estimates. No analysis was rerun.
+- The energy estimators trained on the single-electron samples of October (`ntof_calorimetry/mm_edep_combo.py`,
+  `g4_response.py`) are on the 1.70 mm board. Below 4 MeV they shift by 0.3 to 0.4 MeV with the production board.
 

@@ -9,7 +9,7 @@
 | diffusion | spread in the 9 us flash window sqrt(2 D t) (mm) | D | 4.25 | 4.25 | 4.25 | 4.25 |
 | diffusion | image-return current Q/tau at 700/540 V (nA) | D | 31.6 | 31.6 | 31.6 | 31.6 |
 | diffusion | sheet resistance rho_s = 1/(D c'), central (MOhm/sq) | rho_s | 2.00 | 1.68 | 1.55 | 1.31 |
-| diffusion | rho_s band from the charge spread (MOhm/sq) | rho_s | 1.42-2.56 | 1.19-2.15 | 1.10-1.98 | 0.93-1.68 |
+| diffusion | rho_s band from the charge spread (MOhm/sq) | rho_s | 1.42-2.56 | 1.24-2.21 | 1.14-2.04 | 0.98-1.74 |
 | diffusion | resistance of one strip rho_s L/w, w = 550 um (GOhm) | rho_s | 1.50 | 1.26 | 1.16 | 0.98 |
 | diffusion | ALTERNATIVE, rho_s held at 2 MOhm/sq: D (m2/s) | rho_s | 1.003 | 0.842 | 0.777 | 0.657 |
 | diffusion | ALTERNATIVE, rho_s held at 2 MOhm/sq: drain time (ms) | rho_s | 17.1 | 20.4 | 22.1 | 26.2 |
@@ -41,12 +41,12 @@
 | gamma-flash | fitted k + k_s (1.27e-3) over the prediction, band 3.10 cm2 | c' | 1.83 | 2.18 | 2.36 | 2.79 |
 | gamma-flash | sheet c' that the fitted k would need, band 3.10 cm2 (uF/m2) | c' | 0.24-0.63 | 0.24-0.63 | 0.24-0.63 | 0.24-0.63 |
 | capture | capture fraction used (named input) | capture | 0.850 | 0.850 | 0.850 | 0.850 |
-| capture | capture if it scales with the pad share (inference, not a solver result) | capture | 0.850 | 0.868 | 0.876 | 0.889 |
-| capture | gain of chamber A at 540 V (10^4), measured through the capture | capture | 2.50 | 2.45 | 2.43 | 2.39 |
-| capture | primary electrons per dedicated pulse in A (10^7) | capture | 3.50 | 3.58 | 3.61 | 3.66 |
-| capture | charge per readout channel in A (pC) | capture | 120 | 123 | 124 | 126 |
-| capture | uniform strip share at 700/540 V (pC) | capture | 131 | 134 | 135 | 137 |
-| capture | strip 32 over the uniform share | capture | 4.14 | 4.05 | 4.02 | 3.95 |
+| capture | capture with the solver ratios of each stack (static solve, 2026-12-14) | capture | 0.850 | 0.847 | 0.857 | 0.872 |
+| capture | gain of chamber A at 540 V (10^4), measured through the capture | capture | 2.50 | 2.51 | 2.48 | 2.44 |
+| capture | primary electrons per dedicated pulse in A (10^7) | capture | 3.50 | 3.49 | 3.53 | 3.59 |
+| capture | charge per readout channel in A (pC) | capture | 120 | 120 | 121 | 123 |
+| capture | uniform strip share at 700/540 V (pC) | capture | 131 | 131 | 132 | 134 |
+| capture | strip 32 over the uniform share | capture | 4.14 | 4.15 | 4.10 | 4.03 |
 | none | charge of the chamber per pulse from the HV current (nC) | none | 143.4 | 143.4 | 143.4 | 143.4 |
 | none | chamber-average parasitic density (pC/cm2) | none | 66.3 | 66.3 | 66.3 | 66.3 |
 | none | gain e-fold (V) | none | 21.7 | 21.7 | 21.7 | 21.7 |

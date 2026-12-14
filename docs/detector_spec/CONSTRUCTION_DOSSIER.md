@@ -125,7 +125,7 @@ Det-3 board is the June chamber A.
 | pillars | [≠] Stephan: Ø 500 µm on a 5 mm pitch. Bulk Gerber: Ø 0.6 mm on a 4.68 mm grid (85 × 85). | [S] vs [G] | ask which is as built |
 | resistive strips | [≠] Stephan: TomoMu screen, 100 µm wide on 488 µm (tbc). Our model and Table 1: 550 µm on 800 µm (Dylan from memory). | [S] vs [D] | ask; affects Table 1 and the Fig. 3 caption |
 | resistive paste | ESL ("hard") on A–E; Saral ("soft") tried first | [S][D] | §4 below |
-| strip thickness, sheet resistance | unknown; 1.4–2.6 MΩ/□ inferred from the charge spread; Stephan will send the bulk-lab resistance values | [?] | |
+| strip thickness, sheet resistance | unknown; 1.1–2.0 MΩ/□ inferred from the charge spread with the production insulator (1.4–2.6 with the insulator assumed before); Stephan will send the bulk-lab resistance values | [?] | |
 | insulator under the strips | 25 µm UBE Upisel (Upilex polyimide) + 28 µm EM-528 prepreg = 53 µm nominal. Whether 28 µm is before or after the resin flows into the pad gaps is not known (20.8 µm over the pads if after). Our response model assumed 50 µm Kapton + 25 µm glue (70.5 µm effective); the production stack gives 44–58 µm effective. | [B] | `stackup_3498A/README.md` |
 | L3 top copper | 9 µm plated to 30 µm, Ni/Au (about 5 µm Ni, 0.1 µm Au); connectors and the resistive-layer contact; **no copper inside the active area** | [B][G] | |
 | L4 pads | 9 µm foil plated to 30 µm (± a few µm); 0.68 mm squares on 0.78 mm (512 × 512) | [B][G] | |

@@ -105,15 +105,16 @@ the same section, and its old version is next to it as `report_pre_2026-12-14.ht
 
 **The two changes are coupled.** The sheet resistance band of 1.42 to 2.56 MΩ/sq was inferred from the charge spread on the
 waveforms with the old c′. That spread is a diffusion, with diffusivity D = 1/(ρ_s c′). The data therefore fix the product
-ρ_s c′, and not ρ_s and c′ separately. We keep D and let ρ_s follow: it falls from 2.0 to 1.55 MΩ/sq (band 1.10 to 1.98).
-We have no measurement of ρ_s on our boards.
+ρ_s c′, and not ρ_s and c′ separately. We keep D and let ρ_s follow: it falls from 2.0 to 1.55 MΩ/sq. The band, redone with the
+kernels of the production insulator, is 1.14 to 2.04 MΩ/sq (0.98 to 2.21 over the production bracket). We have no
+measurement of ρ_s on our boards.
 
 | quantity | depends on | shipped | production, central (bracket) |
 |---|---|---|---|
 | drain time of the sheet | D | 17.1 ms | 17.1 ms (unchanged) |
 | spread of the charge in the 9 µs window | D | 4.25 mm | 4.25 mm (unchanged) |
 | image-return current | D | 32 nA | 32 nA (unchanged) |
-| ρ_s that goes with the measured D | ρ_s | 2.00 MΩ/sq (1.42–2.56) | 1.55 (1.31–1.68), band 1.10–1.98 |
+| ρ_s that goes with the measured D | ρ_s | 2.00 MΩ/sq (1.42–2.56) | 1.55 (1.31–1.68), band 1.14–2.04 |
 | sag at the end of a 90 pC/cm² pulse | c′ | 1.81 V | 1.40 V (1.52–1.18) |
 | gain of the last electrons of the pulse | c′ | 7.9 % lower | 6.2 % lower (6.7–5.2) |
 | predicted gain deficit, dedicated minus parasitic, t = 0 | c′ | 4.5 % | 3.5 % (3.8–2.9); measured 4.6 ± 0.9 (A), 2.7 ± 1.2 (C) |
@@ -121,8 +122,8 @@ We have no measurement of ρ_s on our boards.
 | density at strip 32 over the chamber average, from the compression | c′ | 2.9 | 3.8 (3.5–4.5); the lobe gives 4.1 |
 | per-proton deficit predicted from the lobe density | c′ | 10.1 % | 8.2 % (8.8–7.1); measured 7.6 % |
 | deficit measured at strip 32, sag at strip 32 from it | none | 7.6 %, 3.9 V | the same |
-| gas gain of A at 540 V | capture | 2.5 × 10⁴ | 2.43 × 10⁴ if the capture follows the pad share (inference) |
-| primary electrons per dedicated pulse in A | capture | 3.5 × 10⁷ | 3.6 × 10⁷, the same assumption |
+| gas gain of A at 540 V | capture | 2.5 × 10⁴ | 2.48 × 10⁴ (2.51–2.44), capture 0.850 → 0.857 from the solver |
+| primary electrons per dedicated pulse in A | capture | 3.5 × 10⁷ | 3.53 × 10⁷ (3.49–3.59) |
 | charge per flash (HV current), charge per strip | none | 143 nC, 542 pC | the same |
 
 **Which conclusions change.** None of the headline results. The charge is deposited by fast-neutron secondaries and photons
@@ -135,7 +136,7 @@ compression and the waveform lobe, agreed to a factor 1.4 before and agree to a 
 
 **Open and unchanged.** The recovery time is not determined (17 ms with an offset, or 58 ± 17 ms in A). The drain time
 depends on D and stays at 17 ms. To explain 58 ms the sheet needs ρ_s = 5.2 MΩ/sq with the production c′, against a band of
-1.10 to 1.98. The in-pulse sag that the fit needs is 1.0 to 2.7 times the prediction with the production c′ (0.8 to 2.1
+1.14 to 2.04. The in-pulse sag that the fit needs is 1.0 to 2.7 times the prediction with the production c′ (0.8 to 2.1
 before). The collection band of 3.10 or 5.65 cm² matters more than the insulator.
 
 **The capture fraction is a named input.** The fraction of the charge on the resistive layer that appears on the pads,

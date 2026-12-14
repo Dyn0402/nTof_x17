@@ -855,7 +855,7 @@ spread seen on the waveforms, with the c&prime; of the old insulator. That sprea
 diffusivity D = 1/(&rho;<sub>s</sub>c&prime;). The waveforms therefore fix the product &rho;<sub>s</sub>c&prime;, and not
 the two factors.</p>
 <p>We keep D at its shipped value, 1.003 m&sup2;/s. Then &rho;<sub>s</sub> becomes
-1.55 M&Omega;/sq, with a band of 1.10-1.98. Every
+1.55 M&Omega;/sq, with a band of 1.14-2.04. Every
 quantity that depends on D alone keeps its value. This is the drain time, the spread in the 9 &micro;s window and the
 image-return current.</p>
 <p>A quantity that depends on c&prime; alone changes. This is the voltage that a charge density puts on the sheet
@@ -886,7 +886,7 @@ shipped column reproduces the numbers above exactly. The capture fraction is the
 <tr><td>spread in the 9 us flash window sqrt(2 D t) (mm)</td><td class="dep">D</td><td>4.25</td><td>4.25</td><td>4.25</td><td>4.25</td></tr>
 <tr><td>image-return current Q/tau at 700/540 V (nA)</td><td class="dep">D</td><td>31.6</td><td>31.6</td><td>31.6</td><td>31.6</td></tr>
 <tr><td>sheet resistance &rho;<sub>s</sub> = 1/(D c&prime;), central (MOhm/sq)</td><td class="dep">&rho;<sub>s</sub></td><td>2.00</td><td>1.68</td><td>1.55</td><td>1.31</td></tr>
-<tr><td>&rho;<sub>s</sub> band from the charge spread (MOhm/sq)</td><td class="dep">&rho;<sub>s</sub></td><td>1.42-2.56</td><td>1.19-2.15</td><td>1.10-1.98</td><td>0.93-1.68</td></tr>
+<tr><td>&rho;<sub>s</sub> band from the charge spread (MOhm/sq)</td><td class="dep">&rho;<sub>s</sub></td><td>1.42-2.56</td><td>1.24-2.21</td><td>1.14-2.04</td><td>0.98-1.74</td></tr>
 <tr><td>resistance of one strip &rho;<sub>s</sub> L/w, w = 550 um (GOhm)</td><td class="dep">&rho;<sub>s</sub></td><td>1.50</td><td>1.26</td><td>1.16</td><td>0.98</td></tr>
 <tr><td>ALTERNATIVE, &rho;<sub>s</sub> held at 2 MOhm/sq: D (m2/s)</td><td class="dep">&rho;<sub>s</sub></td><td>1.003</td><td>0.842</td><td>0.777</td><td>0.657</td></tr>
 <tr><td>ALTERNATIVE, &rho;<sub>s</sub> held at 2 MOhm/sq: drain time (ms)</td><td class="dep">&rho;<sub>s</sub></td><td>17.1</td><td>20.4</td><td>22.1</td><td>26.2</td></tr>
@@ -919,14 +919,14 @@ shipped column reproduces the numbers above exactly. The capture fraction is the
 <tr><td>fitted k (0.55-1.46e-3) over the prediction, band 3.10 cm2</td><td class="dep">c&prime;</td><td>0.8-2.1</td><td>0.9-2.5</td><td>1.0-2.7</td><td>1.2-3.2</td></tr>
 <tr><td>fitted k + k_s (1.27e-3) over the prediction, band 3.10 cm2</td><td class="dep">c&prime;</td><td>1.83</td><td>2.18</td><td>2.36</td><td>2.79</td></tr>
 <tr><td>sheet c&prime; that the fitted k would need, band 3.10 cm2 (uF/m2)</td><td class="dep">c&prime;</td><td>0.24-0.63</td><td>0.24-0.63</td><td>0.24-0.63</td><td>0.24-0.63</td></tr>
-<tr><th colspan="7" class="grp">What the capture fraction moves (named input, not yet re-solved)</th></tr>
+<tr><th colspan="7" class="grp">What the capture fraction moves (named input, solved for each stack on 2026-12-14)</th></tr>
 <tr><td>capture fraction used (named input)</td><td class="dep">capture</td><td>0.850</td><td>0.850</td><td>0.850</td><td>0.850</td></tr>
-<tr><td>capture if it scales with the pad share (inference, not a solver result)</td><td class="dep">capture</td><td>0.850</td><td>0.868</td><td>0.876</td><td>0.889</td></tr>
-<tr><td>gain of chamber A at 540 V (10^4), measured through the capture</td><td class="dep">capture</td><td>2.50</td><td>2.45</td><td>2.43</td><td>2.39</td></tr>
-<tr><td>primary electrons per dedicated pulse in A (10^7)</td><td class="dep">capture</td><td>3.50</td><td>3.58</td><td>3.61</td><td>3.66</td></tr>
-<tr><td>charge per readout channel in A (pC)</td><td class="dep">capture</td><td>120</td><td>123</td><td>124</td><td>126</td></tr>
-<tr><td>uniform strip share at 700/540 V (pC)</td><td class="dep">capture</td><td>131</td><td>134</td><td>135</td><td>137</td></tr>
-<tr><td>strip 32 over the uniform share</td><td class="dep">capture</td><td>4.14</td><td>4.05</td><td>4.02</td><td>3.95</td></tr>
+<tr><td>capture with the solver ratios of each stack (static solve, 2026-12-14)</td><td class="dep">capture</td><td>0.850</td><td>0.847</td><td>0.857</td><td>0.872</td></tr>
+<tr><td>gain of chamber A at 540 V (10^4), measured through the capture</td><td class="dep">capture</td><td>2.50</td><td>2.51</td><td>2.48</td><td>2.44</td></tr>
+<tr><td>primary electrons per dedicated pulse in A (10^7)</td><td class="dep">capture</td><td>3.50</td><td>3.49</td><td>3.53</td><td>3.59</td></tr>
+<tr><td>charge per readout channel in A (pC)</td><td class="dep">capture</td><td>120</td><td>120</td><td>121</td><td>123</td></tr>
+<tr><td>uniform strip share at 700/540 V (pC)</td><td class="dep">capture</td><td>131</td><td>131</td><td>132</td><td>134</td></tr>
+<tr><td>strip 32 over the uniform share</td><td class="dep">capture</td><td>4.14</td><td>4.15</td><td>4.10</td><td>4.03</td></tr>
 <tr><th colspan="7" class="grp">Measured, no insulator in it</th></tr>
 <tr><td>charge of the chamber per pulse from the HV current (nC)</td><td class="dep">none</td><td>143.4</td><td>143.4</td><td>143.4</td><td>143.4</td></tr>
 <tr><td>chamber-average parasitic density (pC/cm2)</td><td class="dep">none</td><td>66.3</td><td>66.3</td><td>66.3</td><td>66.3</td></tr>
@@ -953,7 +953,7 @@ two insulators apart.</li>
 <li><strong>The recovery time does not move, and its problem stays.</strong> The fitted time without an offset is 58 &plusmn; 17 ms in
 chamber A. At the measured D this needs &rho;<sub>s</sub> of 5.2
 M&Omega;/sq with the production c&prime; (6.8 before). The band is
-1.10-1.98 M&Omega;/sq. The tension between the drain time of the board and the recovery time of the gain
+1.14-2.04 M&Omega;/sq. The tension between the drain time of the board and the recovery time of the gain
 is therefore the same as before.</li>
 <li><strong>The in-pulse sag is under-predicted by a little more.</strong> The fitted coefficient k is
 0.8-2.1 times the prediction with the old c&prime; and 1.0-2.7 times with the
@@ -961,18 +961,21 @@ production c&prime; (collection band 3.10 cm&sup2;). The fit asks for a sheet c&
 0.24-0.63 &micro;F/m&sup2;, which is below both. The mechanism still has the right size, within a factor 2 to 3,
 and the unresolved collection band (3.10 or 5.65 cm&sup2;) is a larger uncertainty than the insulator.</li>
 <li><strong>The gain of 2.5&times;10<sup>4</sup> and the charge per flash do not depend on c&prime;.</strong> They depend on the
-capture fraction only. If the capture follows the pad share of the capacitance (our inference), it goes from 0.85 to
-0.876. The gain of chamber A becomes 2.43&times;10<sup>4</sup>
-and the number of primary electrons per dedicated pulse 3.61&times;10<sup>7</sup>.
-Both are far inside the +35 / &minus;25 % of the gain. The new response kernels will give the real value.</li>
+capture fraction only. The weighting-potential solver was run on the production insulator on 2026-12-14. The capture
+goes from 0.85 to 0.857 (0.847 to
+0.872 over the production bracket). The gain of chamber A becomes
+2.48&times;10<sup>4</sup> and the number of primary electrons per dedicated pulse
+3.53&times;10<sup>7</sup>. Both are far inside the +35 / &minus;25 % of the gain.</li>
 </ul>
 
 <h3>The capture fraction is a named input</h3>
 <p>The fraction of the charge on the resistive layer that appears on the pads, 0.85, comes from the
-weighting-potential solver of the shipped insulator. It is the constant <code>CAPTURE</code> in <code>insulator.py</code>. The response
-kernels are being regenerated on the production insulator. The prompt sum rule S(0)/C(0) goes from
-0.882 to between 0.90 and 0.92, and the capture will move by a few per cent with it. We use the present
-value everywhere. When the new kernels are in, change the constant and run <code>production_insulator.py</code> again.</p>
+weighting-potential solver of the shipped insulator. It is the constant <code>CAPTURE</code> in <code>insulator.py</code>. The solver
+was run on the production insulator on 2026-12-14 (MX17_Geant <code>design/report/PRODUCTION_INSULATOR_2026-12-14.md</code>). The prompt
+sum rule S(0)/C(0) goes from 0.882 to between 0.90 and 0.92. The capture changes much less, by +0.8 % in the
+central case and by &minus;0.3 to +2.6 % over the bracket. The reason is the first copper layer under the pads. It is 100 &micro;m below
+them in the production board, where the old model had it 264 &micro;m below, and it takes back most of the gain. The table is computed
+with the shipped value in every column, and the capture rows give the change for each production case.</p>
 
 <h3>What this does not establish</h3>
 <ul>

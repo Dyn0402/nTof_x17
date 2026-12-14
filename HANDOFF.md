@@ -278,7 +278,7 @@ own expected residual width σ_i, test it, and try matching hits within n σ_i i
 
 ## Readout board stack-up: Bertrand's production stack-up is in (updated 2026-12-14, dylan-MS-7C84)
 
-**Resume:** Bertrand's production stack-up (board 0.53 mm) is filed and in Geant4, the spec and Paper I; next: Dylan decides on the response kernels, and asks Stephan about the CAD's 1.70 mm.
+**Resume:** Bertrand's production stack-up (board 0.53 mm) is in Geant4, the spec and Paper I, and its consequences are worked through (kernels, bow, capacitances, γ-flash, Geant4 scan); next: the meeting with Stephan on 12-15, questions in `docs/detector_spec/stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md`.
 
 **Goal:** get the as-built readout-board stack-up (layer order, copper and dielectric thicknesses, materials) for Paper I and
 the Geant4 material model.
@@ -300,18 +300,47 @@ the Geant4 material model.
   deposit is unchanged and 8 MeV electrons leave 358 keV less in the board, so the scintillators behind see about 5 % more.
   The board-bow model gives about twice the bow for the 0.50 mm board (`MX17_Geant/mechanics/pcb_bow/REPORT.md` addendum).
 
+**Consequences worked through on 2026-12-14 (sub-sessions; every item is committed):**
+- Response kernels (`MX17_Geant/design/report/PRODUCTION_INSULATOR_2026-12-14.md`): the production insulator is a named
+  stack of the solver, the shipped stack stays the default. Capacitance of the resistive layer ×1.29 (1.19 to 1.53).
+  Prompt capture 0.853 → 0.860 only, because L5 is 100 µm under the pads and not 264 µm. Sheet resistance from the
+  charge spread 1.4–2.6 → 1.1–2.0 MΩ/□. Central W2 kernels (nx 1560) on EOS
+  `response_sim/s1_w2_prod3498A_nx1560/`. `wft/` and the passes do not read any of this.
+- Board bow (`MX17_Geant/mechanics/pcb_bow/REPORT.md`, rewritten): 1.11 mm at 3 mbar nominal, 0.48 to 1.61 mm over the
+  mountings, measured 1.2 to 2.3 mm. Pressure can explain a large part of the dish or all of it. The in-plane hold of
+  the edge, the Rohacell bond and the unrecorded overpressure decide. Paper I bow appendix (v2 to v5) and the slide
+  note `/notes/mx17-board-mechanics.html` carry the new numbers.
+- Board capacitances (`docs/detector_spec/stackup_3498A/capacitance/REPORT.md`): +10 %, not ×2.5. Strip 134–147 pF,
+  direct neighbour pulse 2–2.5 %. The ranking of coupling mechanisms in Paper II is unchanged.
+- γ-flash accounting (`ntof_processing/mm_flash/production_insulator_table.md`, `ntof_gamma_flash/README.md`): headline
+  results unchanged. Sag 1.81 → 1.40 V, predicted gain deficit 4.5 → 3.5 %. The capture and the sheet-resistance band
+  are the solver's values (`insulator.CAPTURE_V6`, `RHO_S_BAND_REDO_MOHM`).
+- Geant4 scan (`MX17_Geant/reports/board_2026-12-14/REPORT.md`): chamber signal and backscatter unchanged. Behind the
+  chamber, 365 keV less in the board, scattering 11.3° → 7.6° at 8 MeV. Three simulated boards exist: legacy (before
+  08-06, includes the July neutron campaign that `ntof_calorimetry/wall_plastic.py` reads), 1.70 mm (08-06 to 12-14),
+  production (after). Estimated data/Geant4 ratios with the new board: plastics about 0.03 lower, walls 0.98 to 1.01.
+- Project sweep: MX17_Full_Geant (three branches), lnl_x17 and x17_facility_search notes corrected. The list of
+  analyses that still carry an old board is in `docs/detector_spec/stackup_3498A/README.md`.
+- Spec page: the mesh entry now has Stephan's answer of 11-24 (ASADA 45/19, calendered to 20 µm) next to the measured
+  sample, and the sheet resistance band is 1.1–2.0 MΩ/□.
+
 **Next steps:**
-1. Dylan decides whether to regenerate the response kernels on the production insulator (MX17_Geant
-   `response/common/constants.py`, `PROD_*`). Nothing is regenerated. `wft/` does not use the insulator thickness.
-2. Ask Stephan what fills the rest of the CAD's 1.70 mm slot under the board (Bertrand does not know, he suggests the
-   multiplexing card). Geant4 puts the board directly on the Rohacell.
-3. Optional follow-up to Bertrand (Dylan's call): is 28 µm the prepreg before or after pressing, are the pad vias (L4 to L7)
-   open too, are the Gerbers of 2025-05-23 the production revision. `followup_questions_draft.txt` is partly answered
-   (copper thicknesses, Ni/Au, via fill).
-4. Republished on 2026-12-14 with the production stack-up: the specification page (`/notes/mx17-detector-spec.html`) and the
-   3D readout note (`/notes/mx17-readout-stack-3d.html`, site commit `7c9e5e0`). Not updated: the published bow note
-   (`/notes/mx17-board-mechanics.html`), which still describes a 1.6 mm board.
-5. Simulations made before MX17_Geant `e932346` are on the 1.70 mm board. The lxplus clones are not updated.
+1. Meeting with Stephan on 2026-12-15: `docs/detector_spec/stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md`. The answers
+   that change numbers: what fills the 1.70 mm slot, how the Rohacell is attached, how the board edge is held, the
+   overpressure, the sheet resistance, the resistive-strip pitch, which mesh.
+2. After the answers: decide the insulator corner and whether the kernel default changes; fix the bow range; put the
+   slot answer in Geant4 if something is glued under the board.
+3. Optional follow-up to Bertrand (Dylan's call): is 28 µm the prepreg thickness over the pads after pressing, are the
+   pad vias (L4 to L7) open, which EM-370 grade and resin content, are the Gerbers of 2025-05-23 the production
+   revision. `followup_questions_draft.txt` is partly answered.
+4. Not rebuilt: the γ-flash site note (four places listed in `ntof_gamma_flash/README.md`), the bow-maps deck HTML
+   (`rerun/model_audit/followups/fb_bow_maps/deck/`, bench inputs missing on the desktop), the MPGD slides, the
+   Paper I Fig. 3(b)/(c) drawings of the resistive strips and the mesh (wait for Stephan).
+5. Not rerun: every Geant4-based analysis. When simulations are next regenerated they get the production board. The
+   lxplus clones of MX17_Geant are not updated. The calorimetry energy estimators trained on the October singles
+   (1.70 mm board) shift by 0.3 to 0.4 MeV below 4 MeV.
+6. Paper I material table: the via barrels (about 0.06 % X0) are not in it, and the glass-epoxy radiation length
+   differs from the Geant4 material (19.4 against 16.9 cm). Both are marked in the draft.
 
 **Gotchas / decisions:**
 - Dylan: keep emails to Bertrand short, ask the broad question first and follow up later; English only; leave the resistive
@@ -320,8 +349,12 @@ the Geant4 material model.
   third naming (ltop, L2 to L5, Bot). The table in the README maps the three.
 - The copper areas on the production sheet are larger than the Gerber areas by a constant ~9.5 dm² on the inner layers.
   We read this as copper on the production panel border. This is our inference, not Bertrand's statement.
-- The Paper I mesh (19/45 µm, 20 µm) differs from the measured mesh in MX17_Geant (18/50 µm, 11 µm). Older than this work,
-  not changed here.
+- The Paper I mesh (19/45 µm, 20 µm) differs from the measured mesh in MX17_Geant (18/50 µm, 11 µm), by a factor 3 to 4 in
+  steel mass. Not changed. It is question 14 for Stephan.
+- The kernel model treats L5 as a grounded plane. With the production board this moves the prompt capture by a few
+  percent, so model the Y strips before making the production stack the default.
+- Sub-sessions cannot write Markdown reports. Two reports (capacitance, Geant4 scan) were saved by the orchestrating
+  session from the sub-session's returned text.
 - The hub mail API can create CERN drafts (attachments work) but not delete them.
 
 ## Drift gap near the record end + chamber D's failed stack fit — updated 2026-11-25 (dylan-MS-7C84)

@@ -1,0 +1,109 @@
+# Readout board 3498-A: what we learned and what to ask Stephan (meeting of 2026-12-15)
+
+Bertrand Mehl sent the production stack-up of the readout board on 2026-12-14. The board is 0.53 mm thick, and 0.50 mm
+inside the active area. We had assumed 1.70 mm from the mechanical CAD. This page lists what changed and the questions
+that the new numbers raise. The questions are ordered by how much the answer changes a number of ours. Each question
+names the number that it changes.
+
+The detectors are gone, so every question asks for something Stephan knows or has on record. None asks for a new
+measurement.
+
+## What changed, in one table
+
+| quantity | before | with the production board | where |
+|---|---|---|---|
+| board thickness in the active area | 1.53 mm of laminate (1.70 mm body) | 0.50 mm | `README.md` in this folder |
+| material behind the gas | 1.26 % X0 in the Geant4 board | 0.63 % X0 | `MX17_Geant/reports/board_2026-12-14/REPORT.md` |
+| energy an electron of 7 MeV leaves in the board | 576 keV | 210 keV | same |
+| scattering behind the board at 8 MeV | 11.3° | 7.6° | same |
+| chamber signal in the simulation | 8.72 keV in the drift gas | 8.73 keV, unchanged | same |
+| insulator between resistive strips and pads | 70.5 µm effective | 53 µm (44 to 58) | `README.md` |
+| capacitance of the resistive layer | 0.50 µF/m² | 0.64 µF/m² (0.59 to 0.76) | `MX17_Geant/design/report/PRODUCTION_INSULATOR_2026-12-14.md` |
+| prompt charge captured by the pads | 0.853 | 0.860 (0.850 to 0.875) | same |
+| sheet resistance inferred from the charge spread | 1.4 to 2.6 MΩ/□ | 1.1 to 2.0 MΩ/□ (1.0 to 2.2) | same |
+| capacitance of one readout strip | 121 to 138 pF | 134 to 147 pF | `capacitance/REPORT.md` |
+| direct pulse on a neighbouring strip | 1 to 2 % | 2 to 2.5 % | same |
+| bending stiffness of the board | 7.4 N·m | 0.30 N·m | `MX17_Geant/mechanics/pcb_bow/REPORT.md` |
+| dish from 3 mbar of overpressure | 0.25 to 0.44 mm | 1.1 mm (0.5 to 1.6) | same |
+| measured dish, for comparison | 1.2 to 2.3 mm | 1.2 to 2.3 mm | bench bow maps |
+
+The reconstruction does not use any of these numbers, so no track or angle changes. The γ-flash headline results do
+not change either.
+
+## 1. How the board is held (decides the bow)
+
+With a 0.50 mm board, the gas overpressure can explain a large part of the dish, or all of it. The model cannot say
+which, because two inputs are unknown. They are the overpressure and the way the board edge is held.
+
+1. **What fills the 1.70 mm slot of the CAD under the active area?** Is a plate or a stiffener glued under the board,
+   or does the board lie directly on the Rohacell? Bertrand suggests that the 1.70 mm is the MUX card. If a glued plate
+   fills the slot, 3 mbar gives 0.57 mm and not 1.1 mm, and the Geant4 material goes back toward the old value.
+2. **How is the Rohacell attached to the board?** Glued over the full face, taped (where), or loose? Glued gives
+   0.68 mm at 3 mbar, loose gives 1.11 mm.
+3. **Is the 25 µm mylar on the back of the Rohacell bonded to it?** The skin is most of the bending stiffness of the
+   Rohacell.
+4. **Does the gas frame bottom on the board, or does it ride on the O-ring? How tight are the screws, and do they pass
+   through clearance holes in the board?** This sets whether the board edge can slide in its plane. An edge that
+   cannot move gives 0.87 mm at 3 mbar, a free edge gives 1.38 mm.
+5. **What overpressure did the chambers run at, on the bench and at n_TOF?** A bubbler height or a memory of how much
+   the window bulged is enough. The nominal model needs 3.6 mbar for 1.2 mm and 8.6 mbar for 1.7 mm.
+6. **Did the bulked boards curl when they were free, before mounting?** The mesh at 12 N/cm sits 0.4 mm above the
+   middle of the board and bends it. A free board would curl by a few centimetres in our estimate.
+7. **Where does the mesh end, relative to the 402 mm aperture of the support plate?** And is 12 N/cm the tension
+   before or after the 145 °C cure?
+
+## 2. The insulator and the resistive strips (decide the response model)
+
+8. **Was the sheet resistance of the resistive strips measured on these boards, per square or per strip end to end?**
+   This is the one number the charge-sharing model cannot get from the data. The data fix the product of the sheet
+   resistance and the capacitance only. We infer 1.1 to 2.0 MΩ/□.
+9. **Resistive strip width and pitch.** The paper says 100 µm on 488 µm "to be confirmed", and some figures still
+   draw 550 µm on 800 µm. Which is right, and how many strips are there?
+10. **Strip thickness after curing, and the paste (grade, supplier).**
+11. For Bertrand: **is the 28 µm of EM-528 the thickness over the pad faces after pressing?** If the resin fills the
+    100 µm channels between the 30 µm pads, 20.8 µm is left over the pads. This is the whole width of our bracket
+    (44 to 58 µm effective).
+12. For Bertrand: **are the pad vias (L4 to L7) open, like the L3 to L4 vias?** Open vias could take more resin from
+    the prepreg over the pads. With 20 µm of plating the barrels add about 0.06 % X0, which is not in our table yet.
+13. For Bertrand: **which EM-370 grade, and what resin content do the prepregs have?** We need the permittivity (we
+    use 3.2 to 3.8 for EM-528 and 4.1 for EM-370) and the radiation length (the Geant4 model has 16.9 cm, the paper
+    table 19.4 cm).
+
+## 3. Mesh (changes the material next to the gas)
+
+14. **Which mesh is on the chambers?** Stephan said ASADA 45/19 calendered to 20 µm (2026-11-24). The sample under the
+    microscope shows wires 18 µm wide on a 68 µm pitch and a thickness of 11 µm. Calendering does not remove steel, so
+    these two differ by a factor 3 to 4 in mass (about 0.007 against 0.0018 g/cm²). The paper uses Stephan's values
+    and the Geant4 model uses the sample. Is 20 µm measured or nominal, and is the sample the same mesh?
+15. **Is the mesh of chambers A to E floating or grounded at the board?**
+16. **Pillars:** Ø 500 µm on 5 mm, or Ø 0.6 mm on the 4.68 mm grid of the Gerber?
+
+## 4. Electronics (changes the noise and cross-talk estimate)
+
+17. **What is the capacitance of the connector, the flex and the cable between the board and the FEU?** The pedestals
+    imply 205 to 280 pF in total at the amplifier input, and the strip is 134 to 147 pF of that.
+18. **Is there any record of a strip capacitance or of a test-pulse response on these boards?** Every capacitance we
+    quote is computed.
+
+## 5. Paper I questions that are still open (from the notes in the draft)
+
+19. Window: 60 µm? Aluminised on one side or both, and which side faces the gas?
+20. Cathode: copper on both sides ("double copper drift")? How thick?
+21. Field cage: ring width, height, pitch and the resistor chain. Was chamber B's chain missing or never fitted?
+22. Is the 5 mm space between the window and the cathode flushed by the gas?
+23. Rohacell grade, and the back foil (thickness, aluminised or not).
+24. Which boards were re-printed or re-bulked before June, and how often? What distinguishes A and B from C, D and E?
+25. Which chambers had the developing residue? Do chamber E's bands of broken strips match a production step?
+26. Are there bulk-lab records (resistances, HV-test currents per board, photos), and a written result of the small
+    board tests of October and November 2025?
+27. The ~19 mm dead band at each y end: is it the covered region where the resistive strips end?
+28. For Bertrand: are the Gerber files of 2025-05-23 the production revision?
+
+## What we cannot answer from the data
+
+- The bench overpressure was never recorded, so the share of the dish that comes from pressure stays open unless
+  Stephan remembers it.
+- The existing bow maps cannot separate pressure from a built-in shape of the board.
+- No measured capacitance, sheet resistance or injection data exist for these boards.
+- Every Geant4 production made before 2026-12-14 has a thicker board. The chamber signal is not affected. Simulated
+  energies and scattering behind the chamber are affected, and we have estimated the size but not rerun the analyses.
