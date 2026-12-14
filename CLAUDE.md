@@ -183,6 +183,11 @@ from the control-room browser with no file-system access.
   the part common to all chambers means anything. Evidence and the mistake it
   came from: `capsule_y.py --sensitivity` and the Outcome box of
   `sept26_prelim_analysis/HANDOFF_CAPSULE_Y.md`.
+- **The detector description changed on 2026-12-14** (board 0.53 mm not 1.70 mm; insulator under the resistive strips
+  53 µm effective not 70.5; mesh Asada MS-400/19, 19 µm wire, calendered to 23 µm, 0.0071 g/cm²). The reconstruction reads
+  none of it. Every Geant4 sample, response kernel and field map made before that date carries an older chamber. Before
+  quoting a simulated number, or working in a folder that uses one, read `docs/detector_spec/CHANGES_2026-12-14.md`: it
+  says which simulation has which chamber, what is redone and what is still to do, folder by folder.
 - **SPS gas:** the CO₂ epoch (runs 53–58 and run 59's beam data) is the ATLAS NSW mixture Ar/CO₂/iC₄H₁₀ **93/5/2**, never 95/3/2; the CF₄
   epoch is 88/10/2; `run_config.json`'s `Ar/Iso 95/5` is stale. Evidence and what still carries 95/3/2:
   `docs/GAS_MIXTURES.md`.
