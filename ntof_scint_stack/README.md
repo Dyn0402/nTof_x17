@@ -23,6 +23,15 @@ python3 ~/PycharmProjects/dylan-cern-site/scripts/add-note.py \
     /media/dylan/data/x17/scint_stack/deck/scint-stack.html --slug scint-stack --force --deploy
 ```
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- No stored result here is computed from a Geant4 sample. The extrapolation, efficiency and response maps use data only.
+- Geant4 enters in two places. The counter positions drawn in `make_deck.py` come from the survey in `MX17_Full_Geant/include/SimConfig.hh`, which the board does not change. The explanation of the wall-pointing effect (λ = 0.85) by beam-electron scattering rests on Geant4 libraries of the legacy module and of the 1.70 mm CAD board.
+- Estimate (`MX17_Geant/reports/board_2026-12-14/REPORT.md`): the production board scatters 0.67 to 0.72 times as much as the old one, and both old libraries scatter 1.4 to 1.5 times too much. The direction is that Geant4 moves toward the data. The report cannot size how much of λ = 0.85 stays attributed to scattering.
+- Still to do: when the Geant4 libraries are regenerated (see `ntof_calorimetry/README.md`), redo the scattering comparison and the sentence in the slide note and in "On n_TOF pass 1" below.
+- Not affected: the λ values and the efficiency maps as measured numbers. They are data.
+- Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## On n_TOF pass 1 (2026-11-20)
 
 `extract --src <out>/stage3_pass1` (the analysis view: k = 1, `tan_raw_*` = the v(t) tan) and `ana --arms ACD` (B has no

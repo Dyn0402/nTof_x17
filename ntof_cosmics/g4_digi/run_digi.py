@@ -8,6 +8,18 @@ through the production reconstruction under a bundle.
     PYTHONPATH=. .venv/bin/python ntof_cosmics/g4_digi/run_digi.py g4 --steps <steps.parquet>
 
 Outputs: OUT/<label>.parquet, one row per digitised event (truth + reco row).
+
+Detector description changed on 2026-12-14: what this folder still carries
+  The step libraries in /media/dylan/data/x17/ntof_cosmics/g4_digi (steps_nose of 2026-10-07 = legacy module,
+  steps_single of 2026-10-07 and steps_ear2_L19p5 of 2026-10-15 = 1.70 mm CAD board, placeholder mesh) and the
+  g4_angle reductions behind them were made before the production board (0.50 mm) and the Asada MS-400/19 mesh
+  (0.0071 g/cm2). The dates are file dates, not sidecar entries.
+  Estimate (MX17_Geant/reports/board_2026-12-14/REPORT.md, mesh_2026-12-14/REPORT.md): the gas deposit changes by
+  +0.5 % (mesh) and the fraction of events with a track returning into the gas by 0.1 percentage points. These
+  libraries are gas-only, so the digitised angles and the pose fits are not expected to change.
+  Still to do: nothing, unless the libraries are regenerated. Not affected: run_pass1.sh products as digitised gas
+  quantities. The scattering behind the board in the same libraries is affected (see ntof_calorimetry/README.md).
+  Ledger: docs/detector_spec/CHANGES_2026-12-14.md in nTof_x17.
 """
 from __future__ import annotations
 

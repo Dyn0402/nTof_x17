@@ -3,6 +3,14 @@
 **Written 2026-10-13** at Dylan's request. This is an exploratory study: it may not converge to anything useful.
 That is an acceptable result, as long as the report says which parameters the data constrain and which they do not.
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- The pose fits compare data with Geant4 track libraries (`g4_digi`, the real-gun reruns of 2026-10-14, condor 4454431 and 4454432). These are made with the 1.70 mm CAD board and the placeholder mesh. The date is inferred from the cluster numbers.
+- Estimate (`MX17_Geant/reports/board_2026-12-14/REPORT.md`, point 5; `mesh_2026-12-14/REPORT.md`): gas-only quantities such as these tracks change by less than the backscatter limit. The mesh changes the fraction of events with a track returning into the gas from 0.44 % to 0.56 %.
+- Still to do: nothing is needed for the fitted pose. Rerun only if the libraries are regenerated for another reason.
+- Not affected: the corrected source heights (-31 mm A, -35 mm C), the shear, and the tilt. The Geant4 nose estimate (-28 mm) is a geometry result, not a board result.
+- Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 Read first:
 - `SAME_CHAMBER_PAIRS.md`, section "Follow-up 2026-10-13 (day)".
 - The slide note <https://dylan-neff.web.cern.ch/notes/same-chamber-pairs.html>, slides 2–3 and 6–7.

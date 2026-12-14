@@ -64,7 +64,8 @@ which, because two inputs are unknown. They are the overpressure and the way the
     100 µm channels between the 30 µm pads, 20.8 µm is left over the pads. This is the whole width of our bracket
     (44 to 58 µm effective).
 12. For Bertrand: **are the pad vias (L4 to L7) open, like the L3 to L4 vias?** Open vias could take more resin from
-    the prepreg over the pads. With 20 µm of plating the barrels add about 0.06 % X0, which is not in our table yet.
+    the prepreg over the pads. **What is the plating thickness in the barrels?** We assume 20 µm, which
+    gives 0.055 % X0 for the barrels (a row of the Paper I material table since 2026-12-14).
 13. For Bertrand: **which EM-370 grade, and what resin content do the prepregs have?** We need the permittivity (we
     use 3.2 to 3.8 for EM-528 and 4.1 for EM-370) and the radiation length (the Geant4 model has 16.9 cm, the paper
     table 19.4 cm).

@@ -15,7 +15,7 @@ MX17_Full_Geant uses, mirrored in scripts/model/mx17_model.py):
 
   drift cathode        50 um kapton + 9 um Cu cladding            [CAD]
   drift volume         30 mm, kapton back to mesh front           [CAD/run config]
-  micromesh            woven, 19 um wire / 48 um opening          [placeholder]
+  micromesh            woven, 19 um wire / 44.5 um opening (Asada MS-400/19, 63.5 um pitch, calendered to 23 um)
   amplification gap    150 um, mesh to the resistive film         [garfield_sim/
                                                                    mm_config.py]
   (1) ESL resistive strips  550 um wide, 250 um gaps -> 0.80 mm   [confirmed

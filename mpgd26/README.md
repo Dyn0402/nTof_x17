@@ -17,6 +17,15 @@ Everything is driven from the run configs and the measured records, so a figure
 can be re-rendered from a different angle, at a different size, in a different
 theme, or with a different chamber in a slot, without redrawing anything.
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- The chamber figures `chamber_exploded` (and its slide copy `chamber_exploded_slide`) and the board-peel figure, and the slides in `slides/` that use them (`slides/assets/img`, `slides/HANDOFF_board_peel.md`), were rendered before 2026-12-14. They draw the readout board as the 1.70 mm CAD body and the mesh as the placeholder weave (19 µm wire, 48 µm opening).
+- The constants in `scenes_chamber.py` are now the production values: board 0.53 mm (0.50 mm in the active area) and the Asada MS-400/19 mesh (19 µm wire, 44.5 µm opening, 63.5 µm pitch, calendered to 23 µm). The images and the slides are not rebuilt. The module docstring of `scenes_chamber.py` still says "placeholder" for the mesh.
+- Estimates do not apply: these are drawings, and no number of the talk comes from them.
+- Still to do: rerun `make_chamber.py` and `make_figures.py` for the chamber figures, then `make_pdf.sh`, before the slides are shown again. Check the label "1.70 mm" in `slides/NOTES.md` (line 2122) and on the slides.
+- Not affected: the SPS and bench setup renderings, the n_TOF setup, and every data plot.
+- Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 Start with **`report.html`** — it carries the geometry tables, the figure set
 and the list of what is drawn but not measured.
 

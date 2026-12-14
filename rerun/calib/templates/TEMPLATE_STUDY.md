@@ -4,6 +4,15 @@ Part of the calibration rebuild (`rerun/PASS_PLAN_2026-10-28.md` §2, E1 / CAL1 
 template that `wft.calibrate.measure_templates` produces is the right object for the forward model, and what the pass
 should use. Scripts, results and figures are in this directory. Run them with `../../../.venv/bin/python -I <script>`.
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- Only `t3_sim_template.py` is affected. It reads the v4c simulation waveforms (`/media/dylan/data/claude_tmp/v3wet/v4c_th*`, det3 response, wet gas, σ0 420 µm), made on the shipped kernels (70.5 µm insulator, 2 MΩ/□). The date is from the study (late October 2026).
+- Estimate (`MX17_Geant/design/report/PRODUCTION_INSULATOR_2026-12-14.md`): the production kernels change the amplitude by about 3 % at the same diffusivity and leave the sharing width unchanged. This study compares template widths (FWHM, peak time), which depend on the shaper and the drift. No change is expected at the level of the 20 to 30 ns differences discussed here. This is an inference and was not run.
+- The capacitance of one readout strip is 134 to 147 pF now (121 to 138 pF before), which can change the direct coupling that adds to the template tails (`docs/detector_spec/stackup_3498A/capacitance/REPORT.md`, an estimate).
+- Still to do: nothing is required. If `t3_sim_template.py` is rerun, use a v4c simulation on the production kernels and report both.
+- Not affected: the data templates (`t1`, `t2`, `t4` to `t16`) and the decisions of 2026-10-29.
+- Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## Update 2026-10-29 late morning (T15) — read this first
 
 > **Footprint/shape closed (Dylan, 2026-10-29 evening):** no shape term, no per-event width, no cap; the centre-strip

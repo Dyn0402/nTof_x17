@@ -83,6 +83,15 @@ make_maps_deck.py, paper_figs.py, …), results/, deck/, figures/. EOS `/eos/use
 
 ## Addendum 2026-10-28: mechanical model of the board bow (MX17_Geant `mechanics/pcb_bow/`)
 
+> **Superseded on 2026-12-14 for the board.** The model below was run for a 1.6 mm board. The production board is 0.50 mm
+> (Bertrand Mehl). With it, the bench-equivalent depth from 3 mbar is **1.11 mm at the nominal mounting and 0.48 to 1.61 mm
+> over the mountings**, against the measured dish of 1.2 to 2.3 mm. So the gas overpressure can explain a large part of the
+> dish, or all of it. The statement below that pressure gives about a third of the dish at most does not hold for the real
+> board. These are estimates from a model, and they depend on the overpressure on the bench (never recorded) and on how the
+> edge is held (a question to Stephan). Report: `MX17_Geant/mechanics/pcb_bow/REPORT.md`. The old numbers are kept below
+> as they were. The deck HTML of this folder is not regenerated (the bench inputs are missing on the desktop). Ledger:
+> `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 Replaces the "Plausibility" paragraph above, and `physmodel.py`'s linear estimate, which over-predicts by 2–3× at a few
 mbar and compares the true dip, not this report's fitted depth. Model: large-deflection two-layer plate (PCB +
 Rohacell/mylar, interface bond map) over the 402 mm support-plate aperture, with the edge stiffness of the real mounting

@@ -3,6 +3,14 @@
 
 Reads results/coupling_summary.json, results/coupling_boundary.json, results/coupling_fits/*.json (made by observables.py, profile.py,
 boundary.py, fit_kernel.py on the window pickles), so every number in the tables and the verdict text follows the tables.
+
+Detector description changed on 2026-12-14: what this folder still carries
+  The text of this script is updated (direct strip-to-strip coupling 0.7-4.7 %, best 2-2.5 %, with the production
+  stack-up of board 3498-A; 0.3-4.5 %, best 1-2 % before). The generated report_coupling/report.html (9 November) is NOT
+  rebuilt and still shows the old numbers. The capacitances are in research_notes/Capacitive coupling in strip
+  microTPCs/mechanism_and_scaling.md, and the older copy reports/Capacitive coupling in strip microTPCs.md carries a
+  dated banner. Still to do: rerun this script to rebuild report.html. Not affected: the fits of kappa, footprint and
+  diffusion (data). Ledger: docs/detector_spec/CHANGES_2026-12-14.md in nTof_x17.
 """
 import glob
 import json

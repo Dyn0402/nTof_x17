@@ -18,6 +18,16 @@ in u_mesh bins for the neutron campaign.  Data: muons ~1.10-1.15 x raw, beam
 that ratio between few-MeV electrons and muons, the gap is physics.
 
     python ntof_cosmics/g4_angle/analyze.py
+
+Detector description changed on 2026-12-14: what this folder still carries
+  neutrons_nose (2026-10-07) is the legacy-module campaign of 2026-07-23. single (2026-10-07) and neutrons_ear2_L19p5
+  (2026-10-15) have the 1.70 mm CAD board and the placeholder mesh. The dates are file dates.
+  Estimate (MX17_Geant/reports/board_2026-12-14/REPORT.md): the production board scatters 0.67 to 0.72 times as much,
+  so the truth-level ratio tan_wall / tan_gap computed here (the wall-pointing explanation, 0.5 in data against 0.1 in
+  Geant4 for the track passport) would move toward the data. The report cannot size it.
+  Still to do: regenerate the libraries with the current mm_sim, rerun reduce_gap_wall.py and this script.
+  Not affected: tan_gap, which comes from the gas.
+  Ledger: docs/detector_spec/CHANGES_2026-12-14.md in nTof_x17.
 """
 from __future__ import annotations
 

@@ -41,6 +41,15 @@ needs the 1.5 TB of raw.
 
 ---
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- Everything stored here (`results_board*.json`, `report.html`) is made with the electrostatics of the shipped insulator, 70.5 µm effective. The production insulator (53 µm, 44 to 58) is in the next section and in `production_insulator_table.md`. The old page is `report_pre_2026-12-14.html`.
+- The accounting reads the board only through the electrostatics (capture, c′). It does not read the board thickness, so the 0.50 mm board changes nothing here. The mesh enters as a grounded plane that takes about 15 % of the image. We have no estimate of the effect of the real mesh (Asada MS-400/19, calendered to 23 µm) on this share, and the capture of the production insulator comes from field maps of an uncalendered 19 µm wire on a 67 µm pitch.
+- The Geant4 flash model of `ntof_gamma_flash` is not part of this folder, and its board is still 1.70 mm (see `ntof_gamma_flash/README.md`).
+- Still to do: change `insulator.CAPTURE` and run `production_insulator.py` when the production kernels become the default.
+- Not affected: the measured quantities (charge per flash 143 nC, 542 pC per strip, the deficit of 7.6 % at strip 32).
+- Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## 0. The question
 
 Two independent measurements of the gamma-flash charge on MX17 **detector A**, on
@@ -354,7 +363,7 @@ bracket 1.19 to 1.53).
   `production_insulator_table.md`. The shipped case reproduces `results_board.json` exactly.
 - The raw run 224709 moved to `$WORK_DATA/nTof_x17/gamma_flash/mm/`. `imon_224709.csv` is not there, so the four blocks that
   read it (cycle budget, leakage, class split, drift supply) are copied from `results_board.json`. None of them involves the insulator.
-- The data fix D = 1/(ρ_s c′). With D kept, ρ_s is 1.55 MΩ/sq (band 1.10 to 1.98), the drain time stays 17 ms, and the quantities
+- The data fix D = 1/(ρ_s c′). With D kept, ρ_s is 1.55 MΩ/sq (band 1.10 to 1.98 when the shipped band is scaled by c′; the kernel redo of 2026-12-14 gives 1.14 to 2.04, which is the band to quote), the drain time stays 17 ms, and the quantities
   that depend only on c′ change: the compression density at strip 32 goes from 2.9 to 3.8 times the chamber average (the lobe gives 4.1),
   the per-proton deficit predicted from the lobe density from 10.1 % to 8.2 % (measured 7.6 %), the chamber-average sag from 1.33 V to 1.03 V.
   The measured sag at strip 32 (3.9 V, from the deficit) does not involve c′.

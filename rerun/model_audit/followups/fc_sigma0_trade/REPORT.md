@@ -3,6 +3,14 @@
 (Written by the coordinating session from the workstream's final message; the workstream could not write this file.
 Commit cef45df.)
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- `stackup_induction.py` hardcodes the insulator of the shipped model (70.5 µm of Kapton and glue, eps 3.4) and quotes a single grounded plane with a Cauchy width of 70.5 µm. The production insulator is 53 µm effective (44 to 58). The stored results in `results/` and the figure carry the old value.
+- Estimate (`MX17_Geant/design/report/PRODUCTION_INSULATOR_2026-12-14.md`): a thinner insulator couples the resistive layer more strongly to the pads (prompt capture 0.853 to 0.860). The effect on the equivalent σ0 of the induction has not been computed.
+- Still to do: rerun `stackup_induction.py` with the 53 µm stack (and 44 and 58 µm for the bracket) and report both. The fitted σ0 of 0.30 ± 0.02 mm (items 5 and 6) comes from data and does not change. Only the induction term it is compared with does.
+- Not affected: `analyse_fc_headon.py`, `common_sigma0.py` and the SPS det4 run_71 fits.
+- Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## Item 5 — one σ0 for both views: 0.30 ± 0.02 mm
 "Y 0.32 vs X ≤ 0.29" was not a view difference: σ0_X trades with Dp_X (Dp_X forced to Y's value → σ0_X 0.38; Dp_X free
 → 0.29).

@@ -278,6 +278,12 @@ own expected residual width σ_i, test it, and try matching hits within n σ_i i
 
 ## Readout board stack-up: Bertrand's production stack-up is in (updated 2026-12-14, dylan-MS-7C84)
 
+**Start here (written 2026-12-14, evening):** `docs/detector_spec/CHANGES_2026-12-14.md` is the ledger of the three
+changes (board, insulator, mesh), of what is redone and of what is still to do, folder by folder. Each affected folder
+has a note under the heading "Detector description changed on 2026-12-14: what this folder still carries". The Paper I
+audit is `papers/PAPER1_BOARD_MESH_TODO_2026-12-14.md`: nothing in Paper I has to be rerun, and the open items there
+wait for Stephan, Bertrand or Dylan.
+
 **Resume:** Bertrand's production stack-up (board 0.53 mm) is in Geant4, the spec and Paper I, and its consequences are worked through (kernels, bow, capacitances, γ-flash, Geant4 scan); next: the meeting with Stephan on 12-15, questions in `docs/detector_spec/stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md`.
 
 **Goal:** get the as-built readout-board stack-up (layer order, copper and dielectric thicknesses, materials) for Paper I and
@@ -296,7 +302,7 @@ the Geant4 material model.
   board table in `A0_construction.tex` and the technical report, the board sentences, Fig. 3 panels); MX17_Geant commit
   `e932346` (`AsBuiltSpec`, `--cad-board` for the old board, stack table, `NEEDED_INPUTS.md` §6 closed, production insulator
   recorded in `response/common/constants.py`, bow addendum).
-- Consequences measured: material behind the drift gas 0.746 → 0.713 % X0 in the Paper I table. In Geant4 the drift-gas
+- Consequences measured: material behind the drift gas 0.746 → 0.713 % X0 in the Paper I table (0.769 % since the evening of 12-14, when the via barrels were added as a row). In Geant4 the drift-gas
   deposit is unchanged and 8 MeV electrons leave 358 keV less in the board, so the scintillators behind see about 5 % more.
   The board-bow model gives about twice the bow for the 0.50 mm board (`MX17_Geant/mechanics/pcb_bow/REPORT.md` addendum).
 

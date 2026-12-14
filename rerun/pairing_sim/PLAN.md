@@ -8,6 +8,14 @@ Status (2026-10-26 night): **data gates done on all five chambers; S1 run and FA
 S2 run as a pessimistic bound; S3–S5 not run (gun ready).** Report: `make_report.py` →
 `~/x17/cosmic_bench/satstudy/pairing_sim/report/report.html` (notes/mx17-xy-pairing-sim). See §7.
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- The simulation products of this study (S1 `events_v4c_<point>_<tag>.parquet` and the S2 overlays of 2026-10-26 on EOS `/eos/user/d/dneff/pairing_sim/s1/`) are v4c response simulations of 2026-10-26 on the shipped kernels (insulator of 70.5 µm effective, 2 MΩ/□). The muon gun is gas-only, so no Geant4 board or mesh enters the energy deposit.
+- Estimate (`MX17_Geant/design/report/PRODUCTION_INSULATOR_2026-12-14.md`): with the production kernels the amplitude at the same diffusivity changes by about 3 % and the sharing width does not change. The direct pulse on a neighbouring strip rises from 1 to 2 % to 2 to 2.5 % (`docs/detector_spec/stackup_3498A/capacitance/REPORT.md`, an estimate). The pairing uses the charge ratio of the two views, which both carry the same kernel, so no change is expected at the level of the S1 gates. This is an inference and was not run.
+- Still to do: nothing is required. If S1 is regenerated, use the production kernels (`response_sim/s1_w2_prod3498A_nx1560`, central case only) and keep the shipped result next to it.
+- Not affected: the data gates on the five chambers.
+- Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## 1 · The question
 
 Each MX17 view measures one projection. With N tracks in a chamber there are N! ways to combine N x clusters with N y
