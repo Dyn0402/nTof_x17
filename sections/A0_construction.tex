@@ -22,7 +22,8 @@ strips run straight to two edges of the board. The price is one via per pad, whi
 3498-A). The board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
 and of the resistive print). The copper of L8 is removed during the production. The layers add up to 530\,\textmu m.
 Under the active area, L3 has no copper, so the board is 500\,\textmu m thick there, and L7 carries only the land at
-the foot of each via. The vias are not filled.
+the foot of each via. The vias from L3 to L4 are not filled, and we assume that the vias of the pads are not filled
+either.
 
 \begin{table}[tbp]
   \centering\small
@@ -54,14 +55,21 @@ the foot of each via. The vias are not filled.
 \end{table}
 \askStephan{This table is the production stack-up that Bertrand Mehl sent on 2026-12-14 (before, it was the design
 sheet). Two disagreements with what we used so far remain. The insulator between the resistive strips and the pads is
-53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue). The board is
-0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the board at Saclay?}
+53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue, 70.5\,\textmu m
+effective). The board is 0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the
+board at Saclay? Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness after pressing, or whether
+the resin still flows into the gaps between the pads and into the open vias, which would leave 20.8\,\textmu m over the pads. Do you know?}
 
 \Cref{tab:material} gives the numbers drawn in \cref{fig:stack} for every layer of the chamber.
 \input{sections/material_table}
+\askDylan{\Cref{tab:material} leaves out the copper of the 262\,144 via barrels (0.25\,mm drill, from L4 to L7, not
+filled). With 20\,\textmu m of plating (our assumption), the barrels hold about 8\,\textmu m of copper averaged over the
+area, which is about 0.055\,\% of a radiation length (0.04 to 0.08\,\% for 15 to 25\,\textmu m of plating). This would
+raise the material behind the drift gas from 0.71 to about 0.77\,\%. Add a row with a dagger, or say in the caption
+that the barrels are not included?}
 
 \subsection{Production at Saclay}\label{app:process}
-\emph{Resistive strips.} The resistive strips are screen printed on the Kapton of the board and cured. Two pastes were
+\emph{Resistive strips.} The resistive strips are screen printed on the polyimide of the board and cured. Two pastes were
 used during the production. The first, from Saral, is soft. It is easy to remove, which matters when a board has to be
 printed again, but it did not hold at the step from the copper HV contact down to the board. Strips printed with it
 broke there, and the contact had to be repaired with silver glue. Silver is known to migrate under an electric field,
@@ -74,7 +82,7 @@ pastes and the uniform, strip and grid patterns were compared on small boards
 
 \emph{Bulk process.} Two layers of Dynamask photoresist (75\,\textmu m each) are laminated on the board, the mesh is laid
 on them, and a third layer is laminated over it. The pillars are exposed through a mask with UV light for 20 minutes, so
-that the layer next to the Kapton polymerizes fully under the mesh. The board is then developed with a chemical spray from
+that the layer next to the polyimide polymerizes fully under the mesh. The board is then developed with a chemical spray from
 below, rinsed in de-ionized water, and cured at 145\,\textdegree C, reached in steps of 10\,\textdegree C. Three problems
 appeared in this process:
 \begin{itemize}

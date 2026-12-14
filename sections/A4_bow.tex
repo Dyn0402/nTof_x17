@@ -69,6 +69,9 @@ is at 702\,mm, the lower at 232\,mm). The chambers lie with the readout board do
 TPC slope has the sign of the reference slope on every chamber). The center of the mesh is therefore \emph{lower} than
 its rim, that is, further from the cathode. This is the direction in which the weight of the board, the gas
 overpressure and the residual mesh tension all push.
+\askDylan{Bow rework pending (board stack-up, 2026-12-14). The direction of the loads in this sentence holds
+for any board. Their size, and which load dominates, changes with the 0.50\,mm production board and awaits the bow
+analysis for it.}
 
 \begin{figure}[tbp]
   \centering
@@ -137,6 +140,11 @@ The readout PCB is 1.7\,mm thick and spans the 0.40\,m aperture of its support p
 behind it. A Kirchhoff-plate estimate gives a dip at 150\,mm of 0.1--0.25\,mm from the weight of the board,
 0.3--0.7\,mm per mbar of gas overpressure and up to $\sim$1\,mm from a mesh laminated under 10\,N/cm. The measured
 depth can therefore be explained by ordinary loads.
+\askDylan{Bow rework pending (board stack-up, 2026-12-14). The 1.7\,mm and the three Kirchhoff-plate numbers of
+this paragraph are for the board of the mechanical CAD. The production board is 0.53\,mm thick (0.50\,mm in the active
+area). A first rerun of the same plate model for the thin board gives about twice the bow from the gas
+(\texttt{MX17\_Geant/mechanics/pcb\_bow/REPORT.md}, addendum). Do not quote these numbers until the bow analysis for the
+0.50\,mm board is in. The measured dish depths do not depend on the board model.}
 
 \subsection{Correction, and its transfer to the beam}\label{sec:bowcorr}
 The bow enters the reconstruction in only two places: the conversion of the fitted transverse rate into an angle, and

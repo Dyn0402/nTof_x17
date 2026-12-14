@@ -18,8 +18,8 @@ Sources (docs/detector_spec/CONSTRUCTION_DOSSIER.md has each one):
         is that of two 19 um wires per 64 um pitch: 2 * pi/4 * 19^2 / 64 = 8.86 um of solid steel.
   resistive strips: 100 um wide on 488 um (Stephan, "tbc"); thickness 10 um assumed; paste as C/H/O 1.4 g/cm3.
   readout board: the production stack-up of board 3498-A (Bertrand Mehl, CERN MPT, 2026-12-14;
-        docs/detector_spec/stackup_3498A): 25 um Upilex + 28 um prepreg, pads 30 um, 100 um, Y strips 17 um, 100 um,
-        X strips 17 um, 100 um, via lands 30 um, 28 um prepreg + 25 um Upilex. 500 um in the active area, where the
+        docs/detector_spec/stackup_3498A): 25 um Upilex + 28 um prepreg, pads 30 um, 100 um prepreg, Y strips 17 um,
+        100 um core, X strips 17 um, 100 um prepreg, via lands 30 um, 28 um prepreg + 25 um Upilex. 500 um in the active area, where the
         L3 top copper is absent (530 um with it). Copper coverages from the Gerbers (spec.py): pads 0.760, Y 0.458,
         X 0.457, L7 lands 0.53. The hollow via barrels are not included.
   Rohacell 5 mm (grade assumed 51), back Mylar 25 um assumed. The Al plate has an aperture: nothing behind the
@@ -69,7 +69,7 @@ LAYERS = [
     ('pads', 'pads, copper', 'Cu', 0.030, 0.760, False, 'back'),
     ('d2', 'prepreg', 'fr4', 0.100, 1, False, 'back'),
     ('ystr', 'Y strips, copper', 'Cu', 0.017, 0.458, False, 'back'),
-    ('d3', 'prepreg', 'fr4', 0.100, 1, False, 'back'),
+    ('d3', 'core', 'fr4', 0.100, 1, False, 'back'),     # EM-370 core, not prepreg (production stack-up)
     ('xstr', 'X strips, copper', 'Cu', 0.017, 0.457, False, 'back'),
     ('d4', 'prepreg', 'fr4', 0.100, 1, False, 'back'),
     ('l7', 'via lands, copper', 'Cu', 0.030, 0.53, False, 'back'),

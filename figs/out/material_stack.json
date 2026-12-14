@@ -210,7 +210,7 @@
   },
   {
    "key": "d3",
-   "label": "prepreg",
+   "label": "core",
    "material": "fr4",
    "thickness_mm": 0.1,
    "fill": 1,
