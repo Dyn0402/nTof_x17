@@ -357,7 +357,7 @@ def sign_diagram(w=1660, h=640):
     cx0, cx1 = 900, 1580
     yc, ym, yb = 150, 420, 470
     o.append(f'<rect x="{cx0 - 30}" y="{ym}" width="{cx1 - cx0 + 60}" height="{yb - ym}" fill="#3d8b5a" fill-opacity=".35"/>')
-    o.append(sd.T(0.5 * (cx0 + cx1), ym + 34, 'readout board (1.7 mm PCB + 5 mm Rohacell)', 20, INK))
+    o.append(sd.T(0.5 * (cx0 + cx1), ym + 34, 'readout board (0.50 mm PCB + 5 mm Rohacell)', 20, INK))
     o.append(f'<rect x="{cx0 - 60}" y="{yb}" width="{cx1 - cx0 + 120}" height="16" fill="{GREY}"/>')
     o.append(sd.T(0.5 * (cx0 + cx1), yb + 44, 'rail board of the slot (top face at z = 227 / 697 mm)', 20, MUT))
     o.append(sd.line(cx0, yc, cx1, yc, INK, 4))
@@ -576,10 +576,19 @@ def s_plausible(D):
             ('gas overpressure 3 mbar, edges clamped', 3 * ph['dip150_per_mbar_clamped'], BLUE, ''),
             ('measured, mean of 5 golden rows', float(np.mean(dep)), RED, f'range {min(dep):.1f}–{max(dep):.1f} mm')]
     hb = sd.hbars([(r[0], r[1], r[2], None, r[3]) for r in rows], 2.4, width=700, label_w=560, fmt=lambda v: f'{v:.2f} mm')
-    body = (sd.title('Plausible: a 1.7 mm board spanning 40 cm with nothing behind it bows by millimetres under a few mbar',
-                     'Dip of the readout board between its centre and a point 150 mm out, per load (Kirchhoff plate; '
-                     'plausibility only, not a fit)') + hb)
+    body = (sd.title('Plausible: a board spanning 40 cm with nothing behind it bows by millimetres under a few mbar',
+                     'Dip per load for the 1.7 mm board of the mechanical CAD (Kirchhoff plate, plausibility only). '
+                     'The real board is 0.50 mm: see the Details') + hb)
+    pr = ph.get('production', {})
     notes = f"""
+<p><b>Correction (2026-12-14).</b> The bars on this slide use a 1.70 mm board, the body of the mechanical CAD. The
+production stack-up of the CERN MPT workshop (nTof_x17 <code>docs/detector_spec/stackup_3498A</code>) gives a board of
+0.50 mm in the active area, with a bending stiffness of {pr.get('D_Nm', 0.302):.2f} N·m instead of {ph['D_Nm']:.1f} N·m.
+The linear plate estimate used here does not hold for the thin board, because at a few mbar the board deflects by
+several times its thickness and carries the load by stretching. The Rohacell behind it is also stiffer in bending than
+the board. The large-deflection plate model of the production board is in MX17_Geant
+<code>mechanics/pcb_bow/REPORT.md</code>. That model gives the bench depths that should be compared with the
+measurement. The text below is the original slide note for the 1.70 mm board.</p>
 <p>From the CAD (MX17_Geant <code>design/GEOMETRY_FROM_CAD.md</code>): the readout PCB is 1.70 mm, backed by 5 mm Rohacell,
 clamped between the 30 mm Al gas frame (410 mm aperture) and an 8 mm Al support plate with a 402 mm through-aperture,
 so nothing stiff sits behind the active area. Plate: FR4 E = 20 GPa, ν = 0.3, D = {ph['D_Nm']:.1f} N·m (Rohacell has

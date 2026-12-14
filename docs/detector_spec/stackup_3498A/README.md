@@ -170,10 +170,12 @@ to 268 keV. The mean energy deposited in the SiPM wall and the liquid scintillat
 4917 keV to 5187 keV, about 5 %. This means that simulated electron energies in the scintillators made with the old
 board are about 5 % too low at 8 MeV.
 
-The board-bow model assumed a 1.6 mm board. With the 0.50 mm board the same model gives about twice the bow: 0.84 mm
-at 3 mbar with loose Rohacell, against 0.41 mm. If the board edges are free to slide in the plane, 3 mbar gives
-1.27 mm. The measured dish is 1.2 to 2.3 mm. Therefore the earlier statement that the gas pressure explains a third
-of the dish at most does not hold for the production board.
+The board-bow study assumed a 1.6 mm board. It was reworked on 2026-12-14 for the 0.50 mm board
+(`MX17_Geant/mechanics/pcb_bow/REPORT.md`). For the nominal mounting the gas overpressure gives a dish of 1.11 mm at
+3 mbar and 1.38 mm at 5 mbar, against 0.25 to 0.44 mm for the 1.6 mm board. Over the range of mountings that we
+consider, 3 mbar gives 0.48 to 1.61 mm. The measured dish is 1.2 to 2.3 mm. Therefore the gas overpressure can explain a
+large part of the dish, or all of it, and the earlier statement that it explains a third at most does not hold. The
+answer depends on the overpressure, which was not recorded, and on how firmly the board edge is held in its plane.
 
 ## Analyses that still carry the old board
 
@@ -185,9 +187,9 @@ uses, so that we know what to check when one of them is used again.
   solve and its report are in `capacitance/REPORT.md` in this folder. The capacitances grow by about 10 %, not by the
   factor 2.5 that the layer spacing suggests, because each pad's buried copper sits under that same pad.
 - Redone 2026-12-14: the γ-flash charge accounting (`ntof_processing/mm_flash/production_insulator_table.md`).
-- `rerun/model_audit/followups/fb_bow_maps/physmodel.py` and `make_bow_deck.py` estimate the bow of a 1.70 mm board.
-  The plate model in `MX17_Geant/mechanics/pcb_bow` has the addendum for the 0.50 mm board. The published note
-  (`/notes/mx17-board-mechanics.html`) still describes the 1.6 mm board.
-- `mpgd26/scenes_chamber.py` and the MPGD slides draw the board at 1.70 mm.
+- Redone 2026-12-14: the board bow (`MX17_Geant/mechanics/pcb_bow/REPORT.md`; the model text of
+  `rerun/model_audit/followups/fb_bow_maps/physmodel.py` and `make_bow_deck.py` is corrected). The tracked HTML of the
+  bow-maps deck is not regenerated, because some bench inputs are not on this machine.
+- The MPGD slides draw the board at 1.70 mm (the constant in `mpgd26/scenes_chamber.py` is corrected, the slides are not rebuilt).
 - Every Geant4 production made before MX17_Geant commit `e932346` has the 1.70 mm board.
 
