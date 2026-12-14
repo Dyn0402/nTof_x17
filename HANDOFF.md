@@ -1134,7 +1134,22 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 
 ## n_TOF tracking: pass 2 A, C and D done — updated 2026-12-14 (dylan-MS-7C84)
 
-**Resume:** pass 2 finished; write CAMPAIGN.md section 8 for A, C and D (the run's only open lxops task).
+**Resume:** pass 2 reco done and audited; Dylan decides the chamber distance, then stage 3 + G4 re-digitisation (Next steps).
+
+**Next steps (CAMPAIGN.md section 8, "After the reconstruction"; listed for Dylan 2026-12-14, he starts them later today):**
+1. **Dylan decides the chamber distance** (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`): keep 234.6 mm or move to
+   239.6 (A, C) / 239.1 (B, D). Only a stage-3 constant; decide before step 2 or stage 3 must be rebuilt.
+2. Stage 3 on `Analysis_pass2/stage2` with the `context_r2` context (`ntof_stage3.py --stage1-dir/--trigtime-dir`);
+   B stays on pass 1.
+3. v(t) view and r3 spline map refitted on the new cosmic lines (`rerun/ntof/improve/run_r3_chain.sh`), with the three
+   bench checks below (one map per mounting, esp. A around the 27 July access; railed tracks; edge zone).
+4. Quality flags: `quality_join.py apply --low-charge r28 --b-box-cut`.
+5. Switch to pass 2 on EOS and in the ledger (roadmap 2.11), then `rerun/ntof/PASS1_DOWNSTREAM.sh` (~6 h).
+6. Independent of 2-5, can start now: Geant4 re-digitisation (CAMPAIGN.md section 10: retire `nose`, simulation
+   bundle, muon closure gate, re-digitise `ear2_L19p5` on the desktop, then pair response, pose fits, audit G4 rows,
+   same-chamber data/G4 ratio).
+7. Write the pass-2 results into CAMPAIGN.md section 8 and close the lxops run `ntof/ntof/pass2_2026-12-01`.
+   Roadmap 4.8 is not in the pass-2 code: state it as a limitation (it feeds no stage-3 position or angle).
 
 **Update 2026-12-14:** `feed_d.sh` submitted its last batch (Dsort_253) at 05:00 and wrote `feed_d.done`. All 3,937 D jobs
 (763 in cluster 4824386 + 3,174 in the Dsort clusters) ended with exit 0: 3,937 `001` and 3,937 `005` events, no
@@ -1151,7 +1166,7 @@ Dsort jobs that replaced them. lxops now leaves such procs out of the total (cla
 factory-test jobs are marked `lxops supersede`, so the run reads 11,811 of 11,811 with no failure.
 
 
-**Resume:** D pass 2 fed longest-first by `feed_d.sh` (acrontab, Dsort clusters), target 12-16; check `feed_d.log`, rm 4824386 when empty.
+**Earlier resume (12-10, done):** D pass 2 fed longest-first by `feed_d.sh` (acrontab, Dsort clusters); rm 4824386 when empty.
 
 **Earlier resume (12-07):** cluster 4824386 (3,937 D jobs, code 9aef4870, `tomorrow`, maxmat 60, logs `log_tomorrow_0`), now paused (below).
 
