@@ -76,9 +76,9 @@ never obtained and the photographed film (761\,\textmu m) does not make the size
 carries $K=-0.77\pm0.13$ times the raw centroid-bias map, $\le44$\,\textmu m (A) and $\le116$\,\textmu m (B) per
 50\,mm cell after the board mean; resolution unchanged within 5\,\textmu m after correction and re-alignment. The
 forward model of~\cite{paperII} is symmetric in X; the cost of that is quoted there.
-\askDylan{Board stack-up (2026-12-14): check whether ``copper/bus coupling ($\times$10 too weak)'' was estimated with
-the old board, which had 264\,\textmu m of glass-epoxy between the copper layers and a 70.5\,\textmu m insulator. The
-production board has 100\,\textmu m between the copper layers and 44 to 58\,\textmu m effective under the resistive
-strips, so the capacitances between layers are larger than in that estimate. The ``800\,\textmu m beat'' also assumes the
-resistive-strip pitch that Stephan has not confirmed.}
+\askDylan{Board stack-up (2026-12-14): ``copper/bus coupling ($\times$10 too weak)'' was estimated with the old
+board (264\,\textmu m between the copper layers). We recomputed the capacitances for the production board
+(\texttt{docs/detector\_spec/stackup\_3498A/capacitance/REPORT.md}). They grow by about 10\,\%, not by a factor 2.5,
+and the direct coupling between neighbouring strips goes from 1--2\,\% to 2--2.5\,\% of the main peak. The statement
+therefore still holds. The ``800\,\textmu m beat'' assumes the resistive-strip pitch that Stephan has not confirmed.}
 
