@@ -26,8 +26,11 @@ MX17_Full_Geant uses, mirrored in scripts/model/mx17_model.py):
                        2026-08-17.  88 % Cu over the active area.
   (3) L5 Y strips      0.5 mm wide on 0.78 mm, running along x    [gerber]
   (4) L6 X strips      0.5 mm wide on 0.78 mm, running along y    [gerber]
-  laminate             1.70 mm for the WHOLE board (mesh front to [CAD]
-                       laminate back), 5 Cu layers of 26 um in it
+  laminate             0.53 mm for the WHOLE board (0.50 mm inside   [production
+                       the active area), copper 30/17/17/30 um      stack-up,
+                       (pads, Y, X, via lands). Modelled and drawn  B. Mehl,
+                       as the CAD's 1.70 mm body, 5 Cu of 26 um,    2026-12-14]
+                       before 2026-12-14.
 
 The numbering and the colours are those of the board-peel figure that sits
 beside this one on the slide (MX17_Geant scripts/model/plot_mx17_model.py), so
@@ -69,7 +72,8 @@ PAD_PITCH_MM = 0.780          # L4: 0.68 mm square pads on the readout grid
 PAD_SIZE_MM = 0.680
 
 MESH_WIRE_MM, MESH_OPEN_MM = 0.019, 0.048   # placeholder weave, NEEDED_INPUTS
-PCB_TOTAL_MM = 1.70           # the whole board, mesh front to laminate back
+PCB_TOTAL_MM = 0.53           # the whole board (production stack-up of 2026-12-14, B. Mehl)
+PCB_TOTAL_CAD_MM = 1.70       # what this figure labelled until 2026-12-14: the CAD's board body
 
 # The four readout layers keep the colours of the board-peel figure beside this
 # one (plot_mx17_model.py), so a colour means the same layer in both pictures.
@@ -141,7 +145,7 @@ def layers(explode=EXPLODE, window=WIN_MM):
     ``z`` is the *drawn* height; the physical stack is in the label text.
     """
     # Drawn thicknesses.  The laminate is the only one that is nearly honest:
-    # the whole board is 1.70 mm, and it used to be drawn 7 mm thick against a
+    # the whole board was labelled 1.70 mm (now 0.53 mm), and it used to be drawn 7 mm thick against a
     # 1.6 mm strip layer, which read as a slab of FR4 carrying some foil.  It is
     # now the thinnest structural thing in the picture, which is what it is.
     t_pcb, t_cu, t_resist, t_mesh, t_cath = 2.0, 0.9, 0.8, 1.1, 0.8

@@ -6,7 +6,10 @@ injected-then-spreads treatment as the null.
 """
 import numpy as np
 
-c_prime = 4.985e-7
+c_prime = 4.985e-7   # F/m^2, for the 70.5 um kapton + glue assumed until 2026-12-14. The production insulator
+                     # (25 um polyimide + 28 um prepreg, 44 to 58 um effective) gives 0.59 to 0.76e-6 F/m^2
+                     # (1.19 to 1.53 times larger; prod_c_prime in MX17_Geant response/common/constants.py,
+                     # datasheet permittivities). Not re-run.
 GAP, Z0 = 150e-6, 13.84e-6
 T_ION, PITCH, SIG0, T_EVAL = 306e-9, 800e-6, 200e-6, 200e-9
 
