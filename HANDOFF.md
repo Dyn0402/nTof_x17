@@ -1134,13 +1134,21 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 
 ## n_TOF tracking: pass 2 A, C and D done — updated 2026-12-14 (dylan-MS-7C84)
 
-**Resume:** pass 2 finished; write CAMPAIGN.md section 8 for A, C and D; remove the feed_d.sh acrontab line.
+**Resume:** pass 2 finished; write CAMPAIGN.md section 8 for A, C and D (the run's only open lxops task).
 
 **Update 2026-12-14:** `feed_d.sh` submitted its last batch (Dsort_253) at 05:00 and wrote `feed_d.done`. All 3,937 D jobs
 (763 in cluster 4824386 + 3,174 in the Dsort clusters) ended with exit 0: 3,937 `001` and 3,937 `005` events, no
 retries or aborts. Nothing of pass 2 is in the queue. The "2 failed" on the ops page are the removed factory-test jobs.
 Left to do: CAMPAIGN.md section 8; remove the `feed_d.sh` line from `acrontab` (it exits at once now, harmless); close
 the lxops run `ntof/ntof/pass2_2026-12-01`.
+
+**Update 2026-12-14, later (desktop session):** the `feed_d.sh` acrontab line is removed (backup
+`lxplus:~/acrontab.bak.20261214`) and the paused factory 4824386 is removed (`condor_rm`). Output audit of all of
+pass 2: every row of the four job lists has its four files in EOS `Analysis_pass2/stage2/`, except one
+`.splits.parquet` (run_156 stat090_0023 07H37_004 A), which `wft/reco.py` does not write when there are no splits (3
+events). The ops page had shown 11,811 of 14,987 because it counted 4824386's 3,174 unmade procs as well as the
+Dsort jobs that replaced them. lxops now leaves such procs out of the total (claude-skills `205aea0`), and the two
+factory-test jobs are marked `lxops supersede`, so the run reads 11,811 of 11,811 with no failure.
 
 
 **Resume:** D pass 2 fed longest-first by `feed_d.sh` (acrontab, Dsort clusters), target 12-16; check `feed_d.log`, rm 4824386 when empty.
