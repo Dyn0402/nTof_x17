@@ -7,6 +7,7 @@ stack, or from the notes and measurements behind it:
   MX17_Geant/design/GEOMETRY_FROM_CAD.md          what the mechanical STEP file says (2026-06-05 export)
   MX17_Geant/design/NEEDED_INPUTS.md              the register of what the model assumes
   MX17_Geant/design/RESPONSE_SIM_PLAN.md          ESL, coverlay adhesive, sheet resistance (response side)
+  nTof_x17/docs/detector_spec/stackup_3498A/      the readout board: production stack-up from Bertrand Mehl (2026-12-14)
   MX17_Geant/src/DetectorConstruction.cc          material densities and compositions
   nTof_x17/common/mx17_active_area.py             the measured efficient area (Y-edge passivation)
   nTof_x17/sept26_prelim_analysis/STATUS.md       chamber B field cage, the gas chain, per-chamber state
@@ -19,7 +20,7 @@ If one of those changes, change it here and rebuild (build_page.py). Status of e
   open  unknown; the model does not use it, or uses a scan
 """
 
-UPDATED = "2026-10-16"
+UPDATED = "2026-12-14"
 TITLE = "MX17 Micromegas: detector specification for review"
 SLUG = "mx17-detector-spec"
 FEEDBACK_ENDPOINT = ("https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwz"
@@ -132,58 +133,72 @@ ELEMENTS = [
                "thickness sets the depth of the gas grooves between them; the sheet resistance and the insulator "
                "under them (next layer) together set the spreading time.",
          questions=["q_esl_geom", "q_esl_depth", "q_esl_r", "q_passivation"]),
-    dict(id="coverlay", group="readout", name="Kapton under the resistive strips", color="kapton",
-         short="Kapton 50 µm + glue",
-         params=[P("Kapton (coverlay)", "50 µm", "asm", "matched to the MX17_Full_Geant stack, never measured"),
-                 P("Adhesive", "25 µm acrylic as supplied → 18.8 µm over the pads after it flows into the gaps", "asm", "response model only; Geant4 has no glue layer"),
-                 P("Effective insulator, ESL → pads", "70.5 µm (kapton + glue in series)", "asm"),
+    dict(id="coverlay", group="readout", name="Insulator under the resistive strips", color="kapton",
+         short="Upilex 25 µm + prepreg 28 µm",
+         params=[P("Polyimide", "25 µm UBE Upisel (Upilex), the top face of the board", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Prepreg under it", "28 µm EM-528 (1 × 28)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Prepreg left over the pads after pressing", "20.8 to 28 µm", "open",
+                   "28 µm if the sheet value is the pressed thickness; 20.8 µm if the resin fills the gaps between the 30 µm pads"),
+                 P("Effective insulator, resistive strips → pads", "44 to 58 µm (as kapton of permittivity 3.5)", "asm",
+                   "docs/detector_spec/stackup_3498A/README.md; permittivities from data sheets"),
+                 P("Response model as shipped", "50 µm kapton + 18.8 µm glue = 70.5 µm effective", "asm",
+                   "superseded by the production stack-up; the kernels are not regenerated yet"),
                  P("Face", "470 × 470 mm (board)", "cad")],
          notes="This thickness and the ESL sheet resistance trade off exactly in the charge-spreading time, so the "
-               "data cannot separate them: a real number here pins the sheet resistance.",
-         questions=["q_kapton", "q_stackup"]),
-    dict(id="pcb_l3", group="readout", name="PCB L3: guard ring", color="cu",
-         short="Cu, outside active only",
-         params=[P("Copper", "26 µm", "asm", "½ oz (18 µm) is the common fab default"),
+               "data cannot separate them. The production stack-up makes the insulator thinner than the response model "
+               "assumed, so the sheet resistance inferred from the charge spread drops by a factor 1.2 to 1.5.",
+         questions=["q_kapton"]),
+    dict(id="pcb_l3", group="readout", name="PCB L3: top copper (contacts)", color="cu",
+         short="Cu 30 µm, outside active only",
+         params=[P("Copper", "30 µm (9 µm plated to 30 µm)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Finish", "Ni/Au: about 5 µm Ni, 0.1 µm Au", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Carries", "connector pads and the contacts of the resistive strips", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
                  P("Coverage", "0 inside the 399.36 mm window; 0.34 outside", "cad", "gerbers, analyze_cu_coverage.py")],
-         notes="In the model the guard ring sits between the kapton and the pads, so 264 µm of FR4 separates the "
-               "ESL from the pads in Geant4. That ordering is an artefact of how the model fills the board, and "
-               "it disagrees with the response model, which laminates the kapton straight onto the pads.",
-         questions=["q_stackup"]),
+         notes="The top copper lies on the polyimide, at the level of the resistive strips. Geant4 places it under the "
+               "polyimide, in the slab that is the 28 µm prepreg inside the active area. This moves copper that is "
+               "outside the active area by 25 µm and changes nothing inside it.",
+         questions=[]),
     dict(id="pcb_l4", group="readout", name="PCB L4: pads", color="cu",
          short="0.68 mm pads, 0.78 mm pitch",
          params=[P("Pattern", "512 × 512 square pads, 0.68 mm, on a 0.78 mm pitch", "cad", "every one of the 262 144 flashes checked"),
                  P("Active area (metallised)", "399.36 × 399.36 mm (512 × 0.78)", "cad"),
-                 P("Copper", "26 µm", "asm"),
+                 P("Copper", "30 µm (9 µm foil plated to 30 µm, ± a few µm)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
                  P("Coverage", "0.760 inside the window", "cad")],
-         questions=["q_readout", "q_stackup"]),
+         questions=["q_readout"]),
     dict(id="pcb_l5", group="readout", name="PCB L5: Y strips", color="cu",
          short="dot + bus along y",
          params=[P("Pattern", "Ø 0.50 mm dot per cell + 0.098 mm bus along y", "cad"),
                  P("Channels", "512 at 0.78 mm", "cad"),
-                 P("Copper", "26 µm", "asm"),
+                 P("Copper", "17 µm (can be a little less after the surface preparation for pressing)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
                  P("Coverage", "0.458 inside the window", "cad")],
          questions=["q_readout"]),
     dict(id="pcb_l6", group="readout", name="PCB L6: X strips", color="cu",
          short="dot + bus along x",
          params=[P("Pattern", "Ø 0.50 mm dot per cell + 0.098 mm bus along x", "cad"),
                  P("Channels", "512 at 0.78 mm", "cad"),
-                 P("Copper", "26 µm", "asm"),
+                 P("Copper", "17 µm (can be a little less after the surface preparation for pressing)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
                  P("Coverage", "0.457 inside the window", "cad")],
          questions=["q_readout"]),
-    dict(id="pcb_l7", group="readout", name="PCB L7: fan-out", color="cu",
-         short="vias and routing",
-         params=[P("Copper", "26 µm", "asm"),
+    dict(id="pcb_l7", group="readout", name="PCB L7: via lands", color="cu",
+         short="lands of the pad vias",
+         params=[P("Copper", "30 µm (9 µm foil plated to 30 µm)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Carries", "only the 0.65 mm land at the foot of each pad via (not a ground plane)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
                  P("Coverage", "0.53 inside the window, 0.06 outside", "cad"),
-                 P("L8", "outline only, no copper", "cad")]),
-    dict(id="pcb_fr4", group="readout", name="PCB dielectric (FR4)", color="fr4",
-         short="5 × 264 µm (residual)",
-         params=[P("Board body, mesh front → back", "1.70 mm", "cad", "one solid in the CAD"),
-                 P("Dielectric per layer", "264.4 µm FR4 × 5", "asm", "the residual: 1.70 mm minus every other layer, split evenly"),
-                 P("Material", "FR4, 1.85 g/cm³", "asm"),
+                 P("Vias", "Ø 0.25 mm, one per pad, L4 to L7, not filled", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14; written for the L3 to L4 vias, taken to hold for the pad vias"),
+                 P("L8", "no copper (removed during the production)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14")]),
+    dict(id="pcb_fr4", group="readout", name="PCB dielectric (glass-epoxy and polyimide)", color="fr4",
+         short="28 + 3 × 100 + 28 µm, + 25 µm Upilex",
+         params=[P("Board, top copper → back face", "0.53 mm (0.50 mm inside the active area)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14; the offer 3498-A gives the same total"),
+                 P("Under the pads", "100 µm EM-370 prepreg (2 × 50)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Between the Y and X strips", "100 µm EM-370 core", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Under the X strips", "100 µm EM-370 prepreg (2 × 50)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Under the via lands", "28 µm EM-528 prepreg + 25 µm UBE Upisel (Upilex)", "ok", "B. Mehl (CERN MPT), production stack-up, 2026-12-14"),
+                 P("Slot for the board in the mechanical CAD", "1.70 mm", "cad", "one solid in the CAD; 1.17 mm more than the board"),
+                 P("What fills the rest of the slot", "unknown; Geant4 puts the board directly on the Rohacell", "open"),
+                 P("Material in Geant4", "FR4, 1.85 g/cm³ for EM-370 and EM-528; kapton for the Upilex", "asm"),
                  P("Board face", "470 × 470 mm, offset (+15, +15) mm from the active-area axis", "cad", "STEP + gerbers")],
-         notes="Because the FR4 is the residual, any other layer that changes silently moves it: when the ESL went "
-               "100 → 10 µm the FR4 grew 246 → 264 µm. The alternative, a fixed dielectric stack and a 1.61 mm board, "
-               "fits what we know equally well.",
+         notes="Until 2026-12-14 the model took the CAD's 1.70 mm for the board and filled it with 5 × 264 µm of FR4. "
+               "The production stack-up gives 0.53 mm, with 356 µm of glass-epoxy and 50 µm of polyimide.",
          questions=["q_stackup"]),
     dict(id="rohacell", group="back", name="Rohacell", color="rohacell",
          short="5 mm",
@@ -243,17 +258,18 @@ STACK = [
     ("mesh", 0.038, -205, 205, "Micromesh"),
     ("ampgap", 0.150, -205, 205, "Amplification gap"),
     ("esl", 0.010, -206, 206, "Resistive strips (ESL)"),
-    ("coverlay", 0.050, B0, B1, "Kapton"),
-    ("pcb_l3", 0.026, B0, B1, "Cu L3 guard ring"),
-    ("pcb_fr4", 0.2644, B0, B1, "FR4"),
-    ("pcb_l4", 0.026, B0, B1, "Cu L4 pads"),
-    ("pcb_fr4", 0.2644, B0, B1, "FR4"),
-    ("pcb_l5", 0.026, B0, B1, "Cu L5 Y strips"),
-    ("pcb_fr4", 0.2644, B0, B1, "FR4"),
-    ("pcb_l6", 0.026, B0, B1, "Cu L6 X strips"),
-    ("pcb_fr4", 0.2644, B0, B1, "FR4"),
-    ("pcb_l7", 0.026, B0, B1, "Cu L7 fan-out"),
-    ("pcb_fr4", 0.2644, B0, B1, "FR4"),
+    ("pcb_l3", 0.030, B0, B1, "Cu L3 top copper (outside the active area)"),
+    ("coverlay", 0.025, B0, B1, "Upilex"),
+    ("coverlay", 0.028, B0, B1, "Prepreg EM-528"),
+    ("pcb_l4", 0.030, B0, B1, "Cu L4 pads"),
+    ("pcb_fr4", 0.100, B0, B1, "Prepreg EM-370"),
+    ("pcb_l5", 0.017, B0, B1, "Cu L5 Y strips"),
+    ("pcb_fr4", 0.100, B0, B1, "Core EM-370"),
+    ("pcb_l6", 0.017, B0, B1, "Cu L6 X strips"),
+    ("pcb_fr4", 0.100, B0, B1, "Prepreg EM-370"),
+    ("pcb_l7", 0.030, B0, B1, "Cu L7 via lands"),
+    ("pcb_fr4", 0.028, B0, B1, "Prepreg EM-528"),
+    ("pcb_fr4", 0.025, B0, B1, "Upilex"),
     ("rohacell", 5.000, B0, B1, "Rohacell"),
     ("backfoil", 0.025, B0, B1, "Back mylar"),
     ("backfoil", 0.0001, B0, B1, "Al coating"),
@@ -276,11 +292,13 @@ QUESTIONS = [
       "It sets the depth of the gas grooves between strips, the ESL material, and, with the sheet resistance, the spreading time."),
     Q("q_esl_r", "esl", 1,
       "What is the sheet resistance of the strips (MΩ/□), or the resistance along one strip end to end? Is there a measurement for these boards?",
-      "Unknown. The charge-spread data give 1.4–2.6 MΩ/□ if the insulator under the strips is 70.5 µm; we use 2 MΩ/□.",
+      "Unknown. The charge-spread data give 1.4–2.6 MΩ/□ if the insulator under the strips is 70.5 µm, as the model assumed. "
+      "With the production stack-up (44 to 58 µm effective) this becomes about 0.9–2.2 MΩ/□.",
       "With the insulator thickness, this is the one input the charge-sharing model cannot get from the data."),
-    Q("q_kapton", "coverlay", 1,
-      "What insulator is between the resistive strips and the pads: kapton thickness, and how it is bonded (adhesive type and thickness)?",
-      "50 µm kapton on 25 µm acrylic adhesive, which flows into the pad gaps and leaves 18.8 µm over the pads (70.5 µm in total).",
+    Q("q_kapton", "coverlay", 2,
+      "The production stack-up gives 25 µm of Upilex and 28 µm of EM-528 prepreg between the resistive strips and the pads. "
+      "Is 28 µm the thickness after pressing, or does the resin still flow into the gaps between the pads (and into the open pad vias)?",
+      "Answered by Bertrand Mehl on 2026-12-14 except for this point. We bracket 20.8 to 28 µm of prepreg over the pads.",
       "This and the sheet resistance trade off exactly in the spreading time, so the data cannot separate them."),
     Q("q_mesh", "mesh", 1,
       "What mesh is on these detectors: material, wire diameter, opening (or lines per inch), thickness, supplier?",
@@ -303,10 +321,10 @@ QUESTIONS = [
       "150 µm (confirmed by Dylan); pillars from the bulk gerber, Ø 0.6 mm on 4.68 mm.",
       "The gap sets the gain and the field map."),
     Q("q_stackup", "pcb_fr4", 2,
-      "Is there a stack-up drawing for the readout board? We need the order of the layers, the copper thickness and each dielectric thickness.",
-      "Five 26 µm copper layers and 5 × 264 µm FR4, the FR4 being whatever is left of the CAD's 1.70 mm. The model puts the L3 guard ring "
-      "between the kapton and the pads.",
-      "Backscatter off the board, and the pad-to-ESL distance the signal model depends on."),
+      "The readout board is 0.53 mm thick (production stack-up, Bertrand Mehl, 2026-12-14), but the mechanical CAD has a 1.70 mm slot for it. "
+      "Is anything glued under the board at Saclay (a stiffener, a spacer), or does the board sit directly on the Rohacell?",
+      "The board directly on the Rohacell. Until 2026-12-14 the model filled the 1.70 mm with glass-epoxy.",
+      "About 1 mm of glass-epoxy behind the gas: backscatter off the board."),
     Q("q_readout", "pcb_l4", 3,
       "Can you confirm the readout scheme: 512 × 512 pads (0.68 mm, 0.78 mm pitch) on L4, each pad connected by a via to an X strip (L6) or a Y strip (L5)? "
       "Which pads go to which view?",

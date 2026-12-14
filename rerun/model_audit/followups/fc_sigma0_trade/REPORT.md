@@ -70,6 +70,14 @@ SPS = det4 only, other gas; bench σ0 below SPS unexplained (small, unsaturated-
 "open" in the spec; 1320 events/chamber → single-view residuals < ~4 % not significant; bow map from the same arm's
 events (half cross-validation); "before" arms ran older code with the per-event choice on.
 
+## Addendum 2026-12-14: the insulator is thinner than 70.5 µm
+Bertrand Mehl sent the production stack-up of the readout board (`docs/detector_spec/stackup_3498A/README.md`). The
+insulator between the resistive strips and the pads is 25 µm of Upilex and 28 µm of prepreg, which is 44 to 58 µm
+effective, not the 70.5 µm used here. `results/stackup_induction.json` already holds the 50 µm case: the static
+induction footprint is 0.051 mm instead of 0.069 mm. This does not change the conclusion, since both values are far
+below the fitted 0.3 mm and below the 0.78 mm pitch. `wft.model.CORE_SIGMA` (0.07 mm) is not changed for the same
+reason. The numbers above are left as they were computed.
+
 ## Files
 Scripts: fc_headon_grid.py, analyse_fc_headon.py, common_sigma0.py, stackup_induction.py, fc_arm.py, make_fc_dag.py,
 trade_analysis.py, make_fc_figures.py. Results: results/{fc_headon,common_sigma0,stackup_induction,fc_trade}.json.

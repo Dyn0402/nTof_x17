@@ -1,0 +1,20 @@
+From: Bertrand Mehl (CERN EP-DT-EF, MPGD lab)
+To: Dylan Neff      Cc: Stephan Aune
+Date: 2026-12-14 08:50 (CET)
+Subject: MX17 readout board (3498-A): the boards work, and a question on the stack-up
+Attachments: image001.png (the production stack-up, inline; filed here as production_stackup_3498A.png)
+             Copie de MX17_readout_3498A_stackup_annotated.xlsx (his answers in column G)
+
+Dear Dylan,
+
+Sorry for the delay of my answer, unfortunately I'm not a CERN today.
+Please find attached the stack-up that we have for the production and the annotated xls.
+
+Best regards.
+MEHL Bertrand
+
+(Signature block with office and phone left out: this repository is public.)
+
+----
+This answers Dylan's email of 2026-11-24 (email_bertrand_2026-11-24.txt) and the reminder of 2026-12-08, in which Dylan
+offered to meet at CERN during the DRD1 meeting (9 to 11 December). No meeting is mentioned in the reply.

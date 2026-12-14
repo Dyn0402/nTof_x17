@@ -1,6 +1,7 @@
 # MX17 chambers: how they were designed and built (dossier for Paper I, Section 3)
 
-Compiled 2026-11-25 for the Section 3 rewrite of Paper I v2. This file collects everything we could find about the
+Compiled 2026-11-25 for the Section 3 rewrite of Paper I v2; the readout-board rows were updated on 2026-12-14 with
+Bertrand Mehl's production stack-up. This file collects everything we could find about the
 design and construction of the five chambers (A–E), says where each fact comes from, and marks where the sources
 disagree. Section 3 of the paper (`papers/paper1_v2/sections/03_design.tex`) and its construction appendix
 (`A0_construction.tex`) are condensed from it.
@@ -8,7 +9,8 @@ disagree. Section 3 of the paper (`papers/paper1_v2/sections/03_design.tex`) and
 **This repository is public.** Prices, phone numbers and personal remarks from the sources are left out on purpose.
 
 Status marks used below: **[S]** Stephan wrote or said it, **[D]** Dylan's account (Paper I v2 feedback note,
-2026-11-25), **[G]** production Gerber files, **[Q]** CERN MPT offer 3498-A and its stack-up sheet, **[L]** our
+2026-11-25), **[G]** production Gerber files, **[Q]** CERN MPT offer 3498-A and its stack-up sheet, **[B]** Bertrand Mehl's
+production stack-up and answers of 2026-12-14 (`stackup_3498A/bertrand_reply_2026-12-14/`), **[L]** our
 logbooks and bench run configurations, **[M]** measured in our data, **[?]** not confirmed, **[≠]** the sources
 disagree.
 
@@ -20,7 +22,8 @@ disagree.
 | Stephan, "MMX17 V1.4.2.pptx" (14/03/2025, sent by Thomas 2025-09-04) | the original design: specification, pixel pattern, stack options A/B, HV contact, multiplexing cards | CERN mailbox |
 | Stephan, "MX17 Detector part for test report.docx" (2026-02-27) | outline: concept, readout PCB, multiplex card, bulk, mechanics, µTPC mode, field degrader | CERN mailbox |
 | CERN MPT offer 3498-A (Rui De Oliveira, 2025-03-27) and the Stephan–Rui–Bertrand thread (Mar–Sep 2025) | board specification (6 layers, 530 µm, ~270 000 vias), multiplexing cards, the job split CERN/Saclay | CERN mailbox (forwarded 2026-11-24) |
-| stack-up 3498-A.xlsx | the layer stack of the readout board | `stackup_3498A/` (this folder) |
+| stack-up 3498-A.xlsx | the design layer stack of the readout board | `stackup_3498A/` (this folder) |
+| Bertrand Mehl, email 2026-12-14 | the stack-up used for the production (copper and dielectric thicknesses, materials), and his answers to our annotated sheet | `stackup_3498A/bertrand_reply_2026-12-14/`; compared with our assumptions in `stackup_3498A/README.md` |
 | Production Gerbers (2025-05-23) | pads, strips, vias, pillar artwork, resist outline | `MX17_Geant/design/gerbers/readout_pcb` |
 | Feb 2026 n_TOF logbook, May 2026 logbook and status, March 2026 status talk | prototype ("Detector 0") behaviour, repairs at GDD, floating mesh, injection circuit | `~/PycharmProjects/MX17_Documentation/` |
 | Bench run configurations (`run_config.json`, field `description`) | who bulked each board and when, and what was seen | `$cosmic_bench/<dir>/<run>/run_config.json` |
@@ -123,24 +126,25 @@ Det-3 board is the June chamber A.
 | resistive strips | [≠] Stephan: TomoMu screen, 100 µm wide on 488 µm (tbc). Our model and Table 1: 550 µm on 800 µm (Dylan from memory). | [S] vs [D] | ask; affects Table 1 and the Fig. 3 caption |
 | resistive paste | ESL ("hard") on A–E; Saral ("soft") tried first | [S][D] | §4 below |
 | strip thickness, sheet resistance | unknown; 1.4–2.6 MΩ/□ inferred from the charge spread; Stephan will send the bulk-lab resistance values | [?] | |
-| insulator under the strips | [≠] stack-up: 25 µm UBE polyimide + 25 µm EMC prepreg (50 µm). Our response model: 50 µm Kapton + 25 µm glue (70.5 µm effective). | [Q] vs model | asked of Bertrand 2026-11-24 |
-| L3 top copper | 9 + 17 = 26 µm, Ni/Au; connectors and the resistive-layer contact; **no copper inside the active area** | [Q][G] | |
-| L4 pads | 17 + 17 µm; 0.68 mm squares on 0.78 mm (512 × 512) | [Q][G] | |
-| dielectric | 100 µm prepreg | [Q] | |
-| L5 Y strips | 17 µm; Ø 0.50 mm lands + 98 µm bus | [Q][G] | |
-| dielectric | 100 µm EMC prepreg | [Q] | |
-| L6 X strips | 17 µm | [Q][G] | |
-| dielectric | 100 µm prepreg | [Q] | |
-| L7 | 17 + 17 µm, called "GND" in the sheet; in the Gerber only 0.65 mm via lands under the pads | [Q][G] [≠] | asked of Bertrand |
-| dielectric | 25 µm EMC prepreg + 25 µm UBE polyimide | [Q] | |
-| L8 bottom | no copper | [Q] | |
-| **board total** | [≠] **528 µm** by the stack-up (offer: 530 µm). Mechanical CAD and Geant4: 1.70 mm. | [Q] vs CAD | the largest open item in the material budget; asked of Bertrand |
-| vias | Ø 0.25 mm, L3→L4 and L4→L7, one per pad, a land on every layer crossed; filled? [?] | [G] | |
+| insulator under the strips | 25 µm UBE Upisel (Upilex polyimide) + 28 µm EM-528 prepreg = 53 µm nominal. Whether 28 µm is before or after the resin flows into the pad gaps is not known (20.8 µm over the pads if after). Our response model assumed 50 µm Kapton + 25 µm glue (70.5 µm effective); the production stack gives 44–58 µm effective. | [B] | `stackup_3498A/README.md` |
+| L3 top copper | 9 µm plated to 30 µm, Ni/Au (about 5 µm Ni, 0.1 µm Au); connectors and the resistive-layer contact; **no copper inside the active area** | [B][G] | |
+| L4 pads | 9 µm foil plated to 30 µm (± a few µm); 0.68 mm squares on 0.78 mm (512 × 512) | [B][G] | |
+| dielectric | 100 µm EM-370 prepreg (2 × 50) | [B] | |
+| L5 Y strips | 17 µm ("can be less than 17 µm with the preparation for the gluing"); Ø 0.50 mm lands + 98 µm bus | [B][G] | |
+| dielectric | 100 µm EM-370 core | [B] | |
+| L6 X strips | 17 µm (same remark) | [B][G] | |
+| dielectric | 100 µm EM-370 prepreg (2 × 50) | [B] | |
+| L7 | 9 µm foil plated to 30 µm; only the 0.65 mm via lands under the pads ("only for the vias") | [B][G] | the "GND" of the design sheet is wrong |
+| dielectric | 28 µm EM-528 prepreg + 25 µm UBE Upisel | [B] | |
+| L8 bottom | no copper ("the copper is removed during the production") | [B] | |
+| **board total** | **530 µm** by the production stack-up and by the offer (500 µm in the active area, where L3 has no copper). The mechanical CAD has a 1.70 mm body. Bertrand: "May the 1,7 is the MUX board ?" | [B] vs CAD [≠] | ask Stephan whether anything sits under the board; Geant4 uses 0.53 mm since 2026-12-14 |
+| vias | Ø 0.25 mm, L3→L4 and L4→L7, one per pad, a land on every layer crossed; "not filled but blind" (written on the L3→L4 row) | [G][B] | |
 | behind the board | Rohacell 5 mm (grade?); back Mylar 25 µm (assumed); Al plate 8 mm with a 402 × 402 mm aperture (nothing behind the active area) | CAD / [?] | "Readout on rohacell" [S] |
 | front end | M1 cards on the board edge (pogo pins onto the connector pads, MEC8 outputs), DREAM | CAD | |
 
 The 1.70 mm against 0.53 mm question matters only behind the measurement (backscatter), not for the material in front
-of the drift volume.
+of the drift volume. The board itself is settled at 0.53 mm (2026-12-14); what remains is whether something else fills
+the 1.70 mm slot of the CAD.
 
 ## 4. Production at Saclay, and what went wrong
 
@@ -195,8 +199,10 @@ not yet mastered it: each step has some probability of failing, and the yield wa
 
 1. Resistive strip width and pitch: 100 µm on 488 µm (Stephan, tbc) or 550 µm on 800 µm (our tables, from memory)?
 2. Pillars: Ø 500 µm on 5 mm (Stephan) or Ø 0.6 mm on 4.68 mm (bulk Gerber)?
-3. Readout board: 0.53 mm (stack-up) or 1.70 mm (CAD)? Bertrand asked 2026-11-24.
-4. Insulator above the pads: 25 + 25 µm (stack-up) or 50 + 25 µm (our model)?
+3. Readout board: answered by Bertrand 2026-12-14, the board is 0.53 mm. Still for Stephan: the CAD has a 1.70 mm
+   slot for it. Is anything glued under the board at Saclay (a stiffener)?
+4. Insulator above the pads: answered by Bertrand 2026-12-14, 25 µm Upilex + 28 µm EM-528 prepreg. Still open [to
+   Bertrand, if a follow-up is sent]: is 28 µm the thickness before or after pressing, and are the pad vias open?
 5. Drift cathode: copper on one side or both ("double copper drift"), and how thick?
 6. Why the plain-pattern screen was wrong ("explain ???" in his note).
 7. Resistance values of the strips (Stephan: "next week, from the bulk-lab data").

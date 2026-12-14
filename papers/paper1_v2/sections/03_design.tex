@@ -47,7 +47,7 @@ The view read along the resistive strips is not systematically worse than the ot
   from above, from the production Gerber files: $512\times512$ pads, the Y strips running along $y$ to two connectors on
   the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge; the resistive strips run along $y$ (faint
   lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
-  from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 2.2 times against $x$ and $y$:
+  from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 4 times against $x$ and $y$:
   mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, kapton, pads, and the Y and X strips. Each layer
   above the pads starts one pad row further back, and the FR4 between the copper layers is not drawn. Every pad has one
   plated via, drilled from the pad layer to L7, with a copper land on each layer it crosses; a land joins a strip, by a
@@ -132,16 +132,17 @@ values).}
 
 \emph{The readout board.} The readout board has six copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
-resistive strips, and it has no copper inside the active area. Under it, 50\,\textmu m of polyimide and prepreg
-separates the resistive strips from the pads. The $512\times512$ pads are 0.68\,mm squares on a 0.78\,mm pitch, so
+resistive strips, and it has no copper inside the active area. Under it, 25\,\textmu m of polyimide and
+28\,\textmu m of prepreg separate the resistive strips from the pads. The $512\times512$ pads are 0.68\,mm squares on a 0.78\,mm pitch, so
 they cover $399.4\times399.4$\,mm$^2$. Each pad has one plated via down to the lowest copper layer, and joins its
 strip only on that strip's own layer. The Y strips and the X strips lie on the next two layers, separated by
-100\,\textmu m of prepreg. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X),
+100\,\textmu m of glass-epoxy. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X),
 where the front-end cards are pressed onto contact pads. Behind the board are 5\,mm of Rohacell and a thin back foil.
 The 8\,mm aluminum plate that holds the chamber has an opening the size of the active area, so there is no aluminum
 behind the active area.
-\askStephan{Our mechanical CAD has the readout board as a 1.70\,mm body, while the stack-up gives 0.53\,mm. Is
-anything glued under the board at Saclay? (Also asked of Bertrand, 2026-11-24.) Rohacell grade and the back foil.}
+\askStephan{Our mechanical CAD has a 1.70\,mm slot for the readout board, while the board is 0.53\,mm (production
+stack-up, Bertrand Mehl, 2026-12-14; he knows of nothing that would make it 1.70\,mm). Is anything glued under the
+board at Saclay? Rohacell grade and the back foil.}
 
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.
@@ -149,8 +150,8 @@ $359.9\pm1.8$\,mm.
 chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm in the beam). Strip coordinates run from 0 to
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 
-\askDylan{Fig.~3(a) still draws the board as the 1.70\,mm of the CAD, and (b) draws the resistive strips on the
-0.8\,mm pitch we assumed. I will redraw both once Stephan and Bertrand confirm the board thickness and the strip pitch.}
+\askDylan{Fig.~3(a) now draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (b) still
+draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.}
 
 \subsection{Material in front of the measurement}\label{sec:material}
 The chambers are meant as low-material trackers. For this reason the material that a lepton crosses before and while

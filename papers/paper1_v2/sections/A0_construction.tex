@@ -18,39 +18,44 @@ strip. For this reason the charge of an avalanche is shared among as many strips
 strips run straight to two edges of the board. The price is one via per pad, which is 262\,144 vias on a board.
 
 \subsection{The readout board}\label{app:boardstack}
-\Cref{tab:boardstack} gives the layers of the readout board as specified to the CERN MPT workshop (offer 3498-A). The
-board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars and of the
-resistive print). The layers add up to 528\,\textmu m, and the offer gives 530\,\textmu m. Under the active area,
-L3 has no copper, and L7 carries only the land at the foot of each via.
+\Cref{tab:boardstack} gives the layers of the readout board as they were produced at the CERN MPT workshop (offer
+3498-A). The board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
+and of the resistive print). The copper of L8 is removed during the production. The layers add up to 530\,\textmu m.
+Under the active area, L3 has no copper, so the board is 500\,\textmu m thick there, and L7 carries only the land at
+the foot of each via. The vias are not filled.
 
 \begin{table}[tbp]
   \centering\small
-  \caption{Stack-up of the readout board, from the mesh side down (offer 3498-A of the CERN MPT workshop). Where a
-  copper layer is given as two numbers, the second is the plating. $^\ast$: connector pads and the contacts of the resistive strips; no copper inside the active area.}
+  \caption{Stack-up of the readout board as produced, from the mesh side down (CERN MPT workshop, offer 3498-A).
+  ``9 $\to$ 30'' is a 9\,\textmu m copper foil plated up to 30\,\textmu m. The polyimide is UBE Upisel (Upilex), and
+  EM-370 and EM-528 are glass-epoxy laminates of Elite Material. The nickel and the gold of the finish are about 5 and
+  0.1\,\textmu m thick and are not counted in the total. $^\ast$: connector pads and the contacts of the resistive
+  strips; no copper inside the active area.}
   \label{tab:boardstack}
   \begin{tabular}{lll}
     \hline
     layer & material & thickness \\
     \hline
-    L3, top copper (contacts only)$^\ast$ & Cu, Ni/Au finish & 9 + 17\,\textmu m \\
-    dielectric & UBE polyimide + EMC prepreg & 25 + 25\,\textmu m \\
-    L4, pads & Cu & 17 + 17\,\textmu m \\
-    dielectric & prepreg & 100\,\textmu m \\
+    L3, top copper (contacts only)$^\ast$ & Cu, 9 $\to$ 30, Ni/Au finish & 30\,\textmu m \\
+    dielectric & polyimide + EM-528 prepreg & 25 + 28\,\textmu m \\
+    L4, pads & Cu, 9 $\to$ 30 & 30\,\textmu m \\
+    dielectric & EM-370 prepreg & 100\,\textmu m \\
     L5, Y strips & Cu & 17\,\textmu m \\
-    dielectric & EMC prepreg & 100\,\textmu m \\
+    dielectric & EM-370 core & 100\,\textmu m \\
     L6, X strips & Cu & 17\,\textmu m \\
-    dielectric & prepreg & 100\,\textmu m \\
-    L7, via lands & Cu & 17 + 17\,\textmu m \\
-    dielectric & EMC prepreg + UBE polyimide & 25 + 25\,\textmu m \\
-    L8, bottom & no copper & \\
+    dielectric & EM-370 prepreg & 100\,\textmu m \\
+    L7, via lands & Cu, 9 $\to$ 30 & 30\,\textmu m \\
+    dielectric & EM-528 prepreg + polyimide & 28 + 25\,\textmu m \\
+    L8, bottom & no copper (removed) & \\
     \hline
-    total & & 528\,\textmu m \\
+    total & & 530\,\textmu m \\
     \hline
   \end{tabular}
 \end{table}
-\askStephan{Two disagreements with what we used so far: the insulator between the resistive strips and the pads is
-50\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue), and the board is
-0.53\,mm here (1.70\,mm in the mechanical CAD). Questions sent to Bertrand on 2026-11-24.}
+\askStephan{This table is the production stack-up that Bertrand Mehl sent on 2026-12-14 (before, it was the design
+sheet). Two disagreements with what we used so far remain. The insulator between the resistive strips and the pads is
+53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue). The board is
+0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the board at Saclay?}
 
 \Cref{tab:material} gives the numbers drawn in \cref{fig:stack} for every layer of the chamber.
 \input{sections/material_table}

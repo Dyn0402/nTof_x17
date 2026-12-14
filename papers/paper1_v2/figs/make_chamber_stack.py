@@ -77,8 +77,12 @@ XW = 0.08                                # left wall
 T(0.0, 3.17, '(a)', va='top', fs=ps.BASE_PT, fontweight='bold')
 if not ONLY_A:
     T(2.86, 3.17, '(b)', va='top', fs=ps.BASE_PT, fontweight='bold')
+# Board 0.53 mm: the production stack-up (Bertrand Mehl, 2026-12-14; docs/detector_spec/stackup_3498A). Until then
+# this panel drew the 1.70 mm body of the mechanical CAD.
+TB = 0.53
+ZB = 35.268 + TB
 mm = dict(win=(0, 0.06), flange=(0.06, 5.06), cat=(5.06, 5.118), drift=(5.118, 35.118), amp=(35.118, 35.268),
-          board=(35.268, 36.968), roh=(36.968, 41.968), myl=(41.968, 41.993), plate=(41.993, 49.993))
+          board=(35.268, ZB), roh=(ZB, ZB + 5.0), myl=(ZB + 5.0, ZB + 5.025), plate=(ZB + 5.025, ZB + 13.025))
 R(XI0, ya(mm['flange'][1]), XI1, ya(mm['flange'][0]), GAS, ec='none')
 R(XI0, ya(mm['drift'][1]), XI1, ya(mm['drift'][0]), GAS, ec='none')
 R(XI0 - XW, ya(0.5), XI1, ya(0), MYL, lw=0.4)
@@ -102,8 +106,8 @@ LX = 1.00
 XIN = XI0 + 0.12                                                  # leader tips: inside the layer, past the Al
 lab = [('Mylar window', 3.05, 0.0, XIN + 0.06), ('gas gap', ya(2.6), 2.6, XIN),
        ('cathode', ya(5.09) - 0.07, 5.09, XIN), ('drift gas', ya(14), 14, XIN),
-       ('readout board', 1.24, 36.1, XIN), ('Rohacell', 0.98, 39.5, XIN),
-       ('back Mylar', 0.75, 41.98, XIN), ('Al plate', 0.52, 46.0, wmm(9.5))]
+       ('readout board', 1.24, 35.268 + TB / 2, XIN), ('Rohacell', 0.98, ZB + 2.5, XIN),
+       ('back Mylar', 0.75, ZB + 5.012, XIN), ('Al plate', 0.52, ZB + 9.0, wmm(9.5))]
 for s_, y, zz, xr in lab:
     T(LX, y, s_, ha='right', linespacing=1.0)
     line([LX + 0.02, xr], [y, ya(zz)], c=MUTED, lw=0.45, z=11)

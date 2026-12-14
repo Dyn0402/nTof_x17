@@ -276,35 +276,51 @@ own expected residual width σ_i, test it, and try matching hits within n σ_i i
   (v swing A 1 : C 3.0 : D 2.9 against 1 : 3 : 4 for a per-chamber source). Stated limitation; no new data possible.
 - The window estimate uses datasheet rates at 38 °C / 90 % RH, scaled by vapour pressure only (±×2).
 
-## Readout board stack-up: asked Bertrand Mehl (CERN) — updated 2026-11-24 (dylan-MS-7C84)
+## Readout board stack-up: Bertrand's production stack-up is in (updated 2026-12-14, dylan-MS-7C84)
 
-**Resume:** waiting for Bertrand's reply on the 3498-A stack-up; then fold it into Geant4, the response model and Paper I tab:layers.
+**Resume:** Bertrand's production stack-up (board 0.53 mm) is filed and in Geant4, the spec and Paper I; next: Dylan decides on the response kernels, and asks Stephan about the CAD's 1.70 mm.
 
 **Goal:** get the as-built readout-board stack-up (layer order, copper and dielectric thicknesses, materials) for Paper I and
 the Geant4 material model.
 
 **Done:**
-- Stephan forwarded (CERN mail, 2026-11-24, "TR: Offre 3498-A pour MMX17") Rui De Oliveira's offer 3498-A and the stack-up
-  spreadsheet. Bertrand laid out the readout board and the M1/M2/M4 multiplexing cards.
-- Built an annotated copy of the spreadsheet and sent Bertrand a short email (cc Stephan, Pierfrancesco) with it and the
-  readout Gerber zip. It asks for the stack-up as built, whether the Gerbers (2025-05-23) are the production revision, and
-  whether L7 is only the via landing. Everything in `docs/detector_spec/stackup_3498A/` (README has the comparison).
+- 2026-11-24: Stephan forwarded Rui De Oliveira's offer 3498-A and the stack-up spreadsheet. We sent Bertrand an annotated
+  copy and the readout Gerber zip.
+- 2026-12-14: Bertrand answered with the production stack-up. Filed in `docs/detector_spec/stackup_3498A/bertrand_reply_2026-12-14/`
+  (his annotated spreadsheet, the production drawing, the email text). `docs/detector_spec/stackup_3498A/README.md` has the
+  stack-up, his answers and the comparison with what we assumed.
+- What changed against our assumptions: the board is 0.53 mm (0.50 mm in the active area), not the CAD's 1.70 mm. The insulator
+  under the resistive strips is 25 µm polyimide + 28 µm prepreg (44 to 58 µm effective), not 50 µm Kapton + 25 µm glue
+  (70.5 µm). Pads and via lands are about 30 µm, the strips 17 µm. L8 has no copper. The vias are not filled.
+- Updated: `docs/detector_spec/spec.py` and `CONSTRUCTION_DOSSIER.md`; Paper I (material table and figure of v2 to v5, the
+  board table in `A0_construction.tex` and the technical report, the board sentences, Fig. 3 panels); MX17_Geant commit
+  `e932346` (`AsBuiltSpec`, `--cad-board` for the old board, stack table, `NEEDED_INPUTS.md` §6 closed, production insulator
+  recorded in `response/common/constants.py`, bow addendum).
+- Consequences measured: material behind the drift gas 0.746 → 0.713 % X0 in the Paper I table. In Geant4 the drift-gas
+  deposit is unchanged and 8 MeV electrons leave 358 keV less in the board, so the scintillators behind see about 5 % more.
+  The board-bow model gives about twice the bow for the 0.50 mm board (`MX17_Geant/mechanics/pcb_bow/REPORT.md` addendum).
 
 **Next steps:**
-1. When Bertrand answers: update `MX17_Geant/shared/MX17ModuleGeometry.hh` (AsBuiltSpec) and `MX17_Geant/design/NEEDED_INPUTS.md` §6,
-   `docs/detector_spec/spec.py`, Paper I v2 `tab:layers` and the material table. Check whether the 1.70 mm CAD board includes a
-   stiffener (ask Stephan if Bertrand does not know).
-2. Response model: if the insulator over the pads is 25 µm polyimide + 25 µm prepreg (not 50 µm Kapton + 25 µm glue), re-evaluate
-   `GLUE_FLOW_MODEL` / d_eff (`response/common/constants.py`, MX17_Geant). Dylan decides before anything is regenerated.
-3. Follow-up email (Dylan's call, later): the questions in `followup_questions_draft.txt` (copper total 68 vs 128 µm, prepreg
-   grades and glass content, Ni/Au thickness, via fill, pad map). A separate email on the multiplexing cards: **M1 cards were
-   used on the chambers** (Dylan, 2026-11-24), not M2 as Bertrand's 2025 mail suggested.
+1. Dylan decides whether to regenerate the response kernels on the production insulator (MX17_Geant
+   `response/common/constants.py`, `PROD_*`). Nothing is regenerated. `wft/` does not use the insulator thickness.
+2. Ask Stephan what fills the rest of the CAD's 1.70 mm slot under the board (Bertrand does not know, he suggests the
+   multiplexing card). Geant4 puts the board directly on the Rohacell.
+3. Optional follow-up to Bertrand (Dylan's call): is 28 µm the prepreg before or after pressing, are the pad vias (L4 to L7)
+   open too, are the Gerbers of 2025-05-23 the production revision. `followup_questions_draft.txt` is partly answered
+   (copper thicknesses, Ni/Au, via fill).
+4. Not republished: the specification page (`docs/detector_spec/build_page.py --publish`; built locally) and the site copy
+   of the 3D readout note (the paper's copy in `papers/paper1_v2/figs/render3d/` is updated).
+5. Simulations made before MX17_Geant `e932346` are on the 1.70 mm board. The lxplus clones are not updated.
 
 **Gotchas / decisions:**
 - Dylan: keep emails to Bertrand short, ask the broad question first and follow up later; English only; leave the resistive
   layer out (Bertrand did not do it, Saclay did).
-- Gerber file names are not board layers: read `TF.FileFunction` (DFS3498A_L5.gbr is board L7). Layer map in the section
-  "Readout stack from the gerbers" below.
+- Gerber file names are not board layers: read `TF.FileFunction` (DFS3498A_L5.gbr is board L7). The production sheet uses a
+  third naming (ltop, L2 to L5, Bot). The table in the README maps the three.
+- The copper areas on the production sheet are larger than the Gerber areas by a constant ~9.5 dm² on the inner layers.
+  We read this as copper on the production panel border. This is our inference, not Bertrand's statement.
+- The Paper I mesh (19/45 µm, 20 µm) differs from the measured mesh in MX17_Geant (18/50 µm, 11 µm). Older than this work,
+  not changed here.
 - The hub mail API can create CERN drafts (attachments work) but not delete them.
 
 ## Drift gap near the record end + chamber D's failed stack fit — updated 2026-11-25 (dylan-MS-7C84)

@@ -6,7 +6,8 @@
 
 The model is the "Peeled" view of the readout-stack 3D note (dylan-cern-site pages/notes/mx17-readout-stack-3d.html,
 site commit 7a3a071, copied to render3d/ so this script does not depend on the site repo): a 3.1 x 3.1 mm patch at the
-centre of the board, mesh to L7, positions from the production gerbers, z stretched 2.2x, orthographic, FR4 hidden,
+centre of the board, mesh to L7, positions from the production gerbers, z stretched 4x (2.2x until 2026-12-14, when
+the layer thicknesses became the production stack-up of Bertrand Mehl, 2.3 times thinner), orthographic, FR4 hidden,
 each layer above the pads starting one pad row further back.  render3d/figmode.js strips the page down to the viewer
 and reports where the note puts each layer label; headless Chrome renders the WebGL view at DSF x the CSS size (the
 image is embedded at full resolution, ~600 dpi at print size).  Labels, legend and the panel letter are drawn here in
@@ -93,7 +94,7 @@ def to_in(xc, yc):                                                  # note CSS p
 
 
 NAME = {'mesh (0 V)': ('mesh (0 V)', INK), 'amplification gap': ('amplification gap', INK),
-        'resistive strips': ('resistive strips (+HV)', INK), 'kapton + glue': ('kapton + glue', INK),
+        'resistive strips': ('resistive strips (+HV)', INK), 'polyimide + prepreg': ('polyimide + prepreg', INK),
         'L4  pads': ('pads (L4)', INK), 'L5  Y strips': ('Y strips (L5)', YC),
         'L6  X strips': ('X strips (L6)', XC), 'L7  via lands only': ('via lands (L7)', INK)}
 pts = sorted(((to_in(l['x'], l['y']), *NAME[l['text']]) for l in lab['labels']), key=lambda t: -t[0][1])
@@ -123,7 +124,7 @@ for i, (c, t) in enumerate(ent):
     ax.add_patch(Rectangle((LX + 0.015, y - 0.045), 0.09, 0.09, fc=c, ec='none', zorder=4))
     ax.text(LX + 0.17, y, t, ha='left', va='center', fontsize=FS, color=INK, linespacing=1.05)
     y -= 0.38
-ax.text(LX, 0.30, 'center of the board,\n4 $\\times$ 4 pads; $z$ stretched\n2.2$\\times$ against $x$, $y$',
+ax.text(LX, 0.30, 'center of the board,\n4 $\\times$ 4 pads; $z$ stretched\n4$\\times$ against $x$, $y$',
         ha='left', va='center', fontsize=FS, color=MUTED, linespacing=1.1)
 ax.text(0.0, H, '(c)', ha='left', va='top', fontsize=ps.BASE_PT, fontweight='bold', color=INK)
 fig.canvas.draw()

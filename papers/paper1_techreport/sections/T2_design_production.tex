@@ -40,16 +40,17 @@ values).}
 
 \emph{The readout board.} The readout board has six copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
-resistive strips, and it has no copper inside the active area. Under it, 50\,\textmu m of polyimide and prepreg
-separates the resistive strips from the pads. The $512\times512$ pads are 0.68\,mm squares on a 0.78\,mm pitch, so
+resistive strips, and it has no copper inside the active area. Under it, 25\,\textmu m of polyimide and
+28\,\textmu m of prepreg separate the resistive strips from the pads. The $512\times512$ pads are 0.68\,mm squares on a 0.78\,mm pitch, so
 they cover $399.4\times399.4$\,mm$^2$. Each pad has one plated via down to the lowest copper layer, and joins its
 strip only on that strip's own layer. The Y strips and the X strips lie on the next two layers, separated by
-100\,\textmu m of prepreg. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X),
+100\,\textmu m of glass-epoxy. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X),
 where the front-end cards are pressed onto contact pads. Behind the board are 5\,mm of Rohacell and a thin back foil.
 The 8\,mm aluminum plate that holds the chamber has an opening the size of the active area, so there is no aluminum
 behind the active area.
-\askStephan{Our mechanical CAD has the readout board as a 1.70\,mm body, while the stack-up gives 0.53\,mm. Is
-anything glued under the board at Saclay? (Also asked of Bertrand, 2026-11-24.) Rohacell grade and the back foil.}
+\askStephan{Our mechanical CAD has a 1.70\,mm slot for the readout board, while the board is 0.53\,mm (production
+stack-up, Bertrand Mehl, 2026-12-14; he knows of nothing that would make it 1.70\,mm). Is anything glued under the
+board at Saclay? Rohacell grade and the back foil.}
 
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.
@@ -57,8 +58,8 @@ $359.9\pm1.8$\,mm.
 chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm in the beam). Strip coordinates run from 0 to
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 
-\askDylan{Fig.~3(a) still draws the board as the 1.70\,mm of the CAD, and (b) draws the resistive strips on the
-0.8\,mm pitch we assumed. I will redraw both once Stephan and Bertrand confirm the board thickness and the strip pitch.}
+\askDylan{Fig.~3(a) now draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (b) still
+draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.}
 
 \subsection{Resistive strips rather than a uniform resistive layer}\label{app:resistivechoice}
 \sectionstate{partial}{TR 2026-11-30: design choice (3) of Paper~I in its full v2 wording; Paper~I keeps a shorter version.}
@@ -90,39 +91,44 @@ strip. For this reason the charge of an avalanche is shared among as many strips
 strips run straight to two edges of the board. The price is one via per pad, which is 262\,144 vias on a board.
 
 \subsection{The readout board}\label{app:boardstack}
-\Cref{tab:boardstack} gives the layers of the readout board as specified to the CERN MPT workshop (offer 3498-A). The
-board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars and of the
-resistive print). The layers add up to 528\,\textmu m, and the offer gives 530\,\textmu m. Under the active area,
-L3 has no copper, and L7 carries only the land at the foot of each via.
+\Cref{tab:boardstack} gives the layers of the readout board as they were produced at the CERN MPT workshop (offer
+3498-A). The board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
+and of the resistive print). The copper of L8 is removed during the production. The layers add up to 530\,\textmu m.
+Under the active area, L3 has no copper, so the board is 500\,\textmu m thick there, and L7 carries only the land at
+the foot of each via. The vias are not filled.
 
 \begin{table}[tbp]
   \centering\small
-  \caption{Stack-up of the readout board, from the mesh side down (offer 3498-A of the CERN MPT workshop). Where a
-  copper layer is given as two numbers, the second is the plating. $^\ast$: connector pads and the contacts of the resistive strips; no copper inside the active area.}
+  \caption{Stack-up of the readout board as produced, from the mesh side down (CERN MPT workshop, offer 3498-A).
+  ``9 $\to$ 30'' is a 9\,\textmu m copper foil plated up to 30\,\textmu m. The polyimide is UBE Upisel (Upilex), and
+  EM-370 and EM-528 are glass-epoxy laminates of Elite Material. The nickel and the gold of the finish are about 5 and
+  0.1\,\textmu m thick and are not counted in the total. $^\ast$: connector pads and the contacts of the resistive
+  strips; no copper inside the active area.}
   \label{tab:boardstack}
   \begin{tabular}{lll}
     \hline
     layer & material & thickness \\
     \hline
-    L3, top copper (contacts only)$^\ast$ & Cu, Ni/Au finish & 9 + 17\,\textmu m \\
-    dielectric & UBE polyimide + EMC prepreg & 25 + 25\,\textmu m \\
-    L4, pads & Cu & 17 + 17\,\textmu m \\
-    dielectric & prepreg & 100\,\textmu m \\
+    L3, top copper (contacts only)$^\ast$ & Cu, 9 $\to$ 30, Ni/Au finish & 30\,\textmu m \\
+    dielectric & polyimide + EM-528 prepreg & 25 + 28\,\textmu m \\
+    L4, pads & Cu, 9 $\to$ 30 & 30\,\textmu m \\
+    dielectric & EM-370 prepreg & 100\,\textmu m \\
     L5, Y strips & Cu & 17\,\textmu m \\
-    dielectric & EMC prepreg & 100\,\textmu m \\
+    dielectric & EM-370 core & 100\,\textmu m \\
     L6, X strips & Cu & 17\,\textmu m \\
-    dielectric & prepreg & 100\,\textmu m \\
-    L7, via lands & Cu & 17 + 17\,\textmu m \\
-    dielectric & EMC prepreg + UBE polyimide & 25 + 25\,\textmu m \\
-    L8, bottom & no copper & \\
+    dielectric & EM-370 prepreg & 100\,\textmu m \\
+    L7, via lands & Cu, 9 $\to$ 30 & 30\,\textmu m \\
+    dielectric & EM-528 prepreg + polyimide & 28 + 25\,\textmu m \\
+    L8, bottom & no copper (removed) & \\
     \hline
-    total & & 528\,\textmu m \\
+    total & & 530\,\textmu m \\
     \hline
   \end{tabular}
 \end{table}
-\askStephan{Two disagreements with what we used so far: the insulator between the resistive strips and the pads is
-50\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue), and the board is
-0.53\,mm here (1.70\,mm in the mechanical CAD). Questions sent to Bertrand on 2026-11-24.}
+\askStephan{This table is the production stack-up that Bertrand Mehl sent on 2026-12-14 (before, it was the design
+sheet). Two disagreements with what we used so far remain. The insulator between the resistive strips and the pads is
+53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue). The board is
+0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the board at Saclay?}
 
 The thickness, the radiation length and the multiple scattering of every layer of the chamber are given in
 \cref*{I-tab:material}\ofI{}.
