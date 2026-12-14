@@ -48,8 +48,8 @@ The view read along the resistive strips is not systematically worse than the ot
   the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge; the resistive strips run along $y$ (faint
   lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
   from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 4 times against $x$ and $y$:
-  mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, kapton, pads, and the Y and X strips. Each layer
-  above the pads starts one pad row further back, and the FR4 between the copper layers is not drawn. Every pad has one
+  mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, polyimide and prepreg, pads, and the Y and X strips. Each layer
+  above the pads starts one pad row further back, and the glass-epoxy between the copper layers is not drawn. Every pad has one
   plated via, drilled from the pad layer to L7, with a copper land on each layer it crosses; a land joins a strip, by a
   short stub, only on that strip's own layer. Pads alternate between the two views in a checkerboard, so every strip
   collects every second pad along its length; pad, via and joined land take the color of their strip, and the lands
@@ -122,8 +122,12 @@ and a third layer is laminated over it. The pillars are then exposed through a m
 mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$.
 \askStephan{Pillars: your note says \O\,500\,\textmu m on a 5\,mm pitch; the bulk Gerber has \O\,0.6\,mm on a
 4.68\,mm grid. Which is as built?}
+\askStephan{Mesh: a microscope image of a calendered mesh (2026-11-18, used in our Geant4 model) gives wires 18\,\textmu m
+wide seen from above, 50\,\textmu m openings (a 68\,\textmu m pitch) and 11\,\textmu m thickness. ASADA 45/19 has a
+64\,\textmu m pitch, and you gave 20\,\textmu m after calendering. Was that sample the mesh of these chambers? Is
+20\,\textmu m measured or nominal? The text and \cref{tab:material} use your values.}
 
-\emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the Kapton
+\emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
 that covers the pads. They are 100\,\textmu m wide on a 488\,\textmu m pitch. This pattern comes from a screen made
 for an earlier project, taped down to the $40\times40$\,cm$^2$ area of the board.
 \askStephan{Strip width and pitch (100 on 488\,\textmu m, ``tbc'' in your note; our old table said 550 on
@@ -151,7 +155,9 @@ chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm 
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 
 \askDylan{Fig.~3(a) now draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (b) still
-draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.}
+draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.
+Panel (c) also draws the resistive strips 550\,\textmu m wide on 800\,\textmu m, and the mesh as the old uncalendered
+placeholder (19\,\textmu m wires on a 67\,\textmu m pitch, two wires thick). The caption calls both schematic.}
 
 \subsection{Material in front of the measurement}\label{sec:material}
 The chambers are meant as low-material trackers. For this reason the material that a lepton crosses before and while

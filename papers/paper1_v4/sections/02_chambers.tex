@@ -54,8 +54,8 @@ The view read along the resistive strips is not systematically worse than the ot
   the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge; the resistive strips run along $y$ (faint
   lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
   from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 4 times against $x$ and $y$:
-  mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, kapton, pads, and the Y and X strips. Each layer
-  above the pads starts one pad row further back, and the FR4 between the copper layers is not drawn. Every pad has one
+  mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, polyimide and prepreg, pads, and the Y and X strips. Each layer
+  above the pads starts one pad row further back, and the glass-epoxy between the copper layers is not drawn. Every pad has one
   plated via, drilled from the pad layer to L7, with a copper land on each layer it crosses; a land joins a strip, by a
   short stub, only on that strip's own layer. Pads alternate between the two views in a checkerboard, so every strip
   collects every second pad along its length; pad, via and joined land take the color of their strip, and the lands
@@ -99,7 +99,7 @@ The drift gap is set by the aluminum frame of the chamber, and it is lined by a 
 boards (\cref{sec:edge}). The mesh is at ground. The resistive strips are at $+HV_\mathrm{resist}$, which sets the amplification gain. The
 cathode is at $HV_\mathrm{drift}$, which sets the drift field $E=HV_\mathrm{drift}/g$, with $g$ the measured gap
 (\cref{sec:gap}). The resistive
-strips are screen printed on the Kapton that covers the pads. Each pad has one plated via down to its X strip or its
+strips are screen printed on the polyimide that covers the pads. Each pad has one plated via down to its X strip or its
 Y strip. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X), where the
 front-end cards are pressed onto contact pads. The 8\,mm aluminum plate that holds the chamber has an opening the size
 of the active area, so there is no aluminum behind the active area. The chamber is described layer by layer in
@@ -130,13 +130,20 @@ of the active area, so there is no aluminum behind the active area. The chamber 
   \end{tabular}
 \end{table}
 
+\askStephan{Mesh: a microscope image of a calendered mesh (2026-11-18, used in our Geant4 model) gives wires 18\,\textmu m
+wide seen from above, 50\,\textmu m openings (a 68\,\textmu m pitch) and 11\,\textmu m thickness. ASADA 45/19 has a
+64\,\textmu m pitch, and you gave 20\,\textmu m after calendering. Was that sample the mesh of these chambers? Is
+20\,\textmu m measured or nominal? \Cref{tab:parameters} and the material table use your values.}
+
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.
 \askDylan{Rundown item 3: $359.9\pm1.8$\,mm is the mean of seven measurements over several chambers (bench and beam), not
 chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm in the beam). Strip coordinates run from 0 to
 398.6\,mm (the start of the last strip); 399.4\,mm is the width. The old text subtracted A's bands from the width.}
 \askDylan{Fig.~3(a) now draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (b) still
-draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.}
+draws the resistive strips on the 0.8\,mm pitch we assumed. I will redraw (b) once Stephan confirms the strip pitch.
+Panel (c) also draws the resistive strips 550\,\textmu m wide on 800\,\textmu m, and the mesh as the old uncalendered
+placeholder (19\,\textmu m wires on a 67\,\textmu m pitch, two wires thick). The caption calls both schematic.}
 
 \subsection{Production and quality control}\label{sec:production}
 The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
