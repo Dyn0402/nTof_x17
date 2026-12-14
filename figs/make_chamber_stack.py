@@ -14,10 +14,12 @@ the bus on their +x side), the X stubs run along y, so the X strip of this row l
 Layers carry short names only; every dimension is in the .tex caption (numbers from docs/detector_spec/spec.py, STACK /
 ELEMENTS; status ok / cad / asm / open there; daggers = asm/open, in the caption).  Two scales:
 (a) the chamber, z to scale (0.0515 in/mm), a cut through the centre in x, cut off (faded) on the right;
-(b) the amplification gap and readout board, z at KV in/mm (30x (a)) and x at KH in/mm (z stretched KV/KH against x).
+(b) the amplification gap and readout board, z at KV in/mm (50x (a)) and x at KH in/mm (z stretched KV/KH against x).
 In (b) every width, pitch and thickness is to scale in its own direction (pad 0.68/0.78, resistive strip 550/800 um,
-Y bus 98 um, via land 0.5 mm, layer thicknesses); the via barrel (0.15 mm) and the woven mesh are schematic, the
-X strip is drawn solid.  Drawn in inches (one axes, data = inches).
+Y bus 98 um, via land 0.5 mm, mesh wire 19 um on 63.5 um and 23 um thick, the production board layers); the via barrel
+(0.15 mm) and the flattening of the mesh wires are schematic, the X strip is drawn solid.  Drawn in inches (one axes,
+data = inches).  2026-12-14: (b) has the production board (0.50 mm in the active area) and the Asada MS-400/19 mesh;
+see the comment at the top of (b) for what it drew before.
 """
 import sys
 from pathlib import Path
@@ -140,40 +142,67 @@ if ONLY_A:                                                         # no zoom box
 R(BZ[0], BZ[1], BZ[2], BZ[3], 'none', ec=MUTED, lw=0.6, z=11, ls=(0, (3, 2)))
 
 # ====================================================================================================== (b)
-KV, KH = 1.55, 0.70                       # in / mm  (vertical z, horizontal x)
+# 2026-12-14: (b) redrawn for the production board (Bertrand Mehl, CERN MPT; docs/detector_spec/stackup_3498A) and the
+# Asada MS-400/19 mesh.  Before: 70.5 um insulator labelled kapton, 26 um copper, four 264.4 um FR4 layers (the residual
+# of the CAD's 1.70 mm board, 1.40 mm drawn), and a mesh of round 19 um wires on a 67 um pitch; z was 1.55 in/mm.
+KV, KH = 2.60, 0.70                       # in / mm  (vertical z, horizontal x)
 XB0, XB1 = 3.28, 5.19                     # drawing
-YM = 2.42                                 # mesh centre plane
+YM = 2.05                                 # mesh centre plane
 yb = lambda zmm: YM - KV * zmm
 xc = (XB0 + XB1) / 2
 PITCH, PADW = 0.78, 0.68
 padx = [xc + (i - 1) * PITCH * KH for i in range(3)]               # three pads: Y, X, Y
-zl = {}                                                            # layer z-extents (mm below the mesh centre)
-z = 0.0095
-zl['gap'] = (z, z + 0.150); z += 0.150
-zl['esl'] = (z, z + 0.010); z += 0.010
-zl['ins'] = (z, z + 0.0705); z += 0.0705
-zl['L4'] = (z, z + 0.026); z += 0.026
-for k in ('f1', 'L5', 'f2', 'L6', 'f3', 'L7', 'f4'):
-    t = 0.026 if k.startswith('L') else 0.2644
+# mesh: Asada MS-400/19, plain weave, 19 um wire, 400 wires per inch, calendered to 23 um (42 um as woven)
+MESH_WIRE, MESH_PITCH, MESH_T = 0.019, 0.0635, 0.023               # mm
+# resistive strips: WAITING FOR STEPHAN (Aune).  The drawing keeps 550 um on 800 um (spec.py); the paper text says
+# 100 um on 488 um "to be confirmed".  Change these two numbers only when he answers.
+RS_WIDTH, RS_PITCH = 0.550, 0.800                                  # mm
+# layer z-extents in mm below the mesh centre plane: amplification gap 150 um (resistive strips -> mesh underside),
+# resistive strips ~10 um, then the production board inside the active area (0.50 mm; L3 top copper is only outside it)
+STACK = [('gap', 0.150), ('esl', 0.010),
+         ('pi1', 0.025), ('pp1', 0.028),                           # UBE Upisel polyimide, EM-528 prepreg (1 x 28)
+         ('L4', 0.030), ('f1', 0.100),                             # pads (9 -> 30 um); EM-370 prepreg 2 x 50
+         ('L5', 0.017), ('f2', 0.100),                             # Y strips; EM-370 core
+         ('L6', 0.017), ('f3', 0.100),                             # X strips; EM-370 prepreg 2 x 50
+         ('L7', 0.030), ('pp2', 0.028), ('pi2', 0.025)]            # via lands (9 -> 30 um); EM-528; Upisel (L8 bare)
+zl = {}
+z = MESH_T / 2
+for k, t in STACK:
     zl[k] = (z, z + t); z += t
+zl['ins'] = (zl['pi1'][0], zl['pp1'][1])                           # the insulator, resistive strips -> pads (53 um)
 ZEND = z
 R(XB0, yb(zl['gap'][0]), XB1, yb(-0.35), GAS, ec='none', z=0)
 R(XB0, yb(zl['gap'][1]), XB1, yb(zl['gap'][0]), '#e3eef7', ec='none', z=0)
-# board body: one FR4 block (L3 guard ring is outside the active area, L7 routing copper is not in the cut), kapton on top
-R(XB0, yb(ZEND), XB1, yb(zl['ins'][1]), FR4, ec='none', z=1)
-R(XB0, yb(zl['ins'][1]), XB1, yb(zl['ins'][0]), KAP, lw=0.4)
-# resistive strips: 550 um wide on an 800 um pitch (their phase against the pads is not known: drawn arbitrarily)
-rp = 0.800 * KH
+# board body: glass-epoxy (prepreg and core) as one block, the two polyimide foils on top of it
+# (L3 has no copper in the active area, L8 none at all)
+R(XB0, yb(ZEND), XB1, yb(zl['pp1'][0]), FR4, ec='none', z=1)
+R(XB0, yb(zl['pi1'][1]), XB1, yb(zl['pi1'][0]), KAP, lw=0.4)
+R(XB0, yb(zl['pi2'][1]), XB1, yb(zl['pi2'][0]), KAP, lw=0.4)
+line([XB0, XB1], [yb(zl['pp1'][1])] * 2, c=MUTED, lw=0.25, z=2)    # faint boundaries between the dielectric sheets
+for k in ('f1', 'f2', 'f3'):
+    line([XB0, XB1], [yb(zl[k][0])] * 2, c=MUTED, lw=0.25, z=2)
+    line([XB0, XB1], [yb(zl[k][1])] * 2, c=MUTED, lw=0.25, z=2)
+# resistive strips (their phase against the pads is not known: drawn arbitrarily)
+rp = RS_PITCH * KH
 for i in range(-2, 8):
     xa = XB0 + (i + 0.35) * rp
-    xa0, xa1 = max(xa, XB0), min(xa + 0.55 * KH, XB1)
+    xa0, xa1 = max(xa, XB0), min(xa + RS_WIDTH * KH, XB1)
     if xa1 > xa0:
         R(xa0, yb(zl['esl'][1]), xa1, yb(zl['esl'][0]), ESL, lw=0.3, z=4)
-# mesh: woven wires, 19 um on a 67 um pitch (schematic)
-nw = int((XB1 - XB0) / (0.067 * KH))
+# mesh, cut across: the wires along y are cut (alternately at the top and the bottom of the cloth) and the wire along x
+# runs over and under them.  Calendering flattens every wire to about half the cloth thickness (schematic: an even
+# flattening; the real wires are flattest at the crossings).  Wire width and pitch to scale in x, 23 um to scale in z.
+MESH_C = '#777777'
+hw = MESH_T / 2                                                    # one flattened wire, in z
+nw = int((XB1 - XB0) / (MESH_PITCH * KH))
+x0w = xc - (nw - 1) / 2 * MESH_PITCH * KH
 for i in range(nw):
-    xw = XB0 + (i + 0.5) * (XB1 - XB0) / nw
-    ax.add_patch(Ellipse((xw, yb(0)), 0.019 * KH, 0.019 * KV, fc='#777777', ec='none', zorder=5))
+    xw = x0w + i * MESH_PITCH * KH
+    zc = (hw / 2) * (1 if i % 2 else -1)                           # below / above the centre plane
+    ax.add_patch(Ellipse((xw, yb(zc)), MESH_WIRE * KH, hw * KV, fc=MESH_C, ec='none', zorder=5))
+xs_ = np.linspace(XB0, XB1, 800)
+zs_ = (hw / 2) * np.cos(np.pi * (xs_ - x0w) / (MESH_PITCH * KH))  # passes over the wires that sit low, under the others
+ax.fill_between(xs_, yb(zs_ - hw / 2), yb(zs_ + hw / 2), color='#9a9a9a', lw=0, zorder=4.5)
 # L4 pads
 for x in padx:
     R(x - PADW * KH / 2, yb(zl['L4'][1]), x + PADW * KH / 2, yb(zl['L4'][0]), CU, ec='none', z=4)
@@ -220,16 +249,18 @@ arrow((xe_, yb2 + 0.01), (xe_, yt - 0.01), c=INK, lw=1.0, style='-|>', ms=6)
 T(xe_ + 0.06, (yt + yb2) / 2, '$E_\\mathrm{amp}$', ha='left', fs=FS)
 # labels (right): names only; dimensions are in the caption
 RX = XB1 + 0.14
+YLAB = (1.67, 1.52, 1.37)                                          # fanned out: three layers within 0.2 in
 ent = [
-    (yb(0.0), 2.80, 'mesh (0 V)'),
-    ((yt + yb2) / 2, 2.57, 'amplification gap'),
-    (yb(sum(zl['esl']) / 2), 2.34, 'resistive strips (+HV)'),
-    (yb(sum(zl['ins']) / 2), 2.11, 'kapton'),
-    (yb(sum(zl['L4']) / 2), 1.88, 'pads'),
+    (yb(0.0), None, 'mesh (0 V)'),
+    ((yt + yb2) / 2, None, 'amplification gap'),
+    (yb(sum(zl['esl']) / 2), YLAB[0], 'resistive strips (+HV)'),
+    (yb(sum(zl['ins']) / 2), YLAB[1], 'polyimide + prepreg'),
+    (yb(sum(zl['L4']) / 2), YLAB[2], 'pads'),
+    (yb(sum(zl['f1']) / 2), None, 'glass-epoxy'),
     (yb(sum(zl['L5']) / 2), None, 'Y strips'),
     (yb(sum(zl['L6']) / 2), None, 'X strip (behind the cut)'),
     (yb(sum(zl['L7']) / 2), None, 'via lands (L7)'),
-    (yb(zl['f4'][0] + 0.5 * (zl['f4'][1] - zl['f4'][0])), None, 'FR4'),
+    (yb(sum(zl['pi2']) / 2), None, 'prepreg + polyimide'),
 ]
 for y, yl, s_ in ent:
     yl = y if yl is None else yl

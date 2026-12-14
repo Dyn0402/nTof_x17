@@ -19,8 +19,8 @@ strips run straight to two edges of the board. The price is one via per pad, whi
 
 \subsection{The readout board}\label{app:boardstack}
 \Cref{tab:boardstack} gives the layers of the readout board as they were produced at the CERN MPT workshop (offer
-3498-A). The board has six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
-and of the resistive print). The copper of L8 is removed during the production. The layers add up to 530\,\textmu m.
+3498-A). The board was laid out with six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
+and of the resistive print). The copper of L8 is removed during the production, so the board has five copper layers. The layers add up to 530\,\textmu m.
 Under the active area, L3 has no copper, so the board is 500\,\textmu m thick there, and L7 carries only the land at
 the foot of each via. The vias from L3 to L4 are not filled, and we assume that the vias of the pads are not filled
 either.
@@ -54,19 +54,25 @@ either.
   \end{tabular}
 \end{table}
 \askStephan{This table is the production stack-up that Bertrand Mehl sent on 2026-12-14 (before, it was the design
-sheet). Two disagreements with what we used so far remain. The insulator between the resistive strips and the pads is
-53\,\textmu m here (our charge-spreading model assumed 50\,\textmu m Kapton + 25\,\textmu m glue, 70.5\,\textmu m
-effective). The board is 0.53\,mm here, and the mechanical CAD has a 1.70\,mm slot for it: is anything glued under the
-board at Saclay? Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness after pressing, or whether
-the resin still flows into the gaps between the pads and into the open vias, which would leave 20.8\,\textmu m over the pads. Do you know?}
+sheet). The insulator between the resistive strips and the pads is 53\,\textmu m here, while our charge-spreading model
+assumed 70.5\,\textmu m (50\,\textmu m Kapton and 25\,\textmu m glue). We have solved that model again for the
+production insulator. Paper~I quotes no number that depends on it, since the reconstruction calibrates the charge
+spreading on data. Two questions remain. (1) Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness
+after pressing, or whether the resin still flows into the gaps between the pads and into the open vias, which would
+leave 20.8\,\textmu m over the pads. Do you know? (2) The board is 0.53\,mm, and the mechanical CAD has a 1.70\,mm slot
+for it. Is anything glued under the board at Saclay?}
 
 \Cref{tab:material} gives the numbers drawn in \cref{fig:stack} for every layer of the chamber.
 \input{sections/material_table}
-\askDylan{\Cref{tab:material} leaves out the copper of the 262\,144 via barrels (0.25\,mm drill, from L4 to L7, not
-filled). With 20\,\textmu m of plating (our assumption), the barrels hold about 8\,\textmu m of copper averaged over the
-area, which is about 0.055\,\% of a radiation length (0.04 to 0.08\,\% for 15 to 25\,\textmu m of plating). This would
-raise the material behind the drift gas from 0.71 to about 0.77\,\%. Add a row with a dagger, or say in the caption
-that the barrels are not included?}
+\askDylan{The via barrels are now a row of \cref{tab:material}. Their plating is assumed to be 20\,\textmu m, since
+Bertrand gave no plating thickness for the barrels (the foils are plated from 9 to about 30\,\textmu m). They add
+0.055\,\% of a radiation length (0.042 to 0.068\,\% for 15 to 25\,\textmu m), and the material behind the drift gas
+is 0.77\,\% with them (0.71\,\% without). We also assume that the pad vias are not filled, like the L3--L4 vias.}
+\askDylan{The glass-epoxy of \cref{tab:material} has $X_0=19.4$\,cm (33.0\,g/cm$^2$ at 1.70\,g/cm$^3$, the usual value
+for G10). The FR4 of our Geant4 model has 16.9\,cm (1.85\,g/cm$^3$). Bertrand gave no composition for EM-370 or EM-528,
+and the thin EM-528 prepreg is rich in resin, so lighter than a standard laminate. We keep 19.4\,cm. With 16.9\,cm the
+material behind the drift gas would be larger by 0.03\,\% of a radiation length (0.80 instead of 0.77\,\%). Nothing in
+front of the drift gas changes.}
 
 \subsection{Production at Saclay}\label{app:process}
 \emph{Resistive strips.} The resistive strips are screen printed on the polyimide of the board and cured. Two pastes were
