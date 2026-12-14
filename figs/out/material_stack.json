@@ -100,16 +100,16 @@
    "key": "mesh",
    "label": "mesh, steel (calendered)",
    "material": "steel",
-   "thickness_mm": 0.02,
-   "fill": 0.443,
+   "thickness_mm": 0.023,
+   "fill": 0.3883,
    "assumed": false,
    "group": "back",
    "X0_cm": 1.73,
-   "x_over_X0_pct": 0.05122,
+   "x_over_X0_pct": 0.05162,
    "theta0_deg": {
-    "4MeV": 2.822,
-    "8MeV": 1.481,
-    "16MeV": 0.761
+    "4MeV": 2.834,
+    "8MeV": 1.487,
+    "16MeV": 0.765
    }
   },
   {
@@ -325,7 +325,7 @@
   "front": 0.1712,
   "front_noCu": 0.1085,
   "with_drift": 0.1948,
-  "behind": 0.713
+  "behind": 0.7134
  },
  "totals_theta0_deg": {
   "front": {
@@ -344,12 +344,12 @@
    "16MeV": 1.59
   },
   "behind": {
-   "4MeV": 12.007,
-   "8MeV": 6.302,
-   "16MeV": 3.24
+   "4MeV": 12.011,
+   "8MeV": 6.304,
+   "16MeV": 3.241
   }
  },
  "readout_board_um": 500.0,
- "mesh_equivalent_steel_um": 8.86,
+ "mesh_equivalent_steel_um": 8.93,
  "notes": "Highland per projection with momentum; patterned layers averaged over their pattern; dagger = assumed; drift gas Ar/iC4H10 95/5 at 1 atm."
 }
