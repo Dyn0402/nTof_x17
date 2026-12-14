@@ -17,8 +17,11 @@ Sources (docs/detector_spec/CONSTRUCTION_DOSSIER.md has each one):
   mesh: ASADA 45/19 (45 um opening, 19 um wire), AISI 316, calendered to 20 um (Stephan, 2026-11-24). Its areal mass
         is that of two 19 um wires per 64 um pitch: 2 * pi/4 * 19^2 / 64 = 8.86 um of solid steel.
   resistive strips: 100 um wide on 488 um (Stephan, "tbc"); thickness 10 um assumed; paste as C/H/O 1.4 g/cm3.
-  readout board: stack-up 3498-A (CERN MPT; docs/detector_spec/stackup_3498A), copper coverages from the Gerbers
-        (spec.py): pads 0.760, Y 0.458, X 0.457, L7 lands 0.53; the L3 top copper has no copper in the active area.
+  readout board: the production stack-up of board 3498-A (Bertrand Mehl, CERN MPT, 2026-12-14;
+        docs/detector_spec/stackup_3498A): 25 um Upilex + 28 um prepreg, pads 30 um, 100 um, Y strips 17 um, 100 um,
+        X strips 17 um, 100 um, via lands 30 um, 28 um prepreg + 25 um Upilex. 500 um in the active area, where the
+        L3 top copper is absent (530 um with it). Copper coverages from the Gerbers (spec.py): pads 0.760, Y 0.458,
+        X 0.457, L7 lands 0.53. The hollow via barrels are not included.
   Rohacell 5 mm (grade assumed 51), back Mylar 25 um assumed. The Al plate has an aperture: nothing behind the
         active area.
 Assumed values are flagged (dagger) in the figure and the table.
@@ -62,15 +65,15 @@ LAYERS = [
     ('mesh', 'mesh, steel (calendered)', 'steel', 0.020, 2 * np.pi / 4 * 19.0 ** 2 / 64.0 / 20.0, False, 'back'),
     ('ampgap', 'amplification gap', 'gas', 0.150, 1, False, 'back'),
     ('esl', 'resistive strips', 'paste', 0.010, 100 / 488, True, 'back'),
-    ('ins', 'insulator, polyimide + prepreg', 'fr4', 0.050, 1, False, 'back'),
-    ('pads', 'pads, copper', 'Cu', 0.034, 0.760, False, 'back'),
+    ('ins', 'insulator, polyimide + prepreg', 'fr4', 0.053, 1, False, 'back'),
+    ('pads', 'pads, copper', 'Cu', 0.030, 0.760, False, 'back'),
     ('d2', 'prepreg', 'fr4', 0.100, 1, False, 'back'),
     ('ystr', 'Y strips, copper', 'Cu', 0.017, 0.458, False, 'back'),
     ('d3', 'prepreg', 'fr4', 0.100, 1, False, 'back'),
     ('xstr', 'X strips, copper', 'Cu', 0.017, 0.457, False, 'back'),
     ('d4', 'prepreg', 'fr4', 0.100, 1, False, 'back'),
-    ('l7', 'via lands, copper', 'Cu', 0.034, 0.53, False, 'back'),
-    ('d5', 'prepreg + polyimide', 'fr4', 0.050, 1, False, 'back'),
+    ('l7', 'via lands, copper', 'Cu', 0.030, 0.53, False, 'back'),
+    ('d5', 'prepreg + polyimide', 'fr4', 0.053, 1, False, 'back'),
     ('roh', 'Rohacell', 'rohacell', 5.0, 1, True, 'back'),
     ('backfoil', 'back foil, Mylar', 'mylar', 0.025, 1, True, 'back'),
 ]
