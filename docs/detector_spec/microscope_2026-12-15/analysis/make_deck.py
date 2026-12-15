@@ -165,6 +165,17 @@ June pillar photo reads 62.5 and 65.4 µm, against 63.5 µm. The stage positions
 apart, give 779.1 µm per pitch.</p>""",
         foot=f'{REPO}/analysis/strip_trace.py · table strip_trace.csv · overlays of every photo in trace/', short='Strips vs pads')
 
+D.slide('june', sd.title('All June Photos: 11 With Strips, 6 With a Pitch', 'Two boards: pcb1 (10 Jun) and a bulked board (18 Jun)')
+        + sd.img(jpeg(FIG / 'fig_june_compilation.png', 2400), w=1130, h=711,
+                 tip='Blue, red: traced strip feet. Grey titles: field smaller than one strip, no pitch possible.'),
+        notes="""<p>Eleven photos of June 2026 show the resistive strips. Ten are of board pcb1 on 10 June and one is of a
+bulked board on 18 June. Six of them hold enough strip feet to measure a pitch. The other five were taken with the highest
+magnification, and their field (0.42 mm) is smaller than one strip.</p>
+<p>The six photos give seven pitch values, since photo (b) shows the strips on the copper and on the polyimide. All seven lie
+between 776 and 782 µm. The width at the foot is 481 to 490 µm on the polyimide. On the copper bus it is 466 and 475 µm.</p>
+<p>The evidence is therefore consistent, but it comes from two boards only.</p>""",
+        foot='figures/fig_june_compilation.png (and .pdf)', short='All June photos')
+
 # ---------------------------------------------------------------- 4 pitch and width vs time
 x0 = dt.datetime(2026, 1, 1)
 day = lambda d: (d - x0).total_seconds() / 86400

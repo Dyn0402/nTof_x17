@@ -105,6 +105,64 @@ def fig_production():
     save(fig, "fig_production_strips")
 
 
+def fig_june():
+    """Every June 2026 photo that shows resistive strips (11), with the traced feet where a pitch can be measured (6)."""
+    P = {c[0]: c for c in strip_trace.P}
+    photos = [(59, "strips over the pads", [59]), (60, "HV bus (top) and polyimide (bottom)", [60, 601]),
+              (61, "HV bus", [61]), (62, "HV bus, zoom of (c): gap at the copper step", []), (63, "before sanding, strip top", []),
+              (64, "before sanding", [64]), (65, "before sanding, zoom of (f): left foot", []),
+              (66, "lightly sanded", [66]), (67, "lightly sanded, zoom of (h): strip top", []),
+              (68, "lightly sanded, strip top", []), (74, "strips beside a bulk pillar", [74])]
+    fig, axs = plt.subplots(3, 4, figsize=(17, 10.9))
+    axs = axs.ravel()
+    val = []
+    for k, (idx, what, runs) in enumerate(photos):
+        ax = axs[k]
+        px, W, H, meta = show(ax, idx, label="abcdefghijk"[k])
+        txt = []
+        for key in runs:
+            q = strip_trace.run(*P[key])
+            for n_, s_, rr, cc in q["feet"]:
+                x, y = (rr, cc) if q["tr"] else (cc, rr)
+                br = np.nonzero(np.diff(rr) > 1)[0] + 1        # do not join across the pillar
+                for xx, yy in zip(np.split(x, br), np.split(y, br)):
+                    ax.plot(xx * px, yy * px, color="tab:red" if s_ else "deepskyblue", lw=1.3)
+            c = strip_trace.scale(q) * np.cos(np.arctan(q["tilt"]))
+            e = strip_trace.scale(q)
+            pw = q["pitch"] * c, q["epitch"] * e, q["width"] * c, q["ewidth"] * e
+            cu = "on the copper" in q["label"]
+            val.append(("abcdefghijk"[k] + (" Cu" if cu else ""), cu, idx == 74, *pw))
+            txt.append(("Cu: " if cu and len(runs) > 1 else "") + f"pitch {pw[0]:.0f}, strip {pw[2]:.0f}, gap {pw[0] - pw[2]:.0f} µm")
+        board = "bulked board" if idx == 74 else "pcb1"
+        ax.set_title(f"{meta['taken']:%d %b %H:%M}, {board}: {what}\n"
+                     + ("   |   ".join(txt) if txt else "field too small for a pitch"), fontsize=8.6,
+                     color="black" if txt else "0.45")
+    ax = axs[11]
+    ax.set_box_aspect(0.75)
+    x = np.arange(len(val))
+    for j, (lab, cu, b2, p_, ep, w_, ew) in enumerate(val):
+        c = "tab:orange" if cu else ("tab:purple" if b2 else "tab:green")
+        ax.errorbar(j, p_, ep, fmt="o", color=c, ms=7, capsize=3)
+        ax.errorbar(j, w_, ew, fmt="s", color=c, ms=7, capsize=3)
+    ax.axhline(780, color="0.4", lw=1, ls="--")
+    ax.text(len(val) - 0.6, 772, "pad pitch 780", ha="right", va="top", fontsize=8, color="0.3")
+    ax.axhline(680, color="tab:blue", lw=1, ls=":")
+    ax.text(len(val) - 0.6, 672, "Jan–May strip pitch 680", ha="right", va="top", fontsize=8, color="tab:blue")
+    ax.text(-0.45, 800, "pitch", fontsize=9, weight="bold")
+    ax.text(-0.45, 510, "strip width at the foot", fontsize=9, weight="bold")
+    for c, t, y in (("tab:green", "pcb1, polyimide", 610), ("tab:orange", "pcb1, copper bus", 585),
+                    ("tab:purple", "bulked board", 560)):
+        ax.text(len(val) - 0.6, y, t, color=c, fontsize=8, ha="right", weight="bold")
+    ax.set_xticks(x, [v[0] for v in val], fontsize=8.5)
+    ax.set_xlim(-0.6, len(val) - 0.4); ax.set_ylim(430, 830)
+    ax.set_xlabel("photo", fontsize=9); ax.set_ylabel("µm", fontsize=9); ax.grid(alpha=0.25, axis="y")
+    ax.set_title("All June measurements", fontsize=9)
+    fig.suptitle("Every June 2026 photo showing the resistive strips: 11 photos, 6 with a measurable pitch, two boards "
+                 "(blue / red: traced left / right feet)", fontsize=12)
+    fig.tight_layout(rect=(0, 0, 1, 0.985))
+    save(fig, "fig_june_compilation")
+
+
 def fig_junction():
     fig, ax = plt.subplots(1, 3, figsize=(14, 3.9))
     show(ax[0], 56, "6 May 2026: strips at the HV contact\n(bright: probably the copper bus; right: Kapton)", bar_um=500, label="a")
@@ -151,5 +209,5 @@ def fig_defects():
 
 
 if __name__ == "__main__":
-    fig_evolution(); fig_production(); fig_junction(); fig_bulk(); fig_pads(); fig_defects()
+    fig_evolution(); fig_production(); fig_june(); fig_junction(); fig_bulk(); fig_pads(); fig_defects()
     print("figures in", FIG)

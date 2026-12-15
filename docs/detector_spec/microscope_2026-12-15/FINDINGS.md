@@ -223,6 +223,7 @@ with only a contrast stretch and a scale bar from the microscope's pixel size.
 |---|---|---|
 | `fig_production_strips` | (a) one production strip and gap at 1.97 µm/px with the measured widths and a via under the gap; (b) a pillar left on the strips | **best single figure** for the resistive layer and the pillar size |
 | `fig_strips_vs_pads` | strips and pads in the same photo, May and June, and the June strips on the bare copper | the evidence for the two pitches |
+| `fig_june_compilation` | all 11 June photos that show strips, with the traced feet and the values of the 6 that give a pitch | overview; two boards only |
 | `fig_strip_evolution` | January, April and June strips at the same scale | the history in one panel; good for the construction appendix |
 | `fig_hv_junction` | the strip-to-bus contact in May and June | illustrates the "broken at the step" failure mode |
 | `fig_bulk_pillars` | a pillar from above and from below through the mesh, and a cut through a pillar | the bulk process; panel (c) shows the mesh inside the pillar |
