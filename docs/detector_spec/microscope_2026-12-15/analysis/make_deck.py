@@ -69,6 +69,7 @@ D = sd.Deck('MX17 boards under the microscope',
 
 # ---------------------------------------------------------------- 1 cover
 D.slide('cover', sd.kicker('MX17 construction · Saclay microscope photos · 2026-12-15')
+        + sd.p('⚠ DISPUTED: by eye the strip pitch is smaller than the pad pitch, so the June 780 µm result below is very probably wrong. Being redone.', 30, sd.DRED, 600)
         + sd.title(f'Production Resistive Strips: ~{np.mean([r["W"] for r in jun]):.0f} µm on 780 µm',
                    'Not 550 on 800 (our table), not 100 on 488 (Stephan, tbc)')
         + sd.row(sd.bignum('75', 'microscope photos', sd.DBLUE, 'Sep 2025 → Jun 2026, 9 sessions'),
@@ -336,7 +337,7 @@ boards were delivered in November 2025. These are proposed to Dylan and Stephan,
 
 out = D.write(OUT / 'mx17-microscope-photos.html', note_meta=dict(
     title='MX17 boards under the microscope',
-    summary=f'75 Saclay microscope photos, Sep 2025 – Jun 2026: production resistive strips {junW} µm on {junP} µm (the pad pitch), '
+    summary=f'DISPUTED (strip pitch being redone). 75 Saclay microscope photos, Sep 2025 – Jun 2026: production resistive strips {junW} µm on {junP} µm (the pad pitch), '
             'an earlier 685 µm screen, pillars larger than the mask, the mesh, and the strip-to-HV-bus contact.',
     tags='x17, mx17, detector, construction', date='2026-12-15'))
 print(out, f'{out.stat().st_size / 1e6:.1f} MB')

@@ -126,10 +126,10 @@ ELEMENTS = [
                  P("Dead area", "1.3 % of the gap for 0.6 mm; 2.0–3.6 % for the 0.75–1.0 mm footprint measured", "ok")],
          questions=["q_ampgap"]),
     dict(id="esl", group="readout", name="Resistive strips (ESL)", color="esl",
-         short="~490 µm on 780 µm, 10 µm thick?",
-         params=[P("Strip width", "486–495 µm at the foot (3 photos, June 2026); Stephan's \"488 µm\" fits this width", "ok",
+         short="width/pitch disputed, 10 µm thick?",
+         params=[P("Strip width", "DISPUTED: 486–495 µm read on 3 June 2026 photos, but the pitch from the same photos is contradicted by eye", "open",
                    "microscope photos, docs/detector_spec/microscope_2026-12-15/FINDINGS.md §3; replaces 550 µm (memory) and 100 µm (Stephan, tbc)"),
-                 P("Gap / pitch", "291–296 µm / 782–787 µm, i.e. the 780 µm pad pitch (the gaps sit over the via columns)", "ok",
+                 P("Gap / pitch", "DISPUTED: the photo analysis gave 782–787 µm (= pad pitch), but by eye the strip pitch is smaller than the pad pitch", "open",
                    "as above; replaces 250 / 800 µm. Jan–May 2026 boards had another screen: 685 µm pitch, 195 then 290 µm wide"),
                  P("Orientation", "along y (\"vertical\")", "asm"),
                  P("Number", "about 528 strips over the 412 mm deposit", "asm", "412 mm boundary from 3498A_top-resist.gbr; 528 = 412 / 0.78"),
@@ -295,7 +295,7 @@ Q = lambda id, el, pri, q, now, why: dict(id=id, el=el, pri=pri, q=q, now=now, w
 QUESTIONS = [
     Q("q_esl_geom", "esl", 1,
       "What are the width and the pitch of the resistive strips on our boards? Do they run along y, and how many are there?",
-      "Measured on the Saclay microscope photos (2026-12-15): 486–495 µm strips with 291–296 µm gaps on a 782–787 µm pitch in June 2026, "
+      "DISPUTED: a first analysis of the Saclay microscope photos (2026-12-15) gave 486–495 µm strips on a 782–787 µm pitch in June 2026, but by eye the strip pitch is smaller than the pad pitch, so this is being redone. "
       "the pad pitch. Stephan's 488 µm fits the width. To confirm: 488 µm on 780 µm, and that A–E carry this print.",
       "The strip pattern sets how charge spreads between readout strips. On the 780 µm pitch the resistive strips do not beat "
       "against the readout pitch."),

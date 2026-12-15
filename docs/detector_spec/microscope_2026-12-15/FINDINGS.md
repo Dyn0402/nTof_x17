@@ -6,6 +6,8 @@ the photos on the laptop and on EOS, in `microscope_2026-12-15/analysis/`.
 
 ## Summary
 
+**⚠ DISPUTED (Dylan, 2026-12-15, after this was written): the June strip pitch below is very probably wrong.** By eye, the resistive-strip pitch is smaller than the pad pitch in the photos, so the strips cannot be on the 780 µm pad pitch. Treat every June pitch/width number and the "gaps over the via columns" check in this file as unverified until it is redone. The Jan–May 685 µm numbers, the pillars, the mesh and the HV contact are not affected by this objection, but they were made with the same method and calibration. Hand-off and the list of possible failure points: `HANDOFF.md` (repo root), section "MX17 microscope photos".
+
 - **The production resistive strips are about 490 µm wide on a 780 µm pitch.** Three photos from June 2026 (board
   "pcb1" on 10 June and a bulked board on 18 June) give a pitch of 782–787 µm and a strip width of 486–495 µm at the
   foot of the strip, with gaps of 293–296 µm. The pitch is the readout-pad pitch (780 µm) within 1 %. Neither our old
@@ -65,6 +67,8 @@ file says the two are equal. We divide lengths along y by 1.006 below. The 1.97 
 checked independently.
 
 ## 3. The resistive strips
+
+**⚠ DISPUTED (Dylan, 2026-12-15, after this was written): the June strip pitch below is very probably wrong.** By eye, the resistive-strip pitch is smaller than the pad pitch in the photos, so the strips cannot be on the 780 µm pad pitch. Treat every June pitch/width number and the "gaps over the via columns" check in this file as unverified until it is redone. The Jan–May 685 µm numbers, the pillars, the mesh and the HV contact are not affected by this objection, but they were made with the same method and calibration. Hand-off and the list of possible failure points: `HANDOFF.md` (repo root), section "MX17 microscope photos".
 
 **Method.** We rotate each photo so that the strips are vertical, average along the strips, and find the two feet of
 each strip. A foot is the place where the paste meets the flat polyimide, and it is the sharpest edge in the
