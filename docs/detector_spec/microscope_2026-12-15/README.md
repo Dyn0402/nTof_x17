@@ -53,3 +53,11 @@ argument.
 
 The other files on the stick were older copies of Dylan's own material (MPGD26 figures, DREAM configurations, Gerbers,
 the 27 Jan 2026 bench run) or personal documents, and were not filed here.
+
+## Analysis (2026-12-15)
+
+`FINDINGS.md` has the results: the dates of the photos, the pitch and width of the resistive strips over time, the
+pillar size and height, the mesh pitch, the HV contact of the strips, and the candidate figures for the technical note.
+The scripts are in `analysis/` (`mlib.py` shared helpers, `measure.py` strips and pads, `circles.py` pillars and vias,
+`pores.py` pinholes, `make_figures.py` figures, `diag.py` profile plots used to mark the edges). They read the photos
+from `$X17_CONSTRUCTION` (default: the laptop data disk) and write to its `analysis/` folder, which is also on EOS.

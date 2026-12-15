@@ -11,7 +11,7 @@ disagree. Section 3 of the paper (`papers/paper1_v2/sections/03_design.tex`) and
 Status marks used below: **[S]** Stephan wrote or said it, **[D]** Dylan's account (Paper I v2 feedback note,
 2026-11-25), **[G]** production Gerber files, **[Q]** CERN MPT offer 3498-A and its stack-up sheet, **[B]** Bertrand Mehl's
 production stack-up and answers of 2026-12-14 (`stackup_3498A/bertrand_reply_2026-12-14/`), **[L]** our
-logbooks and bench run configurations, **[M]** measured in our data, **[?]** not confirmed, **[≠]** the sources
+logbooks and bench run configurations, **[M]** measured in our data, **[P]** measured on the Saclay microscope photos (`microscope_2026-12-15/FINDINGS.md`), **[?]** not confirmed, **[≠]** the sources
 disagree.
 
 ## 0. Sources
@@ -47,6 +47,7 @@ Not reachable from this session: Dylan's own Google Docs (the Drive connector is
 | 2025-03-27 | Offer 3498-A: 8 boards, 475 × 475 mm, 400 × 400 mm² active, 6 copper layers, 530 µm total with ~68 µm copper, ~270 000 vias, Ni/Au on top for contact connection, no copper on the bottom, 8 weeks lead time. Item 2: M1/M2/M4 multiplexing cards, ~450 × 50 mm, 4 layers. | [Q] |
 | 2025-05-23 | Date in the production Gerbers. | [G] |
 | Jul–Sep 2025 | Bertrand Mehl lays out the M1 interface card (MEC8 connectors moved off the GFZ screws), then the M2/M4 versions; drift-field PCBs (28) quoted; Gerbers approved by Stephan 2025-08-28. | [Q] |
+| 2025-09-04 | Boards "mx17 1" and "MX17 2" photographed bare at Saclay (pads under the polyimide, no resistive layer yet). Earlier than the November delivery in the paper: prototypes, or part of the eight? | [P] |
 | Sep 2025 | Dylan joins (works in earnest from the November beam test). | [D] |
 | Oct–Nov 2025 | Small RD5 test boards (128.5 × 154 mm) with the resistive pattern in plain, strip and grid form, in ESL and Saral pastes (`rd5_plein_esl`, `rd5_strip_esl`, `rd5_grid_esl`, `rd5_plein_saral`, ...), tested with Fe-55 and cosmics at Saclay (23–28 Oct) and in the DRD1 SPS test beam (8–22 Nov), next to EIC and µRWELL test detectors. No MX17 prototype was ready for this beam (Thomas, 30 Oct: "if the detector cannot be ready, we can schedule a few days test with one of the EIC detectors"). | [L], email |
 | 2025-11-26 | Thomas: all readout boards received; Stephan is running systematic tests to isolate the parameters that cause wrinkles in the mesh. | email |
@@ -123,8 +124,8 @@ Det-3 board is the June chamber A.
 | mesh | Asada MS-400/19 (400 wires per inch, 19 µm wire, 45 µm opening, 49 % open), **calendered to 23 ± 1 µm** (middle calender, 42 µm as woven), 0.0071 g/cm²; AISI 316 stainless steel and 1.2 × 20 m rolls from Stephan, who gave "45/19 calendered to 20 µm" | Dylan 2026-12-14 (Asada catalogue), [S] | replaces the P2 placeholder (48 µm opening, 38 µm, uncalendered) |
 | mesh tension | 12 N/cm (nominal ~8 N/cm gave waves; 2 N/cm was fine but hard on the CLAS12 stretching bench) | [S] | |
 | amplification gap | 150 µm: two Dynamask layers (2 × 75 µm) laminated, the mesh on them, one more Dynamask layer (75 µm) on top | [S], confirmed by the pillar Gerber | |
-| pillars | [≠] Stephan: Ø 500 µm on a 5 mm pitch. Bulk Gerber: Ø 0.6 mm on a 4.68 mm grid (85 × 85). | [S] vs [G] | ask which is as built |
-| resistive strips | [≠] Stephan: TomoMu screen, 100 µm wide on 488 µm (tbc). Our model and Table 1: 550 µm on 800 µm (Dylan from memory). | [S] vs [D] | ask; affects Table 1 and the Fig. 3 caption |
+| pillars | [≠] Stephan: Ø 500 µm on a 5 mm pitch. Bulk Gerber: Ø 0.6 mm on a 4.68 mm grid (85 × 85). **Microscope, June 2026 bulk: 0.69 mm across the top of the cap, 1.05 mm across the ring around it, footprint 0.75–1.0 mm** (Stephan's labels "top 940", "bot 670"); cut through a Nov 2025 pillar: 220–245 µm thick, mesh 130–150 µm from one face | [S] vs [G]; [P] | grid still from the Gerber; `microscope_2026-12-15/FINDINGS.md` §4 |
+| resistive strips | **Microscope, June 2026 (3 photos): 486–495 µm wide at the foot, 291–296 µm gaps, 782–787 µm pitch = the 780 µm pad pitch.** Both earlier values are wrong: Stephan's 100 µm on 488 µm (tbc; 488 fits the measured *width*) and our 550 µm on 800 µm (memory). Jan–May 2026 boards had another screen: 685 µm pitch, ~195 µm (Jan) then ~290 µm (Apr–May) wide | [P]; [S] vs [D] superseded | `microscope_2026-12-15/FINDINGS.md` §3; to confirm with Stephan: 488 on 780, and A–E carry the June print; affects Table 1 and Fig. 3 |
 | resistive paste | ESL ("hard") on A–E; Saral ("soft") tried first | [S][D] | §4 below |
 | strip thickness, sheet resistance | unknown; 1.1–2.0 MΩ/□ inferred from the charge spread with the production insulator (1.4–2.6 with the insulator assumed before); Stephan will send the bulk-lab resistance values | [?] | |
 | insulator under the strips | 25 µm UBE Upisel (Upilex polyimide) + 28 µm EM-528 prepreg = 53 µm nominal. Whether 28 µm is before or after the resin flows into the pad gaps is not known (20.8 µm over the pads if after). Our response model assumed 50 µm Kapton + 25 µm glue (70.5 µm effective); the production stack gives 44–58 µm effective. | [B] | `stackup_3498A/README.md` |
@@ -198,8 +199,8 @@ not yet mastered it: each step has some probability of failing, and the yield wa
 
 ## 5. Disagreements and open questions (to Stephan unless noted)
 
-1. Resistive strip width and pitch: 100 µm on 488 µm (Stephan, tbc) or 550 µm on 800 µm (our tables, from memory)?
-2. Pillars: Ø 500 µm on 5 mm (Stephan) or Ø 0.6 mm on 4.68 mm (bulk Gerber)?
+1. Resistive strip width and pitch: the microscope photos give 486–495 µm on 782–787 µm in June 2026. Confirm "488 µm on 780 µm" and that A–E carry this print. The Jan–May strips are on 685 µm: was that the TomoMu screen?
+2. Pillars: Ø 500 µm on 5 mm (Stephan) or Ø 0.6 mm on 4.68 mm (bulk Gerber)? As built (photos, June bulk) they are 0.7–1.05 mm across depending on the edge; what do his labels "top 940" and "bot 670" measure?
 3. Readout board: answered by Bertrand 2026-12-14, the board is 0.53 mm. Still for Stephan: the CAD has a 1.70 mm
    slot for it. Is anything glued under the board at Saclay (a stiffener)?
 4. Insulator above the pads: answered by Bertrand 2026-12-14, 25 µm Upilex + 28 µm EM-528 prepreg. Still open [to

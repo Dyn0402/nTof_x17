@@ -20,7 +20,7 @@ If one of those changes, change it here and rebuild (build_page.py). Status of e
   open  unknown; the model does not use it, or uses a scan
 """
 
-UPDATED = "2026-12-14"
+UPDATED = "2026-12-15"
 TITLE = "MX17 Micromegas: detector specification for review"
 SLUG = "mx17-detector-spec"
 FEEDBACK_ENDPOINT = ("https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwz"
@@ -116,19 +116,23 @@ ELEMENTS = [
                  P("Field", "490 V / 150 µm = 32.7 kV/cm nominal; 31.0 kV/cm mid-gap in the woven-mesh map", "asm")],
          questions=["q_ampgap"]),
     dict(id="pillars", group="amp", name="Bulk pillars", color="pillar",
-         short="Ø 0.6 mm, 4.68 mm grid",
-         params=[P("Diameter", "0.6 mm", "cad", "3498A_bulk.gbr"),
+         short="Ø 0.6 mm mask, 0.7–1.05 mm as built, 4.68 mm grid",
+         params=[P("Diameter (mask)", "0.6 mm", "cad", "3498A_bulk.gbr"),
+                 P("Diameter (as built, June 2026 bulk)", "0.69 mm across the top of the cap, 1.05 mm across the ring around it; footprint 0.75–1.0 mm (Stephan's labels: top 940, bottom 670 µm)", "ok",
+                   "microscope photos of 2026-06-11/18, docs/detector_spec/microscope_2026-12-15/FINDINGS.md §4"),
                  P("Grid", "85 × 85 on a 4.68 mm pitch, spanning ±196.56 mm", "cad", "exact in the gerber"),
                  P("Height", "the amplification gap, 150 µm", "ok"),
                  P("Material", "photoimageable coverlay (modelled as kapton)", "asm"),
-                 P("Dead area", "1.3 % of the gap", "cad")],
+                 P("Dead area", "1.3 % of the gap for 0.6 mm; 2.0–3.6 % for the 0.75–1.0 mm footprint measured", "ok")],
          questions=["q_ampgap"]),
     dict(id="esl", group="readout", name="Resistive strips (ESL)", color="esl",
-         short="550/800 µm, 10 µm thick?",
-         params=[P("Strip width", "550 µm", "open", "Dylan, 2026-08-06, from memory; not in the gerber set. Please confirm"),
-                 P("Gap / pitch", "250 µm / 800 µm", "open", "as above; note the readout pitch is 780 µm, not 800"),
+         short="~490 µm on 780 µm, 10 µm thick?",
+         params=[P("Strip width", "486–495 µm at the foot (3 photos, June 2026); Stephan's \"488 µm\" fits this width", "ok",
+                   "microscope photos, docs/detector_spec/microscope_2026-12-15/FINDINGS.md §3; replaces 550 µm (memory) and 100 µm (Stephan, tbc)"),
+                 P("Gap / pitch", "291–296 µm / 782–787 µm, i.e. the 780 µm pad pitch (the gaps sit over the via columns)", "ok",
+                   "as above; replaces 250 / 800 µm. Jan–May 2026 boards had another screen: 685 µm pitch, 195 then 290 µm wide"),
                  P("Orientation", "along y (\"vertical\")", "asm"),
-                 P("Number", "515 strips over the 412 mm deposit", "asm", "412 mm boundary from 3498A_top-resist.gbr; 515 = 412 / 0.8"),
+                 P("Number", "about 528 strips over the 412 mm deposit", "asm", "412 mm boundary from 3498A_top-resist.gbr; 528 = 412 / 0.78"),
                  P("Thickness (print depth)", "10 µm", "open", "Dylan: \"something like 10 µm\"; was a 100 µm guess before 2026-08-07"),
                  P("Paste", "screen-printed ESL resistive paste; grade unknown", "open"),
                  P("Paste in Geant4", "C/H/O organic, 1.4 g/cm³ (no carbon loading)", "asm"),
@@ -291,9 +295,10 @@ Q = lambda id, el, pri, q, now, why: dict(id=id, el=el, pri=pri, q=q, now=now, w
 QUESTIONS = [
     Q("q_esl_geom", "esl", 1,
       "What are the width and the pitch of the resistive strips on our boards? Do they run along y, and how many are there?",
-      "550 µm strips with 250 µm gaps (800 µm pitch), along y, 515 over 412 mm, all from memory. The strip artwork is not in the gerbers we have.",
-      "The strip pattern sets how charge spreads between readout strips. The 800 µm resistive pitch against the 780 µm readout "
-      "pitch beats slowly across the board: was that mismatch intended?"),
+      "Measured on the Saclay microscope photos (2026-12-15): 486–495 µm strips with 291–296 µm gaps on a 782–787 µm pitch in June 2026, "
+      "the pad pitch. Stephan's 488 µm fits the width. To confirm: 488 µm on 780 µm, and that A–E carry this print.",
+      "The strip pattern sets how charge spreads between readout strips. On the 780 µm pitch the resistive strips do not beat "
+      "against the readout pitch."),
     Q("q_esl_depth", "esl", 1,
       "How thick are the resistive strips after printing and curing, and what paste was used (grade and supplier)?",
       "10 µm (\"something like 10 µm\"); an earlier model used 100 µm. The paste is modelled as plain C/H/O at 1.4 g/cm³.",

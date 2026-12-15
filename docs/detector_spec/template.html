@@ -329,17 +329,18 @@ function drawTop() {
   o.push(`<g><rect x="${IX}" y="${IY}" width="${IW}" height="${IW}" fill="var(--view)" stroke="var(--rule)"/>`);
   o.push(`<clipPath id="c1"><rect x="${IX}" y="${IY}" width="${IW}" height="${IW}"/></clipPath><g clip-path="url(#c1)">`);
   for (let i = -1; i < 7; i++) for (let j = -1; j < 7; j++) { const px = IX + (i * 0.78 + 0.05) * sc, py = IY + (j * 0.78 + 0.05) * sc; o.push(`<rect data-el="pcb_l4" x="${px}" y="${py}" width="${0.68 * sc}" height="${0.68 * sc}" fill="var(--m-cu)" opacity="0.55"/>`); }
-  for (let k = -1; k < 6; k++) o.push(`<rect data-el="esl" x="${IX + (k * 0.8 + 0.3) * sc}" y="${IY}" width="${0.55 * sc}" height="${IW}" fill="var(--m-esl)" opacity="0.55"/>`);
+  // resistive strips 0.49 on 0.78 mm, the gaps over the pad centres (microscope photos, 2026-12-15)
+  for (let k = -1; k < 6; k++) o.push(`<rect data-el="esl" x="${IX + (k * 0.78 + 0.535) * sc}" y="${IY}" width="${0.49 * sc}" height="${IW}" fill="var(--m-esl)" opacity="0.55"/>`);
   o.push(`<circle data-el="pillars" cx="${IX + 3.0 * sc}" cy="${IY + 2.9 * sc}" r="${0.3 * sc}" fill="var(--m-pillar)" stroke="var(--ink2)" stroke-width="1"/>`);
   o.push(`</g>`);
   o.push(`<line x1="${IX + 10}" y1="${IY + IW - 10}" x2="${IX + 10 + sc}" y2="${IY + IW - 10}" stroke="var(--ink)" stroke-width="2"/><text class="dim" x="${IX + 10 + sc / 2}" y="${IY + IW - 15}" text-anchor="middle">1 mm</text></g>`);
-  o.push(`<text class="lab" x="${IX}" y="${IY + IW + 18}">Zoom, 4 × 4 mm:</text><text class="labs" x="${IX}" y="${IY + IW + 34}">pads 0.68 mm on 0.78 mm (copper), resistive</text><text class="labs" x="${IX}" y="${IY + IW + 48}">strips 0.55 mm on 0.80 mm (dark), a pillar Ø 0.6 mm</text>`);
+  o.push(`<text class="lab" x="${IX}" y="${IY + IW + 18}">Zoom, 4 × 4 mm:</text><text class="labs" x="${IX}" y="${IY + IW + 34}">pads 0.68 mm on 0.78 mm (copper), resistive</text><text class="labs" x="${IX}" y="${IY + IW + 48}">strips 0.49 mm on 0.78 mm (dark), a pillar Ø 0.6 mm</text>`);
   const JY = IY + IW + 80, JW = 250, mc = JW / 0.27;           // inset 2: the mesh, 0.27 mm
   o.push(`<rect data-el="mesh" x="${IX}" y="${JY}" width="${JW}" height="${JW * 0.6}" fill="var(--view)" stroke="var(--rule)"/><clipPath id="c2"><rect x="${IX}" y="${JY}" width="${JW}" height="${JW * 0.6}"/></clipPath><g clip-path="url(#c2)">`);
   for (let i = 0; i < 6; i++) { o.push(`<rect data-el="mesh" x="${IX + (i * 0.067 + 0.02) * mc}" y="${JY}" width="${0.019 * mc}" height="${JW * 0.6}" fill="var(--m-mesh)"/>`); o.push(`<rect data-el="mesh" x="${IX}" y="${JY + (i * 0.067 + 0.02) * mc}" width="${JW}" height="${0.019 * mc}" fill="var(--m-mesh)" opacity="0.85"/>`); }
   o.push(`</g><text class="lab" x="${IX}" y="${JY + JW * 0.6 + 18}">Zoom, the mesh (placeholder weave):</text><text class="labs" x="${IX}" y="${JY + JW * 0.6 + 34}">19 µm wire, 48 µm opening, 67 µm pitch</text>`);
   o.push(`</svg>`);
-  $("#d-top").innerHTML = o.join("") + `<p class="figcap">Looking down the beam onto the readout plane, to scale, in the detector-local frame (strip maps: x, y; the active-area axis at the origin). From the outside in: the 470 mm support plate and board (offset +15, +15), the 440 mm gas frame, the field cage lining its 410 mm aperture, the 412 mm resistive deposit with the 0.8 mm strips along y, the 399.36 mm metallised pad area (solid red) and the efficient area (dashed red), with the passivated band at each end of y hatched. The dotted square is the window flange aperture, 400.2 mm. Dots are the 85 × 85 pillar grid.</p>`;
+  $("#d-top").innerHTML = o.join("") + `<p class="figcap">Looking down the beam onto the readout plane, to scale, in the detector-local frame (strip maps: x, y; the active-area axis at the origin). From the outside in: the 470 mm support plate and board (offset +15, +15), the 440 mm gas frame, the field cage lining its 410 mm aperture, the 412 mm resistive deposit with the 0.78 mm-pitch strips along y, the 399.36 mm metallised pad area (solid red) and the efficient area (dashed red), with the passivated band at each end of y hatched. The dotted square is the window flange aperture, 400.2 mm. Dots are the 85 × 85 pillar grid.</p>`;
 }
 
 // ------------------------------------------------------------------------------------------------ close-up, to scale
@@ -361,8 +362,8 @@ function drawClose() {
   rect("drift", 0, Wum, 304.8, 342.8, mat("drift"));
   // pads, 680 on 780, 26 µm, inside the adhesive band
   for (let k = 0; k < 3; k++) { const x0 = 50 + k * 780; rect("pcb_l4", x0, Math.min(x0 + 680, Wum), 50, 76, mat("cu")); }
-  // ESL strips 550 on 800, 10 µm, on the kapton
-  for (let k = 0; k < 2; k++) { const x0 = 125 + k * 800; rect("esl", x0, Math.min(x0 + 550, Wum), 144.8, 154.8, mat("esl")); }
+  // ESL strips 490 on 780 (microscope photos, 2026-12-15), 10 µm, on the kapton; gaps over the pad centres
+  for (let k = 0; k < 2; k++) { const x0 = 535 + (k - 1) * 780; rect("esl", Math.max(x0, 0), Math.min(x0 + 490, Wum), 144.8, 154.8, mat("esl")); }
   // a pillar (half visible at the right edge)
   rect("pillars", 950, 1200, 144.8, 304.8, mat("pillar"), 'stroke="var(--ink2)" stroke-width="0.5"');
   // mesh: wires along y as circles, wire along x as a weave
