@@ -6,15 +6,15 @@ the photos on the laptop and on EOS, in `microscope_2026-12-15/analysis/`.
 
 ## Summary
 
-**⚠ DISPUTED (Dylan, 2026-12-15, after this was written): the June strip pitch below is very probably wrong.** By eye, the resistive-strip pitch is smaller than the pad pitch in the photos, so the strips cannot be on the 780 µm pad pitch. Treat every June pitch/width number and the "gaps over the via columns" check in this file as unverified until it is redone. The Jan–May 685 µm numbers, the pillars, the mesh and the HV contact are not affected by this objection, but they were made with the same method and calibration. Hand-off and the list of possible failure points: `HANDOFF.md` (repo root), section "MX17 microscope photos".
-
-- **The production resistive strips are about 490 µm wide on a 780 µm pitch.** Three photos from June 2026 (board
-  "pcb1" on 10 June and a bulked board on 18 June) give a pitch of 782–787 µm and a strip width of 486–495 µm at the
-  foot of the strip, with gaps of 293–296 µm. The pitch is the readout-pad pitch (780 µm) within 1 %. Neither our old
-  table (550 µm on 800 µm) nor Stephan's note (100 µm on 488 µm) is right. However, Stephan's 488 µm agrees with the
-  measured strip **width**. It is likely that his note mixed up the width and the pitch.
-- **The strip screen changed between May and June 2026.** From January to early May the strips sit on a 685 ± 5 µm
-  pitch, which is not the pad pitch. They are about 195 µm wide in January and about 290 µm wide in April and May.
+- **There are two strip prints, and only the older one has a pitch smaller than the pads.** On the boards of January to
+  May 2026 the strips are on a 680 ± 3 µm pitch, clearly smaller than the 780 µm pad pitch. They are about 200 µm wide
+  in January and 295 µm wide in April and May.
+- **The June 2026 strips are 486 ± 5 µm wide on a 780 ± 3 µm pitch, the same pitch as the pads.** The gaps are 294 µm
+  wide, and a pad via lies in the middle of every gap where the vias are visible. This was re-measured on 2026-12-15 with a second,
+  independent method, after Dylan objected that the first analysis might have picked up the pads (section 3). On the
+  HV bus, where the strips lie on bare copper and there are no pads, the pitch is the same 780 µm.
+- **Neither of our earlier values fits either print** (550 µm on 800 µm, and Stephan's 100 µm on 488 µm "tbc").
+  Stephan's 488 µm agrees with the **width** of the June strips. It is likely that his note mixed up the two.
 - **The bulk pillars are larger than the 0.6 mm mask.** On the June bulk a pillar measures 0.69 mm across its top cap
   and 1.05 mm across the dark ring around it, and its footprint is 0.75–1.0 mm. The file names carry Stephan's own
   readings: "top 940" and "bot 670" µm. With a 0.75–1.0 mm footprint on the 4.68 mm grid of the Gerber, the pillars
@@ -63,55 +63,87 @@ objective on the readout pads, whose pitch is 780 µm in the Gerbers. Six measur
 image x axis and 785.8, 786.1, 786.4 and 794.7 µm along the image y axis. The last value is from pads seen blurred
 through the strips. The mesh of the November test bulk shows the same difference between the axes (63.6 µm along x,
 63.9 µm along y). Therefore the x scale is right to 0.1 %, and a pixel is 0.6 % longer in y than in x, although the
-file says the two are equal. We divide lengths along y by 1.006 below. The 1.97 and 0.66 µm/px objectives are not
-checked independently.
+file says the two are equal. We divide lengths along y by 1.006 below. The 1.97 µm/px objective reads about 1.2 % long:
+it gives 788 ± 5 µm for the bare pads (`top pixel 4`) and 790 ± 4 µm for the pad vias of a June photo, so we divide its
+lengths by 1.012. The 0.66 µm/px objective is not checked.
 
 ## 3. The resistive strips
 
-**⚠ DISPUTED (Dylan, 2026-12-15, after this was written): the June strip pitch below is very probably wrong.** By eye, the resistive-strip pitch is smaller than the pad pitch in the photos, so the strips cannot be on the 780 µm pad pitch. Treat every June pitch/width number and the "gaps over the via columns" check in this file as unverified until it is redone. The Jan–May 685 µm numbers, the pillars, the mesh and the HV contact are not affected by this objection, but they were made with the same method and calibration. Hand-off and the list of possible failure points: `HANDOFF.md` (repo root), section "MX17 microscope photos".
+The first analysis averaged each photo along the strips and measured the edges of the brightness profile. Dylan
+objected that this could pick up the pads instead of the strips, since by eye the strip pitch is smaller than the pad
+pitch. We therefore repeated the measurement with a method that keeps the strips and the pads apart
+(`analysis/strip_trace.py`; table `strip_trace.csv`, overlays in `trace/`, figure `fig_strips_vs_pads`).
 
-**Method.** We rotate each photo so that the strips are vertical, average along the strips, and find the two feet of
-each strip. A foot is the place where the paste meets the flat polyimide, and it is the sharpest edge in the
-profile. Each foot was first marked by eye and then moved to the largest gradient within ±20 µm (`analysis/measure.py`;
-check plots in `analysis/measure/`). The strip width is therefore the width at the foot, including the sloped flanks.
-The flat top of a strip is narrower. The pitch is a straight-line fit of the foot positions against the strip number.
+**Method.** Nothing is averaged along the strips.
 
-**Results** (along-y values divided by 1.006; the error is that of the fit):
+1. We trace the foot of each strip row by row, as a contour. The foot is the place where the paste meets the surface
+   below. The overlays show that the contours follow the wavy edges of the paste.
+2. We fit all the contours of one photo with parallel, equally spaced lines. This gives the pitch and the width at
+   the foot. The flat top of a strip is narrower.
+3. We locate the pads separately, in the same photo. Each pad is 0.68 mm wide on a 0.78 mm pitch and has one via in
+   its centre (Gerber, and the bare boards of section 6). In May the borders of the pads are visible. In January and
+   June the vias are visible as discs in the gaps. The ratio of the strip pitch to the pad pitch does not depend on
+   the pixel size of the microscope.
 
-| date | photo | pitch (µm) | strip width (µm) | gap (µm) |
+**Result 1: the ratio of the two pitches.**
+
+| date | photo | strip pitch / pad pitch | pad centre − middle of the gap, from gap to gap (µm) |
+|---|---|---|---|
+| 20 Jan | `partial_strip_breaks` | 0.874 ± 0.009 | −46, +53 |
+| 6 May | `piste 675 288` | 0.870 ± 0.003 | +113, +214, +315 |
+| **10 Jun** | `pcb1/piste` | **0.994 ± 0.008** | −24, −9, −16 (mean of two rows of vias) |
+| **10 Jun** | `pcb1/piste avant poncage 2` | **0.996 ± 0.005** | +5, +8 |
+| **18 Jun** | `sous mesh/reste pcb` | **1.008 ± 0.011** | −15, −22 |
+
+In January and May the pads move by 100 µm from one gap to the next, as they must for 680 µm strips on 780 µm pads.
+In June they do not move. The mean ratio is 0.871 ± 0.003 for January and May and 0.997 ± 0.004 for June. A 685 µm
+pitch in June would give 0.878 and is excluded. The old value of 800 µm would give 1.026 and is excluded too.
+
+**Result 2: a June strip pitch where there are no pads.** In `jonction ht` and `jonction ht 2` the strips run over the
+copper HV bus. There are no pads and no vias in this place. The strip pitch on the copper is 781.0 µm and 778.1 µm, and
+it is 782.2 µm on the polyimide next to it. Therefore the June value does not come from the pads.
+
+**Result 3: the June scale.** The mesh imprint in the pillar of `reste pcb` reads 62.5 and 65.4 µm, against 63.5 µm for
+the mesh. If the true pitch were 685 µm, the pixel size would be wrong by 12 % and the mesh would read 72 µm.
+The two photos of the copper bus are also 12.56 mm apart according to the microscope stage. Their strip centres are
+15 pitches apart, which gives 779.1 µm per pitch from the stage scale. (17 pitches would give 687.5 µm, but the pitch in
+the photos themselves excludes this.)
+
+**All photos** (calibrated with section 2; the errors are those of the fit):
+
+| date | photo | pitch (µm) | width at the foot (µm) | gap (µm) |
 |---|---|---|---|---|
-| 20 Jan | `MX17 2/Jan_20_26/partial_strip_breaks` | 684.2 ± 0.9 | 204 | 480 |
-| 21 Jan | `pcb_2_jan_21/more incomplete strips` | 693 ± 5 | 187 (beaded) | 506 |
-| 22 Jan | `pcb4_jan_22/thinner_strips_after_sanding` | 678 ± 5 | 192 | 486 |
-| 22 Jan | `pcb4_jan_22/strip in silver` | 679 ± 1 | 191 | 488 |
-| 29 Apr | `prod avril 29/pcb mx4 ponc1, ponc3, ponc` | 690.6, 681.1, 692.0 | 292, 295, 287 | 386–405 |
-| 6 May | `mx17 05 mai/piste 675 288` | 682.5 ± 0.5 | 295 | 387 |
-| 6 May | `mx17 05 mai/piste rac1, rac5, rac6` | 682, 680, 685 | 290, 294, 279 | 386–406 |
-| **10 Jun** | `prod 10 juin/pcb1/piste` | **782.1 ± 0.6** | **486** | **296** |
-| **10 Jun** | `prod 10 juin/pcb1/piste avant poncage 2` (1.97 µm/px) | **786.6 ± 2.8** | **492** | **294** |
-| **18 Jun** | `sous mesh/reste pcb` | **786.6 ± 2.0** | **495** | **291** |
+| 20 Jan | `partial_strip_breaks` | 683.7 ± 1.0 | 204 | 480 |
+| 22 Jan | `strip in silver` | 678.3 ± 2.0 | 192 | 487 |
+| 29 Apr | `pcb mx4 ponc1`, `ponc3` | 690.6 ± 3.1, 682.0 ± 1.2 | 294, 299 | 396, 383 |
+| 6 May | `piste 675 288` | 680.0 ± 1.2 | 294 | 386 |
+| 6 May | `piste rac5`, on the copper bus | 678.1 ± 2.0 | 261 | 417 |
+| **10 Jun** | `pcb1/piste` | **781.1 ± 1.0** | **481** | **300** |
+| **10 Jun** | `jonction ht`, polyimide | **782.2 ± 1.0** | **490** | **293** |
+| **10 Jun** | `jonction ht`, `jonction ht 2`, on the copper bus | **781.0 ± 1.0, 778.1 ± 2.6** | 466, 475 | 315, 303 |
+| **10 Jun** | `piste avant poncage 2` | **777.9 ± 1.0** | **489** | **289** |
+| **10 Jun** | `pocage leger/piste 1` | **776.4 ± 3.0** | **483** | **294** |
+| **18 Jun** | `reste pcb` | **781.9 ± 2.0** | **487** | **295** |
 
-Two strip patterns appear. From January to May the pitch is 685 ± 5 µm. In June it is 782–787 µm, which is the
-780 µm pad pitch within the calibration and fit errors. A second check needs no calibration at all. In the two June
-photos that show the vias of the pads, each gap between strips sits over a column of vias, 6–38 µm from the middle of
-the gap, with no drift from one gap to the next. Therefore the June strips have the pad pitch to about 2 %, and at the
-places photographed each strip lies over the boundary between two pad columns. In the January and May photos that
-show pads (`strip in silver`, `piste 675 288`), the strips visibly drift across the pads, as a 685 µm pitch over
-780 µm pads should.
+We quote 680 ± 3 µm for the January to May pitch, 780 ± 3 µm for the June pitch and 486 ± 5 µm for the June width on the
+polyimide. The error on the width covers the spread between photos and the choice of the edge. Stephan's file name
+"piste 675 288" is very probably his own reading of the May strips, 675 µm pitch and 288 µm width. It agrees with ours
+(680 and 294 µm) to 2 %.
 
-The width also changed. The January strips are about 195 µm wide and break up into drops and beads in many places
-(`fig_defects`). The April and May strips are about 290 µm wide and straight. The June strips are about 490 µm wide.
-The June strips cover 62 % of the area, against 28 % in January and 42 % in April and May. Since the five chambers
-were bulked between 12 and 24 June, they very probably carry the June strips. Only two June boards are in the photos,
-however, so this needs Stephan's confirmation.
+The June strips cover 62 % of the area, against 29 % in January and 43 % in April and May. The middle of each June
+strip lies over the border between two pad columns, at the three places on the two boards where the vias are visible.
+
+**Which print is on our chambers?** The photos do not say it directly. The five chambers were bulked between 12 and 24
+June, and the June print is on a production board of 10 June and on a bulked board of 18 June. Therefore they very
+probably carry the 780 µm print, but this needs Stephan's confirmation.
 
 **What this changes.**
-- The old values of 550 µm on 800 µm (`spec.py`, Table 1, Fig. 3 of Paper I v2) are wrong in both numbers. The pitch
-  is 780 µm, and there is no beat between the resistive pitch and the readout pitch.
-- The value in the paper, 100 µm on 488 µm (Stephan, "tbc"), is wrong too. However, 488 µm agrees with the measured
-  June width (486–495 µm). A 488 µm strip on a 780 µm pitch leaves a 292 µm gap, which also agrees with the measured
-  gap (291–296 µm). We therefore propose the reading "488 µm wide strips on a 780 µm pitch" to Stephan.
-- The number of strips over the 412 mm print is about 528, not 515.
+- The old values of 550 µm on 800 µm (`spec.py`, Table 1, Fig. 3 of Paper I v2) match neither print. The value in the
+  paper, 100 µm on 488 µm (Stephan, "tbc"), matches neither print either. We propose the reading "488 µm wide strips on
+  a 780 µm pitch" to Stephan.
+- With the June print there is no beat between the resistive pitch and the readout pitch. With the January to May print
+  the pattern repeats every 5.3 mm.
+- The number of strips over the 412 mm print is about 528.
 
 ## 4. The bulk: pillars and mesh
 
@@ -190,6 +222,7 @@ with only a contrast stretch and a scale bar from the microscope's pixel size.
 | figure | what it shows | recommendation |
 |---|---|---|
 | `fig_production_strips` | (a) one production strip and gap at 1.97 µm/px with the measured widths and a via under the gap; (b) a pillar left on the strips | **best single figure** for the resistive layer and the pillar size |
+| `fig_strips_vs_pads` | strips and pads in the same photo, May and June, and the June strips on the bare copper | the evidence for the two pitches |
 | `fig_strip_evolution` | January, April and June strips at the same scale | the history in one panel; good for the construction appendix |
 | `fig_hv_junction` | the strip-to-bus contact in May and June | illustrates the "broken at the step" failure mode |
 | `fig_bulk_pillars` | a pillar from above and from below through the mesh, and a cut through a pillar | the bulk process; panel (c) shows the mesh inside the pillar |
@@ -207,8 +240,9 @@ with only a contrast stretch and a scale bar from the microscope's pixel size.
 
 ## 9. Questions for Stephan that these results raise
 
-1. Are the production strips 488 µm wide on a 780 µm pitch? Our measurement gives 486–495 µm on 782–787 µm.
-2. The strips of January to May are on a 685 µm pitch. Was that the TomoMu screen, and was the 780 µm screen made new
+1. Are the production strips 488 µm wide on a 780 µm pitch, and do chambers A–E all carry this print? Our measurement
+   gives 486 ± 5 µm on 780 ± 3 µm for the two June boards.
+2. The strips of January to May are on a 680 µm pitch (his file name says 675). Was that the TomoMu screen, and was the 780 µm screen made new
    for the production?
 3. Pillars: what do "top 940" and "bot 670" measure? We find 0.69 mm (top of the cap) to 1.05 mm, and 0.75–0.77 mm
    from below.

@@ -15,6 +15,8 @@ Method (one photo at a time):
 The microscope calibration (pixel size) is checked by the pads, whose pitch is 0.78 mm by design and by the Gerbers.
 
 Writes analysis/measure.csv and analysis/measure/<case>.png.
+
+The strip rows are superseded by strip_trace.py (2026-12-15): use this table for the bare pads only.
 """
 import csv
 import sys

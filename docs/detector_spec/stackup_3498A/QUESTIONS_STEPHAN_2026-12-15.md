@@ -58,7 +58,9 @@ which, because two inputs are unknown. They are the overpressure and the way the
    This is the one number the charge-sharing model cannot get from the data. The data fix the product of the sheet
    resistance and the capacitance only. We infer 1.1 to 2.0 MΩ/□.
 9. **Resistive strip width and pitch.** The paper says 100 µm on 488 µm "to be confirmed", and some figures still
-   draw 550 µm on 800 µm. Which is right, and how many strips are there?
+   draw 550 µm on 800 µm. Your microscope photos of June 2026 (pcb1 on 10 June, a bulked board on 18 June) give 486 µm
+   wide strips on a 780 µm pitch, the same pitch as the pads. The photos of January to May give a 680 µm pitch. Is the
+   488 µm of your note the strip width, and do all five chambers carry the June print?
 10. **Strip thickness after curing, and the paste (grade, supplier).**
 11. For Bertrand: **is the 28 µm of EM-528 the thickness over the pad faces after pressing?** If the resin fills the
     100 µm channels between the 30 µm pads, 20.8 µm is left over the pads. This is the whole width of our bracket

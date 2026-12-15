@@ -1,83 +1,30 @@
 # Handoff
 
-## MX17 microscope photos: strip pitch DISPUTED, redo the strip measurement — updated 2026-12-15 (dylan-Yoga)
+## MX17 microscope photos: strip pitch re-measured — updated 2026-12-15 (dylan-Yoga)
 
-**Resume:** June strip pitch (782–787 µm = pad pitch) contradicted by Dylan's eye; re-measure strips vs pads in the same photo.
+**Resume:** strips settled (two prints); waiting for Stephan to confirm that chambers A–E carry the June print, then propose the Paper I change.
 
-**Goal:** measure the resistive-strip pitch and width (and anything else) on Stephan's 75 Saclay microscope photos of
-the MX17 boards, for the technical note / Paper I. Dylan expected "a couple of June shots with the same pitch and width".
+**Result** (`docs/detector_spec/microscope_2026-12-15/FINDINGS.md` §3, `analysis/strip_trace.py`, figure `fig_strips_vs_pads`):
+- Jan–May 2026 boards: pitch 680 ± 3 µm, smaller than the pads (Dylan's observation; ratio 0.871 ± 0.003), width ~200 then ~295 µm.
+- June 2026 boards (pcb1 10 Jun, bulked board 18 Jun): pitch 780 ± 3 µm = pad pitch (same-photo ratio 0.997 ± 0.004),
+  width 486 ± 5 µm, gap 294 µm, gaps centred on the pad vias. Same pitch on the bare copper HV bus, where there are no
+  pads, so it is not a pad artefact. Scale checked on bare pads, the mesh imprint and the stage positions.
+- Method: strip feet traced row by row (no brightness projection), pads located separately in the same photo.
+  `measure.py` is superseded for strips; it stays for the bare pads.
 
-**Done (all committed; data not in git):**
-- Photos filed: `/media/dylan/data/x17/mx17_construction/microscope_2026-12-15/` (laptop) and EOS
-  `/eos/experiment/ntof/data/x17/mx17_construction/microscope_2026-12-15/` (sha256 verified; `analysis/` outputs synced
-  too). Inventory: `docs/detector_spec/microscope_2026-12-15/README.md`, `metadata.csv`, `index.html` (previews).
-  Also the CLAS12 X0 workbook in `mx17_construction/x0_study/`.
-- Write-up: `docs/detector_spec/microscope_2026-12-15/FINDINGS.md` (now carries a DISPUTED banner).
-- Scripts in `docs/detector_spec/microscope_2026-12-15/analysis/`: `mlib.py` (loader, TIF tags, FFT, profiles),
-  `measure.py` (strips + pads, CASES table of hand-marked feet), `circles.py` (pillars/vias), `mesh.py`, `pores.py`,
-  `make_figures.py`, `diag.py` (profile plots to mark edges), `make_deck.py` (slide note).
-- Published (both now say DISPUTED): https://dylan-neff.web.cern.ch/notes/mx17-microscope-photos.html and the spec
-  page https://dylan-neff.web.cern.ch/notes/mx17-detector-spec.html.
-- `spec.py` (ESL width/pitch now status "open", DISPUTED), `CONSTRUCTION_DOSSIER.md` (row + open question marked
-  DISPUTED), `template.html` (drawing still 0.49 on 0.78 mm, label says pitch disputed). Paper text NOT touched.
-
-**Catalogue of findings (status in brackets):**
-1. Dates [solid]: TIF mtimes = capture times, agree with dated folder names. 9 sessions: 2025-09-04 bare boards
-   (mx17 1, MX17 2); 10-23 plain resist / brushing; 11-07 test bulk B1; 2026-01-13 sanding; 01-20..22 narrow strips,
-   defects; 04-29 "mx4" sanded strips; 05-06 strips at HV bus ("rac"); 06-10 "pcb1" production print + "jonction HT";
-   06-11/06-18 June bulk, pillars, "sous mesh".
-2. Calibration [check]: TIF tags 42012/42013 = pixel size mm (3.95/1.97/0.66 µm), 42001-3 = stage X/Y/Z mm. Pads
-   (assumed 780 µm pitch) on Sep 2025 / Jan / May photos read 779.7, 781.5 along x and 785.8–786.4 along y → y pixel
-   0.6 % long, y lengths ÷1.006. Only the 3.95 µm/px objective checked.
-3. Jan–May strips [plausible, same method]: pitch 685 ± 5 µm; width ~195 µm (Jan), ~290 µm (Apr–May).
-4. **June strips [DISPUTED]:** #59 (pcb1, 10 Jun, 3.95) 782.1 pitch / 486 width; #64 (1.97 µm/px) 786.6 / 492;
-   #74 (18 Jun, pillar on board) 786.6 / 495 (an earlier line in the session printed 791.3/498 before the y-aspect
-   correction). Claimed "gaps sit over via columns, offsets 6–38 µm" check. **Dylan: by eye, strip pitch < pad pitch.**
-5. Pillars [circle fits, ±20 µm]: Nov 2025 B1 765 (top) / 742 (bottom); June cap top 686–689, outer dark ring
-   1045–1047, bottom rim 749–771, footprint left on board 1019; Stephan's file labels "top 940", "bot 670". All > 0.6 mm
-   mask. Cut through a Nov pillar: 220–245 µm thick, mesh 130–150 µm from one face, ~90 from the other.
-6. Mesh [FFT, `mesh.csv`]: Nov 63.5–63.6 µm both ways (= 400 wpi); June 63.2–64.2 one direction, 64.6–65.4 the other.
-7. HV contact [qualitative]: May paste on the bus stops short of the copper step; June strips cross the step at full
-   width with a fillet. Bus identification "probably" (bright smooth region).
-8. Pads [plausible]: inter-pad gap 112–140 µm (blurred through insulator); open via hole on MX17 2 334 µm; vias
-   through the Kapton ~0.2 mm.
-9. Plain resist [rough]: 50–250 pinholes/mm², 8–11/mm² > 20 µm; spikes on mx17 8 ~44 µm tall (focus-Z difference).
-10. Paper/doc discrepancies spotted (still valid regardless of the dispute): `03_design.tex` "100 µm wide on 488 µm
-    pitch" (Stephan tbc), "delivered in November 2025" (bare boards photographed 4 Sep 2025), Fig. 3 draws 550/800.
-
-**Where the June result could have gone wrong (check these first):**
-- Calibration-free test not really done: measure strip pitch and pad pitch **in the same photo** (pads/vias visible
-  through the polyimide in #59, #64 and the May "piste 675 288"/Jan "strip in silver"). The ratio needs no pixel size.
-  The "via-in-gap" check was done by eye on ~3 periods; misidentified dark features (pads vs vias vs texture) would fake it.
-- Pixel-size tag may be wrong for the June photos (e.g. tag left at the previous objective). If the true px were
-  ~0.876 × the tag, June = 685 µm, same screen as Jan–May. #64 (1.97 tag) also gave 787, which argues against, unless
-  both are wrong. Compare stage-X/Y moves between overlapping photos to test the scale.
-- Calibration assumed the features measured in the Sep/Jan/May photos are on a 780 µm pitch. If those are not the
-  readout pads (or the pad pitch there is different), the whole scale shifts. Dylan's eye says pads > strips.
-- Feet marked by eye in `measure.py` CASES: a wrong pairing (strip vs gap swapped, or one strip skipped) changes
-  the width, and a skipped period changes the pitch. Look at `analysis/measure/strip_59_*.png`, `strip_64_*`, `strip_74_*`.
-- Rotation: `best_angle` picks the angle maximising gradient variance; a 90° ambiguity was handled by transposing
-  when |angle| > 45. A wrong transpose would measure along the wrong axis.
+**Other findings** (FINDINGS.md §4–6, unchanged): pillars 0.69–1.05 mm (mask 0.6), mesh 63.5 µm (June 1.5–3 % longer one
+way), HV contact May vs June, pinholes and spikes on the plain layers.
 
 **Next steps:**
-1. Open the June photos (`prod 10 juin/pcb1/*.tif`, `sous mesh/reste pcb.tif`) next to the pad photos and redo the
-   strip/pad ratio in-image (both periods by FFT or hand-marked, same photo).
-2. Re-derive pitch and width; then fix FINDINGS.md, `spec.py`, dossier, template drawing; rebuild the deck
-   (`analysis/make_deck.py`) and the spec page (`docs/detector_spec/build_page.py --publish`); remove DISPUTED banners.
-3. Only then propose the Paper I changes (via `papers/overleaf.sh status/pull`; Stephan shares it) and the MX17_Geant
-   as-built update (desktop only).
+1. Stephan: is 488 µm the strip *width*, on 780 µm? Do A–E all carry the June print? (`stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md` Q9)
+2. Then Paper I (`100 µm on 488 µm` in v2–v5 and the technical report; Fig. 3 draws 550/800), via `papers/overleaf.sh status/pull`
+   first, since Stephan shares it. Also "delivered in November 2025" (bare boards photographed 4 Sep 2025). NOT touched so far.
+3. MX17_Geant as-built strip geometry (desktop).
 
-**Gotchas / decisions:**
-- DFT `refine` is unreliable with ~3 periods in the field (±15 µm scatter): edges were marked by eye then snapped to the
-  max gradient (±20 µm, 3 µm smoothing). Pitch = common-slope fit of left/right feet.
-- Width is at the foot (flanks included), not the flat top.
-- Personal documents on the USB stick were deliberately not filed.
-
-**Key files & commands** (run from `docs/detector_spec/microscope_2026-12-15/analysis/`, venv `../../../../.venv/bin/python -I`):
-- `measure.py` → `measure.csv`, `measure/*.png`; `circles.py` → `circles.csv`; `mesh.py` → `mesh.csv`;
-  `make_figures.py` → `figures/`; `diag.py <idx>:<angle>` → `diag/`; `make_deck.py` → `mx17-microscope-photos.html`
-  (publish: `python3 ~/PycharmProjects/dylan-cern-site/scripts/add-note.py <html> --slug mx17-microscope-photos --force --deploy`).
-- Data root: `$X17_CONSTRUCTION` (default `/media/dylan/data/x17/mx17_construction`).
+**Files:** photos and outputs `/media/dylan/data/x17/mx17_construction/microscope_2026-12-15/` (laptop) and EOS
+`/eos/experiment/ntof/data/x17/mx17_construction/microscope_2026-12-15/`. Run the scripts from `analysis/` with
+`../../../../.venv/bin/python`: `strip_trace.py`, `circles.py`, `mesh.py`, `make_figures.py`, `make_deck.py`; spec page
+`docs/detector_spec/build_page.py --publish`.
 
 ## SiPM-wall ageing and the status page (ntof_sipm_aging/) — updated 2026-12-10 (dylan-MS-7C84)
 

@@ -1,6 +1,6 @@
 """Slide note: what the Saclay microscope photos tell us about the MX17 boards.
 
-Reads measure.csv, circles.csv, mesh.csv and figures/ written by measure.py, circles.py, mesh.py and make_figures.py.
+Reads strip_trace.csv (strips), measure.csv (bare pads), circles.csv, mesh.csv and figures/.
 Writes analysis/mx17-microscope-photos.html. Publish with
   python3 ~/PycharmProjects/dylan-cern-site/scripts/add-note.py <html> --slug mx17-microscope-photos --force --deploy
 """
@@ -46,12 +46,23 @@ def jpeg(path, w=1800):
 M = rd('measure.csv')
 C = {r['name']: r for r in rd('circles.csv')}
 MESH = rd('mesh.csv')
-strips = [r for r in M if r['kind'] == 'strip']
 pads = [r for r in M if r['kind'] == 'pad']
-for r in strips + pads:
+for r in pads:
     r['P'] = ycorr(r['pitch_um'], r['angle'])
-    r['W'] = ycorr(r['pair_width_um'], r['angle'])
+S = rd('strip_trace.csv')
+for r in S:
+    r['P'], r['W'] = float(r['pitch_cal_um']), float(r['width_cal_um'])
     r['d'] = dt.datetime.strptime(r['taken'], '%Y-%m-%d %H:%M')
+strips = [r for r in S if r['surface'] == 'polyimide']
+bus = [r for r in S if r['surface'] != 'polyimide' and r['d'].month == 6]
+
+
+def wmean(rows):
+    v = np.array([[float(r['ratio']), float(r['ratio_err'])] for r in rows if r['ratio']])
+    w = v[:, 1] ** -2
+    return (v[:, 0] * w).sum() / w.sum(), w.sum() ** -.5
+
+
 jun = [r for r in strips if r['d'].month == 6]
 early = [r for r in strips if r['d'].month < 6]
 jan = [r for r in strips if r['d'].month == 1]
@@ -59,7 +70,8 @@ aprmay = [r for r in strips if r['d'].month in (4, 5)]
 rng = lambda v, f='{:.0f}': f'{f.format(min(v))}–{f.format(max(v))}'
 junP, junW = rng([r['P'] for r in jun]), rng([r['W'] for r in jun])
 junG = rng([r['P'] - r['W'] for r in jun])
-eP = np.mean([r['P'] for r in early]); eS = np.std([r['P'] for r in early])
+rJ, eJ = wmean(jun); rE, eE = wmean(early)
+jPm, jWm = np.mean([r['P'] for r in jun]), np.mean([r['W'] for r in jun])
 janW, amW = np.mean([r['W'] for r in jan]), np.mean([r['W'] for r in aprmay])
 padx = [r['P'] for r in pads if abs(float(r['angle'])) < 45]
 pady_raw = [float(r['pitch_um']) for r in pads if abs(float(r['angle'])) >= 45]
@@ -69,18 +81,21 @@ D = sd.Deck('MX17 boards under the microscope',
 
 # ---------------------------------------------------------------- 1 cover
 D.slide('cover', sd.kicker('MX17 construction · Saclay microscope photos · 2026-12-15')
-        + sd.p('⚠ DISPUTED: by eye the strip pitch is smaller than the pad pitch, so the June 780 µm result below is very probably wrong. Being redone.', 30, sd.DRED, 600)
-        + sd.title(f'Production Resistive Strips: ~{np.mean([r["W"] for r in jun]):.0f} µm on 780 µm',
-                   'Not 550 on 800 (our table), not 100 on 488 (Stephan, tbc)')
-        + sd.row(sd.bignum('75', 'microscope photos', sd.DBLUE, 'Sep 2025 → Jun 2026, 9 sessions'),
-                 sd.bignum('3', 'June photos, two boards', sd.DGREEN, f'pitch {junP} µm, width {junW} µm'),
-                 sd.bignum('3', 'strip prints seen', sd.DRED, 'Jan, Apr–May, Jun'), gap=96),
+        + sd.title(f'June Strips: {jWm:.0f} µm on {jPm:.0f} µm, the Pad Pitch',
+                   'Jan–May strips: 680 µm pitch, smaller than the pads')
+        + sd.row(sd.bignum(f'{rE:.2f}', 'strip pitch / pad pitch, Jan–May', sd.DBLUE, f'± {eE:.3f}, same-photo ratio'),
+                 sd.bignum(f'{rJ:.2f}', 'strip pitch / pad pitch, June', sd.DGREEN, f'± {eJ:.3f}, 3 photos, two boards'),
+                 sd.bignum('75', 'microscope photos', sd.DRED, 'Sep 2025 → Jun 2026, 9 sessions'), gap=96),
         notes=f"""<p>On 2026-12-15 Stephan gave us 75 photos from the Saclay measuring microscope. They show the MX17
 readout boards, the resistive layer and the bulk from September 2025 to June 2026. Each file stores the microscope's
 pixel size and stage position, so we can measure lengths directly on the photos.</p>
-<p>The production resistive strips, photographed on two boards in June 2026, are {junW} µm wide at the foot on a
-{junP} µm pitch. The pitch is the 780 µm pad pitch. Our old table (550 µm on 800 µm) is wrong in both numbers.
-Stephan's note (100 µm on 488 µm, "tbc") is wrong too, but 488 µm agrees with the measured width.</p>
+<p>There are two strip prints. The strips of January to May 2026 have a pitch of 680 ± 3 µm, which is clearly smaller
+than the 780 µm pad pitch. The strips of June 2026, photographed on two boards, are {jWm:.0f} ± 5 µm wide at the foot on a
+780 ± 3 µm pitch, which is the pad pitch. Our old table (550 µm on 800 µm) and Stephan's note (100 µm on 488 µm, "tbc")
+match neither print, but 488 µm agrees with the June width.</p>
+<p>A first version of this note measured the June strips on brightness profiles. Dylan objected that this could pick up the
+pads instead of the strips. The strips were therefore measured again with traced contours, and the pads separately in
+the same photos. The next slides show this second measurement, which replaces the first one.</p>
 <p>Full write-up: <code>{REPO}/FINDINGS.md</code>. Scripts: <code>{REPO}/analysis/</code>. Photos and outputs: EOS
 <code>/eos/experiment/ntof/data/x17/mx17_construction/microscope_2026-12-15/</code>.</p>""", dark=True, short='Cover')
 
@@ -131,28 +146,24 @@ which chamber. The five chambers were bulked between 12 and 24 June 2026.</p>
         foot='Hover a dot or a label for what was photographed', short='Timeline')
 
 # ---------------------------------------------------------------- 3 how we measure
-prof_png = OUT / 'measure' / 'strip_64_+1.png'
-D.slide('method', sd.title('Strip Feet → Pitch and Width', 'One production photo (10 Jun, 1.97 µm/px): rotated, averaged along the strips')
-        + sd.row(sd.img(jpeg(prof_png, 1400), w=1000, h=640,
-                        tip='Top: photo rotated so the strips are vertical. Bottom: mean profile across the strips. Red lines: the strip feet.'),
-                 sd.col(sd.callout('Foot = paste meets flat polyimide → sharpest edge', sd.BLUE),
-                        sd.callout('Width at the foot, flanks included', sd.BLUE),
-                        sd.callout('Pitch = straight-line fit of the feet', sd.BLUE),
-                        sd.callout(f'Scale checked on the 780 µm pads: x to 0.1 %', sd.GREEN), gap=28, w=600), gap=56),
-        notes=f"""<p>We rotate each photo so that the strips are vertical. The angle is the one that makes the profile
-across the strips sharpest. We then average the photo along the strips. The foot of a strip is the place where the
-paste meets the flat polyimide, and it is the sharpest edge of the profile. Each foot was marked by eye on the profile
-and then moved to the largest gradient within ±20 µm (<code>analysis/measure.py</code>; check plots in
-<code>analysis/measure/</code>).</p>
-<p>The width is therefore the width at the foot, including the sloped flanks. The flat top of a strip is narrower. The
-pitch is a straight-line fit of the foot positions against the strip number, with the left and right feet sharing one
-slope.</p>
-<p>The microscope stores a pixel size of 3.95, 1.97 or 0.66 µm, one for each objective. On the 780 µm readout pads
-the 3.95 µm/px objective gives {', '.join(f'{v:.1f}' for v in padx)} µm along the image x axis and
-{', '.join(f'{v:.1f}' for v in pady_raw)} µm along y. The mesh of the November test bulk shows the same difference. So
-the x scale is right to 0.1 %, and a pixel is 0.6 % longer in y than in x. All lengths along y are divided by 1.006.
-The 1.97 and 0.66 µm/px objectives are not checked independently.</p>""",
-        foot=f'Photo: prod 10 juin/pcb1/piste avant poncage 2.tif · {REPO}/analysis/measure.py', short='Method')
+D.slide('method', sd.title('Strips vs Pads in the Same Photo', 'Blue, red: traced strip feet. Gold: pads, located separately')
+        + sd.img(jpeg(FIG / 'fig_strips_vs_pads.png', 2000), w=1170, h=698,
+                 tip='May: pad borders visible. June: pad vias visible as discs in the gaps. Texture in the gaps smoothed in (b) and (c).'),
+        notes=f"""<p>We trace the foot of every strip row by row. The foot is the place where the paste meets the surface below.
+Nothing is averaged along the strips, and the overlay shows that the contours follow the wavy edges of the paste. All
+the contours of a photo are fitted with parallel, equally spaced lines, which gives the pitch and the width at the foot.</p>
+<p>The pads are located separately in the same photo. In May (a) the borders of the pads are visible. In June (b, c) the via
+in the centre of each pad is visible as a dark disc. The ratio of the two pitches does not depend on the pixel size of the
+microscope. It is {rE:.3f} ± {eE:.3f} for January and May and {rJ:.3f} ± {eJ:.3f} for June.</p>
+<p>Panel (e) shows where the pad centre lies under each gap. In January and May it moves by 100 µm from one gap to the
+next, as it must for 680 µm strips on 780 µm pads. In June it does not move.</p>
+<p>Panel (d) shows June strips that run over the bare copper HV bus. There are no pads in this place, and the pitch is
+{rng([r['P'] for r in bus])} µm. Therefore the June pitch does not come from the pads.</p>
+<p>The scale was checked three ways. The bare pads give the 780 µm along x to 0.1 % with the 3.95 µm/px objective
+(a pixel is 0.6 % longer along y, and the 1.97 µm/px objective reads 1.2 % long; both are corrected). The mesh imprint in the
+June pillar photo reads 62.5 and 65.4 µm, against 63.5 µm. The stage positions of the two copper-bus photos, 15 pitches
+apart, give 779.1 µm per pitch.</p>""",
+        foot=f'{REPO}/analysis/strip_trace.py · table strip_trace.csv · overlays of every photo in trace/', short='Strips vs pads')
 
 # ---------------------------------------------------------------- 4 pitch and width vs time
 x0 = dt.datetime(2026, 1, 1)
@@ -173,28 +184,26 @@ P2.hline(550, sd.RED, label='old table 550', anchor='start')
 P2.hline(488, sd.PURPLE, label="Stephan's 488", anchor='start', where='below')
 P2.hline(100, sd.PURPLE, label="Stephan's 100", anchor='start')
 for r in strips:
-    tipP = f"{r['file']}\\n{r['taken']}, {r['px_um']} µm/px\\npitch {r['P']:.1f} ± {r['pitch_err_um']} µm over {r['n_periods']} strips"
+    tipP = f"{r['file']}\\n{r['taken']}, {float(r['tag_px_um']):.2f} µm/px\\npitch {r['P']:.1f} ± {r['pitch_err']} µm from {r['n_feet']} strip feet"
     tipW = f"{r['file']}\\n{r['taken']}\\nwidth {r['W']:.0f} µm, gap {r['P'] - r['W']:.0f} µm"
     P1.points([day(r['d'])], [r['P']], colr(r), tips=[tipP.replace('\\n', '\n')])
     P2.points([day(r['d'])], [r['W']], colr(r), tips=[tipW.replace('\\n', '\n')])
-P1.text(8, 815, f'Jan–May {eP:.0f} ± {eS:.0f}  →  Jun {junP}', 24, sd.INK, weight=600)
-P2.text(8, 430, 'wider each print', 24, sd.INK, weight=600)
-D.slide('pitch', sd.title('Pitch Changed in June: 685 → 780 µm', 'Every photo with ≥ 2 straight strips; y lengths corrected for the pixel aspect')
+P1.text(8, 815, 'Jan–May 680 ± 3  →  Jun 780 ± 3', 24, sd.INK, weight=600)
+P2.text(8, 370, 'wider each print', 24, sd.INK, weight=600)
+D.slide('pitch', sd.title('Pitch Changed in June: 680 → 780 µm', 'Strips on the polyimide, calibrated lengths')
         + sd.row(P1.svg('pitch'), P2.svg('width'), gap=44)
         + sd.legend([(f'Jan (~{janW:.0f} µm wide)', sd.BLUE, 'dot'), (f'Apr–May (~{amW:.0f} µm)', sd.ORANGE, 'dot'),
                      (f'Jun production ({junW} µm)', sd.GREEN, 'dot')]),
-        notes=f"""<p>Two strip patterns appear. From January to early May the pitch is {eP:.0f} ± {eS:.0f} µm, which is
-not the pad pitch. In June it is {junP} µm, which is the 780 µm pad pitch within the calibration and fit errors.</p>
+        notes=f"""<p>From January to early May the pitch is 680 ± 3 µm. This is smaller than the pad pitch, and it can be seen by eye
+in the photos that show the pads. In June it is 780 ± 3 µm, which is the pad pitch.</p>
 <p>The width changed at each print. The January strips are about {janW:.0f} µm wide and break up into drops in many
 places. The April and May strips are about {amW:.0f} µm wide. The June strips are {junW} µm wide, with gaps of {junG} µm.
 They cover about 62 % of the area.</p>
-<p>A second check needs no calibration. In the two June photos that show the vias of the pads, each gap between strips
-sits over a column of vias, 6–38 µm from the middle of the gap, with no drift from gap to gap. Therefore the June strips
-have the pad pitch to about 2 %, and at the places photographed each strip lies over the boundary between two pad
-columns. In the January and May photos that show pads, the strips drift across the pads, as a 685 µm pitch should.</p>
+<p>Stephan's file name "piste 675 288" is very probably his own reading of the May strips, 675 µm pitch and 288 µm width.
+It agrees with ours (680 and 294 µm) to 2 %.</p>
 <p>A 488 µm strip on a 780 µm pitch leaves a 292 µm gap, which agrees with the measured gap. We therefore propose to
-Stephan that his "488 µm" is the width of the production strips, on a 780 µm pitch.</p>""",
-        foot=f'{len(strips)} photos · hover a point for the file and fit · {REPO}/analysis/measure.csv', short='Pitch & width')
+Stephan that his "488 µm" is the width of the June strips, on a 780 µm pitch.</p>""",
+        foot='Hover a point for the file and fit · strip_trace.csv', short='Pitch & width')
 
 # ---------------------------------------------------------------- 5 evolution photos
 D.slide('evolution', sd.title('Three Prints, Same Scale', 'Same 3.95 µm/px objective, same 2.5 × 1.9 mm field')
@@ -207,11 +216,11 @@ wide domed strips. The pads below show as darker rectangles in the gaps.</p>
         foot='Candidate figure for the technical note: fig_strip_evolution', short='Three prints')
 
 # ---------------------------------------------------------------- 6 production
-D.slide('production', sd.title(f'Production Strip: {np.mean([r["W"] for r in jun]):.0f} µm Strip, {np.mean([r["P"] - r["W"] for r in jun]):.0f} µm Gap',
+D.slide('production', sd.title(f'June Strip: {jWm:.0f} µm Strip, {jPm - jWm:.0f} µm Gap',
                                'Left: 10 Jun, pcb1, 1.97 µm/px. Right: 18 Jun, a pillar left on the strips after removing the mesh')
         + sd.img(jpeg(FIG / 'fig_production_strips.png'), w=1664, h=640),
-        notes="""<p>Panel (a) is the clearest photo of the production strips. The orange lines are the strip feet found by
-the measurement. The dark disc in each gap is a via of the pad below, seen through the polyimide. The gaps sit over the
+        notes="""<p>Panel (a) is the clearest photo of the production strips. The orange lines are the traced strip
+feet. The dark disc in each gap is a via of the pad below, seen through the polyimide. The gaps sit over the
 via columns.</p>
 <p>Panel (b) shows a bulk pillar that stayed on the board when the mesh was removed, with the imprint of the mesh in it.
 The pillar covers parts of three strips. Its footprint is about 1.0 mm across, larger than the 0.6 mm of the bulk mask.</p>
@@ -278,7 +287,7 @@ D.slide('defects', sd.title('Development Boards: Drops, Breaks, Sparks', 'Januar
         + sd.img(jpeg(FIG / 'fig_defects.png'), w=1664, h=740),
         notes="""<p>(a) A narrow January strip breaking into drops. (b) Necks and partial breaks. (c) A spark that burned
 across three strips on pcb 3 ("lightning strike kills strips"). (d) A large resistive spot joining two strips. (e)
-Strips ending in silver paste, the repair at the HV contact. Here the pads are visible, and the 685 µm strip pitch
+Strips ending in silver paste, the repair at the HV contact. Here the pads are visible, and the 680 µm strip pitch
 visibly drifts across the 780 µm pads. (f) Possible spark marks on a board with a plain resistive layer.</p>
 <p>Two more findings from the plain resistive layers of October 2025 and January 2026. First, the layer has 50–250
 pinholes per mm², mostly below 15 µm, and 8–11 per mm² larger than 20 µm (<code>analysis/pores.py</code>). Second, two
@@ -323,7 +332,7 @@ D.slide('close', sd.kicker('Limits and questions') + sd.title('What the Photos C
                         sd.p('• pillar spacing, mesh wire and opening', 26, sd.DINK), gap=14, w=760),
                  sd.col(sd.p('For Stephan', 30, sd.DINK, 600),
                         sd.p('• Strips 488 µm on 780 µm? A–E all this print?', 26, sd.DINK),
-                        sd.p('• Jan–May 685 µm screen = TomoMu?', 26, sd.DINK),
+                        sd.p('• Jan–May 680 µm screen = TomoMu?', 26, sd.DINK),
                         sd.p("• 'top 940', 'bot 670': which edge?", 26, sd.DINK),
                         sd.p('• Boards on 4 Sep 2025: prototypes or the eight?', 26, sd.DINK), gap=14, w=760), gap=80),
         notes=f"""<p>The Z position of the focus is not reproducible between objectives (offsets of 0 to 51 µm on the same
@@ -337,7 +346,7 @@ boards were delivered in November 2025. These are proposed to Dylan and Stephan,
 
 out = D.write(OUT / 'mx17-microscope-photos.html', note_meta=dict(
     title='MX17 boards under the microscope',
-    summary=f'DISPUTED (strip pitch being redone). 75 Saclay microscope photos, Sep 2025 – Jun 2026: production resistive strips {junW} µm on {junP} µm (the pad pitch), '
-            'an earlier 685 µm screen, pillars larger than the mask, the mesh, and the strip-to-HV-bus contact.',
+    summary=f'75 Saclay microscope photos, Sep 2025 – Jun 2026: June resistive strips {jWm:.0f} µm on 780 µm (the pad pitch, checked against the pads in the same photos), '
+            'an earlier print on 680 µm, pillars larger than the mask, the mesh, and the strip-to-HV-bus contact.',
     tags='x17, mx17, detector, construction', date='2026-12-15'))
 print(out, f'{out.stat().st_size / 1e6:.1f} MB')
