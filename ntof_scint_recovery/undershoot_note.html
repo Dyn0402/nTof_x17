@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the SiPM walls undershoot after the gamma flash</title>
+<meta name="description" content="The 10-19 mV undershoot of the n_TOF SiPM walls after the flash, against the baseline loop of the summing board, its likely source. The depth follows the signal area on all 32 channels.">
+<style>
+:root{--pg:#f9f9f9;--sf:#fff;--ink:#191919;--mut:#666;--grid:#e7e7e7;--ax:#c2c2c2;--c1:#257de0;--c2:#f47230;--c3:#00b894}
+@media(prefers-color-scheme:dark){:root{--pg:#0b0b0b;--sf:#191919;--ink:#efefef;--mut:#9c9c9c;--grid:#303030;--ax:#474747;--c1:#338ced;--c2:#e76624;--c3:#00a888}}
+*{box-sizing:border-box}body{margin:0;background:var(--pg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 18px 60px}h1{font-size:1.75rem;line-height:1.25;margin:0 0 4px}h2{font-size:1.2rem;margin:34px 0 6px}
+.sub,figcaption,.lg{color:var(--mut);font-size:.9rem}.sub{margin:0 0 22px}
+figure{margin:18px 0;background:var(--sf);border:1px solid var(--grid);border-radius:10px;padding:14px}figcaption{margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mut);font:13px system-ui,sans-serif}svg .h{fill:var(--ink);font-weight:600;font-size:15px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px}.lg i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}.lg i.d{width:10px;height:10px;border-radius:50%}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--pg);padding:5px 9px;border-radius:6px;font-size:13px;line-height:1.4;display:none;z-index:9;white-space:pre}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}td,th{padding:4px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+code{font-size:.86em;overflow-wrap:anywhere}li{margin:5px 0}summary{cursor:pointer;color:var(--mut)}
+</style></head><body><main>
+<h1>Why the SiPM walls undershoot after the gamma flash</h1>
+<p class="sub">X17 at n_TOF, July 2026 data. 15 December 2026, Dylan Neff.</p>
+
+<p>After the gamma flash, the baseline of the SiPM walls goes below zero by 10–19 mV and needs about 1 ms to come back. We saw this in October, but we did not know the cause. Ciro Boiano has now sent us the schematic of the boards that sum the SiPMs, and it contains a circuit that makes such an undershoot.</p>
+<ul>
+<li><b>The summing board is the likely source.</b> A slow loop on the board holds the average output at zero. A large positive signal must therefore be followed by a negative one.</li>
+<li><b>The data behave like this loop.</b> On all 32 wall channels, the depth is proportional to the area of the signal before it: 4.7 mV per 1000 mV·µs, within 8 %.</li>
+<li><b>The size is not fully explained.</b> With the component values of the schematic, the circuit gives the right time but only about half of the depth.</li>
+<li><b>The effect on our recorded triggers is small.</b> DREAM starts to record about 1 ms after the flash, when the undershoot is almost gone.</li>
+</ul>
+
+<h2>1. What the circuit does</h2>
+<p>Each output of the board is the sum of 4 bar ends. A fast amplifier makes the sum. A second, slow circuit compares the output of this amplifier with its resting level, and it pushes the output back when the two differ. This removes the SiPM dark current and the temperature drift, which is what we want.</p>
+<p>The slow circuit needs about 0.3 ms to react, so it does not follow a normal pulse of less than 0.1 µs. However, the signal after the flash stays high for about 20 µs. During this time the loop builds up a correction. When the signal ends, the correction is still there, and the output goes negative until the loop has removed it.</p>
+
+<h2>2. The measured undershoot and the circuit</h2>
+<figure><div class="lg"><span><i style="background:var(--c1)"></i>measured baseline</span><span><i style="background:var(--c2)"></i>circuit, no fitted parameter</span></div>
+<div class="two"><svg id="par"></svg><svg id="ded"></svg></div>
+<figcaption>Figure 1. Baseline of the wall channels against the time since the flash (median of 32 channels). Left: 3,004 parasitic bunches. Right: 4,073 dedicated bunches. For the circuit, we put the first 30 µs of the measured signal into a model of the loop. The curve after that is the prediction.</figcaption></figure>
+<p>Figure 1 shows that the circuit predicts an undershoot with the correct sign, at the correct time, which disappears after about 1 ms as in the data. The measured undershoot is deeper: 16 mV instead of 8 mV at 0.1 ms for dedicated bunches. The two curves come closer together later.</p>
+
+<h2>3. The depth follows the area</h2>
+<p>A loop of this type has a simple signature. The depth of the undershoot depends only on the area of the signal before it, and not on what made the signal. We can test this without knowing the component values.</p>
+<figure><div class="lg"><span><i class="d" style="background:var(--c1)"></i>parasitic</span><span><i class="d" style="background:var(--c2)"></i>dedicated</span><span><i class="d" style="background:var(--c3)"></i>dedicated, flash gate off</span></div>
+<svg id="sc"></svg>
+<figcaption>Figure 2. Undershoot depth (average over 60–150 µs) against the area of the signal in the first 26 µs. Each point is one of the 32 wall channels. The line is 4.7 mV per 1000 mV·µs. The gate-off points come from runs 224464 and 224466 (165 bunches).</figcaption></figure>
+<p>Figure 2 shows that all the points lie on one line. This includes the runs where the flash gate was off, so that the walls saw the full flash. This means that the gate does not cause the undershoot. It also means that the 32 channels have the same loop, as expected for identical boards. This test alone does not tell us where the loop is. A second AC coupling further down the chain would follow the same line.</p>
+
+<h2>4. What it means for us</h2>
+<ul>
+<li><b>Trigger.</b> The part made on the board is already present where the signal is split between the trigger and the n_TOF digitizer. The trigger therefore sees it too. However, DREAM records its first trigger about 1.0 ms after the flash. At that time the wall sum is at most about 1.6 mV low, which is at most 5 % of the 26–38 mV thresholds.</li>
+<li><b>n_TOF digitizer, before 1 ms.</b> Small wall pulses are lost, because a pulse must first climb out of the undershoot to pass the fixed threshold. Pulses of 4–15 mV are 3.9 times fewer at 10–100 µs than at 1–10 ms in dedicated bunches, relative to large pulses. A wall efficiency in this region needs a correction.</li>
+<li><b>Legnaro.</b> There is no gamma flash, so we do not expect this undershoot.</li>
+<li><b>A future run with a flash.</b> A slower loop would make the undershoot shallower, but it would also last longer, because the area stays the same. Another option is to stop the loop while the signal is high. This is a question for Ciro.</li>
+</ul>
+
+<h2>5. What we do not know</h2>
+<ul>
+<li><b>The missing factor of 2 in the depth.</b> A loop that is twice as fast gives the correct depth, but then the baseline comes back too early. A different component on the real boards is possible, or a second AC coupling between the board and the digitizer. The pulses that continue to arrive after the flash also feed the loop, and the model does not include them.</li>
+<li><b>The board itself.</b> We have no bench measurement. A 20 µs pulse from a generator into one input would measure the loop directly.</li>
+<li><b>The 20 µs tail of the flash signal.</b> The undershoot follows from it, but we have not explained the tail.</li>
+</ul>
+
+<details><summary>Values of Figure 1 (mV)</summary><div class="tw"><table><tr><th></th><!--TQ--></tr><!--ROWS--></table></div></details>
+<details><summary>Method and sources</summary>
+<p>Data: the raw wall waveforms of the production runs, 224450 and later (<code>nTof_x17/ntof_scint_recovery</code>). Up to 15 µs we use the mean waveform, and after that the median baseline between the pulses. The loop constants come from a SPICE model of one group of the board with the values of the schematic: 341 µs for the integrator, 60 µs for the filter after it and 2.2 ms for the output capacitor. The trigger and small-pulse numbers come from the October study (<code>ANALYSIS_PLAN.md</code>, rounds 2 and 3). The trigger number is calculated from the digitizer baseline. A direct measurement was tried and was not precise enough.</p>
+<p>The board is described in <code>MX17_Documentation/sipm_wall/summing_board/README.md</code>. This page is made by <code>nTof_x17/ntof_scint_recovery/make_undershoot_note.py</code>.</p></details>
+</main><div id="tip"></div>
+<script>
+const D=/*DATA*/;
+const NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function show(ev,s){tip.textContent=s;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.min(ev.clientX+14,innerWidth-r.width-6)+'px';tip.style.top=Math.max(4,ev.clientY-r.height-10)+'px'}
+const hide=()=>tip.style.display='none',neg=v=>String(v).replace('-','−');
+function axes(s,W,H,m,X,Y,xt,yt,xl,yl){yt.forEach(v=>{el(s,'line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===0?'var(--ax)':'var(--grid)'});el(s,'text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},neg(v))});
+xt.forEach(([v,t])=>{el(s,'line',{x1:X(v),x2:X(v),y1:H-m.b,y2:H-m.b+5,stroke:'var(--ax)'});el(s,'text',{x:X(v),y:H-m.b+20,'text-anchor':'middle'},t)});
+el(s,'text',{x:(m.l+W-m.r)/2,y:H-6,'text-anchor':'middle'},xl);el(s,'text',{x:12,y:(m.t+H-m.b)/2,'text-anchor':'middle',transform:`rotate(-90 12 ${(m.t+H-m.b)/2})`},yl)}
+function lines(id,title,d){const s=document.getElementById(id),W=400,H=300,m={l:54,r:12,t:30,b:44};s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('role','img');s.setAttribute('aria-label',title+' bunches: measured and predicted wall baseline');
+const lx=Math.log10,X=v=>m.l+(lx(v)-lx(20))/(lx(2900)-lx(20))*(W-m.l-m.r),Y=v=>m.t+(5-v)/25*(H-m.t-m.b);el(s,'text',{x:m.l,y:18,class:'h'},title);
+axes(s,W,H,m,X,Y,[[30,'30 µs'],[100,'100 µs'],[300,'300 µs'],[1000,'1 ms']],[5,0,-5,-10,-15,-20],'time since the flash','baseline (mV)');
+const inr=p=>p[0]>=20&&p[1]<=5;for(const[k,c]of[['meas','var(--c1)'],['circ','var(--c2)']])el(s,'polyline',{points:d[k].filter(inr).map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),fill:'none',stroke:c,'stroke-width':2.2,'stroke-linejoin':'round'});
+const v=el(s,'line',{y1:m.t,y2:H-m.b,stroke:'var(--mut)','stroke-dasharray':'3 3',visibility:'hidden'}),h=el(s,'rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'});
+h.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect(),px=(e.clientX-b.left)*W/b.width,t=10**(lx(20)+(px-m.l)/(W-m.l-m.r)*(lx(2900)-lx(20)));const n=a=>a.reduce((x,y)=>Math.abs(lx(y[0]/t))<Math.abs(lx(x[0]/t))?y:x);
+v.setAttribute('x1',px);v.setAttribute('x2',px);v.setAttribute('visibility','visible');show(e,`${t<1000?Math.round(t)+' µs':(t/1000).toFixed(1)+' ms'}\nmeasured ${neg(n(d.meas)[1].toFixed(1))} mV`+(t>=45?`\ncircuit ${neg(n(d.circ)[1].toFixed(1))} mV`:''))});
+h.addEventListener('pointerleave',()=>{hide();v.setAttribute('visibility','hidden')})}
+lines('par','Parasitic',D.par);lines('ded','Dedicated',D.ded);
+(function(){const s=document.getElementById('sc'),W=800,H=400,m={l:54,r:16,t:14,b:46};s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('role','img');s.setAttribute('aria-label','Undershoot depth against signal area for 32 channels in three conditions');
+const X=v=>m.l+v/5000*(W-m.l-m.r),Y=v=>H-m.b-v/25*(H-m.t-m.b);axes(s,W,H,m,X,Y,[0,1000,2000,3000,4000,5000].map(v=>[v,v.toLocaleString('en')]),[0,5,10,15,20,25],'area of the signal in the first 26 µs (mV·µs)','undershoot depth (mV)');
+el(s,'line',{x1:X(0),y1:Y(0),x2:X(5000),y2:Y(5*D.slope),stroke:'var(--mut)','stroke-width':1.5});
+for(const[k,c,n]of[['par','var(--c1)','parasitic'],['ded','var(--c2)','dedicated'],['dedoff','var(--c3)','dedicated, gate off']])D.chan[k].forEach(p=>{const g=el(s,'circle',{cx:X(p[0]),cy:Y(p[1]),r:5,fill:c,stroke:'var(--sf)','stroke-width':1.5}),q=el(s,'circle',{cx:X(p[0]),cy:Y(p[1]),r:11,fill:'transparent'});
+q.addEventListener('pointermove',e=>show(e,`${p[2]}, ${n}\narea ${p[0].toLocaleString('en')} mV·µs\ndepth ${p[1].toFixed(1)} mV`));q.addEventListener('pointerleave',hide)})})();
+</script></body></html>

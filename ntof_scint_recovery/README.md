@@ -36,9 +36,11 @@ They give different answers, and the report keeps them apart:
   median moves with the particle population.
 - **The walls undershoot** by 10–19 mV from ~30 µs to ~1 ms after the flash, after the diverted flash
   decays through the baseline. This was verified on individual traces. It is on the digitized signal.
-  **Update 2026-12-15: the trigger sees it too.** The baseline loop of the summing board makes an undershoot with this
-  shape and time (simulated: deepest at ~0.1 ms, gone by ~1 ms, size low by a factor 2–3), and the LEMO T that splits
-  trigger and digitizer sits after it. See `MX17_Documentation/sipm_wall/summing_board/README.md` §4–5.
+  **Update 2026-12-15: the likely source is the baseline loop of the summing board.** It gives the right sign and time,
+  and about half of the depth. On all 32 channels the depth is 4.7 mV per 1000 mV·µs of signal before it, gate on or off.
+  The loop sits before the LEMO T, so the trigger sees it too, but DREAM only starts at ~1.0 ms, where the bias is ≤ 5 %
+  (ANALYSIS_PLAN round 3). Note: <https://dylan-neff.web.cern.ch/notes/wall-undershoot.html>, made by `make_undershoot_note.py`; board:
+  `MX17_Documentation/sipm_wall/summing_board/README.md` §4–5.
 - The plastics' head block runs 140–210 µs, because the pulse rate keeps them outside the ZS band.
   That is rate, not a slow baseline.
 - `/media/dylan/data` was 100 % full (9.6 GB free) when this was written, so only the small npz
