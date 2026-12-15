@@ -1,0 +1,82 @@
+# Resistive strips: what to rewrite once Stephan confirms the dimensions
+
+Written 2026-12-15. **Nothing below is done, and nothing should be done before Stephan answers.** The plan (Dylan,
+2026-12-15) is to rewrite everything on 2026-12-16 if he agrees.
+
+## What Stephan has to confirm
+
+1. The resistive strips of the five chambers are **486 ± 5 µm wide on a 780 ± 3 µm pitch** (his "488 µm" is the width, and
+   the pitch is the pad pitch).
+2. All five chambers A–E carry this June print, and not the 680 µm print of January to May.
+3. The gaps lie over the pad centres by design, so the strips are aligned to the pads over the whole board.
+4. Which pattern the transparency of October was (next section).
+
+Evidence: `microscope_2026-12-15/FINDINGS.md` §3, and https://dylan-neff.web.cern.ch/notes/mx17-microscope-photos.html
+(slides 3 and 4). Eleven June photos show the strips, six give a pitch, and they come from two boards only.
+
+**If he gives other numbers,** do not apply this page. Compare his numbers with the photos first.
+
+## One measurement disagrees: the print film of October
+
+On 2026-10-22 Dylan photographed the strip pattern on a transparency with a phone and a steel ruler. The pitch was
+760.7 µm ± 1 % and the dark part was 528 µm wide (`MX17_Geant/scratchpad/2026-10-21/FOLLOWUP.md` §14). It was taken as
+the production pattern, and Stephan never confirmed it.
+
+The microscope photos of the June boards exclude 761 µm. The ratio of strip pitch to pad pitch is 0.997 ± 0.004, and
+761 µm would give 0.975. The pads would also move by 19 µm from one gap to the next, which the photos do not show.
+The film may be another version of the pattern, or the scale of the phone photos may be 2.5 % wrong. We do not know
+which.
+
+**This touches a closed study.** The chamber-A X-asymmetry study was closed on 2026-10-23 with the strips excluded as the
+cause, because 761 µm strips cannot stay aligned with 780 µm pads. The study itself says that only a print locked to the
+pads (780 µm) could produce an asymmetry over the whole board (FOLLOWUP §15 B). It also found that the beat expected for
+761 or 800 µm strips is absent from the data of chambers A and B. A 780 µm print has no beat, so this absence agrees with
+the new pitch. The exclusion of the strips therefore has to be looked at again. This does not show that the strips are
+the cause.
+
+## Rewrite list
+
+Numbers to use: width 486 µm, gap 294 µm, pitch 780 µm, coverage 0.623, about 528 strips over the 412 mm print, gaps over
+the pad centres.
+
+### Paper I (run `papers/overleaf.sh status paper1` and `paper1_v2`, then `pull`, first; Stephan edits it too)
+
+| file | now |
+|---|---|
+| `papers/paper1_v2/sections/03_design.tex:132-135` | 100 on 488 µm and the story of the TomoMu screen; `\askStephan` |
+| `papers/paper1_v2/sections/03_design.tex:160` | "Panels (b) and (c) still draw ... 550 on 800" |
+| `papers/paper1_v2/sections/A6_moved.tex:73,84` | the "800 µm strip/pad beat" |
+| `papers/paper1_v3`, `_v4` `sections/02_chambers.tex:123,145`; `_v5` `:107,129` | same table row and caption sentence |
+| `papers/paper1_techreport/sections/T2_design_production.tex:39-42,67`, `T6_parked.tex:74,85` | same as v2 |
+| `papers/paper1/sections/02_design.tex:50`, `08_tracking.tex:39` | the question to Stephan, the beat (v1, only if it is still used) |
+| `papers/paper1_v2/figs/make_chamber_stack.py:159` | `RS_WIDTH, RS_PITCH = 0.550, 0.800`; also set the phase against the pads |
+| `papers/paper1_v2/figs/make_readout_layout_cd.py` | `RS_PITCH = 0.800` |
+| `papers/paper1_v2/figs/make_readout_stack_3d.py`, `figs/render3d/` | Fig. 3(c), render copied from the 3D note |
+| `papers/paper1_v2/figs/make_material_stack.py:21,91` | coverage 100/488 → 486/780; regenerate the table, JSON and `material_table.tex` |
+| `papers/PAPER1_BOARD_MESH_TODO_2026-12-14.md` | the "Waits for an answer" item |
+
+The sentence that the design came from the TomoMu screen (100 on 488 µm) has to be checked with Stephan too. Also ask about
+"delivered in November 2025", since bare boards were photographed on 4 September 2025.
+
+### Other text
+
+- `papers/mpgd26_proceedings/main.tex:76`: "0.80 mm pitch".
+- `RECONSTRUCTION_BASIS.md:25`: "the 550 µm ..." in the footprint description.
+- `rerun/model_audit/followups/fc_sigma0_trade/stackup_induction.py:5`, `sps_beam_test_26/analysis/cloud_basics/make_basics_deck.py:103`
+  and `make_model_deck.py:344`: 550 on 800.
+- `mpgd26/` (`scenes_chamber.py`, `make_share.py`, `slides/`): the talk as given. Do not rewrite it, only correct it if reused.
+- `docs/detector_spec/` (`spec.py`, dossier, spec page) already carries the new numbers. Remove "to be confirmed".
+
+### Simulation (`~/CLionProjects/MX17_Geant`)
+
+- `shared/MX17ModuleGeometry.hh:102-103,259`: strip width, pitch and `pasteCoverage = 550/800`; the strip phase.
+- `response/common/constants.py:29-41` and `:164-168`: ESL values and the beat period (there is no beat at 780 µm).
+- `README.md:39,75,149`, `design/NEEDED_INPUTS.md` §6c, `design/RESPONSE_SIM_PLAN.md:664`.
+- Response kernels: rebuild for 486/780. The box is then a single pitch instead of 31.2 mm. Estimate the run time first.
+- `scratchpad/2026-10-21/FOLLOWUP.md` §14–15: revisit the exclusion of the strips in the X-asymmetry study.
+- Add the change to `docs/detector_spec/CHANGES_2026-12-14.md`, which says which simulation has which chamber.
+
+### Published notes that show the old strips
+
+`mx17-readout-stack-3d`, `mx17-detector-model-slides`, `mx17-basics-oct19`, `mx17-paper1-figures`, `det3-x-asymmetry` on
+dylan-neff.web.cern.ch/notes (found by a text search, each still to be opened). Fix the 3D note first, since Fig. 3(c) comes from it.

@@ -2,7 +2,7 @@
 
 ## MX17 microscope photos: strip pitch re-measured — updated 2026-12-15 (dylan-Yoga)
 
-**Resume:** strips settled (two prints); waiting for Stephan to confirm that chambers A–E carry the June print, then propose the Paper I change.
+**Resume:** ask Stephan (486 µm on 780 µm, all five chambers?); if he agrees, rewrite everything per `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
 
 **Result** (`docs/detector_spec/microscope_2026-12-15/FINDINGS.md` §3, `analysis/strip_trace.py`, figure `fig_strips_vs_pads`):
 - Jan–May 2026 boards: pitch 680 ± 3 µm, smaller than the pads (Dylan's observation; ratio 0.871 ± 0.003), width ~200 then ~295 µm.
@@ -18,11 +18,18 @@ way), HV contact May vs June, pinholes and spikes on the plain layers.
 **Published** (2026-12-15): https://dylan-neff.web.cern.ch/notes/mx17-microscope-photos.html (with `fig_strips_vs_pads` and
 `fig_june_compilation`) and https://dylan-neff.web.cern.ch/notes/mx17-detector-spec.html. `analysis/` outputs synced to EOS (md5 checked).
 
-**Next steps:**
-1. Stephan: is 488 µm the strip *width*, on 780 µm? Do A–E all carry the June print? (`stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md` Q9)
-2. Then Paper I (`100 µm on 488 µm` in v2–v5 and the technical report; Fig. 3 draws 550/800), via `papers/overleaf.sh status/pull`
-   first, since Stephan shares it. Also "delivered in November 2025" (bare boards photographed 4 Sep 2025). NOT touched so far.
-3. MX17_Geant as-built strip geometry (desktop).
+**Next steps (planned for 2026-12-16):**
+1. Get Stephan's answer: is 488 µm the strip *width*, on 780 µm? Do A–E all carry the June print? (`stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md` Q9)
+2. **If he agrees, rewrite everything** with the list in `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`: Paper I v2–v5 and
+   the technical report (Overleaf `status`/`pull` first), figures, material table, proceedings, MX17_Geant geometry and
+   kernels, published notes. Change nothing before he answers.
+3. Look again at the closed X-asymmetry study (MX17_Geant FOLLOWUP §14–15): it excluded the strips on the basis of a 761 µm
+   print film, and it says that only a 780 µm print locked to the pads could matter.
+
+**Gotchas:**
+- The October print film (761 µm ± 1 %, phone photo with a ruler) disagrees with the June boards. Unexplained.
+- The June evidence is six photos of two boards, five of them of pcb1.
+- The laptop network of 2026-12-15 blocked ssh for a while. A hanging deploy means a dead shared connection: `ssh -O exit lxplus`.
 
 **Files:** photos and outputs `/media/dylan/data/x17/mx17_construction/microscope_2026-12-15/` (laptop) and EOS
 `/eos/experiment/ntof/data/x17/mx17_construction/microscope_2026-12-15/`. Run the scripts from `analysis/` with

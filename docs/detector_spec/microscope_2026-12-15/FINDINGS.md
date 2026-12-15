@@ -137,6 +137,11 @@ strip lies over the border between two pad columns, at the three places on the t
 June, and the June print is on a production board of 10 June and on a bulked board of 18 June. Therefore they very
 probably carry the 780 µm print, but this needs Stephan's confirmation.
 
+**A measurement that disagrees.** On 2026-10-22 Dylan photographed the strip pattern on a print film with a ruler. The
+pitch was 761 µm ± 1 % (`MX17_Geant/scratchpad/2026-10-21/FOLLOWUP.md` §14). The June photos exclude this value, since it
+would give a ratio of 0.975. We do not know whether the film was another version of the pattern or whether the phone photos
+have a scale error of 2.5 %.
+
 **What this changes.**
 - The old values of 550 µm on 800 µm (`spec.py`, Table 1, Fig. 3 of Paper I v2) match neither print. The value in the
   paper, 100 µm on 488 µm (Stephan, "tbc"), matches neither print either. We propose the reading "488 µm wide strips on
@@ -144,6 +149,7 @@ probably carry the 780 µm print, but this needs Stephan's confirmation.
 - With the June print there is no beat between the resistive pitch and the readout pitch. With the January to May print
   the pattern repeats every 5.3 mm.
 - The number of strips over the 412 mm print is about 528.
+- The list of everything to rewrite once Stephan agrees is in `../RESISTIVE_STRIPS_REWRITE.md`.
 
 ## 4. The bulk: pillars and mesh
 
