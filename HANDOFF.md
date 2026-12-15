@@ -15,9 +15,8 @@
 **Other findings** (FINDINGS.md §4–6, unchanged): pillars 0.69–1.05 mm (mask 0.6), mesh 63.5 µm (June 1.5–3 % longer one
 way), HV contact May vs June, pinholes and spikes on the plain layers.
 
-**Not uploaded yet** (2026-12-15: the laptop's network blocked ssh). Both pages are built in `dylan-cern-site`; the live
-pages still say DISPUTED. When ssh works: `ssh -O exit lxplus; cd ~/PycharmProjects/dylan-cern-site && ./scripts/deploy-eos.sh`, then
-`rsync -rt /media/dylan/data/x17/mx17_construction/microscope_2026-12-15/analysis/ lxplus:/eos/experiment/ntof/data/x17/mx17_construction/microscope_2026-12-15/analysis/`.
+**Published** (2026-12-15): https://dylan-neff.web.cern.ch/notes/mx17-microscope-photos.html (with `fig_strips_vs_pads` and
+`fig_june_compilation`) and https://dylan-neff.web.cern.ch/notes/mx17-detector-spec.html. `analysis/` outputs synced to EOS (md5 checked).
 
 **Next steps:**
 1. Stephan: is 488 µm the strip *width*, on 780 µm? Do A–E all carry the June print? (`stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md` Q9)
