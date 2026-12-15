@@ -20,8 +20,8 @@ the photos on the laptop and on EOS, in `microscope_2026-12-15/analysis/`.
 - **A cut through a pillar shows the gap.** The pillar is 220–245 µm thick. The mesh is about 130–150 µm from one face
   and about 90 µm from the other. This agrees with two 75 µm layers of photoresist under the mesh and one above it.
 - **The mesh pitch agrees with 400 wires per inch.** It is 63.5 µm on the November 2025 test bulk. On the June bulk it
-  is 63.4–64.2 µm along one wire direction and 64.6–65.1 µm along the other. This means the June mesh appears to be
-  stretched by about 1.5–2 % in one direction.
+  is 63.2–64.2 µm along one wire direction and 64.6–65.4 µm along the other (`analysis/mesh.py`). This means the June mesh appears to be
+  stretched by about 1.5–3 % in one direction.
 - **The photos show how a strip loses its HV.** In May the paste on the copper HV bus stops short of the copper step
   in a rounded end, so each strip is connected only along the edge of the step. In June the paste runs over the step at
   full width. This is the failure mode named in the paper, a strip broken "at the step from the copper HV contact".
@@ -139,8 +139,8 @@ board. The cut is also seen at an angle, so these numbers are good to about ±20
 
 **Mesh pitch.** The mesh period comes from the Fourier transform of the photo. On the November 2025 test bulk it is
 63.6 µm in both directions, which is 400 wires per inch (63.5 µm). On the June bulk (four photos of 11 and 18 June) it
-is 63.4–64.2 µm along one wire direction and 64.6–65.1 µm along the other. This means the June mesh appears to be
-stretched by 1.5–2 % along one direction. At 12 N/cm each 19 µm wire carries about 270 MPa, which is close to the
+is 63.2–64.2 µm along one wire direction and 64.6–65.4 µm along the other (`analysis/mesh.py`). This means the June mesh appears to be
+stretched by 1.5–3 % along one direction. At 12 N/cm each 19 µm wire carries about 270 MPa, which is close to the
 yield stress of annealed 316 steel. Straightening of the weave or a small plastic stretch could therefore explain it.
 This is an interpretation that we have not checked. The wire diameter and the opening are not measurable at these
 resolutions (a wire is 5 px wide at 3.95 µm/px).
