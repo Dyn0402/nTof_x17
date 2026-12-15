@@ -1,5 +1,32 @@
 # Handoff
 
+## SiPM wall undershoot and the summing board — updated 2026-12-16 (dylan-MS-7C84)
+
+**Resume:** ask Ciro which component values are on the built boards; the schematic's loop gives only half of the measured depth.
+
+**Goal:** explain the 10–19 mV wall undershoot after the flash with the schematic Ciro sent on 15 Dec 2026.
+
+**Done:**
+- Board explained in `~/PycharmProjects/MX17_Documentation/sipm_wall/summing_board/README.md` (reference page for all repos).
+- Note live: <https://dylan-neff.web.cern.ch/notes/wall-undershoot.html>. Depth = 4.7 mV per 1000 mV·µs of signal before it on
+  all 32 channels (within 8 %), parasitic, dedicated and gate off. The nominal circuit gives 2.5, with the right timing.
+- Trigger: the board's undershoot reaches it, but DREAM starts at ~1.0 ms, so the bias is ≤ 5 % (ANALYSIS_PLAN round 3).
+
+**Next steps:**
+1. Ciro: component values on the built boards (R26/R28, R29, C7, R27), KiCad or Gerber files, SiPM model.
+2. If a board is available: a 20 µs generator pulse into one input measures the loop directly.
+
+**Gotchas / decisions:**
+- A loop twice as fast (171 µs instead of 341 µs) gives the depth but recovers too early. Also possible: a second AC coupling
+  between the board and the digitizer, or the pile-up after the flash, which the model leaves out.
+- Depth ∝ area shows a linear loop somewhere in the chain. It does not prove that it is on the board.
+- The ~20 µs tail of the flash signal, which drives the undershoot, is not explained.
+- Ciro's files are not in git (public repos): EOS `/eos/experiment/ntof/data/x17/sipm_wall_board/`, with the SPICE model.
+
+**Key files & commands:**
+- `.venv/bin/python -m ntof_scint_recovery.make_undershoot_note --out <html>` (template `undershoot_note.html`; needs the
+  per-run summaries in `/media/dylan/data/x17/scint_stack/recovery/summaries`, also on EOS `flash_tail_summary/`).
+
 ## MX17 microscope photos: strip pitch re-measured — updated 2026-12-15 (dylan-Yoga)
 
 **Resume:** ask Stephan (486 µm on 780 µm, all five chambers?); if he agrees, rewrite everything per `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
