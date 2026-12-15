@@ -37,6 +37,8 @@ be an offline per-tree constant. That hook now exists
 
 ## 1. What the wall waveform actually does  [measured]
 
+*(2026-12-15: the board that causes these features is explained in `MX17_Documentation/sipm_wall/summing_board/README.md` §3–4.)*
+
 Per bunch, on all 32 wall channels, in this order:
 
 | t (us) | what | signed amplitude | width |

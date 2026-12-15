@@ -82,8 +82,10 @@ UTC+2). Analysis: `12_plastic_hv_scan.py` (+`12b` figures in `figures/12_hv_scan
    nominals is 2.8x (CL highest, DR lowest) — supersedes the G~V^7 guess in 10.
 4. **No rate plateau up to 1600 V** (threshold sits inside the spectrum) and the
    late-tof (>0.1 ms) rates are unaffected by the flash gating; flash-window wall
-   occupancy drops only ~4-6% with gating ON (weaker effect than expected — check
-   what M6.C actually blanks).
+   occupancy drops only ~4-6% with gating ON (weaker effect than expected).
+   M6.C drives the ENABLE of the summing boards, which disconnects all 12 SiPM inputs of a board from the amplifiers; the
+   bias stays on, and the stored charge comes out when the gate opens (schematic, 2026-12-15:
+   `MX17_Documentation/sipm_wall/summing_board/README.md` §3).
 
 ## Key results (run 224489, 2026-07-17: HV scan 2, FIFO path, first LIQ)
 

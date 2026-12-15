@@ -65,6 +65,8 @@ plateau is wide: 500, 2000 and 5000 give identical results.
 
 ### 2. The SiPM walls time the divert gate, not the flash
 
+*(The circuit that does this, with its schematic explained, is in `MX17_Documentation/sipm_wall/summing_board/README.md`, added 2026-12-15.)*
+
 The wall signal is blanked by a ~1 µs protection gate around the flash, so the
 walls never see it directly. What the digitiser records is the gate-closing
 transient at 11.24 µs, then a clamped copy of the real flash leaking through
