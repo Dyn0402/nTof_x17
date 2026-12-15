@@ -31,6 +31,7 @@ disagree.
 | Thomas, emails 2025-10-30 and 2025-11-26 | test-beam planning, mesh-wrinkle tests, boards received | CERN mailbox |
 | Dylan's stream of consciousness | the history and the failure modes as he saw them | Claude Hub note "Paper I v2 Feedback", §3 |
 | Our measurements | active area, passivated bands, currents, bow, per-chamber defects | Paper I v2 §4.5, §10, App. B, E |
+| Saclay microscope photos (75 TIFs, Sep 2025 – Jun 2026, copied from Stephan 2026-12-15) and the Saclay CLAS12 X0 workbook | board, resist, bulk and mesh close-ups with stage position and pixel size; a layer-by-layer x/X0 template | `microscope_2026-12-15/README.md`; files on EOS `x17/mx17_construction/` |
 
 Not reachable from this session: Dylan's own Google Docs (the Drive connector is Alexandra's account) and Granola
 (no account). Email search on the hub is by subject only, so threads without a telling subject may be missing.
