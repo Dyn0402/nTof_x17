@@ -12,17 +12,21 @@ electronics channel. The M2 and M4 cards join two or four strips onto one channe
 \emph{multiplexing}. With M2 cards a chamber needs 512 channels instead of 1024, which is one DREAM front-end unit,
 and with M4 cards it needs 256. Multiplexing therefore divides the cost of the electronics and the volume of the data
 by two or four. Its price is an ambiguity, since a signal on a multiplexed channel can come from any of the strips
-joined to it. The ambiguity is resolved by the pattern of the joined strips when only one particle crosses the chamber,
-but it grows with the number of strips that fire in one event.
+joined to it. To keep this ambiguity small, the cards join strips that are far apart, never neighbours. We traced
+the copper of the cards in their Gerber files. An M2 card joins two strips 96 to 160 strips apart, that is 75 to
+125\,mm, and the spacing changes from one strip to the next. An M4 card joins four strips spread over the 256 strips of
+a card, at least 16 strips apart. A track fires a cluster of a few neighbouring strips. For both cards, every cluster of
+2, 3 or 4 neighbouring strips fires a set of channels that no other place on the card gives. A single track
+therefore decodes to one place. The ambiguity appears only when many strips fire in one event.
 
 The cards can be exchanged at any time, so the level of multiplexing can be chosen for each chamber and each run. We
 chose not to multiplex. At n\_TOF the gamma flash and the neutron-induced background can put many strips above
 threshold in one event, and a multiplexed hit could then no longer be assigned to a single strip. All the data of
 Paper~I were taken with M1 cards, which is 1024 channels per chamber. Multiplexing was used only once, on one chamber
 of the n\_TOF test of May 2026, which was read through M2 cards.
-\askStephan{Which strips does an M2 or M4 card join: neighbors, or strips far apart, so that a cluster of neighbors
-still decodes to one place? The text says only that the ambiguity grows with the number of strips that fire. Is there
-a drawing of the cards we can show?}
+\askDylan{Wiring from the Gerbers (\texttt{rerun/mux\_cards/README.md}, 2026-12-16). The M2 trace misses the partners of
+16 strips (odd strips 225--255), most likely a junction the tracer does not recognise. A drawing of the card pattern
+could be added as a figure.}
 \askDylan{Check: M1 cards on all five chambers on the bench and on chamber~E at the SPS?}
 
 \subsection{The DREAM front end}\label{app:dream}
