@@ -6,8 +6,10 @@ the report, bibtex each, then pdflatex twice each.
 
 ## Changes of 2026-12-16 (after the meeting with Stephan on 2026-12-15)
 
-- Authors (authblk): Neff; Aune, Mandjavidze, Dannely-Lamborion, Papaevangelou. Acknowledgements written (also in the
-  report). Open: Dylan's affiliation, Arnaud's surname, the spelling of Casalotti and Flöthner, the n_TOF thanks.
+- JINST template (`jinstpub.sty`, `JHEP.bst`; the newtx fonts are in `~/texmf` on the desktop, else the build falls back to
+  `jinstpub-local.sty`). Abstract and keywords are in the preamble. Clean build 53 pages in the JINST layout (45 before).
+- Authors: Neff (INFN LNL, where Dylan will be at submission); Aune, Mandjavidze, Dannely-Lamborion, Papaevangelou (CEA).
+  Acknowledgements: one file, `../paper1_techreport/sections/acknowledgements.tex`, input by both documents.
 - Section 2: the schedule made two choices (resistive strips, DREAM); why the y ends are passivated (~41 squares, ~100 MΩ
   between the HV contact and the mesh); the modular board and multiplexing (not used, because of the gamma flash); DREAM
   not built for a TPC; window and back foil 60 µm Mylar + 0.2 µm Al facing away; strips 486 on 780 µm, 10 µm, 2–4 MΩ/□.
@@ -15,7 +17,6 @@ the report, bibtex each, then pdflatex twice each.
   of the drift gas (0.11 %, 59 % cathode copper), x/X0 of the whole chamber (0.91 %), and the scattering angle against
   energy. The old Appendix A (stack figure, table, discussion) is Section 4 of the report. `sections/A0_material.tex` and
   `sections/material_table.tex` here are no longer input.
-- Clean build: 45 pages (report 38).
 
 The chain of versions, each a copy of the one before:
 
