@@ -38,7 +38,8 @@ DP_SPS = np.round(np.arange(0.0, 0.02001, 0.0025), 5)               # 9  (Magbol
 DP_BENCH = np.round(np.arange(0.010, 0.03401, 0.003), 5)            # 9  (Magboltz Ar/iso 95/5 ~0.022)
 DV = np.array([0.0, 1.0e-4, 2.0e-4, 3.0e-4, 4.5e-4, 6.5e-4])       # 6, rc_D_y (Y) / bounded D_x (X) [mm^2/ns]
 PKMAX_BENCH = 3200.0                                                 # bench lead-strip peak cap [ADC] (--pkmax)
-BOX_W = 0.486                                                        # resistive strip width [mm] (microscope, locked 2026-12-16; the arms in results/ used 0.55)
+BOX_W = float(os.environ.get('FC_BOX_W', 0.486))                    # resistive strip width [mm] (microscope, locked 2026-12-16; the arms in results/ used 0.55;
+                                                                     # env FC_BOX_W reruns the old box, 2026-12-16 rerun)
 REF_SPS = dict(sigma_p0_x=0.29, sigma_p0_y=0.32, Dp=0.008, rc_D_y=2.2e-4)
 _EV = None; _CAL = None; _KIND = None; _XASYM = 0.0
 
