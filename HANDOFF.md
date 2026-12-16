@@ -15,7 +15,8 @@ reconstruction off for now (12-16), so stage 3, the chamber distance, the 132 GB
 
 **Next steps:**
 1. Response kernels at 486/780 µm at a few strip offsets, to test the size of the asymmetry. Larger job, ask Dylan first.
-2. When Stephan confirms the June screen: apply the asymmetry text of the README to `T6_parked.tex`, and move it to the body if Dylan wants.
+2. Done 2026-12-16 (strips locked by Dylan): the asymmetry text of the README is in `T6_parked.tex` and v2 `A6_moved.tex`. Dylan reviews it, and moves it to the body if he wants.
+   Everything the 486/780 lock changed, and what it reopens: `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
 3. When n_TOF resumes: measured D per chamber in `ntof_processing/mm_flash/insulator.py` (`HOLD_D`), rerun `production_insulator.py` and `a3_fixed_tau.py`,
    correct the texts that say the drain "stays at 17 ms" (3.8 MΩ/□ gives 41 ms). Then the decisions of `REWORK_PLAN_2026-12-16.md` §5.
 
