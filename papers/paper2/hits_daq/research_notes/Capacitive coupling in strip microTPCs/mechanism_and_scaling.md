@@ -241,6 +241,8 @@ Along the strip, D = 1/(R□c′) ≈ 1.2 mm²/µs, which gives σ ≈ 1.5 mm at
 
 > **Corrected 2026-12-16: there is no beat.** Microscope photos of the June boards give resistive strips 486 µm wide on the 780 µm pad pitch, with the gaps over the pad centres (nTof_x17 `docs/detector_spec/microscope_2026-12-15/FINDINGS.md`, adopted for chambers A–E). Every strip is then at δ = 0.39 mm, the straddling case below, so its imaged charge splits about 1:1 between two columns everywhere on the board. The 0.80 mm numbers below are kept as they were computed.
 
+> **Computed 2026-12-16 (later the same day): the imaging route with the strips as built.** With the comb kernels of the 486/780 µm print (MX17_Geant `scratchpad/2026-12-16/strip780`, production insulator, 4 MΩ/□), charge on a strip images 0.178 + 0.178 on the two columns under it at once and 0.210 + 0.210 after 200 ns. Charge over a gap images 0.424 on its own column and 1.4 % of that on each neighbour. The second neighbour gets less than 0.1 %. On X this acts as a prompt footprint equivalent to a Gaussian of 0.26-0.34 mm (0.33-0.44 mm if charge over a gap goes to a strip), against the fitted σ₀ of 0.32 mm; strips centred on the pads would give 0.06 mm. The footprint has no fixed-coupling part (k₁ below 0.001), and at the strip edge the far neighbour gets at most 0.008 of the centre against 0.076 in the data. So the registration explains the near-side sharing and σ₀ on X, not the far-side floor or the −2 strip. The phase of the 0.78 mm centroid term turns across chamber A on X (not on Y), so the X charge is pinned to the strips and the registration changes over the board. Details: `papers/paper2/hits_daq/report_coupling/report.html` §4 (`coupling/imaging_kernel.py`, `coupling/imaging_phase.py`).
+
 The beat period is 0.78 × 0.80/0.02 = **31.2 mm** (≈ 40 strips). Let δ be the offset of a strip from its column centre, |δ| ≤ 0.39 mm. Overlap with the neighbouring pad column begins at |δ| = 0.165 mm. Using projected area with charge uniform across the strip:
 
 - 58 % of phases have overlap with the next column.
@@ -262,6 +264,7 @@ Time structure: same-time to within τ_w ≈ 26 ns, same polarity, net charge no
 | ESL over own column to next comb | ~1 % per side. **Production 2026-12-14: ~0.8 % per side** | Same-time, scaled copy | Medium |
 | ESL-to-ESL (Lösel type) | ≲ 0.3 %. **Production 2026-12-14: ≲ 0.2 %** | Same-time | Low; disagrees with Lösel by ~×100, unexplained |
 | ESL straddling two columns (beat) | 0 to ~100 %, mean ~22 %, 31.2 mm period | Same-time within ~26 ns | Hypothesis; projected-area only |
+| ESL straddling two columns, as built (2026-12-16) | ~1:1 on the two columns under the strip; far column ≤ 1.4 %; Gaussian-equivalent 0.26-0.34 mm on X | Same-time; spreads over the strip in ~60 ns at 4 MΩ/□ | Computed with the comb kernels; explains σ₀ on X, not the floor |
 | Weighting-field prompt on neighbour | ≈ 0 net | Bipolar, small | Consistent with repo |
 | Y-view RC spreading | Large, delayed | Delayed, slow | Established in repo |
 

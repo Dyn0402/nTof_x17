@@ -88,6 +88,8 @@ A Gaussian footprint falls with phase; data flatten to a floor (X ~0.06, Y ~0.10
 
 > **Corrected 2026-12-16: there is no beat.** Microscope photos of the June boards give resistive strips 486 µm wide on the 780 µm pad pitch, with the gaps over the pad centres (nTof_x17 `docs/detector_spec/microscope_2026-12-15/FINDINGS.md`, adopted for chambers A–E). Every strip is then at δ = 0.39 mm, the straddling case below, so its imaged charge splits about 1:1 between two columns everywhere on the board. The absence of a modulation below agrees with this.
 
+> **2026-12-16, later: the 0.78 mm phase test.** The phase of the 0.78 mm term in the mesh-end centroids separates pinning to the resistive strips from the readout non-linearity. On Y it is constant (⟨cos 2πφ⟩ = +0.198 ± 0.011, ⟨sin⟩ ≈ 0), as predicted for any registration. On X it turns across chamber A, from (−0.02, −0.09) at 60 mm to (+0.37, −0.32) at 340 mm: the X charge is pinned to the strips, and the strip offset changes from about 340 to 200 µm across the board in the model. The imaging with this print explains σ₀ on X but not the far-side floor. `report_coupling/report.html` §4.
+
 Far -1 neighbour, X view, early window, 8 bins of x mod 31.2 mm. Run 2: 0.063, 0.059, 0.071, 0.070, 0.060, 0.056, 0.064, 0.062 (errors 0.003-0.008). Scatter of the size of the errors, no clear modulation. Only the far-side strip was tested.
 
 ## 6. Derivative-form neighbour term (added after sections 1-5)
