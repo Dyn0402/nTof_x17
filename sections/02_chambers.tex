@@ -134,7 +134,7 @@ the efficiency; tone it down if you prefer.}
     drift gap, design (measured, chamber~A) & 30\,mm (28.2\,mm) \\
     entrance window & 60\,\textmu m Mylar, 0.2\,\textmu m of aluminum on the outer side \\
     gas between the window and the cathode & 5\,mm \\
-    drift cathode & 50\,\textmu m Kapton, clad with copper \\
+    drift cathode & 50\,\textmu m Kapton, 9\,\textmu m copper on one side \\
     field cage & three rings, chain of three resistors of about 1\,G$\Omega$ \\
     mesh & woven stainless steel (Asada MS-400/19), 19\,\textmu m wires, 45\,\textmu m openings, calendered to 23\,\textmu m \\
     amplification gap & 150\,\textmu m, bulk process with photoresist pillars \\
@@ -148,10 +148,6 @@ the efficiency; tone it down if you prefer.}
     \hline
   \end{tabular}
 \end{table}
-
-\askStephan{Mesh: we now take Asada MS-400/19 with the 23\,\textmu m calender (2026-12-14). The catalogue page of the
-MS type does not give the steel grade. Is AISI 316 right? The microscope sample of 2026-11-18 (11\,\textmu m thick) is
-no longer used.}
 
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.
@@ -195,13 +191,13 @@ drift gas, and in a Geant4 simulation of a chamber these are 0.6\,\% of the even
   the resistive strips. (c) The rms multiple-scattering angle per projection that the material in front of the drift
   gas causes for an electron, against its kinetic energy (Highland formula), alone (solid) and with the 200\,mm of air
   between the target and the window at n\_TOF (dashed). Dotted: an angular resolution of 1\textdegree.
-  $^\dagger$: thickness assumed (9\,\textmu m). Every layer and its numbers: \cref*{T-app:material}\ofTR{}.}
+  Every layer and its numbers: \cref*{T-app:material}\ofTR{}.}
   \label{fig:pies}
 \end{figure}
 \askDylan{Pie charts as you asked (2026-12-16). A pie of the scattering angle would show the same split as (a),
 since the angles of the layers add in quadrature, roughly in proportion to $x/X_0$. So panel (c) shows the scattering
 against energy instead. The air is left out of the pies (it belongs to the setup) and shown only in (c). The cathode
-copper (9\,\textmu m) is still an assumption and is the largest slice of (a).}
+copper (9\,\textmu m, one side) was confirmed by Stephan on 12-15.}
 
 \subsection{Production and quality control}\label{sec:production}
 The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
