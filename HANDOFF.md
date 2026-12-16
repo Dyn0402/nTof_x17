@@ -1,5 +1,36 @@
 # Handoff
 
+## Field cage ("degrader") recorded: rings, pogo pin, resistor chain — updated 2026-12-16 (dylan-MS-7C84)
+
+**Resume:** Dylan reviews the rewritten T7 field-cage paragraphs (`\askDylan` box); then edit, pull, `overleaf.sh push paper1_techreport`.
+
+**Goal:** record the field cage from the module CAD Stephan resent (same file we had) and Dylan's description of the assembly,
+and bring every doc and the papers in line.
+
+**Done:**
+- `docs/detector_spec/FIELD_CAGE.md` (+ `field_cage/`: `field_cage_cad.py` (OCP, `~/.venvs/cq/bin/python -I`),
+  `field_cage_currents.py`, `make_figure.py`; outputs force-added in `field_cage/out/`).
+- CAD: three 17 µm Cu rings, 5 mm wide, at 5–10/15–20/25–30 mm above the mesh; bare FR4 between and next to the mesh.
+  Dylan: pogo pin top ring → cathode copper; resistors soldered ring to ring; wire from the bottom ring to ground.
+- Currents (bench vmon/imon): A 2.98, C 2.74, D 3.02 GΩ; E 1.953 GΩ at 599.5 V = 2/3 of A → ~1 GΩ resistors, three
+  on A/C/D (so one between bottom ring and ground wire), two on E. B 2–9 nA every night.
+- Corrected: B's "0.336 µA on 17 June" was chamber A (config names swapped that night). Mismatch is 1/12 HV_drift at
+  each ring centre (not 1/3 with a bottom ring next to the mesh); sign still inward.
+- Updated and pushed: spec.py (page redeployed), CONSTRUCTION_DOSSIER item 9, QUESTIONS_STEPHAN #21,
+  32_edge_fringe_field docstring, techreport T2 + T7, paper1_v5 02_chambers table line (Overleaf both pushed),
+  MX17_Geant `design/GEOMETRY_FROM_CAD.md`, lnl_x17 `mechanics/CAD_INVENTORY.md`.
+
+**Next steps:**
+1. Dylan: read T7 § "The fringe field ... and the field cage" and its `\askDylan` box; still open there: say that B
+   reaches 0.80°/0.90° with floating rings?
+2. Open (Stephan/hardware record only, no new measurements): resistor value; which link E lacks; B's chain never
+   fitted or removed.
+
+**Gotchas / decisions:**
+- The currents give only the total; "three resistors" rests on E's 2/3 ratio. C's drift current rises with resist HV
+  (quote C at 400 V resist). n_TOF supply's 0.180 µA on A, C, D alike (3.9 GΩ) is treated as that monitor, not used.
+- No field map of the chamber edge exists (meshcell solver = periodic cell; Geant4 boards = plain FR4). Not changed.
+
 ## Paper I v5 + technical report after the Stephan meeting — updated 2026-12-16 (dylan-MS-7C84)
 
 **Resume:** read Stephan's next email (June screen, probe numbers); apply it, then `standalone.py` + `overleaf.sh push` both.
@@ -300,28 +331,6 @@ figures (efficiency maps, angular resolution, gas) early, without losing results
 - `papers/paper1_v4/README.md`, `papers/paper1_v3/README.md` — what moved where; build order.
 - Build: `cd papers/paper1_v5 && pdflatex main && bibtex main`, then the same in `../paper1_techreport`, then
   `pdflatex main` twice in each. Clean read: `cp main.bbl clean.bbl && pdflatex -jobname=clean "\def\cleanbuild{1}\input{main}"` (twice).
-
-## Paper I v2: Fig. 9 legend/gas label + the field cage in the text — updated 2026-11-30 (dylan-MS-7C84)
-
-**Resume:** Field cage now in Sec. 3 + Sec. 10.2; next: Dylan answers the `\askDylan` box after Sec. 10.2's field-cage paragraphs.
-
-**Goal:** small Paper I v2 edits from Dylan's review: Fig. 9 (gas_vE_all) cosmetics, and say in the paper that the chambers have a field cage (the "degrader" boards).
-
-**Done (all pushed to origin and to Overleaf `paper1`, which mirrors `papers/paper1_v2`):**
-- Fig. 9a `papers/paper1_v2/figs/make_gas_vE_all.py`: legend on a white rounded box, tight (borderpad 0.3), no edge line; label "Ar/iC4H10 95/5" at axes (0.17, 0.63). Numbers unchanged (water 0.958 %).
-- Sec. 3 (`sections/03_design.tex:108`): three bands per board joined into rings at the corners, top ring at HV_drift, 3 x ~1 GOhm chain to ground, chamber B has no chain. `\askStephan` now asks only ring dimensions and whether B's chain was never fitted.
-- Sec. 10.2 (`sections/10_as_built.tex:90`, "The field fringes..."; there is no separate edge appendix): construction (Dylan's description), the cathode-current check, and the 1/3-HV_drift mismatch argument.
-
-**Numbers (bench HV monitor, `rerun/paper1_ops/currents/results/currents.csv`, column I_drift):** HV_drift/I = A 3.0 GOhm (linear 100-1100 V, scan 27 June), C 2.7, D 3.1 -> 0.9-1.0 GOhm per resistor. B: 0.336 uA at 1000 V on 17 June, 2-9 nA from 22 June. E: 0.307 uA at "600 V" from the sub-run name only (2.0 GOhm, unchecked, left out). n_TOF HV monitor reads 700 V / 0.180 uA = 3.9 GOhm (different supply; not in the paper).
-
-**Next steps:**
-1. Dylan: the `\askDylan` box in Sec. 10.2: ring heights (the mismatch argument assumes bottom ring next to the mesh), sign (inward convergence?), whether to say B still reaches 0.80/0.90 deg with floating rings, and why B drew a full-chain current on 17 June.
-2. Edit the paragraph from his answers; push with `papers/overleaf.sh pull paper1` then `push paper1`.
-
-**Gotchas / decisions:**
-- Chamber B is the paper's second good chamber (0.80/0.90 deg); don't write that B is "used only for efficiency/position" (that is the n_TOF chain's B).
-- No latexmk on the desktop; `pdflatex` twice on a copy in the job tmp dir builds cleanly.
-- Untracked `papers/paper1_v2/figs/make_material_stack_literal.py` + `out/material_stack_literal.pdf` are from another session; left alone.
 
 ## M3 per-track pointing (cosmic bench, Paper I) — updated 2026-11-27 (dylan-MS-7C84)
 
