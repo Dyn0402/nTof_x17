@@ -57,7 +57,8 @@ which, because two inputs are unknown. They are the overpressure and the way the
 8. **Was the sheet resistance of the resistive strips measured on these boards, per square or per strip end to end?**
    This is the one number the charge-sharing model cannot get from the data. The data fix the product of the sheet
    resistance and the capacitance only. We infer 1.1 to 2.0 MΩ/□.
-9. **Resistive strip width and pitch.** The paper says 100 µm on 488 µm "to be confirmed", and some figures still
+9. *(Settled 2026-12-16 by Dylan, without his answer: 486 µm on 780 µm for A–E. See `../microscope_2026-12-15/FINDINGS.md` §10.)*
+   **Resistive strip width and pitch.** The paper says 100 µm on 488 µm "to be confirmed", and some figures still
    draw 550 µm on 800 µm. Your microscope photos of June 2026 (pcb1 on 10 June, a bulked board on 18 June) give 486 µm
    wide strips on a 780 µm pitch, the same pitch as the pads. The photos of January to May give a 680 µm pitch. Is the
    488 µm of your note the strip width, and do all five chambers carry the June print?

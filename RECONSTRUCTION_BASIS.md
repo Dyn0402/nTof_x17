@@ -22,8 +22,8 @@ reads a strip whose waveform holds charge from *several drift depths*. Three thi
 
 1. **drift diffusion** (Magboltz-consistent D_T; up to ~0.8 mm at the cathode on a 0.78 mm pitch) — present in any
    µTPC, metallic or resistive;
-2. **the prompt footprint** σ0 (avalanche ⊕ induction through the resistive layer and insulator ⊕ the 550 µm
-   resistive-strip box; 0.30 mm in the model against a ~0.07 mm induction floor);
+2. **the prompt footprint** σ0 (avalanche ⊕ induction through the resistive layer and insulator ⊕ the 486 µm
+   resistive-strip box (the strips are 486 µm wide on the 780 µm pad pitch since 2026-12-16; this text said 550 µm before); 0.30 mm in the model against a ~0.07 mm induction floor);
 3. **RC spreading along the resistive strips**, which grows after landing (rc_D_y 2–7e-4 mm²/ns) and therefore
    moves charge across the strips of the **Y view only**; across them (X) there is none (`rc_D_x = 0`).
 

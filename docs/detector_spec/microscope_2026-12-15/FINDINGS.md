@@ -6,6 +6,11 @@ the photos on the laptop and on EOS, in `microscope_2026-12-15/analysis/`.
 
 ## Summary
 
+**Adopted 2026-12-16 (Dylan): the resistive strips of chambers A–E are 486 µm wide on a 780 µm pitch, with the gaps over
+the pad centres.** Stephan's confirmation of the June screen is no longer awaited. Where the change was applied:
+`../RESISTIVE_STRIPS_REWRITE.md`.
+
+
 - **There are two strip prints, and only the older one has a pitch smaller than the pads.** On the boards of January to
   May 2026 the strips are on a 680 ± 3 µm pitch, clearly smaller than the 780 µm pad pitch. They are about 200 µm wide
   in January and 295 µm wide in April and May.
@@ -302,3 +307,6 @@ photos of the probe came the same day, and the paste values are in
 `../stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md` ("The probe, and the paste values").
 
 **One question is enough to close it:** was a new screen, with 486 µm strips on 780 µm, used for the boards of 8–10 June?
+
+**Closed by decision on 2026-12-16.** Dylan adopted 486 on 780 µm for chambers A–E without waiting for the answer. The evidence
+is the two June boards of the photos and the absent 683 µm beat on A, B and E. The question stays open for the record only.

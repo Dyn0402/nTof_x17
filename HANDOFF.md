@@ -92,9 +92,8 @@ and bring every doc and the papers in line.
    statement, and "most likely came from a screen ... (TomoMu)" can name the M-Cube screen and 683 um. Dylan (12-16): wait for
    his email before changing that text.
 4. Fig. 3 is redrawn (12-16 evening, Dylan's go-ahead): stainless mesh, strips 486/780 with the gaps over the pad centers, on the
-   v5 Overleaf. If Stephan gives other numbers: `RS_WIDTH`/`RS_PITCH` in the three producers and the caption. Left: the rest of
-   `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md` (MX17_Geant constants, Geant4) and the published note
-   `mx17-readout-stack-3d` (old strips and dark mesh; master copy with the fixes: `papers/paper1_v2/figs/render3d/`).
+   v5 Overleaf. **Locked 2026-12-16 (Dylan): 486 on 780 µm for A–E**, applied everywhere on the same day (list and status:
+   `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`). Only the provenance of the June screen still waits for Stephan.
 5. Decided 12-16: cathode 9 um Cu one side; mesh stainless (grade unknown), built floating, now grounded at the corners;
    no small-board-test or screen-story asks; cables Hitachi and Samtec; DREAM fine for TPC; DRD1 thanked for H4; no
    other funding; no PCB->chamber mapping; mesh about 12 N/cm; INFN LNL; all boards sanded.
