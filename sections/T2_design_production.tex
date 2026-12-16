@@ -14,27 +14,31 @@ and the full numbers are in \cref{tab:material} (\cref{app:material}).
 \emph{The drift volume.} A lepton from the target first crosses the window, which closes the gas volume, and a 5\,mm
 gap of chamber gas. The window is a 60\,\textmu m Mylar foil aluminized on one side with 0.2\,\textmu m of aluminum,
 and the aluminum faces away from the chamber. It then crosses the drift cathode, a 50\,\textmu m Kapton foil clad with
-copper. The drift gap between the cathode and the mesh is 30\,mm by design. It is set by the aluminum frame of the
+copper on one side, 9\,\textmu m thick. The drift gap between the cathode and the mesh is 30\,mm by design. It is set by the aluminum frame of the
 chamber and lined by a field cage of four printed circuit boards, one on each side. Three copper bands run along
 each board, near the cathode, in the middle and near the mesh, and are joined at the corners into three rings. The top ring is at $HV_\mathrm{drift}$, and a chain of
 three resistors of about 1\,G$\Omega$ steps the potential down to ground (\cref*{I-sec:edge}\ofI{}). Chamber~B has no
 resistor chain. On chamber~A we measure the gap from the geometry of inclined tracks to be 28.2\,mm (\cref*{I-sec:gap}\ofI{}).
-\askStephan{Cathode: your outline says
-``double copper drift''. Is the copper on both sides of the Kapton, and how thick? Field cage: width and height of
-each ring on the board? Is chamber B's chain missing, or was it never fitted?}
+\askStephan{Field cage: width and height of each ring on the board (from the 3D model, expected 2026-12-16)? Is chamber
+B's chain missing, or was it never fitted?}
 
-\emph{The amplification stage.} The mesh is a woven mesh of AISI 316 stainless steel with 19\,\textmu m wires and
+\emph{The amplification stage.} The mesh is a woven mesh of stainless steel with 19\,\textmu m wires and
 45\,\textmu m openings (Asada MS-400/19, 400 wires per inch), calendered from 42\,\textmu m to a thickness of
 23\,\textmu m. It is held 150\,\textmu m above the
 board by photoresist pillars. These pillars are made in the bulk process~\cite{Giomataris2006bulk}, where two layers of
 75\,\textmu m Dynamask photoresist are laminated on the board, the mesh is laid on them under a tension of about 12\,N/cm,
 and a third layer is laminated over it. The pillars are then exposed through a mask with UV light and developed. The
 mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$.
-\askStephan{Pillars: your note says \O\,500\,\textmu m on a 5\,mm pitch; the bulk Gerber has \O\,0.6\,mm on a
-4.68\,mm grid. Which is as built?}
-\askStephan{Mesh: we now take Asada MS-400/19 with the 23\,\textmu m calender (2026-12-14). The catalogue page of the
-MS type does not give the steel grade. Is AISI 316 right? The microscope sample of 2026-11-18 (11\,\textmu m thick) is
-no longer used.}
+The bulk mask in the Gerber files has pillars 0.6\,mm in diameter on a 4.68\,mm grid. Under the microscope the pillars
+of a June board are larger. A pillar measures 0.69\,mm across its top cap and 0.75 to 1.0\,mm across its foot. The
+long UV exposure widens the pillars beyond the mask. With a foot of 0.75 to 1.0\,mm on the 4.68\,mm grid, the pillars
+cover 2 to 4\,\% of the active area.
+\askStephan{Pillars: we have the bulk mask from the MPT Gerber set (\texttt{3498A\_bulk.gbr}: \O\,0.6\,mm on a
+4.68\,mm grid). Your note said \O\,500\,\textmu m on a 5\,mm pitch. Do you have the Gerber of the mask you used, to
+compare? Our microscope measurements (\texttt{docs/detector\_spec/microscope\_2026-12-15/FINDINGS.md} \S4, figure
+\texttt{fig\_bulk\_pillars}): top cap 0.69\,mm, dark ring 1.05\,mm, foot 0.75--1.0\,mm; your file names say ``top 940''
+and ``bot 670''\,\textmu m. What do those measure?}
+
 
 \emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
 that covers the pads, and they are about 10\,\textmu m thick after curing. Microscope photographs of two of the June
@@ -74,9 +78,7 @@ full width, with a continuous fillet of paste along its foot (\cref{fig:hvcontac
   \label{fig:hvcontact}
 \end{figure}
 \askStephan{The figure uses your microscope photos of 6 May (``rac'') and 10 June (``jonction HT''). Is the bright
-region the Ni/Au bus? If you have a side view of the step (the photo you mentioned on 12-15), we can add it. Copper:
-the text uses Bertrand's stack-up (9\,\textmu m foil plated to 30\,\textmu m, about 5\,\textmu m Ni and 0.1\,\textmu m
-Au); you had estimated a 39\,\textmu m step with 2\,\textmu m Ni.}
+region the Ni/Au bus?}
 
 \emph{The readout board.} The readout board has five copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
@@ -131,10 +133,7 @@ passivated length $L$ of a strip of width $w$ is $L/w$ squares of the resistive 
 $w=486$\,\textmu m this is 41 squares, which is 80 to 160\,M$\Omega$ for a sheet resistance of 2 to
 4\,M$\Omega/\square$ (\cref{app:rhos}). This resistance separates the HV contact from the first point of the strip that
 the mesh sees. Measured on the data, the passivated bands are 17.9 to 20.4\,mm wide over the five chambers.
-\askStephan{(a) The measured resistances and currents of the uniform-layer boards, if they exist. (b) Your note says
-the screen for a uniform pattern with $\sim$15\,mm strips all around came with the wrong pattern ("explain ???"). The
-text now says only that there was no time to develop it (Dylan, 12-15: ``resistive strips instead of plein because we
-didn't have time''). Add the screen story? (c) Coverage needed: 15\,mm on CLAS12 and up to
+\askStephan{(a) The measured resistances and currents of the uniform-layer boards, if they exist. (b) Coverage needed: 15\,mm on CLAS12 and up to
 $\sim$100\,mm on the NSW (your numbers); can you give a reference for each?}
 
 \subsection{The pad pattern}\label{app:pattern}
@@ -299,7 +298,6 @@ Was 4000 the grit for all the June boards? And is CIF the cream cleaner Cif?} Al
 none of them has silver paste at the HV contacts (confirmed by Stephan, 2026-12-15). The
 pastes and the uniform, strip and grid patterns were compared on small boards
 ($128\times154$\,mm$^2$) in October and November 2025, with an $^{55}$Fe source, cosmic rays and the SPS beam.
-\askStephan{Is there a written result of the small-board tests (uniform/strips/grid, ESL/Saral) we can cite or summarize?}
 
 \emph{Bulk process.} Two layers of Dynamask photoresist (75\,\textmu m each) are laminated on the board, the mesh is laid
 on them, and a third layer is laminated over it. The pillars are exposed through a mask with UV light for 20 minutes, so
@@ -318,13 +316,12 @@ cure. The notebook of the bulk laboratory gives tensions from 9 to 15\,N/cm for 
   laid, a wrinkle only costs the cap of a pillar above the mesh, and the pillar under the mesh still holds the gap. The
   development time was kept short to avoid losing pillars. On the last boards this left photoresist under the mesh in
   bands, along the path of the spray, where the efficiency was about 50\,\%.
-  \item \emph{Mesh potential.} After the gamma flash of the first n\_TOF test, the mesh was separated from the ground of
-  the board, so that a circuit could drive it. This was not part of the design. The mesh was cut on a layer of Kapton
-  tape all around the active area and covered with a second layer, and the ground was brought to the mesh through the
-  circuit.
+  \item \emph{Mesh potential.} The chambers were built with a floating mesh, so that a circuit could drive the mesh
+  to reduce the effect of the gamma flash at n\_TOF. To float it, the mesh was cut on a layer of Kapton tape all
+  around the active area and covered with a second layer. These schemes did not work. The mesh of every chamber is
+  therefore grounded explicitly, at its corners.
 \end{itemize}
-\askStephan{Pillars as built (\O\,500\,\textmu m on 5\,mm, or \O\,0.6\,mm on 4.68\,mm from the Gerber)? Which of the five
-chambers had the developing residue? Is the mesh of chambers A--E floating or grounded at the board?}
+\askStephan{Which of the five chambers had the developing residue?}
 
 \emph{Qualification.} Each board was tested in a class 100\,000 clean room. The aim was 900\,V on the resistive strips
 with a current below 1\,\textmu A. A thermal camera located the hot spots, and boards were washed to remove residues of

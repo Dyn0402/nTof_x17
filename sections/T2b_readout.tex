@@ -40,8 +40,6 @@ and per layer. It was not designed for a TPC, where the signal of a strip lasts 
 to the mesh. We used DREAM because it was available at CEA Saclay when the chambers were built, and CEA lent it to
 the project. It serves the TPC mode well. The record of 32 samples covers the whole drift of a track across the
 30\,mm gap, and the waveform of each strip is what the reconstruction of Paper~I fits.
-\askDylan{Anything in DREAM that you found limiting for the TPC mode (record length, dead time, the saturation by the
-gamma flash at n\_TOF)? A sentence on it would make the point ``not built for a TPC'' concrete.}
 
 \subsection{The capacitance of the strips and the cables}\label{app:capacitance}
 A readout strip of these chambers is long and wide. It joins 256 pads over 399\,mm, and it runs under the pads of the
@@ -50,12 +48,12 @@ field solver: a strip has 134 to 147\,pF with the resistive strips floating, of 
 two neighbors of the same view.
 
 The front-end electronics sit 1.5 to 2\,m from the chamber, and the signal reaches them through the readout card, a
-connector and a cable. These add capacitance at the input of the amplifier, which we have not measured. The noise of
+connector and a cable. We used cables from Hitachi and from Samtec. These add capacitance at the input of the amplifier, which we have not measured. The noise of
 the DREAM amplifier grows with its input capacitance, so the pedestals of the n\_TOF campaign give an estimate. A few
 times during the campaign one connector of a front-end unit was disconnected from its chamber, and its 64 inputs saw no
 strip. The noise of these inputs agrees with the noise model of the DREAM chip at zero input capacitance. The inputs
 connected to a chamber are 1.46 to 1.51 times noisier. In the noise model this corresponds to a total input
 capacitance of about 205 to 280\,pF, so the card, the connector and the cable add about 60 to 140\,pF to the strip.
-\askDylan{Cable type and length per setup (bench, SPS, n\_TOF)? The 205--280\,pF uses the DREAM noise model of the
+\askDylan{The 205--280\,pF uses the DREAM noise model of the
 TWEPP 2014 poster, fitted in the 100 and 200\,fC ranges and extrapolated to the 600\,fC range we ran in; treat it as an
 upper limit for the series-noise part.}
