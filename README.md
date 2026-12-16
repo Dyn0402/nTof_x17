@@ -5,8 +5,10 @@ technical report": design and production, readout electronics, material, dischar
 timing, and the surfaces of chamber A.
 
 - Template: JINST (`jinstpub.sty` + `JHEP.bst`, the files of the official Overleaf template, copied from
-  `papers/mpgd26_proceedings`). The local TeX Live has no newtx fonts, so `main.tex` falls back to `jinstpub-local.sty`
-  (Times via mathptmx, no PDF/A). On Overleaf `jinstpub.sty` is used as is.
+  `papers/mpgd26_proceedings`). The newtx fonts it needs were installed in `~/texmf` on the desktop on
+  2026-12-16 (`tlmgr --usermode` from the TeX Live 2023 archive, plus the font files of the current CTAN `newtxtt`, whose
+  map has the `zerostyle=e` font that the 2023 package lacks). Without them `main.tex` falls back to
+  `jinstpub-local.sty` (Times via mathptmx, no PDF/A). On Overleaf `jinstpub.sty` is used as is.
 - Cross-references to Paper I go through `xr` to `../paper1_v5/main.aux`: build v5 first. Labels of Paper I are
   prefixed `I-`, and v5 cites labels of the report with `T-`.
 - Figures and the bibliography come from `../paper1_v2` (`figures/`, `refs.bib`) and `../paper1_v5/local.bib`.

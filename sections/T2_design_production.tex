@@ -27,7 +27,7 @@ each ring on the board? Is chamber B's chain missing, or was it never fitted?}
 45\,\textmu m openings (Asada MS-400/19, 400 wires per inch), calendered from 42\,\textmu m to a thickness of
 23\,\textmu m. It is held 150\,\textmu m above the
 board by photoresist pillars. These pillars are made in the bulk process~\cite{Giomataris2006bulk}, where two layers of
-75\,\textmu m Dynamask photoresist are laminated on the board, the mesh is laid on them under a tension of 12\,N/cm,
+75\,\textmu m Dynamask photoresist are laminated on the board, the mesh is laid on them under a tension of about 12\,N/cm,
 and a third layer is laminated over it. The pillars are then exposed through a mask with UV light and developed. The
 mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$.
 \askStephan{Pillars: your note says \O\,500\,\textmu m on a 5\,mm pitch; the bulk Gerber has \O\,0.6\,mm on a
@@ -42,15 +42,20 @@ boards show strips 486\,\textmu m wide at their foot, with gaps of 294\,\textmu 
 pitch of the pads. The gaps lie over the centers of the pads, and every gap has a pad via in its middle. About 528 strips
 cover the 412\,mm of the print. The strips cover 62\,\% of the area. Their sheet resistance is discussed in
 \cref{app:rhos}.
-\askStephan{Strips: 486\,\textmu m on 780\,\textmu m from the microscope photos (agreed with Dylan 2026-12-16; your
-``488\,\textmu m'' is the width). Your earlier note said the pattern came from a screen made for another project
-(TomoMu), taped down to the board. A pitch equal to the pad pitch, with the gaps over the pad centers on the whole
-board, suggests a screen made for this board. Which is right? The boards of January to May had another print, with a
-pitch of 680\,\textmu m. Do all five chambers carry the June print?}
+The boards of January to May 2026 carry another print, with strips on a 680\,\textmu m pitch, smaller than the pitch
+of the pads. That print most likely came from a screen made for an earlier project (TomoMu), taped down to the area
+of the board. For the June production a new screen, matched to the pads, appears to have been made.
+\askStephan{Screen: the microscope photos (\texttt{docs/detector\_spec/microscope\_2026-12-15/FINDINGS.md}) show 680\,\textmu m
+strips on the boards of January to May and 486 on 780\,\textmu m in June. Dylan's understanding (2026-12-16): the TomoMu
+screen was used first, and a new screen was made for June. Please confirm, and that chambers A--E all carry the June
+print.}
 
 \emph{The HV contact of the resistive strips.} Each resistive strip is fed at its two $y$ ends by a copper strip on the
-top copper layer of the board, outside the active area. Stephan measures this copper about 39\,\textmu m high, with a
-nickel deposit of about 2\,\textmu m on top. The resistive paste is only about 10\,\textmu m thick. It therefore cannot run in
+top copper layer of the board, outside the active area. The board is made from a 9\,\textmu m copper foil, which is
+plated up to a nominal 30\,\textmu m by dipping the board in a plating bath for a set time. The deposit need not be the
+same everywhere. The part of the board that enters the bath first and leaves it last stays in it longest, so the
+copper can be thicker on one side of the board than on the other. At the HV contact Stephan measures a step about
+39\,\textmu m high, with a nickel deposit of about 2\,\textmu m on top. The resistive paste is only about 10\,\textmu m thick. It therefore cannot run in
 a flat line from the board onto the top of the copper. Instead the paste meets the copper at its side, and the contact
 is made on the side of the step. This step is also where strips of the soft paste broke (\cref{app:process}).
 \begin{figure}[tbp]
@@ -60,9 +65,10 @@ is made on the side of the step. This step is also where strips of the soft past
   \caption{The HV contact of the resistive strips. \tbw{Caption once the photograph is in.}}
   \label{fig:hvcontact}
 \end{figure}
-\askStephan{Please send the photograph of the HV contact you mentioned (12-15). The production stack-up from the MPT
-workshop gives the top copper as 30\,\textmu m (a 9\,\textmu m foil plated) with about 5\,\textmu m of nickel and
-0.1\,\textmu m of gold, against your 39\,\textmu m and 2\,\textmu m. Which did you measure, and where?}
+\askStephan{Please send the photograph of the HV contact you mentioned on 12-15 (a strip of paste meeting the side of the
+copper step), for \cref{fig:hvcontact}. Thickness: Bertrand's drawings give 9\,\textmu m foil plated to 30\,\textmu m;
+you measured 39\,\textmu m. Is the 39 the copper alone or copper plus nickel and gold (the stack-up says about
+5\,\textmu m Ni and 0.1\,\textmu m Au, you said 2\,\textmu m Ni), and on which edge of the board?}
 
 \emph{The readout board.} The readout board has five copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
@@ -190,27 +196,30 @@ in \texttt{docs/detector\_spec/stephan\_bulklab\_notes\_2026-12-08/TRANSCRIPTION
 for the measured strips (486 on 780\,\textmu m), \texttt{MX17\_Geant/design/report/PRODUCTION\_INSULATOR\_2026-12-14.md}.}
 The sheet resistance of the resistive strips was measured at Saclay, before the bulk, with a surface-resistance probe.
 The probe was placed on nine points of each board. \Cref{tab:rhos} lists the values recorded in June 2026. They range
-from 2.5 to 4.5\,M$\Omega/\square$, and the uncertainty of the method is about $\pm50\,\%$. A check of the probe on a
+from 2.5 to 4.5\,M$\Omega/\square$, and the uncertainty of the method is about $\pm50\,\%$. Two boards were measured before the sanding
+(\cref{app:process}), and three after it, one of them the same board measured again. A check of the probe on a
 reference sheet of 10.16\,k$\Omega/\square$ read 13\,k$\Omega/\square$, so the probe reads about 28\,\% high at that
-value. If the same factor holds at a few M$\Omega/\square$, the values become 2.0 to 3.5\,M$\Omega/\square$. On
-PCB~4, sanding did not lower the sheet resistance. The mean of nine points was 2.5\,M$\Omega/\square$ before and
-3.1\,M$\Omega/\square$ after sanding, with a spread from 1.8 to 3.9\,M$\Omega/\square$ over the board.
+value. If the same factor holds at a few M$\Omega/\square$, the values become 2.0 to 3.5\,M$\Omega/\square$. Sanding
+raises the sheet resistance. On PCB~4 the mean of nine points was 2.5\,M$\Omega/\square$ before and
+3.1\,M$\Omega/\square$ after the sanding, with a spread from 1.8 to 3.9\,M$\Omega/\square$ over the board. The chambers
+were built from sanded boards, so the values after the sanding are the ones to compare with the data. They are 3 to
+4\,M$\Omega/\square$ as read, and 2.3 to 3.1\,M$\Omega/\square$ with the correction from the reference sheet.
 
 \begin{table}[tbp]
   \centering\small
   \caption{Sheet resistance of the resistive strips of four readout boards, measured on nine points of each board
-  before the bulk (bulk-laboratory notebook, June 2026). The values are those read by the probe, without the
+  before the bulk (bulk-laboratory notebook, June 2026), before and after the sanding. The values are those read by the probe, without the
   correction from the reference sheet.}
   \label{tab:rhos}
-  \begin{tabular}{lll}
+  \begin{tabular}{llll}
     \hline
-    board & date & sheet resistance (M$\Omega/\square$) \\
+    board & date & sanded & sheet resistance (M$\Omega/\square$) \\
     \hline
-    PCB 4 & 10 June & $2.5\pm0.5$ \\
-    PCB 4, after sanding & 10 June & 3.1 (1.8 to 3.9 over nine points) \\
-    PCB 1 & 10 June & $4.5\pm0.5$ \\
-    PCB 6 & 15 June & $3\pm0.5$ \\
-    PCB 2 & 15 June & 4 \\
+    PCB 4 & 10 June & no & $2.5\pm0.5$ \\
+    PCB 1 & 10 June & no & $4.5\pm0.5$ \\
+    PCB 4 & 10 June & yes & 3.1 (1.8 to 3.9 over nine points) \\
+    PCB 6 & 15 June & yes & $3\pm0.5$ \\
+    PCB 2 & 15 June & yes & 4 \\
     \hline
   \end{tabular}
 \end{table}
@@ -225,14 +234,15 @@ measured geometry, and for 550 on 800\,\textmu m, the geometry it was first solv
 1\,\%. The insulator dominates the uncertainty of the model. Over the range of thickness and permittivity that the
 data sheets allow, the band covers 1.0 to 2.2\,M$\Omega/\square$.
 
-The two values agree within their uncertainties, but the probe reads higher by a factor of about 1.5 to 2. Part of
-this difference may come from how a probe sees a pattern of strips. The strips cover 62\,\% of the area. If the probe
-reads the pattern as if it were a uniform sheet, it measures $\rho_s/0.62$. The film itself would then have 1.2 to
-2.2\,M$\Omega/\square$, in agreement with the charge spread. We do not know the geometry of the probe, so we cannot
+The two values agree within their uncertainties, but the probe reads higher, by a factor of about 1.5 to 2 for the
+sanded boards. Part of this difference may come from how a probe sees a pattern of strips. The strips cover 62\,\% of
+the area. If the probe reads the pattern as if it were a uniform sheet, it measures $\rho_s/0.62$. The film of the
+sanded boards would then have 1.4 to 1.9\,M$\Omega/\square$ with the correction from the reference sheet, and 1.9 to
+2.5\,M$\Omega/\square$ without it. Both are close to the charge spread. We do not know the geometry of the probe, so we cannot
 decide this.
 \askStephan{Which probe did you use (make, electrode geometry), and was it placed along the strips? Is ``M$\Omega$ sur 9
-pts'' a sheet resistance in M$\Omega/\square$? Is the reference sheet reading ``13'' or ``13.x''\,k$\Omega$? Which
-boards (PCB 1, 2, 4, 6) became which chambers? Your number of ``about 3\,M$\Omega/\square$, $\pm40$--50\,\%'' at the
+pts'' a sheet resistance in M$\Omega/\square$? Is the reference sheet reading ``13'' or ``13.x''\,k$\Omega$? Were PCB~6 and PCB~2 (15 June,
+``mesure et ponçage'') measured after the sanding? Your number of ``about 3\,M$\Omega/\square$, $\pm40$--50\,\%'' at the
 12-15 meeting is what Paper~I quotes (2 to 4\,M$\Omega/\square$).}
 \askDylan{Re-solve 2026-12-16 (W1 kernels, central production insulator, 1\,M$\Omega/\square$, nx 3120): time to spread
 one pitch 203.5\,ns for 486/780 against 201.4\,ns for 550/800, so the band moves from 1.14--2.04 to
@@ -243,7 +253,7 @@ about 7\,\% higher (1.2--2.2). The older shape fits of the Y wings (FRESH\_LOOK 
 \subsection{Production and quality control: summary}\label{app:prodsummary}
 \sectionstate{partial}{TR 2026-11-30: Section 2.4 of Paper~I in its full v2 wording; Paper~I keeps two paragraphs.}
 The CERN MPT workshop produced eight readout boards, which were delivered in November 2025. At Saclay each board then
-went through four steps. First, the resistive strips were screen printed and cured. Second, the bulk process laminated
+went through four steps. First, the resistive strips were screen printed, cured and lightly sanded. Second, the bulk process laminated
 the mesh and made the pillars. Third, each board was tested with HV in a clean room. The aim was 900\,V on the
 resistive strips with a current below 1\,\textmu A, and a thermal camera located any hot spots. Finally, the chamber
 was assembled in the clean room. A first prototype was tested at n\_TOF in February 2026 and two chambers in May 2026.
@@ -267,8 +277,17 @@ used during the production. The first, from Saral, is soft. It is easy to remove
 printed again, but it did not hold at the step from the copper HV contact down to the board. Strips printed with it
 broke there, and the contact had to be repaired with silver glue. Silver is known to migrate under an electric field,
 so such a repair may not last. The second paste, from ESL, is hard. It held at the contact without silver glue, and it
-can be sanded (800 grit, in both directions) to remove resistive spikes, which cause discharges, and to help the
-pillars attach. It is, however, brittle and very hard to remove. All five chambers of this paper have ESL strips, and
+can be sanded. It is, however, brittle and very hard to remove.
+
+\emph{Sanding.} After the cure, and before the bulk, the resistive strips were sanded. Sanding removes resistive
+spikes, which cause discharges, and it roughens the surface so that the pillars attach better. The notebook of the
+bulk laboratory records the procedure used in June 2026. The board was first scrubbed with a mildly abrasive cream
+cleaner (Cif) and a brush. It was then sanded lightly with 4000-grit paper, in two perpendicular directions. Finally it
+was dried in an oven at 50\,\textdegree C for 20 minutes. Sanding removes a little of the paste, so it raises the sheet
+resistance of the strips. On one board the mean sheet resistance rose from 2.5 to 3.1\,M$\Omega/\square$
+(\cref{app:rhos}).
+\askStephan{Grit: your earlier note said 800 grit, the notebook of 10 June says 4000 (``papier 4000, 2 sens léger'').
+Was 4000 the grit for all the June boards? And is CIF the cream cleaner Cif?} All five chambers of this paper have ESL strips, and
 none of them has silver paste at the HV contacts (confirmed by Stephan, 2026-12-15). The
 pastes and the uniform, strip and grid patterns were compared on small boards
 ($128\times154$\,mm$^2$) in October and November 2025, with an $^{55}$Fe source, cosmic rays and the SPS beam.
@@ -282,7 +301,8 @@ appeared in this process:
 \begin{itemize}
   \item \emph{Waves in the mesh.} At the nominal tension of about 8\,N/cm the mesh formed waves when the board was
   heated for the cure. A tension of about 2\,N/cm avoids them but is hard to reach on the stretching bench, and
-  12\,N/cm also avoids them but loads the pillars more. All five chambers were made at 12\,N/cm with the stepped cure.
+  12\,N/cm also avoids them but loads the pillars more. The five chambers were made at about 12\,N/cm with the stepped
+cure. The notebook of the bulk laboratory gives tensions from 9 to 15\,N/cm for the boards of June 2026.
   Even so, patches of 1--10\,cm across where the mesh is not held by its pillars appeared on several boards, and we do
   not fully understand them.
   \item \emph{Pillars.} Small pillars hide less of the gap but hold less well. A wrinkle in the photoresist during the
@@ -297,9 +317,6 @@ appeared in this process:
 \end{itemize}
 \askStephan{Pillars as built (\O\,500\,\textmu m on 5\,mm, or \O\,0.6\,mm on 4.68\,mm from the Gerber)? Which of the five
 chambers had the developing residue? Is the mesh of chambers A--E floating or grounded at the board?}
-\askStephan{Mesh tension: the text says 12\,N/cm for all five. Your notebook of June 2026 gives 11\,N/cm for boards A
-and B of the batch of 17 June and for D3, 9\,N/cm with an ``old'' mesh for board C, and 15\,N/cm for D4 (which then
-drew 21\,\textmu A at 800\,V). Which tension does each chamber of the paper have?}
 
 \emph{Qualification.} Each board was tested in a class 100\,000 clean room. The aim was 900\,V on the resistive strips
 with a current below 1\,\textmu A. A thermal camera located the hot spots, and boards were washed to remove residues of
@@ -311,10 +328,6 @@ developed board draws a current that grows with the voltage, from about 0.1\,\te
 dried at 50\,\textdegree C, and the current falls. On one board (D2, 15 June) it fell from 1.65\,\textmu A to 3.1\,nA at
 1000\,V. The current also depends on the humidity of the room. One test was made at 98\,\% relative humidity, and the
 others at 82 to 83\,\%. Boards with missing pillars over a few square centimeters still passed the test at 800\,V.
-\askStephan{From your notebook (photographed 2026-12-08, transcribed in
-\texttt{docs/detector\_spec/stephan\_bulklab\_notes\_2026-12-08/TRANSCRIPTION.md}). Which board of the notebook (PCB 1,
-2, 3, 4, 6; D2, D3, D4; A, B, C, D of the batch of 17--24 June) became which chamber A--E? With the mapping we can
-give the final current of each chamber in \cref{tab:production}.}
 
 \subsection{The five chambers}\label{app:chambers}
 \Cref{tab:production} lists what was seen on each chamber when it was made, next to what we measure. Most boards were
