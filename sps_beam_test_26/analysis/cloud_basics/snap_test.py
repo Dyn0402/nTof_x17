@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """snap_test.py -- does X charge snap to the resistive-strip grid?
 
-Board (mpgd26/scenes_chamber.py, gerbers): resistive film in strips 550 um wide on a
-0.80 mm pitch, running along y; X readout strips 0.78 mm pitch, parallel to them; Y
+Written for strips 550 um wide on a 0.80 mm pitch (mpgd26/scenes_chamber.py, from memory). Measured since
+(2026-12-16, microscope photos): 486 um wide on the 0.78 mm pad pitch, with the gaps over the pad centres, so a
+snap would appear at 0.78 mm with the opposite phase to the readout DNL, and the 0.80 mm test below no longer
+separates the two. Original description: resistive film in strips running along y; X readout strips 0.78 mm pitch, parallel to them; Y
 readout strips across them.  If an avalanche's charge equalises across the width of the
 resistive strip it lands on, X sees it centred on THAT strip's centre: X charge
 centroids pile up on a 0.80 mm grid.  Readout-side non-linearity (the centroid's own

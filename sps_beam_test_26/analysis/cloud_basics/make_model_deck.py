@@ -54,7 +54,7 @@ RES = os.path.join(HERE, 'results')
 OUT = os.path.expanduser('~/x17/cosmic_bench/cloud_basics/model_deck')
 DETS = ('det2', 'det3', 'det4', 'det6', 'det7')
 PITCH = 0.78                      # readout pitch [mm] (wft.model.PITCH)
-RPITCH, RWIDTH = 0.80, 0.55       # resistive strips: pitch, width [mm] (FINDINGS §3, from the gerbers)
+RPITCH, RWIDTH = 0.78, 0.486      # resistive strips: pitch, width [mm] (microscope photos, locked 2026-12-16; 0.80, 0.55 before)
 AMP_GAP_CM = 0.015                # 150 µm amplification gap
 GAP = 30.0                        # drift gap [mm]
 OLD_C, NEW_C = RED, GREEN         # production kernel / physical kernel, on every slide
@@ -341,13 +341,13 @@ def s_chamber(D, d):
     o.append(sd.T(x1 - 10, 266, 'amplification gap 150 µm (avalanche)', 22, ORANGE, 'end', 600,
                   tip='~30–40 kV/cm: each electron multiplies. The avalanche spreads laterally by only ~25 µm '
                       '(Magboltz D_T 180–225 µm/√cm over 150 µm).'))
-    # resistive strips (cut across x: segments 550 wide on 800 pitch)
+    # resistive strips (cut across x: segments 486 wide on 780 pitch)
     sc = 150.0                      # px per mm for the readout layers
     cx = 500
-    for j in range(-3, 4):
-        xc = cx + j * RPITCH * sc
+    for j in range(-4, 4):          # gaps over the pad (X strip) centres, as on the June boards
+        xc = cx + (j + 0.5) * RPITCH * sc
         o.append(f'<rect x="{xc - RWIDTH * sc / 2:.1f}" y="296" width="{RWIDTH * sc:.1f}" height="16" fill="{GREY}"'
-                 f'{sd.tipattr("Resistive strip: 550 µm wide on a 0.80 mm pitch, running along y (out of the page). Charge on it can move along y, never across to the next strip in x.")}/>')
+                 f'{sd.tipattr("Resistive strip: 486 µm wide on a 0.78 mm pitch (the pad pitch), running along y (out of the page). Charge on it can move along y, never across to the next strip in x.")}/>')
     o.append(f'<rect x="{x0}" y="314" width="{x1 - x0}" height="40" fill="#f6f4ef" stroke="none"/>')
     o.append(sd.T(x0 + 10, 340, 'resistive strips (run along y, into the page)', 21, INK, 'start', 600))
     o.append(sd.T(x1 - 10, 342, 'insulator ~50 µm · pads', 20, MUT, 'end'))
@@ -403,8 +403,8 @@ def s_chamber(D, d):
     D.slide('chamber', body, '''
 <p>The MX17 chambers are bulk micromegas with a 30 mm drift gap and two orthogonal readout views. A track ionises the gas;
 the electrons drift down to the mesh, multiply in the 150 µm amplification gap, and the avalanche charge lands on a
-resistive film. The film is not continuous: it is cut into strips 550 µm wide on a 0.80 mm pitch that run along y
-(<code>mpgd26/scenes_chamber.py</code>, from the board gerbers). Below it, through ~50 µm of insulator and the pads, are the Y
+resistive film. The film is not continuous: it is cut into strips 486 µm wide on a 0.78 mm pitch, the pitch of the pads, that run along y
+(microscope photos of the June boards, <code>docs/detector_spec/microscope_2026-12-15/FINDINGS.md</code>; this page said 550 µm on 0.80 mm until 2026-12-16). Below it, through ~50 µm of insulator and the pads, are the Y
 readout strips (layer 5, they measure y) and the X readout strips (layer 6, one layer deeper, they measure x), both on a
 0.78 mm pitch.</p>
 <p>Two consequences drive the whole model. (1) The charge that lands on a resistive strip can flow along it, i.e. along
@@ -1283,8 +1283,9 @@ def s_x_arms(D, d):
 <code>compare_bench_lor.json</code>): rcf3 refits σ0,x, σ0,y and D_rc,y; rcf4x adds D_rc,x (it fits to 0–1.2×10⁻⁵, against 3.6–5.9×10⁻⁴ for Y,
 so rcf4x ≡ rcf3); rcfD frees Dp too; rcmlor/rcmlor2 replace part of the prompt Gaussian by a Lorentzian (pseudo-Voigt tails,
 η 0.10–0.36, γ 0.53–0.91 mm), which improves the head-on profile χ² by 17–37 % but not the angle.</p>
-<p>Also rejected for X: charge snapping to the 550 µm resistive-strip centres (no 0.80 mm periodicity in X centroids, Rayleigh
-power 0.2–1.7 where ~1 is noise, FINDINGS §23).</p>
+<p>Charge snapping to the resistive-strip centres was rejected for X because X centroids show no 0.80 mm periodicity (Rayleigh
+power 0.2–1.7 where ~1 is noise, FINDINGS §23). The strips are on the 0.78 mm pad pitch (2026-12-16), so that test looked at the wrong
+period, and the question is open again: at 0.78 mm X shows 0.4–4.9 against 12–38 for Y.</p>
 <p>What remains open on X: (1) the excess width growth (next slide), which the model takes empirically but does not explain;
 (2) det4's X deficit. Both can be pursued on data in hand: det4's gain map against its stripes exists from the bench, and a
 position-dependent gain can be written into the model and benched on the same held-out events.</p>''', short='X: arms tried')

@@ -100,7 +100,7 @@ def setup(D):
     for i in range(22):
         x = L + 10 + i * 42
         s.append(f'<rect x="{x}" y="{ye}" width="29" height="10" fill="{GREY}"/>')
-    s.append(sd.T(L, ye + 34, 'resistive strips along y, 550 µm on 800 µm (charge spreads along them: Y = RC)', 20, INK, 'start'))
+    s.append(sd.T(L, ye + 34, 'resistive strips along y, 486 µm on 780 µm (charge spreads along them: Y = RC)', 20, INK, 'start'))
     yk = ye + 46
     s.append(f'<rect x="{L}" y="{yk}" width="{Rr - L}" height="16" fill="{GOLD}" fill-opacity="0.35"/>')
     s.append(sd.T(Rr, yk + 13, 'kapton + glue ≈ 70 µm', 19, INK, 'end'))
@@ -129,7 +129,7 @@ def setup(D):
                               'MX17 cross-section (not to scale) and where each of today’s studies sits') + sd.row(fig, txt, gap=56),
             short='What was studied', foot='Layer numbers from docs/detector_spec (spec.py); several are from memory and flagged open there.',
             notes='The X and Y lines both read the same pads; the resistive strips run along y, so landed charge spreads along y '
-                  '(the Y view’s slow RC component) but cannot spread across strips in x except over one strip’s own 550 µm width. '
+                  '(the Y view’s slow RC component) but cannot spread across strips in x except over one strip’s own 486 µm width. '
                   'Every study here uses the June 2026 bench (Ar/iso 95/5) except where SPS (det4, H4) is named.')
 
 
@@ -713,23 +713,23 @@ def footprint_physics(D):
     for i in range(5):
         x = 80 + 78 - 63 + i * 180 + off
         s.append(f'<rect x="{x}" y="{ye}" width="127" height="20" fill="{GREY}"/>')
-    s.append(sd.T(60, ye - 12, 'resistive strips (550 µm), offset δ from the pad columns', 20, INK, 'start'))
+    s.append(sd.T(60, ye - 12, 'resistive strips (486 µm), offset δ from the pad columns', 20, INK, 'start'))
     cx = 80 + 2 * 180 + 78 + off + 20
     s.append(sd.arrow(cx, 300, cx, ye - 4, RED, 3, 14))
     s.append(sd.T(40, 60, '① the electron cloud lands: prompt width ~0.1 mm (avalanche + induction)', 20, RED, 'start'))
     s.append(sd.line(cx, ye + 10, cx - 85, ye + 10, BLUE, 5) + sd.line(cx, ye + 10, cx + 40, ye + 10, BLUE, 5))
     s.append(sd.T(40, 120, '② it spreads across its resistive strip in τ ≈ (w/2)² / D_rc ≈ 100–300 ns,', 20, BLUE, 'start'))
-    s.append(sd.T(40, 146, '    then stops at the strip edges: bounded in X (σ ≈ 0.16 mm); along y it keeps going', 20, BLUE, 'start'))
+    s.append(sd.T(40, 146, '    then stops at the strip edges: bounded in X (σ ≈ 0.14 mm); along y it keeps going', 20, BLUE, 'start'))
     s.append(sd.arrow(cx - 80, ye + 22, cx - 120, yp - 4, PURPLE, 3, 12))
     s.append(sd.T(40, 206, '③ with an offset δ the strip overlaps pad −1 only: a one-sided, late copy', 20, PURPLE, 'start'))
     fig = sd.svg(W, H, ''.join(s), 'footprint physics')
     rows = [['avalanche spread (Magboltz, 150 µm gap)', '≈ 0.025 mm', 'both'],
             ['induction through 70 µm onto 0.68 mm pads', '≈ 0.05–0.1 mm', 'both'],
-            ['spread over the resistive strip’s 550 µm width', '→ box, σ ≈ 0.16 mm, in ~100–300 ns', 'X only'],
+            ['spread over the resistive strip’s 486 µm width', '→ box, σ ≈ 0.14 mm, in ~100–300 ns', 'X only'],
             ['RC spread along the resistive strip', '2·D_rc·t, unbounded', 'Y only'],
             ['strip integration over the 0.78 mm pitch', 'already in the model (erf)', 'both']]
     tab = sd.table(['piece', 'size', 'view'], rows, 21)
-    txt = sd.col(tab, sd.callout('Expected prompt X footprint beyond the strip integration: √(0.025² + 0.08² + 0.16²) ≈ 0.18–0.2 mm. '
+    txt = sd.col(tab, sd.callout('Expected prompt X footprint beyond the strip integration: √(0.025² + 0.08² + 0.14²) ≈ 0.16–0.18 mm. '
                                  'The per-event fit’s 0.20–0.25 is the physical one; the stacks’ 0.35–0.43 add the one-sided copy '
                                  'and ~0.1 mm of track walk.', BLUE, 22), gap=22, w=620)
     D.slide('s0phys', sd.title('σ0_x ≈ 0.2–0.25 mm is what the stack-up predicts, and X differs from Y for a reason',
@@ -739,8 +739,9 @@ def footprint_physics(D):
                 '<b>Does narrowing σ0_x make physical sense?</b> Yes. The model already integrates each landing over the 0.78 mm pitch '
                 '(that alone is σ = 0.225 mm), so σ0 is only what the charge adds beyond it. The avalanche is tiny (≈ 25 µm over the '
                 '150 µm gap, Magboltz). Induction through the ≈ 70 µm kapton + glue onto 0.68 mm pads adds of order the insulator '
-                'thickness. The one large term is the resistive strip itself: charge landed on a 550 µm strip spreads across its width '
-                'until it fills it, a box of σ = 0.55/√12 = 0.16 mm. In quadrature, ≈ 0.18–0.2 mm.\n\n'
+                'thickness. The one large term is the resistive strip itself: charge landed on a 486 µm strip spreads across its width '
+                'until it fills it, a box of σ = 0.486/√12 = 0.14 mm. In quadrature, ≈ 0.16–0.18 mm. (Until 2026-12-16 this slide '
+                'used 550 µm strips, which gave 0.16 mm and 0.18–0.2 mm; the strips were measured on microscope photos.)\n\n'
                 '<b>Is it different from Y?</b> It should be. Along y the landed charge keeps spreading along the strip (RC diffusion, '
                 'width² += 2 D_rc t, the slow component the RC kernel models); across it, in x, the spread stops at the strip edges. '
                 'So Y’s effective width is dominated by RC from the first tens of ns, X’s by one bounded box.\n\n'
@@ -813,7 +814,8 @@ def asym_evidence(D):
                 'traces under the checkerboard pads) ten times too weak. My bench det2/det4/det7 numbers above are 2–2.7σ and do '
                 'not contradict its 50 %.\n\n'
                 '<b>Not a pitch beat.</b> An 800 µm resistive pitch over 780 µm pads would modulate the asymmetry with a 31.2 mm '
-                'period; the periodogram has no peak there (power 0.4–7 against a null mean of 2) or anywhere else significant.\n\n'
+                'period; the periodogram has no peak there (power 0.4–7 against a null mean of 2) or anywhere else significant. '
+                '(2026-12-16: the strips are on the 780 µm pad pitch, so no beat is expected.)\n\n'
                 '<b>Electronics crosstalk: not settled by these data.</b> Channel numbers fall with +x in every 64-channel block on '
                 'all chambers, so position and channel order never separate except at chip edges, where spatial neighbours sit on '
                 'different chips. On the beam, clusters centred on the four edge strips give aQ −0.31, +0.39, +0.27, −0.02: dominated '
@@ -835,12 +837,13 @@ def asym_mechanism(D):
             sd.col(*[sd.callout(f'<b>{a}.</b> {b}', c, 27) for a, b, c in items], gap=26))
     D.slide('asymmech', body, short='X asymmetry: mechanism?', notes=(
         'Delays measured (det3 114, det4 105, det7 120 ns) against τ = (0.275 mm)² / D_rc from each chamber’s RC arm '
-        '(det3 272, det4 270, det7 132, det2 180, det6 95 ns): the same order, shorter by up to ×2.5 on det3/det4, as expected '
+        '(det3 272, det4 270, det7 132, det2 180, det6 95 ns; with the 486 µm strips measured since, (0.243 mm)² gives 0.78 of these): the same order, shorter by up to ×2.5 on det3/det4, as expected '
         'if the overlap begins inside the strip half-width. Not a fit; D_rc is itself a bench-fitted effective constant.\n\n'
         'Predictions: a fixed sign per board; size set by the screen-print registration δ (tens of µm), so chamber-dependent '
         'and possibly varying across a board (det3’s aQ ranges 0.05–0.34 along x); no effect in Y (its strips run along the '
         'resistive strips); a 31.2 mm beat if the resistive pitch were 800 µm against the 780 µm pads. No beat is seen, which is '
-        'weak evidence that the pitches match (docs/detector_spec q_esl_geom: 800 µm was from memory).\n\n'
+        'weak evidence that the pitches match (docs/detector_spec q_esl_geom: 800 µm was from memory). '
+        'Confirmed on 2026-12-16: microscope photos give 486 µm strips on the 780 µm pad pitch, now the adopted value.\n\n'
         'Electronics crosstalk is not excluded: channel order follows position everywhere except chip edges, and the chip-edge '
         'test on det4 is dominated by the gain structure.'))
 

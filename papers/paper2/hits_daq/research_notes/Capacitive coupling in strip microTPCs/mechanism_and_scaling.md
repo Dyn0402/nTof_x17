@@ -239,6 +239,8 @@ Along the strip, D = 1/(R□c′) ≈ 1.2 mm²/µs, which gives σ ≈ 1.5 mm at
 
 **[mine, production 2026-12-14]** With the production insulator c′ is 1.19 to 1.53 times larger (44-58 µm effective instead of 70.5 µm). The repo infers R□ from the measured spreading, which fixes D = 1/(R□c′). If R□ is re-inferred, R□ falls to about 0.9-2.2 MΩ/□ and τ_w = w²/(π²D) stays at about 26 ns, because it depends only on D. If instead R□ is held at 2 MΩ/□, τ_w becomes 31-40 ns. Riegler's T₀ scales with R□ and so falls to about 1.8-2.3 ns in the first case. The 31.2 mm beat and the straddling ratio do not depend on the stack (production straddling solution: 0.236 against 0.219 of the charge on the two columns).
 
+> **Corrected 2026-12-16: there is no beat.** Microscope photos of the June boards give resistive strips 486 µm wide on the 780 µm pad pitch, with the gaps over the pad centres (nTof_x17 `docs/detector_spec/microscope_2026-12-15/FINDINGS.md`, adopted for chambers A–E). Every strip is then at δ = 0.39 mm, the straddling case below, so its imaged charge splits about 1:1 between two columns everywhere on the board. The 0.80 mm numbers below are kept as they were computed.
+
 The beat period is 0.78 × 0.80/0.02 = **31.2 mm** (≈ 40 strips). Let δ be the offset of a strip from its column centre, |δ| ≤ 0.39 mm. Overlap with the neighbouring pad column begins at |δ| = 0.165 mm. Using projected area with charge uniform across the strip:
 
 - 58 % of phases have overlap with the next column.

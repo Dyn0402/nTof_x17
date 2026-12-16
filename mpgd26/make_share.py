@@ -42,8 +42,8 @@ PROVENANCE.  Nothing here is invented:
                         deck's "One muon through the forward fit" slide use.
                         Fitted here the way production fits: (p0, w, t0) free
                         with the bundle's absolute-t0 prior, charges by NNLS.
-  the geometry drawn     0.78 mm readout pitch, 0.80 mm / 550 um resist pitch,
-  in the cartoon        both as built (MX17_Geant gerbers).
+  the geometry drawn     0.78 mm readout pitch, 0.78 mm / 486 um resist pitch
+  in the cartoon        (microscope photos, 2026-12-16; the talk drew 0.80 mm / 550 um).
 
 THE AMPLITUDES ARE NOW QUOTABLE (2026-08-18).  They were not until this week,
 and the caveat block that used to sit here said so at length.  What changed:
@@ -113,8 +113,8 @@ WORKED_EID = 1663          # f_model.WORKED_EID -- clean on both planes
 
 # the geometry the cartoon draws, as built (MX17_Geant)
 PITCH_MM = 0.780
-RESIST_PITCH_MM = 0.800
-RESIST_WIDTH_MM = 0.550
+RESIST_PITCH_MM = 0.780      # 0.800 until 2026-12-16
+RESIST_WIDTH_MM = 0.486      # 0.550 until 2026-12-16
 
 # --------------------------------------------------------------------------- #
 # THE colour rule
@@ -359,7 +359,7 @@ def _film_inset(ax, plane):
     strips."
 
     One drawing, twice, with one thing changed.  The ESL film is not a sheet:
-    it is strips, 550 um wide on an 800 um pitch, and they run along y.  Charge
+    it is strips, 486 um wide on the 780 um pad pitch, and they run along y.  Charge
     landing on one travels easily ALONG it and has to cross a gap to leave it,
     so the cloud on the film is an ellipse with its long axis in y -- the same
     ellipse in both panels, because it is the same physics.

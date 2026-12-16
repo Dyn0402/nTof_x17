@@ -3,7 +3,7 @@
   "checkerboard": "MX17_Geant response/common/channel_map.py -- L5/L6 gerber stubs: Y channel = row comb of 256 pads (col+row even), X = column comb (odd)",
   "capture": "MX17_Geant response/solver/wpot_w2.py + design/report/V6_PAD_GAPS_2026-08-08.md: prompt channel capture 0.842-0.853 (W2, floating inter-pad channels); W1 (grounded gaps) 0.665",
   "cprime": "MX17_Geant response/solver/wpot.py: c' = eps0(1/g + eps_r/d_eff), g=150 um; shipped d_eff=70.5 um (50 um kapton eps 3.5 + 18.8 um glue eps 3.2); production (2026-12-14, insulator.py): 25 um polyimide + 28 um prepreg, d_eff 44-58 um",
-  "esl": "MX17_Geant RESPONSE_SIM_PLAN.md section 1: ESL strips 550/250 um on 800 um pitch along y, bused at both y-ends only; tau_drain = L^2/(pi^2 D) = 17 ms at 2 MOhm/sq (band 1.42-2.56 measured via T2b)",
+  "esl": "ESL strips 486/294 um on the 780 um pad pitch along y (microscope photos, nTof_x17 docs/detector_spec/microscope_2026-12-15/FINDINGS.md; locked 2026-12-16), bused at both y-ends only; tau_drain = L^2/(pi^2 D) = 17 ms at 2 MOhm/sq (band 1.42-2.56 measured via T2b)",
   "diffusion": "MX17_Geant solver: D = 1/(rho_s c') = 1.0 m^2/s at 2 MOhm/sq",
   "geometry": "common/mx17_active_area.py (det A = mx17_3): pitch 398.58/512 mm, Y passivation 18.0/18.7 mm -> 465 live Y channels, live 361.9 x 398.6 mm"
  },

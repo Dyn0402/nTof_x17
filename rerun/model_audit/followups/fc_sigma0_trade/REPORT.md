@@ -37,10 +37,10 @@ mm on 0.78 mm pitch, ~70 µm under the resistive strips), routed by vias to X (L
 lever. Static induction (grounded pads, 70.5 µm kapton, 150 µm gas): 0.07 mm Gaussian-equivalent; avalanche ~0.025 mm →
 truly prompt ≤ 0.1 mm. **The fitted 0.3 mm is mostly resistive-sheet spreading within the first 60 ns sample**
 (2Ds = 0.026–0.075 mm² → σ 0.16–0.27 mm with each chamber's D). That is the only view-dependent part: along the strips (Y)
-it keeps growing (RC kernel); across (X) it stops at the strip edge (w²/12 = 0.025 mm² for 550 µm, reached in 20–57 ns).
+it keeps growing (RC kernel); across (X) it stops at the strip edge (w²/12 = 0.020 mm² for the 486 µm strips, reached in 16–45 ns; 0.025 mm² and 20–57 ns for the 550 µm assumed before 2026-12-16).
 Production has no X term, so σ0_X and Dp_X shared it. The physical X ≠ Y is bounded (σ0 0.30 → 0.34) and would make X
-*wider*; with it modelled, data show none. Pitch quantisation (800 µm strips over 780 µm pads) is the same bounded box;
-its 31.2 mm beat is not seen (cloud_basics §42).
+*wider*; with it modelled, data show none. Pitch quantisation is the same bounded box. The strips are on the 780 µm pad pitch with the gaps over the pad centres
+(locked 2026-12-16), so there is no 31.2 mm beat to look for; that no beat is seen (cloud_basics §42) agrees with this.
 
 ## Item 6 — the trade survives at the ~1 % level
 1320 held-out events/chamber, t0 pinned at the latency, per-event σ0 off; fixed σ0 arms 0.24/0.31/0.38/0.45 (both views)
@@ -74,8 +74,8 @@ map: 7/10 views better or equal (det6 Y 1.48 → 1.41°); det3 X, det4 X −0.05
 5. Systematics: −1.2 % compression, −4 % det6/det7 bright tracks, −4 % det4 Y.
 
 ## Risks
-SPS = det4 only, other gas; bench σ0 below SPS unexplained (small, unsaturated-selected samples); 550 µm / 70.5 µm geometry
-"open" in the spec; 1320 events/chamber → single-view residuals < ~4 % not significant; bow map from the same arm's
+SPS = det4 only, other gas; bench σ0 below SPS unexplained (small, unsaturated-selected samples); 70.5 µm insulator
+of the shipped model (the strips are measured since 2026-12-16: 486 on 780 µm); 1320 events/chamber → single-view residuals < ~4 % not significant; bow map from the same arm's
 events (half cross-validation); "before" arms ran older code with the per-event choice on.
 
 ## Addendum 2026-12-14: the insulator is thinner than 70.5 µm

@@ -926,8 +926,8 @@ appear on the Y plane&rdquo; reading is not an option the hardware offers.</li>
 (solved from the real stack: 50 &micro;m coverlay + 19 &micro;m glue against a
 150 &micro;m mesh gap, with the inter-pad channels floating); the mesh takes the
 rest.</li>
-<li><strong>The resistive layer is itself strips</strong> &mdash; 550 &micro;m screen-printed
-resistive lines on 800 &micro;m pitch running along y, contacting copper buses at the
+<li><strong>The resistive layer is itself strips</strong> &mdash; 486 &micro;m screen-printed
+resistive lines on the 780 &micro;m pad pitch running along y, contacting copper buses at the
 two y-ends of the active area and nothing in between. At the frozen
 2 M&Omega;/sq that drain takes <strong>&tau; &asymp; {RB['board']['tau_drain_ms']:.0f} ms</strong>: on the 9 &micro;s
 integration window the sheet is charge-conserving, and the supply current is the whole

@@ -10,6 +10,7 @@ no template, no kernel):
              in the routing: the neighbours differ in AMOUNT, with the SAME pulse shape and timing; constant
              in the track angle; constant along x if the pitches match, oscillating with the beat
              1/|1/0.780 - 1/0.800| = 31.2 mm if the resistive pitch is 800 um against the 780 um pads.
+             (2026-12-16: the pitch is 780 um, so no beat; the offset can still vary slowly over the board.)
   walk       the charge drifts sideways as it drifts down (a field tilt, a reference/chamber angle offset):
              the neighbours differ in TIMING (one gets the early charge, the other the late) and the amount
              asymmetry grows with the track angle and crosses zero at tan = -delta, not at 0.

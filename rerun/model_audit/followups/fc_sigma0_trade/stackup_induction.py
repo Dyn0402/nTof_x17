@@ -2,7 +2,7 @@
 """stackup_induction.py -- item 5 (ii): the sizes of the candidate X/Y footprint mechanisms from the board stack-up.
 
 Stack (docs/detector_spec/spec.py, from MX17_Geant AsBuiltSpec + gerbers): mesh | 150 um gas | resistive strips (ESL,
-550 um on 800 um, along the coordinate the Y view measures, 10 um) | 70.5 um kapton + glue (eps ~3.4) | L4 pads
+486 um on 780 um, the pad pitch, gaps over the pad centres (microscope photos, locked 2026-12-16; 550 on 800 until then), along the coordinate the Y view measures, 10 um) | 70.5 um kapton + glue (eps ~3.4) | L4 pads
 0.68 mm on 0.78 mm, EACH pad routed by a via to an X strip (L6) or a Y strip (L5).  Both views therefore read the
 SAME pad plane at the SAME depth: the 'deeper layer sees a wider footprint' mechanism has no lever (the buried L5/L6
 lines sit under the pads and see the charge only through the 0.1 mm pad gaps).
@@ -14,8 +14,8 @@ lines sit under the pads and see the charge only through the 0.1 mm pad gaps).
 2. RC spreading in the resistive sheet, D measured per chamber (bundle rc_D_y; SPS det4 2.2-3.0e-4 mm^2/ns): variance
    2 D s in both directions until the charge meets the strip edges (X only).  Box limit w^2/12, fill time
    tau = w^2 / (pi^2 D) (lowest mode of diffusion on a segment with reflecting ends), and 2 D s at one 60 ns sample.
-3. Resistive-strip quantisation in X: the landed charge is confined to its 550 um strip; asymptotic extra variance
-   w^2/12 (+ the gap funnelling, <= (250 um)^2/12 on the 31 % of landings that fall in a gap).
+3. Resistive-strip quantisation in X: the landed charge is confined to its 486 um strip; asymptotic extra variance
+   w^2/12 (+ the gap funnelling, <= (294 um)^2/12 on the 38 % of landings that fall in a gap).
 Writes results/stackup_induction.json and figures/stackup_mechanisms.png.
 """
 import json, os
@@ -25,7 +25,7 @@ from scipy.optimize import minimize_scalar
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PITCH = 0.78
-W_ESL, P_ESL = 0.55, 0.80
+W_ESL, P_ESL = 0.486, 0.780      # mm; 0.55, 0.80 until 2026-12-16
 D_RC = {'SPS det4 (run_71)': 2.75e-4, 'det2': 4.67e-4, 'det3': 3.44e-4, 'det4': 2.2e-4, 'det6': 5.90e-4, 'det7': 6.26e-4}
 
 
@@ -69,7 +69,7 @@ def sigma_equiv(Fref, x0s):
 def main():
     x0s = np.linspace(-PITCH / 2, PITCH / 2, 41)
     res = {'stack': dict(insulator_um=70.5, eps_insulator=3.4, gas_gap_um=150, pad_mm=0.68, pitch_mm=PITCH,
-                         esl_width_mm=W_ESL, esl_pitch_mm=P_ESL, esl_width_status='open (from memory)'),
+                         esl_width_mm=W_ESL, esl_pitch_mm=P_ESL, esl_width_status='microscope photos of the June boards, locked 2026-12-16'),
            'induction': {}, 'rc': {}}
     for d1 in (0.050, 0.0705, 0.090, 0.120):
         x, f, q = profile_1d(d1, 0.150)

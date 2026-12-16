@@ -56,7 +56,8 @@ Beam det4 (all three fields, fit to 1.3 µs and to 2.0–2.4 µs):
 ## 3 · Y's slow component is RC diffusion along the resistive strip
 
 The board (`mpgd26/scenes_chamber.py`, from the gerbers): resistive film in strips
-550 µm wide on a 0.80 mm pitch, **running along y**, 150 µm below the mesh; pads,
+550 µm wide on a 0.80 mm pitch *(corrected 2026-12-16: 486 µm on the 0.78 mm pad pitch, gaps over the pad centres,
+from microscope photos; the 550/800 µm was from memory)*, **running along y**, 150 µm below the mesh; pads,
 then Y and X readout strips below. Charge on the film can move along y (an RC
 line: sigma_y^2 grows as 2·D_rc·t) but not across the strip in x.
 
@@ -561,7 +562,8 @@ removes the gradient. The air bound comes from §21 and the bench ladder, not fr
 
 - `snap_test.py` (bench big caches, |tan| < 0.05). X centroids show no 0.80 mm (resistive-pitch)
   periodicity: Rayleigh power 0.2–1.7, where ~1 is noise. Y shows the 0.78 mm readout DNL at 12–40.
-  Snapping is < ~10 %.
+  Snapping is < ~10 %. **Reopened 2026-12-16:** the strips are 486 µm on the 0.78 mm pad pitch, so a snap would
+  show at 0.78 mm (X 0.4–4.9, against Y 12–38), with the opposite phase to the DNL. Not settled until the phase is looked at.
 - `footprint_test.py`: head-on X profiles have tails beyond the depth mixture (σ0² + D²z) on all
   five chambers. Half of the tail is in the MEDIAN event (det3 at ±3 strips: 0.0053 against a mixture of
   0.0018), so it is not only δ-electrons. A pseudo-Voigt (η 0.10–0.36, γ 0.53–0.91 mm) improves χ²
@@ -1311,7 +1313,8 @@ censoring. Next: an amplitude-dependent pulse template from bright unclipped pul
 - Bench head-on aQ (uniform illumination, so gain-averaged): det3 +0.165 ± 0.019, det2 +0.08 ± 0.04, det4 +0.08 ± 0.04,
   det7 +0.19 ± 0.07, det6 −0.02 ± 0.07. det3's varies 0.05–0.34 along x (25 mm bins, χ² 37 / 13 against flat).
 - **No 31.2 mm beat** (an 800 µm resistive pitch over 780 µm pads): periodogram power 0.4–7 at 31.2 mm against a null
-  mean of 2; no significant period in x or y.
+  mean of 2; no significant period in x or y. (2026-12-16: the strips are on the 780 µm pad pitch, so none is expected;
+  see `rerun/paper1_gap/xasym_registration/`.)
 - **Beam det4**: cluster aQ follows position (−0.27 at 105 mm … +0.39 at 205 mm): det4's strip gains. The per-channel
   test (each channel as −1 against as +1 neighbour, normalised to the ±3-strip cluster charge; a toy with symmetric
   sharing and a ×3 uncorrelated gain spread gives −0.05…0.00) reads median +0.43 ± 0.08 over 56 channels, but it is
@@ -1323,13 +1326,13 @@ censoring. Next: an amplitude-dependent pulse template from bright unclipped pul
   NB_ASYM.md, `/media/dylan/data/x17/nb_asym_raw`) finds the copy on det3's June-15 build only (84 % vs 50 % elsewhere),
   follows the board not the FEU, strongest mid-board, field-dependent; its bus-trace mechanism is ×10 too weak.
 - **Candidate mechanism (hypothesis)**: the resistive strips offset by δ from the pad columns. Landed charge spreads
-  across its 550 µm strip in τ ≈ (w/2)² / D_rc = 95–270 ns (each chamber's RC D_rc); where the strip overlaps a
+  across its 550 µm strip (486 µm since 2026-12-16, so τ is 0.78 times these) in τ ≈ (w/2)² / D_rc = 95–270 ns (each chamber's RC D_rc); where the strip overlaps a
   neighbouring pad only that side gains charge, late. Measured delays 105–120 ns: same order. Predicts delay ∝ 1/D_rc,
   nothing in Y, a fixed sign and a size set by the print registration per board. Not a model term; production's
   c1_asym stays effective.
 - **σ0_x (§38) in this light**: beyond the strip integration (the model's erf; alone σ = 0.225 mm) the prompt X
   footprint is avalanche (≈ 25 µm) ⊕ induction through ≈ 70 µm onto 0.68 mm pads (≈ 0.05–0.1) ⊕ the 550 µm strip box
-  (0.16) ≈ 0.18–0.2 mm: the per-event 0.20–0.25 is the physical value. Y differs because along y the spread continues
+  (0.16) ≈ 0.18–0.2 mm (with the 486 µm strips of 2026-12-16: box 0.14, total ≈ 0.16–0.18 mm): the per-event 0.20–0.25 is the physical value. Y differs because along y the spread continues
   (RC); across, it stops at the strip edges. The stacks' 0.35–0.43 add the one-sided copy and ~0.1 mm of track walk.
 
 Slide note: <https://dylan-neff.web.cern.ch/notes/mx17-basics-oct19.html> (`make_basics_deck.py`).

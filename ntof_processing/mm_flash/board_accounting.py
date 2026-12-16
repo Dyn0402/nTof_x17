@@ -15,7 +15,8 @@ Board facts used (sources in SOURCES below):
     uniform flash splits EXACTLY 50/50 between the views (90-degree symmetry);
   - 85 % of the charge on the resistive layer images onto the pad plane (W2
     boundary; the mesh takes the rest);
-  - the ESL is 550 um resistive strips on 800 um pitch along y, draining only at
+  - the ESL is 486 um resistive strips on the 780 um pad pitch along y (microscope
+    photos, locked 2026-12-16; this said 550 on 800 before), draining only at
     the two y-end buses, tau ~ 17 ms at the frozen 2 MOhm/sq -- so on the 9 us
     window the sheet is charge-conserving and the imon current is the whole
     per-pulse charge, delivered ~1 s later through the supply;
@@ -74,8 +75,8 @@ SOURCES = {
     'cprime': 'MX17_Geant response/solver/wpot.py: c\' = eps0(1/g + eps_r/d_eff), '
               'g=150 um; shipped d_eff=70.5 um (50 um kapton eps 3.5 + 18.8 um glue eps 3.2); '
               'production (2026-12-14, insulator.py): 25 um polyimide + 28 um prepreg, d_eff 44-58 um',
-    'esl': 'MX17_Geant RESPONSE_SIM_PLAN.md section 1: ESL strips 550/250 um on 800 um '
-           'pitch along y, bused at both y-ends only; tau_drain = L^2/(pi^2 D) = 17 ms '
+    'esl': 'ESL strips 486/294 um on the 780 um pad pitch along y (microscope photos, nTof_x17 '
+           'docs/detector_spec/microscope_2026-12-15/FINDINGS.md; locked 2026-12-16), bused at both y-ends only; tau_drain = L^2/(pi^2 D) = 17 ms '
            'at 2 MOhm/sq (band 1.42-2.56 measured via T2b)',
     'diffusion': 'MX17_Geant solver: D = 1/(rho_s c\') = 1.0 m^2/s at 2 MOhm/sq',
     'geometry': 'common/mx17_active_area.py (det A = mx17_3): pitch 398.58/512 mm, '
@@ -501,7 +502,7 @@ def main(case='shipped', hold='D'):
     for i in range(9):
         aL.add_patch(Rectangle((0.4 + i * 0.77, 5.42), 0.54, 0.24,
                                fc='#8a5a2c', ec='none'))
-    aL.text(7.45, 5.54, 'resistive strips (ESL), along y ⊗\n550/250 µm on 800 µm pitch',
+    aL.text(7.45, 5.54, 'resistive strips (ESL), along y ⊗\n486/294 µm on 780 µm pitch',
             va='center', fontsize=8)
     layer(4.55, 0.4, '#e8d9a0', ('coverlay 50 µm + glue 19 µm' if case == 'shipped' else
                                  'polyimide 25 µm + prepreg 28 µm (production)')
@@ -570,7 +571,7 @@ def main(case='shipped', hold='D'):
     aR.text(8.75, 3.5, 'one Y channel =\na comb of 256 pads\non 1.56 mm pitch\n→ 50 Ω',
             fontsize=8, color=C_DED, va='center')
     aR.text(8.75, 1.0, 'X combs\n(other parity)', fontsize=8, color=C_PAR, va='center')
-    aR.text(8.75, 6.4, 'ESL strips ∥ y\n(800 µm pitch,\nbeating the 780 µm pads)',
+    aR.text(8.75, 6.4, 'ESL strips ∥ y\n(780 µm pitch,\nthe pad pitch)',
             fontsize=8, color='#8a5a2c', va='center')
     fig.tight_layout()
     fig.savefig(FIG / f'board_stack{sfx}.png', dpi=140)

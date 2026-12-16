@@ -5,7 +5,7 @@ same width law and a view-specific readout term, for the SPS det4 RAW head-on ru
 Physics being tested (FOLLOWUPS item 5).  The avalanche (~25 um across a 150 um gap) and the drift diffusion are
 isotropic; both views read the SAME pads (0.68 mm on a 0.78 mm pitch, layer L4, 70 um under the resistive strips;
 each pad is routed to an X or a Y strip by a via -- docs/detector_spec/spec.py), so there is no readout-depth
-difference between the views.  The only anisotropic element is the resistive layer: strips 550 um wide on 800 um
+difference between the views.  The only anisotropic element is the resistive layer: strips 486 um wide on 780 um (550 on 800 until 2026-12-16)
 running along the coordinate the Y view measures.  Landed charge spreads in the resistive sheet by RC diffusion
 (sigma^2 += 2 D s, D = 1/(R_s C)) in BOTH directions, but across the strips (the X view) it stops at the strip edges.
 So the physical model is ONE sigma0 and ONE Dp for both views, ONE sheet D, with Y spreading without bound and X
@@ -14,7 +14,7 @@ bounded by the strip width.  This script measures, per event, chi2 on a grid of
     sigma0 (common law, applied to the view being fitted)  x  Dp  x  D_view
 
 where D_view is rc_D_y for Y (the production RC kernel) and, for X, a BOUNDED RC spread
-sigma^2(s) = sigma0^2 + Dp^2 u + b^2 (1 - exp(-2 D s / b^2)), b = 0.55 mm / sqrt(12) (the strip box), installed for the
+sigma^2(s) = sigma0^2 + Dp^2 u + b^2 (1 - exp(-2 D s / b^2)), b = 0.486 mm / sqrt(12) (the strip box; the arms in results/ ran with 0.55 mm), installed for the
 fit as a study override of wft.model.build_matrix_rc in this process only (no wft default changes).  D_x = 0 is the
 production X model.  --xasym A adds the one-sided delayed copy (rc_asym_x, cloud_basics §42) at every grid point.
 
@@ -38,7 +38,7 @@ DP_SPS = np.round(np.arange(0.0, 0.02001, 0.0025), 5)               # 9  (Magbol
 DP_BENCH = np.round(np.arange(0.010, 0.03401, 0.003), 5)            # 9  (Magboltz Ar/iso 95/5 ~0.022)
 DV = np.array([0.0, 1.0e-4, 2.0e-4, 3.0e-4, 4.5e-4, 6.5e-4])       # 6, rc_D_y (Y) / bounded D_x (X) [mm^2/ns]
 PKMAX_BENCH = 3200.0                                                 # bench lead-strip peak cap [ADC] (--pkmax)
-BOX_W = 0.55                                                         # resistive strip width [mm] (spec.py: 'open')
+BOX_W = 0.486                                                        # resistive strip width [mm] (microscope, locked 2026-12-16; the arms in results/ used 0.55)
 REF_SPS = dict(sigma_p0_x=0.29, sigma_p0_y=0.32, Dp=0.008, rc_D_y=2.2e-4)
 _EV = None; _CAL = None; _KIND = None; _XASYM = 0.0
 

@@ -18,9 +18,9 @@ MX17_Full_Geant uses, mirrored in scripts/model/mx17_model.py):
   micromesh            woven, 19 um wire / 44.5 um opening (Asada MS-400/19, 63.5 um pitch, calendered to 23 um)
   amplification gap    150 um, mesh to the resistive film         [garfield_sim/
                                                                    mm_config.py]
-  (1) ESL resistive strips  550 um wide, 250 um gaps -> 0.80 mm   [confirmed
-                       pitch, a 10 um screen-printed film. NOT the   2026-08-06]
-                       0.78 mm readout pitch; the pads show through.
+  (1) ESL resistive strips  486 um wide, 294 um gaps -> 0.78 mm   [microscope,
+                       pitch, the pad pitch, gaps over the pad       2026-12-16]
+                       centres; a 10 um screen-printed film. The talk drew 550/800.
   (2) L4 readout PADS  0.68 mm square on the 0.78 mm grid --      [gerber]
                        the layer this figure was missing until
                        2026-08-17.  88 % Cu over the active area.
@@ -61,12 +61,12 @@ N_STRIPS = 512                # mx17_m1_map.csv
 STRIP_PITCH_MM = G.MX17_ACTIVE_MM / (N_STRIPS - 1)   # 0.780 mm, the design pitch
 STRIP_WIDTH_MM = 0.500        # gerber: 0.5 mm copper on the 0.78 mm pitch
 
-# The screen-printed ESL film has its OWN pitch -- 0.80 mm, not the 0.78 mm of
-# the readout -- so the resistive strips walk slowly across the pads underneath.
-# That is not a detail to smooth over: it is why the pads show through the gaps
-# in the board-peel figure next to this one.
-RESIST_PITCH_MM = 0.800
-RESIST_WIDTH_MM = 0.550       # 550 um wide, 250 um gaps (confirmed 2026-08-06)
+# The screen-printed ESL film is on the readout pitch, 0.78 mm, with the gaps over
+# the pad centres (microscope photos, locked 2026-12-16). The talk drew its own
+# 0.80 mm pitch walking across the pads; that was from memory and is wrong.
+# (The talk was drawn with 550 um on 0.80 mm; corrected 2026-12-16 from microscope photos. The slides as given are not rebuilt.)
+RESIST_PITCH_MM = 0.780
+RESIST_WIDTH_MM = 0.486       # 486 um wide, 294 um gaps (550/250 until 2026-12-16)
 
 PAD_PITCH_MM = 0.780          # L4: 0.68 mm square pads on the readout grid
 PAD_SIZE_MM = 0.680
@@ -232,9 +232,9 @@ def build(p, explode=EXPLODE, window=WIN_MM, track=True):
                **S.mat('copper', COL_PADS))
     anchor('pads', z)
 
-    # the ESL film: black strips on their own 0.80 mm pitch over a kapton
-    # sheet -- deliberately NOT the readout pitch, which is why the pads show
-    # through the gaps in the board-peel figure beside this one
+    # the ESL film: black strips on the 0.78 mm pad pitch over a kapton sheet
+    # (until 2026-12-16 drawn on their own 0.80 mm pitch); the pads show through
+    # the gaps
     z, t, _ = L['resist']
     # the 50 um kapton the film is printed on: muted on purpose, so it reads as
     # the substrate under the black strips and not as a layer of its own

@@ -312,9 +312,11 @@ fits exclude the field gradients the single-field fits had wandered to. The temp
 
 <h2>The X view (for the model, not the gas)</h2>
 <ul>
-<li><b>No snapping to the resistive strips</b> (<code>snap_test.py</code>): X charge centroids show no 0.80 mm (resistive
-pitch) periodicity on any chamber (Rayleigh power 0.2–1.7, ~1 for noise); Y shows the 0.78 mm readout non-linearity
-strongly (12–40). Snapping is below ~10 %.</li>
+<li><b>Snapping to the resistive strips: open again</b> (<code>snap_test.py</code>): X charge centroids show no 0.80 mm
+periodicity on any chamber (Rayleigh power 0.2–1.7, ~1 for noise); Y shows the 0.78 mm readout non-linearity
+strongly (12–40). This was read as snapping below ~10 %. However, the strips are on the 0.78 mm pad pitch (measured 2026-12-16),
+so snapping would appear at 0.78 mm, where X shows 0.4–4.9, weaker than Y. Strip centres lie between the pads, so snapping and
+the readout non-linearity pile centroids up at opposite phases and can cancel. The phase of the 0.78 mm term decides it.</li>
 <li><b>X's footprint has tails beyond the depth mixture</b> (<code>footprint_test.py</code>), present in the median event
 (not only δ-electrons); a pseudo-Voigt (10–35 % Lorentzian, γ 0.5–0.9 mm) describes them. Implemented as opt-in wft keys
 (<code>lor_frac_x</code>, <code>lor_gamma_x</code>), bit-identical when absent. It does <b>not</b> change the X angle
