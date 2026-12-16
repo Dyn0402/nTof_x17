@@ -1,5 +1,18 @@
 # Handoff
 
+## What the new detector information changes in the analysis — written 2026-12-16 (dylan-MS-7C84)
+
+**Resume:** read `docs/detector_spec/REWORK_PLAN_2026-12-16.md`, get Dylan's four decisions (its section 5), then start with steps 1 to 3 there.
+
+- Synthesis of the board, insulator, mesh, strip, sheet-resistance and field-cage facts of 14 to 16 December. Nothing was rerun.
+- No reconstruction has to be redone. The n_TOF stage 3 of pass 2 does not wait for any of it.
+- New: the closed X-asymmetry study should be reopened (the 780 µm print is the case it left open; the 11-30 one-phase fit agrees).
+- New: the simulations and the γ-flash accounting spread the charge 1.3 to 2.3 times too fast (A to D). With the measured values the 17 ms drain becomes
+  23 to 41 ms, and chamber A's recovery fits without an offset. Not yet corrected in `mm_flash/insulator.py` or `ntof_gamma_flash/`.
+- New: the edge bias follows the resistor chains (A and C inwards, E not, B large and not symmetric). T7's "chambers A, C and E" is not supported for E.
+- Before the next Geant4 production, the header needs the strips, foils, pillars and rings (table in section 3.2).
+- Small scripts and their output: `docs/detector_spec/rework_2026-12-16/`.
+
 ## Field cage ("degrader") recorded: rings, pogo pin, resistor chain — updated 2026-12-16 (dylan-MS-7C84)
 
 **Resume:** Dylan reviews the rewritten T7 field-cage paragraphs (`\askDylan` box); then edit, pull, `overleaf.sh push paper1_techreport`.

@@ -6,6 +6,8 @@ in place.
 
 **Detector description changed on 2026-12-14.** The board, the insulator under the resistive strips and the mesh changed. `CHANGES_2026-12-14.md` in this folder is the single ledger: what changed, which numbers follow, which simulation has which chamber, and what is still to do in each folder. The production stack-up and Bertrand Mehl's answers are in `stackup_3498A/README.md`.
 
+**What to rework in the analysis:** `REWORK_PLAN_2026-12-16.md` (priorities, reruns, reopened questions, what to leave alone).
+
 - `spec.py` — **the data**: every part, each value with a status (`ok` confirmed, `cad` CAD/gerber, `asm` assumed,
   `open` unknown) and its source, the side-view stack, the open questions, the glossary (calendering), the four chambers.
   The numbers come from `MX17_Geant/shared/MX17ModuleGeometry.hh` (`AsBuiltSpec`) and `MX17_Geant/design/*.md`;

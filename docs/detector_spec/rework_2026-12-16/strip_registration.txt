@@ -1,0 +1,9 @@
+A: measured mean f1 0.940, amplitude f1 0.113 +- 0.012, a_Q 0.100 +- 0.041; period 760 mm; the offset changes by +388 um over 400 mm in x, -134 um in y
+   486/780, gap charge 'stay': sigma 513 um, amplitude f1 0.055, a_Q 0.017
+   486/780, gap charge 'nearest': sigma 476 um, amplitude f1 0.166, a_Q 0.064
+E: measured mean f1 0.609, amplitude f1 0.195 +- 0.019, a_Q 0.217 +- 0.033; period 357 mm; the offset changes by +864 um over 400 mm in x, -127 um in y
+   486/780, gap charge 'stay': sigma 333 um, amplitude f1 0.088, a_Q 0.058
+   486/780, gap charge 'nearest': sigma 274 um, amplitude f1 0.267, a_Q 0.257
+B: measured mean f1 0.955, amplitude f1 0.185 +- 0.031, a_Q 0.091 +- 0.031; period 444 mm; the offset changes by -262 um over 400 mm in x, -652 um in y
+   486/780, gap charge 'stay': sigma 522 um, amplitude f1 0.053, a_Q 0.017
+   486/780, gap charge 'nearest': sigma 485 um, amplitude f1 0.162, a_Q 0.061

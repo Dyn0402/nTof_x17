@@ -1,0 +1,8 @@
+simulations: D_sheet 1.003 m2/s, D_eff 0.88, drain 17.1 ms
+A            D_eff 0.38 m2/s, rho_s 3.7 MOhm/sq, drain 41 ms; simulated spreading too fast by x2.3
+B            D_eff 0.51 m2/s, rho_s 2.7 MOhm/sq, drain 30 ms; simulated spreading too fast by x1.7
+C            D_eff 0.46 m2/s, rho_s 3.0 MOhm/sq, drain 34 ms; simulated spreading too fast by x1.9
+D            D_eff 0.68 m2/s, rho_s 2.1 MOhm/sq, drain 23 ms; simulated spreading too fast by x1.3
+E (H4 beam)  D_eff 0.22 m2/s, rho_s 6.4 MOhm/sq, drain 70 ms; simulated spreading too fast by x4.0
+rho_s 1.9 MOhm/sq: D_sheet 0.82 m2/s, drain 21 ms
+rho_s 2.9 MOhm/sq: D_sheet 0.54 m2/s, drain 32 ms

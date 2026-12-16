@@ -1,0 +1,12 @@
+A tau 17 ms, no offset  : deficit at t = 0 9.3 +- 0.6 %          , chi2 54.8/7, p 1.7e-09
+A tau 17 ms, offset free: deficit at t = 0 4.6 +- 0.9 %, c 0.982, chi2 7.9/6, p 0.24
+A tau 41 ms, no offset  : deficit at t = 0 5.7 +- 0.3 %          , chi2 12.2/7, p 0.095
+A tau 41 ms, offset free: deficit at t = 0 4.2 +- 0.9 %, c 0.992, chi2 8.8/6, p 0.18
+C tau 17 ms, no offset  : deficit at t = 0 8.4 +- 0.7 %          , chi2 53.5/7, p 3e-09
+C tau 17 ms, offset free: deficit at t = 0 2.7 +- 1.1 %, c 0.980, chi2 12.2/6, p 0.058
+C tau 34 ms, no offset  : deficit at t = 0 5.5 +- 0.4 %          , chi2 20.3/7, p 0.0049
+C tau 34 ms, offset free: deficit at t = 0 2.7 +- 1.0 %, c 0.986, chi2 10.2/6, p 0.11
+D tau 17 ms, no offset  : deficit at t = 0 14.2 +- 4.4 %          , chi2 6.6/3, p 0.084
+D tau 17 ms, offset free: deficit at t = 0 -0.2 +- 7.4 %, c 0.980, chi2 0.8/2, p 0.66
+D tau 23 ms, no offset  : deficit at t = 0 9.4 +- 2.7 %          , chi2 4.7/3, p 0.2
+D tau 23 ms, offset free: deficit at t = 0 0.2 +- 5.4 %, c 0.981, chi2 0.8/2, p 0.66
