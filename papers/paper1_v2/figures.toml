@@ -329,6 +329,13 @@ section_state = "partial"
 note = "2026-11-24. Appendix app:gapmap. From audit test r1 (r625:perview, golden mesh, b = 0.5, beta 1.28, 8 x 8 cells, constant removed, tilt in mrad). 25 June day long run."
 producer = "cd rerun/paper1_gap/audit && ../../../.venv/bin/python paperfig.py <work>"
 
+[fig.hv_junction]
+title = "Technical report Sec. 2: the resistive strips at the copper HV bus, microscope photos of 6 May (a) and 10 June 2026 (b, c)"
+state = "current"
+source = "papers/paper1_v2/figs/out/hv_junction.pdf"
+producer = "X17_CONSTRUCTION=<photos> .venv/bin/python docs/detector_spec/microscope_2026-12-15/analysis/make_figures.py (writes analysis/figures/fig_hv_junction.pdf next to the photos; copy it to papers/paper1_v2/figs/out/hv_junction.pdf)"
+note = "2026-12-16: from Stephan's microscope photos of 2026-12-15 (EOS mx17_construction/microscope_2026-12-15/analysis/figures/). The photos are on the laptop and EOS only, so the output is kept in the repo. Replaces the placeholder for Stephan's HV-contact photo."
+
 [fig.material_pies]
 title = "v5 Sec. 2: material of a chamber in two pies (x/X0 in front of the drift gas by layer, whole chamber by part) and the scattering angle in front of the drift gas against electron energy"
 state = "current"

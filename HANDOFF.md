@@ -19,13 +19,16 @@ askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_b
 - Dossier and `docs/detector_spec/spec.py` updated (foils, silver, HV contact, sheet resistance). Spec page rebuilt locally, NOT republished.
 
 **Next steps:**
-1. Stephan: probe type, HV-contact photo (paste meeting the side of the copper step) and what the 39 um includes, the
-   screen (TomoMu first, new screen for June?), the grit (800 or 4000), PCB 6/2 after sanding?, M2/M4 card wiring,
-   Arnaud Bonenfant and Enzo Casalotti.
-2. Dylan: what to thank Pierfrancesco for (message cut off), funding lines, cable types.
-3. Fig. 3 redraw at 486/780 with a stainless mesh; the other items of `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
+1. Stephan: probe type; is the bright region in `hv_junction` the Ni/Au bus, and a side view of the step if he has one;
+   the screen (TomoMu first, new screen for June?); the grit (800 or 4000); M2/M4 wiring (neighbours or spread) and a
+   drawing; Enzo Casalotti's name.
+2. Dylan: what to thank Pierfrancesco for (\tbw in the acknowledgements); EURO-LABS wording check with Alberto; other
+   funding lines and the SPS H4 beam time; cable types.
+3. Redraw `hv_junction` at paper size (panel titles too small; producer `docs/detector_spec/microscope_2026-12-15/analysis/make_figures.py`,
+   photos on the laptop/EOS only). Fig. 3 at 486/780 with a stainless mesh; `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
 4. Put v5 + the report on Overleaf when Dylan says so (two new projects; v2 stays frozen).
-5. Decided 12-16: no PCB->chamber mapping (unknowable); mesh tension "about 12 N/cm"; affiliation INFN LNL.
+5. Decided 12-16: no PCB->chamber mapping; mesh "about 12 N/cm"; affiliation INFN LNL; all boards sanded before
+   integration; HV-contact copper from Bertrand's stack-up (30 um, ~5 um Ni, 0.1 um Au); Arnaud Bonenfant; Floethner with umlaut.
 
 **Gotchas / decisions:**
 - Build v5 before the report (xr). Both use the JINST template; newtx lives in `~/texmf` (desktop only, user tree).

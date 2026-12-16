@@ -95,8 +95,8 @@ the English. `[?]` marks a reading I am unsure of. Dates are day/month. Currents
 **Sheet resistance.** Four boards were measured before the bulk with a surface-resistance probe on nine points each,
 all read as MΩ/□ (to confirm). **Before sanding** (10 June): PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5. **After sanding**: PCB 4
 3.1 (1.8 to 3.9 over nine points, 10 June), PCB 6 3 ± 0.5 and PCB 2 4 (15 June, "mesure et ponçage"; taken as after
-sanding, Dylan 2026-12-16). Sanding removes a little paste, so it raises the sheet resistance (PCB 4: 2.5 → 3.1). The
-chambers were built from sanded boards. On a Suragus reference sheet of 10.16 kΩ/□ the probe read
+sanding, Dylan 2026-12-16). Sanding removes a little paste, so it raises the sheet resistance (PCB 4: 2.5 → 3.1). All
+boards were sanded before they were integrated into a chamber (Dylan, 2026-12-16). On a Suragus reference sheet of 10.16 kΩ/□ the probe read
 13 kΩ/□, about 28 % high, so the values corrected by that factor are 2.0 to 3.5 MΩ/□. Stephan quoted "about
 3 MΩ/□, ± 40–50 %" at the meeting of 2026-12-15.
 
