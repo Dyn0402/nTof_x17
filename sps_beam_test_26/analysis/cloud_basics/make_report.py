@@ -312,11 +312,14 @@ fits exclude the field gradients the single-field fits had wandered to. The temp
 
 <h2>The X view (for the model, not the gas)</h2>
 <ul>
-<li><b>Snapping to the resistive strips: open again</b> (<code>snap_test.py</code>): X charge centroids show no 0.80 mm
-periodicity on any chamber (Rayleigh power 0.2–1.7, ~1 for noise); Y shows the 0.78 mm readout non-linearity
-strongly (12–40). This was read as snapping below ~10 %. However, the strips are on the 0.78 mm pad pitch (measured 2026-12-16),
-so snapping would appear at 0.78 mm, where X shows 0.4–4.9, weaker than Y. Strip centres lie between the pads, so snapping and
-the readout non-linearity pile centroids up at opposite phases and can cancel. The phase of the 0.78 mm term decides it.</li>
+<li><b>Snapping to the resistive strips: not seen, and hard to see</b> (<code>snap_test.py</code>, <code>snap_toy.py</code>,
+FINDINGS §44). The strips are on the 0.78 mm pad pitch (measured 2026-12-16), so snapping would pile X centroids up on the
+pad-column boundaries, at the opposite phase to the readout non-linearity. The 0.78 mm power of the original 5-strip test
+(X 0.4–4.9, Y 12–38) is mostly the window's own non-linearity, which falls to the noise level with 7 strips. With 7 strips
+the X phase is near 0° on all five chambers, and with the registration map of each board the pile-up term on the strips
+is +0.025 ± 0.023, consistent with zero. A toy shows that full snapping would give only +0.015 to +0.027 on all events,
+because the cloud is wide compared with the pitch. On the narrowest third of events, full snapping that also moves the
+charge landing in the gaps is disfavoured at about 3σ. Snapping of the charge landing on the strips is not excluded.</li>
 <li><b>X's footprint has tails beyond the depth mixture</b> (<code>footprint_test.py</code>), present in the median event
 (not only δ-electrons); a pseudo-Voigt (10–35 % Lorentzian, γ 0.5–0.9 mm) describes them. Implemented as opt-in wft keys
 (<code>lor_frac_x</code>, <code>lor_gamma_x</code>), bit-identical when absent. It does <b>not</b> change the X angle

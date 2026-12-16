@@ -558,12 +558,13 @@ plateau RISING by ~10 %. With a field gradient, the electronics undershoot and a
 single-field bench fits are degenerate (they push k and air to their limits). The drift scan (§21)
 removes the gradient. The air bound comes from §21 and the bench ladder, not from these fits.
 
-## 23 · X model: no snapping; the footprint tails are real but do not limit resolution
+## 23 · X model: snapping not seen (§44); the footprint tails are real but do not limit resolution
 
 - `snap_test.py` (bench big caches, |tan| < 0.05). X centroids show no 0.80 mm (resistive-pitch)
   periodicity: Rayleigh power 0.2–1.7, where ~1 is noise. Y shows the 0.78 mm readout DNL at 12–40.
-  Snapping is < ~10 %. **Reopened 2026-12-16:** the strips are 486 µm on the 0.78 mm pad pitch, so a snap would
-  show at 0.78 mm (X 0.4–4.9, against Y 12–38), with the opposite phase to the DNL. Not settled until the phase is looked at.
+  ~~Snapping is < ~10 %.~~ **Withdrawn 2026-12-16 (§44):** the strips are 486 µm on the 0.78 mm pad pitch, and the
+  5-strip power at 0.78 mm (X 0.4–4.9, Y 12–38) is mostly the window's own DNL. The phase test finds no pile-up on the
+  strips, but on all events it cannot tell no snapping from full snapping.
 - `footprint_test.py`: head-on X profiles have tails beyond the depth mixture (σ0² + D²z) on all
   five chambers. Half of the tail is in the MEDIAN event (det3 at ±3 strips: 0.0053 against a mixture of
   0.0018), so it is not only δ-electrons. A pseudo-Voigt (η 0.10–0.36, γ 0.53–0.91 mm) improves χ²
@@ -1373,3 +1374,48 @@ What it does not rule out: a real term that is not a delayed copy of the centre 
 pulse, not aQ); a different size on the other boards (det2 aQ +0.08, det7 +0.19, det6 −0.02); the head-on bias being
 partly absorbed in the data by the bundle's w0/kw (the bench's measured X bias is +0.00° on det3, which the toy
 cannot test because it has no calibration step).
+
+## 44 · The snap test at 0.78 mm: no pile-up on the resistive strips, and little power to see one (2026-12-16, desktop)
+
+> `snap_test.py` → `results/snap_test.json` (complex harmonics with errors, bins, the registration-map fit);
+> `snap_toy.py` → `results/snap_toy*.json`. Table and verdict: `results/snap_phase_2026-12-16.md`.
+
+- **Geometry.** X strip n joins the X pads of pad column n, so the strip-map position 0.78 n mm is the centre of both the
+  readout strip and the pad column (in the caches pos / 0.78 equals the geometric channel index exactly, in both views).
+  With the gaps over the pad centres, the resistive-strip centres lie on the pad-column boundaries. We use
+  θ = 2π x / 0.78 mm. A pile-up at θ = 0 is on the pad centres, where the estimator's DNL puts it. A pile-up at 180° is on
+  the nominal resistive-strip centres. The 0.39 mm harmonic has phase 0 for both, so it does not separate them. Y runs
+  along the resistive strips, so its 0.78 mm term is pure readout.
+- **The 0.78 mm power of the original test is mostly the 5-strip window.** A centroid over a fixed window is pulled
+  toward the peak strip, and the pull grows with the cloud width. Y's first harmonic falls from 0.63–0.80 (3 strips) to
+  0.05–0.22 (5 strips) to 0.03–0.07 (7 strips; noise 0.03–0.04), always near 0°. Y's 5-strip power is larger than X's
+  because Y's profile is wider (peak strip 0.29–0.33 of the 5-strip charge, against 0.42–0.49 in X). So the weak X power
+  in §23 does not mean that something in X cancels the DNL.
+- **7-strip phases, X:** A 0.026 ± 0.021 at −15 ± 64°, B 0.074 ± 0.032 at +15 ± 28°, C 0.019 ± 0.021 at +28 ± 81°,
+  D 0.056 ± 0.033 at −4 ± 43°, E 0.091 ± 0.028 at +49 ± 20°. The projection on 0° is positive on all five chambers,
+  +0.044 ± 0.013 combined (Y +0.030 ± 0.012). No bin of four along x or y shows a 180° component beyond 2σ.
+- **With the registration map** of `rerun/paper1_gap/xasym_registration` (over the bench area its phase covers 16–165° on
+  A, −92–206° on B, −9–248° on E), we fit z = D + P exp(−iφ) + Q sin φ. P is a pile-up on the mapped strip centres.
+  P = +0.050 ± 0.040 (A), −0.004 ± 0.045 (B), +0.021 ± 0.036 (E), +0.025 ± 0.023 combined. On the narrowest third of
+  events by peak fraction it is +0.003 ± 0.049. That cut favours clouds centred on a readout strip, but this goes into D,
+  not into P.
+- **The centroid moves toward the mapped strip** by +44 ± 24 (A), +22 ± 17 (B) and +66 ± 24 µm (E) per unit sin φ
+  (3-strip DNL peak), +39 ± 12 µm combined. This is the ±1 asymmetry a1 = B sin φ seen through the centroid, which moves
+  by 0.78 mm × a1 / 2, i.e. 40–100 µm for |B| 0.1–0.27. It agrees in sign and size, but it is not independent of the
+  registration fit: the map was fitted to the asymmetry of the same boards and sessions.
+- **Sensitivity (toy).** `snap_toy.py` matches det3's X profile and its 5- and 7-strip harmonics with D = 0.20 mm/√cm and
+  a ±1 sharing of 0.3. On all events, full snapping gives P = +0.015 to +0.027: the test has no power. Both the DNL and the
+  snapping shift of a centroid are averages over a cloud that is wide compared with the pitch, and both are suppressed by
+  roughly exp(−2π²σ²/p²). On the narrowest third (20 % strip gain spread), full snapping gives P = +0.067 if only the
+  charge landing on a strip moves, and +0.167 if the gap charge also moves to the nearest strip.
+- **Verdict.** Snapping is not seen. Full snapping that also moves the gap charge is disfavoured at about 3σ (narrowest
+  third, against the map). Full snapping of the charge landing on the strips is not excluded (1.3σ). The test cannot
+  separate "no snapping" from it. "Snapping below ~10 %" (§23) was not supported by the original test and is withdrawn.
+  A phase near 180° is not by itself a sign of snapping either: a wide cloud gives a 5-strip DNL at 180° in the toy, and
+  C's Y view (no registration) has its 5-strip term at 178° ± 39°.
+- What it does not rule out: partial or full snapping of the charge landing on the strips; a snap of the prompt charge
+  alone (we use the time-integrated charge); a strip offset that varies faster than the per-board plane of the map; any
+  conclusion if the map is wrong and the strips sit everywhere with the gaps over the pad centres (then only the nominal
+  test applies, and it has no power). The 3000-event caches limit the statistics (358–932 head-on events per view); the
+  full bench runs hold more events. The resistive strips do imprint X, in the shape of the cloud (sharing and asymmetry
+  follow the registration), not as a pile-up of centroids.

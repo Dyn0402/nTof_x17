@@ -1283,9 +1283,12 @@ def s_x_arms(D, d):
 <code>compare_bench_lor.json</code>): rcf3 refits σ0,x, σ0,y and D_rc,y; rcf4x adds D_rc,x (it fits to 0–1.2×10⁻⁵, against 3.6–5.9×10⁻⁴ for Y,
 so rcf4x ≡ rcf3); rcfD frees Dp too; rcmlor/rcmlor2 replace part of the prompt Gaussian by a Lorentzian (pseudo-Voigt tails,
 η 0.10–0.36, γ 0.53–0.91 mm), which improves the head-on profile χ² by 17–37 % but not the angle.</p>
-<p>Charge snapping to the resistive-strip centres was rejected for X because X centroids show no 0.80 mm periodicity (Rayleigh
-power 0.2–1.7 where ~1 is noise, FINDINGS §23). The strips are on the 0.78 mm pad pitch (2026-12-16), so that test looked at the wrong
-period, and the question is open again: at 0.78 mm X shows 0.4–4.9 against 12–38 for Y.</p>
+<p>Charge snapping to the resistive-strip centres was first rejected for X because X centroids show no 0.80 mm periodicity
+(FINDINGS §23). The strips are on the 0.78 mm pad pitch (2026-12-16), so the test was redone at 0.78 mm with the phase
+(FINDINGS §44). X centroids show no pile-up on the strips, at the nominal phase or with each board's registration map
+(pile-up term +0.025 ± 0.023). However, the cloud is wide compared with the pitch, so full snapping would change this
+term by only 0.015–0.027. Only full snapping that also moves the charge landing in the gaps is disfavoured (about 3σ,
+narrowest third of events). The 0.78 mm power of the original 5-strip test is mostly the window's own non-linearity.</p>
 <p>What remains open on X: (1) the excess width growth (next slide), which the model takes empirically but does not explain;
 (2) det4's X deficit. Both can be pursued on data in hand: det4's gain map against its stripes exists from the bench, and a
 position-dependent gain can be written into the model and benched on the same held-out events.</p>''', short='X: arms tried')
