@@ -100,42 +100,45 @@ boards were sanded before they were integrated into a chamber (Dylan, 2026-12-16
 13 kΩ/□, about 28 % high, so the values corrected by that factor are 2.0 to 3.5 MΩ/□. Stephan quoted "about
 3 MΩ/□, ± 40–50 %" at the meeting of 2026-12-15.
 
-**Comparison with the data.** The charge spread along the strips gives 1.1–2.0 MΩ/□ (central production insulator,
-W1 kernels; bracket over the insulator 1.0–2.2; W2 kernels about 7 % higher). Re-solved on 2026-12-16 for the
-measured strip geometry (486 µm on 780 µm, gaps over the pad centres; `strip_geom_spread.py` here, results in
-`strip_geom_spread_2026-12-16.jsonl`): 203.5 ns to spread one pitch at 1 MΩ/□ against 201.4 ns for the 550/800 strips, so the band
-moves by 1 % (1.13–2.01). **Nothing downstream needs to be rerun for the sheet resistance.** The probe reads higher than
-the data by a factor of 1.5 to 2, which is inside its ± 50 %. If the probe reads the strip pattern as a uniform sheet,
-it measures ρ_s / 0.62 (the coverage), and the film value is 1.2–2.2 MΩ/□, in agreement. This depends on the probe,
-which we do not know. The older shape fits of the Y wings (MX17_Geant FRESH_LOOK §20.2) wanted 3.1–4.3 MΩ/□ in
-production-insulator terms, close to the raw probe values.
+**The probe (Stephan's three photos, 2026-12-16; `probe_geometry.py`).** Two parallel bars of conductive fabric on foam, 40 mm
+long, with a 20 mm opening (18 to 20 mm on the photos). The resistive strips are isolated, so the bars lie across them and
+about 51 strips conduct in parallel. The probe therefore reads the paste value divided by the coverage (486/780 = 0.623).
+The notebook numbers are MOhm/sq, that is the meter reading times 40/20 (Dylan, 2026-12-16).
 
-**The probe, and the paste values (2026-12-16, after Stephan's three photos; `probe_geometry.py` and `.json` here).** The
-probe is two parallel bars of conductive fabric on foam, read by an ohmmeter through two wires. Stephan gives a 20 mm
-opening and 40 mm long bars. Scaled on the ruler in the photos, the opening is about 18 mm and the bars are about 40 mm long
-and 8 mm wide. This replaces the sentence above that says we do not know the probe.
+**Paste value (`rhos_compare.py`, `.json`, `.png`).** The unknowns are the opening (19 +- 1 mm) and the reading of the
+reference sheet (13.x for 10.16 kOhm/sq). If its excess is contact resistance, it does not matter at MOhm. If it is a scale error, the values drop by 0.73
+to 0.78. We give every case between the two the same weight. The notebook value is then multiplied by **0.564 +- 0.056** (limits 0.46 to 0.69).
 
-- **The coverage correction applies.** The strips are isolated from each other, so the current flows only along them and
-  the bars must lie across them. About 51 strips then conduct in parallel, and the probe reads the paste value divided by
-  the coverage (486/780 = 0.623). The paste value is therefore the uniform-sheet value times 0.623.
-- **Open: is the notebook number already per square?** On a uniform sheet the probe covers 20/40 = 0.5 square, so the
-  ohmmeter shows half the sheet resistance. The notebook writes "Mohm", without a square.
+| board | notebook | paste, MOhm/sq | full range (points and unknowns) |
+|---|---|---|---|
+| PCB 4, sanded | 3.07 | 1.7 +- 0.2 | 0.8-2.7 |
+| PCB 6, sanded | 3.0 | 1.7 +- 0.2 | 1.1-2.4 |
+| PCB 2, sanded | 4.0 | 2.3 +- 0.4 | 1.6-3.1 |
+| **mean, sanded** | 3.36 | **1.9 +- 0.2** | |
+| PCB 4, before | 2.5 | 1.4 +- 0.2 | 0.9-2.1 |
+| PCB 1, before | 4.5 | 2.5 +- 0.3 | 1.8-3.5 |
 
-| board, after sanding | notebook | A: already per square, x 0.623 | A with the reference sheet, x 0.78 | B: raw ohms, x 2 x 0.623 |
-|---|---|---|---|---|
-| PCB 4 | 3.07 | 1.91 | 1.49 | 3.83 |
-| PCB 6 | 3.0 | 1.87 | 1.46 | 3.74 |
-| PCB 2 | 4.0 | 2.49 | 1.95 | 4.98 |
-| mean | 3.36 | **2.09** | 1.63 | 4.18 |
+**Comparison with the data.** The right quantity is the RC diffusion constant that pass 1 fits on the Y view of each chamber (`rc_D_y`),
+converted with the response solver and the production insulator (D = 14.2 +- 0.7 x 1e-4 mm2/ns at 1 MOhm/sq).
 
-- With an 18 mm opening instead of 20 mm, case B is 11 % higher. Case A is 11 % higher too if Stephan multiplied by 2.
-- **Case A is more likely, but this is an inference.** The reference sheet of 10.16 kOhm/sq can give at most 5.2 kOhm on the meter
-  (3.0 to 3.8 if the sheet is wider than the probe), and the notebook says 13. Case B therefore needs 8 to 10 kOhm of contact resistance, more
-  than the sheet itself. Case A needs 1.3 to 3.6 kOhm. Stephan also quoted "about 3 MOhm/sq".
-- **The reference-sheet factor is doubtful.** If the excess is a contact resistance of a few kOhm, it is negligible
-  at MOhm and should not be applied. We keep it as the low side only.
-- Against the charge spread (1.13-2.01, bracket 1.0-2.2): case A agrees, case B is about 2.7 times higher. Case B would instead agree with
-  the Y-wing shape fits (3.1-4.3 in production-insulator terms). The answer therefore decides between our two estimates.
+| chamber | rc_D_y, 1e-4 mm2/ns | paste, MOhm/sq | full range |
+|---|---|---|---|
+| A (det3) | 3.8 | 3.7 +- 0.8 | 3.0-5.8 |
+| B (det2) | 5.1 | 2.8 +- 0.6 | 2.3-3.9 |
+| C (det6) | 4.6 | 3.1 +- 0.9 | 1.5-4.6 |
+| D (det7) | 6.8 | 2.1 +- 0.4 | 1.5-2.9 |
+| **mean A-D** | | **2.9, scatter 0.7** | |
+| E (det4), H4 beam | 2.2 | 6.5 +- 0.7 | 5.0-8.4 |
+| E (det4), bench fits | 3.0-5.5 | 3.5 +- 0.7 | 2.2-5.4 |
+
+The probe and the RC fit agree within a factor of 1.5, with the fit higher. This is 1.5 to 2 sigma with a common 20 % on the fit. Chamber E in
+the beam stands out, and its beam and bench fits disagree with each other (cloud_basics FINDINGS 27), so that is a question about
+our fit and not for Stephan. The Y-wing shape fit on chamber A (3.1-4.3) agrees with its RC fit (3.7).
+
+**The band 1.1-2.0 MOhm/sq (T2b) should no longer be quoted.** It reads the time constants 230 ns (X) and 410 ns (Y) of the retired copy
+kernel as the time to spread one pitch. X has no resistive spreading, so its end of the band is not a measurement of the sheet
+resistance, and RESPONSE_SIM_PLAN section 3 already says that these times are not comparable to the kernels.
+`strip_geom_spread.py` stays valid for the kernel side (the strip geometry moves the spreading by 1 %).
 
 **Board to chamber.** Dylan (2026-12-16): there is no way of knowing which PCB number became which chamber, so we
 drop this. What the pages do say: D2 (bulked Friday 12 June, larger pillars) is chamber B (det2), and D3 (16 June) is chamber A
