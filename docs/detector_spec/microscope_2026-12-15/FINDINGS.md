@@ -297,9 +297,8 @@ January and 294 µm in April and May.
 give a weaker beat. 0.1414 per column is also close to 9/64 = 0.1406, a harmonic of the 64-channel chips. The other chip
 harmonics (at most 0.047) and the empty Y view argue against an electronics effect, but do not exclude it.
 
-**The resistance probe.** He confirms that it covers several strips over a certain length, and will give the numbers. It
-then averages over strips and gaps. If it reads the pattern as a uniform sheet, the paste itself is the reading × 0.62.
-The boards after sanding (3.0–4 MΩ/□, or 2.3–3.1 with the reference-sheet correction) become 1.5–1.9 MΩ/□, inside the
-1.13–2.01 MΩ/□ of the charge spread.
+**The resistance probe** covers several strips, so its reading has to be corrected for the coverage of 0.62. Stephan's
+photos of the probe came the same day, and the paste values are in
+`../stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md` ("The probe, and the paste values").
 
 **One question is enough to close it:** was a new screen, with 486 µm strips on 780 µm, used for the boards of 8–10 June?

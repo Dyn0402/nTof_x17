@@ -2,7 +2,7 @@
 
 ## Paper I v5 + technical report after the Stephan meeting — updated 2026-12-16 (dylan-MS-7C84)
 
-**Resume:** waiting on Stephan's answers (list in Next steps); apply them, then `standalone.py` + `overleaf.sh push` both.
+**Resume:** read Stephan's next email (June screen, probe numbers); apply it, then `standalone.py` + `overleaf.sh push` both.
 
 **Goal:** apply Dylan's list from the 2026-12-15 meeting with Stephan to Paper I v5 (now the working version) and the report.
 
@@ -15,6 +15,10 @@
 - Report: JINST template (jinstpub-local fallback), new readout (T2b) and material (T2c) sections, HV contact, no silver,
   sheet resistance (Sec. 2.5), notebook currents; xr now points to v5.
 - Material model: Al 0.2 um on window and back foil, back foil 60 um, strips at 486/780 fill (`make_material_stack.py`).
+- Screens (12-16 afternoon): January-May print = M-Cube screen, 683 um (photos, MultiGen v4 table, and a beat in the May cosmic
+  data); chambers A, B, E show no such beat, C weak, D no test. `microscope_2026-12-15/FINDINGS.md` §10, `analysis/strip_beat.py`.
+- CAD figures from Stephan's renders: v5 Fig. 4 (`chamber_cad`) and report Fig. 1 (`chamber_cad_tr`), both by
+  `papers/paper1_v2/figs/make_chamber_cad.py`. Pushed to Overleaf; local builds 66 and 48 pages, not compiled there since.
 - Dossier and `docs/detector_spec/spec.py` updated (foils, silver, HV contact, sheet resistance). Spec page rebuilt locally, NOT republished.
 
 **Next steps:**
@@ -27,6 +31,9 @@
    field-cage rings (3D model expected
    12-16); chamber B's resistor chain; the 1.70 mm board slot and Rohacell grade; which chambers had the residue; Enzo.
 3. Dylan: what to thank Pierfrancesco for.
+   When he confirms the June screen: report T2 "For the June production a new screen ... appears to have been made" becomes a
+   statement, and "most likely came from a screen ... (TomoMu)" can name the M-Cube screen and 683 um. Dylan (12-16): wait for
+   his email before changing that text.
 4. After Stephan answers on the strips: Fig. 3 at 486/780 with a stainless mesh, and the rest of
    `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md` (MX17_Geant constants, Geant4).
 5. Decided 12-16: cathode 9 um Cu one side; mesh stainless (grade unknown), built floating, now grounded at the corners;
@@ -36,6 +43,9 @@
 **Gotchas / decisions:**
 - Build v5 before the report (xr). Both use the JINST template; newtx lives in `~/texmf` (desktop only, user tree).
 - v5 `sections/A0_material.tex` and `material_table.tex` are no longer input; the report has the material section now.
+- Stephan's email of 12-16 describes the winter screens only. It is not a contradiction of 486/780 for June (FINDINGS §10).
+- The MX17_Geant X-asymmetry follow-up (§15) used "no beat in June" to say the simulation overstates the strips. With a 780 um
+  print no beat is expected, so that conclusion falls (`RESISTIVE_STRIPS_REWRITE.md`, status box). Not corrected in that repo yet.
 - `papers/paper1_v2/figs/make_material_stack_literal.py` is someone else's work in progress: not committed by this session.
 
 ## SiPM wall undershoot and the summing board — updated 2026-12-16 (dylan-MS-7C84)
