@@ -1,0 +1,295 @@
+{
+ "per_chamber": {
+  "A": {
+   "det": "det3",
+   "n_subruns": 72,
+   "R_GOhm_median": 2.975,
+   "I_uA_range": [
+    0.03,
+    0.37
+   ],
+   "V_range": [
+    99.8,
+    1100.0
+   ]
+  },
+  "B": {
+   "det": "det2",
+   "n_subruns": 30,
+   "R_GOhm_median": 249.937,
+   "I_uA_range": [
+    0.002,
+    0.009
+   ],
+   "V_range": [
+    999.5,
+    1000.2
+   ]
+  },
+  "C": {
+   "det": "det6",
+   "n_subruns": 30,
+   "R_GOhm_median": 2.722,
+   "I_uA_range": [
+    0.254,
+    0.29
+   ],
+   "V_range": [
+    699.5,
+    699.5
+   ]
+  },
+  "D": {
+   "det": "det7",
+   "n_subruns": 30,
+   "R_GOhm_median": 3.018,
+   "I_uA_range": [
+    0.227,
+    0.238
+   ],
+   "V_range": [
+    700.0,
+    700.2
+   ]
+  },
+  "E": {
+   "det": "det4",
+   "n_subruns": 18,
+   "R_GOhm_median": 1.953,
+   "I_uA_range": [
+    0.307,
+    0.307
+   ],
+   "V_range": [
+    599.5,
+    599.5
+   ]
+  }
+ },
+ "per_run": [
+  {
+   "chamber": "A",
+   "run": "mx17_det1_det2_overnight_6-17-26",
+   "n_subruns": 11,
+   "V": [
+    999.5,
+    999.5
+   ],
+   "I_uA": [
+    0.336,
+    0.337
+   ],
+   "R_GOhm_median": 2.975
+  },
+  {
+   "chamber": "A",
+   "run": "mx17_det2_det3_overnight_6-22-26",
+   "n_subruns": 19,
+   "V": [
+    1000.2,
+    1000.2
+   ],
+   "I_uA": [
+    0.337,
+    0.34
+   ],
+   "R_GOhm_median": 2.968
+  },
+  {
+   "chamber": "A",
+   "run": "mx17_det3_det4_overnight_6-23-26",
+   "n_subruns": 16,
+   "V": [
+    600.0,
+    600.0
+   ],
+   "I_uA": [
+    0.2,
+    0.2
+   ],
+   "R_GOhm_median": 3.0
+  },
+  {
+   "chamber": "A",
+   "run": "mx17_det3_p2_det1_overnight_6-27-26",
+   "n_subruns": 1,
+   "V": [
+    1000.0,
+    1000.0
+   ],
+   "I_uA": [
+    0.336,
+    0.336
+   ],
+   "R_GOhm_median": 2.976
+  },
+  {
+   "chamber": "A",
+   "run": "mx17_det3_saturday_scan_6-27-26",
+   "n_subruns": 25,
+   "V": [
+    99.8,
+    1100.0
+   ],
+   "I_uA": [
+    0.03,
+    0.37
+   ],
+   "R_GOhm_median": 2.994
+  },
+  {
+   "chamber": "B",
+   "run": "mx17_det1_det2_overnight_6-17-26",
+   "n_subruns": 11,
+   "V": [
+    1000.0,
+    1000.2
+   ],
+   "I_uA": [
+    0.003,
+    0.007
+   ],
+   "R_GOhm_median": 200.05
+  },
+  {
+   "chamber": "B",
+   "run": "mx17_det2_det3_overnight_6-22-26",
+   "n_subruns": 19,
+   "V": [
+    999.5,
+    999.5
+   ],
+   "I_uA": [
+    0.002,
+    0.009
+   ],
+   "R_GOhm_median": 333.167
+  },
+  {
+   "chamber": "C",
+   "run": "mx17_det6_det7_hv_scan_6-26-26",
+   "n_subruns": 21,
+   "V": [
+    699.5,
+    699.5
+   ],
+   "I_uA": [
+    0.254,
+    0.261
+   ],
+   "R_GOhm_median": 2.732
+  },
+  {
+   "chamber": "C",
+   "run": "mx17_det6_det7_overnight_6-26-26",
+   "n_subruns": 9,
+   "V": [
+    699.5,
+    699.5
+   ],
+   "I_uA": [
+    0.277,
+    0.29
+   ],
+   "R_GOhm_median": 2.454
+  },
+  {
+   "chamber": "D",
+   "run": "mx17_det6_det7_hv_scan_6-26-26",
+   "n_subruns": 21,
+   "V": [
+    700.0,
+    700.0
+   ],
+   "I_uA": [
+    0.227,
+    0.238
+   ],
+   "R_GOhm_median": 3.07
+  },
+  {
+   "chamber": "D",
+   "run": "mx17_det6_det7_overnight_6-26-26",
+   "n_subruns": 9,
+   "V": [
+    700.2,
+    700.2
+   ],
+   "I_uA": [
+    0.232,
+    0.237
+   ],
+   "R_GOhm_median": 2.993
+  },
+  {
+   "chamber": "E",
+   "run": "mx17_det3_det4_overnight_6-23-26",
+   "n_subruns": 16,
+   "V": [
+    599.5,
+    599.5
+   ],
+   "I_uA": [
+    0.307,
+    0.307
+   ],
+   "R_GOhm_median": 1.953
+  },
+  {
+   "chamber": "E",
+   "run": "mx17_det4_day_6-24-26",
+   "n_subruns": 2,
+   "V": [
+    599.5,
+    599.5
+   ],
+   "I_uA": [
+    0.307,
+    0.307
+   ],
+   "R_GOhm_median": 1.953
+  }
+ ],
+ "A_drift_scan": {
+  "points": [
+   [
+    99.8,
+    0.03
+   ],
+   [
+    299.8,
+    0.097
+   ],
+   [
+    500.0,
+    0.165
+   ],
+   [
+    700.0,
+    0.233
+   ],
+   [
+    900.2,
+    0.301
+   ],
+   [
+    1000.0,
+    0.336
+   ],
+   [
+    1100.0,
+    0.37
+   ]
+  ],
+  "slope_uA_per_kV": 0.3402,
+  "R_GOhm": 2.94,
+  "intercept_uA": -0.0047
+ },
+ "per_resistor_GOhm": {
+  "A (/3)": 0.992,
+  "C (/3)": 0.907,
+  "D (/3)": 1.006,
+  "E (/2)": 0.977,
+  "E_over_A": 0.656
+ }
+}

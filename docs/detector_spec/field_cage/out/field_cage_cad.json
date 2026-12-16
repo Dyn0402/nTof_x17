@@ -1,0 +1,410 @@
+{
+ "step": "/media/ucla/work/lnl_x17/cad/mx17_module/MX17 2026 v1.3 05 06 2026.stp",
+ "z_mesh_frame_bottom": 272.8470513374812,
+ "readout_top": 272.9470515374847,
+ "cathode_depth_mm": 30.0,
+ "n_boards": 4,
+ "boards_identical": true,
+ "board": {
+  "length_mm": 408.4,
+  "thickness_mm": 1.617,
+  "height_mm": 31.6,
+  "copper_um": 17.0,
+  "board_um": 1600.0,
+  "bottom_mm": -0.0,
+  "top_mm": 31.6,
+  "bands": [
+   {
+    "from_mm": -0.0,
+    "to_mm": 5.0,
+    "copper": false
+   },
+   {
+    "from_mm": 5.0,
+    "to_mm": 10.0,
+    "copper": true
+   },
+   {
+    "from_mm": 10.0,
+    "to_mm": 15.0,
+    "copper": false
+   },
+   {
+    "from_mm": 15.0,
+    "to_mm": 20.0,
+    "copper": true
+   },
+   {
+    "from_mm": 20.0,
+    "to_mm": 25.0,
+    "copper": false
+   },
+   {
+    "from_mm": 25.0,
+    "to_mm": 30.0,
+    "copper": true
+   },
+   {
+    "from_mm": 30.0,
+    "to_mm": 31.6,
+    "copper": false
+   }
+  ],
+  "holes": [
+   {
+    "diameter_mm": 2.2,
+    "depth_mm": 7.5
+   },
+   {
+    "diameter_mm": 1.6,
+    "depth_mm": 12.5
+   },
+   {
+    "diameter_mm": 1.6,
+    "depth_mm": 12.5
+   },
+   {
+    "diameter_mm": 1.6,
+    "depth_mm": 12.5
+   },
+   {
+    "diameter_mm": 1.6,
+    "depth_mm": 12.5
+   },
+   {
+    "diameter_mm": 1.6,
+    "depth_mm": 12.5
+   },
+   {
+    "diameter_mm": 1.6,
+    "depth_mm": 12.5
+   },
+   {
+    "diameter_mm": 2.0,
+    "depth_mm": 22.5
+   }
+  ]
+ },
+ "all_boards": [
+  {
+   "length_mm": 408.4,
+   "thickness_mm": 1.617,
+   "height_mm": 31.6,
+   "copper_um": 17.0,
+   "board_um": 1600.0,
+   "bottom_mm": -0.0,
+   "top_mm": 31.6,
+   "bands": [
+    {
+     "from_mm": -0.0,
+     "to_mm": 5.0,
+     "copper": false
+    },
+    {
+     "from_mm": 5.0,
+     "to_mm": 10.0,
+     "copper": true
+    },
+    {
+     "from_mm": 10.0,
+     "to_mm": 15.0,
+     "copper": false
+    },
+    {
+     "from_mm": 15.0,
+     "to_mm": 20.0,
+     "copper": true
+    },
+    {
+     "from_mm": 20.0,
+     "to_mm": 25.0,
+     "copper": false
+    },
+    {
+     "from_mm": 25.0,
+     "to_mm": 30.0,
+     "copper": true
+    },
+    {
+     "from_mm": 30.0,
+     "to_mm": 31.6,
+     "copper": false
+    }
+   ],
+   "holes": [
+    {
+     "diameter_mm": 2.2,
+     "depth_mm": 7.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 2.0,
+     "depth_mm": 22.5
+    }
+   ]
+  },
+  {
+   "length_mm": 408.4,
+   "thickness_mm": 1.617,
+   "height_mm": 31.6,
+   "copper_um": 17.0,
+   "board_um": 1600.0,
+   "bottom_mm": -0.0,
+   "top_mm": 31.6,
+   "bands": [
+    {
+     "from_mm": -0.0,
+     "to_mm": 5.0,
+     "copper": false
+    },
+    {
+     "from_mm": 5.0,
+     "to_mm": 10.0,
+     "copper": true
+    },
+    {
+     "from_mm": 10.0,
+     "to_mm": 15.0,
+     "copper": false
+    },
+    {
+     "from_mm": 15.0,
+     "to_mm": 20.0,
+     "copper": true
+    },
+    {
+     "from_mm": 20.0,
+     "to_mm": 25.0,
+     "copper": false
+    },
+    {
+     "from_mm": 25.0,
+     "to_mm": 30.0,
+     "copper": true
+    },
+    {
+     "from_mm": 30.0,
+     "to_mm": 31.6,
+     "copper": false
+    }
+   ],
+   "holes": [
+    {
+     "diameter_mm": 2.2,
+     "depth_mm": 7.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 2.0,
+     "depth_mm": 22.5
+    }
+   ]
+  },
+  {
+   "length_mm": 408.4,
+   "thickness_mm": 1.617,
+   "height_mm": 31.6,
+   "copper_um": 17.0,
+   "board_um": 1600.0,
+   "bottom_mm": 0.0,
+   "top_mm": 31.6,
+   "bands": [
+    {
+     "from_mm": 0.0,
+     "to_mm": 5.0,
+     "copper": false
+    },
+    {
+     "from_mm": 5.0,
+     "to_mm": 10.0,
+     "copper": true
+    },
+    {
+     "from_mm": 10.0,
+     "to_mm": 15.0,
+     "copper": false
+    },
+    {
+     "from_mm": 15.0,
+     "to_mm": 20.0,
+     "copper": true
+    },
+    {
+     "from_mm": 20.0,
+     "to_mm": 25.0,
+     "copper": false
+    },
+    {
+     "from_mm": 25.0,
+     "to_mm": 30.0,
+     "copper": true
+    },
+    {
+     "from_mm": 30.0,
+     "to_mm": 31.6,
+     "copper": false
+    }
+   ],
+   "holes": [
+    {
+     "diameter_mm": 2.2,
+     "depth_mm": 7.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 2.0,
+     "depth_mm": 22.5
+    }
+   ]
+  },
+  {
+   "length_mm": 408.4,
+   "thickness_mm": 1.617,
+   "height_mm": 31.6,
+   "copper_um": 17.0,
+   "board_um": 1600.0,
+   "bottom_mm": 0.0,
+   "top_mm": 31.6,
+   "bands": [
+    {
+     "from_mm": 0.0,
+     "to_mm": 5.0,
+     "copper": false
+    },
+    {
+     "from_mm": 5.0,
+     "to_mm": 10.0,
+     "copper": true
+    },
+    {
+     "from_mm": 10.0,
+     "to_mm": 15.0,
+     "copper": false
+    },
+    {
+     "from_mm": 15.0,
+     "to_mm": 20.0,
+     "copper": true
+    },
+    {
+     "from_mm": 20.0,
+     "to_mm": 25.0,
+     "copper": false
+    },
+    {
+     "from_mm": 25.0,
+     "to_mm": 30.0,
+     "copper": true
+    },
+    {
+     "from_mm": 30.0,
+     "to_mm": 31.6,
+     "copper": false
+    }
+   ],
+   "holes": [
+    {
+     "diameter_mm": 2.2,
+     "depth_mm": 7.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 1.6,
+     "depth_mm": 12.5
+    },
+    {
+     "diameter_mm": 2.0,
+     "depth_mm": 22.5
+    }
+   ]
+  }
+ ]
+}
