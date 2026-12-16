@@ -1,0 +1,27 @@
+# Sheet resistance of the resistive strips: one value (2026-12-16)
+
+**Use 3.8 ± 0.5 MΩ/□ for the paste, "about 4 MΩ/□" in text.** Use the value of the chamber where a chamber is named. `report.html` has the figure.
+
+| | MΩ/□ | source |
+|---|---|---|
+| probe on the sanded boards | 4.0 ± 0.7 | `../stephan_bulklab_notes_2026-12-08/` |
+| charge spread, mean of five chambers | 3.6 ± 0.7 | `synthesis.py` |
+| gain recovery after the γ flash, A (full recovery assumed) | 5.3 (4.0 to 7.3) | `flash_tau_free.py` |
+| the same, C | 7.5 (5.0 to 13.4) | same, weak |
+
+By chamber (mean and spread of three readings of the same charge spread): A 4.0 ± 1.0, B 2.9 ± 0.4, C 2.9 ± 1.0, D 2.3 ± 0.2, E 5.7 ± 0.7.
+
+## What was closed
+- **Probe against charge spread** (was 4.0 against 2.9). The 2.9 left out chamber E. With E the mean is 3.6, and the difference is 0.4 ± 1.0.
+- **Chamber E, beam against bench** (was 2.2 against 3.0 to 5.5 × 10⁻⁴ mm²/ns). The bench range came from fits of Y alone that assumed the drift diffusion. The joint
+  X and Y fit measures it and gives 2.57, flat from 2.2 to 3.0 (`sps_beam_test_26/analysis/cloud_basics/FINDINGS.md` §28, 12 October). The beam spot is not a special place on the board (1.1 × the board mean).
+- **Conversion** (`strip_capacitance.py`). Real strips over real pads have 6 % more capacitance than the sheet formula. This would lower ρ by 6 %. It is not applied.
+
+## What stays open
+- **The chambers differ by a factor 2.5** (D to E). The probe found 2.8 to 5.2 between boards, and a factor 2.2 between single points of PCB 4. Inside one chamber D varies by about 10 to 13 % rms (`d_map.py`, chamber A). We do not know which board became which chamber.
+- **The three readings of the charge spread are not independent.** They share the conversion and most of the data. On C they differ by a factor 2.
+- **The probe's conversion assumes that all 51 strips under the bars are in contact.** If some are not, the probe value is too high. With 46 in contact the two means are equal.
+  Point-like contacts would also add a resistance proportional to ρ, which would lower the result to 1.4 to 1.9. The charge spread disfavors this.
+- **The flash value assumes that the gain recovers fully.** With a free offset neither chamber constrains the resistance (A 0.7 to 6.0).
+
+A 3.8 MΩ/□ strip drains in 41 ms. The γ-flash accounting still uses 17 ms (n_TOF work, not touched here).

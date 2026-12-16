@@ -1,0 +1,25 @@
+A n 14506
+  blind: phi0 1.63 a -0.82+-0.06 b +0.20+-0.03 B [-0.133 -0.251 -0.    -0.082] -> sharing cos -0.118+-0.005 sin -0.006+-0.008 psi -3+-4 deg, p(null) 0.0090
+  joint: phi0 1.63 a -0.72+-0.05 b +0.22+-0.02 a0 -0.020+-0.023 B [-0.162 -0.27  -0.015 -0.113]+-[0.025 0.022 0.033 0.025] As -0.127+-0.006  dchi2 phase 2092 (9 par) vs quadratics 1937 (12)
+  strip pitch - pad pitch +0.70+-0.05 um, rotation +0.27+-0.03 mrad
+B n 5567
+  blind: phi0 1.04 a -0.42+-0.05 b -1.70+-0.10 B [-0.17  -0.057] -> sharing cos -0.091+-0.004 sin -0.011+-0.009 psi -7+-5 deg, p(null) 0.0047
+  joint: phi0 1.02 a -0.38+-0.03 b -1.62+-0.04 a0 -0.002+-0.006 B [-0.171 -0.057]+-[0.007 0.013] As -0.091+-0.004  dchi2 phase 905 (7 par) vs quadratics 804 (12)
+  strip pitch - pad pitch +0.37+-0.03 um, rotation -2.01+-0.05 mrad
+C n 1432
+  blind: phi0 0.46 a -0.16+-0.27 b +0.19+-0.15 B [-0.198] -> sharing cos -0.043+-0.220 sin +0.002+-0.105 psi +3+-84 deg, p(null) 0.7297
+  joint: phi0 2.89 a +0.44+-0.19 b +0.07+-0.08 a0 +0.004+-0.011 B [-0.058]+-[0.018] As -0.400+-0.105  dchi2 phase 85 (6 par) vs quadratics 152 (12)
+  strip pitch - pad pitch -0.43+-0.18 um, rotation +0.09+-0.10 mrad
+D n 689
+  blind: phi0 1.33 a +0.39+-0.34 b +0.31+-0.23 B [-0.277] -> sharing cos -0.035+-0.200 sin +0.240+-0.167 psi +82+-57 deg, p(null) 0.8727
+  joint: phi0 4.30 a -1.14+-0.16 b +0.23+-0.06 a0 -0.066+-0.018 B [-0.038]+-[0.022] As -0.278+-0.042  dchi2 phase 191 (6 par) vs quadratics 204 (12)
+  strip pitch - pad pitch +1.10+-0.15 um, rotation +0.28+-0.08 mrad
+E n 913
+  blind: phi0 2.18 a -0.98+-0.21 b +0.49+-0.30 B [-0.117 -0.189] -> sharing cos -0.168+-0.036 sin +0.057+-0.053 psi +19+-14 deg, p(null) 0.0567
+  joint: phi0 2.41 a -1.19+-0.09 b +0.38+-0.07 a0 +0.019+-0.020 B [-0.096 -0.174]+-[0.043 0.027] As -0.166+-0.016  dchi2 phase 195 (7 par) vs quadratics 196 (12)
+  strip pitch - pad pitch +1.15+-0.09 um, rotation +0.47+-0.09 mrad
+controls: planes of A and B on boards without the 780 um print (cos, sin of the sharing; sin of a1)
+  May   plane A: s1 cos -0.010 sin +0.061, a1 sin +0.011 (+-0.007)
+  May   plane B: s1 cos +0.012 sin +0.007, a1 sin +0.000 (+-0.007)
+  det1  plane A: s1 cos -0.003 sin +0.001, a1 sin -0.012 (+-0.009)
+  det1  plane B: s1 cos -0.020 sin -0.014, a1 sin -0.007 (+-0.009)

@@ -135,6 +135,9 @@ converted with the response solver and the production insulator (D = 14.2 +- 0.7
 | E (det4), H4 beam | 2.2 | 6.5 +- 0.7 | 5.0-8.4 |
 | E (det4), bench fits | 3.0-5.5 | 3.5 +- 0.7 | 2.2-5.4 |
 
+**Superseded the same day by `../sheet_resistance_2026-12-16/README.md`: chamber E's bench value is 2.6 (5.5 MOhm/sq) and agrees with the beam; the five
+chambers average 3.6 +- 0.7, against 4.0 +- 0.7 for the probe.**
+
 The probe (4.0 +- 0.7) and the RC fit (2.9, with a common uncertainty of about 20 %) agree at about 1 sigma, with the probe higher by 1.4. Chamber E in
 the beam stands out, and its beam and bench fits disagree with each other (cloud_basics FINDINGS 27), so that is a question about
 our fit and not for Stephan. The Y-wing shape fit on chamber A (3.1-4.3) agrees with its RC fit (3.7).

@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheet resistance of the resistive strips</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:940px;margin:auto;padding:24px 18px;color:#1b2430}img{max-width:100%}td{padding:5px 10px;border-bottom:1px solid #d9dde3}table{border-collapse:collapse}pre{font-size:.75rem;overflow-x:auto;background:#f5f6f8;padding:10px}figcaption{color:#52606d;font-size:.9rem}</style><h1>Sheet resistance of the resistive strips: one value (2026-12-16)</h1>
+<p><b>Use 3.8 ± 0.5 MΩ/□ for the paste, "about 4 MΩ/□" in text.</b> Use the value of the chamber where a chamber is named. <code>report.html</code> has the figure.</p>
+<table>
+<tr><td></td><td>MΩ/□</td><td>source</td></tr>
+<tr><td>probe on the sanded boards</td><td>4.0 ± 0.7</td><td><code>../stephan_bulklab_notes_2026-12-08/</code></td></tr>
+<tr><td>charge spread, mean of five chambers</td><td>3.6 ± 0.7</td><td><code>synthesis.py</code></td></tr>
+<tr><td>gain recovery after the γ flash, A (full recovery assumed)</td><td>5.3 (4.0 to 7.3)</td><td><code>flash_tau_free.py</code></td></tr>
+<tr><td>the same, C</td><td>7.5 (5.0 to 13.4)</td><td>same, weak</td></tr>
+</table>
+<p>By chamber (mean and spread of three readings of the same charge spread): A 4.0 ± 1.0, B 2.9 ± 0.4, C 2.9 ± 1.0, D 2.3 ± 0.2, E 5.7 ± 0.7.</p>
+<figure><img src="synthesis.png" alt="sheet resistance per board and chamber"><figcaption>Blue: the probe on three sanded boards. Orange: the charge spread on the five chambers, with three ways to read it. The blue and the orange bands are the two means with their uncertainties. The order of the boards is not the order of the chambers.</figcaption></figure>
+<h2>What was closed</h2>
+<ul>
+<li><b>Probe against charge spread</b> (was 4.0 against 2.9). The 2.9 left out chamber E. With E the mean is 3.6, and the difference is 0.4 ± 1.0.</li>
+<li><b>Chamber E, beam against bench</b> (was 2.2 against 3.0 to 5.5 × 10⁻⁴ mm²/ns). The bench range came from fits of Y alone that assumed the drift diffusion. The joint X and Y fit measures it and gives 2.57, flat from 2.2 to 3.0 (<code>sps_beam_test_26/analysis/cloud_basics/FINDINGS.md</code> §28, 12 October). The beam spot is not a special place on the board (1.1 × the board mean).</li>
+<li><b>Conversion</b> (<code>strip_capacitance.py</code>). Real strips over real pads have 6 % more capacitance than the sheet formula. This would lower ρ by 6 %. It is not applied.</li>
+</ul>
+<h2>What stays open</h2>
+<ul>
+<li><b>The chambers differ by a factor 2.5</b> (D to E). The probe found 2.8 to 5.2 between boards, and a factor 2.2 between single points of PCB 4. Inside one chamber D varies by about 10 to 13 % rms (<code>d_map.py</code>, chamber A). We do not know which board became which chamber.</li>
+<li><b>The three readings of the charge spread are not independent.</b> They share the conversion and most of the data. On C they differ by a factor 2.</li>
+<li><b>The probe's conversion assumes that all 51 strips under the bars are in contact.</b> If some are not, the probe value is too high. With 46 in contact the two means are equal. Point-like contacts would also add a resistance proportional to ρ, which would lower the result to 1.4 to 1.9. The charge spread disfavors this.</li>
+<li><b>The flash value assumes that the gain recovers fully.</b> With a free offset neither chamber constrains the resistance (A 0.7 to 6.0).</li>
+</ul>
+<p>A 3.8 MΩ/□ strip drains in 41 ms. The γ-flash accounting still uses 17 ms (n_TOF work, not touched here).</p><h2>Output of the scripts</h2><h3>synthesis.txt</h3><pre>chamber   D: pass1 joint shape   rho_s: pass1 joint shape   mean +- spread of the methods
+A           3.8   2.8   4.3            3.7   5.1   3.3          4.0 +- 1.0
+B           5.1   4.2   5.5            2.8   3.4   2.6          2.9 +- 0.4
+C           4.6   7.9   3.7            3.1   1.8   3.8          2.9 +- 1.0
+D           6.8   5.7   5.9            2.1   2.5   2.4          2.3 +- 0.2
+E           2.2   2.6   2.8            6.5   5.5   5.1          5.7 +- 0.7
+mean of the five chambers, per method: [3.6 3.7 3.4]; all: 3.6 +- 0.7 (chamber rms 1.3, 1.3 without the method scatter); A-D only 3.0
+probe, sanded boards: 4.0 +- 0.7; difference +0.4 +- 1.0 (0.4 sigma)
+strips in contact that would make the two equal: 46 of 51
+combined: 3.8 +- 0.5 MOhm/sq; drain time of a strip 41 ms
+</pre><h3>d_map.txt</h3><pre>d ln f2 / d ln D = 0.68,  d ln f3 / d ln D = 1.54
+A n 8120, 4x4 cells: f2: rms of D 13 % (stat 1, intrinsic 13), max/min 1.46; f3: rms of D 10 % (stat 1, intrinsic 10), max/min 1.33; corr(f2, f3) 0.94
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[0.86 0.86 0.88 0.88]
+    [1.05 1.   0.95 0.99]
+    [1.06 1.07 1.08 1.14]
+    [0.89 0.91 0.97 1.11]]
+E n 4100, 4x4 cells: f2: rms of D 30 % (stat 15, intrinsic 26), max/min 3.18; f3: rms of D 12 % (stat 21, intrinsic 0), max/min 1.60; corr(f2, f3) 0.81
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[0.99 0.75 1.12 0.99]
+    [1.03 1.12 1.2  0.97]
+    [0.82 0.94 1.04 0.89]
+    [0.9  0.87 0.94 0.87]]
+   beam spot (y as in the strip map): D / board mean 1.10+-0.04 (f2), 1.11+-0.02 (f3), n 183
+   beam spot (y mirrored): D / board mean 1.13+-0.04 (f2), 1.19+-0.03 (f3), n 225
+D n 983, 2x2 cells: f2: rms of D 14 % (stat 3, intrinsic 14), max/min 1.36; f3: rms of D 11 % (stat 2, intrinsic 11), max/min 1.25; corr(f2, f3) 0.98
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[0.9  0.96]
+    [1.12 1.11]]
+B n 845, 2x2 cells: f2: rms of D 8 % (stat 2, intrinsic 8), max/min 1.19; f3: rms of D 12 % (stat 1, intrinsic 11), max/min 1.28; corr(f2, f3) 0.92
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[1.05 0.93]
+    [1.17 0.92]]
+</pre><h3>strip_capacitance.txt</h3><pre>sheet formula c&#x27; = 0.644 uF/m2
+neighbours float  strip centred on a pad  : c&#x27; 0.726 uF/m2, / sheet 1.13, / same strip over continuous copper 1.00
+neighbours float  a quarter off           : c&#x27; 0.696 uF/m2, / sheet 1.08, / same strip over continuous copper 0.96
+neighbours float  strip over the border   : c&#x27; 0.692 uF/m2, / sheet 1.08, / same strip over continuous copper 0.95
+neighbours float  continuous copper 0.726 (1.13 x sheet); gaps across the strips x0.97; with the gaps along the strips too: c&#x27; = 0.680 = 1.06 x sheet
+neighbours ground strip centred on a pad  : c&#x27; 0.726 uF/m2, / sheet 1.13, / same strip over continuous copper 1.00
+neighbours ground a quarter off           : c&#x27; 0.696 uF/m2, / sheet 1.08, / same strip over continuous copper 0.96
+neighbours ground strip over the border   : c&#x27; 0.692 uF/m2, / sheet 1.08, / same strip over continuous copper 0.95
+neighbours ground continuous copper 0.726 (1.13 x sheet); gaps across the strips x0.97; with the gaps along the strips too: c&#x27; = 0.680 = 1.06 x sheet
+</pre><h3>flash_tau_free.txt</h3><pre>A full recovery: tau 58 ms (45 to 81), chi2 9.4/6 -&gt; rho_s 5.3 MOhm/sq (4.0 to 7.3)
+A offset free  : tau 18 ms (8 to 66), chi2 7.9/5 -&gt; rho_s 1.6 MOhm/sq (0.7 to 6.0)
+C full recovery: tau 82 ms (56 to 148), chi2 9.4/6 -&gt; rho_s 7.5 MOhm/sq (5.0 to 13.4)
+C offset free  : tau 600 ms (26 to 600), chi2 9.0/5 -&gt; rho_s 54.3 MOhm/sq (2.3 to 54.3)
+</pre></html>

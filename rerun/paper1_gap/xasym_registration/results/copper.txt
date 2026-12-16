@@ -1,0 +1,9 @@
+nominal                                                            sig 200: s1 0.3146 a1 +0.0000 sig 350: s1 0.5736 a1 +0.0000
+one edge 30 um back on every pad                                   sig 200: s1 0.3121 a1 +0.0000 sig 350: s1 0.5711 a1 +0.0000
+one edge a 30 um wedge on every pad                                sig 200: s1 0.3143 a1 +0.0004 sig 350: s1 0.5731 a1 +0.0004
+thickness gradient, 20 % over the board (exaggerated x1000)        sig 200: s1 0.3138 a1 -0.0028 sig 350: s1 0.5725 a1 -0.0022
+pad width gradient, 60 um over the board (exaggerated x200)        sig 200: s1 0.3145 a1 -0.0016 sig 350: s1 0.5734 a1 +0.0004
+all pads 60 um narrower                                            sig 200: s1 0.3084 a1 +0.0000 sig 350: s1 0.5676 a1 +0.0000
+copper 40 um                                                       sig 200: s1 0.3116 a1 +0.0000 sig 350: s1 0.5714 a1 +0.0000
+insulator 44 um                                                    sig 200: s1 0.3115 a1 +0.0000 sig 350: s1 0.5712 a1 +0.0000
+insulator 58 um                                                    sig 200: s1 0.3169 a1 +0.0000 sig 350: s1 0.5754 a1 +0.0000

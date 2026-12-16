@@ -1,0 +1,19 @@
+{
+ "sheet": 6.437247798742138e-07,
+ "float": {
+  "continuous": 7.259553429619699e-07,
+  "strip centred on a pad": 7.258647085318387e-07,
+  "a quarter off": 6.956501364108261e-07,
+  "strip over the border": 6.922516514232441e-07,
+  "mean_ratio_gaps": 0.9674894812792606,
+  "full": 6.795202601856227e-07
+ },
+ "ground": {
+  "continuous": 7.259553860390074e-07,
+  "strip centred on a pad": 7.258647779180043e-07,
+  "a quarter off": 6.956501845917285e-07,
+  "strip over the border": 6.922516965976509e-07,
+  "mean_ratio_gaps": 0.9674894965061104,
+  "full": 6.795203218965602e-07
+ }
+}

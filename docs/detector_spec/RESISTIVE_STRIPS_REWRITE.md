@@ -37,6 +37,8 @@ The microscope photos of the June boards exclude 761 µm. The ratio of strip pit
 The film may be another version of the pattern, or the scale of the phone photos may be 2.5 % wrong. We do not know
 which.
 
+**Reopened and answered on 2026-12-16: `rerun/paper1_gap/xasym_registration/README.md`.**
+
 **This touches a closed study.** The chamber-A X-asymmetry study was closed on 2026-10-23 with the strips excluded as the
 cause, because 761 µm strips cannot stay aligned with 780 µm pads. The study itself says that only a print locked to the
 pads (780 µm) could produce an asymmetry over the whole board (FOLLOWUP §15 B). It also found that the beat expected for

@@ -1,43 +1,28 @@
 # Handoff
 
-## What the new detector information changes in the analysis — updated 2026-12-16 (dylan-MS-7C84)
+## What the new detector information changes in the analysis — updated 2026-12-16 evening (dylan-MS-7C84)
 
-**Resume:** get Dylan's four decisions (below), then steps 1 to 3 of `docs/detector_spec/REWORK_PLAN_2026-12-16.md` section 5.
+**Resume:** Dylan reviews the two reports below and the proposed asymmetry text; then the full response simulation with 486/780 µm kernels.
 
-**Goal:** turn the board, insulator, mesh, strip, sheet-resistance and field-cage facts of 14 to 16 December into a list of what to
-rerun, what to investigate again and what to leave alone.
+**Goal:** use the board, strip, sheet-resistance and field-cage facts of 14 to 16 December in the bench analysis and Paper I. Dylan put the n_TOF
+reconstruction off for now (12-16), so stage 3, the chamber distance, the 132 GB on ucla and the Geant4 library all wait. None of them is approved.
 
-**Done:** the plan (above), a pointer in the ledger `CHANGES_2026-12-14.md`, and four small checks with their output in
-`docs/detector_spec/rework_2026-12-16/`. No analysis was rerun and no analysis code was changed.
-- No reconstruction has to be redone. The n_TOF stage 3 of pass 2 does not wait for any of this.
-- X asymmetry: the 780 µm print is the one case the closed study left open, and the 11-30 one-phase fit agrees with it.
-- The simulations and the γ-flash accounting spread the charge 1.3 to 2.3 times too fast (A to D). With the measured values the 17 ms drain
-  becomes 23 to 41 ms. Chamber A's recovery then has chi2 12.2/7 without an offset (was 54.8/7), chamber C 20.3/7 (was 53.5/7).
-- The bench edge bias: A and C inwards on both x sides, E not, B large and uneven.
-
-**Where it stopped:** the plan was given to Dylan, who has not answered the decisions. Nothing is running.
-
-**Decisions open (do not assume):**
-1. Chamber distance 239.6 (A, C) / 239.1 mm (B, D) instead of 234.6. Suggested yes. Blocks stage 3.
-2. Delete the four superseded stage-3 directories on ucla (132 GB). Suggested yes. Blocks stage 3.
-3. One new Geant4 library, after the header is completed. Suggested yes.
-4. Reopen the X-asymmetry study. Suggested yes.
+**Done:**
+- X asymmetry: `rerun/paper1_gap/xasym_registration/` (README, report.html). Copper deposition is excluded. One registration phase explains A and B, probably E.
+- Sheet resistance: `docs/detector_spec/sheet_resistance_2026-12-16/` (README, report.html). 3.8 ± 0.5 MΩ/□; chamber E's beam and bench values agree.
+- Field cage against the edge bias: `FIELD_CAGE.md` §6, `field_cage/edge_potential.py`. The sign needs charged FR4, the size is half.
+- Paper text: technical report T2 (chamber E, comparison) and T7 ("chambers A and C"); Paper I v5 "about 4 MΩ/□".
 
 **Next steps:**
-1. Needs no decision: put the measured D per chamber in `ntof_processing/mm_flash/insulator.py` (`HOLD_D`), rerun `production_insulator.py` and
-   `ntof_gamma_flash/gain_recovery/a3_fixed_tau.py`, correct the two γ-flash texts that say the drain "stays at 17 ms".
-2. Needs no decision: the 2D potential of the field-cage wall (three resistors, two, floating) against the edge bias.
-3. After decision 4: one registration phase per board on the raw October survey (`~/x17/nb_asym_raw`, desktop only).
-4. Before any Geant4 production: complete `MX17_Geant/shared/MX17ModuleGeometry.hh` (table in section 3.2 of the plan).
-5. Stephan: was a 486/780 screen used on 8 to 10 June, and is anything glued in the 1.70 mm slot under the board?
+1. Response kernels at 486/780 µm at a few strip offsets, to test the size of the asymmetry. Larger job, ask Dylan first.
+2. When Stephan confirms the June screen: apply the asymmetry text of the README to `T6_parked.tex`, and move it to the body if Dylan wants.
+3. When n_TOF resumes: measured D per chamber in `ntof_processing/mm_flash/insulator.py` (`HOLD_D`), rerun `production_insulator.py` and `a3_fixed_tau.py`,
+   correct the texts that say the drain "stays at 17 ms" (3.8 MΩ/□ gives 41 ms). Then the decisions of `REWORK_PLAN_2026-12-16.md` §5.
 
 **Gotchas:**
-- The strips as the cause of the asymmetry is not proven. The size only comes out if charge over a gap goes to the nearest strip, and the
-  photos show the gaps within 25 µm of the pad centers at all three places we can check.
-- The measured drain times use the pass-1 fit (2.9 MΩ/□). The probe (4.0 ± 0.7 MΩ/□, corrected on 12-16) would give 44 ms.
-- With the longer drain the gain deficit on A is 5.7 ± 0.3 %, above the predicted 3.5 %. The size is not explained.
-- T7 of the technical report says "chambers A, C and E" for the edge bias. The table does not support E. Text not changed yet.
-- The X-asymmetry closure in MX17_Geant `scratchpad/2026-10-21/FOLLOWUP.md` is not annotated yet (waits for decision 4).
+- Chambers C and D do not test the registration. Chamber A lacks the second harmonic that the model predicts.
+- The photos show the gaps over the pad centers at all three visible places, and the fits need the offset to change over the board.
+- The raw October survey is on the desktop only (`~/x17/nb_asym_raw`).
 
 ## Field cage ("degrader") recorded: rings, pogo pin, resistor chain — updated 2026-12-16 (dylan-MS-7C84)
 

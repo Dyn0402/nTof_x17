@@ -1,0 +1,23 @@
+d ln f2 / d ln D = 0.68,  d ln f3 / d ln D = 1.54
+A n 8120, 4x4 cells: f2: rms of D 13 % (stat 1, intrinsic 13), max/min 1.46; f3: rms of D 10 % (stat 1, intrinsic 10), max/min 1.33; corr(f2, f3) 0.94
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[0.86 0.86 0.88 0.88]
+    [1.05 1.   0.95 0.99]
+    [1.06 1.07 1.08 1.14]
+    [0.89 0.91 0.97 1.11]]
+E n 4100, 4x4 cells: f2: rms of D 30 % (stat 15, intrinsic 26), max/min 3.18; f3: rms of D 12 % (stat 21, intrinsic 0), max/min 1.60; corr(f2, f3) 0.81
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[0.99 0.75 1.12 0.99]
+    [1.03 1.12 1.2  0.97]
+    [0.82 0.94 1.04 0.89]
+    [0.9  0.87 0.94 0.87]]
+   beam spot (y as in the strip map): D / board mean 1.10+-0.04 (f2), 1.11+-0.02 (f3), n 183
+   beam spot (y mirrored): D / board mean 1.13+-0.04 (f2), 1.19+-0.03 (f3), n 225
+D n 983, 2x2 cells: f2: rms of D 14 % (stat 3, intrinsic 14), max/min 1.36; f3: rms of D 11 % (stat 2, intrinsic 11), max/min 1.25; corr(f2, f3) 0.98
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[0.9  0.96]
+    [1.12 1.11]]
+B n 845, 2x2 cells: f2: rms of D 8 % (stat 2, intrinsic 8), max/min 1.19; f3: rms of D 12 % (stat 1, intrinsic 11), max/min 1.28; corr(f2, f3) 0.92
+   D/mean from f3, rows = x low to high, columns = y low to high
+   [[1.05 0.93]
+    [1.17 0.92]]

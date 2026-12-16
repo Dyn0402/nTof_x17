@@ -1,0 +1,7 @@
+A     plane A: K0 +0.031+-0.007  cos +0.106+-0.004  sin +0.124+-0.008  p(null) 0.103  (null rms 0.100)
+B     plane B: K0 +0.133+-0.005  cos +0.056+-0.006  sin +0.006+-0.007  p(null) 0.009  (null rms 0.021)
+E     plane E: K0 +0.046+-0.016  cos +0.095+-0.017  sin +0.028+-0.020  p(null) 0.036  (null rms 0.054)
+May   plane A: K0 +0.109+-0.015  cos +0.013+-0.009  sin +0.001+-0.020  p(null) 0.146  (null rms 0.014)
+May   plane B: K0 +0.110+-0.006  cos +0.007+-0.007  sin -0.010+-0.009  p(null) 0.235  (null rms 0.010)
+det1  plane A: K0 +0.205+-0.024  cos +0.014+-0.014  sin -0.013+-0.034  p(null) 0.384  (null rms 0.063)
+det1  plane B: K0 +0.189+-0.010  cos +0.026+-0.012  sin -0.022+-0.013  p(null) 0.133  (null rms 0.023)

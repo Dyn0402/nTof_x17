@@ -40,6 +40,8 @@ No analysis was rerun.
 
 ### 2.1 The X neighbor asymmetry (first priority)
 
+**Done 2026-12-16: `rerun/paper1_gap/xasym_registration/README.md`.** One phase explains A and B, and probably E. Copper is excluded. The size is still open.
+
 **What we see.** On the June boards, the two neighbors of the central X strip do not receive the same charge. The
 difference varies smoothly over the board, has both signs, and is absent in Y and on the boards built before June. We closed the
 study on 23 October without a cause.
@@ -101,10 +103,11 @@ the 3.5 % (2.9 to 3.8) predicted with the new insulator. The time constant is th
   recovery fits, and correct `ntof_gamma_flash/README.md`. These say that the drain time "stays at 17 ms".
 - Correct the statement in the ledger that the production kernels change amplitudes by about 3 % "at the same diffusivity". The comparison is valid, but
   that diffusivity is not the measured one.
-- Investigate chamber E. Its constant is 0.22 in the H4 beam and 0.30 to 0.55 on the bench. A sheet has one value, so one of the fits is
-  absorbing something else.
+- Chamber E is resolved (`sheet_resistance_2026-12-16/README.md`): the joint bench fit gives 0.26, which agrees with the beam (0.22).
 
 ### 2.3 The edge bias and the field cage
+
+**Done 2026-12-16: `FIELD_CAGE.md` section 6.** The sign on A and C comes out only if the bare FR4 is charged. The missing link of E is not identified.
 
 The table gives the X angle bias near the two x sides on the bench, with + meaning that charge is pushed inwards
 (`edge_bias_by_chain.py`, median of fitted minus reference tangent).

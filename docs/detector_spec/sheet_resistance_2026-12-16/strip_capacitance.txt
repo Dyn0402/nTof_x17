@@ -1,0 +1,9 @@
+sheet formula c' = 0.644 uF/m2
+neighbours float  strip centred on a pad  : c' 0.726 uF/m2, / sheet 1.13, / same strip over continuous copper 1.00
+neighbours float  a quarter off           : c' 0.696 uF/m2, / sheet 1.08, / same strip over continuous copper 0.96
+neighbours float  strip over the border   : c' 0.692 uF/m2, / sheet 1.08, / same strip over continuous copper 0.95
+neighbours float  continuous copper 0.726 (1.13 x sheet); gaps across the strips x0.97; with the gaps along the strips too: c' = 0.680 = 1.06 x sheet
+neighbours ground strip centred on a pad  : c' 0.726 uF/m2, / sheet 1.13, / same strip over continuous copper 1.00
+neighbours ground a quarter off           : c' 0.696 uF/m2, / sheet 1.08, / same strip over continuous copper 0.96
+neighbours ground strip over the border   : c' 0.692 uF/m2, / sheet 1.08, / same strip over continuous copper 0.95
+neighbours ground continuous copper 0.726 (1.13 x sheet); gaps across the strips x0.97; with the gaps along the strips too: c' = 0.680 = 1.06 x sheet

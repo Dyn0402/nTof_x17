@@ -156,10 +156,14 @@ smaller.
 ## 6. What we do not know
 
 - The value printed on the resistors. The count of three on A, C and D rests on the currents and on E's ratio (§4).
-- Which link of E's chain is missing.
+- Which link of E's chain is missing. None of the three possibilities reproduces E's small edge bias (next point).
 - Whether B's chain was never fitted or was removed.
 - The potential of the bare FR4 bands. It depends on surface charge, which we have no measurement of.
-- The field near the walls. No field map of the chamber edge exists: the Garfield/gmsh field map
+- The size of the edge bias. `field_cage/edge_potential.py` solves the wall in two dimensions (16 Dec 2026, output in `out/edge_potential.txt`). With three resistors and
+  no charge on the FR4, the electrons are pushed outwards (tan bias −0.10 at 5–10 mm), because the grounded frame pulls the bare FR4 down. If the FR4 has charged up until no field line
+  ends on it, they are pushed inwards (+0.07). Chambers A and C show +0.13 and +0.11. The sign therefore requires charged FR4, and the model gives about half of the size.
+  For chamber B (no chain) the model gives −0.38 on both sides, while the data have −0.17 and +0.31, so B has an asymmetric cause that the model does not contain.
+- The field near the walls in three dimensions. No field map of the chamber edge exists: the Garfield/gmsh field map
   (`MX17_Geant/response/meshcell/solve_fieldmap.py`) is a single periodic mesh cell with Neumann side walls, and
   Geant4 builds the four boards as plain FR4 for their material only. The ring geometry above is what a field map of
   the edge would need.

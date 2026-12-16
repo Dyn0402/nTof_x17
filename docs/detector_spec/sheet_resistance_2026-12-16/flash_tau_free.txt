@@ -1,0 +1,4 @@
+A full recovery: tau 58 ms (45 to 81), chi2 9.4/6 -> rho_s 5.3 MOhm/sq (4.0 to 7.3)
+A offset free  : tau 18 ms (8 to 66), chi2 7.9/5 -> rho_s 1.6 MOhm/sq (0.7 to 6.0)
+C full recovery: tau 82 ms (56 to 148), chi2 9.4/6 -> rho_s 7.5 MOhm/sq (5.0 to 13.4)
+C offset free  : tau 600 ms (26 to 600), chi2 9.0/5 -> rho_s 54.3 MOhm/sq (2.3 to 54.3)
