@@ -3,12 +3,13 @@
 % of papers/paper1_v2, moved here unchanged. Target: JINST Technical Report.
 % JINST template (2026-12-16, Dylan: "look up JINST formatting/template"): article + SISSA's jinstpub.sty, the same files
 % as the official Overleaf template (copied from papers/mpgd26_proceedings). Title, authors, abstract and keywords go
-% before the document body; \maketitle prints them. This machine's TeX Live has no newtx fonts, so a local build falls
-% back to jinstpub-local.sty (Times via mathptmx, pdfa off); Overleaf and the journal use jinstpub.sty itself.
+% before the document body; \maketitle prints them. The newtx fonts were installed in ~/texmf on the desktop on
+% 2026-12-16 (tlmgr --usermode, TL 2023 archive). Without them a build falls back to jinstpub-local.sty (Times via
+% mathptmx, pdfa off).
 \documentclass[a4paper,11pt]{article}
 \pdfoutput=1
 \IfFileExists{newtxtext.sty}{\usepackage{jinstpub}}{\usepackage{jinstpub-local}}
-\usepackage{amssymb}
+\makeatletter\@ifpackageloaded{newtxmath}{}{\usepackage{amssymb}}\makeatother% newtxmath has the AMS symbols
 \usepackage[font=small,labelfont=bf,margin=0.5em]{caption}
 \usepackage{booktabs}
 \usepackage{siunitx}
@@ -56,12 +57,13 @@
 \title{\boldmath Resistive Micromegas TPCs for an X17 search: production, as-built geometry and operation}
 
 % Author list: Dylan, 2026-12-16 (meeting with Stephan, 2026-12-15). Same list as Paper I.
+% Affiliation: Dylan will be at INFN LNL when the paper is submitted (Dylan, 2026-12-16).
 \author[a,1]{D.~Neff\note{Corresponding author.}}
 \author[b]{S.~Aune}
 \author[b]{I.~Mandjavidze}
 \author[b]{T.~Dannely-Lamborion}
 \author[b]{T.~Papaevangelou}
-\affiliation[a]{\tbw{Dylan's affiliation}}
+\affiliation[a]{INFN, Laboratori Nazionali di Legnaro,\\Viale dell'Universit\`a 2, I-35020 Legnaro (PD), Italy}
 \affiliation[b]{IRFU, CEA, Universit\'e Paris-Saclay,\\F-91191 Gif-sur-Yvette, France}
 \emailAdd{dylan.neff@cern.ch}
 

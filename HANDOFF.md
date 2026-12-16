@@ -19,14 +19,16 @@ askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_b
 - Dossier and `docs/detector_spec/spec.py` updated (foils, silver, HV contact, sheet resistance). Spec page rebuilt locally, NOT republished.
 
 **Next steps:**
-1. Stephan: probe type, PCB->chamber mapping, mesh tensions (notebook 9/11/15 N/cm vs paper 12), HV-contact photo and 39 vs 30 um Cu,
-   the TomoMu screen story, M2/M4 card wiring.
-2. Dylan: affiliation, Arnaud's surname, Casalotti/Floethner spelling, how to thank n_TOF, cable types.
-3. Fig. 3 redraw at 486/780 with a stainless mesh; the other items of `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md` (Geant4, kernels).
+1. Stephan: probe type, HV-contact photo (paste meeting the side of the copper step) and what the 39 um includes, the
+   screen (TomoMu first, new screen for June?), the grit (800 or 4000), PCB 6/2 after sanding?, M2/M4 card wiring,
+   Arnaud Bonenfant and Enzo Casalotti.
+2. Dylan: what to thank Pierfrancesco for (message cut off), funding lines, cable types.
+3. Fig. 3 redraw at 486/780 with a stainless mesh; the other items of `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
 4. Put v5 + the report on Overleaf when Dylan says so (two new projects; v2 stays frozen).
+5. Decided 12-16: no PCB->chamber mapping (unknowable); mesh tension "about 12 N/cm"; affiliation INFN LNL.
 
 **Gotchas / decisions:**
-- Build v5 before the report (xr). `newtxtext` is not installed here, so the local report uses Times via mathptmx.
+- Build v5 before the report (xr). Both use the JINST template; newtx lives in `~/texmf` (desktop only, user tree).
 - v5 `sections/A0_material.tex` and `material_table.tex` are no longer input; the report has the material section now.
 - `papers/paper1_v2/figs/make_material_stack_literal.py` is someone else's work in progress: not committed by this session.
 

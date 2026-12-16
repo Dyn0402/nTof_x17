@@ -92,9 +92,11 @@ the English. `[?]` marks a reading I am unsure of. Dates are day/month. Currents
 
 ## What this gives us
 
-**Sheet resistance.** Four boards were measured before the bulk with a surface-resistance probe on nine points each:
-PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5, PCB 6 3 ± 0.5 and PCB 2 4 MΩ, all read as MΩ/□ (to confirm). After sanding,
-PCB 4 read 1.8 to 3.9 MΩ/□ over nine points (mean 3.1). On a Suragus reference sheet of 10.16 kΩ/□ the probe read
+**Sheet resistance.** Four boards were measured before the bulk with a surface-resistance probe on nine points each,
+all read as MΩ/□ (to confirm). **Before sanding** (10 June): PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5. **After sanding**: PCB 4
+3.1 (1.8 to 3.9 over nine points, 10 June), PCB 6 3 ± 0.5 and PCB 2 4 (15 June, "mesure et ponçage"; taken as after
+sanding, Dylan 2026-12-16). Sanding removes a little paste, so it raises the sheet resistance (PCB 4: 2.5 → 3.1). The
+chambers were built from sanded boards. On a Suragus reference sheet of 10.16 kΩ/□ the probe read
 13 kΩ/□, about 28 % high, so the values corrected by that factor are 2.0 to 3.5 MΩ/□. Stephan quoted "about
 3 MΩ/□, ± 40–50 %" at the meeting of 2026-12-15.
 
@@ -108,14 +110,16 @@ it measures ρ_s / 0.62 (the coverage), and the film value is 1.2–2.2 MΩ/□,
 which we do not know. The older shape fits of the Y wings (MX17_Geant FRESH_LOOK §20.2) wanted 3.1–4.3 MΩ/□ in
 production-insulator terms, close to the raw probe values.
 
-**Board to chamber.** D2 (bulked Friday 12 June, larger pillars) is chamber B (det2), and D3 (16 June) is chamber A
+**Board to chamber.** Dylan (2026-12-16): there is no way of knowing which PCB number became which chamber, so we
+drop this. What the pages do say: D2 (bulked Friday 12 June, larger pillars) is chamber B (det2), and D3 (16 June) is chamber A
 (det3), as in the dossier. Bulk D on PCB 3 (24 June) is chamber C (det6). The batch of 17 June (A, B, C) holds chambers
 D and E; the dossier has board "B" → D (det7) and board "C" → E (det4). Which PCB number (1, 2, 4, 6) went into which
-bulk is not written on these pages. **Ask Stephan.**
+bulk is not written on these pages.
 
 **Things that disagree with the paper or the dossier, for Stephan.**
-- Mesh tension: 11 N/cm (D3, batch A and B), 9 N/cm with an "old" mesh (batch C, chamber E?), 15 N/cm (D4). The
-  papers say 12 N/cm for all five.
+- Mesh tension: 11 N/cm (D3, batch A and B), 9 N/cm with an "old" mesh (batch C, chamber E?), 15 N/cm (D4). Dylan
+  (2026-12-16): the final tension was around 12 N/cm; the papers now say "about 12 N/cm" and the report gives the
+  notebook's 9 to 15 N/cm.
 - Strip width "466 µm" [?] on 10 June, against 486 ± 5 µm from the microscope photos.
 - The HV test currents are well above the 1 µA aim at 800–1000 V for several boards just after the bulk, and fall after
   washing and drying. Humidity matters (98 % on 23 June).

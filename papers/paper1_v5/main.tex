@@ -4,19 +4,17 @@
 % the long appendices moved to a JINST technical report (papers/paper1_techreport). Proposal and survey:
 % papers/paper_split_decision/PAPER1_ORGANIZATION_2026-11-30.md. papers/paper1_v2 is the version on Overleaf and is
 % NOT changed by this one.
-% Journal: JINST (decided 2026-11-01, papers/JOURNAL_STRATEGY.md); switch to the jinst class.
-% Author list undecided (PAPER_PLAN C4): plain article for now.
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.2cm,marginparwidth=2.6cm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
+% Journal: JINST (decided 2026-11-01, papers/JOURNAL_STRATEGY.md). JINST template since 2026-12-16: article + SISSA's
+% jinstpub.sty and JHEP.bst, as in the official Overleaf template (copies in papers/paper1_techreport). Title, authors,
+% abstract and keywords go before the document body; \maketitle prints them. The newtx fonts are in ~/texmf on the
+% desktop (installed 2026-12-16); without them the build falls back to jinstpub-local.sty (Times via mathptmx).
+\documentclass[a4paper,11pt]{article}
+\pdfoutput=1
+\IfFileExists{newtxtext.sty}{\usepackage{jinstpub}}{\usepackage{jinstpub-local}}
+\makeatletter\@ifpackageloaded{newtxmath}{}{\usepackage{amssymb}}\makeatother% newtxmath has the AMS symbols
 \usepackage[font=small,labelfont=bf,margin=0.5em]{caption}
 \usepackage{booktabs}
 \usepackage{siunitx}
-\usepackage{authblk}
-\usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink]{cleveref}% the whole "Figure 1" is the link
 % JINST/IOP house style is "figure 1", "section 2" in lower case. Dylan's choice (2026-11-23): every linked reference is
 % capitalised ("Figure 1", "Table 1", "Section 2", "Appendix A", "Equation (1)"), never abbreviated. A word that is not
@@ -59,32 +57,20 @@
 % Figures are those of paper1_v2 (one copy, made by papers/make_figures.py paper1_v2).
 \graphicspath{{../paper1_v2/figures/}}
 
-\title{Resistive Micromegas TPCs for an X17 Search: design, production and performance}
+\title{\boldmath Resistive Micromegas TPCs for an X17 search: design, production and performance}
+
 % Author list: Dylan, 2026-12-16 (meeting with Stephan, 2026-12-15). Same list as the technical report.
-\author[1]{Dylan Neff}
-\author[2]{Stephan Aune}
-\author[2]{Irakli Mandjavidze}
-\author[2]{Timote Dannely-Lamborion}
-\author[2]{Thomas Papaevangelou}
-\affil[1]{\tbw{Dylan's affiliation}}
-\affil[2]{IRFU, CEA, Universit\'e Paris-Saclay, F-91191 Gif-sur-Yvette, France}
-\date{Outline draft, \today}
+% Affiliation: Dylan will be at INFN LNL when the paper is submitted (Dylan, 2026-12-16).
+\author[a,1]{D.~Neff\note{Corresponding author.}}
+\author[b]{S.~Aune}
+\author[b]{I.~Mandjavidze}
+\author[b]{T.~Dannely-Lamborion}
+\author[b]{T.~Papaevangelou}
+\affiliation[a]{INFN, Laboratori Nazionali di Legnaro,\\Viale dell'Universit\`a 2, I-35020 Legnaro (PD), Italy}
+\affiliation[b]{IRFU, CEA, Universit\'e Paris-Saclay,\\F-91191 Gif-sur-Yvette, France}
+\emailAdd{dylan.neff@cern.ch}
 
-% Float placement: let tall figures sit at the top of the page that refers to them instead of
-% waiting for a float page (2026-11-30, figures were landing one page after their text).
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.6}
-\renewcommand{\textfraction}{0.1}
-\renewcommand{\floatpagefraction}{0.8}
-\setcounter{topnumber}{3}
-\setcounter{totalnumber}{4}
-\begin{document}
-\maketitle
-
-\begin{abstract}
-\askDylan{Draft abstract (2026-11-10), written from the results as they stand in this version; every number is in the
-body. Rewrite freely.}
-We describe compact resistive-strip Micromegas time projection chambers built to track the $e^+e^-$ pairs of an X17
+\abstract{We describe compact resistive-strip Micromegas time projection chambers built to track the $e^+e^-$ pairs of an X17
 search at the CERN n\_TOF facility, and their performance on a cosmic-ray bench and in the SPS H4 beam. Each chamber
 has an active area of $40\times36$\,cm$^2$ and a 30\,mm drift gap, and measures a three-dimensional track segment
 from the waveforms of two strip views that share one plane of pads. Because a chamber sees a short segment far from
@@ -98,8 +84,25 @@ which 0.6 percentage points are lost to the chamber hardware and the rest to the
 mostly $\delta$-rays. The two views carry equal charge, which pairs the segments of two particles in one chamber
 correctly in 97.7\,\% of events. We also report an intrinsic position resolution of about 120\,\textmu m, an event
 time resolution of 40\,ns, a bow of 1.3--1.9\,mm of every readout board and its correction, the field fringe at the
-chamber sides, and the production defects that separate two good chambers from three.
-\end{abstract}
+chamber sides, and the production defects that separate two good chambers from three.}
+
+\keywords{Micropattern gaseous detectors (MSGC, GEM, THGEM, RETHGEM, MHSP, MICROPIC, MICROMEGAS, InGrid, etc.);
+Time projection chambers (TPC); Particle tracking detectors (Gaseous detectors)}
+
+% Float placement: let tall figures sit at the top of the page that refers to them instead of
+% waiting for a float page (2026-11-30, figures were landing one page after their text).
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\begin{document}
+\maketitle
+\flushbottom
+\askDylan{Abstract: draft of 2026-11-10, written from the results as they stand in this version; every number is in the
+body. Rewrite freely.}
+
 
 \ifdraftnotes
 \listoftodos[Open items]
@@ -128,20 +131,7 @@ chamber sides, and the production defects that separate two good chambers from t
 \input{sections/A2_bow}
 \input{sections/A3_beam_test}
 
-\section*{Acknowledgements}
-The chambers were built in the bulk Micromegas laboratory of CEA Saclay, with the help of Enzo Casalotti, Brahim Moreno
-and Arnaud \tbw{surname}. The readout boards were designed by Bertrand Mehl at the Micro-Pattern Technologies (MPT)
-workshop of CERN, where they were also produced. We thank the Gaseous Detector Development (GDD) laboratory of CERN, in
-particular Karl Jonathan Fl\"othner, Eraldo Oliveri and Florian Brunbauer, and the P2 group of CEA Saclay, in particular
-Alexandra Kallitsopoulou, for their support during the beam tests. We thank David Atti\'e, Maxence Vandenbroucke, Esther
-Ferrer-Ribas and Fabien Jeanneau of CEA Saclay for their help and support. The DREAM electronics were lent by CEA
-Saclay. The chambers were funded by the n\_TOF Collaboration for its X17 search, and we thank the collaboration for
-this support.
-\askDylan{Names (2026-12-16): Timote and Alexandra, Brahim from you and the mail; Enzo Casalotti (``I think?''), the
-spelling of Fl\"othner (Karl Jonathan Fl\"othner of the GDD lab, our guess) and the surname of Arnaud (not in the mail)
-to check. n\_TOF: the last sentence is one way to thank the collaboration without making Paper~I an n\_TOF paper.
-The n\_TOF data and its authors come in the later papers. Alternatives: name the people who ordered the chambers
-(Pierfrancesco Mastinu?), or the funding agency. Funding lines and the SPS H4 beam time are still to add.}
+\input{../paper1_techreport/sections/acknowledgements}
 
 \paragraph{Use of AI tools.}
 \askDylan{Placement follows IOP/JINST (an AI statement in the Acknowledgements; Elsevier/NIM~A, for Paper~II, wants
@@ -164,6 +154,6 @@ reconstruction. No data, measurement or figure was generated or altered by an im
 produced by a script from the recorded data. The code and its full history are available from the authors
 [repository / DOI]. The authors take full responsibility for the content of this paper.
 
-\bibliographystyle{unsrt}
+\bibliographystyle{JHEP}
 \bibliography{../paper1_v2/refs,local}
 \end{document}
