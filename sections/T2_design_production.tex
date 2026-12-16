@@ -50,25 +50,33 @@ strips on the boards of January to May and 486 on 780\,\textmu m in June. Dylan'
 screen was used first, and a new screen was made for June. Please confirm, and that chambers A--E all carry the June
 print.}
 
-\emph{The HV contact of the resistive strips.} Each resistive strip is fed at its two $y$ ends by a copper strip on the
-top copper layer of the board, outside the active area. The board is made from a 9\,\textmu m copper foil, which is
-plated up to a nominal 30\,\textmu m by dipping the board in a plating bath for a set time. The deposit need not be the
-same everywhere. The part of the board that enters the bath first and leaves it last stays in it longest, so the
-copper can be thicker on one side of the board than on the other. At the HV contact Stephan measures a step about
-39\,\textmu m high, with a nickel deposit of about 2\,\textmu m on top. The resistive paste is only about 10\,\textmu m thick. It therefore cannot run in
-a flat line from the board onto the top of the copper. Instead the paste meets the copper at its side, and the contact
-is made on the side of the step. This step is also where strips of the soft paste broke (\cref{app:process}).
+\emph{The HV contact of the resistive strips.} Each resistive strip is fed at its two $y$ ends by a copper bus on the
+top copper layer of the board, outside the active area. The production stack-up of the board gives this copper as a
+9\,\textmu m foil plated up to 30\,\textmu m, with a finish of about 5\,\textmu m of nickel and 0.1\,\textmu m of gold on
+top. The plating is done by dipping the board in a bath for a set time. The part of the board that enters the bath
+first and leaves it last stays in it longest, so the copper can be thicker on one side of the board than on the
+other. The bus therefore stands about 35\,\textmu m above the polyimide. The resistive paste is only about
+10\,\textmu m thick, so it cannot run in a flat line from the polyimide onto the top of the bus. Instead the paste
+meets the copper at the side of the step. \Cref{fig:hvcontact} shows this contact under a microscope. On a board of May
+2026 the paste on the bus ends just before the step, and the strip on the polyimide only touches it along the top
+edge of the step (\cref{fig:hvcontact}a). A small shrinkage of the paste can then open the contact, and this is how
+strips lost their HV (\cref{app:process}). On the production boards of June the strips run over the step at their
+full width, with a continuous fillet of paste along its foot (\cref{fig:hvcontact}b and c).
 \begin{figure}[tbp]
   \centering
-  \figorbox[width=0.7\linewidth]{hv_contact_photo}{Photograph of the HV contact: the resistive strip meeting the side of
-  the 39\,\textmu m copper step (Stephan's photograph).}
-  \caption{The HV contact of the resistive strips. \tbw{Caption once the photograph is in.}}
+  \includegraphics[width=\linewidth]{hv_junction}
+  \caption{The resistive strips at the copper HV bus, seen from above under a microscope. (a) A board of 6 May 2026.
+  The paste on the bus (left, bright) ends in a rounded tip just before the copper step. The strip on the polyimide
+  (right) starts with a fillet against the step, so the two parts touch only along the edge of the step. (b) A
+  production board of 10 June 2026 (bus at the top). The strips run over the step at their full width. (c) One gap
+  between two strips at the edge of the bus, enlarged, with the fillet of paste along the foot of the step.
+  Photographs: CEA Saclay bulk laboratory.}
   \label{fig:hvcontact}
 \end{figure}
-\askStephan{Please send the photograph of the HV contact you mentioned on 12-15 (a strip of paste meeting the side of the
-copper step), for \cref{fig:hvcontact}. Thickness: Bertrand's drawings give 9\,\textmu m foil plated to 30\,\textmu m;
-you measured 39\,\textmu m. Is the 39 the copper alone or copper plus nickel and gold (the stack-up says about
-5\,\textmu m Ni and 0.1\,\textmu m Au, you said 2\,\textmu m Ni), and on which edge of the board?}
+\askStephan{The figure uses your microscope photos of 6 May (``rac'') and 10 June (``jonction HT''). Is the bright
+region the Ni/Au bus? If you have a side view of the step (the photo you mentioned on 12-15), we can add it. Copper:
+the text uses Bertrand's stack-up (9\,\textmu m foil plated to 30\,\textmu m, about 5\,\textmu m Ni and 0.1\,\textmu m
+Au); you had estimated a 39\,\textmu m step with 2\,\textmu m Ni.}
 
 \emph{The readout board.} The readout board has five copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
@@ -197,7 +205,8 @@ for the measured strips (486 on 780\,\textmu m), \texttt{MX17\_Geant/design/repo
 The sheet resistance of the resistive strips was measured at Saclay, before the bulk, with a surface-resistance probe.
 The probe was placed on nine points of each board. \Cref{tab:rhos} lists the values recorded in June 2026. They range
 from 2.5 to 4.5\,M$\Omega/\square$, and the uncertainty of the method is about $\pm50\,\%$. Two boards were measured before the sanding
-(\cref{app:process}), and three after it, one of them the same board measured again. A check of the probe on a
+(\cref{app:process}), and three after it, one of them the same board measured again. Every board was sanded before it
+was integrated into a chamber. A check of the probe on a
 reference sheet of 10.16\,k$\Omega/\square$ read 13\,k$\Omega/\square$, so the probe reads about 28\,\% high at that
 value. If the same factor holds at a few M$\Omega/\square$, the values become 2.0 to 3.5\,M$\Omega/\square$. Sanding
 raises the sheet resistance. On PCB~4 the mean of nine points was 2.5\,M$\Omega/\square$ before and
@@ -241,8 +250,7 @@ sanded boards would then have 1.4 to 1.9\,M$\Omega/\square$ with the correction 
 2.5\,M$\Omega/\square$ without it. Both are close to the charge spread. We do not know the geometry of the probe, so we cannot
 decide this.
 \askStephan{Which probe did you use (make, electrode geometry), and was it placed along the strips? Is ``M$\Omega$ sur 9
-pts'' a sheet resistance in M$\Omega/\square$? Is the reference sheet reading ``13'' or ``13.x''\,k$\Omega$? Were PCB~6 and PCB~2 (15 June,
-``mesure et ponçage'') measured after the sanding? Your number of ``about 3\,M$\Omega/\square$, $\pm40$--50\,\%'' at the
+pts'' a sheet resistance in M$\Omega/\square$? Is the reference sheet reading ``13'' or ``13.x''\,k$\Omega$? Your number of ``about 3\,M$\Omega/\square$, $\pm40$--50\,\%'' at the
 12-15 meeting is what Paper~I quotes (2 to 4\,M$\Omega/\square$).}
 \askDylan{Re-solve 2026-12-16 (W1 kernels, central production insulator, 1\,M$\Omega/\square$, nx 3120): time to spread
 one pitch 203.5\,ns for 486/780 against 201.4\,ns for 550/800, so the band moves from 1.14--2.04 to
@@ -283,8 +291,8 @@ can be sanded. It is, however, brittle and very hard to remove.
 spikes, which cause discharges, and it roughens the surface so that the pillars attach better. The notebook of the
 bulk laboratory records the procedure used in June 2026. The board was first scrubbed with a mildly abrasive cream
 cleaner (Cif) and a brush. It was then sanded lightly with 4000-grit paper, in two perpendicular directions. Finally it
-was dried in an oven at 50\,\textdegree C for 20 minutes. Sanding removes a little of the paste, so it raises the sheet
-resistance of the strips. On one board the mean sheet resistance rose from 2.5 to 3.1\,M$\Omega/\square$
+was dried in an oven at 50\,\textdegree C for 20 minutes. Every board was sanded before it was integrated into a chamber. Sanding
+removes a little of the paste, so it raises the sheet resistance of the strips. On one board the mean sheet resistance rose from 2.5 to 3.1\,M$\Omega/\square$
 (\cref{app:rhos}).
 \askStephan{Grit: your earlier note said 800 grit, the notebook of 10 June says 4000 (``papier 4000, 2 sens léger'').
 Was 4000 the grit for all the June boards? And is CIF the cream cleaner Cif?} All five chambers of this paper have ESL strips, and
