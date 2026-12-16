@@ -122,7 +122,7 @@ Det-3 board is the June chamber A.
 | gas gap | 5.0 mm, flushed by the chamber gas (assumed) | CAD | spec.py |
 | drift cathode | Kapton 50 µm + Cu; "double copper drift" in Stephan's outline | Cu thickness and sides [?] | spec.py; [S] test-report outline says "Double copper drift + mylar window" |
 | drift gap | 30.000 mm design (Al frame is the spacer); 28.2 mm measured on A | CAD, [M] | §5.1 |
-| field cage | 4 PCBs 408.4 × 1.62 mm; divider 3 × 1.30 GΩ; chamber B no ring chain | CAD, [M] | spec.py |
+| field cage | 4 PCBs 408.4 × 1.62 mm (1.6 mm FR4 + 17 µm Cu); three 5 mm copper rings on a 10 mm pitch at 5–10, 15–20, 25–30 mm above the mesh, bare FR4 between and next to the mesh; top ring on the cathode by a pogo pin; ~1 GΩ resistors soldered ring to ring and bottom ring to the ground wire: three on A, C, D (2.74–3.02 GΩ), two on E (1.95 GΩ), none on B | CAD, Dylan 2026-12-16, [M] | `FIELD_CAGE.md`, spec.py |
 | mesh | Asada MS-400/19 (400 wires per inch, 19 µm wire, 45 µm opening, 49 % open), **calendered to 23 ± 1 µm** (middle calender, 42 µm as woven), 0.0071 g/cm²; AISI 316 stainless steel and 1.2 × 20 m rolls from Stephan, who gave "45/19 calendered to 20 µm" | Dylan 2026-12-14 (Asada catalogue), [S] | replaces the P2 placeholder (48 µm opening, 38 µm, uncalendered) |
 | mesh tension | 12 N/cm (nominal ~8 N/cm gave waves; 2 N/cm was fine but hard on the CLAS12 stretching bench) | [S] | |
 | amplification gap | 150 µm: two Dynamask layers (2 × 75 µm) laminated, the mesh on them, one more Dynamask layer (75 µm) on top | [S], confirmed by the pillar Gerber | |
@@ -212,7 +212,7 @@ not yet mastered it: each step has some probability of failing, and the yield wa
 6. Why the plain-pattern screen was wrong ("explain ???" in his note).
 7. Resistance values of the strips (Stephan: "next week, from the bulk-lab data").
 8. Board history: which boards were re-printed or re-bulked, and how many times, before June.
-9. Field cage: ring strips, pitch; chamber B's missing chain.
+9. Field cage: **mostly answered 2026-12-16** (`FIELD_CAGE.md`: rings from the CAD, assembly from Dylan, chain from the currents). Still open: chamber B's chain (never fitted, or removed?), the missing link in chamber E's chain, and the resistor value.
 10. Rohacell grade; back foil.
 11. The Nov 2025 RD5 tests: is there a written result (plain vs strip, ESL vs Saral)? Only the run configurations are in
     our repositories.

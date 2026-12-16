@@ -6,7 +6,9 @@
 Edge / fringe-field study of the det3 drift volume.
 
 The drift gap (30 mm) is graded at its perimeter by a 3-step copper-ring
-degrader; some field non-uniformity is still expected near the edges. A
+degrader (three 5 mm rings at 5-10, 15-20, 25-30 mm above the mesh, ~1 GOhm
+steps; docs/detector_spec/FIELD_CAGE.md); some field non-uniformity is still
+expected near the edges. A
 fringe field with a transverse component E_t tilts the drift lines, which
 in micro-TPC mode shows up as
   * an OUTWARD (or inward) apparent-angle offset for tracks near an edge,

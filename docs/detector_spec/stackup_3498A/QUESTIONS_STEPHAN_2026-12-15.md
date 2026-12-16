@@ -92,7 +92,7 @@ which, because two inputs are unknown. They are the overpressure and the way the
 
 19. Window: 60 µm? Aluminised on one side or both, and which side faces the gas?
 20. Cathode: copper on both sides ("double copper drift")? How thick?
-21. Field cage: ring width, height, pitch and the resistor chain. Was chamber B's chain missing or never fitted?
+21. Field cage: ring width, height, pitch and the resistor chain. **Answered 2026-12-16 from the CAD and by Dylan** (`../FIELD_CAGE.md`). Still open: was chamber B's chain missing or never fitted? Which link of chamber E's chain is missing (E draws 2/3 of the others' current)? What value are the resistors?
 22. Is the 5 mm space between the window and the cathode flushed by the gas?
 23. Rohacell grade, and the back foil (thickness, aluminised or not).
 24. Which boards were re-printed or re-bulked before June, and how often? What distinguishes A and B from C, D and E?

@@ -11,6 +11,7 @@ stack, or from the notes and measurements behind it:
   MX17_Geant/src/DetectorConstruction.cc          material densities and compositions
   nTof_x17/common/mx17_active_area.py             the measured efficient area (Y-edge passivation)
   nTof_x17/sept26_prelim_analysis/STATUS.md       chamber B field cage, the gas chain, per-chamber state
+  nTof_x17/docs/detector_spec/FIELD_CAGE.md       the field cage: rings from the CAD, assembly, resistor chain
 
 If one of those changes, change it here and rebuild (build_page.py). Status of each value:
 
@@ -20,7 +21,7 @@ If one of those changes, change it here and rebuild (build_page.py). Status of e
   open  unknown; the model does not use it, or uses a scan
 """
 
-UPDATED = "2026-12-15"
+UPDATED = "2026-12-16"
 TITLE = "MX17 Micromegas: detector specification for review"
 SLUG = "mx17-detector-spec"
 FEEDBACK_ENDPOINT = ("https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwz"
@@ -234,11 +235,13 @@ ELEMENTS = [
          params=[P("Size", "440 mm outer, 410.0 mm aperture, 15 mm wall, 30.000 mm tall", "cad", "aperture also in DFS3498A_gasframe.gbr"),
                  P("Material", "aluminium (from the part name)", "cad")]),
     dict(id="fieldcage", group="lateral", name="Field cage", color="fr4",
-         short="4 PCBs, 1.62 mm",
-         params=[P("Boards", "4 × 408.4 × 1.62 mm PCBs, 31.6 mm tall, lining the 410 mm aperture", "cad"),
-                 P("Divider", "3 × 1.30 GΩ (700 V / 0.180 µA)", "ok", "HV monitor"),
-                 P("Ring strips: number, pitch, width", "unknown", "open"),
-                 P("Chamber B", "no ring chain at all: no uniform drift field", "ok", "STATUS.md; B is a hit detector")],
+         short="4 PCBs, three 5 mm rings",
+         params=[P("Boards", "4 × 408.4 × 1.62 mm PCBs (1.6 mm FR4 + 17 µm Cu), 31.6 mm tall, lining the 410 mm aperture", "cad"),
+                 P("Rings", "three copper bands on the gas side, 5 mm wide on a 10 mm pitch, at 5–10, 15–20 and 25–30 mm above the mesh; bare FR4 between them and 0–5 mm next to the mesh; joined at the corners into rings", "cad", "STEP 2026-06-05; corners soldered (Dylan)"),
+                 P("Top ring", "at HV_drift: a pogo pin soldered on the top ring presses on the cathode copper", "ok", "Dylan, 2026-12-16"),
+                 P("Divider", "A, C, D: three resistors of ~1 GΩ (ring 3 → 2, ring 2 → 1, ring 1 → ground wire); chain 2.74–3.02 GΩ", "ok", "bench HV monitor; FIELD_CAGE.md §4"),
+                 P("Chamber E", "chain 1.95 GΩ = two resistors: one link missing (which one unknown)", "ok", "bench HV monitor, 599.5 V / 0.307 µA"),
+                 P("Chamber B", "no ring chain at all (2–9 nA at 1000 V): rings float, no uniform drift field at the walls", "ok", "bench HV monitor; STATUS.md")],
          questions=["q_fieldcage"]),
     dict(id="m1", group="lateral", name="Front-end M1 cards", color="fe",
          short="4 cards, on the board edge",
@@ -347,9 +350,9 @@ QUESTIONS = [
       "We measure a ~19 mm dead band at each end of Y on every chamber (efficient area 399.4 × 359.9 mm). Is that the covered copper bus where the resistive strips are terminated?",
       "Measured on the bench and at n_TOF; the cause is our guess.",
       "Acceptance. Knowing the cause tells us whether the band is the same on every board."),
-    Q("q_fieldcage", "fieldcage", 2,
-      "The field cage: how many ring strips per board, at what pitch and width, and what is the resistor chain? Is chamber B's field cage missing or damaged?",
-      "Four 1.62 mm PCBs; we measure 3 × 1.30 GΩ. Chamber B draws no drift current and has no uniform field.",
+    Q("q_fieldcage", "fieldcage", 3,
+      "The field cage: was chamber B's resistor chain never fitted, or removed? Which link of chamber E's chain is missing? What value are the resistors?",
+      "Mostly answered (CAD and Dylan, 2026-12-16): three 5 mm copper rings on a 10 mm pitch, top ring on the cathode by a pogo pin, resistors soldered between the rings and from the bottom ring to the ground wire; A, C, D carry three ~1 GΩ resistors, E two, B none. See FIELD_CAGE.md.",
       "Field uniformity near the edges, and what B's data can be used for."),
     Q("q_drift", "drift", 3,
       "Is the drift gap exactly 30.0 mm at the centre once the window is under pressure, i.e. is the cathode taut and flat?",
