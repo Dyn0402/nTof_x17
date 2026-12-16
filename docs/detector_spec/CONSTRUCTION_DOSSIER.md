@@ -98,7 +98,9 @@ Det-3 board is the June chamber A.
    flowed through hot spots. A plain pattern with ~15 mm strips all around for the HV connection was planned, but the
    screen for it came from the supplier with the wrong pattern and there was no time to re-order. **[S: "explain ???"
    — the reason is still to be written.]** A striped screen made for another project (TomoMu) was used instead: 100 µm
-   wide strips on a 488 µm pitch [S, "tbc"] over 50 × 50 cm², taped down to a 40 × 40 cm² printable area. CLAS12 buries
+   wide strips on a 488 µm pitch [S, "tbc"] over 50 × 50 cm², taped down to a 40 × 40 cm² printable area. *(2026-12-16: that screen has a 683 µm pitch, MultiGen v4, and made the
+   January–May print only. Stephan [email 12-16]: our own screen came inverted, good pitch but strips too thin, so he used
+   the M-Cube one. The June print is 486 on 780 µm. `microscope_2026-12-15/FINDINGS.md` §10.)* CLAS12 buries
    its resistive strips over 15 mm to reach the same value, ATLAS NSW over up to ~100 mm [S]. The strip ends are
    covered by photoresist during the bulk process over 20 mm on each side [S]. Dylan: strips were already used in the
    ATLAS NSW and CLAS12 and in muon-tomography projects, so they were better understood [D, "fact check"]. Measured:
@@ -200,7 +202,7 @@ not yet mastered it: each step has some probability of failing, and the yield wa
 
 ## 5. Disagreements and open questions (to Stephan unless noted)
 
-1. Resistive strip width and pitch: the microscope photos give 486 µm on 780 µm in June 2026. Confirm "488 µm on 780 µm" and that A–E carry this print. The Jan–May strips are on 680 µm: was that the TomoMu screen?
+1. Resistive strip width and pitch: the microscope photos give 486 µm on 780 µm in June 2026. Confirm "488 µm on 780 µm" and that A–E carry this print. The Jan–May strips are the M-Cube (TomoMu) screen, 683 µm (12-16). Open: was a new 486-on-780 screen used on 8–10 June?
 2. Pillars: Ø 500 µm on 5 mm (Stephan) or Ø 0.6 mm on 4.68 mm (bulk Gerber)? As built (photos, June bulk) they are 0.7–1.05 mm across depending on the edge; what do his labels "top 940" and "bot 670" measure?
 3. Readout board: answered by Bertrand 2026-12-14, the board is 0.53 mm. Still for Stephan: the CAD has a 1.70 mm
    slot for it. Is anything glued under the board at Saclay (a stiffener)?

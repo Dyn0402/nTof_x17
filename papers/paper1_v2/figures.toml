@@ -336,6 +336,13 @@ source = "papers/paper1_v2/figs/out/hv_junction.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_hv_junction.py"
 note = "2026-12-16: paper-size version (6.1 in, three panels, labels bus/polyimide) of fig_hv_junction from Stephan's microscope photos of 2026-12-15 (piste rac4, jonction ht, jonction ht 3). Photos: $WORK_DATA/x17_construction/microscope_2026-12-15 or EOS mx17_construction/microscope_2026-12-15 (SHA256SUMS.txt). Output also on EOS analysis/figures/hv_junction_paper.*."
 
+[fig.chamber_cad]
+title = "CANDIDATE, not in any text yet: a chamber from outside (a) and cut open (b), Stephan's CAD renders with labels"
+state = "current"
+source = "papers/paper1_v2/figs/out/chamber_cad.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_chamber_cad.py"
+note = "2026-12-16: for Paper I Sec. 2.2 (Chamber layout) if Dylan agrees. Renders from Stephan's email of 2026-12-16: $WORK_DATA/x17_construction/cad_renders_2026-12-16 or EOS mx17_construction/cad_renders_2026-12-16."
+
 [fig.material_pies]
 title = "v5 Sec. 2: material of a chamber in two pies (x/X0 in front of the drift gas by layer, whole chamber by part) and the scattering angle in front of the drift gas against electron energy"
 state = "current"

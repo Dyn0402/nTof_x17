@@ -3,10 +3,20 @@
 Written 2026-12-15. **Nothing below is done, and nothing should be done before Stephan answers.** The plan (Dylan,
 2026-12-15) is to rewrite everything on 2026-12-16 if he agrees.
 
+## Status 2026-12-16: his answer covers the winter boards, not the June ones
+
+Read `microscope_2026-12-15/FINDINGS.md` §10 first. The January to May print is the M-Cube screen (683 µm, MultiGen v4).
+Chambers A, B and E show no 683 µm beat in their own cosmic data, so point 2 below is measured for them. Still to
+confirm: that a new 486-on-780 screen was used on 8–10 June.
+
+**The X-asymmetry study needs the same correction** (MX17_Geant `scratchpad/2026-10-21/FOLLOWUP.md` §15). It concluded that the
+simulation overstates the imprint of the strips 5–10 times, because no beat is seen in June. With a 780 µm print no beat is
+expected. The May board does show its beat, with an amplitude of 0.089 against 0.127 simulated for 550 on 800 µm.
+
 ## What Stephan has to confirm
 
-1. The resistive strips of the five chambers are **486 ± 5 µm wide on a 780 ± 3 µm pitch** (his "488 µm" is the width, and
-   the pitch is the pad pitch).
+1. The resistive strips of the five chambers are **486 ± 5 µm wide on a 780 ± 3 µm pitch** (the
+   pitch is the pad pitch).
 2. All five chambers A–E carry this June print, and not the 680 µm print of January to May.
 3. The gaps lie over the pad centres by design, so the strips are aligned to the pads over the whole board.
 4. Which pattern the transparency of October was (next section).

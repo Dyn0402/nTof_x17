@@ -14,7 +14,10 @@ the photos on the laptop and on EOS, in `microscope_2026-12-15/analysis/`.
   independent method, after Dylan objected that the first analysis might have picked up the pads (section 3). On the
   HV bus, where the strips lie on bare copper and there are no pads, the pitch is the same 780 µm.
 - **Neither of our earlier values fits either print** (550 µm on 800 µm, and Stephan's 100 µm on 488 µm "tbc").
-  Stephan's 488 µm agrees with the **width** of the June strips. It is likely that his note mixed up the two.
+  *(Corrected 2026-12-16, section 10: 488 µm is the readout pitch of the first M-Cube MultiGen detector, and that it is
+  close to the width of the June strips is a coincidence.)*
+- **The January to May print is the M-Cube screen** (section 10): the current MultiGen detector has a 683 µm pitch, and
+  the cosmic data of the May board beat against the pads at 683.4 ± 0.4 µm. Chambers A, B and E do not show this beat.
 - **The bulk pillars are larger than the 0.6 mm mask.** On the June bulk a pillar measures 0.69 mm across its top cap
   and 1.05 mm across the dark ring around it, and its footprint is 0.75–1.0 mm. The file names carry Stephan's own
   readings: "top 940" and "bot 670" µm. With a 0.75–1.0 mm footprint on the 4.68 mm grid of the Gerber, the pillars
@@ -254,3 +257,49 @@ with only a contrast stretch and a scale bar from the microscope's pixel size.
 3. Pillars: what do "top 940" and "bot 670" measure? We find 0.69 mm (top of the cap) to 1.05 mm, and 0.75–0.77 mm
    from below.
 4. Were boards mx17 1 and MX17 2 (photographed 4 September 2025) from the production of eight, or earlier prototypes?
+
+## 10. Stephan's answer of 2026-12-16, and which screen made which print
+
+Stephan answered the question on the 780 µm pitch by email on 2026-12-16. In short, he first tried a screen that came
+inverted, with the openings where the ink should have been blocked. Its pitch was good, but the strips were too thin and
+some could be lost. He then used the M-Cube screen, which has larger strips on another pitch.
+
+**What is established.**
+
+- **The M-Cube screen has a 683 µm pitch, so it made the January to May print.** The M-Cube (TomoMu) detectors are the
+  MultiGen series. D. Attié's table (CERN, October 2023, indico 1273685, slide 12) gives 488 µm for v1 (2014), 482 µm for
+  v2 and v3, and 683 µm for v4 (732 strips, 2019). Our January to May photos give 680 ± 3 µm, and Stephan's own file
+  name of 6 May says 675.
+- **All the January photos carry this pitch.** Six photos that section 3 did not measure give 679–695 µm (quick
+  autocorrelation). No photo shows thin strips on a 780 µm pitch.
+- **The cosmic data of the May board show the same pitch** (`analysis/strip_beat.py`). Strips on 683 µm shift against the
+  780 µm pads by one full period every 7.0 pad columns. In the X view of the board bulked on 5 May, the charge share of the
+  neighbouring strips repeats with an amplitude of 0.089 at a pitch of 683.4 ± 0.4 µm (p < 0.001 in the band fixed
+  beforehand, 0.003 over all frequencies). The Y view, which runs along the strips, shows nothing (0.029, p = 0.67).
+- **Chambers A, B and E do not carry that print.** The same search finds 0.010 on A, 0.020 on B and 0.049 on E, all
+  consistent with noise. A beat as large as the one in May would give so little with a probability below 0.001 on A and B
+  and 0.002 on E. For C it is 0.03, which is weak evidence. D has too few columns to say anything.
+- **Stephan's old "100 µm on 488 µm" is the M-Cube v1 readout**, not our strips: 488 µm is the v1 pitch, and 100 µm is the
+  width of the Y readout strips of that series.
+
+**What this means for the email.** "Good pitch" is the pitch of the pads, 780 µm, and "another pitch" is 683 µm. The
+email therefore describes the winter: our own screen came inverted, its strips were too thin, and he changed to the
+M-Cube screen. This agrees with his note of November (the screen came with the wrong pattern, and the TomoMu screen was
+used instead). The reverse of the June pattern would be 780 − 486 = 294 µm strips, which is thinner, as he says.
+
+**What the email does not explain.** The June boards have 486 µm strips on 780 µm, which is neither of his two cases. The
+simplest explanation is a third screen, our own pattern with the right polarity, made before the printing of 8–10 June.
+We have no document that says so. If he means that the five chambers carry the M-Cube print, the two June boards in the
+photos and the data of A, B and E contradict it. "Larger strip" also fits only partly: the M-Cube print is 200 µm wide in
+January and 294 µm in April and May.
+
+**Limits.** The absence of a beat shows that the pitch is not 683 µm with a May-like contrast. Wider strips could
+give a weaker beat. 0.1414 per column is also close to 9/64 = 0.1406, a harmonic of the 64-channel chips. The other chip
+harmonics (at most 0.047) and the empty Y view argue against an electronics effect, but do not exclude it.
+
+**The resistance probe.** He confirms that it covers several strips over a certain length, and will give the numbers. It
+then averages over strips and gaps. If it reads the pattern as a uniform sheet, the paste itself is the reading × 0.62.
+The boards after sanding (3.0–4 MΩ/□, or 2.3–3.1 with the reference-sheet correction) become 1.5–1.9 MΩ/□, inside the
+1.13–2.01 MΩ/□ of the charge spread.
+
+**One question is enough to close it:** was a new screen, with 486 µm strips on 780 µm, used for the boards of 8–10 June?
