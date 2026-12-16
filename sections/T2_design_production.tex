@@ -148,7 +148,7 @@ piece of strip. A discharge there could then draw a large current from the HV su
 through any weak spot. For this reason the photoresist of the bulk covers each strip over about 20\,mm next to each
 contact, so that the mesh sees no part of the strip there. The covered part of a strip is called \emph{passivated}. A
 passivated length $L$ of a strip of width $w$ is $L/w$ squares of the resistive layer in series. With $L=20$\,mm and
-$w=486$\,\textmu m this is 41 squares, which is 80 to 160\,M$\Omega$ for a sheet resistance of 2 to
+$w=486$\,\textmu m this is 41 squares, which is 120 to 160\,M$\Omega$ for a sheet resistance of 3 to
 4\,M$\Omega/\square$ (\cref{app:rhos}). This resistance separates the HV contact from the first point of the strip that
 the mesh sees. Measured on the data, the passivated bands are 17.9 to 20.4\,mm wide over the five chambers.
 \askStephan{(a) The measured resistances and currents of the uniform-layer boards, if they exist. (b) Coverage needed: 15\,mm on CLAS12 and up to
@@ -216,64 +216,90 @@ The thickness, the radiation length and the multiple scattering of every layer o
 \cref{tab:material} (\cref{app:material}).
 
 \subsection{Sheet resistance of the resistive strips}\label{app:rhos}
-\sectionstate{partial}{2026-12-16: Stephan's bulk-laboratory notebook (June 2026, photographed 2026-12-08), transcribed
-in \texttt{docs/detector\_spec/stephan\_bulklab\_notes\_2026-12-08/TRANSCRIPTION.md}; the charge-spread inference re-solved
-for the measured strips (486 on 780\,\textmu m), \texttt{MX17\_Geant/design/report/PRODUCTION\_INSULATOR\_2026-12-14.md}.}
-The sheet resistance of the resistive strips was measured at Saclay, before the bulk, with a surface-resistance probe.
-The probe was placed on nine points of each board. \Cref{tab:rhos} lists the values recorded in June 2026. They range
-from 2.5 to 4.5\,M$\Omega/\square$, and the uncertainty of the method is about $\pm50\,\%$. Two boards were measured before the sanding
-(\cref{app:process}), and three after it, one of them the same board measured again. Every board was sanded before it
-was integrated into a chamber. A check of the probe on a
-reference sheet of 10.16\,k$\Omega/\square$ read 13\,k$\Omega/\square$, so the probe reads about 28\,\% high at that
-value. If the same factor holds at a few M$\Omega/\square$, the values become 2.0 to 3.5\,M$\Omega/\square$. Sanding
-raises the sheet resistance. On PCB~4 the mean of nine points was 2.5\,M$\Omega/\square$ before and
-3.1\,M$\Omega/\square$ after the sanding, with a spread from 1.8 to 3.9\,M$\Omega/\square$ over the board. The chambers
-were built from sanded boards, so the values after the sanding are the ones to compare with the data. They are 3 to
-4\,M$\Omega/\square$ as read, and 2.3 to 3.1\,M$\Omega/\square$ with the correction from the reference sheet.
+\sectionstate{partial}{2026-12-16: Stephan's bulk-laboratory notebook (June 2026) and his photographs of the probe, transcribed
+in \texttt{docs/detector\_spec/stephan\_bulklab\_notes\_2026-12-08/TRANSCRIPTION.md}; conversion and comparison in
+\texttt{rhos\_compare.py} of the same folder. Rewritten on 2026-12-16, after Stephan confirmed that the notebook holds the direct
+readings of the multimeter. Dylan to review.}
+We have two independent values of the sheet resistance of the resistive strips. The first is a measurement on the boards at
+Saclay, before the bulk. The second comes from the speed at which the charge spreads along the strips in the data.
+
+\emph{Measurement on the boards.} The probe has two parallel bars of conductive fabric on foam. The bars are 40\,mm long
+and about 19\,mm apart, and a multimeter reads the resistance $R$ between them. The resistive strips are isolated
+from each other, so the bars are placed across the strips and the current flows along them. About 51 strips then conduct in
+parallel. If the contacts have no resistance, the sheet resistance of the paste is
+\begin{equation}
+  \rho_s = R\,\frac{W}{g}\,f ,
+\end{equation}
+where $W=40$\,mm is the length of the bars, $g=19\pm1$\,mm is the opening between them, and $f=0.62$ is the fraction
+of the area that the strips cover. This gives $\rho_s=1.31\,R$ per square.
+
+The contacts do have a resistance. The probe was checked on a reference sheet of 10.16\,k$\Omega/\square$. The multimeter
+should read at most about 5\,k$\Omega$ on this sheet, and it read 13\,k$\Omega$. The two contacts therefore added 8 to
+11\,k$\Omega$. We have no measurement of the contact resistance on the paste. For this reason we let the contact resistance per
+unit area vary from 0.1 to 100 times its value on the reference sheet. The conversion then becomes
+$\rho_s=(1.17\pm0.18)\,R$ per square. We assume that the excess on the reference sheet is a contact resistance. If it were instead
+proportional to the resistance that is measured, the sanded boards would have 1.4 to 1.9\,M$\Omega/\square$.
+
+\Cref{tab:rhos} lists the readings of June 2026 and the sheet resistance of the paste. Two boards were measured before the
+sanding (\cref{app:process}), and three after it. One of the three is a board that was also measured before. Sanding raises the resistance. On PCB~4 the
+mean reading was 2.5\,M$\Omega$ before and 3.1\,M$\Omega$ after the sanding. The chambers were built from sanded boards, so the values after
+the sanding are the ones to compare with the data. Their mean is $4.0\pm0.7$\,M$\Omega/\square$. We do not know which
+of these boards became which chamber.
 
 \begin{table}[tbp]
   \centering\small
-  \caption{Sheet resistance of the resistive strips of four readout boards, measured on nine points of each board
-  before the bulk (bulk-laboratory notebook, June 2026), before and after the sanding. The values are those read by the probe, without the
-  correction from the reference sheet.}
+  \caption{Resistance of the resistive strips of four readout boards, before and after the sanding (bulk-laboratory
+  notebook, June 2026). The reading is the mean over nine points of the board, with the spread over the points. The spread of PCB~2 was not recorded, and we
+  assume 0.5\,M$\Omega$. The uncertainty on the sheet resistance contains the spread over the points and the uncertainty of the conversion.}
   \label{tab:rhos}
-  \begin{tabular}{llll}
+  \begin{tabular}{lllll}
     \hline
-    board & date & sanded & sheet resistance (M$\Omega/\square$) \\
+    board & date & sanded & reading (M$\Omega$) & sheet resistance (M$\Omega/\square$) \\
     \hline
-    PCB 4 & 10 June & no & $2.5\pm0.5$ \\
-    PCB 1 & 10 June & no & $4.5\pm0.5$ \\
-    PCB 4 & 10 June & yes & 3.1 (1.8 to 3.9 over nine points) \\
-    PCB 6 & 15 June & yes & $3\pm0.5$ \\
-    PCB 2 & 15 June & yes & 4 \\
+    PCB 4 & 10 June & no & $2.5\pm0.5$ & $2.8\pm0.8$ \\
+    PCB 1 & 10 June & no & $4.5\pm0.5$ & $5.2\pm0.9$ \\
+    PCB 4 & 10 June & yes & $3.1\pm0.7$ & $3.4\pm1.0$ \\
+    PCB 6 & 15 June & yes & $3.0\pm0.5$ & $3.4\pm0.8$ \\
+    PCB 2 & 15 June & yes & $4.0$ & $4.6\pm0.9$ \\
     \hline
   \end{tabular}
 \end{table}
 
-The charge spread measured on the data gives a second, independent value. A charge that lands on a resistive strip
-spreads along it by diffusion, with a diffusion constant $D=1/(\rho_s c')$, where $\rho_s$ is the sheet resistance and
-$c'$ the capacitance per unit area between the strip and the pads below. In the cosmic-bench data the signals of the Y view rise
-with a time constant of about 410\,ns, and those of the X view with about 230\,ns. If these are read as the time for
-the charge to spread over about one pad pitch, a model of the board with the production insulator gives $\rho_s=1.1$
-to 2.0\,M$\Omega/\square$. We solved this model for strips 486\,\textmu m wide on a 780\,\textmu m pitch, the
-measured geometry, and for 550 on 800\,\textmu m, the geometry it was first solved for. The two give the same band to
-1\,\%. The insulator dominates the uncertainty of the model. Over the range of thickness and permittivity that the
-data sheets allow, the band covers 1.0 to 2.2\,M$\Omega/\square$.
+\emph{Charge spread in the data.} A charge that lands on a resistive strip spreads along it by diffusion, with a diffusion
+constant $D=1/(\rho_s c')$, where $c'$ is the capacitance per unit area between the strip and its surroundings. The track
+reconstruction uses a model of the waveforms that contains this spreading in the Y view, and $D$ is fitted for each chamber. We convert $D$ to a
+sheet resistance with a calculation of the board with the production insulator, which gives $D=1.42\times10^{-3}$\,mm$^2$/ns at
+1\,M$\Omega/\square$, with an uncertainty of 5\,\%. \Cref{tab:rhosfit} lists the result. The uncertainty is dominated by the
+calibration of $D$, which is about 20\,\%. The mean of chambers A to D is 2.9\,M$\Omega/\square$, and the chambers scatter by
+0.7\,M$\Omega/\square$.
 
-The two values agree within their uncertainties, but the probe reads higher, by a factor of about 1.5 to 2 for the
-sanded boards. Part of this difference may come from how a probe sees a pattern of strips. The strips cover 62\,\% of
-the area. If the probe reads the pattern as if it were a uniform sheet, it measures $\rho_s/0.62$. The film of the
-sanded boards would then have 1.4 to 1.9\,M$\Omega/\square$ with the correction from the reference sheet, and 1.9 to
-2.5\,M$\Omega/\square$ without it. Both are close to the charge spread. We do not know the geometry of the probe, so we cannot
-decide this.
-\askStephan{Which probe did you use (make, electrode geometry), and was it placed along the strips? Is ``M$\Omega$ sur 9
-pts'' a sheet resistance in M$\Omega/\square$? Is the reference sheet reading ``13'' or ``13.x''\,k$\Omega$? Your number of ``about 3\,M$\Omega/\square$, $\pm40$--50\,\%'' at the
-12-15 meeting is what Paper~I quotes (2 to 4\,M$\Omega/\square$).}
-\askDylan{Re-solve 2026-12-16 (W1 kernels, central production insulator, 1\,M$\Omega/\square$, nx 3120): time to spread
-one pitch 203.5\,ns for 486/780 against 201.4\,ns for 550/800, so the band moves from 1.14--2.04 to
-1.13--2.01\,M$\Omega/\square$. No rerun of anything downstream is needed for the sheet resistance. W2 kernels give a band
-about 7\,\% higher (1.2--2.2). The older shape fits of the Y wings (FRESH\_LOOK \S18.10, \S20.2) wanted 1.9 and 3.1 to
-4.3\,M$\Omega/\square$ in production-insulator terms; the second agrees with the raw probe values.}
+\begin{table}[tbp]
+  \centering\small
+  \caption{Sheet resistance of the resistive strips from the charge spread in the Y view. $D$ is the fitted diffusion constant along the strips. The
+  values of chambers A to D come from the cosmic bench. Chamber E has the value measured in the SPS beam, and the fits of
+  the same chamber on the bench.}
+  \label{tab:rhosfit}
+  \begin{tabular}{lll}
+    \hline
+    chamber & $D$ ($10^{-4}$\,mm$^2$/ns) & sheet resistance (M$\Omega/\square$) \\
+    \hline
+    A & 3.8 & $3.7\pm0.8$ \\
+    B & 5.1 & $2.8\pm0.6$ \\
+    C & 4.6 & $3.1\pm0.9$ \\
+    D & 6.8 & $2.1\pm0.4$ \\
+    E, SPS beam & 2.2 & $6.5\pm0.7$ \\
+    E, bench & 3.0 to 5.5 & $3.5\pm0.7$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\emph{Comparison.} The measurement on the boards ($4.0\pm0.7$\,M$\Omega/\square$) and the charge spread on chambers A to D
+(2.9\,M$\Omega/\square$, with a common uncertainty of about 20\,\%) agree at about one standard deviation. The sheet resistance of the resistive
+strips is therefore about 3 to 4\,M$\Omega/\square$. The two values of chamber~E do not agree with each other. Either one of the two
+fits is biased, or the sheet resistance changed between the bench and the beam. We do not know which.
+\askDylan{The band of 1.1 to 2.0\,M$\Omega/\square$ that stood here is withdrawn. It used two time constants (230\,ns in X, 410\,ns in Y)
+of an older model of the neighbor signals, and X has no spreading along the strips. The contact-resistance range (0.1 to 100 times
+the reference value) is our assumption.}
 
 \subsection{Production and quality control: summary}\label{app:prodsummary}
 \sectionstate{partial}{TR 2026-11-30: Section 2.4 of Paper~I in its full v2 wording; Paper~I keeps two paragraphs.}
@@ -309,7 +335,7 @@ spikes, which cause discharges, and it roughens the surface so that the pillars 
 bulk laboratory records the procedure used in June 2026. The board was first scrubbed with a mildly abrasive cream
 cleaner (Cif) and a brush. It was then sanded lightly with 4000-grit paper, in two perpendicular directions. Finally it
 was dried in an oven at 50\,\textdegree C for 20 minutes. Every board was sanded before it was integrated into a chamber. Sanding
-removes a little of the paste, so it raises the sheet resistance of the strips. On one board the mean sheet resistance rose from 2.5 to 3.1\,M$\Omega/\square$
+removes a little of the paste, so it raises the sheet resistance of the strips. On one board the mean resistance read by the probe rose from 2.5 to 3.1\,M$\Omega$
 (\cref{app:rhos}).
 \askStephan{Grit: your earlier note said 800 grit, the notebook of 10 June says 4000 (``papier 4000, 2 sens léger'').
 Was 4000 the grit for all the June boards? And is CIF the cream cleaner Cif?} All five chambers of this paper have ESL strips, and
