@@ -30,8 +30,11 @@ board by photoresist pillars. These pillars are made in the bulk process~\cite{G
 and a third layer is laminated over it. The pillars are then exposed through a mask with UV light and developed. The
 mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$.
 The pillars are 0.6\,mm in diameter on a 4.68\,mm grid, as drawn on the bulk mask, and they cover 1.3\,\% of the
-active area. Depending on the UV exposure, a pillar can come out larger than the mask. On a June board the top cap of
-a pillar measures 0.69\,mm under the microscope.
+active area. Depending on the UV exposure, a pillar can come out larger than the mask. A pillar is also not a perfect
+cylinder. The UV light enters from the top, so the top of the photoresist receives the largest dose and the dose falls
+with depth. In addition, the developer washes the less exposed photoresist away from the sides of the pillar. For
+these two reasons the top of a pillar can be wider than its middle and its bottom. On a June board the top cap of a
+pillar measures 0.69\,mm under the microscope.
 
 
 \emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
@@ -63,16 +66,14 @@ full width, with a continuous fillet of paste along its foot (\cref{fig:hvcontac
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{hv_junction}
-  \caption{The resistive strips at the copper HV bus, seen from above under a microscope. (a) A board of 6 May 2026.
-  The paste on the bus (left, bright) ends in a rounded tip just before the copper step. The strip on the polyimide
+  \caption{The resistive strips at the copper HV bus, seen from above under a microscope. The bright region in
+  each panel is the Ni/Au surface of the bus. (a) A board of 6 May 2026. The paste on the bus (left) ends in a rounded tip just before the copper step. The strip on the polyimide
   (right) starts with a fillet against the step, so the two parts touch only along the edge of the step. (b) A
   production board of 10 June 2026 (bus at the top). The strips run over the step at their full width. (c) One gap
   between two strips at the edge of the bus, enlarged, with the fillet of paste along the foot of the step.
   Photographs: CEA Saclay bulk laboratory.}
   \label{fig:hvcontact}
 \end{figure}
-\askStephan{The figure uses your microscope photos of 6 May (``rac'') and 10 June (``jonction HT''). Is the bright
-region the Ni/Au bus?}
 
 \emph{The readout board.} The readout board has five copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
