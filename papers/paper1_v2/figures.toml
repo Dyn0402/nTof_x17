@@ -333,8 +333,8 @@ producer = "cd rerun/paper1_gap/audit && ../../../.venv/bin/python paperfig.py <
 title = "Technical report Sec. 2: the resistive strips at the copper HV bus, microscope photos of 6 May (a) and 10 June 2026 (b, c)"
 state = "current"
 source = "papers/paper1_v2/figs/out/hv_junction.pdf"
-producer = "X17_CONSTRUCTION=<photos> .venv/bin/python docs/detector_spec/microscope_2026-12-15/analysis/make_figures.py (writes analysis/figures/fig_hv_junction.pdf next to the photos; copy it to papers/paper1_v2/figs/out/hv_junction.pdf)"
-note = "2026-12-16: from Stephan's microscope photos of 2026-12-15 (EOS mx17_construction/microscope_2026-12-15/analysis/figures/). The photos are on the laptop and EOS only, so the output is kept in the repo. Replaces the placeholder for Stephan's HV-contact photo."
+producer = ".venv/bin/python papers/paper1_v2/figs/make_hv_junction.py"
+note = "2026-12-16: paper-size version (6.1 in, three panels, labels bus/polyimide) of fig_hv_junction from Stephan's microscope photos of 2026-12-15 (piste rac4, jonction ht, jonction ht 3). Photos: $WORK_DATA/x17_construction/microscope_2026-12-15 or EOS mx17_construction/microscope_2026-12-15 (SHA256SUMS.txt). Output also on EOS analysis/figures/hv_junction_paper.*."
 
 [fig.material_pies]
 title = "v5 Sec. 2: material of a chamber in two pies (x/X0 in front of the drift gas by layer, whole chamber by part) and the scattering angle in front of the drift gas against electron energy"

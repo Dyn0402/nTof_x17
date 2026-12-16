@@ -164,10 +164,12 @@ def fig_june():
 
 
 def fig_junction():
+    # Photos by name (2026-12-16; they were indices 56, 60, 62 of the list sorted by file time). Paper version:
+    # papers/paper1_v2/figs/make_hv_junction.py.
     fig, ax = plt.subplots(1, 3, figsize=(14, 3.9))
-    show(ax[0], 56, "6 May 2026: strips at the HV contact\n(bright: probably the copper bus; right: Kapton)", bar_um=500, label="a")
-    show(ax[1], 60, "10 Jun 2026: strips at the HV contact ('jonction HT')\n(top: probably the copper bus; bottom: Kapton)", bar_um=500, label="b")
-    show(ax[2], 62, "10 Jun 2026: one gap at the bus edge\n(0.66 µm/px)", bar_um=100, label="c")
+    show(ax[0], 'mx17 05 mai/piste rac4.tif', "6 May 2026: strips at the HV contact\n(bright: probably the copper bus; right: Kapton)", bar_um=500, label="a")
+    show(ax[1], 'prod 10 juin/pcb1/jonction ht.tif', "10 Jun 2026: strips at the HV contact ('jonction HT')\n(top: probably the copper bus; bottom: Kapton)", bar_um=500, label="b")
+    show(ax[2], 'prod 10 juin/pcb1/jonction ht 3.tif', "10 Jun 2026: one gap at the bus edge\n(0.66 µm/px)", bar_um=100, label="c")
     fig.tight_layout()
     save(fig, "fig_hv_junction")
 

@@ -20,12 +20,12 @@ askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_b
 
 **Next steps:**
 1. Stephan: probe type; is the bright region in `hv_junction` the Ni/Au bus, and a side view of the step if he has one;
-   the screen (TomoMu first, new screen for June?); the grit (800 or 4000); M2/M4 wiring (neighbours or spread) and a
-   drawing; Enzo Casalotti's name.
-2. Dylan: what to thank Pierfrancesco for (\tbw in the acknowledgements); EURO-LABS wording check with Alberto; other
+   the screen (TomoMu first, new screen for June?); the grit (800 or 4000); Enzo Casalotti's name.
+   M2/M4 wiring answered from the Gerbers (`rerun/mux_cards/README.md`): strips far apart, clusters decode uniquely.
+2. Dylan: what to thank Pierfrancesco for (\tbw in the acknowledgements); other
    funding lines and the SPS H4 beam time; cable types.
-3. Redraw `hv_junction` at paper size (panel titles too small; producer `docs/detector_spec/microscope_2026-12-15/analysis/make_figures.py`,
-   photos on the laptop/EOS only). Fig. 3 at 486/780 with a stainless mesh; `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
+3. `hv_junction` redrawn at paper size (`papers/paper1_v2/figs/make_hv_junction.py`; photos in
+   `$WORK_DATA/x17_construction/microscope_2026-12-15`, verified against SHA256SUMS; output also on EOS). Fig. 3 at 486/780 with a stainless mesh; `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
 4. Put v5 + the report on Overleaf when Dylan says so (two new projects; v2 stays frozen).
 5. Decided 12-16: no PCB->chamber mapping; mesh "about 12 N/cm"; affiliation INFN LNL; all boards sanded before
    integration; HV-contact copper from Bertrand's stack-up (30 um, ~5 um Ni, 0.1 um Au); Arnaud Bonenfant; Floethner with umlaut.
