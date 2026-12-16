@@ -116,7 +116,7 @@ Det-3 board is the June chamber A.
 
 | layer | value | status | source / note |
 |---|---|---|---|
-| entrance window | Mylar 60 µm; aluminised? (one side, ~100 nm, assumed) | CAD; Al [?] | spec.py |
+| entrance window | Mylar 60 µm, aluminised on one side with 0.2 µm of Al, the Al facing away from the chamber | [S] 2026-12-15 | |
 | gas gap | 5.0 mm, flushed by the chamber gas (assumed) | CAD | spec.py |
 | drift cathode | Kapton 50 µm + Cu; "double copper drift" in Stephan's outline | Cu thickness and sides [?] | spec.py; [S] test-report outline says "Double copper drift + mylar window" |
 | drift gap | 30.000 mm design (Al frame is the spacer); 28.2 mm measured on A | CAD, [M] | §5.1 |
@@ -126,8 +126,9 @@ Det-3 board is the June chamber A.
 | amplification gap | 150 µm: two Dynamask layers (2 × 75 µm) laminated, the mesh on them, one more Dynamask layer (75 µm) on top | [S], confirmed by the pillar Gerber | |
 | pillars | [≠] Stephan: Ø 500 µm on a 5 mm pitch. Bulk Gerber: Ø 0.6 mm on a 4.68 mm grid (85 × 85). **Microscope, June 2026 bulk: 0.69 mm across the top of the cap, 1.05 mm across the ring around it, footprint 0.75–1.0 mm** (Stephan's labels "top 940", "bot 670"); cut through a Nov 2025 pillar: 220–245 µm thick, mesh 130–150 µm from one face | [S] vs [G]; [P] | grid still from the Gerber; `microscope_2026-12-15/FINDINGS.md` §4 |
 | resistive strips | **Microscope, June 2026 (two boards): 486 ± 5 µm wide at the foot, 294 µm gaps, 780 ± 3 µm pitch = the pad pitch, with a pad via in the middle of each gap.** The same pitch is found on the bare copper HV bus, where there are no pads. Both earlier values are wrong: Stephan's 100 µm on 488 µm (tbc; 488 fits the measured *width*) and our 550 µm on 800 µm (memory). The Jan–May 2026 boards had another print with a pitch smaller than the pads: 680 ± 3 µm, ~200 µm (Jan) then ~295 µm (Apr–May) wide | [P]; [S] vs [D] superseded | `microscope_2026-12-15/FINDINGS.md` §3 and `fig_strips_vs_pads`; to confirm with Stephan: 488 on 780, and A–E carry the June print; affects Table 1 and Fig. 3 |
-| resistive paste | ESL ("hard") on A–E; Saral ("soft") tried first | [S][D] | §4 below |
-| strip thickness, sheet resistance | unknown; 1.1–2.0 MΩ/□ inferred from the charge spread with the production insulator (1.4–2.6 with the insulator assumed before); Stephan will send the bulk-lab resistance values | [?] | |
+| resistive paste | ESL ("hard") on A–E; Saral ("soft") tried first. **No silver paste on any of the June chambers A–E** | [S][D] 2026-12-15 | §4 below |
+| strip thickness, sheet resistance | 10 µm thick [S]. Probe at production (June 2026, 9 points per board): PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5, PCB 6 3 ± 0.5, PCB 2 4 MΩ/□; ~28 % high on a reference sheet, so 2.0–3.5 corrected; Stephan "about 3 MΩ/□ ± 40–50 %". Charge spread: 1.1–2.0 MΩ/□ (production insulator; 1.13–2.01 re-solved for 486/780 strips, 2026-12-16). Agree within the probe uncertainty; probe geometry unknown | [S] notebook, [M] | `stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md` |
+| HV contact of the resistive strips | copper strip on L3 about 39 µm high with ~2 µm Ni on top [S, 2026-12-15]; the 10 µm paste meets the copper at the side of the step, not on top (Stephan has a photo). Production sheet says 30 µm Cu + ~5 µm Ni + 0.1 µm Au [B] | [S] vs [B] [≠] | ask for the photo |
 | insulator under the strips | 25 µm UBE Upisel (Upilex polyimide) + 28 µm EM-528 prepreg = 53 µm nominal. Whether 28 µm is before or after the resin flows into the pad gaps is not known (20.8 µm over the pads if after). Our response model assumed 50 µm Kapton + 25 µm glue (70.5 µm effective); the production stack gives 44–58 µm effective. | [B] | `stackup_3498A/README.md` |
 | L3 top copper | 9 µm plated to 30 µm, Ni/Au (about 5 µm Ni, 0.1 µm Au); connectors and the resistive-layer contact; **no copper inside the active area** | [B][G] | |
 | L4 pads | 9 µm foil plated to 30 µm (± a few µm); 0.68 mm squares on 0.78 mm (512 × 512) | [B][G] | |
@@ -141,7 +142,7 @@ Det-3 board is the June chamber A.
 | L8 bottom | no copper ("the copper is removed during the production") | [B] | |
 | **board total** | **530 µm** by the production stack-up and by the offer (500 µm in the active area, where L3 has no copper). The mechanical CAD has a 1.70 mm body. Bertrand: "May the 1,7 is the MUX board ?" | [B] vs CAD [≠] | ask Stephan whether anything sits under the board; Geant4 uses 0.53 mm since 2026-12-14 |
 | vias | Ø 0.25 mm, L3→L4 and L4→L7, one per pad, a land on every layer crossed; "not filled but blind" (written on the L3→L4 row) | [G][B] | |
-| behind the board | Rohacell 5 mm (grade?); back Mylar 25 µm (assumed); Al plate 8 mm with a 402 × 402 mm aperture (nothing behind the active area) | CAD / [?] | "Readout on rohacell" [S] |
+| behind the board | Rohacell 5 mm (grade?); back foil Mylar 60 µm with 0.2 µm Al on one side, Al facing away from the chamber [S, 2026-12-15]; Al plate 8 mm with a 402 × 402 mm aperture (nothing behind the active area) | CAD / [?] | "Readout on rohacell" [S] |
 | front end | M1 cards on the board edge (pogo pins onto the connector pads, MEC8 outputs), DREAM | CAD | |
 
 The 1.70 mm against 0.53 mm question matters only behind the measurement (backscatter), not for the material in front

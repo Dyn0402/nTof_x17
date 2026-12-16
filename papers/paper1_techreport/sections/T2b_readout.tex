@@ -1,0 +1,55 @@
+\section{Readout electronics}\label{app:readout}
+\sectionstate{partial}{2026-12-16 (Dylan, after the meeting with Stephan on 12-15): new. Sources:
+\texttt{docs/detector\_spec/CONSTRUCTION\_DOSSIER.md} (cards M1, M2, M4), the board capacitance report
+\texttt{docs/detector\_spec/stackup\_3498A/capacitance/REPORT.md}, the n\_TOF pedestal history (\texttt{ntof\_pedestal\_qa}).}
+
+\subsection{A modular board: readout cards and multiplexing}\label{app:mux}
+The readout board was designed to be modular. The 512 X strips end on contact pads at the $+x$ edge of the board, and
+the 512 Y strips at the $+y$ edge, in two groups of 256 strips on each edge. A readout card is pressed onto each group
+of pads with spring-loaded pins, and it carries the connectors for the cables to the front-end electronics. Three
+cards were designed by Bertrand Mehl at the CERN MPT workshop in 2025. The M1 card connects every strip to its own
+electronics channel. The M2 and M4 cards join two or four strips onto one channel. This joining is called
+\emph{multiplexing}. With M2 cards a chamber needs 512 channels instead of 1024, which is one DREAM front-end unit,
+and with M4 cards it needs 256. Multiplexing therefore divides the cost of the electronics and the volume of the data
+by two or four. Its price is an ambiguity, since a signal on a multiplexed channel can come from any of the strips
+joined to it. The ambiguity is resolved by the pattern of the joined strips when only one particle crosses the chamber,
+but it grows with the number of strips that fire in one event.
+
+The cards can be exchanged at any time, so the level of multiplexing can be chosen for each chamber and each run. We
+chose not to multiplex. At n\_TOF the gamma flash and the neutron-induced background can put many strips above
+threshold in one event, and a multiplexed hit could then no longer be assigned to a single strip. All the data of
+Paper~I were taken with M1 cards, which is 1024 channels per chamber.
+\askStephan{Which strips does an M2 or M4 card join (neighbors, or strips far apart so that a cluster can be decoded)?
+Is there a drawing of the cards we can show? Were M2 cards used on Det-4 in the May 2026 n\_TOF test?}
+\askDylan{Check: M1 cards on all five chambers on the bench and on chamber~E at the SPS?}
+
+\subsection{The DREAM front end}\label{app:dream}
+The strips are read by the DREAM front-end electronics~\cite{Flouzat2014DREAM}. A DREAM chip amplifies and shapes the
+signal of 64 channels and stores it in an analog memory, which is sampled at a fixed rate. On a trigger the samples of a
+time window are digitized and read out, so the full waveform of every strip is recorded. In our runs the sampling
+period is 60\,ns, and the record is 32 samples on the cosmic bench and 64 samples in the SPS beam.
+
+DREAM was designed for the Micromegas trackers of CLAS12~\cite{Acker2020MVT}, which measure one position per particle
+and per layer. It was not designed for a TPC, where the signal of a strip lasts as long as the track takes to drift
+to the mesh. We used DREAM because it was available at CEA Saclay when the chambers were built, and CEA lent it to
+the project. It serves the TPC mode well. The record of 32 samples covers the whole drift of a track across the
+30\,mm gap, and the waveform of each strip is what the reconstruction of Paper~I fits.
+\askDylan{Anything in DREAM that you found limiting for the TPC mode (record length, dead time, the saturation by the
+gamma flash at n\_TOF)? A sentence on it would make the point ``not built for a TPC'' concrete.}
+
+\subsection{The capacitance of the strips and the cables}\label{app:capacitance}
+A readout strip of these chambers is long and wide. It joins 256 pads over 399\,mm, and it runs under the pads of the
+other view. Its capacitance is therefore large. We computed it from the production stack-up of the board with a
+field solver: a strip has 134 to 147\,pF with the resistive strips floating, of which 10 to 11.5\,pF is to each of its
+two neighbors of the same view.
+
+The front-end electronics sit 1.5 to 2\,m from the chamber, and the signal reaches them through the readout card, a
+connector and a cable. These add capacitance at the input of the amplifier, which we have not measured. The noise of
+the DREAM amplifier grows with its input capacitance, so the pedestals of the n\_TOF campaign give an estimate. A few
+times during the campaign one connector of a front-end unit was disconnected from its chamber, and its 64 inputs saw no
+strip. The noise of these inputs agrees with the noise model of the DREAM chip at zero input capacitance. The inputs
+connected to a chamber are 1.46 to 1.51 times noisier. In the noise model this corresponds to a total input
+capacitance of about 205 to 280\,pF, so the card, the connector and the cable add about 60 to 140\,pF to the strip.
+\askDylan{Cable type and length per setup (bench, SPS, n\_TOF)? The 205--280\,pF uses the DREAM noise model of the
+TWEPP 2014 poster, fitted in the 100 and 200\,fC ranges and extrapolated to the 600\,fC range we ran in; treat it as an
+upper limit for the series-noise part.}

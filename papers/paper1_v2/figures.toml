@@ -329,9 +329,16 @@ section_state = "partial"
 note = "2026-11-24. Appendix app:gapmap. From audit test r1 (r625:perview, golden mesh, b = 0.5, beta 1.28, 8 x 8 cells, constant removed, tilt in mrad). 25 June day long run."
 producer = "cd rerun/paper1_gap/audit && ../../../.venv/bin/python paperfig.py <work>"
 
+[fig.material_pies]
+title = "v5 Sec. 2: material of a chamber in two pies (x/X0 in front of the drift gas by layer, whole chamber by part) and the scattering angle in front of the drift gas against electron energy"
+state = "current"
+source = "papers/paper1_v2/figs/out/material_pies.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_material_pies.py"
+note = "2026-12-16 (Dylan): the material section of Paper I cut to pie charts, the stack figure and table to the technical report. Same LAYERS as make_material_stack.py. Air left out of the pies (setup, not chamber); drawn as a dashed curve in (c)."
+
 [fig.material_stack]
 title = "Sec. 3: the chamber as a stack of layers: thickness, x/X0 and multiple-scattering angle per layer (replaces Tables 1 and 2)"
 state = "current"
 source = "papers/paper1_v2/figs/out/material_stack.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_material_stack.py"
-note = "2026-11-25: Stephan's stack-diagram idea. Board from the 3498-A production stack-up (Bertrand Mehl, 2026-12-14; 500 um in the active area), mesh Asada MS-400/19 calendered to 23 um (2026-12-14), pad via barrels as a row (20 um of plating assumed, 0.055 % X0; 2026-12-14 evening). Also writes out/material_stack_table.tex, copied into sections/material_table.tex."
+note = "2026-11-25: Stephan's stack-diagram idea. Board from the 3498-A production stack-up (Bertrand Mehl, 2026-12-14; 500 um in the active area), mesh Asada MS-400/19 calendered to 23 um (2026-12-14), pad via barrels as a row (20 um of plating assumed, 0.055 % X0; 2026-12-14 evening). 2026-12-16: window and back foil 60 um Mylar + 0.2 um Al (Al away from the chamber), resistive strips 486 on 780 um, 10 um. Also writes out/material_stack_table.tex, copied into sections/material_table.tex."

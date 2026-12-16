@@ -17,6 +17,22 @@
    }
   },
   {
+   "key": "window_al",
+   "label": "entrance window, aluminum",
+   "material": "Al",
+   "thickness_mm": 0.0002,
+   "fill": 1,
+   "assumed": false,
+   "group": "front",
+   "X0_cm": 8.896,
+   "x_over_X0_pct": 0.00022,
+   "theta0_deg": {
+    "4MeV": 0.133,
+    "8MeV": 0.07,
+    "16MeV": 0.036
+   }
+  },
+  {
    "key": "window",
    "label": "entrance window, Mylar",
    "material": "mylar",
@@ -133,15 +149,15 @@
    "label": "resistive strips",
    "material": "paste",
    "thickness_mm": 0.01,
-   "fill": 0.2049,
-   "assumed": true,
+   "fill": 0.6231,
+   "assumed": false,
    "group": "back",
    "X0_cm": 28.571,
-   "x_over_X0_pct": 0.00072,
+   "x_over_X0_pct": 0.00218,
    "theta0_deg": {
-    "4MeV": 0.258,
-    "8MeV": 0.135,
-    "16MeV": 0.07
+    "4MeV": 0.484,
+    "8MeV": 0.254,
+    "16MeV": 0.131
    }
   },
   {
@@ -324,45 +340,61 @@
    "key": "backfoil",
    "label": "back foil, Mylar",
    "material": "mylar",
-   "thickness_mm": 0.025,
+   "thickness_mm": 0.06,
    "fill": 1,
-   "assumed": true,
+   "assumed": false,
    "group": "back",
    "X0_cm": 28.536,
-   "x_over_X0_pct": 0.00876,
+   "x_over_X0_pct": 0.02103,
    "theta0_deg": {
-    "4MeV": 1.057,
-    "8MeV": 0.555,
-    "16MeV": 0.285
+    "4MeV": 1.722,
+    "8MeV": 0.904,
+    "16MeV": 0.465
+   }
+  },
+  {
+   "key": "backfoil_al",
+   "label": "back foil, aluminum",
+   "material": "Al",
+   "thickness_mm": 0.0002,
+   "fill": 1,
+   "assumed": false,
+   "group": "back",
+   "X0_cm": 8.896,
+   "x_over_X0_pct": 0.00022,
+   "theta0_deg": {
+    "4MeV": 0.133,
+    "8MeV": 0.07,
+    "16MeV": 0.036
    }
   }
  ],
  "totals_x_over_X0_pct": {
-  "front": 0.1712,
-  "front_noCu": 0.1085,
-  "with_drift": 0.1948,
-  "behind": 0.7687
+  "front": 0.1714,
+  "front_noCu": 0.1087,
+  "with_drift": 0.195,
+  "behind": 0.7826
  },
  "totals_theta0_deg": {
   "front": {
-   "4MeV": 5.491,
-   "8MeV": 2.882,
-   "16MeV": 1.482
+   "4MeV": 5.495,
+   "8MeV": 2.884,
+   "16MeV": 1.483
   },
   "front_noCu": {
-   "4MeV": 4.272,
-   "8MeV": 2.242,
-   "16MeV": 1.153
+   "4MeV": 4.277,
+   "8MeV": 2.245,
+   "16MeV": 1.154
   },
   "with_drift": {
-   "4MeV": 5.895,
-   "8MeV": 3.094,
-   "16MeV": 1.59
+   "4MeV": 5.898,
+   "8MeV": 3.096,
+   "16MeV": 1.591
   },
   "behind": {
-   "4MeV": 12.511,
-   "8MeV": 6.567,
-   "16MeV": 3.376
+   "4MeV": 12.634,
+   "8MeV": 6.632,
+   "16MeV": 3.409
   }
  },
  "readout_board_um": 500.0,
@@ -380,6 +412,6 @@
    "25": 0.0676
   }
  },
- "behind_without_via_barrels_pct": 0.7134,
+ "behind_without_via_barrels_pct": 0.7273,
  "notes": "Highland per projection with momentum; patterned layers averaged over their pattern; dagger = assumed; drift gas Ar/iC4H10 95/5 at 1 atm."
 }

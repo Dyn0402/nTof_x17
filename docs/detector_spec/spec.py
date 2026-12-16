@@ -49,11 +49,10 @@ P = lambda k, v, st, src="": dict(k=k, v=v, st=st, src=src)
 
 ELEMENTS = [
     dict(id="window", group="entrance", name="Gas window (front foil)", color="mylar",
-         short="Mylar 60 µm, aluminised",
+         short="Mylar 60 µm + 0.2 µm Al",
          params=[P("Material", "Mylar (PET)", "cad", "CAD part name"),
                  P("Thickness", "60 µm", "cad", "STEP solid; the sims used 40 µm before 2026-08-06"),
-                 P("Aluminium coating", "0.1 µm (100 nm), one side, facing the gas", "asm", "Dylan's hardware knowledge; thickness never measured"),
-                 P("Single or double aluminised?", "unknown", "open"),
+                 P("Aluminium coating", "0.2 µm (200 nm), one side, facing away from the chamber", "ok", "Stephan Aune, 2026-12-15"),
                  P("Face", "440 × 440 mm", "cad"),
                  P("Free span (flange aperture)", "400.2 mm", "cad"),
                  P("Bulge under overpressure", "8 mm sag (Hencky, ~3 mbar assumed)", "asm", "NEEDED_INPUTS §2; p^⅓ scaling, 1–10 mbar → 6–12 mm")],
@@ -219,9 +218,9 @@ ELEMENTS = [
                  P("Face", "470 × 470 mm, offset (+15, +15)", "cad")],
          questions=["q_back"]),
     dict(id="backfoil", group="back", name="Aluminised mylar behind the Rohacell", color="mylar",
-         short="25 µm + Al?",
-         params=[P("Mylar", "25 µm", "asm", "not in the CAD; replaced a 50 µm bare-Al guess"),
-                 P("Aluminium", "0.1 µm, facing downstream", "asm"),
+         short="Mylar 60 µm + 0.2 µm Al",
+         params=[P("Mylar", "60 µm (same foil as the window)", "ok", "Stephan Aune, 2026-12-15; was 25 µm assumed"),
+                 P("Aluminium", "0.2 µm, one side, facing away from the chamber", "ok", "Stephan Aune, 2026-12-15"),
                  P("Face", "470 × 470 mm", "asm")],
          questions=["q_back"]),
     dict(id="plate", group="back", name="Aluminium support plate", color="al",
@@ -262,7 +261,7 @@ OFF = 15.0
 B0, B1 = -235 + OFF, 235 + OFF   # the 470 mm plates (board, rohacell, plate), centred +15
 STACK = [
     ("window", 0.060, -220, 220, "Mylar window"),
-    ("window", 0.0001, -220, 220, "Al coating"),
+    ("window", 0.0002, -220, 220, "Al coating"),
     ("flange", 5.000, -200.1, 200.1, "Gas gap (window flange)"),
     ("cathode", 0.050, -203, 203, "Kapton cathode"),
     ("cathode", 0.009, -203, 203, "Cu cladding"),
@@ -283,8 +282,8 @@ STACK = [
     ("pcb_fr4", 0.028, B0, B1, "Prepreg EM-528"),
     ("pcb_fr4", 0.025, B0, B1, "Upilex"),
     ("rohacell", 5.000, B0, B1, "Rohacell"),
-    ("backfoil", 0.025, B0, B1, "Back mylar"),
-    ("backfoil", 0.0001, B0, B1, "Al coating"),
+    ("backfoil", 0.060, B0, B1, "Back mylar"),
+    ("backfoil", 0.0002, B0, B1, "Al coating"),
     ("plate", 8.000, B0, B1, "Al support plate"),
 ]
 
@@ -324,7 +323,7 @@ QUESTIONS = [
       "A calendered mesh is thinner and flatter: the effective electrode plane moves a few µm and the gap field rises ~1–2 %."),
     Q("q_window", "window", 2,
       "The front window: is it 60 µm mylar? Aluminised on one side or both, and how thick is the aluminium (nm)? Which side faces the gas?",
-      "60 µm (from the CAD), 100 nm Al on the gas side only. Thickness and sides never measured.",
+      "Answered (Stephan, 2026-12-15): 60 µm Mylar, aluminised on one side with 200 nm, the Al facing away from the chamber.",
       "Material in front of the drift for electrons and positrons; it also decides whether the window is an electrode, and whether water permeating the window can be the chambers' water source (docs/WATER_INGRESS.md)."),
     Q("q_cathode", "cathode", 2,
       "The drift cathode: 50 µm kapton with copper on one side? How thick is the copper, and does it face the drift gas?",
@@ -366,7 +365,7 @@ QUESTIONS = [
       "Gas in front of the drift; minor."),
     Q("q_back", "rohacell", 3,
       "Behind the board: which Rohacell grade, and what is the aluminised mylar on its back (thickness, aluminium)?",
-      "Rohacell 51, 5 mm; 25 µm mylar + 100 nm Al.",
+      "Partly answered (Stephan, 2026-12-15): the back foil is the window foil, 60 µm Mylar + 200 nm Al facing away. Rohacell 51, 5 mm (grade assumed).",
       "Material behind the gas (backscatter for the Sr-90 runs); small."),
 ]
 

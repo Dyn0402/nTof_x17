@@ -1,0 +1,37 @@
+{
+ "front_chamber_pct": 0.1056,
+ "whole_chamber_pct": 0.9118,
+ "air_200mm_pct": 0.0658,
+ "front_slices_pct": {
+  "window": 0.0213,
+  "gap5": 0.0042,
+  "kapton": 0.0175,
+  "cu": 0.0627
+ },
+ "whole_slices_pct": {
+  "front": 0.1056,
+  "drift": 0.0236,
+  "mesh": 0.0516,
+  "boardcu": 0.4333,
+  "boardfr4": 0.2092,
+  "roh": 0.065,
+  "back": 0.0213,
+  "other": 0.0023
+ },
+ "theta0_front_deg": {
+  "4MeV": 4.209,
+  "8MeV": 2.209,
+  "16MeV": 1.136
+ },
+ "theta0_front_plus_air_deg": {
+  "4MeV": 5.495,
+  "8MeV": 2.884,
+  "16MeV": 1.483
+ },
+ "theta0_whole_deg": {
+  "4MeV": 13.734,
+  "8MeV": 7.209,
+  "16MeV": 3.706
+ },
+ "notes": "Highland per projection on the summed x/X0; patterned layers averaged over their pattern; dagger = assumed thickness (cathode copper 9 um)."
+}

@@ -1,0 +1,50 @@
+\section{Material of a chamber}\label{app:material}
+\sectionstate{partial}{2026-12-16 (Dylan): the material section of Paper~I is cut to pie charts
+(\cref*{I-sec:material}\ofI{}), and the full discussion, the stack figure and the table move here. Text from the old
+Appendix A of Paper~I v5, with the numbers of 2026-12-16: window and back foil 60\,\textmu m Mylar with 0.2\,\textmu m
+of aluminum, resistive strips 486 on 780\,\textmu m and 10\,\textmu m thick.}
+The chambers are meant as low-material trackers. For this reason the material that a lepton crosses before and while
+it is measured is part of the design. \Cref{fig:stack} shows each layer of the chamber three ways: its thickness, its
+thickness in radiation lengths ($x/X_0$), and the rms angle by which it alone deflects an electron of 4, 8 or 16\,MeV.
+For a patterned layer, such as the pads or the mesh, $x/X_0$ is averaged over the pattern. \Cref{tab:material} gives
+the numbers.
+
+Three things stand out in \cref{fig:stack}. First, the 200\,mm of air between the target and the window at n\_TOF
+and the copper of the drift cathode are the two largest contributions in front of the drift gas. Each one deflects an
+8\,MeV electron by about 1.7\textdegree. Second, the window, the cathode Kapton and the gas in front of the cathode
+together add less than either of these. The aluminum of the window, 0.2\,\textmu m, adds only $2\times10^{-4}$\,\% of
+a radiation length. The chamber alone has 0.11\,\% of a radiation length in front of the drift gas, and with the air
+the total is 0.17\,\%. This total deflects an 8\,MeV electron by 2.9\textdegree{} rms in each projection. This is
+larger than the 1\textdegree{} angular resolution of the chamber, so for leptons of a few MeV the scattering in front
+of the chamber, and not the chamber itself, limits the angle measurement (\cref*{I-sec:pointing}\ofI{}).
+
+Third, the readout board is the heaviest part of the chamber, mostly because of its copper. However, the board lies
+behind the drift gas, where the track has already been measured, so it matters only through particles that scatter
+back into the drift gas. A Geant4 simulation of a chamber shows that such particles are rare. For electrons and
+positrons of 2 to 18\,MeV, 0.6\,\% of the events have a track that returns into the drift gas. This fraction does not
+change when the board is made three times thicker. In total the material behind the drift gas is 0.78\,\% of a
+radiation length, and the whole chamber, from the window to the back foil, is 0.91\,\%.
+\askDylan{Geant4 sources: \texttt{MX17\_Geant/reports/mesh\_2026-12-14/REPORT.md} (0.556\,\% with the production board and
+the MS-400/19 mesh, 2--18\,MeV at 0, 20 and 30\textdegree) and \texttt{reports/board\_2026-12-14/REPORT.md} (0.47 against
+0.46\,\% for the 1.53\,mm and the 0.50\,mm board). The ``returning track'' flag does not separate a particle scattered
+back from a delta ray thrown backward in the gas. Geant4 is not in \texttt{refs.bib} yet (Agostinelli et al., NIM A 506
+(2003) 250). The Geant4 chamber still has the old 25\,\textmu m back foil and no aluminum; at
+$2\times10^{-4}$\,\% each that does not matter, the 60\,\textmu m back foil (+0.013\,\% behind the board) hardly.}
+\askDylan{The via barrels assume 20\,\textmu m of plating (0.055\,\% of a radiation length; 0.042 to 0.068\,\% for 15 to
+25\,\textmu m). The glass-epoxy has $X_0=19.4$\,cm (G10); the FR4 of our Geant4 model has 16.9\,cm, which would add
+0.03\,\% behind the drift gas. Nothing in front of the drift gas depends on either.}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{material_stack}
+  \caption{The layers of a chamber at the center of the active area, from the target (top) to the back of the chamber
+  (bottom). (a) The thickness of each layer. (b) Its thickness in radiation lengths; for a patterned layer (mesh,
+  resistive strips, pads, strips, via lands and via barrels) this is averaged over the pattern. (c) The rms multiple-scattering
+  angle per projection that the layer alone causes for electrons of 4, 8 and 16\,MeV kinetic energy (Highland formula),
+  with the 1\textdegree{} angular resolution of chamber~A (dotted). The shaded row is the drift gas, the part of the
+  chamber where the track is measured. The two rows at the bottom sum the layers in front of the drift gas, the
+  200\,mm of air at n\_TOF included, and add the drift gas to them. $^\dagger$: thickness assumed. The numbers are in
+  \cref{tab:material}.}
+  \label{fig:stack}
+\end{figure}
+\input{sections/material_table}

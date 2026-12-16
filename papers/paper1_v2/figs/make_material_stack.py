@@ -18,7 +18,8 @@ Sources (docs/detector_spec/CONSTRUCTION_DOSSIER.md has each one):
         2026-12-14; catalogue: 42 um as woven, 23 +- 1 um with the middle calender). Steel grade AISI 316 from
         Stephan (2026-11-24), not on the catalogue page. Calendering removes no steel, so the areal mass is that of
         two 19 um wires per 63.5 um pitch: 2 * pi/4 * 19^2 / 63.5 = 8.93 um of solid steel.
-  resistive strips: 100 um wide on 488 um (Stephan, "tbc"); thickness 10 um assumed; paste as C/H/O 1.4 g/cm3.
+  resistive strips: 486 um wide on a 780 um pitch (microscope photos of the June boards, 2026-12-15; Dylan agreed
+        2026-12-16); 10 um thick (Stephan, 2026-12-15); paste as C/H/O 1.4 g/cm3.
   readout board: the production stack-up of board 3498-A (Bertrand Mehl, CERN MPT, 2026-12-14;
         docs/detector_spec/stackup_3498A): 25 um Upilex + 28 um prepreg, pads 30 um, 100 um prepreg, Y strips 17 um,
         100 um core, X strips 17 um, 100 um prepreg, via lands 30 um, 28 um prepreg + 25 um Upilex. 500 um in the active area, where the
@@ -43,8 +44,8 @@ Sources (docs/detector_spec/CONSTRUCTION_DOSSIER.md has each one):
         longer X0 than a standard laminate). 19.4 cm is kept; 16.9 cm would raise the glass-epoxy rows by 15 %, i.e.
         the material behind the drift gas by about 0.03 % X0. The two 25 um polyimide films are counted as glass-epoxy
         (polyimide X0 = 28.6 cm), which overstates them by about 0.008 % X0.
-  Rohacell 5 mm (grade assumed 51), back Mylar 25 um assumed. The Al plate has an aperture: nothing behind the
-        active area.
+  Rohacell 5 mm (grade assumed 51). Window and back foil: 60 um Mylar with 0.2 um Al on the side away from the
+        chamber (Stephan, 2026-12-15). The Al plate has an aperture: nothing behind the active area.
 Assumed values are flagged (dagger) in the figure and the table.
 """
 import json
@@ -67,11 +68,15 @@ mc.MAT.setdefault('steel', dict(X0=13.84, rho=8.00, label='stainless steel'))
 mc.MAT.setdefault('fr4', dict(X0=33.0, rho=1.70, label='glass-epoxy (G10)'))
 mc.MAT.setdefault('rohacell', dict(X0=40.0, rho=0.052, label='Rohacell'))
 mc.MAT.setdefault('paste', dict(X0=40.0, rho=1.40, label='resistive paste (C/H/O)'))
+mc.MAT.setdefault('Al', dict(X0=24.01, rho=2.699, label='aluminum'))
 
 # colors as in the chamber figure (make_chamber_stack.py)
-CU, KAP, FR4, GAS, ROH, MYL, ESL, AIR, STEEL = ('#b87333', '#f0d28a', '#cfdccd', '#d7e8f3', '#efe4c6', '#8fc8e6',
-                                               '#444444', '#eeeeee', '#7d8590')
-COL = dict(air=AIR, mylar=MYL, gas=GAS, kapton=KAP, Cu=CU, steel=STEEL, paste=ESL, fr4=FR4, rohacell=ROH)
+CU, KAP, FR4, GAS, ROH, MYL, ESL, AIR, STEEL, ALU = ('#b87333', '#f0d28a', '#cfdccd', '#d7e8f3', '#efe4c6',
+                                                    '#8fc8e6', '#444444', '#eeeeee', '#7d8590', '#b9bec4')
+COL = dict(air=AIR, mylar=MYL, gas=GAS, kapton=KAP, Cu=CU, steel=STEEL, paste=ESL, fr4=FR4, rohacell=ROH, Al=ALU)
+# Window and back foil: 60 um Mylar aluminized on one side with 0.2 um of Al, the Al facing away from the chamber on
+# both (Stephan, 2026-12-15 meeting). So the Al is the first layer of the window and the last of the back foil.
+T_AL = 0.0002
 
 # (key, label, material, thickness mm, areal fill, assumed?, group)
 #   group: 'front' = in front of the drift volume, 'drift' = the drift gas, 'back' = behind the measured segment
@@ -81,6 +86,7 @@ VIA_D, VIA_T, VIA_P, VIA_L = 0.250, 0.020, 0.780, 0.100 + 0.017 + 0.100 + 0.017 
 VIA_FILL = np.pi * ((VIA_D / 2) ** 2 - (VIA_D / 2 - VIA_T) ** 2) / VIA_P ** 2
 LAYERS = [
     ('air', 'air, target to window', 'air', mc.D_WIN, 1, False, 'front'),
+    ('window_al', 'entrance window, aluminum', 'Al', T_AL, 1, False, 'front'),
     ('window', 'entrance window, Mylar', 'mylar', mc.T_WIN, 1, False, 'front'),
     ('gap5', 'gas gap', 'gas', mc.T_GAP5, 1, False, 'front'),
     ('kapton', 'drift cathode, Kapton', 'kapton', mc.T_KAP, 1, False, 'front'),
@@ -88,7 +94,7 @@ LAYERS = [
     ('drift', f'drift gas ({G:.1f} mm measured)', 'gas', G, 1, False, 'drift'),
     ('mesh', 'mesh, steel (calendered)', 'steel', 0.023, 2 * np.pi / 4 * 19.0 ** 2 / 63.5 / 23.0, False, 'back'),
     ('ampgap', 'amplification gap', 'gas', 0.150, 1, False, 'back'),
-    ('esl', 'resistive strips', 'paste', 0.010, 100 / 488, True, 'back'),
+    ('esl', 'resistive strips', 'paste', 0.010, 486 / 780, False, 'back'),   # 486 on 780 um (microscope), 10 um (Stephan)
     ('ins', 'insulator, polyimide + prepreg', 'fr4', 0.053, 1, False, 'back'),
     ('pads', 'pads, copper', 'Cu', 0.030, 0.760, False, 'back'),
     ('d2', 'prepreg', 'fr4', 0.100, 1, False, 'back'),
@@ -100,7 +106,8 @@ LAYERS = [
     ('vias', 'via barrels, copper (L4 to L7)', 'Cu', VIA_L, VIA_FILL, True, 'back'),   # plating 20 um assumed
     ('d5', 'prepreg + polyimide', 'fr4', 0.053, 1, False, 'back'),
     ('roh', 'Rohacell', 'rohacell', 5.0, 1, True, 'back'),
-    ('backfoil', 'back foil, Mylar', 'mylar', 0.025, 1, True, 'back'),
+    ('backfoil', 'back foil, Mylar', 'mylar', 0.060, 1, False, 'back'),
+    ('backfoil_al', 'back foil, aluminum', 'Al', T_AL, 1, False, 'back'),
 ]
 TS = (4, 8, 16)
 TMARK = {4: ('o', '#9ecae1'), 8: ('o', '#2171b5'), 16: ('o', '#08306b')}
@@ -113,7 +120,7 @@ def th(x, T):
 def fmt_t(mm):
     if mm >= 1:
         return f'{mm:g} mm'
-    return f'{mm * 1000:.0f} µm'
+    return f'{mm * 1000:.3g} µm'
 
 
 def main():
@@ -147,11 +154,11 @@ def main():
     # (a) thickness
     ax = axs[0]
     for i, r in enumerate(rows):
-        ybar(ax, i, r['thickness_mm'], COL[r['material']], 1e-3)
+        ybar(ax, i, r['thickness_mm'], COL[r['material']], 1e-4)
         ax.text(r['thickness_mm'] * 1.25, i, fmt_t(r['thickness_mm']), va='center', ha='left', fontsize=7,
                 color=ps.INK, zorder=4)
     ax.set_xscale('log')
-    ax.set_xlim(1e-3, 2e4)
+    ax.set_xlim(1e-4, 2e4)
     ax.set_xticks([1e-3, 1, 1e3])
     ax.set_xticklabels(['1 µm', '1 mm', '1 m'])
     ax.set_xlabel('thickness')
@@ -182,7 +189,7 @@ def main():
     ax.axvline(1.0, color=ps.ACCENT, lw=0.9, ls=':', zorder=1)
     ax.text(1.06, -0.55, '1°', color=ps.ACCENT, fontsize=7.5, va='top', ha='left')
     ax.set_xscale('log')
-    ax.set_xlim(0.04, 12)
+    ax.set_xlim(0.02, 12)
     ax.set_xticks([0.1, 1, 10])
     ax.set_xticklabels(['0.1°', '1°', '10°'])
     ax.set_xlabel(r'$\theta_0$ per projection')
@@ -239,11 +246,11 @@ def main():
                     'dagger = assumed; drift gas Ar/iC4H10 95/5 at 1 atm.')
     (out.with_suffix('.json')).write_text(json.dumps(js, indent=1))
 
-    mats = dict(air='air', mylar='Mylar', gas='Ar/iC$_4$H$_{10}$ 95/5', kapton='Kapton', Cu='copper',
+    mats = dict(air='air', mylar='Mylar', gas='Ar/iC$_4$H$_{10}$ 95/5', kapton='Kapton', Cu='copper', Al='aluminum',
                 steel='steel (AISI 316)', paste='resistive paste', fr4='glass-epoxy', rohacell='Rohacell')
 
     def tt(mm):
-        return f'{mm:g}\\,mm' if mm >= 1 else f'{mm * 1000:.0f}\\,\\textmu m'
+        return f'{mm:g}\\,mm' if mm >= 1 else f'{mm * 1000:.3g}\\,\\textmu m'
     L = ['\\begin{tabular}{llrrrrrr}', '\\hline',
          ' & & & & & \\multicolumn{3}{c}{$\\theta_0$ (\\textdegree), $e^\\pm$ of} \\\\',
          'layer & material & thickness & fill & $x/X_0$ (\\%) & 4\\,MeV & 8\\,MeV & 16\\,MeV \\\\', '\\hline']

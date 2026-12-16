@@ -1,5 +1,35 @@
 # Handoff
 
+## Paper I v5 + technical report after the Stephan meeting — updated 2026-12-16 (dylan-MS-7C84)
+
+**Resume:** Dylan reads `papers/paper1_v5/clean.pdf` (Sec. 2) and `papers/paper1_techreport/clean.pdf` (Sec. 2-4), answers the
+askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md`.
+
+**Goal:** apply Dylan's list from the 2026-12-15 meeting with Stephan to Paper I v5 (now the working version) and the report.
+
+**Done:**
+- Stephan's notebook (pages 77-83, June 2026) transcribed: `docs/detector_spec/stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md`.
+- Sheet resistance: probe 2.5-4.5 MOhm/sq (2.0-3.5 corrected by the reference sheet) vs 1.13-2.01 from the charge spread, re-solved
+  for 486/780 strips (1 % change, nothing downstream to rerun; `strip_geom_spread.py` there). Agree within the probe's +-50 %.
+- v5 Sec. 2: schedule-driven choices, passivation, modular board/multiplexing, DREAM, foils, strips 486/780; new Sec. 2.3 with
+  `material_pies` (new producer `papers/paper1_v2/figs/make_material_pies.py`); authors + acknowledgements.
+- Report: JINST template (jinstpub-local fallback), new readout (T2b) and material (T2c) sections, HV contact, no silver,
+  sheet resistance (Sec. 2.5), notebook currents; xr now points to v5.
+- Material model: Al 0.2 um on window and back foil, back foil 60 um, strips at 486/780 fill (`make_material_stack.py`).
+- Dossier and `docs/detector_spec/spec.py` updated (foils, silver, HV contact, sheet resistance). Spec page rebuilt locally, NOT republished.
+
+**Next steps:**
+1. Stephan: probe type, PCB->chamber mapping, mesh tensions (notebook 9/11/15 N/cm vs paper 12), HV-contact photo and 39 vs 30 um Cu,
+   the TomoMu screen story, M2/M4 card wiring.
+2. Dylan: affiliation, Arnaud's surname, Casalotti/Floethner spelling, how to thank n_TOF, cable types.
+3. Fig. 3 redraw at 486/780 with a stainless mesh; the other items of `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md` (Geant4, kernels).
+4. Put v5 + the report on Overleaf when Dylan says so (two new projects; v2 stays frozen).
+
+**Gotchas / decisions:**
+- Build v5 before the report (xr). `newtxtext` is not installed here, so the local report uses Times via mathptmx.
+- v5 `sections/A0_material.tex` and `material_table.tex` are no longer input; the report has the material section now.
+- `papers/paper1_v2/figs/make_material_stack_literal.py` is someone else's work in progress: not committed by this session.
+
 ## SiPM wall undershoot and the summing board — updated 2026-12-16 (dylan-MS-7C84)
 
 **Resume:** ask Ciro which component values are on the built boards; the schematic's loop gives only half of the measured depth.

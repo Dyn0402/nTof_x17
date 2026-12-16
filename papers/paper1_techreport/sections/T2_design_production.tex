@@ -8,17 +8,18 @@ that the body of the paper does not need.}
 
 \subsection{Chamber layout}\label{app:layout}
 \Cref*{I-fig:chamber}\ofI{} shows a chamber in section, the readout board from above and the pads and strips of the board in
-three dimensions. \Cref*{I-fig:stack}\ofI{} lists the layers of the chamber in the order a lepton from the target crosses them,
-and the full numbers are in \cref*{I-tab:material}\ofI{}.
+three dimensions. \Cref{fig:stack} lists the layers of the chamber in the order a lepton from the target crosses them,
+and the full numbers are in \cref{tab:material} (\cref{app:material}).
 
-\emph{The drift volume.} A lepton from the target first crosses a 60\,\textmu m Mylar window, which closes the gas
-volume, and a 5\,mm gap of chamber gas. It then crosses the drift cathode, a 50\,\textmu m Kapton foil clad with
+\emph{The drift volume.} A lepton from the target first crosses the window, which closes the gas volume, and a 5\,mm
+gap of chamber gas. The window is a 60\,\textmu m Mylar foil aluminized on one side with 0.2\,\textmu m of aluminum,
+and the aluminum faces away from the chamber. It then crosses the drift cathode, a 50\,\textmu m Kapton foil clad with
 copper. The drift gap between the cathode and the mesh is 30\,mm by design. It is set by the aluminum frame of the
 chamber and lined by a field cage of four printed circuit boards, one on each side. Three copper bands run along
 each board, near the cathode, in the middle and near the mesh, and are joined at the corners into three rings. The top ring is at $HV_\mathrm{drift}$, and a chain of
 three resistors of about 1\,G$\Omega$ steps the potential down to ground (\cref*{I-sec:edge}\ofI{}). Chamber~B has no
 resistor chain. On chamber~A we measure the gap from the geometry of inclined tracks to be 28.2\,mm (\cref*{I-sec:gap}\ofI{}).
-\askStephan{Window: aluminized on one side or both, and how thick is the aluminum? Cathode: your outline says
+\askStephan{Cathode: your outline says
 ``double copper drift''. Is the copper on both sides of the Kapton, and how thick? Field cage: width and height of
 each ring on the board? Is chamber B's chain missing, or was it never fitted?}
 
@@ -36,11 +37,32 @@ MS type does not give the steel grade. Is AISI 316 right? The microscope sample 
 no longer used.}
 
 \emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
-that covers the pads. They are 100\,\textmu m wide on a 488\,\textmu m pitch. This pattern comes from a screen made
-for an earlier project, taped down to the $40\times40$\,cm$^2$ area of the board.
-\askStephan{Strip width and pitch (100 on 488\,\textmu m, ``tbc'' in your note; our old table said 550 on
-800\,\textmu m). Strip thickness after curing, and the resistance per strip or per square (you mentioned the bulk-lab
-values).}
+that covers the pads, and they are about 10\,\textmu m thick after curing. Microscope photographs of two of the June
+boards show strips 486\,\textmu m wide at their foot, with gaps of 294\,\textmu m, on a pitch of 780\,\textmu m. This is the
+pitch of the pads. The gaps lie over the centers of the pads, and every gap has a pad via in its middle. About 528 strips
+cover the 412\,mm of the print. The strips cover 62\,\% of the area. Their sheet resistance is discussed in
+\cref{app:rhos}.
+\askStephan{Strips: 486\,\textmu m on 780\,\textmu m from the microscope photos (agreed with Dylan 2026-12-16; your
+``488\,\textmu m'' is the width). Your earlier note said the pattern came from a screen made for another project
+(TomoMu), taped down to the board. A pitch equal to the pad pitch, with the gaps over the pad centers on the whole
+board, suggests a screen made for this board. Which is right? The boards of January to May had another print, with a
+pitch of 680\,\textmu m. Do all five chambers carry the June print?}
+
+\emph{The HV contact of the resistive strips.} Each resistive strip is fed at its two $y$ ends by a copper strip on the
+top copper layer of the board, outside the active area. Stephan measures this copper about 39\,\textmu m high, with a
+nickel deposit of about 2\,\textmu m on top. The resistive paste is only about 10\,\textmu m thick. It therefore cannot run in
+a flat line from the board onto the top of the copper. Instead the paste meets the copper at its side, and the contact
+is made on the side of the step. This step is also where strips of the soft paste broke (\cref{app:process}).
+\begin{figure}[tbp]
+  \centering
+  \figorbox[width=0.7\linewidth]{hv_contact_photo}{Photograph of the HV contact: the resistive strip meeting the side of
+  the 39\,\textmu m copper step (Stephan's photograph).}
+  \caption{The HV contact of the resistive strips. \tbw{Caption once the photograph is in.}}
+  \label{fig:hvcontact}
+\end{figure}
+\askStephan{Please send the photograph of the HV contact you mentioned (12-15). The production stack-up from the MPT
+workshop gives the top copper as 30\,\textmu m (a 9\,\textmu m foil plated) with about 5\,\textmu m of nickel and
+0.1\,\textmu m of gold, against your 39\,\textmu m and 2\,\textmu m. Which did you measure, and where?}
 
 \emph{The readout board.} The readout board has five copper layers and is 0.53\,mm thick
 (\cref{app:boardstack}). The top copper layer carries the contacts for the connectors and for the HV of the
@@ -49,12 +71,14 @@ resistive strips, and it has no copper inside the active area. Under it, 25\,\te
 they cover $399.4\times399.4$\,mm$^2$. Each pad has one plated via down to the lowest copper layer, and joins its
 strip only on that strip's own layer. The Y strips and the X strips lie on the next two layers, separated by
 100\,\textmu m of glass-epoxy. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X),
-where the front-end cards are pressed onto contact pads. Behind the board are 5\,mm of Rohacell and a thin back foil.
+where the front-end cards are pressed onto contact pads (\cref{app:readout}). Behind the board are 5\,mm of Rohacell
+and a back foil of the same kind as the window: 60\,\textmu m of Mylar with 0.2\,\textmu m of aluminum on the side away
+from the chamber.
 The 8\,mm aluminum plate that holds the chamber has an opening the size of the active area, so there is no aluminum
 behind the active area.
 \askStephan{Our mechanical CAD has a 1.70\,mm slot for the readout board, while the board is 0.53\,mm (production
 stack-up, Bertrand Mehl, 2026-12-14; he knows of nothing that would make it 1.70\,mm). Is anything glued under the
-board at Saclay? Rohacell grade and the back foil.}
+board at Saclay? Rohacell grade?}
 
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.
@@ -64,8 +88,8 @@ chamber~A's value (361.9\,mm from its own 50\,\% points on the bench, 357.2\,mm 
 
 \askDylan{Fig.~3(a) draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (c) draws the
 mesh as the Asada MS-400/19. Its wires are 19\,\textmu m thick on a 63.5\,\textmu m pitch, and the mesh is 23\,\textmu m
-thick. Panels (b) and (c) still draw the resistive strips 550\,\textmu m wide on an 800\,\textmu m pitch. We will redraw
-them once Stephan confirms the width and pitch of the resistive strips.}
+thick. Panels (b) and (c) still draw the resistive strips 550\,\textmu m wide on an 800\,\textmu m pitch. They are to be
+redrawn at 486 on 780\,\textmu m, and the mesh in a stainless-steel color.}
 
 \subsection{Resistive strips rather than a uniform resistive layer}\label{app:resistivechoice}
 \sectionstate{partial}{TR 2026-11-30: design choice (3) of Paper~I in its full v2 wording; Paper~I keeps a shorter version.}
@@ -78,9 +102,25 @@ two ends. If a length of each strip next to its HV contact is covered, the resis
 first point the mesh sees grows with that length. The ATLAS NSW and CLAS12 Micromegas use resistive strips in this
 way~\cite{Alexopoulos2011,Acker2020MVT}. Our strips are covered over about 20\,mm at each end, and the boards with
 resistive strips drew far less current.
+
+A uniform layer can be made to work. One way is to feed it through resistive strips about 15\,mm long all around the
+active area, so that the HV contact is far from the mesh. Such a pattern was planned. We did not have the time to
+develop it before the physics run, and resistive strips were a technique already in use. The choice of strips was
+therefore made by the schedule, more than by the physics.
+
+\emph{Passivation.} The HV reaches each strip through the copper contact at its two $y$ ends. If the mesh were above
+the strip right next to this contact, the resistance between the HV contact and the mesh would be only that of a short
+piece of strip. A discharge there could then draw a large current from the HV supply, and a steady current would flow
+through any weak spot. For this reason the photoresist of the bulk covers each strip over about 20\,mm next to each
+contact, so that the mesh sees no part of the strip there. The covered part of a strip is called \emph{passivated}. A
+passivated length $L$ of a strip of width $w$ is $L/w$ squares of the resistive layer in series. With $L=20$\,mm and
+$w=486$\,\textmu m this is 41 squares, which is 80 to 160\,M$\Omega$ for a sheet resistance of 2 to
+4\,M$\Omega/\square$ (\cref{app:rhos}). This resistance separates the HV contact from the first point of the strip that
+the mesh sees. Measured on the data, the passivated bands are 17.9 to 20.4\,mm wide over the five chambers.
 \askStephan{(a) The measured resistances and currents of the uniform-layer boards, if they exist. (b) Your note says
-the screen for a uniform pattern with $\sim$15\,mm strips all around came with the wrong pattern ("explain ???"): is
-this worth a sentence, or do we keep the physics reason only? (c) Coverage needed: 15\,mm on CLAS12 and up to
+the screen for a uniform pattern with $\sim$15\,mm strips all around came with the wrong pattern ("explain ???"). The
+text now says only that there was no time to develop it (Dylan, 12-15: ``resistive strips instead of plein because we
+didn't have time''). Add the screen story? (c) Coverage needed: 15\,mm on CLAS12 and up to
 $\sim$100\,mm on the NSW (your numbers); can you give a reference for each?}
 
 \subsection{The pad pattern}\label{app:pattern}
@@ -142,7 +182,63 @@ leave 20.8\,\textmu m over the pads. Do you know? (2) The board is 0.53\,mm, and
 for it. Is anything glued under the board at Saclay?}
 
 The thickness, the radiation length and the multiple scattering of every layer of the chamber are given in
-\cref*{I-tab:material}\ofI{}.
+\cref{tab:material} (\cref{app:material}).
+
+\subsection{Sheet resistance of the resistive strips}\label{app:rhos}
+\sectionstate{partial}{2026-12-16: Stephan's bulk-laboratory notebook (June 2026, photographed 2026-12-08), transcribed
+in \texttt{docs/detector\_spec/stephan\_bulklab\_notes\_2026-12-08/TRANSCRIPTION.md}; the charge-spread inference re-solved
+for the measured strips (486 on 780\,\textmu m), \texttt{MX17\_Geant/design/report/PRODUCTION\_INSULATOR\_2026-12-14.md}.}
+The sheet resistance of the resistive strips was measured at Saclay, before the bulk, with a surface-resistance probe.
+The probe was placed on nine points of each board. \Cref{tab:rhos} lists the values recorded in June 2026. They range
+from 2.5 to 4.5\,M$\Omega/\square$, and the uncertainty of the method is about $\pm50\,\%$. A check of the probe on a
+reference sheet of 10.16\,k$\Omega/\square$ read 13\,k$\Omega/\square$, so the probe reads about 28\,\% high at that
+value. If the same factor holds at a few M$\Omega/\square$, the values become 2.0 to 3.5\,M$\Omega/\square$. On
+PCB~4, sanding did not lower the sheet resistance. The mean of nine points was 2.5\,M$\Omega/\square$ before and
+3.1\,M$\Omega/\square$ after sanding, with a spread from 1.8 to 3.9\,M$\Omega/\square$ over the board.
+
+\begin{table}[tbp]
+  \centering\small
+  \caption{Sheet resistance of the resistive strips of four readout boards, measured on nine points of each board
+  before the bulk (bulk-laboratory notebook, June 2026). The values are those read by the probe, without the
+  correction from the reference sheet.}
+  \label{tab:rhos}
+  \begin{tabular}{lll}
+    \hline
+    board & date & sheet resistance (M$\Omega/\square$) \\
+    \hline
+    PCB 4 & 10 June & $2.5\pm0.5$ \\
+    PCB 4, after sanding & 10 June & 3.1 (1.8 to 3.9 over nine points) \\
+    PCB 1 & 10 June & $4.5\pm0.5$ \\
+    PCB 6 & 15 June & $3\pm0.5$ \\
+    PCB 2 & 15 June & 4 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The charge spread measured on the data gives a second, independent value. A charge that lands on a resistive strip
+spreads along it by diffusion, with a diffusion constant $D=1/(\rho_s c')$, where $\rho_s$ is the sheet resistance and
+$c'$ the capacitance per unit area between the strip and the pads below. In the cosmic-bench data the signals of the Y view rise
+with a time constant of about 410\,ns, and those of the X view with about 230\,ns. If these are read as the time for
+the charge to spread over about one pad pitch, a model of the board with the production insulator gives $\rho_s=1.1$
+to 2.0\,M$\Omega/\square$. We solved this model for strips 486\,\textmu m wide on a 780\,\textmu m pitch, the
+measured geometry, and for 550 on 800\,\textmu m, the geometry it was first solved for. The two give the same band to
+1\,\%. The insulator dominates the uncertainty of the model. Over the range of thickness and permittivity that the
+data sheets allow, the band covers 1.0 to 2.2\,M$\Omega/\square$.
+
+The two values agree within their uncertainties, but the probe reads higher by a factor of about 1.5 to 2. Part of
+this difference may come from how a probe sees a pattern of strips. The strips cover 62\,\% of the area. If the probe
+reads the pattern as if it were a uniform sheet, it measures $\rho_s/0.62$. The film itself would then have 1.2 to
+2.2\,M$\Omega/\square$, in agreement with the charge spread. We do not know the geometry of the probe, so we cannot
+decide this.
+\askStephan{Which probe did you use (make, electrode geometry), and was it placed along the strips? Is ``M$\Omega$ sur 9
+pts'' a sheet resistance in M$\Omega/\square$? Is the reference sheet reading ``13'' or ``13.x''\,k$\Omega$? Which
+boards (PCB 1, 2, 4, 6) became which chambers? Your number of ``about 3\,M$\Omega/\square$, $\pm40$--50\,\%'' at the
+12-15 meeting is what Paper~I quotes (2 to 4\,M$\Omega/\square$).}
+\askDylan{Re-solve 2026-12-16 (W1 kernels, central production insulator, 1\,M$\Omega/\square$, nx 3120): time to spread
+one pitch 203.5\,ns for 486/780 against 201.4\,ns for 550/800, so the band moves from 1.14--2.04 to
+1.13--2.01\,M$\Omega/\square$. No rerun of anything downstream is needed for the sheet resistance. W2 kernels give a band
+about 7\,\% higher (1.2--2.2). The older shape fits of the Y wings (FRESH\_LOOK \S18.10, \S20.2) wanted 1.9 and 3.1 to
+4.3\,M$\Omega/\square$ in production-insulator terms; the second agrees with the raw probe values.}
 
 \subsection{Production and quality control: summary}\label{app:prodsummary}
 \sectionstate{partial}{TR 2026-11-30: Section 2.4 of Paper~I in its full v2 wording; Paper~I keeps two paragraphs.}
@@ -172,7 +268,8 @@ printed again, but it did not hold at the step from the copper HV contact down t
 broke there, and the contact had to be repaired with silver glue. Silver is known to migrate under an electric field,
 so such a repair may not last. The second paste, from ESL, is hard. It held at the contact without silver glue, and it
 can be sanded (800 grit, in both directions) to remove resistive spikes, which cause discharges, and to help the
-pillars attach. It is, however, brittle and very hard to remove. All five chambers of this paper have ESL strips. The
+pillars attach. It is, however, brittle and very hard to remove. All five chambers of this paper have ESL strips, and
+none of them has silver paste at the HV contacts (confirmed by Stephan, 2026-12-15). The
 pastes and the uniform, strip and grid patterns were compared on small boards
 ($128\times154$\,mm$^2$) in October and November 2025, with an $^{55}$Fe source, cosmic rays and the SPS beam.
 \askStephan{Is there a written result of the small-board tests (uniform/strips/grid, ESL/Saral) we can cite or summarize?}
@@ -200,10 +297,24 @@ appeared in this process:
 \end{itemize}
 \askStephan{Pillars as built (\O\,500\,\textmu m on 5\,mm, or \O\,0.6\,mm on 4.68\,mm from the Gerber)? Which of the five
 chambers had the developing residue? Is the mesh of chambers A--E floating or grounded at the board?}
+\askStephan{Mesh tension: the text says 12\,N/cm for all five. Your notebook of June 2026 gives 11\,N/cm for boards A
+and B of the batch of 17 June and for D3, 9\,N/cm with an ``old'' mesh for board C, and 15\,N/cm for D4 (which then
+drew 21\,\textmu A at 800\,V). Which tension does each chamber of the paper have?}
 
 \emph{Qualification.} Each board was tested in a class 100\,000 clean room. The aim was 900\,V on the resistive strips
 with a current below 1\,\textmu A. A thermal camera located the hot spots, and boards were washed to remove residues of
 photoresist. The chambers were then assembled in the clean room and tested on the cosmic bench.
+
+The bulk-laboratory notebook of June 2026 records these tests. A typical sequence is the following. A freshly
+developed board draws a current that grows with the voltage, from about 0.1\,\textmu A at 100\,V to several
+\textmu A at 800\,V, and it draws tens of \textmu A at 1000\,V. The board is washed in water and de-ionized water and
+dried at 50\,\textdegree C, and the current falls. On one board (D2, 15 June) it fell from 1.65\,\textmu A to 3.1\,nA at
+1000\,V. The current also depends on the humidity of the room. One test was made at 98\,\% relative humidity, and the
+others at 82 to 83\,\%. Boards with missing pillars over a few square centimeters still passed the test at 800\,V.
+\askStephan{From your notebook (photographed 2026-12-08, transcribed in
+\texttt{docs/detector\_spec/stephan\_bulklab\_notes\_2026-12-08/TRANSCRIPTION.md}). Which board of the notebook (PCB 1,
+2, 3, 4, 6; D2, D3, D4; A, B, C, D of the batch of 17--24 June) became which chamber A--E? With the mapping we can
+give the final current of each chamber in \cref{tab:production}.}
 
 \subsection{The five chambers}\label{app:chambers}
 \Cref{tab:production} lists what was seen on each chamber when it was made, next to what we measure. Most boards were
