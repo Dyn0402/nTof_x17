@@ -235,7 +235,10 @@ give Dylan the table. He decides the second pass.
 
 ## 10. The Geant4 re-digitisation (planned 2026-11-24)
 
-**No new Geant4 simulation is needed.** The steep reconstruction of the Geant4 events (`../reaudit/OPEN_QUESTIONS.md`
+**Update 2026-12-16: a new library is advised.** The text below was written before the readout board became 0.50 mm. The
+digitised sample keeps only tracks that reach the wall, so it depends on the board (`../../pass2/AUDIT_PLAN_2026-12-16.md`).
+
+**No new Geant4 simulation is needed** for the angle scale. The steep reconstruction of the Geant4 events (`../reaudit/OPEN_QUESTIONS.md`
 item 7) comes from the digitisation and the bundle, not from the simulation. The `ear2_L19p5` library already has the
 real EAR2 beam and the as-built chamber geometry (`../reaudit/MESH_DISTANCE.md`).
 

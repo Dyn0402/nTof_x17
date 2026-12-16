@@ -1277,7 +1277,8 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 
 ## n_TOF tracking: pass 2 A, C and D done — updated 2026-12-14 (dylan-MS-7C84)
 
-**Resume:** pass 2 reco done and audited; Dylan decides the chamber distance, then stage 3 + G4 re-digitisation (Next steps).
+**Resume:** `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`: pass 2 complete and independent of the 12-14 board change; three
+decisions for Dylan (chamber distance, disk, new Geant4 library), then its nine steps. It supersedes the list below.
 
 **Next steps (CAMPAIGN.md section 8, "After the reconstruction"; listed for Dylan 2026-12-14, he starts them later today):**
 1. **Dylan decides the chamber distance** (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`): keep 234.6 mm or move to

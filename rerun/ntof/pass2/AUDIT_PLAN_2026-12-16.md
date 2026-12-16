@@ -1,0 +1,101 @@
+# n_TOF pass 2: audit of 2026-12-16 and the next steps
+
+We checked two things: whether the pass-2 reconstruction is complete and correct, and whether any of it used the
+detector description that changed on 2026-12-14 (`docs/detector_spec/CHANGES_2026-12-14.md`). Then we list what to do next.
+
+## Answer
+
+- **The reconstruction of A, C and D is complete, and nothing in it depends on the board, the insulator or the mesh.**
+  Nothing has to be reconstructed again.
+- **The Geant4 comparison does depend on the board.** The event sample that we digitise keeps only tracks that reach the
+  wall, and the old board stops too many soft electrons. This corrects the ledger and CAMPAIGN.md section 10.
+- **Stage 3 of pass 2 has not been built.** Every analysis still reads pass 1.
+
+## 1. Pass 2 is complete
+
+| check | result |
+|---|---|
+| files on EOS `Analysis_pass2/stage2` | 47,243 = 4 × 11,811 − 1 (the one split table that is known not to exist); none empty |
+| tables against the registry | 3,937 rows × A, C, D: every one found, no duplicate, none partial |
+| code and recipe in every sidecar | A, C on `6561d588` with the A/C recipe; D on `9aef4870` without `floor30`; no diagnostic override |
+| drift velocity and kernel values | identical to pass 1 on all 11,811 |
+
+**A and C have fewer events than pass 1, and this is expected.** On production rows A has 27 % fewer events and C 21 %
+fewer. Cosmic rows change by 0.5 % or less, and D by +0.1 %. The ringing correction removes early fits. We checked this
+on run_145 stat090_0000: among events with a gated pass-1 track, pass 2 loses none after 20 ms, in A, C and D. Between
+16 and 20 ms it loses 6 of 590 in A and none in C or D.
+
+**Trial of stage 3 on the same sub-run:** it builds and passes the y guard. After 20 ms the number of gated tracks changes
+by +3.5 % (A), +6.4 % (C) and +1.1 % (D). This is one sub-run of 543.
+
+## 2. What the board change touches
+
+| input | where its value comes from | affected? |
+|---|---|---|
+| footprint σ0 = 0.30 mm | fit to SPS beam data. `stackup_induction.py` uses the old 70.5 µm, but only to compare with the fit | no |
+| `rc_D_y`, template, latency, kw, bow block | fitted to bench or n_TOF data | no |
+| `rc_D_x` = 0, Dp, v, dead and hot lists | strip direction, gas, data | no |
+| stage 3, v(t), κ, spline map | data, plus the chamber distance | not directly, see below |
+| `steps_ear2_L19p5` and the digitised events | Geant4 with the 1.70 mm board and the placeholder mesh | **yes, through the wall selection** |
+| `steps_nose`, `pairs_*_nose`, same-chamber data/Geant4 ratio | Geant4 with the legacy module | yes (and `nose` is being retired anyway) |
+
+We searched the frozen code (`9aef4870`: `wft/`, `ntof_tracking/`, `common/`, `rerun/ntof/`) for the board, insulator
+and mesh numbers and found none. The reconstruction code has not changed since then.
+
+**The Geant4 sample.** `run_digi.py` selects tracks that cross the full gap *and* reach the wall, and sets the charge scale
+on the same sample. The gas signal itself does not change. The sample does: at 2 MeV at the source, 13 % of electrons
+reach the wall behind the old board and 33 % behind the new one (at 4 MeV 78 % and 82 %). In the present library, 28 % of
+the wall-reaching tracks have less than 2 MeV in the gap. A new library will therefore hold more soft, strongly
+scattered tracks. We have not computed how much this moves the pair response or the pose fits.
+
+**The chamber distance.** The survey is of the entrance window, and the strips are behind 35 mm of CAD depth in front of the
+board. The board thickness therefore does not enter, and the case for 239.6 / 239.1 mm stands. Two remarks:
+- The thinner board bends more. The model gives 1.1 mm (0.5 to 1.6) at the centre for 3 mbar, where it gave 0.25 to
+  0.44 mm. Two chambers bent by 1.1 mm change the A–C separation by 0.5 %. This is an uncertainty on the angle scale.
+- The κ test in `MESH_DISTANCE.md` is weaker than it reads. It assumes a 30 mm gap. The gaps measured on the bench are
+  28.4 mm (A) and 28.7 mm (C), and with those κ is closer to 1 at the *old* distance. The gap differs per mounting, so
+  κ cannot decide. The case rests on the survey and the CAD.
+
+## 3. Problems to solve before stage 3 is built
+
+1. **The default arguments would take D from pass 1.** `ledger_canon.json` sends 2,358 D rows to `rerun_dbeam_L1` and 198
+   to `side`, and both default to pass-1 directories. All three roots (`--stage2`, `--side`, `--rerun-dbeam`) must be
+   the pass-2 `stage2`. With that, all 11,811 tables resolve. `reco_tree.py` has the same defaults.
+2. **B has no pass-2 files.** The pass-2 tree needs links to the pass-1 B directories.
+3. **The sidecar is wrong.** `ntof_stage3.py` writes "n_TOF pass 1" and code `ed0b1162` whatever it reads.
+4. **The disk is too full.** ucla has 105 GB free (90 % used). The chain writes about 190 GB if the sizes are those of r2
+   and r3.
+5. **234.6 mm is typed into many scripts**, for example `capsule_tof`, `k_arm`, `source_imaging`, `same_chamber_physics` and
+   `tracking_audit`. If only stage 3 moves to the new distance, they point with a wrong lever arm (2.5 mm at tan 0.5).
+6. **The digitiser is not ready for pass 2.** It does not call `ntof_recipe.install`, `run_pass1.sh` does not set
+   `X17_G4_W_MESH=35.1`, and the simulation bundle does not exist.
+
+## 4. Plan
+
+**Decisions for Dylan**
+- **D1. Chamber distance.** We suggest 239.6 mm (A, C) and 239.1 mm (B, D). Building stage 3 first and changing later means
+  building everything in steps 3 and 4 twice.
+- **D2. Disk.** We suggest deleting `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap` and `stage3_r2_final` in
+  `$WORK_DATA/ntof_pass1` (132 GB). They can be rebuilt from stage 2. `stage3_vt` (the current analysis view),
+  `stage3_r2_vt` and `stage3_r3_final` (the reference) stay. Scripts of the November studies still name the first four.
+- **D3. New Geant4 library.** We suggest yes, with the production board and the real mesh. CAMPAIGN.md section 10 puts it
+  at under about 1,000 core-hours per 1e9 neutrons.
+
+**Steps**
+
+| # | step | needs | gate |
+|---|---|---|---|
+| 1 | One constant for the chamber distance in `geometry.py`, read by stage 3 and the live scripts. An override in code; the DAQ `run_config.json` files are not edited | D1 | with the constant at 234.6 the trial sub-run is unchanged |
+| 2 | Pass-2 canon file, B links, correct sidecar; one script for stage 3 → v(t) → r3 chain → quality flags | – | every D row reads pass 2; sidecars name both codes |
+| 3 | Fetch `Analysis_pass2/stage2` (16 GB), build stage 3 (543 sub-runs) with `context_r2` | 1, 2, D2 | 543/543, y guard, gated tracks after 20 ms not below pass 1 in any run |
+| 4 | Refit κ, v(t) view, spline map on the new cosmic lines, flags `--low-charge r28 --b-box-cut` | 3 | held-out cosmic-line width not worse than r3; A's map checked on both sides of the 27 July access |
+| 5 | Copy to EOS `Analysis_pass2/stage3`, switch the ledger and `paths.STAGE3`, then `PASS1_DOWNSTREAM.sh` (about 6 h) without its two Geant4 steps | 4 | before/after table; explain every number that moves by more than its error |
+| 6 | Simulation bundle, `ntof_recipe.install` in the digitiser, muon closure | – (can start now) | median reco/true tangent 1.00 ± 0.005 per chamber and view |
+| 7 | Pull and rebuild the lxplus Geant4 clones (still the old board), rewrite the job with `eosio`, test cluster, new EAR2 library | D3 | geometry dump shows 0.50 mm board and 0.0071 g/cm² mesh |
+| 8 | Digitise the new library; redo pair response, pose fits and the same-chamber data/Geant4 ratio | 5, 6, 7 | also digitise the old library once, to measure what the board does |
+| 9 | Write the results into CAMPAIGN.md section 8 and PASS1_DOWNSTREAM.md, close the lxops run | 5, 8 | |
+
+Steps 6 and 7 do not wait for stage 3. The critical path is D1 → 1 → 3 → 4 → 5.
+
+**Limitations to state, not to fix:** roadmap 4.8 is not in the pass-2 code (no stage-3 position or angle uses it); B stays on
+pass 1 and has no angle; the chamber distance is from the survey and the CAD, not measured on the mesh.
