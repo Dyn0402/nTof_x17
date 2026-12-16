@@ -101,7 +101,7 @@ ELEMENTS = [
                    "not redone for the 63.5 µm pitch and the 23 µm thickness"),
                  P("Optical transparency", "49 % (catalogue; (44.5/63.5)²)", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
                  P("Face", "410 × 410 mm", "cad"),
-                 P("Potential", "ground; the resistive strips carry +HV. Built floating (cut on Kapton tape) for gamma-flash mitigation at n_TOF, which did not work; grounded explicitly at the corners", "ok", "Dylan, 2026-12-16")],
+                 P("Potential", "ground; the resistive strips carry +HV. Built floating (mesh cut on Kapton tape) to give access to it; otherwise grounded explicitly with jumpers at the corners", "ok", "Dylan, 2026-12-16")],
          notes="The mesh spec moves three things: its areal mass (backscatter and conversions next to the gap), "
                "the electron transparency, and where the effective electrode plane sits. In the woven field map the "
                "equivalent plane is ~8 µm inside the weave, so the effective gap is 158 µm. That map is for an uncalendered "

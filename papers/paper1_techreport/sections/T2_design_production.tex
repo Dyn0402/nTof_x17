@@ -29,15 +29,9 @@ board by photoresist pillars. These pillars are made in the bulk process~\cite{G
 75\,\textmu m Dynamask photoresist are laminated on the board, the mesh is laid on them under a tension of about 12\,N/cm,
 and a third layer is laminated over it. The pillars are then exposed through a mask with UV light and developed. The
 mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$.
-The bulk mask in the Gerber files has pillars 0.6\,mm in diameter on a 4.68\,mm grid. Under the microscope the pillars
-of a June board are larger. A pillar measures 0.69\,mm across its top cap and 0.75 to 1.0\,mm across its foot. The
-long UV exposure widens the pillars beyond the mask. With a foot of 0.75 to 1.0\,mm on the 4.68\,mm grid, the pillars
-cover 2 to 4\,\% of the active area.
-\askStephan{Pillars: we have the bulk mask from the MPT Gerber set (\texttt{3498A\_bulk.gbr}: \O\,0.6\,mm on a
-4.68\,mm grid). Your note said \O\,500\,\textmu m on a 5\,mm pitch. Do you have the Gerber of the mask you used, to
-compare? Our microscope measurements (\texttt{docs/detector\_spec/microscope\_2026-12-15/FINDINGS.md} \S4, figure
-\texttt{fig\_bulk\_pillars}): top cap 0.69\,mm, dark ring 1.05\,mm, foot 0.75--1.0\,mm; your file names say ``top 940''
-and ``bot 670''\,\textmu m. What do those measure?}
+The pillars are 0.6\,mm in diameter on a 4.68\,mm grid, as drawn on the bulk mask, and they cover 1.3\,\% of the
+active area. Depending on the UV exposure, a pillar can come out larger than the mask. On a June board the top cap of
+a pillar measures 0.69\,mm under the microscope.
 
 
 \emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
@@ -316,10 +310,10 @@ cure. The notebook of the bulk laboratory gives tensions from 9 to 15\,N/cm for 
   laid, a wrinkle only costs the cap of a pillar above the mesh, and the pillar under the mesh still holds the gap. The
   development time was kept short to avoid losing pillars. On the last boards this left photoresist under the mesh in
   bands, along the path of the spray, where the efficiency was about 50\,\%.
-  \item \emph{Mesh potential.} The chambers were built with a floating mesh, so that a circuit could drive the mesh
-  to reduce the effect of the gamma flash at n\_TOF. To float it, the mesh was cut on a layer of Kapton tape all
-  around the active area and covered with a second layer. These schemes did not work. The mesh of every chamber is
-  therefore grounded explicitly, at its corners.
+  \item \emph{Mesh potential.} The chambers were built with a floating mesh, to give access to the mesh, for example
+  for a circuit that drives it during the gamma flash at n\_TOF. To float it, the mesh was cut on a layer of Kapton
+  tape all around the active area and covered with a second layer. Otherwise the mesh is grounded explicitly, with
+  jumpers at its corners.
 \end{itemize}
 \askStephan{Which of the five chambers had the developing residue?}
 
