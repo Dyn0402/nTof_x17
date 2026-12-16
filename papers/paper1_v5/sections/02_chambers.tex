@@ -94,7 +94,7 @@ resistance of 2 to 4\,M$\Omega$/$\square$ that Stephan measured at production (t
 say only ``a large resistance''?}
 \askDylan{Check: M1 (no multiplexing) cards on all five chambers on the bench and on chamber E at the SPS?}
 \subsection{Chamber layout}\label{sec:layout}
-\Cref{fig:chamber} shows a chamber in section, the readout board from above and the pads and strips of the board in
+\Cref{fig:cad} shows a complete chamber, from outside and cut open. \Cref{fig:chamber} shows a chamber in section, the readout board from above and the pads and strips of the board in
 three dimensions. \Cref{tab:parameters} lists the main parameters of a chamber. A lepton from the target crosses, in
 this order, the entrance window, a 5\,mm gap of chamber gas, the drift cathode, the drift gap, the mesh, the
 amplification gap and the readout board. The window is a 60\,\textmu m Mylar foil aluminized on one side with
@@ -106,6 +106,18 @@ boards (\cref{sec:edge}). The mesh is at ground. The resistive strips are at $+H
 cathode is at $HV_\mathrm{drift}$, which sets the drift field $E=HV_\mathrm{drift}/g$, with $g$ the measured gap
 (\cref{sec:gap}). The chamber is described layer by layer in
 \cref*{T-app:layout}\ofTR{}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{chamber_cad}
+  \caption{A complete chamber, from the mechanical design (CAD). (a) From outside. The entrance window is on top, held
+  by the aluminum frame. The readout board extends beyond the frame on two sides, where the readout cards are pressed
+  onto it. (b) The same chamber cut open. From top to bottom: the entrance window, the 5\,mm gas gap closed by the
+  drift cathode (drawn as one orange layer), the drift gap with a field-cage board on each side, the readout board, the
+  Rohacell (light gray) and the aluminum plate, which is open behind the active area.}
+  \label{fig:cad}
+\end{figure}
+\askStephan{\Cref{fig:cad} uses your CAD pictures of 2026-12-16. Please check the names of the parts.}
 
 The readout board was built to be modular. The 512 X strips and the 512 Y strips end on contact pads at two edges of
 the board, and a readout card is pressed onto each group of pads. The cards can read every strip, or join two or four

@@ -9,7 +9,28 @@ that the body of the paper does not need.}
 \subsection{Chamber layout}\label{app:layout}
 \Cref*{I-fig:chamber}\ofI{} shows a chamber in section, the readout board from above and the pads and strips of the board in
 three dimensions. \Cref{fig:stack} lists the layers of the chamber in the order a lepton from the target crosses them,
-and the full numbers are in \cref{tab:material} (\cref{app:material}).
+and the full numbers are in \cref{tab:material} (\cref{app:material}). \Cref*{I-fig:cad}\ofI{} shows a complete chamber
+from outside and cut open.
+
+\Cref{fig:cadtr} shows two more views from the mechanical design. In \cref{fig:cadtr}a the chamber is seen from above, at
+the design stage of June 2025. The HV enters through a box at one corner of the chamber, which carries two coaxial
+connectors. The gas enters and leaves through two connections on opposite sides of the frame. The readout cards are
+pressed onto the readout board along two edges. \Cref{fig:cadtr}b shows the four chambers as they were planned for
+n\_TOF. They form a box around the target, with their entrance windows facing it. The box is open at its two ends, and
+the beam passes through these openings.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{chamber_cad_tr}
+  \caption{Two views from the mechanical design (CAD). (a) A chamber from above, at the design stage of June 2025, with
+  the HV box at the upper right corner. Only one of the two readout cards on the right side
+  is drawn. (b) The four chambers around the target, as planned for n\_TOF, in a simplified model. The
+  entrance windows face the target, and the beam passes through the open ends of the box.}
+  \label{fig:cadtr}
+\end{figure}
+\askStephan{\Cref{fig:cadtr}a: does the box carry the drift HV and the HV of the resistive strips on its two connectors,
+and is it on the final chambers? The exploded view would fit well here. Could you export it in high resolution? The
+pictures we have are 325 pixels wide.}
 
 \emph{The drift volume.} A lepton from the target first crosses the window, which closes the gas volume, and a 5\,mm
 gap of chamber gas. The window is a 60\,\textmu m Mylar foil aluminized on one side with 0.2\,\textmu m of aluminum,
@@ -46,10 +67,10 @@ cover the 412\,mm of the print. The strips cover 62\,\% of the area. Their sheet
 The boards of January to May 2026 carry another print, with strips on a 680\,\textmu m pitch, smaller than the pitch
 of the pads. That print most likely came from a screen made for an earlier project (TomoMu), taped down to the area
 of the board. For the June production a new screen, matched to the pads, appears to have been made.
-\askStephan{Screen: the microscope photos (\texttt{docs/detector\_spec/microscope\_2026-12-15/FINDINGS.md}) show 680\,\textmu m
-strips on the boards of January to May and 486 on 780\,\textmu m in June. Dylan's understanding (2026-12-16): the TomoMu
-screen was used first, and a new screen was made for June. Please confirm, and that chambers A--E all carry the June
-print.}
+\askStephan{Screen: the microscope photos (\texttt{docs/detector\_spec/microscope\_2026-12-15/FINDINGS.md}, Section 10) show
+680\,\textmu m strips on the boards of January to May. This agrees with the 683\,\textmu m pitch of the M-Cube screen. The
+June boards have 486 on 780\,\textmu m. Your email of 2026-12-16 describes the inverted screen and the M-Cube screen. Was a
+new screen used for the boards of 8--10 June, and do chambers A--E all carry that print?}
 
 \emph{The HV contact of the resistive strips.} Each resistive strip is fed at its two $y$ ends by a copper bus on the
 top copper layer of the board, outside the active area. The production stack-up of the board gives this copper as a
