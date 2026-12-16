@@ -2,8 +2,7 @@
 
 ## Paper I v5 + technical report after the Stephan meeting — updated 2026-12-16 (dylan-MS-7C84)
 
-**Resume:** Dylan reads `papers/paper1_v5/clean.pdf` (Sec. 2) and `papers/paper1_techreport/clean.pdf` (Sec. 2-4), answers the
-askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md`.
+**Resume:** waiting on Stephan's answers (list in Next steps); apply them, then `standalone.py` + `overleaf.sh push` both.
 
 **Goal:** apply Dylan's list from the 2026-12-15 meeting with Stephan to Paper I v5 (now the working version) and the report.
 
@@ -23,7 +22,7 @@ askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_b
    pages, not shared yet). Before each push: build both, `.venv/bin/python papers/standalone.py`, commit, then
    `papers/overleaf.sh push paper1_v5` / `push paper1_techreport` (status + pull first, as for paper1).
 2. Stephan: sheet-resistance probe; screen (TomoMu then new June screen?); grit 800 or 4000; is the bright region the
-   Ni/Au bus (Dylan checks the photos); field-cage rings (3D model expected
+   field-cage rings (3D model expected
    12-16); chamber B's resistor chain; the 1.70 mm board slot and Rohacell grade; which chambers had the residue; Enzo.
 3. Dylan: what to thank Pierfrancesco for.
 4. After Stephan answers on the strips: Fig. 3 at 486/780 with a stainless mesh, and the rest of
