@@ -19,16 +19,17 @@ askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_b
 - Dossier and `docs/detector_spec/spec.py` updated (foils, silver, HV contact, sheet resistance). Spec page rebuilt locally, NOT republished.
 
 **Next steps:**
-1. Stephan: probe type; is the bright region in `hv_junction` the Ni/Au bus, and a side view of the step if he has one;
-   the screen (TomoMu first, new screen for June?); the grit (800 or 4000); Enzo Casalotti's name.
-   M2/M4 wiring answered from the Gerbers (`rerun/mux_cards/README.md`): strips far apart, clusters decode uniquely.
-2. Dylan: what to thank Pierfrancesco for (\tbw in the acknowledgements); other
-   funding lines and the SPS H4 beam time; cable types.
-3. `hv_junction` redrawn at paper size (`papers/paper1_v2/figs/make_hv_junction.py`; photos in
-   `$WORK_DATA/x17_construction/microscope_2026-12-15`, verified against SHA256SUMS; output also on EOS). Fig. 3 at 486/780 with a stainless mesh; `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
-4. Put v5 + the report on Overleaf when Dylan says so (two new projects; v2 stays frozen).
-5. Decided 12-16: no PCB->chamber mapping; mesh "about 12 N/cm"; affiliation INFN LNL; all boards sanded before
-   integration; HV-contact copper from Bertrand's stack-up (30 um, ~5 um Ni, 0.1 um Au); Arnaud Bonenfant; Floethner with umlaut.
+1. Overleaf: Dylan creates two blank projects and sends their git URLs; then `papers/overleaf.sh link paper1_v5 <url>`
+   and `... link paper1_techreport <url>` (run `.venv/bin/python papers/standalone.py` after building both, before every push).
+2. Stephan: sheet-resistance probe; screen (TomoMu then new June screen?); grit 800 or 4000; is the bright region the
+   Ni/Au bus; pillar mask Gerber (show him 3498A_bulk.gbr + FINDINGS section 4); field-cage rings (3D model expected
+   12-16); chamber B's resistor chain; the 1.70 mm board slot and Rohacell grade; which chambers had the residue; Enzo.
+3. Dylan: what to thank Pierfrancesco for.
+4. After Stephan answers on the strips: Fig. 3 at 486/780 with a stainless mesh, and the rest of
+   `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md` (MX17_Geant constants, Geant4).
+5. Decided 12-16: cathode 9 um Cu one side; mesh stainless (grade unknown), built floating, now grounded at the corners;
+   no small-board-test or screen-story asks; cables Hitachi and Samtec; DREAM fine for TPC; DRD1 thanked for H4; no
+   other funding; no PCB->chamber mapping; mesh about 12 N/cm; INFN LNL; all boards sanded.
 
 **Gotchas / decisions:**
 - Build v5 before the report (xr). Both use the JINST template; newtx lives in `~/texmf` (desktop only, user tree).
