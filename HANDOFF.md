@@ -78,8 +78,11 @@ and bring every doc and the papers in line.
 
 **Done:**
 - Stephan's notebook (pages 77-83, June 2026) transcribed: `docs/detector_spec/stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md`.
-- Sheet resistance of the paste: probe 4.0 +- 0.7 MOhm/sq vs pass-1 RC fit 2.9 (scatter 0.7, A-D); the 1.13-2.01 band is retired
-  (`docs/detector_spec/stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md`).
+- Sheet resistance of the paste, closed (12-16, commit of the probe: `docs/detector_spec/stephan_bulklab_notes_2026-12-08/`, `TRANSCRIPTION.md`,
+  `probe_geometry.py`, `rhos_compare.py`, figure `rhos_compare.png` untracked, made by the last script). Notebook = direct multimeter ohms (Stephan). Paste =
+  reading x 1.17 +- 0.18 = 4.0 +- 0.7 MOhm/sq (sanded boards), pass-1 RC fit 2.9 (scatter 0.7, A-D). Withdrawn: 1.1-2.0 (old tau_X/tau_Y
+  band) and the per-square readings of the notebook (1.9). Report Sec. 2.5 rewritten, v5 Sec. 2 says "about 3 to 4"; both on Overleaf.
+  Our assumption: contact resistance on the paste 0.1-100 x its value on the reference sheet. Open, ours: chamber E 6.5 (beam) vs 3.5 (bench).
 - v5 Sec. 2: schedule-driven choices, passivation, modular board/multiplexing, DREAM, foils, strips 486/780; new Sec. 2.3 with
   `material_pies` (new producer `papers/paper1_v2/figs/make_material_pies.py`); authors + acknowledgements.
 - Report: JINST template (jinstpub-local fallback), new readout (T2b) and material (T2c) sections, HV contact, no silver,
@@ -95,8 +98,7 @@ and bring every doc and the papers in line.
 1. Overleaf: linked 2026-12-16, "MX17 Paper I v5" and "MX17 Paper I Technical Report" (both compile there, 65 and 47
    pages, not shared yet). Before each push: build both, `.venv/bin/python papers/standalone.py`, commit, then
    `papers/overleaf.sh push paper1_v5` / `push paper1_techreport` (status + pull first, as for paper1).
-2. Stephan: sheet-resistance probe DONE (12-16: the notebook holds direct multimeter ohms): paste 4.0 +- 0.7 MOhm/sq (probe) vs 2.9,
-   scatter 0.7 (pass-1 RC fit, A-D); report Sec. 2.5 and the 2-4 MOhm/sq in v5 Sec. 2 still to update, the 1.1-2.0 band is retired; screen (answered in part 12-16: M-Cube = 683 µm = Jan–May; ask only if a new 486/780 screen was used on 8–10 June,
+2. Stephan: screen (answered in part 12-16: M-Cube = 683 µm = Jan–May; ask only if a new 486/780 screen was used on 8–10 June,
    `docs/detector_spec/microscope_2026-12-15/FINDINGS.md` §10); CAD figures are in both documents (12-16), high-resolution exploded view asked for; grit 800 or 4000; is the bright region the
    field-cage rings (3D model expected
    12-16); chamber B's resistor chain; the 1.70 mm board slot and Rohacell grade; which chambers had the residue; Enzo.
