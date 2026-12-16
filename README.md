@@ -12,7 +12,7 @@ the report, bibtex each, then pdflatex twice each.
   Acknowledgements: one file, `../paper1_techreport/sections/acknowledgements.tex`, input by both documents.
 - Section 2: the schedule made two choices (resistive strips, DREAM); why the y ends are passivated (~41 squares, ~100 MΩ
   between the HV contact and the mesh); the modular board and multiplexing (not used, because of the gamma flash); DREAM
-  not built for a TPC; window and back foil 60 µm Mylar + 0.2 µm Al facing away; strips 486 on 780 µm, 10 µm, 2–4 MΩ/□.
+  not built for a TPC; window and back foil 60 µm Mylar + 0.2 µm Al facing away; strips 486 on 780 µm, 10 µm, ~3–4 MΩ/□.
 - Material: new Section 2.3 with three panels (`material_pies`, from `paper1_v2/figs/make_material_pies.py`): x/X0 in front
   of the drift gas (0.11 %, 59 % cathode copper), x/X0 of the whole chamber (0.91 %), and the scattering angle against
   energy. The old Appendix A (stack figure, table, discussion) is Section 4 of the report. `sections/A0_material.tex` and
