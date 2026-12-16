@@ -276,8 +276,8 @@ calibration of $D$, which is about 20\,\%. The mean of chambers A to D is 2.9\,M
 \begin{table}[tbp]
   \centering\small
   \caption{Sheet resistance of the resistive strips from the charge spread in the Y view. $D$ is the fitted diffusion constant along the strips. The
-  values of chambers A to D come from the cosmic bench. Chamber E has the value measured in the SPS beam, and the fits of
-  the same chamber on the bench.}
+  values of chambers A to D come from the cosmic bench. Chamber E has the value measured in the SPS beam, and the value from
+  the fit of the X and Y strips together on the bench.}
   \label{tab:rhosfit}
   \begin{tabular}{lll}
     \hline
@@ -288,15 +288,19 @@ calibration of $D$, which is about 20\,\%. The mean of chambers A to D is 2.9\,M
     C & 4.6 & $3.1\pm0.9$ \\
     D & 6.8 & $2.1\pm0.4$ \\
     E, SPS beam & 2.2 & $6.5\pm0.7$ \\
-    E, bench & 3.0 to 5.5 & $3.5\pm0.7$ \\
+    E, bench & 2.6 & $5.5\pm0.9$ \\
     \hline
   \end{tabular}
 \end{table}
 
-\emph{Comparison.} The measurement on the boards ($4.0\pm0.7$\,M$\Omega/\square$) and the charge spread on chambers A to D
-(2.9\,M$\Omega/\square$, with a common uncertainty of about 20\,\%) agree at about one standard deviation. The sheet resistance of the resistive
-strips is therefore about 3 to 4\,M$\Omega/\square$. The two values of chamber~E do not agree with each other. Either one of the two
-fits is biased, or the sheet resistance changed between the bench and the beam. We do not know which.
+\emph{Comparison.} The two values of chamber~E agree with each other. The mean of the five chambers is
+$3.6\pm0.7$\,M$\Omega/\square$, with chamber~E taken from the beam. It agrees with the measurement on the boards, which is $4.0\pm0.7$\,M$\Omega/\square$. The sheet
+resistance of the resistive strips is therefore about 4\,M$\Omega/\square$, with an uncertainty of about 20\,\%. The chambers differ from each other by more
+than this. The lowest value is 2.1\,M$\Omega/\square$ on chamber~D and the highest is 6.5\,M$\Omega/\square$ on chamber~E. The boards that were measured
+with the probe also differ, from 2.8 to 5.2\,M$\Omega/\square$.
+\askDylan{2026-12-16, later the same day: the text said that the two values of chamber~E disagree (3.0 to 5.5 on the bench). Those bench
+fits used the Y strips alone and assumed the diffusion in the drift gas. The fit of X and Y together measures this diffusion on X, and it gives 2.6 (2.2 to 3.0), which agrees with the beam.
+Details: \texttt{docs/detector\_spec/sheet\_resistance\_2026-12-16/README.md}.}
 \askDylan{The band of 1.1 to 2.0\,M$\Omega/\square$ that stood here is withdrawn. It used two time constants (230\,ns in X, 410\,ns in Y)
 of an older model of the neighbor signals, and X has no spreading along the strips. The contact-resistance range (0.1 to 100 times
 the reference value) is our assumption.}
