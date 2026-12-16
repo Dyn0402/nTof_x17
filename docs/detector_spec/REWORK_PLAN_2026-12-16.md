@@ -145,15 +145,18 @@ response below 4 MeV, the plastic and wall comparison, the wall-pointing explana
 
 **Complete the header first** (`MX17_Geant/shared/MX17ModuleGeometry.hh`), so that we produce the samples only once:
 
-| item | in the header | should be |
+**Done 2026-12-16 (MX17_Geant `3cb5bb8` and `7d345c6`).** The header now has every row of the table below.
+
+| item | was in the header | now in the header (`7d345c6`) |
 |---|---|---|
-| resistive strips | 550 on 800 µm, coverage 0.6875 | 486 on 780 µm, coverage 0.623, gaps over the pad centers |
+| resistive strips | 550 on 800 µm, coverage 0.6875 | 486 on 780 µm, coverage 0.623, gaps over the pad centers (`3cb5bb8`) |
 | back foil | 25 µm Mylar, 0.1 µm Al | 60 µm, 0.2 µm, Al facing away from the chamber |
 | window Al | 0.1 µm, on the drift side | 0.2 µm, on the outer side |
-| pillars | 0.6 mm | about 0.75 to 1.0 mm (footprint) |
-| field-cage rings | plain FR4 | three 17 µm copper rings |
+| pillars | 0.6 mm | 0.88 mm, the diameter with the mean area of the 0.75 to 1.0 mm footprint. The cap profile through the gap is not measured, so a straight cylinder is assumed |
+| field-cage rings | plain FR4 | three 17 µm copper rings, 5 mm wide at 5–10, 15–20 and 25–30 mm above the mesh, set into the gas side of each 1.62 mm board. The copper is the same on all five chambers, since they differ only in the resistor chain |
 
-Each of these is small. Then pull and rebuild the lxplus copies, which still build the 1.70 mm board. New X17 signal samples also need the
+The lxplus copies are pulled and rebuilt (`CHANGES_2026-12-14.md`). A test cluster sizes the new library; the
+production sizing is in `MX17_Geant/HANDOFF.md`. The production itself waits for decision 3 and for question 2 below. New X17 signal samples also need the
 lifetime of 4.9 ps with the prompt case next to it. The old `nose` library cannot be repaired, since its chambers are 5 mm too close.
 
 ### 3.3 The response kernels
@@ -191,7 +194,7 @@ their amplitude deficit of a factor 1.7 to 1.9.
 | 1 | n_TOF stage 3 of pass 2, then the downstream analyses | decisions 1 and 2 |
 | 2 | Asymmetry: one phase per board on the October survey | decision 4 |
 | 3 | Correct D in the γ-flash accounting and redo the recovery fits | nothing |
-| 4 | Complete the Geant4 header, rebuild on lxplus, test cluster | question 2 for the final version |
+| 4 | Complete the Geant4 header, rebuild on lxplus, test cluster (**done 2026-12-16**: `7d345c6`, test cluster 4883147) | question 2 for the final version |
 | 5 | Geant4 production, digitisation, and the comparisons of section 3.2 | steps 1 and 4, decision 3 |
 | 6 | Kernels at 486/780 µm, and the asymmetry in the full simulation | step 2 |
 | 7 | Field-cage potential and the edge bias | nothing |
