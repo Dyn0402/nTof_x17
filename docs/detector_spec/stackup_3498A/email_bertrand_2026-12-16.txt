@@ -1,0 +1,14 @@
+From: Dylan Neff
+To: Bertrand Mehl (CERN EP-DT-EF, MPGD lab)      Cc: Stephan Aune, Pierfrancesco Mastinu, Karl Floethner
+Date: 2026-12-16 14:45 (CET)
+Subject: MX17 readout board (3498-A): the boards work, and a question on the stack-up (same thread)
+
+Summary (this repository is public, so the 2025 prices quoted in the email are left out; the full text is in the CERN
+mailbox):
+
+- Thanks for the production stack-up of 2026-12-14.
+- Asks for a rough price and lead time, for a new measurement in summer 2027 (budget not found yet), for
+  1. 16 M1 cards, same design as before, with the MEC8 connectors mounted;
+  2. 4 MX17 readout boards, same design as before (3498-A).
+
+No delivery date was given. No technical question was asked.

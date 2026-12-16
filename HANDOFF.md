@@ -435,9 +435,10 @@ the Geant4 material model.
    overpressure, the sheet resistance, the resistive-strip pitch, which mesh.
 2. After the answers: decide the insulator corner and whether the kernel default changes; fix the bow range; put the
    slot answer in Geant4 if something is glued under the board.
-3. Optional follow-up to Bertrand (Dylan's call): is 28 µm the prepreg thickness over the pads after pressing, are the
-   pad vias (L4 to L7) open, which EM-370 grade and resin content, are the Gerbers of 2025-05-23 the production
-   revision. `followup_questions_draft.txt` is partly answered.
+3. Bertrand: Dylan thanked him on 2026-12-16 and asked for a price and lead time for new M1 cards and readout boards
+   (`docs/detector_spec/stackup_3498A/email_bertrand_2026-12-16.txt`; followed up in the lnl_x17 HANDOFF). The technical
+   leftovers (28 µm before or after pressing, open pad vias, EM-370 grade, Gerber revision) were **not** asked: they are
+   not critical, and we quote the range. Do not send them unless something new depends on them.
 4. Not rebuilt: the γ-flash site note (four places listed in `ntof_gamma_flash/README.md`), the bow-maps deck HTML
    (`rerun/model_audit/followups/fb_bow_maps/deck/`, bench inputs missing on the desktop), the MPGD slides, the
    Paper I Fig. 3(b)/(c) drawings of the resistive strips and the mesh (wait for Stephan).

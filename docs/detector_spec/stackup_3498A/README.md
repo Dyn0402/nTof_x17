@@ -13,6 +13,8 @@ stack-up spreadsheet on 2026-11-24. We sent Bertrand our reading of it on 2026-1
   sheet and the Gerber zip (`MX17_Geant/design/gerbers/readout_pcb`).
 - `followup_questions_draft.txt`: the long first draft of that email. Most of its questions are now answered (see
   "What is still open" below).
+- `email_bertrand_2026-12-16.txt`: our thanks, and the request for a price and lead time for 16 M1 cards and 4 readout
+  boards (summary, without the prices).
 - `bertrand_reply_2026-12-14/`: everything Bertrand sent.
   - `email_bertrand_reply_2026-12-14.txt`: the text of his reply.
   - `production_stackup_3498A.png`: the stack-up used for the production (the inline image of the email, `image001.png`).
@@ -148,6 +150,9 @@ permittivity of 4.1 at 1 GHz, EM-528 has 3.5 to 3.8 depending on the resin conte
 - The Ni/Au finish. It is on the top copper only, which is outside the active area.
 
 ## What is still open
+
+Items 2 to 5 were left out of the email of 2026-12-16 on purpose (Dylan: is it critical?). The reconstruction uses none
+of them, and item 2 moves the simulated prompt signal by 1 to 2 % only. We quote the range instead.
 
 1. **The 1.70 mm of the mechanical CAD.** The CAD has a 1.70 mm slot for the readout board between the gas frame and
    the Rohacell. The board is 0.53 mm. Bertrand suggests the 1.70 mm is the multiplexing card. Whether anything else
