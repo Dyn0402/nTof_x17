@@ -7,3 +7,4 @@ paper1     https://git.overleaf.com/6ad61186fe591228d14dac68 paper1_v2
 paper2     https://git.overleaf.com/6afd95721cafc7642db6e620
 tpc_mixing_review https://git.overleaf.com/6afd959240ffa63d38038700
 paper1_v5  https://git.overleaf.com/6b228a306d6d1aabea7639b8
+paper1_techreport https://git.overleaf.com/6b228a42d786f42a1c455dd6
