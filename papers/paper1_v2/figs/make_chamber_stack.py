@@ -15,7 +15,7 @@ Layers carry short names only; every dimension is in the .tex caption (numbers f
 ELEMENTS; status ok / cad / asm / open there; daggers = asm/open, in the caption).  Two scales:
 (a) the chamber, z to scale (0.0515 in/mm), a cut through the centre in x, cut off (faded) on the right;
 (b) the amplification gap and readout board, z at KV in/mm (50x (a)) and x at KH in/mm (z stretched KV/KH against x).
-In (b) every width, pitch and thickness is to scale in its own direction (pad 0.68/0.78, resistive strip 550/800 um,
+In (b) every width, pitch and thickness is to scale in its own direction (pad 0.68/0.78, resistive strip 486/780 um,
 Y bus 98 um, via land 0.5 mm, mesh wire 19 um on 63.5 um and 23 um thick, the production board layers); the via barrel
 (0.15 mm) and the flattening of the mesh wires are schematic, the X strip is drawn solid.  Drawn in inches (one axes,
 data = inches).  2026-12-14: (b) has the production board (0.50 mm in the active area) and the Asada MS-400/19 mesh;
@@ -154,9 +154,9 @@ PITCH, PADW = 0.78, 0.68
 padx = [xc + (i - 1) * PITCH * KH for i in range(3)]               # three pads: Y, X, Y
 # mesh: Asada MS-400/19, plain weave, 19 um wire, 400 wires per inch, calendered to 23 um (42 um as woven)
 MESH_WIRE, MESH_PITCH, MESH_T = 0.019, 0.0635, 0.023               # mm
-# resistive strips: WAITING FOR STEPHAN (Aune).  The drawing keeps 550 um on 800 um (spec.py); the paper text says
-# 100 um on 488 um "to be confirmed".  Change these two numbers only when he answers.
-RS_WIDTH, RS_PITCH = 0.550, 0.800                                  # mm
+# resistive strips: 486 um at the foot on 780 um, gaps over the pad centres (microscope photos of the June 2026 print,
+# docs/detector_spec/microscope_2026-12-15/FINDINGS.md; drawn since 2026-12-16 on Dylan's word, before 550 on 800).
+RS_WIDTH, RS_PITCH = 0.486, 0.780                                  # mm
 # layer z-extents in mm below the mesh centre plane: amplification gap 150 um (resistive strips -> mesh underside),
 # resistive strips ~10 um, then the production board inside the active area (0.50 mm; L3 top copper is only outside it)
 STACK = [('gap', 0.150), ('esl', 0.010),
@@ -182,10 +182,10 @@ line([XB0, XB1], [yb(zl['pp1'][1])] * 2, c=MUTED, lw=0.25, z=2)    # faint bound
 for k in ('f1', 'f2', 'f3'):
     line([XB0, XB1], [yb(zl[k][0])] * 2, c=MUTED, lw=0.25, z=2)
     line([XB0, XB1], [yb(zl[k][1])] * 2, c=MUTED, lw=0.25, z=2)
-# resistive strips (their phase against the pads is not known: drawn arbitrarily)
+# resistive strips (the gaps lie over the pad centres, so a strip is centred half a pitch from each pad centre)
 rp = RS_PITCH * KH
-for i in range(-2, 8):
-    xa = XB0 + (i + 0.35) * rp
+for i in range(-4, 5):
+    xa = xc + (i + 0.5) * rp - RS_WIDTH * KH / 2
     xa0, xa1 = max(xa, XB0), min(xa + RS_WIDTH * KH, XB1)
     if xa1 > xa0:
         R(xa0, yb(zl['esl'][1]), xa1, yb(zl['esl'][0]), ESL, lw=0.3, z=4)

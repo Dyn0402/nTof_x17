@@ -31,14 +31,14 @@ title = "Fig. 3(b): the readout board from the Gerber files (the old panel (c) a
 state = "current"
 source = "papers/paper1_v2/figs/out/readout_layout_b.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_readout_layout_cd.py --only-c"
-note = "2026-11-14: Fig. 3 with the 3D panel."
+note = "2026-11-14: Fig. 3 with the 3D panel. 2026-12-16: resistive strips on a 780 um pitch (before 800)."
 
 [fig.readout_stack_3d]
 title = "Fig. 3(c): 4 x 4 pads at the board centre, mesh to L7, in 3D (peeled view of the readout-stack 3D note)"
 state = "current"
 source = "papers/paper1_v2/figs/out/readout_stack_3d.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_readout_stack_3d.py"
-note = "2026-11-14: WebGL render of the 3D note (copy in figs/render3d/, site commit 7a3a071) by headless Chrome at ~660 dpi; labels and legend in matplotlib. --no-render recomposes from the cached render in figs/out/. 2026-12-14: the copy in figs/render3d/ now has the production stack-up of the board (Bertrand Mehl: insulator 53 um, copper 30/17/17/30 um, 100 um dielectrics; before 70.5 um, 26 um and 264 um) and the Peeled view is stretched 4x in z instead of 2.2x. The site note itself is unchanged. 2026-12-14 (evening): mesh = Asada MS-400/19, 19 um wire on a 63.5 um pitch, cloth squashed to 23 um (each wire evenly flattened to 11.5 um, schematic); before 19 um on 67 um, two wire diameters (38 um) thick. Depths below the mesh centre +2 um (gap from 11.5 um, the mesh half-thickness). Page text: kapton/FR4 toggles -> polyimide + prepreg / glass-epoxy, note and via-fill paragraph updated; RS_WIDTH/RS_PITCH constants (550/800, wait for Stephan). 2026-12-16: mesh in a stainless-steel color (meeting of 12-15; before, the high metalness rendered it almost black); the label positions are now read reliably."
+note = "2026-11-14: WebGL render of the 3D note (copy in figs/render3d/, site commit 7a3a071) by headless Chrome at ~660 dpi; labels and legend in matplotlib. --no-render recomposes from the cached render in figs/out/. 2026-12-14: the copy in figs/render3d/ now has the production stack-up of the board (Bertrand Mehl: insulator 53 um, copper 30/17/17/30 um, 100 um dielectrics; before 70.5 um, 26 um and 264 um) and the Peeled view is stretched 4x in z instead of 2.2x. The site note itself is unchanged. 2026-12-14 (evening): mesh = Asada MS-400/19, 19 um wire on a 63.5 um pitch, cloth squashed to 23 um (each wire evenly flattened to 11.5 um, schematic); before 19 um on 67 um, two wire diameters (38 um) thick. Depths below the mesh centre +2 um (gap from 11.5 um, the mesh half-thickness). Page text: kapton/FR4 toggles -> polyimide + prepreg / glass-epoxy, note and via-fill paragraph updated; RS_WIDTH/RS_PITCH constants. 2026-12-16: resistive strips 486 um on 780 um with the gaps over the pad centers (microscope photos; before 550 on 800, arbitrary phase); mesh in a stainless-steel color (meeting of 12-15; before, the high metalness rendered it almost black); the label positions are now read reliably."
 
 [fig.two_velocities]
 title = "Two drift velocities and the gap: the head-on stack (T = g / v), the reference ladder (slope = v, no gap) and g = v_reference x T per field"

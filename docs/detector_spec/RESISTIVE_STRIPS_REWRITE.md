@@ -1,7 +1,6 @@
 # Resistive strips: what to rewrite once Stephan confirms the dimensions
 
-Written 2026-12-15. **Nothing below is done, and nothing should be done before Stephan answers.** The plan (Dylan,
-2026-12-15) is to rewrite everything on 2026-12-16 if he agrees.
+Written 2026-12-15, to be applied once Stephan answers. Part of it was done on 2026-12-16 (next section).
 
 ## Status 2026-12-16: his answer covers the winter boards, not the June ones
 
@@ -12,6 +11,11 @@ confirm: that a new 486-on-780 screen was used on 8–10 June.
 **The X-asymmetry study needs the same correction** (MX17_Geant `scratchpad/2026-10-21/FOLLOWUP.md` §15). It concluded that the
 simulation overstates the imprint of the strips 5–10 times, because no beat is seen in June. With a 780 µm print no beat is
 expected. The May board does show its beat, with an amplitude of 0.089 against 0.127 simulated for 550 on 800 µm.
+
+**Done on 2026-12-16, on Dylan's go-ahead and before Stephan's confirmation:** Paper I v5 and the technical report (text and
+tables), the material model, and the drawings (Fig. 3(b) and (c) and `chamber_stack`: 486 on 780 µm, gaps over the pad
+centres; Fig. 3 captions of v2 to v5). The text and tables of v2, v3 and v4 still say 100 on 488 µm. The simulation, the
+other texts and the published notes below are not done. If Stephan gives other numbers, change `RS_WIDTH` and `RS_PITCH` in the three scripts.
 
 ## What Stephan has to confirm
 
@@ -61,9 +65,9 @@ the pad centres.
 | `papers/paper1_v3`, `_v4` `sections/02_chambers.tex:123,145`; `_v5` `:107,129` | same table row and caption sentence |
 | `papers/paper1_techreport/sections/T2_design_production.tex:39-42,67`, `T6_parked.tex:74,85` | same as v2 |
 | `papers/paper1/sections/02_design.tex:50`, `08_tracking.tex:39` | the question to Stephan, the beat (v1, only if it is still used) |
-| `papers/paper1_v2/figs/make_chamber_stack.py:159` | `RS_WIDTH, RS_PITCH = 0.550, 0.800`; also set the phase against the pads |
-| `papers/paper1_v2/figs/make_readout_layout_cd.py` | `RS_PITCH = 0.800` |
-| `papers/paper1_v2/figs/make_readout_stack_3d.py`, `figs/render3d/` | Fig. 3(c), render copied from the 3D note |
+| `papers/paper1_v2/figs/make_chamber_stack.py:159` | done 2026-12-16 (was 0.550, 0.800, arbitrary phase) |
+| `papers/paper1_v2/figs/make_readout_layout_cd.py` | done 2026-12-16 (was 0.800) |
+| `papers/paper1_v2/figs/make_readout_stack_3d.py`, `figs/render3d/` | done 2026-12-16; the published 3D note itself is not |
 | `papers/paper1_v2/figs/make_material_stack.py:21,91` | coverage 100/488 → 486/780; regenerate the table, JSON and `material_table.tex` |
 | `papers/PAPER1_BOARD_MESH_TODO_2026-12-14.md` | the "Waits for an answer" item |
 

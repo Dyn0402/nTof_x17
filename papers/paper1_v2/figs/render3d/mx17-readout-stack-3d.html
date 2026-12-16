@@ -147,7 +147,7 @@ code, .num { font-family: var(--mono); font-size: 12px; }
     </ul>
 
     <h2>Scales</h2>
-    <p class="note">x and y are true scale. z is stretched (2.2× by default; 4× in the Peeled view, which is the figure of the paper). The mesh is one plain weave of 19 µm wire on a 63.5 µm pitch (Asada MS-400/19), 23 µm thick as calendered; every wire is drawn evenly flattened to half that thickness, which is schematic, and the weave phase is arbitrary. Resistive strips 550 µm on 800 µm with an arbitrary phase against the pads; layer depths from <code>make_chamber_stack.py</code>. Pad, land, stub, bus and drill positions are read from <code>DFS3498A_*.gbr</code>.</p>
+    <p class="note">x and y are true scale. z is stretched (2.2× by default; 4× in the Peeled view, which is the figure of the paper). The mesh is one plain weave of 19 µm wire on a 63.5 µm pitch (Asada MS-400/19), 23 µm thick as calendered; every wire is drawn evenly flattened to half that thickness, which is schematic, and the weave phase is arbitrary. Resistive strips 486 µm wide on a 780 µm pitch, with the gaps over the pad centers, as in microscope photos of two boards; layer depths from <code>make_chamber_stack.py</code>. Pad, land, stub, bus and drill positions are read from <code>DFS3498A_*.gbr</code>.</p>
   </aside>
 </div>
 
@@ -1422,9 +1422,9 @@ code, .num { font-family: var(--mono); font-size: 12px; }
   const K = { mesh:0, gap:1, esl:2, ins:3, L4:4, f1:5, L5:6, f2:7, L6:8, f3:9, L7:10, f4:11 };
   const X0 = -0.72, X1 = 2.42, Y0 = -0.86, Y1 = 2.28, CX = (X0 + X1) / 2, CY = (Y0 + Y1) / 2;
   const CUT_Y = -0.39;                          // section through the first pad row (Y, X, Y, X)
-  // Resistive strips: WAITING FOR STEPHAN (Aune). Drawn 550 um on 800 um (spec.py); the paper text says 100 um on 488 um
-  // "to be confirmed". Change these two numbers only when he answers.
-  const RS_WIDTH = 0.55, RS_PITCH = 0.8;
+  // Resistive strips: 486 um at the foot on 780 um, the gaps over the pad centres (microscope photos of the June 2026
+  // print, nTof_x17 docs/detector_spec/microscope_2026-12-15/FINDINGS.md). Until 2026-12-16: 550 on 800 um, arbitrary phase.
+  const RS_WIDTH = 0.486, RS_PITCH = 0.78;
   const PAD = 0.68, LAND = 0.25, LAND7 = 0.325, DRILL = 0.125, PLATE = 0.020, BUS = 0.098, STUB = 0.10;
 
   const st = { zs: 2.2, ex: 0, cut: true, peel: false, mesh: true, esl: true, kap: true, fr4: true, plug: false, net: true, sel: null };
@@ -1549,10 +1549,11 @@ code, .num { font-family: var(--mono); font-size: 12px; }
       addLabel('mesh (0 V)', '', 'mesh', 0, yM);
     }
     addLabel('amplification gap', '', 'gap', 0.087, yM);
-    // resistive strips along y, RS_WIDTH on RS_PITCH, phase arbitrary
+    // resistive strips along y, RS_WIDTH on RS_PITCH; a strip centre lies half a pitch from each pad centre
     if (st.esl) {
       const em = mat(0x3d4144, { metal: 0.05, rough: 0.8 });
-      for (let x = X0 + 0.12; x < X1; x += RS_PITCH) box(x, Math.min(x + RS_WIDTH, X1), yE, Y1, 'esl', em);
+      for (let c = PATCH.pads[0].x - RS_PITCH / 2; c - RS_WIDTH / 2 < X1; c += RS_PITCH)
+        box(Math.max(c - RS_WIDTH / 2, X0), Math.min(c + RS_WIDTH / 2, X1), yE, Y1, 'esl', em);
       addLabel('resistive strips', '', 'esl', 0.1665, yE);
     }
     if (st.kap) { box(X0, X1, yK, Y1, 'ins', mat(0xe8b84a, { op: 0.38, metal: 0, rough: 0.6 }), 0.002); addLabel('polyimide + prepreg', '', 'ins', 0.198, yK); }

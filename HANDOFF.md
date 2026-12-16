@@ -91,8 +91,10 @@ and bring every doc and the papers in line.
    When he confirms the June screen: report T2 "For the June production a new screen ... appears to have been made" becomes a
    statement, and "most likely came from a screen ... (TomoMu)" can name the M-Cube screen and 683 um. Dylan (12-16): wait for
    his email before changing that text.
-4. After Stephan answers on the strips: Fig. 3 at 486/780 with a stainless mesh, and the rest of
-   `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md` (MX17_Geant constants, Geant4).
+4. Fig. 3 is redrawn (12-16 evening, Dylan's go-ahead): stainless mesh, strips 486/780 with the gaps over the pad centers, on the
+   v5 Overleaf. If Stephan gives other numbers: `RS_WIDTH`/`RS_PITCH` in the three producers and the caption. Left: the rest of
+   `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md` (MX17_Geant constants, Geant4) and the published note
+   `mx17-readout-stack-3d` (old strips and dark mesh; master copy with the fixes: `papers/paper1_v2/figs/render3d/`).
 5. Decided 12-16: cathode 9 um Cu one side; mesh stainless (grade unknown), built floating, now grounded at the corners;
    no small-board-test or screen-story asks; cables Hitachi and Samtec; DREAM fine for TPC; DRD1 thanked for H4; no
    other funding; no PCB->chamber mapping; mesh about 12 N/cm; INFN LNL; all boards sanded.
@@ -103,6 +105,8 @@ and bring every doc and the papers in line.
 - Stephan's email of 12-16 describes the winter screens only. It is not a contradiction of 486/780 for June (FINDINGS §10).
 - The MX17_Geant X-asymmetry follow-up (§15) used "no beat in June" to say the simulation overstates the strips. With a 780 um
   print no beat is expected, so that conclusion falls (`RESISTIVE_STRIPS_REWRITE.md`, status box). Not corrected in that repo yet.
+- The shared "MX17 Paper I" Overleaf (v2 text) was not pushed. Its next push brings the new Fig. 3 next to v2's text, which still
+  says 100 on 488 um for the strips.
 - `papers/paper1_v2/figs/make_material_stack_literal.py` is someone else's work in progress: not committed by this session.
 
 ## SiPM wall undershoot and the summing board — updated 2026-12-16 (dylan-MS-7C84)

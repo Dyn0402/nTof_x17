@@ -34,7 +34,8 @@ paragraph of the tracking section, the construction appendix and the bow appendi
 | `chamber_stack` panel (b) (not used in the paper at present) | Was still the 1.40 mm board with a 70.5 µm insulator. Now the production stack (0.50 mm) and the real mesh. |
 | `chamber_stack_a` (Fig. 3(a)), `readout_layout_b` (Fig. 3(b)), `readout_layout_cd`, `experiment_layout`, `setups` | Checked. They depend on none of the changed numbers and are identical to before. |
 
-The resistive strips are still drawn 550 µm wide on an 800 µm pitch. Each script has the constants `RS_WIDTH` and
+**Superseded 2026-12-16: drawn 486 on 780 µm, gaps over the pad centers (`docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`).** Before that,
+the resistive strips were drawn 550 µm wide on an 800 µm pitch. Each script has the constants `RS_WIDTH` and
 `RS_PITCH` for them.
 
 ## Done (2026-12-14, evening): the text audit, in v2, v3, v4, v5 and the technical report
