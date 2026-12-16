@@ -34,7 +34,7 @@ import make_material_stack as M          # noqa: E402  (LAYERS, colors, extra ma
 FRONT = [('window', 'window (Mylar + Al)', ('window_al', 'window'), M.MYL),
          ('gap5', 'gas gap', ('gap5',), M.GAS),
          ('kapton', 'cathode Kapton', ('kapton',), M.KAP),
-         ('cu', r'cathode copper$^\dagger$', ('cu',), M.CU)]
+         ('cu', r'cathode copper', ('cu',), M.CU)]
 # (b) the whole chamber, by part
 WHOLE = [('front', 'in front of drift gas', ('window_al', 'window', 'gap5', 'kapton', 'cu'), '#8fc8e6'),
          ('drift', 'drift gas', ('drift',), '#d7e8f3'),
@@ -115,7 +115,7 @@ def main():
                                          for t in TS},
               theta0_whole_deg={f'{t}MeV': round(float(np.degrees(mc.highland(x_whole, t))), 3) for t in TS},
               notes='Highland per projection on the summed x/X0; patterned layers averaged over their pattern; '
-                    'dagger = assumed thickness (cathode copper 9 um).')
+                    'cathode copper 9 um on one side (Stephan, 2026-12-15).')
     out.with_suffix('.json').write_text(json.dumps(js, indent=1))
     print(json.dumps(js, indent=1))
 

@@ -70,7 +70,7 @@ ELEMENTS = [
     dict(id="cathode", group="entrance", name="Drift cathode", color="kapton",
          short="Kapton 50 µm + Cu",
          params=[P("Foil", "Kapton (polyimide), 50 µm", "cad"),
-                 P("Copper cladding", "9 µm, facing the drift gas", "asm", "not in the CAD; side assumed (NEEDED_INPUTS §5)"),
+                 P("Copper cladding", "9 µm, one side", "ok", "S. Aune, 2026-12-15 (side facing the gas assumed)"),
                  P("Face", "406 × 406 mm", "cad"),
                  P("HV", "−HV through the drift channel; 600–800 V at n_TOF (700 V = 233 V/cm in production)", "ok", "HV monitor")],
          questions=["q_cathode"]),
@@ -88,7 +88,7 @@ ELEMENTS = [
     dict(id="mesh", group="amp", name="Micromesh", color="mesh",
          short="Asada MS-400/19, calendered to 23 µm",
          params=[P("Type", "Asada MS-400/19, woven stainless steel (hard mesh type MS)", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
-                 P("Steel grade", "AISI 316", "asm", "S. Aune, 2026-11-24; the catalogue page does not give the grade"),
+                 P("Steel grade", "stainless; grade unknown (X0 of AISI 316 used)", "asm", "the catalogue page does not give the grade; Dylan, 2026-12-16"),
                  P("Wire diameter", "19 µm", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
                  P("Opening", "45 µm → pitch 63.5 µm (400 wires per inch)", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
                  P("Thickness", "23 ± 1 µm (middle calender); 42 ± 2 µm as woven", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
@@ -101,7 +101,7 @@ ELEMENTS = [
                    "not redone for the 63.5 µm pitch and the 23 µm thickness"),
                  P("Optical transparency", "49 % (catalogue; (44.5/63.5)²)", "ok", "Dylan, 2026-12-14; Asada catalogue, hard mesh type MS"),
                  P("Face", "410 × 410 mm", "cad"),
-                 P("Potential", "ground; the resistive strips carry +HV", "ok")],
+                 P("Potential", "ground; the resistive strips carry +HV. Built floating (cut on Kapton tape) for gamma-flash mitigation at n_TOF, which did not work; grounded explicitly at the corners", "ok", "Dylan, 2026-12-16")],
          notes="The mesh spec moves three things: its areal mass (backscatter and conversions next to the gap), "
                "the electron transparency, and where the effective electrode plane sits. In the woven field map the "
                "equivalent plane is ~8 µm inside the weave, so the effective gap is 158 µm. That map is for an uncalendered "
@@ -315,7 +315,7 @@ QUESTIONS = [
     Q("q_mesh", "mesh", 1,
       "What mesh is on these detectors: material, wire diameter, opening (or lines per inch), thickness, supplier?",
       "Answered: Asada MS-400/19 (19 µm wire, 45 µm opening, 400 wires per inch; Dylan, 2026-12-14, in agreement with Stephan's "
-      "45/19 of 2026-11-24). Still open: the catalogue does not give the steel grade. Is AISI 316 right?",
+      "45/19 of 2026-11-24). The grade is unknown (stainless; Dylan, 2026-12-16).",
       "It sets the electron transparency, the effective gap (where the mesh electrode plane is) and the mesh's material."),
     Q("q_calender", "mesh", 2,
       "Is the mesh calendered? If so, what is its thickness after calendering?",
@@ -327,7 +327,7 @@ QUESTIONS = [
       "Material in front of the drift for electrons and positrons; it also decides whether the window is an electrode, and whether water permeating the window can be the chambers' water source (docs/WATER_INGRESS.md)."),
     Q("q_cathode", "cathode", 2,
       "The drift cathode: 50 µm kapton with copper on one side? How thick is the copper, and does it face the drift gas?",
-      "50 µm kapton (CAD) + 9 µm copper facing the gas (assumed).",
+      "Answered (Stephan, 2026-12-15): 50 µm Kapton with 9 µm copper on one side.",
       "Material budget, and where exactly the drift field starts."),
     Q("q_ampgap", "ampgap", 2,
       "The amplification gap: 150 µm? Which photoresist (and how many laminations), and are the pillars Ø 0.6 mm on a 4.68 mm grid?",

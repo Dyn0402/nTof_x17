@@ -34,14 +34,16 @@
 % Cross-references to the technical report: its labels are read from its .aux with the prefix T-.
 % Build order: either document first, then the other, then the first again.
 \usepackage{xr}
-\externaldocument[T-]{../paper1_techreport/main}
+% Standalone (Overleaf, 2026-12-16): each path below tries the repo master first (../paper1_v2/..., the other document)
+% and falls back to the copy that papers/standalone.py puts in this folder. Run it before `overleaf.sh push`.
+\IfFileExists{../paper1_techreport/main.aux}{\externaldocument[T-]{../paper1_techreport/main}}{\externaldocument[T-]{xref_paper1_techreport}}
 \newcommand{\ofTR}{ of the technical report~\cite{MX17TR}}
 % Drift velocity: v_d everywhere (Dylan, feedback note 2026-11-06)
 \newcommand{\vd}{v_\mathrm{d}}
 % A figure that may not exist yet: includes figures/<name>.pdf when it is there, else draws a labeled box, so the
 % paper builds while a figure is still being made. #1 = options of \includegraphics, #2 = name, #3 = what it will show.
-\newcommand{\figorbox}[3][width=\linewidth]{\IfFileExists{../paper1_v2/figures/#2.pdf}{\includegraphics[#1]{#2}}{%
-  \fbox{\parbox[c][0.33\linewidth][c]{0.92\linewidth}{\centering\small\textbf{Figure in preparation: \texttt{\detokenize{#2}}}\\[4pt]#3}}}}
+\newcommand{\figorbox}[3][width=\linewidth]{\IfFileExists{../paper1_v2/figures/#2.pdf}{\includegraphics[#1]{#2}}{\IfFileExists{figures/#2.pdf}{\includegraphics[#1]{#2}}{%
+  \fbox{\parbox[c][0.33\linewidth][c]{0.92\linewidth}{\centering\small\textbf{Figure in preparation: \texttt{\detokenize{#2}}}\\[4pt]#3}}}}}
 % Float placement: allow figure-heavy pages, so figures sit next to their text
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.7}
@@ -55,7 +57,7 @@
 \ifdefined\cleanbuild\draftnotesfalse\fi
 
 % Figures are those of paper1_v2 (one copy, made by papers/make_figures.py paper1_v2).
-\graphicspath{{../paper1_v2/figures/}}
+\graphicspath{{../paper1_v2/figures/}{figures/}}
 
 \title{\boldmath Resistive Micromegas TPCs for an X17 search: design, production and performance}
 
@@ -131,7 +133,7 @@ body. Rewrite freely.}
 \input{sections/A2_bow}
 \input{sections/A3_beam_test}
 
-\input{../paper1_techreport/sections/acknowledgements}
+\IfFileExists{../paper1_techreport/sections/acknowledgements.tex}{\input{../paper1_techreport/sections/acknowledgements}}{\input{sections/acknowledgements}}
 
 \paragraph{Use of AI tools.}
 \askDylan{Placement follows IOP/JINST (an AI statement in the Acknowledgements; Elsevier/NIM~A, for Paper~II, wants
@@ -155,5 +157,5 @@ produced by a script from the recorded data. The code and its full history are a
 [repository / DOI]. The authors take full responsibility for the content of this paper.
 
 \bibliographystyle{JHEP}
-\bibliography{../paper1_v2/refs,local}
+\IfFileExists{../paper1_v2/refs.bib}{\bibliography{../paper1_v2/refs,local}}{\bibliography{refs,local}}
 \end{document}

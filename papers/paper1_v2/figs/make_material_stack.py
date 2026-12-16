@@ -15,8 +15,8 @@ Writes out/material_stack.{pdf,png,json} and out/material_stack_table.tex (the f
 Sources (docs/detector_spec/CONSTRUCTION_DOSSIER.md has each one):
   window, gas gap, cathode, drift gap: docs/detector_spec/spec.py and mcs_common (drift gap 28.2 mm measured on A)
   mesh: Asada MS-400/19 (400 mesh, 63.5 um pitch, 19 um wire, 45 um opening), calendered to 23 um (Dylan,
-        2026-12-14; catalogue: 42 um as woven, 23 +- 1 um with the middle calender). Steel grade AISI 316 from
-        Stephan (2026-11-24), not on the catalogue page. Calendering removes no steel, so the areal mass is that of
+        2026-12-14; catalogue: 42 um as woven, 23 +- 1 um with the middle calender). Stainless steel; the grade is not on the
+        catalogue page, and X0 is that of AISI 316 (Stephan, 2026-11-24; Dylan 2026-12-16: grade not known). Calendering removes no steel, so the areal mass is that of
         two 19 um wires per 63.5 um pitch: 2 * pi/4 * 19^2 / 63.5 = 8.93 um of solid steel.
   resistive strips: 486 um wide on a 780 um pitch (microscope photos of the June boards, 2026-12-15; Dylan agreed
         2026-12-16); 10 um thick (Stephan, 2026-12-15); paste as C/H/O 1.4 g/cm3.
@@ -90,7 +90,7 @@ LAYERS = [
     ('window', 'entrance window, Mylar', 'mylar', mc.T_WIN, 1, False, 'front'),
     ('gap5', 'gas gap', 'gas', mc.T_GAP5, 1, False, 'front'),
     ('kapton', 'drift cathode, Kapton', 'kapton', mc.T_KAP, 1, False, 'front'),
-    ('cu', 'drift cathode, copper', 'Cu', mc.T_CU, 1, True, 'front'),
+    ('cu', 'drift cathode, copper', 'Cu', mc.T_CU, 1, False, 'front'),   # 9 um, one side: Stephan, 2026-12-15
     ('drift', f'drift gas ({G:.1f} mm measured)', 'gas', G, 1, False, 'drift'),
     ('mesh', 'mesh, steel (calendered)', 'steel', 0.023, 2 * np.pi / 4 * 19.0 ** 2 / 63.5 / 23.0, False, 'back'),
     ('ampgap', 'amplification gap', 'gas', 0.150, 1, False, 'back'),
@@ -247,7 +247,7 @@ def main():
     (out.with_suffix('.json')).write_text(json.dumps(js, indent=1))
 
     mats = dict(air='air', mylar='Mylar', gas='Ar/iC$_4$H$_{10}$ 95/5', kapton='Kapton', Cu='copper', Al='aluminum',
-                steel='steel (AISI 316)', paste='resistive paste', fr4='glass-epoxy', rohacell='Rohacell')
+                steel='stainless steel', paste='resistive paste', fr4='glass-epoxy', rohacell='Rohacell')
 
     def tt(mm):
         return f'{mm:g}\\,mm' if mm >= 1 else f'{mm * 1000:.3g}\\,\\textmu m'

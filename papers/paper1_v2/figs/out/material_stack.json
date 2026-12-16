@@ -86,7 +86,7 @@
    "material": "Cu",
    "thickness_mm": 0.009,
    "fill": 1,
-   "assumed": true,
+   "assumed": false,
    "group": "front",
    "X0_cm": 1.435,
    "x_over_X0_pct": 0.06271,
