@@ -19,10 +19,11 @@ askDylan boxes, and sends Stephan the questions in `docs/detector_spec/stephan_b
 - Dossier and `docs/detector_spec/spec.py` updated (foils, silver, HV contact, sheet resistance). Spec page rebuilt locally, NOT republished.
 
 **Next steps:**
-1. Overleaf: Dylan creates two blank projects and sends their git URLs; then `papers/overleaf.sh link paper1_v5 <url>`
-   and `... link paper1_techreport <url>` (run `.venv/bin/python papers/standalone.py` after building both, before every push).
+1. Overleaf: linked 2026-12-16, "MX17 Paper I v5" and "MX17 Paper I Technical Report" (both compile there, 65 and 47
+   pages, not shared yet). Before each push: build both, `.venv/bin/python papers/standalone.py`, commit, then
+   `papers/overleaf.sh push paper1_v5` / `push paper1_techreport` (status + pull first, as for paper1).
 2. Stephan: sheet-resistance probe; screen (TomoMu then new June screen?); grit 800 or 4000; is the bright region the
-   Ni/Au bus; pillar mask Gerber (show him 3498A_bulk.gbr + FINDINGS section 4); field-cage rings (3D model expected
+   Ni/Au bus (Dylan checks the photos); field-cage rings (3D model expected
    12-16); chamber B's resistor chain; the 1.70 mm board slot and Rohacell grade; which chambers had the residue; Enzo.
 3. Dylan: what to thank Pierfrancesco for.
 4. After Stephan answers on the strips: Fig. 3 at 486/780 with a stainless mesh, and the rest of
