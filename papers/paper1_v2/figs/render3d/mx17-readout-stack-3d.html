@@ -1525,7 +1525,9 @@ code, .num { font-family: var(--mono); font-size: 12px; }
     // cloth is squashed in z by MESH_T / (4 r), so each wire is flattened to 11.5 um. Schematic: the real calendering
     // flattens the wires most where they cross. The cloth is centred on depth 0, its underside is the top of the gap.
     if (st.mesh) {
-      const mm = mat(0x8c9196, { metal: 0.6, rough: 0.35 }), r = MESH_WIRE / 2, p = MESH_PITCH;
+      // Stainless-steel color (meeting of 2026-12-15). The scene has no environment map, so a high metalness has nothing to
+      // reflect and renders almost black: until 2026-12-16 this was 0x8c9196 at metalness 0.6, as dark as the resistive strips.
+      const mm = mat(0xb2b8be, { metal: 0.1, rough: 0.35 }), r = MESH_WIRE / 2, p = MESH_PITCH;
       const cloth = new THREE.Group(); cloth.scale.y = st.zs * MESH_T / (4 * r); cloth.position.y = yv(0, 0); root.add(cloth);
       const wire = (key, pts) => {
         let g = wireCache.get(key);

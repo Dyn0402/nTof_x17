@@ -60,6 +60,7 @@ def render():
         dom = subprocess.run(CHROME + ['--dump-dom', url], check=True, capture_output=True, text=True, timeout=180).stdout
     m = re.search(r'<pre id="labjson">(\{.*?\})</pre>', dom)
     assert m, 'no label positions in the dumped page'
+    assert json.loads(m.group(1))['labels'], 'the page reported no layer labels: rerun'
     LABELS.write_text(m.group(1))
 
 

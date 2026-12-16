@@ -4,6 +4,10 @@
 (function () {
   document.documentElement.setAttribute('data-theme', 'light');
   const shot = /shot=1/.test(location.search);
+  // The viewer places the labels in its requestAnimationFrame loop. With --dump-dom headless Chrome often draws no frame, and
+  // the page then has no labels (about half the runs on 2026-12-16), so the label pass runs that loop from a timer
+  // (200 ms: each frame is slow in software rendering, and one frame after the preset click is enough).
+  if (!shot) window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 200);
   const q = new URLSearchParams(location.search), VW = +(q.get('w') || 760), VH = +(q.get('h') || 560);
   const css = document.createElement('style');
   css.textContent = `:root{--scene:#ffffff !important;--bg:#ffffff !important}
