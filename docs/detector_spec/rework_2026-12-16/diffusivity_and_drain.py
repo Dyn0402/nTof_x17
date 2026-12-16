@@ -17,5 +17,5 @@ for ch, d in {'A': 3.8e-4, 'B': 5.1e-4, 'C': 4.6e-4, 'D': 6.8e-4, 'E (H4 beam)':
     Ds = De / .902
     print(f"{ch:12s} D_eff {De:.2f} m2/s, rho_s {1 / Ds / CP / 1e6:.1f} MOhm/sq, drain {tau(Ds):.0f} ms; "
           f'simulated spreading too fast by x{.881 * SIM / De:.1f}')
-for r in (1.9, 2.9):
+for r in (2.9, 4.0):                                          # pass-1 fit (A to D), probe
     print(f"rho_s {r} MOhm/sq: D_sheet {1 / (r * 1e6 * CP):.2f} m2/s, drain {tau(1 / (r * 1e6 * CP)):.0f} ms")

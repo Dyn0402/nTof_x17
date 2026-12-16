@@ -34,7 +34,7 @@ rerun, what to investigate again and what to leave alone.
 **Gotchas:**
 - The strips as the cause of the asymmetry is not proven. The size only comes out if charge over a gap goes to the nearest strip, and the
   photos show the gaps within 25 µm of the pad centers at all three places we can check.
-- The measured drain times use the pass-1 fit (2.9 MΩ/□). The probe (1.9 MΩ/□) would give 21 ms.
+- The measured drain times use the pass-1 fit (2.9 MΩ/□). The probe (4.0 ± 0.7 MΩ/□, corrected on 12-16) would give 44 ms.
 - With the longer drain the gain deficit on A is 5.7 ± 0.3 %, above the predicted 3.5 %. The size is not explained.
 - T7 of the technical report says "chambers A, C and E" for the edge bias. The table does not support E. Text not changed yet.
 - The X-asymmetry closure in MX17_Geant `scratchpad/2026-10-21/FOLLOWUP.md` is not annotated yet (waits for decision 4).

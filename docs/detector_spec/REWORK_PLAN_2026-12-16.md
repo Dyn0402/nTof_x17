@@ -31,7 +31,7 @@ No analysis was rerun.
 | insulator under the strips | 70.5 µm effective | 53 µm (44 to 58) | production sheet. The range comes from the resin flow and the permittivity |
 | mesh | three different models | Asada MS-400/19, 23 µm, 0.0071 g/cm² | settled |
 | resistive strips | 550 on 800 µm (or 100 on 488) | 486 ± 5 on 780 ± 3 µm | microscope, two June boards. A, B and E show no 683 µm beat. Stephan has not yet confirmed the June screen |
-| sheet resistance | 1.1 to 2.0 MΩ/□ from the old charge-spread fit | 1.9 ± 0.2 (probe) and 2.9, scatter 0.7 (pass-1 fit, A to D) | the two differ by a factor 1.5. The old band is retired |
+| sheet resistance | 1.1 to 2.0 MΩ/□ from the old charge-spread fit | 4.0 ± 0.7 (probe) and 2.9, scatter 0.7 (pass-1 fit, A to D) | the two agree at about 1σ, with the probe higher by 1.4. The old band is retired |
 | field cage | unknown | three 5 mm rings; three resistors on A, C, D, two on E, none on B | CAD and measured currents. The missing link on E is not known |
 | pillars | 0.6 mm | 0.69 to 1.05 mm across, depending on the edge | microscope, June bulk |
 | foils | window Al 0.1 µm, back foil 25 µm | window 60 µm and back foil 60 µm, each with 0.2 µm Al on the side away from the chamber | Stephan, 15 December |
@@ -197,5 +197,5 @@ their amplitude deficit of a factor 1.7 to 1.9.
 ## 6. What this page does not establish
 
 - That the strip print causes the asymmetry. The evidence is strong, but the decisive test is step 2 and the photos are in tension with it.
-- Which sheet resistance is right. The probe and the fit differ by a factor 1.5, and the drain times above use the fit. With the probe value the drain would be 21 ms.
+- Which sheet resistance is right. The probe is higher than the fit by a factor 1.4, and the drain times above use the fit. With the probe value the drain would be 44 ms. Both are slower than the 17 ms of the simulations.
 - The size of the Geant4 changes in the n_TOF results. We know the direction, and for some of them an estimate (`MX17_Geant/reports/board_2026-12-14/REPORT.md`).
