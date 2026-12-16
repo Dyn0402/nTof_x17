@@ -13,7 +13,6 @@ from scipy.sparse.linalg import spsolve
 
 W, BAR, w, p = 40.0, 8.0, 0.486, 0.780     # mm
 COV = w / p
-REF_TRUE, REF_READ = 10.16, 13.0           # kOhm/sq, kOhm
 
 
 def squares_uniform(gap, sheet_x, sheet_y, h=0.5):
@@ -55,18 +54,5 @@ for gap in (18.0, 20.0):
           {k: round(v, 3) for k, v in s.items()})
 print("grid check, 100x100, gap 20, h 0.5 / 0.25:", squares_uniform(20., 100, 100), squares_uniform(20., 100, 100, .25))
 
-boards = {"PCB 4 before": (2.5, .5), "PCB 1 before": (4.5, .5), "PCB 4 sanded": (3.07, .65),
-          "PCB 6 sanded": (3.0, .5), "PCB 2 sanded": (4.0, None)}
-cal = REF_TRUE / REF_READ
-print(f"\ncoverage {COV:.3f}, reference factor {cal:.3f}\n"
-      "paste MOhm/sq  | A: notebook is per square (x2 done): x cov | A + reference | B: notebook is raw ohms: x2 x cov")
-rows = {}
-for b, (r, e) in boards.items():
-    rows[b] = dict(read=r, A=r * COV, A_ref=r * COV * cal, B=r * W / 20 * COV, B_18=r * W / 18 * COV)
-    print(f"{b:13s} {r:5.2f} | {rows[b]['A']:.2f} | {rows[b]['A_ref']:.2f} | {rows[b]['B']:.2f} (gap 18: {rows[b]['B_18']:.2f})")
-sanded = [k for k in boards if "sanded" in k]
-m = {k: float(np.mean([rows[b][k] for b in sanded])) for k in ("read", "A", "A_ref", "B", "B_18")}
-rows["mean of the three sanded boards"] = m
-print("mean sanded   ", {k: round(v, 2) for k, v in m.items()})
-out["paste_MOhm_sq"] = rows
+# The paste values per board are in rhos_compare.py (the notebook holds direct multimeter readings).
 Path(__file__).with_suffix(".json").write_text(json.dumps(out, indent=1))

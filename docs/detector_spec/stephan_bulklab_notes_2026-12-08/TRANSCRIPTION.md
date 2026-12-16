@@ -93,30 +93,34 @@ the English. `[?]` marks a reading I am unsure of. Dates are day/month. Currents
 ## What this gives us
 
 **Sheet resistance.** Four boards were measured before the bulk with a surface-resistance probe on nine points each,
-all read as MΩ/□ (to confirm). **Before sanding** (10 June): PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5. **After sanding**: PCB 4
+**direct multimeter readings in MΩ, not MΩ/□ (Stephan, 2026-12-16)**. **Before sanding** (10 June): PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5. **After sanding**: PCB 4
 3.1 (1.8 to 3.9 over nine points, 10 June), PCB 6 3 ± 0.5 and PCB 2 4 (15 June, "mesure et ponçage"; taken as after
 sanding, Dylan 2026-12-16). Sanding removes a little paste, so it raises the sheet resistance (PCB 4: 2.5 → 3.1). All
-boards were sanded before they were integrated into a chamber (Dylan, 2026-12-16). On a Suragus reference sheet of 10.16 kΩ/□ the probe read
-13 kΩ/□, about 28 % high, so the values corrected by that factor are 2.0 to 3.5 MΩ/□. Stephan quoted "about
+boards were sanded before they were integrated into a chamber (Dylan, 2026-12-16). On a Suragus reference sheet of 10.16 kΩ/□ the multimeter read
+13.x kΩ, where the probe geometry gives at most 5.2 kΩ. Stephan quoted "about
 3 MΩ/□, ± 40–50 %" at the meeting of 2026-12-15.
 
 **The probe (Stephan's three photos, 2026-12-16; `probe_geometry.py`).** Two parallel bars of conductive fabric on foam, 40 mm
 long, with a 20 mm opening (18 to 20 mm on the photos). The resistive strips are isolated, so the bars lie across them and
-about 51 strips conduct in parallel. The probe therefore reads the paste value divided by the coverage (486/780 = 0.623).
-The notebook numbers are MOhm/sq, that is the meter reading times 40/20 (Dylan, 2026-12-16).
+about 51 strips conduct in parallel. **The notebook numbers are the direct multimeter readings R, in ohms (Stephan, 2026-12-16).**
+Without contact resistance the paste value is R x 40/opening x 0.623 (the coverage, 486/780), that is 1.31 R at 19 mm.
 
-**Paste value (`rhos_compare.py`, `.json`, `.png`).** The unknowns are the opening (19 +- 1 mm) and the reading of the
-reference sheet (13.x for 10.16 kOhm/sq). If its excess is contact resistance, it does not matter at MOhm. If it is a scale error, the values drop by 0.73
-to 0.78. We give every case between the two the same weight. The notebook value is then multiplied by **0.564 +- 0.056** (limits 0.46 to 0.69).
+**Paste value (`rhos_compare.py`, `.json`, `.png`).** The reference sheet should read at most 5.2 kOhm and read 13.x, so the two
+contacts add 8 to 11 kOhm there (11 to 15 kOhm cm2). The same contact on the paste makes the opening about 1.5 mm longer. We do not
+know the contact on the paste, so we vary it from 0.1 to 100 times the reference value (our assumption). The reading is then multiplied by
+**1.17 +- 0.18**. The uncertainty of a board also contains the rms over its nine points.
 
-| board | notebook | paste, MOhm/sq | full range (points and unknowns) |
+| board | multimeter, MOhm | paste, MOhm/sq | full range (points and unknowns) |
 |---|---|---|---|
-| PCB 4, sanded | 3.07 | 1.7 +- 0.2 | 0.8-2.7 |
-| PCB 6, sanded | 3.0 | 1.7 +- 0.2 | 1.1-2.4 |
-| PCB 2, sanded | 4.0 | 2.3 +- 0.4 | 1.6-3.1 |
-| **mean, sanded** | 3.36 | **1.9 +- 0.2** | |
-| PCB 4, before | 2.5 | 1.4 +- 0.2 | 0.9-2.1 |
-| PCB 1, before | 4.5 | 2.5 +- 0.3 | 1.8-3.5 |
+| PCB 4, sanded | 3.07 | 3.4 +- 1.0 | 0.6-5.3 |
+| PCB 6, sanded | 3.0 | 3.4 +- 0.8 | 1.3-4.8 |
+| PCB 2, sanded (points not recorded, +- 0.5 assumed) | 4.0 | 4.6 +- 0.9 | 2.4-6.2 |
+| **mean, sanded** | 3.36 | **4.0 +- 0.7** | |
+| PCB 4, before | 2.5 | 2.8 +- 0.8 | 0.8-4.1 |
+| PCB 1, before | 4.5 | 5.2 +- 0.9 | 2.9-6.9 |
+
+If the excess on the reference sheet were a scale error (proportional to the resistance) instead of a contact resistance, the
+sanded boards would be at 1.4 to 1.9. We know no mechanism for that with a multimeter, so it is not in the range. Stephan's own uncertainty on the method is +-40-50 %.
 
 **Comparison with the data.** The right quantity is the RC diffusion constant that pass 1 fits on the Y view of each chamber (`rc_D_y`),
 converted with the response solver and the production insulator (D = 14.2 +- 0.7 x 1e-4 mm2/ns at 1 MOhm/sq).
@@ -131,7 +135,7 @@ converted with the response solver and the production insulator (D = 14.2 +- 0.7
 | E (det4), H4 beam | 2.2 | 6.5 +- 0.7 | 5.0-8.4 |
 | E (det4), bench fits | 3.0-5.5 | 3.5 +- 0.7 | 2.2-5.4 |
 
-The probe and the RC fit agree within a factor of 1.5, with the fit higher. This is 1.5 to 2 sigma with a common 20 % on the fit. Chamber E in
+The probe (4.0 +- 0.7) and the RC fit (2.9, with a common uncertainty of about 20 %) agree at about 1 sigma, with the probe higher by 1.4. Chamber E in
 the beam stands out, and its beam and bench fits disagree with each other (cloud_basics FINDINGS 27), so that is a question about
 our fit and not for Stephan. The Y-wing shape fit on chamber A (3.1-4.3) agrees with its RC fit (3.7).
 

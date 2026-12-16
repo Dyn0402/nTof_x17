@@ -1,10 +1,11 @@
 """Sheet resistance of the resistive paste: Stephan's probe (June 2026) against our RC fit, side by side.
 
-Probe. The notebook number N is in MOhm/sq (Dylan, 2026-12-16), i.e. (meter reading) x 40/20. Two limits for the excess
-of the reference sheet (13.x read for 10.16 kOhm/sq):
-  contact resistance (a fixed few kOhm, negligible at MOhm):  rho = N * coverage * 20/gap,  gap 19 +- 1 mm
-  a scale error of the probe (absorbs the gap too):           rho = N * coverage * 10.16/13.x
-The truth is taken anywhere between them with equal weight.
+Probe. The notebook numbers are direct multimeter readings in ohms (Stephan, 2026-12-16), so for strips lying across the bars
+  R = (rho / coverage) * (gap + 2 x) / W,   x = L_T coth(bar / L_T),   L_T^2 = rho_c / rho
+where x is the extra length that the contact resistance adds under each bar (transfer-length model). The reference sheet
+(10.16 kOhm/sq, read 13.x kOhm, at most 5.2 expected) fixes the specific contact resistance rho_c of the fabric on that sheet.
+On the paste it is not known: we take 0.1 to 100 times the reference value, flat in the logarithm. The uncertainty
+of a board also contains the rms over its points and the rounding of the notebook.
 RC fit. sigma_y^2 grows as 2 D t along the strips (rc_D_y of pass 1); rho = D(1 MOhm/sq) / D, with D(1 MOhm/sq) from the
 response solver for the production insulator. Writes rhos_compare.json and rhos_compare.png."""
 import json
@@ -13,24 +14,47 @@ import numpy as np
 rng = np.random.default_rng(1); n = 400_000
 u = lambda a, b: rng.uniform(a, b, n)
 COV = 0.486 / 0.780
+W, BAR = 40.0, 8.0                                                                        # mm
 cover = COV * (1 + .01 * rng.standard_normal(n)) * (1 + .02 * rng.standard_normal(n))     # strip geometry; +-1 strip of 51
-gap, ref, mix = u(18, 20), u(13.0, 13.9), u(0, 1)
-corr = cover * ((1 - mix) * 20 / gap + mix * 10.16 / ref)
-CLO, CHI = COV * 10.16 / 13.9, COV * 20 / 18
-print(f"notebook -> paste: x {corr.mean():.3f} +- {corr.std():.3f} ({corr.std()/corr.mean():.0%}), limits {CLO:.2f}-{CHI:.2f}")
+gap = u(18, 20)
+ext = lambda LT: LT / np.tanh(BAR / LT)
+# reference sheet cut to the probe or wider (squares 0.51 to 0.30, probe_geometry.py); wider = same extra kOhm, approx.
+extra = u(13.0, 13.9) - 10.16 * u(.30, .51)                                               # kOhm of contact, two bars
+grid = np.geomspace(.01, 200, 4000)                                                       # L_T, mm
+LT_ref = np.interp(extra * W / 10.16 / 2, ext(grid), grid)
+rhoc_ref = 10.16e-3 * LT_ref ** 2                                                         # MOhm mm2
+print("contact resistance of the reference check: %.1f-%.1f kOhm, rho_c %.0f-%.0f kOhm cm2" % (extra.min(), extra.max(),
+      *(np.percentile(rhoc_ref, [1, 99]) * 1e3 / 100)))
+
+
+def paste(R, c, g, rhoc):
+    """Solve R = rho/c (g + 2x)/W for rho by iteration."""
+    rho = R * c * W / g
+    for _ in range(60):
+        rho = .5 * rho + .5 * R * c * W / (g + 2 * ext(np.sqrt(rhoc / rho)))
+    return rho
+
+
+scale = 10 ** u(-1, 2)
 
 # notebook mean, spread over the points (1 sigma), number of points, lowest and highest point
 probe = {"PCB 4": (3.07, .65, 9, 1.8, 3.9), "PCB 6": (3.0, .5, 9, 2.5, 3.5), "PCB 2": (4.0, .5, 1, 3.5, 4.5),
          "PCB 4 (before sanding)": (2.5, .5, 9, 2.0, 3.0), "PCB 1 (before sanding)": (4.5, .5, 9, 4.0, 5.0)}
-out = {"factor": [corr.mean(), corr.std(), CLO, CHI], "probe": {}, "rc": {}}
+out = {"probe": {}, "rc": {}}
 tot = []
 for k, (m, s, pts, lo, hi) in probe.items():
-    N = m + np.hypot(s / np.sqrt(pts), .5 / np.sqrt(12)) * rng.standard_normal(n)         # + rounding of the notebook
-    r = N * corr
-    out["probe"][k] = dict(mean=r.mean(), sd=r.std(), lo=lo * CLO, hi=hi * CHI)
-    if "before" not in k: tot.append(r)
-tot = np.mean(tot, 0)
-out["probe_mean"] = [tot.mean(), tot.std()]
+    N = np.clip(m + np.hypot(s, .5 / np.sqrt(12)) * rng.standard_normal(n), .3, None)      # rms over the points + rounding
+    r = paste(N, cover, gap, rhoc_ref * scale)
+    sysm = paste(m, cover, gap, rhoc_ref * scale)
+    q = np.percentile(r, [16, 50, 84])
+    out["probe"][k] = dict(mean=q[1], sd=(q[2] - q[0]) / 2, lo=np.percentile(paste(lo, cover, gap, rhoc_ref * scale), 1),
+                           hi=np.percentile(paste(hi, cover, gap, rhoc_ref * scale), 99), sys=sysm.std(),
+                           scale_error=m * COV * 10.16 / 13.45)
+    print(f"{k:24s} factor {np.median(sysm)/m:.2f} +- {sysm.std()/m:.2f}; no contact R {m*COV*W/19:.2f}; scale error {m*COV*10.16/13.45:.2f}")
+    if "before" not in k: tot.append(sysm)
+tot = np.array(tot)
+out["probe_mean"] = [np.median(tot.mean(0)), np.hypot(tot.mean(0).std(), np.median(tot, 1).std(ddof=1) / np.sqrt(3))]
+out["probe_board_scatter"] = np.median(tot, 1).std(ddof=1)
 
 # rc_D_y in 1e-4 mm2/ns: the pass-1 value, and the lowest/highest of the fits on record (CHECKS_2026-10-23, FINDINGS 27-28,
 # PASS1_STATUS). Chamber E has the H4 beam value (2.2 +- 10 %); its bench fits give 3.0-5.5.

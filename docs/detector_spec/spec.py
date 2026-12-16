@@ -136,7 +136,7 @@ ELEMENTS = [
                  P("Thickness (print depth)", "10 µm", "open", "Dylan: \"something like 10 µm\"; was a 100 µm guess before 2026-08-07"),
                  P("Paste", "screen-printed ESL resistive paste; grade unknown", "open"),
                  P("Paste in Geant4", "C/H/O organic, 1.4 g/cm³ (no carbon loading)", "asm"),
-                 P("Sheet resistance", "unknown; 1.1–2.0 MΩ/□ inferred from the charge spread with the production insulator (1.0–2.2 over its bracket; 1.4–2.6 with the insulator assumed before)", "open", "MX17_Geant PRODUCTION_INSULATOR_2026-12-14.md"),
+                 P("Sheet resistance", "4.0 ± 0.7 MΩ/□ from the two-bar probe on three sanded boards; 2.9 with a chamber scatter of 0.7 from the RC fit on chambers A–D", "ok", "stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md"),
                  P("Grounding / HV feed", "copper bus strips at both y-ends of the active area, nothing in between", "ok", "Dylan, 2026-08-07")],
          notes="The strips are the first solid the avalanche sees and they set how charge spreads to the neighbouring "
                "readout strips, which is the effect that biases hit times (RECONSTRUCTION_BASIS.md). Their "
