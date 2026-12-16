@@ -71,9 +71,12 @@ Every board shows an X-only field of unequal $\pm1$ neighbors: smooth over the b
 board, both signs, absent in Y. Chamber~A head-on: $a_Q=(Q_{-1}-Q_{+1})/(Q_{-1}+Q_{+1})=+0.165\pm0.019$, the excess a copy of
 the center pulse $0.13\times$ its size, $\approx$110\,ns late (B $+0.08$, E $+0.08$, D $+0.19$, C $-0.02$).
 Excluded: electronics and connectors (it follows the board, not the front-end card), copper/bus coupling ($\times$10 too weak),
-track angle and walk (measured at the time-symmetric angle), the 800\,\textmu m strip/pad beat (no 31.2\,mm period),
-the bulk pillars. Leading hypothesis, unproven: resistive-strip registration against the pads; the strip mask was
-never obtained and the photographed film (761\,\textmu m) does not make the size. Effect: the production X position
+track angle and walk (measured at the time-symmetric angle), uneven plating of the copper, the bulk pillars.
+The most likely cause is the position of the resistive strips relative to the pads. The resistive strips of these boards
+were printed with a pitch of 780$\pm$3\,\textmu m, which is the pitch of the pads. The offset between the strips and the
+pads therefore changes slowly over the board. We fit this offset to the asymmetry alone, and it then predicts how the
+total charge of the two neighbors varies over chambers A and B. A board printed with a pitch of 683\,\textmu m shows no
+such smooth variation. We have not reproduced the size of the effect with the full simulation. Effect: the production X position
 carries $K=-0.77\pm0.13$ times the raw centroid-bias map, $\le44$\,\textmu m (A) and $\le116$\,\textmu m (B) per
 50\,mm cell after the board mean; resolution unchanged within 5\,\textmu m after correction and re-alignment. The
 forward model of~\cite{paperII} is symmetric in X; the cost of that is quoted there.
@@ -82,4 +85,4 @@ board (264\,\textmu m between the copper layers). We recomputed the capacitances
 (\texttt{docs/detector\_spec/stackup\_3498A/capacitance/REPORT.md}). They grow by about 10\,\%, not by a factor 2.5,
 and the direct coupling between neighbouring strips goes from 1--2\,\% to 2--2.5\,\% of the main peak. The statement
 therefore still holds, although the factor is now about 5 to 6 against the measured 0.13 copy, not 10 (our reading).
-The direct coupling is also a pulse that leads the main peak, while the measured copy is 110\,ns late. The ``800\,\textmu m beat'' assumes the resistive-strip pitch that Stephan has not confirmed.}
+The direct coupling is also a pulse that leads the main peak, while the measured copy is 110\,ns late. The strip/pad beat of an 800\,\textmu m print is no longer listed: the strips are on the 780\,\textmu m pad pitch (2026-12-16), so there is no beat, and the registration of the strips is now the leading cause (\texttt{rerun/paper1\_gap/xasym\_registration/README.md}).}
