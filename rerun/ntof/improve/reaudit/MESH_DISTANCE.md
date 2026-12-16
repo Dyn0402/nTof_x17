@@ -32,6 +32,9 @@ analysis therefore places every chamber about 5 mm too close to the axis.
   and 0.978 / 0.979 (C). With 479.2 mm, κ becomes 0.989 / 0.993 and 0.999 / 0.999. So κ comes within 1 % of 1 in both
   views of both chambers. This agrees with 239.6 mm. However, other biases of the column duration could also give a
   few per cent, so it is not a proof.
+  **Added 2026-12-16: this test does not decide.** It assumes a drift gap of 30 mm. The gaps measured on the bench are
+  28.4 mm (A) and 28.7 mm (C). With those values κ is about 1.02 at 234.6 mm and about 1.04 at 239.6 mm. The gap differs
+  from mounting to mounting, and we have no independent gap for the n_TOF mounting. The case rests on the survey and the CAD.
 - **What remains unknown.** We do not know whether the window was bulged when it was measured. The modelled sag is
   8 mm at 3 mbar. If the survey caught a bulged window, the mesh is farther out still.
 

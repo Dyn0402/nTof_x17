@@ -1277,25 +1277,38 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 A, C and D done — updated 2026-12-14 (dylan-MS-7C84)
+## n_TOF tracking: pass 2 done and audited, stage 3 next — updated 2026-12-16 (dylan-MS-7C84)
 
-**Resume:** `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`: pass 2 complete and independent of the 12-14 board change; three
-decisions for Dylan (chamber distance, disk, new Geant4 library), then its nine steps. It supersedes the list below.
+**Resume:** get Dylan's three decisions (chamber distance, disk, Geant4 library), then step 1 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`.
 
-**Next steps (CAMPAIGN.md section 8, "After the reconstruction"; listed for Dylan 2026-12-14, he starts them later today):**
-1. **Dylan decides the chamber distance** (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`): keep 234.6 mm or move to
-   239.6 (A, C) / 239.1 (B, D). Only a stage-3 constant; decide before step 2 or stage 3 must be rebuilt.
-2. Stage 3 on `Analysis_pass2/stage2` with the `context_r2` context (`ntof_stage3.py --stage1-dir/--trigtime-dir`);
-   B stays on pass 1.
-3. v(t) view and r3 spline map refitted on the new cosmic lines (`rerun/ntof/improve/run_r3_chain.sh`), with the three
-   bench checks below (one map per mounting, esp. A around the 27 July access; railed tracks; edge zone).
-4. Quality flags: `quality_join.py apply --low-charge r28 --b-box-cut`.
-5. Switch to pass 2 on EOS and in the ledger (roadmap 2.11), then `rerun/ntof/PASS1_DOWNSTREAM.sh` (~6 h).
-6. Independent of 2-5, can start now: Geant4 re-digitisation (CAMPAIGN.md section 10: retire `nose`, simulation
-   bundle, muon closure gate, re-digitise `ear2_L19p5` on the desktop, then pair response, pose fits, audit G4 rows,
-   same-chamber data/G4 ratio).
-7. Write the pass-2 results into CAMPAIGN.md section 8 and close the lxops run `ntof/ntof/pass2_2026-12-01`.
-   Roadmap 4.8 is not in the pass-2 code: state it as a limitation (it feeds no stage-3 position or angle).
+**Goal:** build the pass-2 track tables (A, C, D; B stays on pass 1), move the analyses onto them, redo the Geant4 comparison.
+
+**Done (audit of 2026-12-16):**
+- Pass 2 is complete on EOS `Analysis_pass2/stage2`: 3,937 rows x A, C, D, right code and recipe, calibration identical to pass 1.
+- Nothing in the reconstruction reads the board, insulator or mesh numbers changed on 12-14. Nothing to reconstruct again.
+- A and C have 27 % / 21 % fewer events on production rows: the ringing correction, early times only (checked on one sub-run).
+- The digitised Geant4 sample does depend on the board (it keeps wall-reaching tracks only). Ledger and CAMPAIGN section 10 corrected.
+
+**Where it stopped:** only the audit was done. No stage-3 code changed, stage 3 of pass 2 not built, every analysis still reads pass 1.
+Nothing is running.
+
+**Decisions open (asked 12-16, not answered; do not assume):**
+1. Chamber distance 239.6 (A, C) / 239.1 mm (B, D) instead of 234.6. Suggested yes. Blocks stage 3.
+2. Delete `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap`, `stage3_r2_final` in `$WORK_DATA/ntof_pass1` (132 GB). The chain
+   needs ~190 GB and ucla has 105 GB free. Nothing has been deleted.
+3. New EAR2 Geant4 library with the 0.50 mm board and the real mesh (under ~1,000 core-h). Suggested yes.
+
+**Next steps:** the nine steps with their gates are in the plan. Steps 2 (stage-3 inputs) and 6 (simulation bundle, recipe in the
+digitiser, muon closure) need no decision.
+
+**Gotchas:**
+- `ntof_stage3.py` and `reco_tree.py` on their defaults take 2,556 of 3,937 D tables from pass 1. Point `--stage2`, `--side` and
+  `--rerun-dbeam` all at the pass-2 `stage2`, with links to the pass-1 B directories in it. Tried on run_145 stat090_0000: builds, y guard passes.
+- The stage-3 sidecar says "pass 1, ed0b1162" whatever it reads: fix before the build.
+- Use `--stage1-dir` / `--trigtime-dir` = `$WORK_DATA/ntof_pass1/context_r2/{stage1,trigtime}`.
+- The kappa test does not decide the chamber distance (it assumes a 30 mm gap; note in `improve/reaudit/MESH_DISTANCE.md`).
+
+**(Below: the history of the pass, for reference.)**
 
 **Update 2026-12-14:** `feed_d.sh` submitted its last batch (Dsort_253) at 05:00 and wrote `feed_d.done`. All 3,937 D jobs
 (763 in cluster 4824386 + 3,174 in the Dsort clusters) ended with exit 0: 3,937 `001` and 3,937 `005` events, no
