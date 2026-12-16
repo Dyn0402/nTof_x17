@@ -342,17 +342,19 @@ D.slide('close', sd.kicker('Limits and questions') + sd.title('What the Photos C
                         sd.p('• which board → which chamber', 26, sd.DINK),
                         sd.p('• pillar spacing, mesh wire and opening', 26, sd.DINK), gap=14, w=760),
                  sd.col(sd.p('For Stephan', 30, sd.DINK, 600),
-                        sd.p('• Strips 488 µm on 780 µm? A–E all this print?', 26, sd.DINK),
+                        sd.p('• New screen made for 8–10 June?', 26, sd.DINK),
                         sd.p('• Jan–May 680 µm screen = TomoMu?', 26, sd.DINK),
                         sd.p("• 'top 940', 'bot 670': which edge?", 26, sd.DINK),
                         sd.p('• Boards on 4 Sep 2025: prototypes or the eight?', 26, sd.DINK), gap=14, w=760), gap=80),
         notes=f"""<p>The Z position of the focus is not reproducible between objectives (offsets of 0 to 51 µm on the same
 spot), and no June photo pairs the top of a strip with the polyimide at the same objective. Therefore we have no
 measurement of the strip thickness. The photos show the June print on two boards only. The five chambers were bulked
-from 12 to 24 June, so they very probably carry it, but this needs Stephan's confirmation.</p>
+from 12 to 24 June, so they very probably carry it. Chambers A, B and E also show no trace of the 683 µm print.
+For these reasons Dylan adopted the June print, 486 µm on 780 µm, for all five chambers on 2026-12-16.</p>
 <p>What changes in our documents: <code>spec.py</code>, the detector-spec page and the construction dossier now carry
-the measured strips and pillars. Paper I v2 still says 100 µm on 488 µm and draws 550 on 800 in Fig. 3. It also says the
-boards were delivered in November 2025. These are proposed to Dylan and Stephan, not edited.</p>""",
+the measured strips and pillars. Since 2026-12-16 the papers (v5 and the technical report), the Geant4 geometry and the
+response constants (MX17_Geant <code>3cb5bb8</code>) carry 486 µm on 780 µm as well. The delivery date of the boards is
+still proposed to Dylan and Stephan, not edited.</p>""",
         dark=True, short='Limits')
 
 out = D.write(OUT / 'mx17-microscope-photos.html', note_meta=dict(

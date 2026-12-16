@@ -1,6 +1,33 @@
 # Resistive strips: what to rewrite once Stephan confirms the dimensions
 
-Written 2026-12-15, to be applied once Stephan answers. Part of it was done on 2026-12-16 (next section).
+Written 2026-12-15, to be applied once Stephan answers. **Dylan locked the numbers on 2026-12-16, without waiting for
+Stephan, and the rewrite is applied (next section).** The rest of this page is kept as the record of the plan.
+
+## Locked and applied 2026-12-16
+
+The resistive strips of chambers A–E are **486 µm wide, with 294 µm gaps, on the 780 µm pad pitch, and the gaps lie over
+the pad centres**. The coverage is 486/780 = 0.623, about 528 strips over the 412 mm print. There is no 31.2 mm strip/pad
+beat. Only the provenance of the June screen stays open, for the record (Stephan question 9).
+
+Changed:
+
+- **Detector description:** `spec.py`, the spec page, `CONSTRUCTION_DOSSIER.md`, `REWORK_PLAN_2026-12-16.md`,
+  `microscope_2026-12-15/FINDINGS.md`, `CHANGES_2026-12-14.md`, `docs/PARAMETERS.md`, `RECONSTRUCTION_BASIS.md`, the
+  project `CLAUDE.md` and `HANDOFF.md`.
+- **Papers:** v5 `02_chambers.tex` and the technical report (`T2`, `T6`), pushed to Overleaf. v2 (`03_design`, `A6`),
+  v3 and v4 (`02_chambers`) in the repo only, because those projects are frozen or not linked. The MPGD26 proceedings
+  in the repo only. Paper I v1 (`papers/paper1/`) is frozen and still says 550 on 800 µm.
+- **Simulation (MX17_Geant `3cb5bb8`):** the Geant4 geometry (527 strips, gaps over the pad centres), the response
+  constants (`N_ESL_PER_SUPER` 40 in the same 31.2 mm box), the solver checks, the geometry dump, the model figures and
+  the docs. No sample and no kernel has been produced with them.
+- **Analysis:** `ntof_processing/mm_flash` (board accounting), `rerun/model_audit/followups/fc_sigma0_trade`
+  (σ box 0.16 → 0.14 mm), `sps_beam_test_26/analysis/cloud_basics` (decks, snap test reopened),
+  `papers/paper2/hits_daq/coupling` (imaging route reopened), `mpgd26` scene constants (talk images not rebuilt).
+- **Site notes:** the 3D readout stack, the two detector-model decks, the microscope photos, the beam attachment, the
+  response chain and response-sim state, the γ-flash note, the Paper I figures caption, and a "reopened" banner on the
+  det3 X-asymmetry note.
+
+What has to be redone because of the change: the report of the session of 2026-12-16 and the `HANDOFF.md` list.
 
 ## Status 2026-12-16: his answer covers the winter boards, not the June ones
 

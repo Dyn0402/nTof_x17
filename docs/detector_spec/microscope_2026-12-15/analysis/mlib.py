@@ -13,8 +13,10 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage, optimize
 
+# The photos and the tables live on the work disk ($WORK_DATA/x17_construction since 2026-12-16), not in the repo.
 ROOT = Path(os.environ.get("X17_CONSTRUCTION",
-                           "/media/dylan/data/x17/mx17_construction/microscope_2026-12-15"))
+                           os.path.join(os.environ.get("WORK_DATA", "/media/ucla/work"),
+                                        "x17_construction", "microscope_2026-12-15")))
 SRC = ROOT / "image mx17 mitu 1226"
 OUT = ROOT / "analysis"
 
