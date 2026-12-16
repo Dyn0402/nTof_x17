@@ -21,7 +21,8 @@
 1. Overleaf: linked 2026-12-16, "MX17 Paper I v5" and "MX17 Paper I Technical Report" (both compile there, 65 and 47
    pages, not shared yet). Before each push: build both, `.venv/bin/python papers/standalone.py`, commit, then
    `papers/overleaf.sh push paper1_v5` / `push paper1_techreport` (status + pull first, as for paper1).
-2. Stephan: sheet-resistance probe; screen (answered in part 12-16: M-Cube = 683 µm = Jan–May; ask only if a new 486/780 screen was used on 8–10 June,
+2. Stephan: sheet-resistance probe (geometry received 12-16, paste = reading × 0.623 = 1.9-2.5 MOhm/sq; ask if the notebook
+   numbers are raw ohms or already x 2, then update report Sec. 2.5 and the 2-4 MOhm/sq in v5 Sec. 2); screen (answered in part 12-16: M-Cube = 683 µm = Jan–May; ask only if a new 486/780 screen was used on 8–10 June,
    `docs/detector_spec/microscope_2026-12-15/FINDINGS.md` §10); CAD figures are in both documents (12-16), high-resolution exploded view asked for; grit 800 or 4000; is the bright region the
    field-cage rings (3D model expected
    12-16); chamber B's resistor chain; the 1.70 mm board slot and Rohacell grade; which chambers had the residue; Enzo.

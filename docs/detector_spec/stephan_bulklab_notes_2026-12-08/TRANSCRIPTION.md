@@ -110,6 +110,33 @@ it measures ρ_s / 0.62 (the coverage), and the film value is 1.2–2.2 MΩ/□,
 which we do not know. The older shape fits of the Y wings (MX17_Geant FRESH_LOOK §20.2) wanted 3.1–4.3 MΩ/□ in
 production-insulator terms, close to the raw probe values.
 
+**The probe, and the paste values (2026-12-16, after Stephan's three photos; `probe_geometry.py` and `.json` here).** The
+probe is two parallel bars of conductive fabric on foam, read by an ohmmeter through two wires. Stephan gives a 20 mm
+opening and 40 mm long bars. Scaled on the ruler in the photos, the opening is about 18 mm and the bars are about 40 mm long
+and 8 mm wide. This replaces the sentence above that says we do not know the probe.
+
+- **The coverage correction applies.** The strips are isolated from each other, so the current flows only along them and
+  the bars must lie across them. About 51 strips then conduct in parallel, and the probe reads the paste value divided by
+  the coverage (486/780 = 0.623). The paste value is therefore the uniform-sheet value times 0.623.
+- **Open: is the notebook number already per square?** On a uniform sheet the probe covers 20/40 = 0.5 square, so the
+  ohmmeter shows half the sheet resistance. The notebook writes "Mohm", without a square.
+
+| board, after sanding | notebook | A: already per square, x 0.623 | A with the reference sheet, x 0.78 | B: raw ohms, x 2 x 0.623 |
+|---|---|---|---|---|
+| PCB 4 | 3.07 | 1.91 | 1.49 | 3.83 |
+| PCB 6 | 3.0 | 1.87 | 1.46 | 3.74 |
+| PCB 2 | 4.0 | 2.49 | 1.95 | 4.98 |
+| mean | 3.36 | **2.09** | 1.63 | 4.18 |
+
+- With an 18 mm opening instead of 20 mm, case B is 11 % higher. Case A is 11 % higher too if Stephan multiplied by 2.
+- **Case A is more likely, but this is an inference.** The reference sheet of 10.16 kOhm/sq can give at most 5.2 kOhm on the meter
+  (3.0 to 3.8 if the sheet is wider than the probe), and the notebook says 13. Case B therefore needs 8 to 10 kOhm of contact resistance, more
+  than the sheet itself. Case A needs 1.3 to 3.6 kOhm. Stephan also quoted "about 3 MOhm/sq".
+- **The reference-sheet factor is doubtful.** If the excess is a contact resistance of a few kOhm, it is negligible
+  at MOhm and should not be applied. We keep it as the low side only.
+- Against the charge spread (1.13-2.01, bracket 1.0-2.2): case A agrees, case B is about 2.7 times higher. Case B would instead agree with
+  the Y-wing shape fits (3.1-4.3 in production-insulator terms). The answer therefore decides between our two estimates.
+
 **Board to chamber.** Dylan (2026-12-16): there is no way of knowing which PCB number became which chamber, so we
 drop this. What the pages do say: D2 (bulked Friday 12 June, larger pillars) is chamber B (det2), and D3 (16 June) is chamber A
 (det3), as in the dossier. Bulk D on PCB 3 (24 June) is chamber C (det6). The batch of 17 June (A, B, C) holds chambers
