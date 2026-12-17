@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(REPO / 'papers')]
 import paper_style as ps                                           # noqa: E402
 
-H_B, H_S, GAP = 2.55, 1.85, 0.12
+H_B, H_S, GAP = 2.55, 1.46, 0.12   # 2026-12-17: beam panel 1.85 -> 1.46 (z axis on the beam line)
 W, H = 6.1, H_B + H_S + GAP
 BENCH_W = 5.95                     # bench axes width, in (2026-11-20: the whole figure width)
 fig = plt.figure(figsize=(W, H))
@@ -45,6 +45,15 @@ DOFF = 22                                                            # line to s
 dim(SC_W, Y(SCINT_Z['bottom']) - SC_T / 2 - DOFF, '60 cm', -1)
 dim(M3_W, Y(M3_Z[2]) - M3_T / 2 - DOFF, '50 cm', -1)
 dim(MX_W, Y(SLOT_Z['top']) + MX_T / 2 + DOFF, '40 cm', +1, xl=-110)   # off the muon's path
+'''
+
+
+ZBEAM = '''# z marks on the beam line (2026-12-17, replaces the z axis below the drawing)
+for z, lab, dz, dx, ha, va in ((0, '$z=0$', 14, -9, 'left', 'top'), (E_Z, '1155', -16, -9, 'right', 'top'),
+                              (URW_Z['back'], '1370', -14, 9, 'right', 'bottom')):
+    ax.text(z + dz, dx, lab, fontsize=FS * 0.95, color=ps.INK, ha=ha, va=va)
+ax.text(ZR - 40, -9, '$z$ [mm]', fontsize=FS * 0.95, color=ps.INK, ha='right', va='top')
+ax.text(ZL, XB + 4, 'plan view, to scale', fontsize=FS * 0.95, color=ps.MUTED, ha='left', va='bottom')
 '''
 
 
@@ -69,6 +78,11 @@ def load(name, yoff, hh):
     s = re.sub(r"^fig\.canvas\.draw\(\).*$", "", s, flags=re.M)
     s = re.sub(r"^ps\.save\(.*$", "", s, flags=re.M)
     s = s.replace("W, H = 6.1, 1.85", "")
+    # 2026-12-17 (Dylan, v5 feedback on Fig. 6b): the 0 / 1155 / 1370 mm marks sit on the beam line itself, so the
+    # separate z axis below the drawing goes and the beam panel is 0.39 in shorter. Still to scale (equal aspect).
+    s = s.replace("AX_W, AX_H = 6.0, 1.75", "AX_W, AX_H = 6.0, 1.36")
+    s = s.replace("ZL, ZR, XB, XT_ = -400, 1580, -370, 215", "ZL, ZR, XB, XT_ = -400, 1580, -235, 215")
+    s = re.sub(r"# z axis\n.*?(?=\ngeom = pd\.DataFrame)", ZBEAM, s, flags=re.S)
     g = dict(__file__=str(SRC / name), __name__='drawing', fig=fig, W_ALL=W, H_ALL=H, REPO_ROOT=REPO, BENCH_W=BENCH_W)
     exec(compile(s, name, 'exec'), g)
     return g
