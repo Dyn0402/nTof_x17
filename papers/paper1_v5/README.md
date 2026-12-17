@@ -20,6 +20,10 @@ layout changed have a new id, so the frozen v2 keeps its own (`bow`, `pairing`, 
 - Fig. 19 (`bow_map`): the map and profiles of chamber A; the dish depths and the w0 closure are Appendix B
   (`bow_depths`, `fig:bowdepths`).
 - Fig. 12 (`gas_drying`): colours checked, unchanged (C orange triangle, D pink diamond, as in every other figure).
+- Fig. 20 (`gas_scatter_g4`): Geant4 (option4) in 30 mm of the bench gas instead of the Highland toy at 28.2 mm; true-scale
+  paths; panel (c) dropped. Section 10.2 rewritten. Open: bench gas or n_TOF gas (`\askDylan`).
+
+Result: the body ends on page 35 of the clean build (37 before); the total stays 53 pages because the appendices grew.
 
 ## Changes of 2026-12-16 (after the meeting with Stephan on 2026-12-15)
 
