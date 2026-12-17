@@ -114,12 +114,22 @@ def main() -> int:
     if carry is not None:
         rows += reduce_chunk(carry, a.arms)
     R = pd.DataFrame(rows)
-    ev = pd.DataFrame({k: (v.astype(str) if v.dtype == object else v)
-                       for k, v in f['EventTree'].arrays(library='np').items() if v.ndim == 1})
-    keep = [c for c in ev.columns if c in ('eventID', 'event_type', 'neutron_E_eV', 'capture_vol', 'inv_mass',
-                                            'vtx_x', 'vtx_y', 'vtx_z', 'em_ke', 'em_px', 'em_py', 'em_pz')]
+    # EventTree truth for the kept events only. Read only the kept columns, in chunks, and keep the rows of the
+    # events in R: reading the whole 1e7-entry tree at once (every column, objects as str) peaked at ~16 GB
+    # (2026-12-17, n_TOF library test 4883155); this gives the same table.
+    et = f['EventTree']
+    keep = [c for c in et.keys() if c in ('eventID', 'event_type', 'neutron_E_eV', 'capture_vol', 'inv_mass',
+                                           'vtx_x', 'vtx_y', 'vtx_z', 'em_ke', 'em_px', 'em_py', 'em_pz')]
     if len(R):
-        R = R.merge(ev[keep], on='eventID', how='left')
+        want = np.unique(R.eventID.to_numpy())
+        parts = []
+        for arr in et.iterate(keep, step_size=a.step, library='np'):
+            sel = np.isin(arr['eventID'], want)
+            if sel.any():
+                parts.append(pd.DataFrame({k: (v[sel].astype(str) if v.dtype == object else v[sel])
+                                           for k, v in arr.items() if v.ndim == 1}))
+        ev = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=keep)
+        R = R.merge(ev[[c for c in keep if c in ev.columns]], on='eventID', how='left')
     R.to_parquet(a.out, index=False)
     print(f'{a.inp}: {len(R)} (event, arm) gap tracks, {int(R.get("u_wall", pd.Series()).notna().sum())} reach the wall')
     return 0
