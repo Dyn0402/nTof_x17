@@ -1,6 +1,6 @@
 {
  "front_chamber_pct": 0.1056,
- "whole_chamber_pct": 0.9118,
+ "whole_chamber_pct": 0.8564,
  "air_200mm_pct": 0.0658,
  "front_slices_pct": {
   "window": 0.0213,
@@ -12,8 +12,8 @@
   "front": 0.1056,
   "drift": 0.0236,
   "mesh": 0.0516,
-  "boardcu": 0.4333,
-  "boardfr4": 0.2092,
+  "boardcu": 0.3904,
+  "boardfr4": 0.1967,
   "roh": 0.065,
   "back": 0.0213,
   "other": 0.0023
@@ -29,9 +29,9 @@
   "16MeV": 1.483
  },
  "theta0_whole_deg": {
-  "4MeV": 13.734,
-  "8MeV": 7.209,
-  "16MeV": 3.706
+  "4MeV": 13.272,
+  "8MeV": 6.966,
+  "16MeV": 3.581
  },
  "notes": "Highland per projection on the summed x/X0; patterned layers averaged over their pattern; cathode copper 9 um on one side (Stephan, 2026-12-15)."
 }

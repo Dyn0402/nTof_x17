@@ -4,6 +4,29 @@
 manufacturer value, **[measured]** is from our existing data, **[literature]** is a published number, **[inference]** is
 our reading.
 
+## Update 2026-12-17: the resistive strips as built (486 µm on 780 µm, gaps over the pad centres)
+
+The runs above used 550 µm resistive strips, and the "production" rows put them **centred on the pad columns**
+("aligned"). Since 2026-12-16 the strips are 486 µm wide on the 780 µm pad pitch with the gaps over the pad centres
+(ledger §2). Every strip therefore lies over the border of two pad columns: the "straddle" case, which is now the
+real board everywhere (there is no beat). `cap_stack.py --esl-w` (default 486) reran the four resistive-strip cases
+(`runs/runC_esl486_*.json`); `pulse_coupling.py` on them is `pulse_coupling_esl486.md`. Per readout strip, resistive
+strips floating **[computed]**:
+
+| case | total, L5 / L6 (pF) | to one same-view neighbour, L5 / L6 (pF) | direct neighbour pulse, all R_in, C_in, t_p | at 300 Ω, 1000 pF, 230 ns |
+|---|---|---|---|---|
+| **as built: 486 µm, over the column border** | **138.5 / 142.3** | **17.2 / 16.1** | **1.1–6.9 %** | **2.9–3.2 %** |
+| 486 µm centred on the columns (not the real board) | 131.4 / 142.0 | 11.4 / 10.3 | 0.7–4.7 % | 1.9–2.1 % |
+| 550 µm centred (the "production" rows below, 12-14) | 134.5 / 146.8 | 11.5 / 10.4 | 0.7–4.7 % | 1.9–2.1 % |
+| 550 µm over the border (12-14) | 141.2 / 145.5 | 17.7 / 16.5 | 1.1–7.0 % | 3.0–3.2 % |
+
+The narrower strip changes little (−2 to −3 %). The registration matters: with the strips over the column borders, a
+floating strip couples the two columns under it, so a strip's capacitance to its neighbour is 16–17 pF, not 10–11.5,
+and the direct pulse on a neighbour is about 3 % of the main peak, not 2–2.5 %. It is still a leading, derivative-like
+pulse (lead 38–120 ns), about 4 times smaller than the measured 110 ns-late copy of 0.13. The grounded-ESL coupling of
+a resistive strip to the comb under it drops from 66 to 58 pF. The technical report (T2b, T6) quotes the as-built row
+since 2026-12-17. The sections below are the 12-14 analysis.
+
 ## The answer
 
 The production stack-up changes the capacitances inside the readout board much less than the layer spacing suggests.

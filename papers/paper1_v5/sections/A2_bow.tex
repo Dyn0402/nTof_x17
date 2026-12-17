@@ -137,20 +137,23 @@ The readout board is 0.50\,mm thick in the active area and spans the 0.40\,m ape
 5\,mm of Rohacell behind it. A board this thin deflects by several times its thickness under a few mbar, and it then
 carries the load mostly by stretching. We therefore use a large-deflection plate model of the board and the Rohacell.
 The Rohacell is glued directly to the back of the board, so the two bend together. For our nominal description of
-the mounting, the model gives a dip at 150\,mm of 0.7\,mm at a gas overpressure of 3\,mbar and of 1.0\,mm at 5\,mbar.
+the mounting, the model gives a depth of 0.5\,mm at a gas overpressure of 3\,mbar and of 0.75\,mm at 5\,mbar.
 The result depends on how firmly the edge of the board is held in its plane and on whether the back foil is bonded to
-the Rohacell. Over the mountings that we consider, the dip at 3\,mbar is between 0.5 and 0.9\,mm. This is between a
-quarter and three quarters of the measured depth. The model reaches a dip of 1.2\,mm at an overpressure of 5 to
-13\,mbar, depending on the mounting, and at 6.6\,mbar for the nominal one. The weight of the board gives 0.03\,mm on the
-bench. The tension of the mesh, about 12\,N/cm, gives 0.05\,mm without overpressure. The overpressure of the chambers
+the Rohacell. Over the mountings that we consider, the depth at 3\,mbar is between 0.3 and 0.9\,mm. This is between about
+one seventh and three quarters of the measured depth. The model reaches a depth of 1.2\,mm at an overpressure of 5 to
+17\,mbar, depending on the mounting, and at 9\,mbar for the nominal one. The weight of the board gives 0.02\,mm on the
+bench. The tension of the mesh, about 12\,N/cm, gives 0.04\,mm without overpressure. The overpressure of the chambers
 was not recorded. The gas overpressure can therefore explain part of the measured depth, and all of it only if the
 overpressure was well above 3\,mbar. It is the largest of the loads we can compute. A shape built into the board when
 it was laminated would add to it, and we cannot compute that shape.
 \askDylan{Updated 2026-12-17 for your decision that the Rohacell is glued directly under the board and that nothing
-else fills the CAD's slot (\texttt{MX17\_Geant/mechanics/pcb\_bow/REPORT.md}, rows already computed; no new run). The
-nominal is now the bonded Rohacell with its back foil (0.68\,mm at 3\,mbar); the range runs from an immovable edge
-(0.48\,mm) to a back foil that is not bonded (0.93\,mm); the edge free to slide gives 0.83\,mm. The model's back foil
-is 25\,\textmu m, not 60\,\textmu m, which makes the bonded rows slightly too soft. The earlier text (loose Rohacell)
+else fills the CAD's slot (\texttt{MX17\_Geant/mechanics/pcb\_bow/REPORT.md}). Rerun on 2026-12-17 with the 60\,\textmu m back
+foil (it was 25\,\textmu m): the nominal, the bonded Rohacell with its back foil, gives 0.47\,mm at 3\,mbar (0.68 with
+25\,\textmu m) and 0.75\,mm at 5\,mbar (1.00); 1.2\,mm needs 9.0\,mbar (6.6). The range runs from an immovable edge
+(0.32\,mm; 0.48) to a back foil that is not bonded (0.94\,mm; 0.93); the edge free to slide gives 0.62\,mm (0.83).
+Weight 0.02\,mm (0.03), mesh tension 0.04\,mm (0.05). The thicker foil stiffens the bonded sandwich, so the gas
+overpressure explains less of the measured depth than before. ``Dip at 150\,mm'' was renamed ``depth'': these are the
+model's values of the measured observable (\texttt{fit\_depth}), not its dip at 150\,mm (0.86\,mm at 3\,mbar). The earlier text (loose Rohacell)
 gave 1.1\,mm at 3\,mbar and a range of 0.5--1.6\,mm. The model's shape test fits the bonded board worse than the loose
 one, so with a glued Rohacell the measured shape leans more toward a built-in shape or an edge load. What remains
 open: the in-plane hold of the board edge, whether the back foil is bonded to the Rohacell, and the overpressure.}

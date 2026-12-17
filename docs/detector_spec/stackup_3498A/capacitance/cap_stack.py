@@ -32,7 +32,9 @@ L7_R = 0.325e-3          # L7 land radius (0.65 mm)
 VIA_R = 0.125e-3         # plated hole radius (0.25 mm drill); a hollow barrel is a conductor surface, solid here
 BUS_W = 0.098e-3
 STUB_W = 0.100e-3
-ESL_W = 0.55e-3          # resistive strip width; pitch taken as 0.78 in the periodic patch (really 0.80)
+ESL_W = 0.486e-3         # resistive strip width on the 0.78 mm pad pitch, gaps over the pad centres (ledger §2, locked
+                         # 2026-12-16). Runs keyed without '_eslw...' (2026-12-14) used 0.55 mm on a patch pitch of 0.78
+                         # (then thought to be 0.80); --esl-w 550 reproduces them
 PADS_PER_STRIP = 256     # every second pad of a 512-pad row (or column)
 STRIP_LEN = 512 * PITCH  # 399.36 mm
 
@@ -365,7 +367,10 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True)
     ap.add_argument("-v", action="store_true")
     ap.add_argument("--rtol", type=float, default=1e-8)
+    ap.add_argument("--esl-w", type=float, default=486.0, help="resistive strip width in um (550 = the 12-14 runs)")
     a = ap.parse_args()
+    ESL_W = a.esl_w * 1e-6
+    eslkey = "" if abs(a.esl_w - 550.0) < 1e-9 else f"_eslw{a.esl_w:g}"
     out = {}
     try:
         out = json.load(open(a.out))
@@ -374,7 +379,8 @@ if __name__ == "__main__":
     for c in a.cases:
         print(f"== {c} dx={a.dx} um npad={a.npad}", flush=True)
         r = run_case(c, a.dx * 1e-6, a.npad, a.v, a.rtol)
-        key = c if c.startswith("legacy") else f"{c}@dx{a.dx:g}_n{a.npad}" + ("" if a.rtol == 1e-8 else f"_rtol{a.rtol:g}")
+        key = c if c.startswith("legacy") else (f"{c}@dx{a.dx:g}_n{a.npad}" + ("" if a.rtol == 1e-8 else f"_rtol{a.rtol:g}")
+                                                + (eslkey if "esl" in c else ""))
         out[key] = r
         print(json.dumps({k: v for k, v in r.items() if k not in ("C_cell_F", "cg")}, indent=1), flush=True)
         json.dump(out, open(a.out, "w"), indent=1)

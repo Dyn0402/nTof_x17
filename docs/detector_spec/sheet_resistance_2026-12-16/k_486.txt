@@ -1,0 +1,5 @@
+stack prod3498A_central, strips 486 on 780 um, rho_s 1 MOhm/sq, sheet c' 0.6437 uF/m2, D_sheet 1.5534 m2/s
+strip_centre   phase  780.0 um  sigma_p  209.9 um  D_fit 1.3867 m2/s  D_fit/D_sheet 0.893  K 13.87e-4 mm2/ns  t(pitch) 203 ns
+quarter_strip  phase  120.0 um  sigma_p  206.0 um  D_fit 1.3882 m2/s  D_fit/D_sheet 0.894  K 13.88e-4 mm2/ns  t(pitch) 204 ns
+gap_centre     phase  390.0 um  sigma_p  254.1 um  D_fit 0.0569 m2/s  D_fit/D_sheet 0.037  K 0.57e-4 mm2/ns  t(pitch) 4781 ns
+synthesis.py used K = 14.2e-4 mm2/ns (550/800 um strips)

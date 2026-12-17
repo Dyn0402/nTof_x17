@@ -21,7 +21,7 @@ The sharing varies by the right amount on A and B (0.94 to 1.13).
 | `model.py`, `copper.py` | the static strip model, the electrostatics of uneven copper |
 | `make_report.py` | the report, last |
 
-## Proposed text for the technical report (not applied: waits for Stephan on the June screen)
+## Proposed text for the technical report (applied 2026-12-17: Dylan locked 486/780 on 12-16, so the June screen question is for the record only)
 Replace "Leading hypothesis, unproven: … does not make the size" in `T6_parked.tex` with:
 
 > The most likely cause is the position of the resistive strips relative to the pads. The resistive strips of these boards were printed with a pitch of 780 ± 3 µm, which is the

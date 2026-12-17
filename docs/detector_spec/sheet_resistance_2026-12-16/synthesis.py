@@ -1,7 +1,7 @@
 """synthesis.py -- sheet resistance of the resistive paste: every estimate we have, per chamber, against the probe on the boards.
 
-rho_s = K / D, K = 14.2e-4 mm2/ns at 1 MOhm/sq (response solver, production insulator; the real strip over the real pads changes c' by
-+6 %, strip_capacitance.py, inside the 5-10 % uncertainty of K). Estimates of D along the strips (1e-4 mm2/ns), all from existing fits:
+rho_s = K / D, K = 13.9e-4 mm2/ns at 1 MOhm/sq (response solver, production insulator, W1 kernels at nx 3120 with the strips as
+built, 486 on 780 um, deposit on a strip: k_486.py, 2026-12-17; it was 14.2e-4 with the 550/800 um strips of the products). Estimates of D along the strips (1e-4 mm2/ns), all from existing fits:
   pass 1 : rc_D_y of the pass-1 calibration, Y view, pinned t0 (docs/PARAMETERS.md). Chamber E carries the H4 beam value, 2.2.
   joint  : head-on pulse stacks, X and Y together, X fixes the drift diffusion (cloud_basics FINDINGS 28, bench_pinrc_profile_*.json).
   shape  : charge of the 3rd Y neighbour of near-vertical M3 tracks, read with the forward model of chamber A (d_map.py inputs). The model
@@ -11,7 +11,7 @@ The three share data on the bench but not the method; chamber E also has the bea
 import json, os
 from pathlib import Path
 import numpy as np, pandas as pd
-HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; K, KERR = 14.2, .08
+HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; K, KERR = 13.9, .08
 SW = os.path.join(os.environ.get('WORK_DATA', os.path.expanduser('~/x17_local')), 'nTof_x17/paper1_gap_sharing')
 P1 = dict(A=3.8, B=5.1, C=4.6, D=6.8, E=2.2); DET = dict(A=3, B=2, C=6, D=7, E=4)
 J = {c: json.load(open(REPO / f'sps_beam_test_26/analysis/cloud_basics/results/bench_pinrc_profile_det{n}.json'))['free']['Drc'] * 1e4 for c, n in DET.items()}

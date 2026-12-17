@@ -1,10 +1,17 @@
 # Sheet resistance of the resistive strips: one proposed value (2026-12-16)
 
 **Status (2026-12-17, against `../DECISIONS_LEDGER_2026-12-17.md`): no value is decided.** This analysis proposes
-3.8 ± 0.5 MΩ/□ for the paste ("about 4 MΩ/□" in text), and the chamber's own value where a chamber is named. That is
+3.7 ± 0.5 MΩ/□ for the paste (3.8 ± 0.5 before the K update of 12-17 below), and the chamber's own value where a chamber is named. That is
 a proposal from an analysis session. Dylan has not chosen the value the papers quote. Stephan's own statement,
 relayed by Dylan on 2026-12-16, is about 3 MΩ/□, ± 40–50 %. The three numbers below (4.0 ± 0.7 from the probe,
-3.6 ± 0.7 from the charge spread, and the combined 3.8 ± 0.5) are our derivations. `report.html` has the figure.
+3.5 ± 0.7 from the charge spread, and the combined 3.7 ± 0.5) are our derivations. `report.html` has the figure.
+
+**K updated 2026-12-17** (`k_486.py`, `k_486.txt`): the conversion constant K of ρ = K/D was 14.2 × 10⁻⁴ mm²/ns at
+1 MΩ/□, from response kernels with the 550/800 µm strips. With the strips as built (486 on 780 µm, gaps over the pad
+centres) the same solver (W1, nx 3120, production insulator, deposit on a strip) gives **13.9 × 10⁻⁴** (D_fit/D_sheet
+0.893). Every ρ from the charge spread drops by 2.3 %: chamber values A 3.7, B 2.7, C 3.0, D 2.0, E 6.3 (beam) and
+5.4 (bench); mean of five 3.5 ± 0.7 over all methods (3.6 with the pass-1 column alone), A–D 2.9 or 3.0; combined with the
+probe 3.7 ± 0.5. The `strip_capacitance.py` estimate (+6 % c′, not applied) is superseded by this solve.
 
 The notebook readings are direct multimeter readings in MΩ, not MΩ/□ (Stephan, relayed by Dylan at 15:39 on
 2026-12-16). The 4.0 ± 0.7 MΩ/□ comes from converting them with the probe geometry. Dylan also asked whether the
@@ -13,7 +20,7 @@ uncertainty on each reading should be larger than 10 %.
 | | MΩ/□ | source |
 |---|---|---|
 | probe on the sanded boards | 4.0 ± 0.7 | `../stephan_bulklab_notes_2026-12-08/` |
-| charge spread, mean of five chambers | 3.6 ± 0.7 | `synthesis.py` |
+| charge spread, mean of five chambers | 3.5 ± 0.7 (3.6 with K = 14.2) | `synthesis.py` |
 | gain recovery after the γ flash, A (full recovery assumed) | 5.3 (4.0 to 7.3) | `flash_tau_free.py` |
 | the same, C | 7.5 (5.0 to 13.4) | same, weak |
 
@@ -32,4 +39,4 @@ By chamber (mean and spread of three readings of the same charge spread): A 4.0 
   Point-like contacts would also add a resistance proportional to ρ, which would lower the result to 1.4 to 1.9. The charge spread disfavors this.
 - **The flash value assumes that the gain recovers fully.** With a free offset neither chamber constrains the resistance (A 0.7 to 6.0).
 
-A 3.8 MΩ/□ strip drains in 41 ms. The γ-flash accounting still uses 17 ms (n_TOF work, not touched here).
+A 3.7 MΩ/□ strip drains in 41 ms. The γ-flash accounting still uses 17 ms (n_TOF work, not touched here).
