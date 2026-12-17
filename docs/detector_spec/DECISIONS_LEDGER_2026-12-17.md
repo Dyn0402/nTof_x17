@@ -45,6 +45,9 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 - **Window gap is flushed:** the outer Mylar inflates when gas is pumped.
 - **Chamber distance:** the value the analysis suggests (239.6 / 239.1 mm); ask Dylan if it conflicts with anything.
 - **n_TOF library:** per-chamber measured drift gaps, best-estimate gas pressure, Ar/iso 90/10, 5e9 neutrons. **Not started now.**
+- **Paper I gas (later the same afternoon):** "Use 95/5 Ar/Iso for all of Paper I, don't worry about what actually happened at n_TOF." Every Paper I simulation and number uses Ar/iC₄H₁₀ 95/5 at 1 atm.
+- **Back foil and the bow (same message):** "There is no way a 60 um mylar sheet has any bearing on the bowing. We don't know how well the Rohacell was glued so please don't assume it's perfect." So the bow model carries no back-foil skin, and the Rohacell glue spans fully glued to not glued.
+- **Chamber distance** is an n_TOF question and does not enter Paper I.
 - **Priority:** "for today I only want to run simulations analysis on things that will affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."
 
 ## 1. Readout board
