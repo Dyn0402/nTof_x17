@@ -4,6 +4,35 @@
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
 
+## Paper I v5 feedback note worked through (shorter body) — updated 2026-12-17 (dylan-MS-7C84)
+
+**Resume:** nothing running. Dylan reads the joins around the moved text; new items go in the hub note "Paper I v5 Feedback".
+
+**Goal:** cut the body of Paper I v5 to the vital points; detail goes to an appendix or the technical report. Dylan's
+items live in the hub note `~/.claude-hub/notes/dylan/archive/Paper I v5 Feedback.md` (all 13 checked off, a 💬 line each).
+
+**Done (all pushed to Overleaf paper1_v5 + paper1_techreport and origin):**
+- Body ends on clean page 35 (37 before); total 53 pages, the appendices grew. Change list: `papers/paper1_v5/README.md`
+  § "Changes of 2026-12-17".
+- Fig. 15 loss budget + §6.4 detail → Appendix A.3 (`app:singleloss`); §8.3 gain scan + its figure → TR `app:gainscan`;
+  two-track (b),(c) → TR `app:twotrackdetail`, body keeps (a) full width 1.75 in; bow (c),(d) → Appendix B (`bow_depths`).
+- Fig. 6b z marks on the beam line; pairing figure `pairing_v5` (discriminants side by side, then all in f).
+- Fig. 20: Geant4 (option4) in 30 mm of 95/5 (`figs/make_gas_scatter_g4.py`, app `figs/gas_scatter_g4/`); refs added.
+- Charge balance in f = qX/(qX+qY) everywhere (Dylan). The text's "0.017 to 0.028" is the robust core width (1.4826 MAD),
+  now written by `rerun/paper1_charge/make_report.py` (`f_core_sigma`, `f_core_gauss`); summary.json had only s68.
+
+**Next steps:**
+1. Dylan: read the body end to end around the moves (6.4, 7.3–7.4, 8.2, 9.1, 10.2).
+2. Optional (raised, not asked for): say that C's and D's widths come from 8 % / 14 % of their tracks (unsaturated only).
+
+**Gotchas / decisions:**
+- Layout-changed figures got new ids (`bow_map`, `bow_depths`, `pairing_v5`, `two_track_separation_a`, `gas_scatter_g4`)
+  so frozen v2 keeps its own; `setups.pdf` changed in place for both.
+- Inputs cleaned off ucla: `make_bow.py --from-json` redraws from `out/bow.json`; `make_two_track_separation.py replot`
+  from its json; pairing tables refetched from EOS into `/media/ucla/work/claude-jobs/twotrack/` (`make_pairing.py --v5`
+  checks it reproduces the 567 events; the study parquet was rewritten since, 552).
+- Dylan 12-17: all of Paper I uses the bench gas 95/5 (also in the ledger and `SIM_INVENTORY_2026-12-17.md`).
+
 ## Paper I Fig. 13 (attachment) refit to look less overfitted — updated 2026-12-17 (dylan-MS-7C84)
 
 **Resume:** Fig. 13 + §5.4 + A3 + report §9.2 done and on Overleaf; optional follow-ups below (CO2 X/Y split, trim report).
