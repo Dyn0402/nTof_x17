@@ -38,6 +38,15 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 
 ---
 
+## 0. Decisions of 2026-12-17 afternoon (Dylan, S/edd8bcff)
+
+- **Slot:** only the 5 mm Rohacell is glued directly under the board; nothing else fills the CAD's 1.70 mm slot.
+- **Pad vias: NOT filled.** "We have already established that pad vias are NOT filled -- please update this everywhere such that the question never comes up again."
+- **Window gap is flushed:** the outer Mylar inflates when gas is pumped.
+- **Chamber distance:** the value the analysis suggests (239.6 / 239.1 mm); ask Dylan if it conflicts with anything.
+- **n_TOF library:** per-chamber measured drift gaps, best-estimate gas pressure, Ar/iso 90/10, 5e9 neutrons. **Not started now.**
+- **Priority:** "for today I only want to run simulations analysis on things that will affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."
+
 ## 1. Readout board
 
 | item | current value | status | primary source | superseded | notes |
@@ -46,10 +55,10 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 | Layer stack, mesh side down | finish Ni ~5 µm + Au ~0.1 µm (on top copper only) / **L3** top copper 9 → 30 µm, no copper in the active area / **25 µm UBE Upisel** polyimide / **28 µm EM-528** prepreg / **L4 pads** 9 → 30 µm / 100 µm EM-370 prepreg (2 × 50) / **L5 Y strips** 17 µm / 100 µm EM-370 core / **L6 X strips** 17 µm / 100 µm EM-370 prepreg (2 × 50) / **L7** via lands only, 9 → 30 µm / 28 µm EM-528 / 25 µm UBE Upisel / **L8** no copper | STATED [B] | `stackup_3498A/README.md:27-44`; Bertrand's column G: L7 "Only for the vias", L8 "the copper is removed during the production", L5/L6 "can be less than 17 µm with the preparation for the gluing" | L7 "GND" (design sheet); pad copper 34 µm (Paper I) or 26 µm (Geant4); strip copper 26 µm (Geant4) | Gerber layer names L3–L8 are used; the production sheet calls them ltop, L2–L5, Bot |
 | Copper plating process | 9 µm foil, plated ("dipped") to 30 µm; the dip can make the deposit asymmetric | STATED (Stephan, via Dylan) | Dylan 2026-12-16T11:10 S/2f48acef: "they order 9um copper foil for the PCBs then fill (dip into copper?) to 30um ... this could lead to asymmetric deposition thickness depending on which side went in first/came out last" | | Agrees with Bertrand's 9 → 30 µm. Dylan (alex account) 2026-12-16T16:21 S/0b21d947 asked whether this could explain the X asymmetry: a hypothesis, not a finding |
 | Insulator between resistive strips and pads | **25 µm Upisel + 28 µm EM-528 = 53 µm nominal**; 44–58 µm effective (DERIVED) | STATED [B]; range DERIVED | `stackup_3498A/README.md:36,93-109` | 50 µm Kapton + 25 µm acrylic glue = 70.5 µm effective (response model); 25 + 25 = 50 µm (Paper I) | Whether 28 µm is before or after the resin fills the pad gaps is OPEN (20.8 µm over the pads if after) |
-| The "1.70 mm slot" under the board in the CAD | **Unknown what fills it.** The CAD module draws a 1.70 mm body where the 0.53 mm board sits | CAD; OPEN | CAD (`MX17 2026 v1.3 05 06 2026.stp`); Bertrand: "May the 1,7 is the MUX board ?"; Dylan 2026-12-17T10:47 S/edd8bcff: "What exactly is the 1.7mm slot under the board? Is this just from the 3D model? Do you think it could have just been wiggle room for a larget board if needed? If we slotted the current board into the design, where would the empty space be? Would it be a mechanical problem?" | Geant4 used a 1.70 mm board until 2026-12-14 | Dylan asked questions; he made **no decision**. Stephan has not answered. Notebook p. 81 (`TRANSCRIPTION.md:68`): "C collage sur rohacell" (board C glued on the Rohacell), which is evidence on the attachment |
+| The "1.70 mm slot" under the board in the CAD | **Nothing fills it. Only the 5 mm Rohacell is glued directly under the board.** The CAD module draws a 1.70 mm body where the 0.53 mm board sits; the CAD space between Rohacell and frame is 1.600 mm, a generic board thickness | **DECIDED** (Dylan, 2026-12-17 afternoon S/edd8bcff) | CAD (`MX17 2026 v1.3 05 06 2026.stp`); Bertrand: "May the 1,7 is the MUX board ?"; Dylan 2026-12-17T10:47 S/edd8bcff: "What exactly is the 1.7mm slot under the board? Is this just from the 3D model? Do you think it could have just been wiggle room for a larget board if needed? If we slotted the current board into the design, where would the empty space be? Would it be a mechanical problem?" | Geant4 used a 1.70 mm board until 2026-12-14 | **Settled 2026-12-17 afternoon S/edd8bcff:** "Only the rochelle was glued directly under the board, but we should already be accounting for that 5mm." Notebook p. 81 (`TRANSCRIPTION.md:68`): "C collage sur rohacell" (board C glued on the Rohacell), which is evidence on the attachment |
 | Pads | **0.68 mm squares on a 0.78 mm pitch, 512 × 512**, a checkerboard of X and Y pads ("2Dp-spread") | GERBER; [S] for the pattern | `CONSTRUCTION_DOSSIER.md:87-92,136` | | |
 | Readout strips | **512 X (L6) + 512 Y (L5)**, read without multiplexing: **1024 channels per chamber** through M1 cards | GERBER; DECIDED (M1) | Dylan 2026-11-24T16:02 S/9cb47494: "We used M1 cards in the end"; 2026-12-16T09:08 S/2f48acef: board "build modularly with pads for readout boards such that we could optionally multiplex ... (though we went with no multiplexing)". Hub note of 15 Dec: "Choose not to due to multiplicty of gamma flash" | design: 512 channels per chamber through M2/M4 cards | Hub note gives the reason: the multiplicity of the gamma flash |
-| Vias | Ø 0.25 mm drill, one per pad, plated L4 → L7 ("Plated 4–7"), a land on every layer crossed (0.50 mm on L5/L6, 0.65 mm on L7); L3 → L4 vias "not filled but blind" | GERBER; STATED [B] | `CONSTRUCTION_DOSSIER.md:146`; `stackup_3498A/README.md:59-60` | | Bertrand wrote "not filled but blind" on the L3 → L4 row only. Whether the pad vias are open is OPEN. Barrel plating 20 µm is ASSUMED |
+| Vias | Ø 0.25 mm drill, one per pad, plated L4 → L7 ("Plated 4–7"), a land on every layer crossed (0.50 mm on L5/L6, 0.65 mm on L7); L3 → L4 vias "not filled but blind" | GERBER; STATED [B] | `CONSTRUCTION_DOSSIER.md:146`; `stackup_3498A/README.md:59-60` | | Bertrand wrote "not filled but blind" on the L3 → L4 row only. **The pad vias are NOT filled** (open, plated barrels): DECIDED, Dylan 2026-12-17 afternoon S/edd8bcff: "We have already established that pad vias are NOT filled". Barrel plating 20 µm is ASSUMED |
 | Board face and active area | 400 × 400 mm² active; board 475 × 475 mm in the offer, 470 × 470 mm face in the Gerber analysis | [Q] offer; GERBER | `CONSTRUCTION_DOSSIER.md:47`; `stackup_3498A/README.md:79` | | Small mismatch, offer vs Gerber, not explained |
 | Gerber revision | Gerbers of 2025-05-23 | GERBER; OPEN whether they are the production revision | `stackup_3498A/README.md:73-92` (copper areas agree on the inner layers to < 0.2 dm² after a border offset) | | Bertrand did not answer |
 | Designer and maker | Designed by Bertrand Mehl at the CERN MPT workshop and produced there | DECIDED (wording) | Dylan 2026-12-16T09:08 S/2f48acef: "Say boards were designed by Bertrand at MPT workshop at cern and were produced/ordered from there" | | |
@@ -92,7 +101,7 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 |---|---|---|---|---|---|
 | Entrance window | **60 µm Mylar, aluminised on one side with 200 nm (0.2 µm) of Al, the Al facing away from the detector** | DECIDED (from Stephan) | Dylan 2026-12-16T09:08 S/2f48acef: "For both the front and back mylar, it's onsided aluminized with 60 um mylar and 200nm of aluminum, facing away from the detector in both cases. Make sure this is updated." | 40 µm Mylar ("40 µm mylar + cathode + 30 mm" in `ntof_tracking/reco/geometry.py`, a code comment) | Chamber B's drift window needs a repair for LNL (Dylan 2026-11-18T23:31, lnl_x17 S/7c701ea9) |
 | Back foil | **60 µm Mylar + 0.2 µm Al, one side, Al facing away from the detector** | DECIDED (from Stephan) | same message; hub note 15 Dec: "Back mylar is 60 um one sided with alum facing away" | 25 µm Mylar without Al (old Geant4; "25 µm mylar back skin" in `QUESTIONS_STEPHAN_2026-12-15.md` Q3) | Dylan: "Our back mylar dimensions are off" (09:08) |
-| Gas gap between window and cathode | **5 mm** | CAD | CAD: 35.01 mm from the window face to the readout surface; Geant4 `flangeGap_mm = 5` (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`, "The evidence") | 0 mm (legacy stack, window on the cathode) | Whether this space is flushed by the gas is OPEN |
+| Gas gap between window and cathode | **5 mm** | CAD | CAD: 35.01 mm from the window face to the readout surface; Geant4 `flangeGap_mm = 5` (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`, "The evidence") | 0 mm (legacy stack, window on the cathode) | **Flushed: the chamber gas reaches it.** Dylan 2026-12-17 afternoon S/edd8bcff: "There should be some gas flow to the 5mm window, as we see the outer mylar inflate when we pump gas." |
 | Drift cathode | **50 µm Kapton with 9 µm of copper on one side** | DECIDED (Stephan confirmed what the Overleaf paper had) | Dylan 2026-12-16T12:14 S/2f48acef: "6. Should just be one side and I think 9um, whatever was in the Overleaf paper we were looking at yesterday he confirmed." Paper I v2 then said "a 50 µm Kapton foil clad with copper" | "Double copper drift" (Stephan's test-report outline) | Dylan's words name the copper only. The 50 µm Kapton is what the paper carried, which Dylan says Stephan confirmed |
 | Drift gap, design | **30 mm**, set by the aluminium frame | CAD; [S] | `CONSTRUCTION_DOSSIER.md:124`; Paper I v5 §5 | | |
 | Drift gap, measured per chamber | **A 28.19 ± 0.19 mm** (geometric) and 28.4 ± 0.3 mm (velocity × duration); **B 31.4, C 29.4, D 29.4, E 29.5 mm** (velocity × duration); the geometric gaps of all five agree with these within 1.5 mm | MEASURED; wording DECIDED | Dylan 2026-11-30T12:22 S/0c38492f: "just say all agree to 1.5mm". Dylan 2026-11-24T12:19 S/a06552c6: "all drift windows are not consistent at 28mm, that's ok. It just means that there's fluctuation in the by-hand construction of these windows ... we can put a range on it." Alex 2026-11-24T10:39 S/77ab5c36: "for different runs it's entirely possible that the drift window itself was swapped" | | On chamber A the gap changes from one mounting to the next (memory `chamber-a-gap-surfaces`) |
@@ -126,7 +135,7 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 
 | item | current value | status | primary source | superseded | notes |
 |---|---|---|---|---|---|
-| Mesh distance from the beam axis at n_TOF | **Not decided.** The analysis uses 234.6 mm (A, C) / 234.1 mm (B, D). The CAD and the July survey point to **239.6 / 239.1 mm** | **OPEN (pending Dylan)** | July survey: mylar window faces 204.5 / 204.0 mm (40.9 cm A–C, 40.8 cm B–D, halved); CAD: 35.01 mm window face to readout (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`). Dylan 2026-11-24T15:59 S/d006ab29: "I was also not aware of this distance change, so hopefully this can be explained to me in the next n_TOF tracking session" | | This is "decision 1" of `REWORK_PLAN_2026-12-16.md` §5. No later message from Dylan decides it. The κ test does not decide it (added 2026-12-16) |
+| Mesh distance from the beam axis at n_TOF | **239.6 mm (A, C) / 239.1 mm (B, D)**, the value the analysis audit suggests (CAD + July survey). The analysis frame still uses 234.6 / 234.1 mm until the n_TOF work resumes | **DECIDED** (Dylan, 2026-12-17 afternoon S/edd8bcff: "Do the chamber distance that the analysis suggests and gives us the best data-driven & consistent results. Ask me if there's a conflict.") | July survey: mylar window faces 204.5 / 204.0 mm (40.9 cm A–C, 40.8 cm B–D, halved); CAD: 35.01 mm window face to readout (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`). Dylan 2026-11-24T15:59 S/d006ab29: "I was also not aware of this distance change, so hopefully this can be explained to me in the next n_TOF tracking session" | | This is "decision 1" of `REWORK_PLAN_2026-12-16.md` §5. No later message from Dylan decides it. The κ test does not decide it (added 2026-12-16) |
 | Window distance from the target, for diagrams | about 20 cm (the Geant4 SimConfig has 20.4 cm); idealised diagrams use a 30 mm gap and 230 mm to the readout | DECIDED (diagram convention) | Dylan, `Paper I v2 Feedback.md` Fig. 2 item: "use ~30mm as the drift gap ... just do 230 mm" | | Applies to idealised figures only |
 | Chamber names | **A = det3, B = det2, C = det6, D = det7, E = det4** (A–D at n_TOF EAR2, E on the bench and at SPS H4) | DECIDED (2026-11-03) | memory `public-chamber-names.md`; the transcript of 11-03 is no longer on disk | | Board letters in run configurations ("board B/C/D") are not chamber letters |
 | Terminology | "resistive strips", never "stripes" | DECIDED | memory `feedback_resistive-strips-not-stripes` | | |
@@ -137,7 +146,7 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 | item | current value | status | primary source | superseded | notes |
 |---|---|---|---|---|---|
 | Library size | **5 billion neutrons** | DECIDED | Dylan 2026-12-17T10:47 S/edd8bcff: "Sure let's do 5 billion neturons" | 1 billion (the session's proposal) | |
-| "Decision 3": produce the new library at all | Implied yes, but not stated | OPEN (confirm) | Same message also asks "What is decision 3?" Decision 3 was "Do we produce the new Geant4 library?" (assistant message 2026-12-17T02:49) | | Literal reading: Dylan chose the size while asking what decision 3 was. The plan also makes the production wait for Stephan's answer on the 1.70 mm slot |
+| "Decision 3": produce the new library at all | **Yes, 5e9 neutrons, but NOT now: Paper I first, no n_TOF analysis today.** Library settings decided: chamber distance as above, **the measured drift gap of each chamber** (Dylan worries the gap may differ mounted vertically at n_TOF against horizontally on the bench: recheck later), **the best estimate of the gas pressure** | DECIDED (Dylan, 2026-12-17 afternoon S/edd8bcff) | Same message also asks "What is decision 3?" Decision 3 was "Do we produce the new Geant4 library?" (assistant message 2026-12-17T02:49) | | Literal reading: Dylan chose the size while asking what decision 3 was. The plan also makes the production wait for Stephan's answer on the 1.70 mm slot |
 | Geometry the library must carry | Everything in sections 1–5 above; in particular pillars Ø 0.6 mm, board 0.53 mm, strips 486 on 780 µm, mesh MS-400/19 at 23 µm, windows 60 µm Mylar + 0.2 µm Al outside, field cage 3 × 5 mm rings of 17 µm Cu | from this ledger | | 0.88 mm pillars (7d345c6) | The header's own commit history is not a primary source; audit it against this ledger |
 | Modelling assumptions not reviewed by Dylan | Pillars as straight cylinders; ring copper replaces the top 17 µm of FR4 rather than sitting on it | ASSUMED | assistant message 2026-12-17T02:49 S/edd8bcff, "Risks nobody has reviewed" | | |
 
@@ -182,15 +191,13 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 
 For Dylan:
 
-- **Chamber distance at n_TOF** (234.6 vs 239.6 / 239.1 mm), "decision 1". No decision recorded.
-- **"Decision 3"**: whether to produce the new Geant4 library now. He chose 5 billion neutrons but asked what decision 3
-  was in the same message.
+- ~~Chamber distance~~ and ~~decision 3~~: decided 2026-12-17 afternoon S/edd8bcff (rows above).
 - **Sheet resistance quoted in the papers**: no value chosen.
 
 For Stephan (from records only; no new measurement is possible):
 
-- What fills the 1.70 mm slot under the board, and how the board and Rohacell are attached.
-- Rohacell grade; whether the 5 mm window–cathode space is flushed; overpressure on the bench and at n_TOF.
+- ~~The 1.70 mm slot~~ and ~~the window-gap flushing~~: settled by Dylan 2026-12-17 afternoon S/edd8bcff.
+- Rohacell grade; overpressure on the bench and at n_TOF.
 - Mesh steel grade.
 - Which chambers had photoresist residue; which link of chamber E's resistor chain is missing; whether chamber B's
   chain was never fitted or was removed; the resistor value.
@@ -201,7 +208,7 @@ For Stephan (from records only; no new measurement is possible):
 For Bertrand:
 
 - Whether the 28 µm of EM-528 is the thickness over the pads after pressing.
-- Whether the pad vias (L4 → L7) are open, and the barrel plating thickness.
+- ~~Whether the pad vias are open~~: NOT filled (Dylan 2026-12-17 afternoon S/edd8bcff). Still unknown: the barrel plating thickness.
 - The EM-370 grade and resin content; whether the Gerbers of 2025-05-23 are the production revision.
 
 Dropped by Dylan:
