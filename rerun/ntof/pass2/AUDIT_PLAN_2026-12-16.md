@@ -73,13 +73,14 @@ board. The board thickness therefore does not enter, and the case for 239.6 / 23
 ## 4. Plan
 
 **Decisions for Dylan**
-- **D1. Chamber distance.** We suggest 239.6 mm (A, C) and 239.1 mm (B, D). Building stage 3 first and changing later means
-  building everything in steps 3 and 4 twice.
+- **D1. Chamber distance.** ~~We suggest 239.6 mm (A, C) and 239.1 mm (B, D).~~ **Decided 2026-12-17 (Dylan): 239.6 /
+  239.1 mm**, for the simulation now; the analysis frame moves at step 1 when the n_TOF work resumes. **Nothing in this
+  plan runs now: Paper I first, no n_TOF analysis (Dylan, 2026-12-17).**
 - **D2. Disk.** We suggest deleting `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap` and `stage3_r2_final` in
   `$WORK_DATA/ntof_pass1` (132 GB). They can be rebuilt from stage 2. `stage3_vt` (the current analysis view),
   `stage3_r2_vt` and `stage3_r3_final` (the reference) stay. Scripts of the November studies still name the first four.
-- **D3. New Geant4 library.** We suggest yes, with the production board and the real mesh. CAMPAIGN.md section 10 puts it
-  at under about 1,000 core-hours per 1e9 neutrons.
+- **D3. New Geant4 library.** **Decided 2026-12-17 (Dylan):** 5 × 10⁹ neutrons, the measured drift gap of each chamber,
+  the best estimate of the gas pressure, Ar/iso 90/10. **Not started now (Paper I first).**
 
 **Steps**
 

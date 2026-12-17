@@ -136,7 +136,7 @@ code, .num { font-family: var(--mono); font-size: 12px; }
     <p>The land on the other layer is still plated to the via, so it belongs to the pad's net but leads nowhere. The pads alternate in a checkerboard, so each strip collects every second pad along its length. Click a pad to see it.</p>
 
     <h2>Are the vias hollow?</h2>
-    <p>As drilled and plated, yes: a 0.25 mm hole with a copper wall (drawn 20 µm; the plating thickness is not in the gerbers). The gerber set does not say whether the fab then filled them with resin and plated a flat cap over each pad. Bertrand Mehl (CERN MPT, 2026-12-14) wrote "not filled" for the vias from the top copper to the pads, and we assume the same for the pad vias, which is not confirmed. "Vias plugged" shows the filled version.</p>
+    <p>Yes. Each pad via is a 0.25 mm hole with a copper wall (drawn 20 µm; the plating thickness is not in the gerbers, so it is assumed). The pad vias are not filled: they are open, plated barrels, like the vias from the top copper to the pads, for which Bertrand Mehl (CERN MPT, 2026-12-14) wrote "not filled" (settled by Dylan on 2026-12-17). "Vias plugged" shows what a filled via would look like, for comparison only.</p>
 
     <h2>Against the paper figures</h2>
     <ul>
@@ -1410,8 +1410,8 @@ code, .num { font-family: var(--mono); font-size: 12px; }
   // ---- gerber patch: 4x4 pads at the matrix centre (DFS3498A_L2-pads / L3-TrackY / L4-TrackX), mm
   const PATCH = {"pads":[{"x":-0.39,"y":-0.39,"y_stub":[0,-0.39],"x_stub":null},{"x":-0.39,"y":0.39,"y_stub":null,"x_stub":[-0.39,0]},{"x":-0.39,"y":1.17,"y_stub":[0,1.17],"x_stub":null},{"x":-0.39,"y":1.95,"y_stub":null,"x_stub":[-0.39,1.56]},{"x":0.39,"y":-0.39,"y_stub":null,"x_stub":[0.39,-0.78]},{"x":0.39,"y":0.39,"y_stub":[0.78,0.39],"x_stub":null},{"x":0.39,"y":1.17,"y_stub":null,"x_stub":[0.39,0.78]},{"x":0.39,"y":1.95,"y_stub":[0.78,1.95],"x_stub":null},{"x":1.17,"y":-0.39,"y_stub":[1.56,-0.39],"x_stub":null},{"x":1.17,"y":0.39,"y_stub":null,"x_stub":[1.17,0]},{"x":1.17,"y":1.17,"y_stub":[1.56,1.17],"x_stub":null},{"x":1.17,"y":1.95,"y_stub":null,"x_stub":[1.17,1.56]},{"x":1.95,"y":-0.39,"y_stub":null,"x_stub":[1.95,-0.78]},{"x":1.95,"y":0.39,"y_stub":[2.34,0.39],"x_stub":null},{"x":1.95,"y":1.17,"y_stub":null,"x_stub":[1.95,0.78]},{"x":1.95,"y":1.95,"y_stub":[2.34,1.95],"x_stub":null}],"ybus":[0,0.78,1.56,2.34],"xbus":[-0.78,0,0.78,1.56]};
   // depth below the mesh centre plane, mm (make_chamber_stack.py)
-  // Board layers: the production stack-up (Bertrand Mehl, CERN MPT, 2026-12-14): insulator 25 um Upilex + 28 um prepreg,
-  // pads 30 um, 100 um, Y strips 17 um, 100 um, X strips 17 um, 100 um, via lands 30 um, 28 um prepreg + 25 um Upilex.
+  // Board layers: the production stack-up (Bertrand Mehl, CERN MPT, 2026-12-14): insulator 25 um UBE Upisel + 28 um prepreg,
+  // pads 30 um, 100 um, Y strips 17 um, 100 um, X strips 17 um, 100 um, via lands 30 um, 28 um prepreg + 25 um UBE Upisel.
   // Before: 70.5 um insulator, 26 um copper and 264.4 um dielectric layers (the residual of the CAD's 1.70 mm board).
   // Mesh: Asada MS-400/19, 19 um wire, 400 wires per inch (63.5 um), calendered to 23 um (2026-12-14). Its centre plane
   // is depth 0 and its underside, the top of the amplification gap, is at 11.5 um. Before: 19 um wire on a 67 um pitch,

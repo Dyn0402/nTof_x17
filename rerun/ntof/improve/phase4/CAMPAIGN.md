@@ -216,7 +216,8 @@ give Dylan the table. He decides the second pass.
   3. the quality flags with the decided rules: `quality_join.py apply --low-charge r28 --b-box-cut`;
   4. the switch on EOS and in the ledger (roadmap 2.11), then `rerun/ntof/PASS1_DOWNSTREAM.sh` (about 6 h);
   5. the Geant4 digitisation with the same switches (section 10).
-- **The chamber distance** (`../reaudit/MESH_DISTANCE.md`). If Dylan adopts 239.6 / 239.1 mm, change it before step 1.
+- **The chamber distance** (`../reaudit/MESH_DISTANCE.md`). Dylan adopted 239.6 / 239.1 mm on 2026-12-17 (decided for the
+  simulation; the analysis frame moves when the n_TOF work resumes). Change it before step 1.
   The stage 3 of pass 2 is the natural place, and the spline map and κ are refitted after it.
 
 ## 9. Gotchas

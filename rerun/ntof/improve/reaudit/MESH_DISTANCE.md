@@ -5,11 +5,15 @@ distances from the beam axis, 234.6 mm and 239.6 mm. The data analysis uses 234.
 right, and what a wrong value does to the data and to the Geant4 comparison. This is a reading of documents, the CAD
 and the code. Nothing here is a new measurement, and nothing in the products was changed.
 
-**Status on 2026-12-17: not decided.** This is "decision 1" of `docs/detector_spec/REWORK_PLAN_2026-12-16.md` §5 and
-an open item of `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md` §7. Dylan wrote on 2026-11-24: "I was also not
-aware of this distance change, so hopefully this can be explained to me in the next n_TOF tracking session." No later
-decision is recorded. The analysis still uses 234.6 mm (A, C) and 234.1 mm (B, D). The answer below is our reading,
-not a decision.
+**Status on 2026-12-17 afternoon: decided for the simulation; the analysis frame moves when the n_TOF work resumes.**
+Dylan: "Do the chamber distance that the analysis suggests and gives us the best data-driven & consistent results. Ask
+me if there's a conflict." The simulation therefore uses **239.6 mm (A, C) and 239.1 mm (B, D)**
+(`docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md` §0 and §7; "decision 1" of
+`docs/detector_spec/REWORK_PLAN_2026-12-16.md` §5). The n_TOF analysis still uses 234.6 mm (A, C) and 234.1 mm (B, D),
+and it is not to be changed now, because there is no n_TOF analysis until Paper I is finished. It changes at the
+stage 3 of pass 2 when the n_TOF work resumes. Until then, a comparison of the library with the data must place the
+library's truth in the library's own frame (5 mm further out). Dylan's earlier message (2026-11-24): "I was also not
+aware of this distance change, so hopefully this can be explained to me in the next n_TOF tracking session."
 
 ## The answer
 

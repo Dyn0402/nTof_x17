@@ -46,7 +46,7 @@ the resistive strips were drawn 550 µm wide on an 800 µm pitch. Each script ha
 | via barrels | New row of the material table (20 µm of plating assumed, dagger): 334 µm long between the L4 and L7 copper, fill 0.0238, 7.9 µm of copper, 0.055 % X0 (0.042–0.068 % for 15–25 µm). Material behind the drift gas 0.713 → 0.769 % X0. Formula in the docstring of `figs/make_material_stack.py`. Table, JSON, figure and `sections/material_table.tex` (v2–v5) regenerated; the old `\askDylan` replaced by a note on the assumption. |
 | glass-epoxy X0 | Kept at 19.4 cm (G10, 33.0 g/cm² at 1.70 g/cm³); the Geant4 FR4 has 16.9 cm. Effect +0.03 % X0 behind the drift gas. Docstring comment and an `\askDylan` where the table is discussed. |
 | material behind the drift gas | Three sentences with the Geant4 result (0.6 % returning tracks, independent of the board thickness), with an `\askDylan` to keep or drop, and the caveat of the returning-track flag. |
-| construction appendix | The `\askStephan` now says the insulator is solved and not quoted in Paper I; two questions remain (28 µm before or after pressing; what fills the 1.70 mm slot). Board table checked row by row against `stackup_3498A/README.md`. |
+| construction appendix | The `\askStephan` now says the insulator is solved and not quoted in Paper I; two questions remained (28 µm before or after pressing; what fills the 1.70 mm slot); the slot was settled by Dylan on 2026-12-17 and its question removed. Board table checked row by row against `stackup_3498A/README.md`. |
 | "five copper layers" | The board as produced has five copper layers (L8 copper removed); "six" corrected in the design text, the parameter table and the board appendix. |
 | simulation of ideal events | The toy of `rerun/model_audit/ws_floor/floor_toy.py` fitted by `wft.reco.fit_plane` (`rerun/model_audit/followups/fd_floor_realism/ladder.py`, `rerun/paper1_floor`). All inputs are data-calibrated bundles or Magboltz and Fischle; no response kernel, no insulator thickness, no Geant4. Unchanged, nothing to rerun. |
 | bow appendix | Numbers agree with `MX17_Geant/mechanics/pcb_bow/REPORT.md`. The last sentence now says the overpressure can explain a large part of the dish or all of it, and that a built-in shape cannot be computed. No stiff-board or "third of the dish" statement is left; no hardware check suggested. The technical report has no bow-plausibility passage. |
@@ -57,13 +57,14 @@ the resistive strips were drawn 550 µm wide on an 800 µm pitch. Each script ha
 
 - Resistive-strip width and pitch. The text says 100 µm on 488 µm "to be confirmed". The drawings
   (`chamber_stack`, `readout_layout_*`, `readout_stack_3d`) draw 550 µm on 800 µm. Stephan decides.
-- What fills the 1.70 mm slot of the CAD under the board. If something is glued there, the material table, the
-  Geant4 board and the bow paragraph change again.
+- ~~What fills the 1.70 mm slot of the CAD under the board.~~ Settled by Dylan 2026-12-17: nothing; only the 5 mm
+  Rohacell, glued directly under the board. The bow paragraph of v5 was updated to the bonded-Rohacell rows (12-17).
 - The overpressure and the mounting of the board (bow paragraph range).
 - The steel grade of the mesh (the paper says AISI 316, from Stephan).
 - Pillar diameter and pitch, window, cathode copper, field cage: older notes in the draft, not affected by 12-14.
 - Whether the 28 µm prepreg over the pads is the thickness after pressing (Stephan or Bertrand).
-- Plating thickness of the pad via barrels and whether the pad vias are open (Bertrand). The table assumes 20 µm, open.
+- Plating thickness of the pad via barrels (Bertrand). The table assumes 20 µm. The pad vias are NOT filled (Dylan,
+  2026-12-17), so the open-barrel row stands.
 - Composition or density of EM-370 and EM-528 (Bertrand). Decides 19.4 or 16.9 cm (±0.03 % X0 behind the gas).
 - Dylan: keep or drop the Geant4 sentences on returning tracks; add a Geant4 entry to `refs.bib` if kept.
 

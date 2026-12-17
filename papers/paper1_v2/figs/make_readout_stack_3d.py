@@ -5,7 +5,7 @@
     .venv/bin/python papers/paper1_v2/figs/make_readout_stack_3d.py --no-render  # compose from the cached render
 
 The model is the "Peeled" view of the readout-stack 3D note (dylan-cern-site pages/notes/mx17-readout-stack-3d.html,
-site commit 7a3a071, copied to render3d/ so this script does not depend on the site repo): a 3.1 x 3.1 mm patch at the
+site commit 7a3a071, copied to render3d/ and re-synced with the site page on 2026-12-17 (UBE Upisel, unfilled pad vias) so this script does not depend on the site repo): a 3.1 x 3.1 mm patch at the
 centre of the board, mesh to L7, positions from the production gerbers, z stretched 4x (2.2x until 2026-12-14, when
 the layer thicknesses became the production stack-up of Bertrand Mehl, 2.3 times thinner), orthographic, FR4 hidden,
 each layer above the pads starting one pad row further back.  render3d/figmode.js strips the page down to the viewer

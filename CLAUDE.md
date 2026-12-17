@@ -189,7 +189,11 @@ from the control-room browser with no file-system access.
   800 µm, or 100 on 488): there is no 31.2 mm strip/pad beat. Pillars are Ø 0.6 mm, the bulk mask at face value (Dylan,
   12-16; never 0.88 mm). **The reference for every detector number is `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md`**
   (primary sources only; plan tables and handoffs are not ground truth). An OPEN item there stays open: never write a
-  decision Dylan has not made (chamber distance, sheet resistance, the 1.70 mm slot). The reconstruction reads
+  decision Dylan has not made (e.g. the sheet resistance). **Decided 2026-12-17 afternoon, never ask again** (ledger §0):
+  nothing fills the CAD's 1.70 mm slot (only the 5 mm Rohacell, glued directly under the board); the pad vias are NOT
+  filled (open plated barrels; only the plating thickness is assumed); the 5 mm window–cathode gap is flushed by the
+  chamber gas; the chamber distance is 239.6 / 239.1 mm for the simulation (the n_TOF analysis frame, 234.6, moves only
+  when the n_TOF work resumes). **Paper I first: no n_TOF analysis and no n_TOF library until it is finished.** The reconstruction reads
   none of it. Every Geant4 sample, response kernel and field map made before that date carries an older chamber. Before
   quoting a simulated number, or working in a folder that uses one, read `docs/detector_spec/CHANGES_2026-12-14.md`: it
   says which simulation has which chamber, what is redone and what is still to do, folder by folder.

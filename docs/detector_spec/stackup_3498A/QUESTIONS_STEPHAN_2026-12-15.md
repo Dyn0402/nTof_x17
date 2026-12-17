@@ -35,16 +35,15 @@ not change either.
 
 ## 1. How the board is held (decides the bow)
 
-With a 0.50 mm board, the gas overpressure can explain a large part of the dish, or all of it. The model cannot say
-which, because two inputs are unknown. They are the overpressure and the way the board edge is held.
+With a 0.50 mm board and the Rohacell glued to it, the gas overpressure explains part of the dish (0.5 to 0.9 mm at
+3 mbar, against 1.2 to 2.3 mm measured). Two inputs remain unknown. They are the overpressure and the way the board
+edge is held.
 
-1. **What fills the 1.70 mm slot of the CAD under the active area?** Is a plate or a stiffener glued under the board,
-   or does the board lie directly on the Rohacell? Bertrand suggests that the 1.70 mm is the MUX card. If a glued plate
-   fills the slot, 3 mbar gives 0.57 mm and not 1.1 mm, and the Geant4 material goes back toward the old value.
-   *(Still open on 2026-12-17. Dylan asked again whether the slot was room for a larger board, and decided nothing.
-   Stephan's notebook, p. 81, says board C was glued on the Rohacell.)*
-2. **How is the Rohacell attached to the board?** Glued over the full face, taped (where), or loose? Glued gives
-   0.68 mm at 3 mbar, loose gives 1.11 mm.
+1. ~~What fills the 1.70 mm slot of the CAD?~~ **Settled by Dylan, 2026-12-17 afternoon:** nothing; only the 5 mm
+   Rohacell is glued directly under the board ("Only the rochelle was glued directly under the board"). Stephan's
+   notebook, p. 81, agrees ("C collage sur rohacell").
+2. ~~How is the Rohacell attached to the board?~~ **Settled by Dylan, 2026-12-17: glued directly under the board.** The
+   bonded rows of the bow model apply (0.68 mm at 3 mbar on the nominal edge).
 3. **Is the mylar on the back of the Rohacell bonded to it?** The skin is most of the bending stiffness of the
    Rohacell. *(The foil itself is answered: 60 µm Mylar with 0.2 µm Al on one side, the Al facing away from the
    detector, not 25 µm (Stephan, via Dylan, 2026-12-16). Whether it is bonded is still open.)*
@@ -76,9 +75,9 @@ which, because two inputs are unknown. They are the overpressure and the way the
 11. For Bertrand: **is the 28 µm of EM-528 the thickness over the pad faces after pressing?** If the resin fills the
     100 µm channels between the 30 µm pads, 20.8 µm is left over the pads. This is the whole width of our bracket
     (44 to 58 µm effective).
-12. For Bertrand: **are the pad vias (L4 to L7) open, like the L3 to L4 vias?** Open vias could take more resin from
-    the prepreg over the pads. **What is the plating thickness in the barrels?** We assume 20 µm, which
-    gives 0.055 % X0 for the barrels (a row of the Paper I material table since 2026-12-14).
+12. For Bertrand: **what is the plating thickness in the barrels of the pad vias?** We assume 20 µm, which gives
+    0.055 % X0 for the barrels (a row of the Paper I material table since 2026-12-14). *(Whether the pad vias are
+    filled is settled: they are not filled, Dylan 2026-12-17.)*
 13. For Bertrand: **which EM-370 grade, and what resin content do the prepregs have?** We need the permittivity (we
     use 3.2 to 3.8 for EM-528 and 4.1 for EM-370) and the radiation length (the Geant4 model has 16.9 cm, the paper
     table 19.4 cm).
@@ -110,7 +109,8 @@ which, because two inputs are unknown. They are the overpressure and the way the
 20. Cathode: copper on both sides ("double copper drift")? How thick? *(Answered, via Dylan 2026-12-16: one side,
     9 µm, on 50 µm Kapton.)*
 21. Field cage: ring width, height, pitch and the resistor chain. **Answered 2026-12-16 from the CAD and by Dylan** (`../FIELD_CAGE.md`). Still open: was chamber B's chain missing or never fitted? Which link of chamber E's chain is missing (E draws 2/3 of the others' current)? What value are the resistors?
-22. Is the 5 mm space between the window and the cathode flushed by the gas?
+22. ~~Is the 5 mm space between the window and the cathode flushed by the gas?~~ *(Settled by Dylan, 2026-12-17: yes;
+    the outer mylar inflates when gas is pumped in.)*
 23. Rohacell grade, and the back foil (thickness, aluminised or not). *(Back foil answered: 60 µm Mylar + 200 nm Al,
     Al facing away. The Rohacell grade is still open.)*
 24. Which boards were re-printed or re-bulked before June, and how often? What distinguishes A and B from C, D and E?

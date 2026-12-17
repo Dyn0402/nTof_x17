@@ -226,7 +226,8 @@ strips ending in silver paste. None of the June chambers A–E has silver paste 
 - **Readout pads.** Seen through the polyimide, the gap between pads measures 112–140 µm at mid-edge, against
   100 µm in the design. Since the edges are blurred through about 53 µm of insulator, this does not show that the pads
   are smaller than 0.68 mm. The vias appear as round spots of about 0.2 mm. One via in board MX17 2 is open, with a
-  hole of 334 µm (`top pixel defaut 2`).
+  hole of 334 µm (`top pixel defaut 2`). (Every pad via is an unfilled, plated barrel: decided by Dylan on 2026-12-17.
+  This photo shows one whose hole can be seen from the surface, a defect of that board.)
 - **Plain resistive layers** (October 2025 and January 2026). The plain layer is full of pinholes. There are 50–250
   per mm² depending on the objective, mostly below 15 µm, and 8–11 per mm² larger than 20 µm, up to about 60 µm. They
   cover 1–2.5 % of the area (`analysis/pores.py`). Brushing leaves a dense pattern of scratches.

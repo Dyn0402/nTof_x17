@@ -83,6 +83,7 @@ the test campaign measures the ratio of `all` to `ref` per chamber, and that rat
    in the code. None of the three feeds the stage-3 positions or angles. We suggest deferring it and writing it down
    as a limitation, rather than adding untested code before the pass.
 5. **The chamber distance** (`../improve/reaudit/MESH_DISTANCE.md`) enters only at stage 3, after the reconstruction.
+   Decided 2026-12-17: 239.6 / 239.1 mm (for the simulation now; the analysis frame moves when the n_TOF work resumes).
    So it does not block the submission.
 
 ## Not ready yet

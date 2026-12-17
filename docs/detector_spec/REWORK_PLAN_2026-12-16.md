@@ -30,7 +30,7 @@ No analysis was rerun.
 
 | part | before | now | how well known |
 |---|---|---|---|
-| readout board | 1.70 mm | 0.53 mm, 0.50 mm in the active area | production sheet (Bertrand Mehl). Open: does anything fill the 1.70 mm slot of the CAD? |
+| readout board | 1.70 mm | 0.53 mm, 0.50 mm in the active area | production sheet (Bertrand Mehl). Nothing fills the rest of the CAD's 1.70 mm slot: only the 5 mm Rohacell, glued directly under the board (Dylan, 2026-12-17) |
 | insulator under the strips | 70.5 µm effective | 53 µm (44 to 58) | production sheet. The range comes from the resin flow and the permittivity |
 | mesh | three different models | Asada MS-400/19, calendered to 23 µm, 0.0071 g/cm²; stainless steel of unknown grade; tension about 12 N/cm | type decided by Dylan (2026-12-14). The grade is not known. Stephan's notebook gives 9 to 15 N/cm on single boards |
 | resistive strips | 550 on 800 µm (or 100 on 488) | 486 ± 5 on 780 ± 3 µm | microscope, two June boards. A, B and E show no 683 µm beat. **Adopted for A–E by Dylan on 2026-12-16**, without waiting for Stephan |
@@ -137,8 +137,9 @@ table supports this for A and C, not for E.
 
 ### 3.1 The n_TOF chain (independent of everything above)
 
-Stage 3 of pass 2 is the next step and nothing in this page blocks it. It waits for three decisions of Dylan (section 5). The plan is
-`rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`.
+**Not now (Dylan, 2026-12-17 afternoon): "for today I only want to run simulations analysis on things that will
+affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** Stage 3 of pass 2 is the next n_TOF
+step when that work resumes. The plan is `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`.
 
 ### 3.2 One new Geant4 production
 
@@ -159,7 +160,9 @@ response below 4 MeV, the plastic and wall comparison, the wall-pointing explana
 | field-cage rings | plain FR4 | three 17 µm copper rings, 5 mm wide at 5–10, 15–20 and 25–30 mm above the mesh, set into the gas side of each 1.62 mm board. The copper is the same on all five chambers, since they differ only in the resistor chain |
 
 The lxplus copies are pulled and rebuilt (`CHANGES_2026-12-14.md`). A test cluster sizes the new library; the
-production sizing is in `MX17_Geant/HANDOFF.md`. The library size is decided: 5 billion neutrons (Dylan, 2026-12-17). Whether to start the production now is still to be confirmed (decision 3), and the plan makes it wait for question 2 below. New X17 signal samples also need the
+production sizing is in `MX17_Geant/HANDOFF.md`. The library settings are decided (Dylan, 2026-12-17; section 5,
+decision 3): 5 billion neutrons, the measured drift gap of each chamber, the best estimate of the gas pressure,
+Ar/iso 90/10 and the chamber distance of decision 1. **The production is not started now: Paper I comes first.** New X17 signal samples also need the
 lifetime of 4.9 ps with the prompt case next to it. The old `nose` library cannot be repaired, since its chambers are 5 mm too close.
 
 ### 3.3 The response kernels
@@ -194,24 +197,31 @@ their amplitude deficit of a factor 1.7 to 1.9.
 ## 5. Order of work
 
 **Decisions for Dylan**
-1. Chamber distance 239.6 mm (A, C) and 239.1 mm (B, D) in place of 234.6 mm. The audit suggests yes. It blocks stage 3. **Still open (2026-12-17): no decision from Dylan is recorded.**
+1. ~~Chamber distance~~ **Decided 2026-12-17 afternoon for the simulation: 239.6 mm (A, C) and 239.1 mm (B, D)**
+   ("Do the chamber distance that the analysis suggests and gives us the best data-driven & consistent results. Ask me
+   if there's a conflict."). The n_TOF analysis frame (234.6 / 234.1 mm) moves when the n_TOF work resumes, not now.
 2. Delete four superseded stage-3 directories on ucla (132 GB) to make room. The audit suggests yes. It blocks stage 3.
-3. One new Geant4 library, after the header is completed. We suggest yes. **Size decided: 5 billion neutrons** (Dylan, 2026-12-17T10:47: "Sure let's do 5 billion neturons"). In the same message he asked what decision 3 was, so whether to produce the library now is implied but not stated. To confirm.
+3. ~~One new Geant4 library~~ **Decided 2026-12-17:** 5 billion neutrons (10:47: "Sure let's do 5 billion
+   neturons"); in the afternoon the settings: the measured drift gap of each chamber (Dylan worries the gap may differ
+   mounted vertically at n_TOF against horizontally on the bench: recheck later), the best estimate of the gas
+   pressure, Ar/iso 90/10. **Not started now: Paper I first.**
 4. Reopen the X asymmetry. We suggest yes.
 
-**Questions for Stephan** (both decide something above)
+**Questions for Stephan**
 1. ~~Was a new screen, 486 µm on 780 µm, used on 8 to 10 June?~~ Settled by Dylan on 2026-12-16: 486 on 780 µm is the value for A–E. The question stays open for the record only.
-2. What fills the 1.70 mm slot under the board in the CAD? If something is glued under the board, the Geant4 board changes again, so this should be known before the production starts. **Still open (2026-12-17).** Bertrand guesses the MUX board. Dylan asked on 2026-12-17 whether it was room for a larger board, and where the empty space would be, and made no decision. Stephan's notebook (p. 81) says board C was glued on the Rohacell.
+2. ~~What fills the 1.70 mm slot under the board in the CAD?~~ **Settled by Dylan, 2026-12-17 afternoon:** nothing;
+   only the 5 mm Rohacell is glued directly under the board. The Geant4 board (0.53 mm directly on the Rohacell)
+   stands. The pad vias are not filled and the 5 mm window gap is flushed (same message).
 
 **Steps**
 
 | # | step | waits for |
 |---|---|---|
-| 1 | n_TOF stage 3 of pass 2, then the downstream analyses | decisions 1 and 2 |
+| 1 | n_TOF stage 3 of pass 2, then the downstream analyses | **not now (Paper I first)**; then decision 2 |
 | 2 | Asymmetry: one phase per board on the October survey | decision 4 |
 | 3 | Correct D in the γ-flash accounting and redo the recovery fits | nothing |
-| 4 | Complete the Geant4 header, rebuild on lxplus, test cluster (**done 2026-12-17**: header `7d345c6` + replica fix `3d82172`; the first test cluster 4883147 found the bug, the sizing test is 4883152) | question 2 for the final version |
-| 5 | Geant4 production, digitisation, and the comparisons of section 3.2 | steps 1 and 4, decision 3 |
+| 4 | Complete the Geant4 header, rebuild on lxplus, test cluster (**done 2026-12-17**: header `7d345c6` + replica fix `3d82172`; the first test cluster 4883147 found the bug, the sizing test is 4883152) | nothing (question 2 settled) |
+| 5 | Geant4 production, digitisation, and the comparisons of section 3.2 | **not now (Paper I first)**; settings decided (decision 3) |
 | 6 | Kernels at 486/780 µm, and the asymmetry in the full simulation | step 2 |
 | 7 | Field-cage potential and the edge bias | nothing |
 | 8 | Paper text: strips (done 2026-12-16, `RESISTIVE_STRIPS_REWRITE.md`), sheet resistance, asymmetry, the sentence on chamber E | steps 2 and 7 |

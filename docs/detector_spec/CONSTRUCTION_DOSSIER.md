@@ -122,7 +122,7 @@ Det-3 board is the June chamber A.
 | layer | value | status | source / note |
 |---|---|---|---|
 | entrance window | Mylar 60 µm, aluminised on one side with 0.2 µm (200 nm) of Al, the Al facing away from the chamber | [S], relayed by Dylan 2026-12-16 | replaces 40 µm Mylar |
-| gas gap | 5.0 mm between the window and the cathode. Whether the chamber gas flushes it is not known; the model assumes it does | CAD; flushing [?] | spec.py |
+| gas gap | 5.0 mm between the window and the cathode, **flushed by the chamber gas** (Dylan, 2026-12-17: "There should be some gas flow to the 5mm window, as we see the outer mylar inflate when we pump gas.") | CAD; flushing [D] | spec.py |
 | drift cathode | Kapton 50 µm with 9 µm of copper on one side | [S], relayed by Dylan 2026-12-16 [≠] | Dylan: "Should just be one side and I think 9um, whatever was in the Overleaf paper ... he confirmed". Stephan's test-report outline says "Double copper drift + mylar window"; Dylan's statement is used. Which side faces the drift gas is assumed |
 | drift gap | 30.000 mm design (Al frame is the spacer). Measured: A 28.19 ± 0.19 mm (geometric) and 28.4 ± 0.3 mm (velocity × duration); B 31.4, C 29.4, D 29.4, E 29.5 mm (velocity × duration); all geometric gaps agree within 1.5 mm. The windows were built by hand [D] | CAD, [M] | §5.1 |
 | drift HV | some drift cathodes could not go above 800 V | [D] 2026-11-25 | |
@@ -146,15 +146,14 @@ Det-3 board is the June chamber A.
 | L7 | 9 µm foil plated to 30 µm; only the 0.65 mm via lands under the pads ("only for the vias") | [B][G] | the "GND" of the design sheet is wrong |
 | dielectric | 28 µm EM-528 prepreg + 25 µm UBE Upisel | [B] | |
 | L8 bottom | no copper ("the copper is removed during the production") | [B] | |
-| **board total** | **530 µm** by the production stack-up and by the offer (500 µm in the active area, where L3 has no copper). The mechanical CAD has a 1.70 mm body. What fills the difference is **not known**. Bertrand: "May the 1,7 is the MUX board ?" Dylan asked on 2026-12-17 whether it was room for a larger board, and decided nothing. Stephan's notebook (p. 81): "C collage sur rohacell" (board C glued on the Rohacell) | [B] vs CAD [≠] | open, for Stephan; Geant4 uses 0.53 mm since 2026-12-14 |
-| vias | Ø 0.25 mm, L3→L4 and L4→L7, one per pad, a land on every layer crossed; "not filled but blind" (written on the L3→L4 row only). Whether the pad vias (L4→L7) are open is not known; 20 µm barrel plating is assumed | [G][B]; [?] | |
+| **board total** | **530 µm** by the production stack-up and by the offer (500 µm in the active area, where L3 has no copper). The mechanical CAD has a 1.70 mm body. **Nothing fills the difference: only the 5 mm Rohacell is glued directly under the board** (Dylan, 2026-12-17 afternoon: "Only the rochelle was glued directly under the board"). In the STEP file the space between the Rohacell top and the frame bottom is 1.600 mm, a generic board thickness; the screws clamp flange, frame, board and Rohacell toward the plate, so the stack closes by 1.17 mm and the drift gap and window-to-mesh distance do not change. Stephan's notebook (p. 81) agrees: "C collage sur rohacell" | [B]; [D] | Geant4 uses 0.53 mm directly on the Rohacell since 2026-12-14 |
+| vias | Ø 0.25 mm, L3→L4 and L4→L7, one per pad, a land on every layer crossed; "not filled but blind" (Bertrand, L3→L4 row). **The pad vias (L4→L7) are not filled either: open, plated barrels** (Dylan, 2026-12-17). The barrel plating, 20 µm, is assumed | [G][B][D] | |
 | board face | 470 × 470 mm in the Gerber analysis; the offer says 475 × 475 mm. The mismatch is not explained | [G] vs [Q] [≠] | |
-| behind the board | Rohacell 5 mm (grade and attachment not known); back foil Mylar 60 µm with 0.2 µm Al on one side, Al facing away from the chamber [S, relayed by Dylan 2026-12-16; was 25 µm without Al]; Al plate 8 mm with a 402 × 402 mm aperture (nothing behind the active area) | CAD / [?] | "Readout on rohacell" [S] |
+| behind the board | Rohacell 5 mm, **glued directly under the board** (Dylan, 2026-12-17; grade not known; whether the back foil is bonded to the Rohacell is not known); back foil Mylar 60 µm with 0.2 µm Al on one side, Al facing away from the chamber [S, relayed by Dylan 2026-12-16; was 25 µm without Al]; Al plate 8 mm with a 402 × 402 mm aperture (nothing behind the active area) | CAD / [?] | "Readout on rohacell" [S] |
 | front end | M1 cards on the board edge (pogo pins onto the connector pads, MEC8 outputs), DREAM; 1024 channels per chamber, no multiplexing; Hitachi and Samtec cables, about 1.5–2 m long (Dylan, 2026-12-16) | CAD, [D] | |
 
-The 1.70 mm against 0.53 mm question matters only behind the measurement (backscatter), not for the material in front
-of the drift volume. The board itself is settled at 0.53 mm (2026-12-14); what remains is whether something else fills
-the 1.70 mm slot of the CAD.
+The 1.70 mm against 0.53 mm question is settled. The board is 0.53 mm (2026-12-14), and nothing fills the rest of the
+CAD's slot (Dylan, 2026-12-17): the Rohacell is glued directly under the board.
 
 ## 4. Production at Saclay, and what went wrong
 
@@ -215,17 +214,17 @@ not yet mastered it: each step has some probability of failing, and the yield wa
 
 1. ~~Resistive strip width and pitch~~ **Settled 2026-12-16 (Dylan): 486 µm on 780 µm for A–E**, from the microscope photos of the June boards and the absent 683 µm beat on A, B and E. The Jan–May strips are the M-Cube (TomoMu) screen, 683 µm. For the record only: was a new screen made for 8–10 June?
 2. ~~Pillars~~ **Decided 2026-12-16 (Dylan): Ø 0.6 mm on 4.68 mm, the bulk Gerber at face value.** Still open, for Stephan: what do his labels "top 940" and "bot 670" measure? (The photos give 0.69–1.05 mm depending on the edge.)
-3. Readout board: answered by Bertrand 2026-12-14, the board is 0.53 mm. Still for Stephan: the CAD has a 1.70 mm
-   slot for it. What fills it, and how are the board and the Rohacell attached? Dylan asked this again on 2026-12-17
-   and made no decision.
+3. ~~Readout board and the 1.70 mm slot~~ **Settled.** Bertrand 2026-12-14: the board is 0.53 mm. Dylan 2026-12-17:
+   nothing fills the rest of the CAD's slot; only the 5 mm Rohacell is glued directly under the board.
 4. Insulator above the pads: answered by Bertrand 2026-12-14, 25 µm UBE Upisel + 28 µm EM-528 prepreg. Still open [to
-   Bertrand, if a follow-up is sent]: is 28 µm the thickness before or after pressing, and are the pad vias open?
+   Bertrand, if a follow-up is sent]: is 28 µm the thickness before or after pressing? (The pad vias are not filled:
+   decided by Dylan 2026-12-17. Only the barrel plating thickness is unknown, 20 µm assumed.)
 5. ~~Drift cathode~~ **Answered 2026-12-16 (Stephan, via Dylan): 50 µm Kapton, 9 µm of copper on one side.**
 6. Why the plain-pattern screen was wrong ("explain ???" in his note).
 7. Resistance values of the strips: the bulk-lab readings arrived (direct multimeter readings in MΩ; Stephan: about 3 MΩ/□, ± 40–50 %). **No value is chosen for the papers** (for Dylan).
 8. Board history: which boards were re-printed or re-bulked, and how many times, before June.
 9. Field cage: **mostly answered 2026-12-16** (`FIELD_CAGE.md`: rings from the CAD, assembly from Dylan, chain from the currents). Still open: chamber B's chain (never fitted, or removed?), the missing link in chamber E's chain, and the resistor value.
-10. Rohacell grade and attachment (the back foil is answered: 60 µm Mylar + 0.2 µm Al, Al facing away).
+10. Rohacell grade, and whether the back foil is bonded to the Rohacell (the attachment of the Rohacell is decided: glued directly under the board, Dylan 2026-12-17; the back foil is answered: 60 µm Mylar + 0.2 µm Al, Al facing away).
 13. Sanding grit: 800 (his note) or 4000 (his notebook)?
 14. Mesh steel grade (stainless; no source gives the grade).
 11. The Nov 2025 RD5 tests: is there a written result (plain vs strip, ESL vs Saral)? Only the run configurations are in

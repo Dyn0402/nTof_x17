@@ -39,6 +39,7 @@ What we are not sure about
 5. The Ni/Au finish on the top copper: what are the nickel and gold thicknesses?
 
 6. Are the vias filled (resin or copper) or left open?
+   [Settled 2026-12-17, Dylan: the pad vias are NOT filled. Do not ask again; only the barrel plating thickness is unknown.]
 
 The lowest copper layer (L7)
 

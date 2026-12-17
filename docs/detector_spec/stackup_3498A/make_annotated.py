@@ -59,7 +59,7 @@ vias = [("Ø0.25 mm, L3 to L4", "DFS3498A_pla1-2"),
         ("Ø0.25 / Ø0.50 mm, L4 to L7: one per pad, with a land on each layer it crosses", "DFS3498A_pla2-5")]
 for i, (d, f) in enumerate(vias):
     ws[f"A{r+1+i}"] = d; ws[f"C{r+1+i}"] = f; ws[f"A{r+1+i}"].alignment = wrap
-ws[f"F{r+1}"] = "Filled or open?"; ws[f"G{r+1}"] = "?"
+ws[f"F{r+1}"] = "Filled or open?"; ws[f"G{r+1}"] = "?"  # the question as sent to Bertrand (2026-12); settled by Dylan 2026-12-17: the pad vias are NOT filled
 for col in "FG": ws[f"{col}{r+1}"].fill = unsure
 r = 24
 ws[f"A{r}"] = "Not part of the circuit stack"; ws[f"A{r}"].font = bold

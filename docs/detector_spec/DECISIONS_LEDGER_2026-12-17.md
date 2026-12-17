@@ -116,7 +116,7 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 | item | current value | status | primary source | superseded | notes |
 |---|---|---|---|---|---|
 | Gas frame | Aluminium, 410 mm aperture; it is the drift-gap spacer | CAD | `FIELD_CAGE.md:40`; Paper I | | |
-| Behind the board | **Rohacell 5 mm** (grade unknown), then the back foil, then an **8 mm Al plate with a 402 × 402 mm aperture** | CAD; [S] "Readout on rohacell" | `CONSTRUCTION_DOSSIER.md:147` | | Rohacell grade and attachment are OPEN; notebook p. 81 says board C was glued on the Rohacell. Dylan (figure feedback) doubted that the back Al plate is much longer than the Rohacell |
+| Behind the board | **Rohacell 5 mm** (grade unknown), then the back foil, then an **8 mm Al plate with a 402 × 402 mm aperture** | CAD; [S] "Readout on rohacell"; attachment **DECIDED** | `CONSTRUCTION_DOSSIER.md:147`; Dylan 2026-12-17 afternoon S/edd8bcff: "Only the rochelle was glued directly under the board" | | **The Rohacell is glued directly under the board** (decided, see §1 "slot"; notebook p. 81 agrees). Rohacell grade is OPEN, and whether the back foil is bonded to the Rohacell is OPEN. Dylan (figure feedback) doubted that the back Al plate is much longer than the Rohacell |
 | Electronics | DREAM, used because it was available (made for trackers, not TPCs; "Not really much issue using DREAM for TPC") | DECIDED (wording) | Dylan 2026-12-16T09:08 and 12:17 S/2f48acef; hub note 15 Dec | | |
 | Cables | **Hitachi and Samtec**; about 1.5–2 m between board and electronics, hence a large capacitance | DECIDED | Dylan 2026-12-16T12:17 S/2f48acef: "We used both hitachi and samtec"; 09:08: "the large capacitance of the detector and 1.5/2m cables" | | No measured capacitance exists |
 
@@ -135,7 +135,7 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 
 | item | current value | status | primary source | superseded | notes |
 |---|---|---|---|---|---|
-| Mesh distance from the beam axis at n_TOF | **239.6 mm (A, C) / 239.1 mm (B, D)**, the value the analysis audit suggests (CAD + July survey). The analysis frame still uses 234.6 / 234.1 mm until the n_TOF work resumes | **DECIDED** (Dylan, 2026-12-17 afternoon S/edd8bcff: "Do the chamber distance that the analysis suggests and gives us the best data-driven & consistent results. Ask me if there's a conflict.") | July survey: mylar window faces 204.5 / 204.0 mm (40.9 cm A–C, 40.8 cm B–D, halved); CAD: 35.01 mm window face to readout (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`). Dylan 2026-11-24T15:59 S/d006ab29: "I was also not aware of this distance change, so hopefully this can be explained to me in the next n_TOF tracking session" | | This is "decision 1" of `REWORK_PLAN_2026-12-16.md` §5. No later message from Dylan decides it. The κ test does not decide it (added 2026-12-16) |
+| Mesh distance from the beam axis at n_TOF | **239.6 mm (A, C) / 239.1 mm (B, D)**, the value the analysis audit suggests (CAD + July survey). The analysis frame still uses 234.6 / 234.1 mm until the n_TOF work resumes | **DECIDED** (Dylan, 2026-12-17 afternoon S/edd8bcff: "Do the chamber distance that the analysis suggests and gives us the best data-driven & consistent results. Ask me if there's a conflict.") | July survey: mylar window faces 204.5 / 204.0 mm (40.9 cm A–C, 40.8 cm B–D, halved); CAD: 35.01 mm window face to readout (`rerun/ntof/improve/reaudit/MESH_DISTANCE.md`). Dylan 2026-11-24T15:59 S/d006ab29: "I was also not aware of this distance change, so hopefully this can be explained to me in the next n_TOF tracking session" | | This was "decision 1" of `REWORK_PLAN_2026-12-16.md` §5, decided 2026-12-17 afternoon for the simulation. The n_TOF analysis frame (234.6 / 234.1 mm) moves when the n_TOF work resumes, not now. The κ test does not decide it (added 2026-12-16) |
 | Window distance from the target, for diagrams | about 20 cm (the Geant4 SimConfig has 20.4 cm); idealised diagrams use a 30 mm gap and 230 mm to the readout | DECIDED (diagram convention) | Dylan, `Paper I v2 Feedback.md` Fig. 2 item: "use ~30mm as the drift gap ... just do 230 mm" | | Applies to idealised figures only |
 | Chamber names | **A = det3, B = det2, C = det6, D = det7, E = det4** (A–D at n_TOF EAR2, E on the bench and at SPS H4) | DECIDED (2026-11-03) | memory `public-chamber-names.md`; the transcript of 11-03 is no longer on disk | | Board letters in run configurations ("board B/C/D") are not chamber letters |
 | Terminology | "resistive strips", never "stripes" | DECIDED | memory `feedback_resistive-strips-not-stripes` | | |
@@ -146,7 +146,7 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 | item | current value | status | primary source | superseded | notes |
 |---|---|---|---|---|---|
 | Library size | **5 billion neutrons** | DECIDED | Dylan 2026-12-17T10:47 S/edd8bcff: "Sure let's do 5 billion neturons" | 1 billion (the session's proposal) | |
-| "Decision 3": produce the new library at all | **Yes, 5e9 neutrons, but NOT now: Paper I first, no n_TOF analysis today.** Library settings decided: chamber distance as above, **the measured drift gap of each chamber** (Dylan worries the gap may differ mounted vertically at n_TOF against horizontally on the bench: recheck later), **the best estimate of the gas pressure** | DECIDED (Dylan, 2026-12-17 afternoon S/edd8bcff) | Same message also asks "What is decision 3?" Decision 3 was "Do we produce the new Geant4 library?" (assistant message 2026-12-17T02:49) | | Literal reading: Dylan chose the size while asking what decision 3 was. The plan also makes the production wait for Stephan's answer on the 1.70 mm slot |
+| "Decision 3": produce the new library at all | **Yes, 5e9 neutrons, but NOT now: Paper I first, no n_TOF analysis today.** Library settings decided: chamber distance as above, **the measured drift gap of each chamber** (Dylan worries the gap may differ mounted vertically at n_TOF against horizontally on the bench: recheck later), **the best estimate of the gas pressure** | DECIDED (Dylan, 2026-12-17 afternoon S/edd8bcff) | Same message also asks "What is decision 3?" Decision 3 was "Do we produce the new Geant4 library?" (assistant message 2026-12-17T02:49) | | Dylan chose the size at 10:47 while asking what decision 3 was, then settled the settings and the timing in the afternoon. The slot question no longer holds the production back (§1: nothing fills the slot) |
 | Geometry the library must carry | Everything in sections 1–5 above; in particular pillars Ø 0.6 mm, board 0.53 mm, strips 486 on 780 µm, mesh MS-400/19 at 23 µm, windows 60 µm Mylar + 0.2 µm Al outside, field cage 3 × 5 mm rings of 17 µm Cu | from this ledger | | 0.88 mm pillars (7d345c6) | The header's own commit history is not a primary source; audit it against this ledger |
 | Modelling assumptions not reviewed by Dylan | Pillars as straight cylinders; ring copper replaces the top 17 µm of FR4 rather than sitting on it | ASSUMED | assistant message 2026-12-17T02:49 S/edd8bcff, "Risks nobody has reviewed" | | |
 
@@ -172,8 +172,12 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 6. **Sheet resistance.** Stephan: about 3 MΩ/□ ± 40–50 %. Probe conversion (DERIVED): 4.0 ± 0.7. Charge spread
    (DERIVED): 3.6 ± 0.7. An analysis README proposes 3.8 ± 0.5. Dylan has not chosen a value for the papers.
    Dylan's own 14:30 reading (notebook in Ω/□) was overruled at 15:39 by Stephan's answer (direct readings in Ω).
-7. **Board thickness against the CAD.** The board is 0.53 mm (Bertrand). The CAD draws 1.70 mm. What fills the
-   difference is not known. Bertrand guesses the MUX board; Dylan asked whether it is wiggle room for a larger board.
+7. **Board thickness against the CAD.** The board is 0.53 mm (Bertrand). The CAD draws 1.70 mm. **Settled by Dylan
+   2026-12-17 afternoon: nothing fills the difference; only the 5 mm Rohacell is glued directly under the board.** In
+   the STEP file the space between the Rohacell top (z 271.247) and the frame bottom (z 272.847) is 1.600 mm, a generic
+   board thickness, and the 1.70 mm board solid overlaps the frame by 0.1 mm. The 32 long screws clamp the window
+   flange, the frame, the board and the Rohacell toward the plate, so with the 0.53 mm board the stack closes by
+   1.17 mm. The drift gap and the window-to-mesh distance are set by the frame and do not change.
 8. **Mesh steel grade.** Paper I v2 says AISI 316. Dylan says "stainless I think" and that the grade is not known. No
    primary source gives 316.
 9. **Passivated length.** Dylan's note of 25 November said "something like 1cm (double check this)". Stephan says
@@ -184,7 +188,8 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
     sections alternating copper and no copper) agrees with the CAD.
 12. **Cathode copper.** Stephan's outline says "double copper drift". Dylan relays one side, 9 µm, confirmed by Stephan.
 13. **Window and mesh distance at n_TOF.** The analysis places the mesh at 234.6 mm, the CAD and survey at 239.6 mm.
-    This is pending Dylan (section 10).
+    Decided 2026-12-17 afternoon: 239.6 / 239.1 mm for the simulation; the analysis frame moves when the n_TOF work
+    resumes.
 14. **Board size.** The offer says 475 × 475 mm; the Gerber analysis uses a 470 × 470 mm face.
 
 ## 10. Open items (no primary source settles them)
@@ -197,7 +202,7 @@ For Dylan:
 For Stephan (from records only; no new measurement is possible):
 
 - ~~The 1.70 mm slot~~ and ~~the window-gap flushing~~: settled by Dylan 2026-12-17 afternoon S/edd8bcff.
-- Rohacell grade; overpressure on the bench and at n_TOF.
+- Rohacell grade; whether the back foil is bonded to the Rohacell; overpressure on the bench and at n_TOF.
 - Mesh steel grade.
 - Which chambers had photoresist residue; which link of chamber E's resistor chain is missing; whether chamber B's
   chain was never fitted or was removed; the resistor value.

@@ -21,13 +21,13 @@ Sources (docs/detector_spec/CONSTRUCTION_DOSSIER.md has each one):
   resistive strips: 486 um wide on a 780 um pitch (microscope photos of the June boards, 2026-12-15; Dylan agreed
         2026-12-16); 10 um thick (Stephan, 2026-12-15); paste as C/H/O 1.4 g/cm3.
   readout board: the production stack-up of board 3498-A (Bertrand Mehl, CERN MPT, 2026-12-14;
-        docs/detector_spec/stackup_3498A): 25 um Upilex + 28 um prepreg, pads 30 um, 100 um prepreg, Y strips 17 um,
-        100 um core, X strips 17 um, 100 um prepreg, via lands 30 um, 28 um prepreg + 25 um Upilex. 500 um in the active area, where the
+        docs/detector_spec/stackup_3498A): 25 um UBE Upisel + 28 um prepreg, pads 30 um, 100 um prepreg, Y strips 17 um,
+        100 um core, X strips 17 um, 100 um prepreg, via lands 30 um, 28 um prepreg + 25 um UBE Upisel. 500 um in the active area, where the
         L3 top copper is absent (530 um with it). Copper coverages from the Gerbers (spec.py): pads 0.760, Y 0.458,
         X 0.457, L7 lands 0.53.
   via barrels (row added 2026-12-14): every one of the 512 x 512 pads has a plated via from L4 to L7, drilled
-        0.25 mm, on the 0.78 mm pad pitch, not filled (Bertrand said "not filled" for the L3-L4 vias; we take it for the
-        pad vias too). The barrel is a copper tube. Its length is the dielectric and strip copper between the bottom of
+        0.25 mm, on the 0.78 mm pad pitch, not filled (Bertrand said "not filled" for the L3-L4 vias; Dylan settled on
+        2026-12-17 that the pad vias are not filled either). The barrel is a copper tube. Its length is the dielectric and strip copper between the bottom of
         the L4 pads and the top of the L7 lands, L = 100 + 17 + 100 + 17 + 100 = 334 um (the parts of the barrel inside
         the L4 and L7 copper are left to the pad and land rows, whose Gerber coverage counts the drilled hole as copper).
         The plating thickness t is not given by Bertrand; we assume t = 20 um (the foils are plated from 9 to about

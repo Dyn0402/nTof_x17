@@ -58,7 +58,8 @@ His other answers, from column G of the annotated sheet:
 - The three 100 µm dielectrics are all EM-370. The two thin prepregs are EM-528.
 - L7 "GND": "Only for the vias". Our reading of the Gerber was right.
 - Vias: "not filled but blind". He wrote this on the row of the L3 to L4 vias, which was the only row that carried the
-  question. We take it to hold for the pad vias (L4 to L7) as well, but that is not confirmed.
+  question. **The pad vias (L4 to L7) are not filled either** (Dylan, 2026-12-17: "We have already established that pad
+  vias are NOT filled"). They are open, plated barrels.
 - Board thickness 0.53 mm against 1.70 mm in our CAD: "May the 1,7 is the MUX board ?" So Bertrand knows of nothing
   that would make the readout board 1.70 mm thick.
 
@@ -111,8 +112,8 @@ acrylic glue, which gave an effective thickness of 70.5 µm (expressed as Kapton
 the production stack-up the effective thickness is between 44 µm and 58 µm. The range covers two things we do not
 know. The first is whether the 28 µm is the thickness before or after the resin flows into the 100 µm gaps between
 the 30 µm thick pads (28 µm or 20.8 µm over the pads). The second is the permittivity of the two materials (3.2 to
-3.5 for the polyimide, 3.2 to 3.8 for a prepreg this rich in resin). The unfilled pad vias could take more resin and
-thin the layer further. The glass cloth of the prepreg sets a floor near 40 µm.
+3.5 for the polyimide, 3.2 to 3.8 for a prepreg this rich in resin). The pad vias are not filled, so they could take
+more resin and thin the layer further. The glass cloth of the prepreg sets a floor near 40 µm.
 
 | stack over the pads | effective thickness (µm) | capacitance per area, relative to the model | prompt sum rule S(0)/C(0) |
 |---|---|---|---|
@@ -146,10 +147,12 @@ permittivity of 4.1 at 1 GHz, EM-528 has 3.5 to 3.8 depending on the resin conte
 
 ### Not modelled
 
-- The pad vias. Each of the 262 144 pads has a plated hole of 0.25 mm diameter from L4 to L7, 334 µm deep, and
-  Bertrand wrote "not filled but blind" on the L3 to L4 row only, so whether the pad vias are open is not known. If the plating in the hole is 20 µm thick (our assumption), the barrels hold
-  as much copper as a full sheet of about 9 µm. That is about 0.06 % of a radiation length, behind the gas. Neither
-  Geant4 nor the material table of Paper I includes it.
+- The pad vias. Each of the 262 144 pads has a plated hole of 0.25 mm diameter from L4 to L7, 334 µm deep. The pad
+  vias are not filled (Dylan, 2026-12-17), so each is an open copper tube. If the plating in the hole is 20 µm thick
+  (our assumption; the plating thickness is the only unknown), the barrels hold as much copper as a full sheet of about
+  9 µm. That is about 0.06 % of a radiation length, behind the gas. The material table of Paper I carries it as a row
+  since 2026-12-14. The Geant4 header of 2026-12-17 (b3f1a78) has the via lands but no barrels; the simulation agent
+  owns that change.
 - The Ni/Au finish. It is on the top copper only, which is outside the active area.
 
 ## What is still open
@@ -157,14 +160,13 @@ permittivity of 4.1 at 1 GHz, EM-528 has 3.5 to 3.8 depending on the resin conte
 Items 2 to 5 were left out of the email of 2026-12-16 on purpose (Dylan: is it critical?). The reconstruction uses none
 of them, and item 2 moves the simulated prompt signal by 1 to 2 % only. We quote the range instead.
 
-1. **The 1.70 mm of the mechanical CAD.** The CAD has a 1.70 mm slot for the readout board between the gas frame and
-   the Rohacell. The board is 0.53 mm. Bertrand suggests the 1.70 mm is the multiplexing card. Whether anything else
-   sits under the board at Saclay (a stiffener, glue) is a question for Stephan. Dylan asked on 2026-12-17 whether
-   the slot was room for a larger board and where the empty space would be; he made no decision. Stephan's notebook
-   (p. 81) says board C was glued on the Rohacell. Until Stephan answers, Geant4 puts the 0.53 mm board directly on
-   the Rohacell.
+1. ~~The 1.70 mm of the mechanical CAD~~ **Settled by Dylan, 2026-12-17:** nothing fills the slot; only the 5 mm
+   Rohacell is glued directly under the board. The CAD's space between the Rohacell top and the frame bottom is
+   1.600 mm, a generic board thickness, and the screws close the stack by 1.17 mm, so the drift gap and the
+   window-to-mesh distance do not change. Geant4 puts the 0.53 mm board directly on the Rohacell.
 2. Whether 28 µm is the thickness of the top prepreg before or after pressing (the question above).
-3. Whether the pad vias (L4 to L7) are open like the L3 to L4 vias.
+3. ~~Whether the pad vias are open~~ **Settled by Dylan, 2026-12-17: not filled.** Only the barrel plating thickness
+   is unknown (20 µm assumed).
 4. Whether the Gerber files of 2025-05-23 are the production revision (the inner layers are consistent with it).
 5. The grade of EM-370 and the glass style of the prepregs. These matter only for the permittivity and the radiation
    length at the level of a few percent.
