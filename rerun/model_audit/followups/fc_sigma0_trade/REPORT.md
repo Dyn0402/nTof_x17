@@ -86,6 +86,34 @@ induction footprint is 0.051 mm instead of 0.069 mm. This does not change the co
 below the fitted 0.3 mm and below the 0.78 mm pitch. `wft.model.CORE_SIGMA` (0.07 mm) is not changed for the same
 reason. The numbers above are left as they were computed.
 
+## Addendum 2026-12-16/17: the head-on arms with the 486 µm strips
+Paper IIa quotes σ0 = 0.30 mm for all chambers and both views "from the beam measurement at normal incidence", which is item 5.
+The X arms with the across-strip term bound the spread by the strip box w²/12, and they ran with w = 0.55 mm. We reran the three SPS
+fields on lxplus (condor 4883146, 36 jobs, all exit 0, no retries; code 646a530): X and Y with w = 0.486 mm, and X again with w = 0.55 mm
+on the same code. The same 800 events per view were selected. `rerun_w486.py` → `results/fc_headon_w486.json`.
+
+| SPS field | model | October (0.55) | today's code, 0.55 | today's code, 0.486 |
+|---|---|---|---|---|
+| 243 V/cm | σ0 common, production X (prod_c) | 0.295 | 0.337 | 0.337 |
+| | σ0 common, X with the across-strip term (c_all) | 0.295 | 0.333 | 0.337 |
+| | σ0 X with the term (free) | 0.296 | 0.303 | 0.309 |
+| 156 V/cm | prod_c | 0.287 | 0.342 | 0.342 |
+| | c_all | 0.289 | 0.320 | 0.323 |
+| | free X | 0.232 | 0.337 | 0.341 |
+| 96 V/cm | prod_c | 0.303 | 0.327 | 0.327 |
+| | c_all | 0.278 | 0.310 | 0.313 |
+| | free X | 0.295 | 0.294 | 0.301 |
+
+**The strip width does not matter.** Going from 0.55 to 0.486 mm on the same code moves the common σ0 by 0 to +0.005 mm and σ0 of X
+with the term by +0.004 to +0.007 mm. The production arms do not use the box. The χ² gain of the across-strip term falls from 0.8–1.2 %
+to 0.5–0.8 %. So the geometry leaves the quoted 0.30 mm unchanged.
+
+**The code does matter, and this is not understood yet.** On today's code the same arms give a common σ0 of 0.31 to 0.34 mm, against
+0.28 to 0.30 in October. The events are the same. The reference fit of each event now places t0 on a different 60 ns sample in about
+half of the events (quartiles of the shift −60 and +60 to +555 ns on X), at the same χ² (median ratio 1.000). The grid re-optimises t0
+only within ±5 ns, and σ0 trades with Dp through the drift time, so the t0 label moves σ0 (Dp_y falls from 0.0075 to 0.005). The
+±0.02 mm quoted for σ0 therefore does not include the choice of t0 on head-on tracks. The production value 0.30 mm is not changed by this.
+
 ## Files
 Scripts: fc_headon_grid.py, analyse_fc_headon.py, common_sigma0.py, stackup_induction.py, fc_arm.py, make_fc_dag.py,
 trade_analysis.py, make_fc_figures.py. Results: results/{fc_headon,common_sigma0,stackup_induction,fc_trade}.json.
