@@ -33,7 +33,7 @@ and is it on the final chambers? The exploded view would fit well here. Could yo
 pictures we have are 325 pixels wide.}
 
 \emph{The drift volume.} A lepton from the target first crosses the window, which closes the gas volume, and a 5\,mm
-gap of chamber gas. The window is a 60\,\textmu m Mylar foil aluminized on one side with 0.2\,\textmu m of aluminum,
+gas gap. The window is a 60\,\textmu m Mylar foil aluminized on one side with 0.2\,\textmu m of aluminum,
 and the aluminum faces away from the chamber. It then crosses the drift cathode, a 50\,\textmu m Kapton foil clad with
 copper on one side, 9\,\textmu m thick. The drift gap between the cathode and the mesh is 30\,mm by design. It is set by the aluminum frame of the
 chamber and lined by a field cage of four printed circuit boards, one on each side. Three copper bands, 5\,mm wide,
@@ -44,6 +44,9 @@ down to ground (\cref*{I-sec:edge}\ofI{}). Chamber~E has only two of the three r
 resistor chain. On chamber~A we measure the gap from the geometry of inclined tracks to be 28.2\,mm (\cref*{I-sec:gap}\ofI{}).
 \askStephan{Field cage: the ring dimensions now come from the 3D model (2026-12-16). Is chamber B's chain missing,
 or was it never fitted? What value are the resistors?}
+\askDylan{The 5\,mm between the window and the cathode is in the CAD, but we have no record of whether the chamber gas
+flushes it (ledger of 2026-12-17, \S4). The text now says ``gas gap'' rather than ``chamber gas''. The material table
+counts it as Ar/iC$_4$H$_{10}$ (0.004\,\% of a radiation length; air would be 0.002\,\%), so nothing quoted depends on it.}
 
 \emph{The amplification stage.} The mesh is a woven mesh of stainless steel with 19\,\textmu m wires and
 45\,\textmu m openings (Asada MS-400/19, 400 wires per inch), calendered from 42\,\textmu m to a thickness of
@@ -56,12 +59,21 @@ The pillars are 0.6\,mm in diameter on a 4.68\,mm grid, as drawn on the bulk mas
 active area. Depending on the UV exposure, a pillar can come out larger than the mask. A pillar is also not a perfect
 cylinder. The UV light enters from the top, so the top of the photoresist receives the largest dose and the dose falls
 with depth. In addition, the developer washes the less exposed photoresist away from the sides of the pillar. For
-these two reasons the top of a pillar can be wider than its middle and its bottom. On a June board the top cap of a
-pillar measures 0.69\,mm under the microscope.
+these two reasons the top of a pillar can be wider than its middle and its bottom. Microscope photographs of a June
+board show pillars larger than the mask. Seen from above, a pillar has a flat center 0.69\,mm across inside a dark
+ring 1.05\,mm across. Seen from below, its bright rim is 0.75 to 0.77\,mm across. From these photographs
+alone we cannot tell which edge belongs to which height of the pillar.
+\askDylan{Pillar shape (ledger of 2026-12-17, \S9.2). Your statement that the top can be wider than the middle and the
+bottom is kept, and Stephan's labels agree (``top 940'', ``bot 670''). Our own reading of the microscope photographs
+(\texttt{docs/detector\_spec/microscope\_2026-12-15/FINDINGS.md}, \S4) went the other way: a 0.69\,mm flat top on a
+cap that widens to about 1.05\,mm lower down. The text used to quote only the 0.69\,mm ``top cap'' next to your
+statement, which mixed the two readings. It now gives the three measured edges without saying which height each one
+is. We do not know which edge Stephan's labels measure. The model stays at the 0.6\,mm mask, as you decided.}
 
 
 \emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
-that covers the pads, and they are about 10\,\textmu m thick after curing. Microscope photographs of two of the June
+that covers the pads, and they are about 10\,\textmu m thick. This thickness is the estimate of the bulk
+laboratory, and it was not measured after the curing. Microscope photographs of two of the June
 boards show strips 486\,\textmu m wide at their foot, with gaps of 294\,\textmu m, on a pitch of 780\,\textmu m. This is the
 pitch of the pads. The gaps lie over the centers of the pads, and every gap has a pad via in its middle. About 528 strips
 cover the 412\,mm of the print. The strips cover 62\,\% of the area. Their sheet resistance is discussed in
@@ -296,13 +308,20 @@ calibration of $D$, which is about 20\,\%. The mean of chambers A to D is 2.9\,M
 \end{table}
 
 \emph{Comparison.} The two values of chamber~E agree with each other. The mean of the five chambers is
-$3.6\pm0.7$\,M$\Omega/\square$, with chamber~E taken from the beam. It agrees with the measurement on the boards, which is $4.0\pm0.7$\,M$\Omega/\square$. The sheet
-resistance of the resistive strips is therefore about 4\,M$\Omega/\square$, with an uncertainty of about 20\,\%. The chambers differ from each other by more
-than this. The lowest value is 2.1\,M$\Omega/\square$ on chamber~D and the highest is 6.5\,M$\Omega/\square$ on chamber~E. The boards that were measured
+$3.6\pm0.7$\,M$\Omega/\square$, with chamber~E taken from the beam. It agrees with the measurement on the boards, which is $4.0\pm0.7$\,M$\Omega/\square$.
+Both values also agree with the estimate of the bulk laboratory at production, which is about 3\,M$\Omega/\square$
+within 40 to 50\,\%. The sheet resistance of the resistive strips is therefore 3 to 4\,M$\Omega/\square$. The
+chambers differ from each other by more than this range. The lowest value is 2.1\,M$\Omega/\square$ on chamber~D and the highest is 6.5\,M$\Omega/\square$ on chamber~E. The boards that were measured
 with the probe also differ, from 2.8 to 5.2\,M$\Omega/\square$.
 \askDylan{2026-12-16, later the same day: the text said that the two values of chamber~E disagree (3.0 to 5.5 on the bench). Those bench
 fits used the Y strips alone and assumed the diffusion in the drift gas. The fit of X and Y together measures this diffusion on X, and it gives 2.6 (2.2 to 3.0), which agrees with the beam.
 Details: \texttt{docs/detector\_spec/sheet\_resistance\_2026-12-16/README.md}.}
+\askDylan{Quoted value (ledger of 2026-12-17, \S9.6 and \S10): no sheet resistance has been chosen for the papers.
+The text said ``about 4\,M$\Omega/\square$, with an uncertainty of about 20\,\%''. It now gives the range that the
+sources support, 3 to 4\,M$\Omega/\square$, and names Stephan's estimate (about 3, within 40 to 50\,\%). The board
+value of 4.0 and the charge-spread value of 3.6 are our derivations, and an analysis README proposes $3.8\pm0.5$.
+Which value and uncertainty should Paper~I and this report quote? You also asked on 12-16 whether the reading
+uncertainties of \cref{tab:rhos} (about 10 to 20\,\%) are too small; they are still the notebook spreads.}
 \askDylan{The band of 1.1 to 2.0\,M$\Omega/\square$ that stood here is withdrawn. It used two time constants (230\,ns in X, 410\,ns in Y)
 of an older model of the neighbor signals, and X has no spreading along the strips. The contact-resistance range (0.1 to 100 times
 the reference value) is our assumption.}
