@@ -113,6 +113,37 @@ sample. The two-view rule of \cref{sec:single} does not have this bias.
 removed), so that the caveat in its caption is not needed. That is a re-run of \texttt{single\_track\_v2.py} with other
 settings; not done.}
 
+% 2026-12-17 (v5 feedback, Dylan): moved here from Section 6.4 of the body, text and figure unchanged.
+\subsection{Single-track losses over the full area}\label{app:singleloss}
+This section divides the single-track inefficiency of chamber~A over the full active area (\cref{sec:single}) by
+loss class. \Cref{fig:lossbudget} shows how the 5.2\,\% of single tracks that are lost are distributed. We group the
+losses as follows.
+
+\emph{The chamber itself: 0.6\,\%.} Discharges (0.47\,\%) and noise bands (0.10\,\%), which are patches of strips with
+a shifted baseline, are the only losses that are caused by the hardware.
+
+\emph{$\delta$-rays: 2.4\,\%.} The largest group consists of muons accompanied by a knock-on electron that they
+produced in the chamber. The straight-track reconstruction does not describe these events (\cref{sec:delta}).
+
+\emph{The edges: 0.9 points.} The drift field fringes within 30\,mm of the unpassivated $x$ sides (\cref{sec:edge}).
+Tracks in this region spread over more strips, or their fit lands away from the reference. This loss is the difference
+between the efficiency over the full area and the efficiency in the interior.
+
+\emph{The rest: 0.7\,\%.} This group contains fits that are wrong with nothing flagged (0.34\,\%), second deposits that
+are not particle-like (0.18\,\%), and tracks that have the right angle but lie more than 5\,mm from the reference
+(0.16\,\%). About two thirds of this last class are muons that scattered between the reference planes.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{loss_budget}
+  \caption{The single-track inefficiency of chamber~A over the full active area (Runs 1 and 2, 28\,467
+  single-track reference tracks, 5.2\,\% lost), divided by loss class, with Poisson errors. The group ``edges'' counts
+  every track lost in the edge zone. This includes about 0.4 points that those tracks would lose even at the loss rate
+  of the interior, so the cost of the edges themselves is the 0.9 points between the full-area and the interior
+  efficiency.}
+  \label{fig:lossbudget}
+\end{figure}
+
 \begin{table}[tbp]
   \centering\small
   \caption{Chamber~A interior, 26\,542 reference tracks of Runs 1 and 2 (Run~1: 6\,454), 92.29\,\% detected by the

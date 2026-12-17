@@ -32,57 +32,11 @@ $(t_X-t_Y)/\sqrt2$ gives the part of the resolution that is uncorrelated between
 drift velocity of 36\,\textmu m/ns, the event time resolution corresponds to 1.5\,mm along the drift direction.
 Chambers B and D have event time resolutions of 42 and 46\,ns, and chamber~C of 78\,ns (\cref*{T-app:gain}\ofTR{}).
 
-The time resolution is determined by the size of the signal, as the next subsection shows. A correction for time walk
-changes it by less than 1\,\%. Its dependence on the drift field is shown in \cref*{T-app:gain}\ofTR{}.
-
-\subsection{What the gain buys: time, and nothing else}\label{sec:gain}
-To study how the performance depends on the gain, the voltage $HV_\mathrm{resist}$ of chamber~A was scanned from
-425 to 525\,V at a fixed drift field (\cref{fig:gainscan}). Between 425 and 490\,V, the charge of a track increases
-by a factor of $13.1\pm0.5$. On average the charge doubles every $17.5\pm0.3$\,V (every 19\,V at the bottom of the
-range and every 15\,V at the top). Over the same range, the fraction of tracks with at least one strip at the limit
-of the ADC rises from zero to 30\,\%.
-
-While the charge changes by this factor of 13, the angular resolution does not change. It stays within
-0.68--0.81\textdegree{} in X and 0.62--0.74\textdegree{} in Y up to 505\,V, with an angle scale of 0.995--1.005 in both
-views (\crefp{fig:gainscan}{b}). These resolutions use the map of the drift direction of the mounting, cross-validated
-in blocks of time, as in \cref{sec:angle}. The core of the position residual does not change either
-(\crefp{fig:gainscan}{c}), and neither does the efficiency (\cref{sec:hvscan}). The time resolution, however,
-improves strongly with the gain. Its uncorrelated part falls from $83\pm10$\,ns at 425\,V to $24\pm1$\,ns at 490\,V,
-and the event time resolution falls from $102\pm8$ to $38\pm2$\,ns (\crefp{fig:gainscan}{d}).
-
-\begin{figure}[tbp]
-  \centering
-  \figorbox{gain_scan}{chamber A against the resist HV: charge and saturation, angle, position, time}
-  \caption{Chamber~A against $HV_\mathrm{resist}$ (scan of 27 June at 1000\,V on the cathode). (a) Track charge, the
-  25th percentile with saturated tracks ranked above all others (diamonds, logarithmic scale; dotted, an exponential
-  fitted from 425 to 495\,V) and, right axis, the fraction of tracks with a saturated strip (stars). (b) Angular
-  resolution $s_{68}$ (map angle, cross-validated) and, right axis, the angle scale (the slope of the fitted against the reference $\tan\theta$).
-  (c) Core of the position residual at the mesh, reference pointing and scattering included. (d) Time resolution of
-  reference-matched tracks: event time (filled) and the uncorrelated part $(t_X-t_Y)/\sqrt2$ (open). X filled and solid,
-  Y open and dashed. Dotted vertical line: 490\,V, the voltage of Runs 1 and 2.}
-  \label{fig:gainscan}
-\end{figure}
-The reason for this difference is that the time and the angle are measured from different parts of the signal. The
-time is taken from the start of the drift column, which is made by the first electrons to arrive, those produced
-next to the mesh. This is a small part of the signal, and its timing degrades as its amplitude approaches the noise.
-The angle, in contrast, is fitted to the whole drift column, using every strip and every sample. One measurement
-supports this explanation. We select tracks in a fixed window of early amplitude. In this window, the uncorrelated
-time resolution changes only from $44\pm5$\,ns at 435\,V to $30\pm4$\,ns at 490\,V, while for all signal sizes it
-changes by a factor of about four over the same voltages (\cref*{T-app:gaintime}\ofTR{}).
-\askDylan{Three corrections from the HV rundown (\texttt{figs/out/gain\_scan.json}): (1) the time values against HV are now
-those of reference-matched tracks, as everywhere else in the paper (83/102\,ns at 425\,V); the old text and one appendix
-figure used all clean triggers, 80\,\% of which have no reference track (109/105\,ns). (2) The gain: one doubling voltage
-does not describe the curve; 16.7\,V came from a fit pulled by the long run and 18.8\,V from the bottom of the range. (3)
-``At fixed amplitude the HV barely matters'' holds for the uncorrelated part only (and a constant is disfavored at
-2.6$\sigma$ even there); the event time still falls. The old claim that the common part ``does not fall'' is about the drift
-field (\cref*{T-app:gain}\ofTR{}), not the voltage. The angle-by-charge-decile numbers (0.82--0.94\textdegree{} X, 0.72--0.87\textdegree{} Y) have
-no producer in the repo, so they are not quoted; the sentence ``does not depend on the charge of the track over a factor
-17'' rests on the same missing script and needs re-deriving or dropping. The fixed-window numbers are on all clean
-triggers, not on reference-matched tracks.}
-These conclusions hold down to 425\,V, where the gain is $1/13$ of the gain of the long runs. The scan does not go
-below this voltage. For
-operation, this result means that there is margin: the chamber could be operated well below 490\,V with no loss of
-efficiency, angular resolution or position resolution. The cost would be a worse time resolution.
-\askDylan{The bench runs used 490\,V; the scans support any HV from ${\sim}460$\,V up for efficiency. Is timing
-(depth, $t_0$) the argument we want to make for 490\,V, or was it chosen for gain margin at n\_TOF? Note the noise floor
-doubled there (23 July), which would favor margin, but we have no n\_TOF HV scan to show it.}
+The time resolution depends on the size of the signal. In a scan of $HV_\mathrm{resist}$ from 425 to 490\,V, the charge
+of a track increases by a factor of 13. Over this range the event time resolution improves from 102 to 38\,ns, while
+the angular resolution, the position resolution and the efficiency do not change (\cref*{T-app:gainscan}\ofTR{}). The
+chamber could therefore be operated well below 490\,V, and the cost would be a worse time resolution only. A
+correction for time walk changes the time resolution by less than 1\,\%. Its dependence on the drift field is shown in
+\cref*{T-app:gain}\ofTR{}.
+% 2026-12-17 (v5 feedback, Dylan): the subsection ``What the gain buys'' and its figure (gain_scan) moved to the
+% technical report (app:gainscan); the summary above stays.

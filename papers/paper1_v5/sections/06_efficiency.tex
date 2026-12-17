@@ -67,7 +67,8 @@ of its X readout) and 40.9\,\% for E (71.3\,\% in its live bands). No single los
 
 
 
-\subsection{Chamber A: single-track efficiency and where the loss goes}\label{sec:single}
+% 2026-12-17 (v5 feedback): the loss breakdown and its figure moved to Appendix A (app:singleloss); a summary stays.
+\subsection{Chamber A: single-track efficiency}\label{sec:single}
 We now ask how efficient chamber~A is for a single track. To answer this, events with a second particle in the
 chamber must be set aside. This must be done without letting the chamber's own failures decide which events are
 removed. The reference telescope
@@ -79,22 +80,13 @@ reference tracks of Runs 1 and 2, 931 come with a second particle and 28\,467 ar
 
 The single-track efficiency of chamber~A is
 \[ \varepsilon=94.8\pm0.1\,\text{(stat)}\,^{+0.7}_{-0.5}\,(R)\ \%\]
-over the full active area, and 95.7\,\% in the interior. \Cref{fig:lossbudget} shows how the remaining 5.2\,\% of the
-tracks are lost. We group the losses as follows.
-
-\emph{The chamber itself: 0.6\,\%.} Discharges (0.47\,\%) and noise bands (0.10\,\%), which are patches of strips with
-a shifted baseline, are the only losses that are caused by the hardware.
-
-\emph{$\delta$-rays: 2.4\,\%.} The largest group consists of muons accompanied by a knock-on electron that they
-produced in the chamber. The straight-track reconstruction does not describe these events (\cref{sec:delta}).
-
-\emph{The edges: 0.9 points.} The drift field fringes within 30\,mm of the unpassivated $x$ sides (\cref{sec:edge}).
-Tracks in this region spread over more strips, or their fit lands away from the reference. This loss is the difference
-between the efficiency over the full area and the efficiency in the interior.
-
-\emph{The rest: 0.7\,\%.} This group contains fits that are wrong with nothing flagged (0.34\,\%), second deposits that
-are not particle-like (0.18\,\%), and tracks that have the right angle but lie more than 5\,mm from the reference
-(0.16\,\%). About two thirds of this last class are muons that scattered between the reference planes.
+over the full active area, and 95.7\,\% in the interior. The hardware causes only 0.6\,\% of the 5.2\,\% of single
+tracks that are lost. These are discharges (0.47\,\%) and noise bands (0.10\,\%). The largest loss, 2.4\,\%, comes from
+muons accompanied by a knock-on electron that they produced in the chamber (\cref{sec:delta}). The fringe field at the
+unpassivated sides costs 0.9 points (\cref{sec:edge}), and wrong fits and stray deposits account for the remaining
+0.7\,\%. All but 0.6 points of the inefficiency is therefore real ionization that the reconstruction does not yet
+handle. \Cref{app:singleloss} gives the full breakdown by loss class, and \cref{app:effdef} documents every loss class
+with an event display and the result of our attempt to recover it.
 
 \emph{Uniformity over the track angle.} \Cref{sec:requirement} requires that the efficiency not depend on the angle of
 the track. We measure the single-track efficiency in the interior in 5\textdegree{} bins of the
@@ -102,22 +94,6 @@ reference angle over $\pm20$\textdegree. The efficiency stays between 95.3 and 9
 96.6\,\% in Y. As a function of the polar angle up to 25\textdegree, it stays between 94.7 and 96.0\,\%. We see no
 trend with the magnitude of the angle. The bench provides
 few tracks beyond 20\textdegree, so we have no measurement of the efficiency for steeper tracks.
-
-All but 0.6 points of the inefficiency is therefore real ionization that the reconstruction does not yet handle. Every
-loss class is documented in \cref{app:effdef}, with an event display and the result of our attempt to recover it.
-
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{loss_budget}
-  \caption{The single-track inefficiency of chamber~A over the full active area (Runs 1 and 2, 28\,467
-  single-track reference tracks, 5.2\,\% lost), divided by loss class, with Poisson errors. The group ``edges'' counts
-  every track lost in the edge zone. This includes about 0.4 points that those tracks would lose even at the loss rate
-  of the interior, so the cost of the edges themselves is the 0.9 points between the full-area and the interior
-  efficiency.}
-  \label{fig:lossbudget}
-\end{figure}
-
-
 
 
 \subsection{$\delta$-rays: what the muon makes}\label{sec:delta}
