@@ -152,7 +152,7 @@ response below 4 MeV, the plastic and wall comparison, the wall-pointing explana
 | resistive strips | 550 on 800 µm, coverage 0.6875 | 486 on 780 µm, coverage 0.623, gaps over the pad centers (`3cb5bb8`) |
 | back foil | 25 µm Mylar, 0.1 µm Al | 60 µm, 0.2 µm, Al facing away from the chamber |
 | window Al | 0.1 µm, on the drift side | 0.2 µm, on the outer side |
-| pillars | 0.6 mm | 0.88 mm, the diameter with the mean area of the 0.75 to 1.0 mm footprint. The cap profile through the gap is not measured, so a straight cylinder is assumed |
+| pillars | 0.6 mm | 0.6 mm, the mask taken at face value (Dylan, 2026-12-16). The photos show 0.69 to 1.05 mm, which is a stated limit. (`7d345c6` built 0.88 mm by mistake; `dd2d556` corrects it.) |
 | field-cage rings | plain FR4 | three 17 µm copper rings, 5 mm wide at 5–10, 15–20 and 25–30 mm above the mesh, set into the gas side of each 1.62 mm board. The copper is the same on all five chambers, since they differ only in the resistor chain |
 
 The lxplus copies are pulled and rebuilt (`CHANGES_2026-12-14.md`). A test cluster sizes the new library; the
