@@ -4,6 +4,23 @@
 report are not on Overleaf yet. Build both together, since each cross-references the other (`xr`): pdflatex v5, then
 the report, bibtex each, then pdflatex twice each.
 
+## Changes of 2026-12-17 (Dylan's notes in the hub note "Paper I v5 Feedback")
+
+Goal: keep only the vital points in the body; the rest goes to an appendix or the technical report. Figures whose
+layout changed have a new id, so the frozen v2 keeps its own (`bow`, `pairing`, `two_track_separation`, `gas_scatter`).
+
+- Fig. 6(b) (`setups`): the 0 / 1155 / 1370 mm marks sit on the beam line; the separate z axis is gone (0.39 in shorter).
+- Section 6.4 and Fig. 15 (`loss_budget`): the loss breakdown and the figure are Appendix A.3 (`app:singleloss`), text
+  unchanged. The body keeps the efficiency, a five-sentence summary of the losses and the angle uniformity.
+- Fig. 16 (`pairing_v5`): the charge and time discriminants side by side in the bottom row; labels in reading order.
+- Fig. 17 (`two_track_separation_a`): panel (a) alone in the body. Panels (b), (c) and their paragraph are technical report
+  `app:twotrackdetail`.
+- Section 8.3 and Fig. 18 (`gain_scan`): technical report `app:gainscan` (before `app:gaintime`). The body keeps four
+  sentences at the end of 8.2.
+- Fig. 19 (`bow_map`): the map and profiles of chamber A; the dish depths and the w0 closure are Appendix B
+  (`bow_depths`, `fig:bowdepths`).
+- Fig. 12 (`gas_drying`): colours checked, unchanged (C orange triangle, D pink diamond, as in every other figure).
+
 ## Changes of 2026-12-16 (after the meeting with Stephan on 2026-12-15)
 
 - JINST template (`jinstpub.sty`, `JHEP.bst`; the newtx fonts are in `~/texmf` on the desktop, else the build falls back to

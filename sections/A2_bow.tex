@@ -18,7 +18,7 @@ surface of the track position at mid-gap, and of the fitted transverse rate to a
 proportional to the reference slope. The dish depth pools the four curvature terms of a chamber.
 
 Both views see a dish in both directions (\cref{fig:bowprof}). The center lies $1.3$--$1.9$\,mm below a point 150\,mm
-out (B $1.87\pm0.24$, A $1.31\pm0.22$, E $1.69\pm0.22$, C $1.76\pm0.18$, D $1.68\pm0.23$\,mm), which corresponds to a
+out (B $1.87\pm0.24$, A $1.31\pm0.22$, E $1.69\pm0.22$, C $1.76\pm0.18$, D $1.68\pm0.23$\,mm; \crefp{fig:bowdepths}{a}), which corresponds to a
 mean curvature of $1.2$--$1.7\times10^{-4}$\,mm$^{-1}$. Each error combines two parts in quadrature: the bootstrap
 error of the pooled depth ($0.06$--$0.11$\,mm) and the standard error of the mean of the four terms (their scatter
 divided by $\sqrt4$, $0.17$--$0.22$\,mm). The four terms of one chamber, two per view, scatter by $0.3$--$0.4$\,mm at
@@ -38,6 +38,17 @@ each chamber, with the pooled dish and its combined error. The data behind it ar
 chamber~A. The dish is not a pure parabola. The drift-tilt gradient depends on the part of the chamber that is fitted
 (see below), so the quadratic should be taken as a description of the central region.
 
+% 2026-12-17 (v5 feedback, Dylan): panels (c) and (d) of the body's bow figure, moved here; caption text unchanged.
+\begin{figure}[tbp]
+  \centering
+  \figorbox{bow_depths}{dish depth of five chambers, closure with the drift direction}
+  \caption{The bow of the five chambers. (a) Depth of the dish 150\,mm from the center for the five chambers: large
+  markers, the combined value with its error; small markers, its four terms (X strips filled, Y strips open; along $x$,
+  then along $y$). (b) Measured gradient of the drift-direction offset $w_0$ against the gradient predicted from the
+  curvature of the mesh, for the ten chamber views; dashed, $r_f=1$; dotted, $r_f=1/2$; filled X, open Y.}
+  \label{fig:bowdepths}
+\end{figure}
+
 (ii)~\emph{Drift tilt.} If the drift lines leave the mesh normal to its surface, charge produced at height $d$ arrives
 displaced by $d\,\partial h/\partial x$. The fitted transverse rate then acquires an offset
 $w_0 = \vd\,r_f\,\partial h/\partial x$, where $r_f$ is between $1/2$ (flat cathode) and 1 (cathode bowed with the
@@ -46,7 +57,7 @@ The gradient is $2.1$--$4.3$\,\textmu m/ns per m on the X strips and $3.2$--$7.7
 (each known to $0.1$--$0.2$; this is a ramp of $\pm0.3$ to $\pm1.2$\,\textmu m/ns over $\pm150$\,mm). We can compare
 the measured gradient with the gradient predicted from the mesh curvature of the same view. Their ratio is
 $r_f = 0.52$--$1.00$ on all ten views ($\pm0.05$--$0.18$, statistical), which is inside the physical range
-(\crefp{fig:bow}{d}; but see the note on the edges in \cref{sec:bow}).
+(\crefp{fig:bowdepths}{b}; but see the note on the edges in \cref{sec:bow}).
 
 The Y strips measure a steeper ramp than the X strips, by a factor $1.2$--$2.1$ on every chamber. About three quarters
 of this excess (in the logarithm) follows from the dish being deeper along $y$ than along $x$ by a mean factor 1.4,

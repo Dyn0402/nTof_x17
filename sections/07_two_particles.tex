@@ -47,21 +47,22 @@ are used here.}
 
 \subsection{Pairing the views}\label{sec:pairing}
 To test the pairing we use 567 two-particle events in which the reference track identifies one of the two particles
-in both views, so that the correct pairing is known. \Crefp{fig:pairing}{b} shows the charge ratio of the correct
+in both views, so that the correct pairing is known. \Crefp{fig:pairing}{c} shows the charge ratio of the correct
 pairing and of the swapped pairing in these events. The correct pairing lies on the single-track balance, while the
 swapped pairing is spread over a factor of several. If we choose the pairing whose charge ratios are closer to the
 single-track value, the choice is correct in 95.6\,\% of the events.
 
 \begin{figure}[tbp]
   \centering
-  \figorbox{pairing}{charge balance, true and swapped pairings, pairing fraction against charge ratio, arrival-time difference}
+  % 2026-12-17 (v5 feedback, Dylan): the two discriminants (charge, time) side by side in the bottom row.
+  \figorbox{pairing_v5}{charge balance, pairing fraction against charge ratio, true and swapped pairings, arrival-time difference}
   \caption{Pairing the X and Y views when two particles cross chamber~A. (a) The X/Y charge balance $\ln(q_X/q_Y)$
   of 24\,510 single tracks (Runs 1 and 2); inset: median and core spread per chamber (long runs, unsaturated tracks).
-  (b) $\ln(q_X/q_Y)$ of the true (reference-tagged) and the swapped pairings in 567 two-particle events; gray, the
-  single-track $\pm1\sigma$ band. (c) Fraction of events paired correctly against the ratio of the charges of the two
-  particles, using the charge balance alone (open) and the charge balance with the arrival-time difference (filled);
-  68\,\% binomial intervals, the number of events per bin below the points. (d) Difference between the views of the
-  median charge-arrival time for the true and the swapped pairings; gray, the single-track band.}
+  (b) Fraction of events paired correctly against the ratio of the charges of the two particles, using the charge
+  balance alone (open) and the charge balance with the arrival-time difference (filled); 68\,\% binomial intervals,
+  the number of events per bin below the points. (c) $\ln(q_X/q_Y)$ of the true (reference-tagged) and the swapped
+  pairings in 567 two-particle events; gray, the single-track $\pm1\sigma$ band. (d) Difference between the views of
+  the median charge-arrival time for the true and the swapped pairings; gray, the single-track band.}
   \label{fig:pairing}
 \end{figure}
 The drift time provides a second criterion. The charge of one particle arrives at the same times in both views, while
@@ -69,7 +70,7 @@ the charge of two particles at different depths does not. The median arrival tim
 and those of a swapped pair to 176\,ns (\crefp{fig:pairing}{d}). Using the charge and the time together, the pairing
 is correct in
 \[ 97.7\pm0.6\ \%.\]
-The failures occur where they are expected (\crefp{fig:pairing}{c}). Every event in which the two particles differ in
+The failures occur where they are expected (\crefp{fig:pairing}{b}). Every event in which the two particles differ in
 charge by more than a factor 1.65 is paired correctly (290 of 290), and in all of the failures the two particles have
 nearly equal charge. \askDylan{The old text also listed ``A 95.9, B 96.8, C 92.2, D 90.1, E 94.0\,\%'' for the production pairing. That is another
 sample (all runs of each chamber, first-version tables with the pairing selection replayed), which is why A read 95.9 there and
@@ -88,17 +89,16 @@ Both muons were reconstructed when alone, so the result is relative to the singl
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{two_track_separation}
-  \caption{Two tracks in chamber~A, from overlays of two real single-muon events (300 per bin). (a) Probability that
+  % 2026-12-17 (v5 feedback, Dylan): panels (b) and (c) moved to the technical report (app:twotrackdetail).
+  \includegraphics[width=0.705\linewidth]{two_track_separation_a}
+  \caption{Two tracks in chamber~A, from overlays of two real single-muon events (300 per bin): the probability that
   both muons are reconstructed with their views paired correctly (filled), or found in both views without the
   requirement on pairing (open), against the separation of the two tracks at mid-gap in the view where they are
-  closer; binomial 68\,\% intervals; dotted, the same for a muon overlaid with an empty event. (b) Resolution of the
-  opening angle of the pair ($s_{68}$) in space and in each projection, for pairs with both muons reconstructed.
-  (c) Error on the reconstructed separation: $s_{68}$ (filled) and median (open). Angles with the map of the drift
-  direction (\cref{sec:angle}). The horizontal axis is not linear.}
+  closer. Binomial 68\,\% intervals. Dotted: the same for a muon overlaid with an empty event. The horizontal axis is
+  not linear.}
   \label{fig:separation}
 \end{figure}
-\Crefp{fig:separation}{a} shows the probability that both muons are reconstructed, as a function of the separation of
+\Cref{fig:separation} shows the probability that both muons are reconstructed, as a function of the separation of
 the two tracks in the view where they are closer. Here, both muons count as reconstructed if each is found within
 5\,mm of its own reference and has its two views paired correctly. Above 18\,mm this probability is 94 to 96\,\%.
 Between 3 and 18\,mm it is lower, falling from $74\pm3$\,\% to $53\pm3$\,\% as the separation decreases. Below 3\,mm,
@@ -106,9 +106,8 @@ which is about four strip pitches, it is $11\pm2$\,\%. Without the requirement o
 2 to 7 points higher. The limit is therefore resolving the two tracks, and not pairing them.
 
 When both muons are reconstructed, the opening angle of the pair is measured with a resolution of 0.9 to
-1.2\textdegree{} in space above 3\,mm, and of 1.4\textdegree{} below 3\,mm (\crefp{fig:separation}{b}). These
-angles use the map of the drift direction, as in \cref{sec:angle}. The resolution of the opening angle is close to $\sqrt2$ times the resolution of a single track. The separation of
-the two tracks is measured to 0.7 to 1.1\,mm above 3\,mm (\crefp{fig:separation}{c}). 
+1.2\textdegree{} in space above 3\,mm. This is close to $\sqrt2$ times the resolution of a single track. The separation
+of the two tracks is measured to 0.7 to 1.1\,mm (\cref*{T-app:twotrackdetail}\ofTR{}).
 
 Three caveats apply. First, both particles are minimum-ionizing muons within $\pm20$\textdegree{} of the normal.
 Second, the electronic noise is added twice under the second track. Third, the summed signal saturates at the limit of
