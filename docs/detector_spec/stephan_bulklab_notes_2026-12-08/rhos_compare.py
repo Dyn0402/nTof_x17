@@ -47,7 +47,10 @@ for k, (m, s, pts, lo, hi) in probe.items():
     r = paste(N, cover, gap, rhoc_ref * scale)
     sysm = paste(m, cover, gap, rhoc_ref * scale)
     q = np.percentile(r, [16, 50, 84])
-    out["probe"][k] = dict(mean=q[1], sd=(q[2] - q[0]) / 2, lo=np.percentile(paste(lo, cover, gap, rhoc_ref * scale), 1),
+    # central value = the conversion of the board's mean reading (the estimator the mean of the sanded boards uses);
+    # the uncertainty = the 68 % width with the spread over the points, the rounding and the conversion (2026-12-17:
+    # the median of r sat ~5 % below the converted mean reading, so the table and the board mean disagreed)
+    out["probe"][k] = dict(mean=np.median(sysm), sd=(q[2] - q[0]) / 2, lo=np.percentile(paste(lo, cover, gap, rhoc_ref * scale), 1),
                            hi=np.percentile(paste(hi, cover, gap, rhoc_ref * scale), 99), sys=sysm.std(),
                            scale_error=m * COV * 10.16 / 13.45)
     print(f"{k:24s} factor {np.median(sysm)/m:.2f} +- {sysm.std()/m:.2f}; no contact R {m*COV*W/19:.2f}; scale error {m*COV*10.16/13.45:.2f}")
@@ -57,10 +60,12 @@ out["probe_mean"] = [np.median(tot.mean(0)), np.hypot(tot.mean(0).std(), np.medi
 out["probe_board_scatter"] = np.median(tot, 1).std(ddof=1)
 
 # rc_D_y in 1e-4 mm2/ns: the pass-1 value, and the lowest/highest of the fits on record (CHECKS_2026-10-23, FINDINGS 27-28,
-# PASS1_STATUS). Chamber E has the H4 beam value (2.2 +- 10 %); its bench fits give 3.0-5.5.
+# PASS1_STATUS). Chamber E has the H4 beam value (2.2 +- 10 %); its bench value is the joint X+Y fit, 2.6 (2.2-3.0).
 rc = {"B": (5.1, 4.2, 5.3), "A": (3.8, 2.8, 4.0), "C": (4.6, 3.5, 7.9), "D": (6.8, 5.6, 8.0), "E (beam)": (2.2, 1.94, 2.42),
-      "E (bench)": (4.1, 3.0, 5.5)}
-D1, D1LO, D1HI = 14.0, 12.0, 15.2                # 1e-4 mm2/ns at 1 MOhm/sq: central, thin, thick insulator (W1)
+      "E (bench)": (2.6, 2.2, 3.0)}   # joint X+Y fit (diffusion in the gas measured on X), sheet_resistance_2026-12-16/README.md
+# 1e-4 mm2/ns at 1 MOhm/sq: central, thin, thick insulator (W1). Scaled by 13.9/14.2 on 2026-12-17: the mean conversion
+# with the strips as built (486 on 780 um, k_486.py) is 13.9, against 14.2 with the 550/800 um strips.
+D1, D1LO, D1HI = (np.array([14.0, 12.0, 15.2]) * 13.9 / 14.2).tolist()
 d1 = rng.triangular(D1LO, D1, D1HI, n) * u(1.0, 1.07)                                     # W2 kernels spread 7 % faster
 print(f"D(1 MOhm/sq) = {d1.mean():.1f} +- {d1.std():.1f} e-4 mm2/ns")
 for k, (c, lo, hi) in rc.items():
