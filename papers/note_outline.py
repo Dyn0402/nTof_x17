@@ -5,7 +5,7 @@
     .venv/bin/python papers/note_outline.py paper1 --write         # rewrite the note (then commit the notes repo)
     .venv/bin/python papers/note_outline.py paper1 --note <path.md>
 
-The note (default: ~/.claude-hub/notes/dylan/archive/Paper I Feedback.md for paper1, Paper I v2 Feedback.md for paper1_v2) gets one heading per item of the
+The note (default: ~/.claude-hub/notes/dylan/archive/Paper I Feedback.md for paper1, Paper I v2 Feedback.md for paper1_v2, Paper I v5 Feedback.md for paper1_v5) gets one heading per item of the
 paper, in paper order, numbered as LaTeX numbers them:
 
     ## 5 Charge balance and efficiency              (\\section; appendix sections are lettered, \\section* unnumbered)
@@ -33,6 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 NOTES = Path(os.path.expanduser('~/.claude-hub/notes/dylan/archive'))
 DEFAULT_NOTE = {'paper1': NOTES / 'Paper I Feedback.md', 'paper1_v2': NOTES / 'Paper I v2 Feedback.md',
+                'paper1_v5': NOTES / 'Paper I v5 Feedback.md',
                 'paper2': NOTES / 'Paper II Feedback.md'}
 UNPLACED = 'Unplaced (headings no longer in the paper)'
 
@@ -129,7 +130,7 @@ def outline(paper):
     items.append((2, '', 'Dylan’s Notes', 'section', None))
     if '\\title{' in main:
         items.append((2, '', 'Title', 'section', None))
-    if '\\begin{abstract}' in main:
+    if '\\begin{abstract}' in main or '\\abstract{' in main:
         items.append((2, '', 'Abstract', 'section', None))
     walk(main)
     return items
