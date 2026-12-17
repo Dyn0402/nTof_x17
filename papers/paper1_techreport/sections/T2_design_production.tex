@@ -33,7 +33,7 @@ and is it on the final chambers? The exploded view would fit well here. Could yo
 pictures we have are 325 pixels wide.}
 
 \emph{The drift volume.} A lepton from the target first crosses the window, which closes the gas volume, and a 5\,mm
-gas gap. The window is a 60\,\textmu m Mylar foil aluminized on one side with 0.2\,\textmu m of aluminum,
+gas gap. The chamber gas flows through this gap, since the window bulges outward when gas flows into the chamber. The window is a 60\,\textmu m Mylar foil aluminized on one side with 0.2\,\textmu m of aluminum,
 and the aluminum faces away from the chamber. It then crosses the drift cathode, a 50\,\textmu m Kapton foil clad with
 copper on one side, 9\,\textmu m thick. The drift gap between the cathode and the mesh is 30\,mm by design. It is set by the aluminum frame of the
 chamber and lined by a field cage of four printed circuit boards, one on each side. Three copper bands, 5\,mm wide,
@@ -44,9 +44,6 @@ down to ground (\cref*{I-sec:edge}\ofI{}). Chamber~E has only two of the three r
 resistor chain. On chamber~A we measure the gap from the geometry of inclined tracks to be 28.2\,mm (\cref*{I-sec:gap}\ofI{}).
 \askStephan{Field cage: the ring dimensions now come from the 3D model (2026-12-16). Is chamber B's chain missing,
 or was it never fitted? What value are the resistors?}
-\askDylan{The 5\,mm between the window and the cathode is in the CAD, but we have no record of whether the chamber gas
-flushes it (ledger of 2026-12-17, \S4). The text now says ``gas gap'' rather than ``chamber gas''. The material table
-counts it as Ar/iC$_4$H$_{10}$ (0.004\,\% of a radiation length; air would be 0.002\,\%), so nothing quoted depends on it.}
 
 \emph{The amplification stage.} The mesh is a woven mesh of stainless steel with 19\,\textmu m wires and
 45\,\textmu m openings (Asada MS-400/19, 400 wires per inch), calendered from 42\,\textmu m to a thickness of
@@ -119,14 +116,12 @@ resistive strips, and it has no copper inside the active area. Under it, 25\,\te
 they cover $399.4\times399.4$\,mm$^2$. Each pad has one plated via down to the lowest copper layer, and joins its
 strip only on that strip's own layer. The Y strips and the X strips lie on the next two layers, separated by
 100\,\textmu m of glass-epoxy. The strips are routed to two connectors on the $+y$ edge (Y) and two on the $+x$ edge (X),
-where the front-end cards are pressed onto contact pads (\cref{app:readout}). Behind the board are 5\,mm of Rohacell
-and a back foil of the same kind as the window: 60\,\textmu m of Mylar with 0.2\,\textmu m of aluminum on the side away
+where the front-end cards are pressed onto contact pads (\cref{app:readout}). Behind the board, 5\,mm of Rohacell
+is glued directly to its back face, and nothing else lies between the board and the Rohacell. The Rohacell is followed by a back foil of the same kind as the window: 60\,\textmu m of Mylar with 0.2\,\textmu m of aluminum on the side away
 from the chamber.
 The 8\,mm aluminum plate that holds the chamber has an opening the size of the active area, so there is no aluminum
 behind the active area.
-\askStephan{Our mechanical CAD has a 1.70\,mm slot for the readout board, while the board is 0.53\,mm (production
-stack-up, Bertrand Mehl, 2026-12-14; he knows of nothing that would make it 1.70\,mm). Is anything glued under the
-board at Saclay? Rohacell grade?}
+\askStephan{Which grade of Rohacell is it? (The model assumes Rohacell 51.)}
 
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.
@@ -186,8 +181,7 @@ strips run straight to two edges of the board. The price is one via per pad, whi
 3498-A). The board was laid out with six copper layers (L3 to L8 in the Gerber files, where L1 and L2 are the artwork of the pillars
 and of the resistive print). The copper of L8 is removed during the production, so the board has five copper layers. The layers add up to 530\,\textmu m.
 Under the active area, L3 has no copper, so the board is 500\,\textmu m thick there, and L7 carries only the land at
-the foot of each via. The vias from L3 to L4 are not filled, and we assume that the vias of the pads are not filled
-either.
+the foot of each via. No via is filled. The vias from L3 to L4 and the vias of the pads are open, plated holes.
 
 \begin{table}[tbp]
   \centering\small
@@ -221,10 +215,9 @@ either.
 sheet). The insulator between the resistive strips and the pads is 53\,\textmu m here, while our charge-spreading model
 assumed 70.5\,\textmu m (50\,\textmu m Kapton and 25\,\textmu m glue). We have solved that model again for the
 production insulator. Paper~I quotes no number that depends on it, since the reconstruction calibrates the charge
-spreading on data. Two questions remain. (1) Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness
+spreading on data. One question remains. Bertrand did not say whether the 28\,\textmu m of prepreg is the thickness
 after pressing, or whether the resin still flows into the gaps between the pads and into the open vias, which would
-leave 20.8\,\textmu m over the pads. Do you know? (2) The board is 0.53\,mm, and the mechanical CAD has a 1.70\,mm slot
-for it. Is anything glued under the board at Saclay?}
+leave 20.8\,\textmu m over the pads. Do you know?}
 
 The thickness, the radiation length and the multiple scattering of every layer of the chamber are given in
 \cref{tab:material} (\cref{app:material}).
