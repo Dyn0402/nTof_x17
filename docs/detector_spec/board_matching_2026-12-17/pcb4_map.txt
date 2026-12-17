@@ -1,0 +1,11 @@
+PCB 4: rms of ln R 0.24
+A n  8120  rms of ln rho 0.09 (stat 0.01)  best r +0.37 with slope +0.14 (1 expected), next +0.28; shuffled cells reach it in 78 %
+    rho / mean, rows x low to high, columns y low to high: [[1.1, 1.1, 1.1], [0.92, 0.93, 0.94], [1.05, 1.01, 0.88]]
+B n   845  rms of ln rho 0.11 (stat 0.02)  best r +0.75 with slope +0.36 (1 expected), next +0.65; shuffled cells reach it in 9 %
+    rho / mean, rows x low to high, columns y low to high: [[1.05, 1.02, 1.17], [0.85, 0.96, 1.05], [0.84, 0.99, 1.13]]
+C n   433  rms of ln rho 0.11 (stat 0.07)  best r +0.54 with slope +0.26 (1 expected), next +0.47; shuffled cells reach it in 41 %
+    rho / mean, rows x low to high, columns y low to high: [[0.85, 0.98, 0.94], [1.09, 0.97, 0.89], [1.21, 1.07, 1.06]]
+D n   983  rms of ln rho 0.14 (stat 0.04)  best r +0.73 with slope +0.43 (1 expected), next +0.68; shuffled cells reach it in 6 %
+    rho / mean, rows x low to high, columns y low to high: [[1.14, 1.27, 1.12], [0.94, 0.86, 0.99], [0.95, 0.82, 0.98]]
+E n  4100  rms of ln rho 0.12 (stat 0.11)  best r +0.54 with slope +0.28 (1 expected), next +0.38; shuffled cells reach it in 50 %
+    rho / mean, rows x low to high, columns y low to high: [[1.17, 0.82, 1.02], [1.15, 0.86, 0.94], [1.01, 1.05, 1.05]]

@@ -1,0 +1,59 @@
+
+== all four read boards used, scale free (3 dof)
+ chi2  scale   A B D E   dates
+  1.4  0.88    2 4 6 1   ok
+  1.7  0.88    2 6 4 1   excluded
+  4.2  0.86    4 2 6 1   excluded
+  4.7  0.86    6 2 4 1   excluded
+  6.6  0.94    1 4 6 2   ok
+  7.0  0.94    1 6 4 2   excluded
+  7.7  0.86    4 6 2 1   excluded
+  7.9  0.86    6 4 2 1   ok
+ 13.4  0.91    4 1 6 2   ok
+ 13.9  0.91    6 1 4 2   ok
+ ... worst 32.3; 7 of 24 have chi2 < 7.8; allowed by the dates 12
+
+== all four read boards used, scale 1.17 +- 0.20 (4 dof)
+ chi2  scale   A B D E   dates
+  3.3  0.95    2 4 6 1   ok
+  3.7  0.95    2 6 4 1   excluded
+  6.4  0.94    4 2 6 1   excluded
+  7.0  0.93    6 2 4 1   excluded
+  7.8  0.99    1 4 6 2   ok
+  8.2  0.99    1 6 4 2   excluded
+  9.9  0.94    4 6 2 1   excluded
+ 10.1  0.94    6 4 2 1   ok
+ 14.9  0.98    4 1 6 2   ok
+ 15.5  0.97    6 1 4 2   ok
+ ... worst 32.9; 4 of 24 have chi2 < 7.8; allowed by the dates 12
+
+== unread boards allowed, resistance only: 209 assignments, equal prior
+      PCB 1   2    4    6   unread
+ A      9   34   12   10   36
+ B      0   11   32   30   27
+ D      0    2   27   33   38
+ E     62   12    0    0   26
+    2 4 6 1 7 %
+    2 6 4 1 5 %
+    U 4 6 1 5 %
+    U 6 4 1 4 %
+    2 6 U 1 3 %
+
+== unread boards allowed, resistance + dates: 141 assignments, equal prior
+      PCB 1   2    4    6   unread
+ A      8   37    8   13   33
+ B      1    0   53    0   46
+ D      0    2   15   48   35
+ E     61   13    0    0   25
+    2 4 6 1 11 %
+    U 4 6 1 8 %
+    2 4 U 1 6 %
+    2 U 6 1 5 %
+    2 U 4 1 4 %
+
+unrelated boards with the same scatter reach as good a best match (free scale) in 32 % of the trials, 17 % with the date cut
+
+best match per reading of the charge spread (free scale), with the date cut
+ pass 1          2 4 6 1 chi2 2.9; 6 4 2 1 chi2 10.6; 1 4 6 2 chi2 10.7
+ X and Y joint   2 4 6 1 chi2 2.5; 1 4 6 2 chi2 3.6; 6 4 2 1 chi2 12.7
+ third neighbor  2 4 6 1 chi2 0.2; 6 4 2 1 chi2 4.4; 1 4 6 2 chi2 6.0

@@ -5,7 +5,9 @@ photos are not in git (public repo). They are on EOS,
 `/eos/experiment/ntof/data/x17/detector_spec/stephan_bulklab_notes_2026-12-08/`, and in `photos/` on the desktop (EXIF
 and GPS removed). They show pages 77 to 83 of the Saclay bulk-laboratory notebook,
 10 to 24 June 2026: the resistance tests of the boards, the HV tests after the bulk, and the batch of three boards of
-17 June. Transcribed by Claude on 2026-12-16 and not yet checked by Stephan.
+19 June. Transcribed by Claude on 2026-12-16 and not yet checked by Stephan.
+Corrected on 2026-12-17 from the photos: the batch is dated 19/06 (was read 17/06; the 9 is the one of "9h25" on the same page),
+and D2 after washing drew 3.1 µA (was read nA; the µ is the one of "21 µA" on page 79).
 
 Conventions: the left column is the notebook in its own French, as written (abbreviations kept); the right column is
 the English. `[?]` marks a reading I am unsure of. Dates are day/month. Currents are in µA unless the page says nA.
@@ -31,15 +33,15 @@ the English. `[?]` marks a reading I am unsure of. Dates are day/month. Currents
 | 15/06 MX17 mesure et ponçage : PCB 6 → 3 MΩ ± 0,5 ; PCB 2 → 4 MΩ | Measurement and sanding: PCB 6 3 ± 0.5 MΩ; PCB 2 4 MΩ |
 | Mesure bulk vendredi D2 : Pb inso → plot + gros | Bulk of Friday (12 June), D2: exposure problem → larger pillars (= chamber B, det2; "giant pillars") |
 | Test HT : 100 V 40 nA ; 200 120 ↘ ; 400 240 ↘ ; 600 400 ↘ ; 800 500 ↘ ; 900 700 ↘ ; 1000 2000 ↘ ; +1 mn 1000 1700 ↘ ; +1 mn 1000 1650 → ; 10h04 1000 1680 ; 10h10 1000 1650 ; 800 100 nA | HV test of D2, current in nA |
-| → lavage eau froide + déio + four 50 °C : 1000 V 3,1 nA ↘ ; 800 V 0,16 → intégré | after washing (cold water, de-ionized water, oven 50 °C): 3.1 nA at 1000 V, 0.16 nA at 800 V → integrated into a chamber |
+| → lavage eau froide + déio + four 50 °C : 1000 V 3,1 µA ↘ ; 800 V 0,16 → intégré | after washing (cold water, de-ionized water, oven 50 °C): 3.1 µA at 1000 V, 0.16 [µA] at 800 V → integrated into a chamber |
 | 16/06 D3 mesh à ~11 N/cm : 200 V 60 nA ↘ ; 400 110 ↘ ; 600 300 ; 800 500 ; 1000 1100 ; +1 mn 1000 600 ; +2 mn 550 | D3 (= chamber A, det3), mesh tension ~11 N/cm, HV test in nA |
 
-## Page 79 (photo …529043): D4, and the batch of 17 June
+## Page 79 (photo …529043): D4, and the batch of 19 June
 
 | notebook | English |
 |---|---|
 | D4 mesh à 15 N/cm → pli sur côté : 200 V 125 nA ↘ ; 400 V 460 ; 600 V 2800–3000 nA ; 800 V 21 µA ; 9h25 800 V 21 µA ! | D4, mesh at 15 N/cm, a fold on one side; 21 µA at 800 V |
-| 17/06 [?, written "13/06"] Fab MX, 3 PCB : A propre et trous kapton dessous / haut droite ; B résidu colle dessous ; C résidu colle dessous, scratch kapton dessous | Production, three PCBs: A clean, holes in the Kapton underneath / top right; B glue residue underneath; C glue residue underneath, scratched Kapton underneath |
+| 19/06 Fab MX, 3 PCB : A propre et trous kapton dessous / haut droite ; B résidu colle dessous ; C résidu colle dessous, scratch kapton dessous | Production, three PCBs: A clean, holes in the Kapton underneath / top right; B glue residue underneath; C glue residue underneath, scratched Kapton underneath |
 | Laminage : A petite bulle × 1 ; B pli ; C pli | Lamination: A one small bubble; B a fold; C a fold |
 | Insolation : A 2 × 5 mn (6 + 4) ; B 2 × 5 ; C 1 × 5 + 1 × 10 mn | UV exposure times |
 | Mesh : A normal M3 11 N/cm ; B normal M3 11 N/cm ; C old M3 9 N/cm | Mesh: A and B the normal "M3" mesh at 11 N/cm; C an old "M3" mesh at 9 N/cm |
@@ -148,9 +150,9 @@ kernel as the time to spread one pitch. X has no resistive spreading, so its end
 resistance, and RESPONSE_SIM_PLAN section 3 already says that these times are not comparable to the kernels.
 `strip_geom_spread.py` stays valid for the kernel side (the strip geometry moves the spreading by 1 %).
 
-**Board to chamber.** Dylan (2026-12-16): there is no way of knowing which PCB number became which chamber, so we
+**Board to chamber.** *(2026-12-17: the resistances and dates give a proposed match, `../board_matching_2026-12-17/README.md`.)* Dylan (2026-12-16): there is no way of knowing which PCB number became which chamber, so we
 drop this. What the pages do say: D2 (bulked Friday 12 June, larger pillars) is chamber B (det2), and D3 (16 June) is chamber A
-(det3), as in the dossier. Bulk D on PCB 3 (24 June) is chamber C (det6). The batch of 17 June (A, B, C) holds chambers
+(det3), as in the dossier. Bulk D on PCB 3 (24 June) is chamber C (det6). The batch of 19 June (A, B, C) holds chambers
 D and E; the dossier has board "B" → D (det7) and board "C" → E (det4). Which PCB number (1, 2, 4, 6) went into which
 bulk is not written on these pages.
 
