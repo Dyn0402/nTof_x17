@@ -40,7 +40,7 @@ The Paper I material table had added the barrels alone (+0.055 % X0) and removed
 | 13 | drift velocity, water, drying (v5 §5 `fig:vE`, `fig:drying`) | `figs/make_gas_vE_all.py`, `rerun/paper1_gas/` (Magboltz) | 95/5 + water + air, 745.8 Torr | no | none | — |
 | 14 | O₂ and water at SPS (v5 §5 `fig:attach_charge`, A3 `fig:attach`) | `rerun/paper1_spsfigs/`, Magboltz grids | 88/10/2 and 93/5/2, 720.8 Torr | no | none | — |
 | 15 | forward model next to an event (v5 §3 `muon_data_model`) | `figs/make_displays_v2.py` | data-calibrated kernel, no board input | no | none | — |
-| 16 | scattering in the drift gas (v5 §10 `fig:gasscatter`) | `figs/make_gas_scatter.py` | 28.2 mm of Ar/iC₄H₁₀ **95/5 at 1 atm** | **judgment call** | **not changed: for Dylan** (below) | 90/10 at ~0.95 atm would lower x/X0 by ~7 % and the angles by ~3 % (≤ 0.07° at 3 MeV) |
+| 16 | scattering in the drift gas (v5 §10 `fig:gasscatter`) | `figs/make_gas_scatter.py`, now `figs/make_gas_scatter_g4.py` | 28.2 mm of Ar/iC₄H₁₀ **95/5 at 1 atm**; Geant4 at 30 mm since 12-17 | decided | **Dylan 12-17: all of Paper I uses 95/5** | 90/10 at ~0.95 atm would lower x/X0 by ~7 % and the angles by ~3 % (≤ 0.07° at 3 MeV) |
 | 17 | pillars cover 1.3 % (TR T2) | analytic, Ø 0.6 mm | current | no | none | — |
 | 18 | probe conversion of the notebook readings (TR `tab:rhos`) | `rhos_compare.py`, f = 486/780 | current | no | none | — |
 | 19 | 205–280 pF from the pedestals, 60–140 pF off the board (TR T2b) | `ntof_pedestal_qa` + DREAM noise model | subtracts #6 | no (60–140 still holds with 138–142) | none | — |
@@ -61,7 +61,7 @@ the response kernels themselves (they enter only through K, item 5).
 
 ## For Dylan
 
-1. **Gas of the drift-gas scattering figure (item 16).** Section 10 is about the leptons of n_TOF, which ran in 90/10 at
+1. **Decided (Dylan, 12-17): all of Paper I uses 95/5.** Was: gas of the drift-gas scattering figure (item 16). Section 10 is about the leptons of n_TOF, which ran in 90/10 at
    about 0.95 atm, but the figure uses the bench gas, 95/5 at 1 atm. The change is about 3 % in angle. Which gas and
    pressure should that figure represent?
 2. **The bow (item 4).** With the 60 µm foil the bonded nominal mounting explains less of the measured depth (0.47 mm at
