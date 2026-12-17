@@ -404,7 +404,7 @@ title = "Two-track separation from overlaid real muons: probability of reconstru
 state = "current"
 source = "papers/paper1_v2/figs/out/two_track_separation_a.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_two_track_separation.py replot   # from out/two_track_separation.json"
-note = "2026-12-17 (Dylan, v5 feedback on Fig. 17): Paper I v5 body shows (a) only, at 4.3 in (0.705 linewidth); the three-panel fig.two_track_separation is in the technical report (app:twotrackdetail)."
+note = "2026-12-17 (Dylan, v5 feedback on Fig. 17): Paper I v5 body shows (a) only, full width and 1.75 in tall (Dylan: wider, less tall); the three-panel fig.two_track_separation is in the technical report (app:twotrackdetail)."
 
 [fig.pairing_v5]
 title = "X/Y pairing, Paper I v5 layout: (a) single-track charge balance, (b) fraction paired correctly, (c) charge of true and swapped pairings, (d) arrival-time difference"

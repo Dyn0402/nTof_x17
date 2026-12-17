@@ -547,12 +547,12 @@ def plot(res, name='two_track_separation'):
 
 def plot_a(res, name='two_track_separation_a'):
     """2026-12-17 (Dylan, v5 feedback on Fig. 17): panel (a) alone, at two thirds of the text width, for the body of
-    Paper I v5. Panels (b) and (c) stay in the three-panel figure, which the technical report shows."""
+    Paper I v5, full width and 1.75 in tall. Panels (b) and (c) stay in the three-panel figure, which the technical report shows."""
     import matplotlib.pyplot as plt
     import paper_style as ps
     ps.use()
     col = ps.color('det3')
-    fig, ax = ps.fig_for('twothirds', height=2.3)
+    fig, ax = ps.fig_for('full', height=1.75)          # 2026-12-17 (Dylan): wider and less tall (was 4.3 x 2.3 in)
     B = res['bins']
     lo = np.array([b['lo'] for b in B], float); hi = np.array([b['hi'] for b in B], float)
     xc = 0.5 * (lo + hi); xe = 0.5 * (hi - lo)
