@@ -32,6 +32,28 @@ and it makes the edge of the chamber worse, so the numbers of chamber~E are thos
   \label{fig:twoparticle}
 \end{figure}
 
+% 2026-12-17 (v5 feedback, Dylan): panels (b) and (c) of the two-track figure of Paper I, with their paragraph.
+\subsection{Two tracks in one chamber: opening angle and separation}\label{app:twotrackdetail}
+\Cref{fig:separationfull} repeats the overlay measurement of \cref*{I-sec:separation}\ofI{} with two further panels.
+When both muons are reconstructed, the opening angle of the pair is measured with a resolution of 0.9 to
+1.2\textdegree{} in space above 3\,mm, and of 1.4\textdegree{} below 3\,mm (\crefp{fig:separationfull}{b}). These
+angles use the map of the drift direction, as in \cref*{I-sec:angle}\ofI{}. The resolution of the opening angle is
+close to $\sqrt2$ times the resolution of a single track. The separation of the two tracks is measured to 0.7 to
+1.1\,mm above 3\,mm (\crefp{fig:separationfull}{c}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{two_track_separation}
+  \caption{Two tracks in chamber~A, from overlays of two real single-muon events (300 per bin). (a) Probability that
+  both muons are reconstructed with their views paired correctly (filled), or found in both views without the
+  requirement on pairing (open), against the separation of the two tracks at mid-gap in the view where they are
+  closer; binomial 68\,\% intervals; dotted, the same for a muon overlaid with an empty event. (b) Resolution of the
+  opening angle of the pair ($s_{68}$) in space and in each projection, for pairs with both muons reconstructed.
+  (c) Error on the reconstructed separation: $s_{68}$ (filled) and median (open). Angles with the map of the drift
+  direction (\cref*{I-sec:angle}\ofI{}). The horizontal axis is not linear.}
+  \label{fig:separationfull}
+\end{figure}
+
 \subsection{Position resolution: the measurement in full}\label{app:positiondetail}
 We measure the position resolution from the residual between the reconstructed position of the track at the mesh
 and the reference ray. For chamber~A, this residual has a Gaussian core of 0.55\,mm in X and 0.53\,mm in Y. Only a
@@ -92,6 +114,57 @@ cross-check rather than as the main result. The two setups agree.
   that back plane in units of its pitch (shaded: its measured value), with the upper bounds that assume none.}
   \label{fig:posres}
 \end{figure}
+
+% 2026-12-17 (v5 feedback, Dylan): moved here from Section 8.3 of Paper I v5, text and figure unchanged except the
+% cross-references; Paper I keeps a four-sentence summary at the end of its Section 8.2.
+\subsection{What the gain buys: time, and nothing else}\label{app:gainscan}
+To study how the performance depends on the gain, the voltage $HV_\mathrm{resist}$ of chamber~A was scanned from
+425 to 525\,V at a fixed drift field (\cref{fig:gainscan}). Between 425 and 490\,V, the charge of a track increases
+by a factor of $13.1\pm0.5$. On average the charge doubles every $17.5\pm0.3$\,V (every 19\,V at the bottom of the
+range and every 15\,V at the top). Over the same range, the fraction of tracks with at least one strip at the limit
+of the ADC rises from zero to 30\,\%.
+
+While the charge changes by this factor of 13, the angular resolution does not change. It stays within
+0.68--0.81\textdegree{} in X and 0.62--0.74\textdegree{} in Y up to 505\,V, with an angle scale of 0.995--1.005 in both
+views (\crefp{fig:gainscan}{b}). These resolutions use the map of the drift direction of the mounting, cross-validated
+in blocks of time, as in \cref*{I-sec:angle}\ofI{}. The core of the position residual does not change either
+(\crefp{fig:gainscan}{c}), and neither does the efficiency (\cref*{I-sec:hvscan}\ofI{}). The time resolution, however,
+improves strongly with the gain. Its uncorrelated part falls from $83\pm10$\,ns at 425\,V to $24\pm1$\,ns at 490\,V,
+and the event time resolution falls from $102\pm8$ to $38\pm2$\,ns (\crefp{fig:gainscan}{d}).
+
+\begin{figure}[tbp]
+  \centering
+  \figorbox{gain_scan}{chamber A against the resist HV: charge and saturation, angle, position, time}
+  \caption{Chamber~A against $HV_\mathrm{resist}$ (scan of 27 June at 1000\,V on the cathode). (a) Track charge, the
+  25th percentile with saturated tracks ranked above all others (diamonds, logarithmic scale; dotted, an exponential
+  fitted from 425 to 495\,V) and, right axis, the fraction of tracks with a saturated strip (stars). (b) Angular
+  resolution $s_{68}$ (map angle, cross-validated) and, right axis, the angle scale (the slope of the fitted against the reference $\tan\theta$).
+  (c) Core of the position residual at the mesh, reference pointing and scattering included. (d) Time resolution of
+  reference-matched tracks: event time (filled) and the uncorrelated part $(t_X-t_Y)/\sqrt2$ (open). X filled and solid,
+  Y open and dashed. Dotted vertical line: 490\,V, the voltage of Runs 1 and 2.}
+  \label{fig:gainscan}
+\end{figure}
+The reason for this difference is that the time and the angle are measured from different parts of the signal. The
+time is taken from the start of the drift column, which is made by the first electrons to arrive, those produced
+next to the mesh. This is a small part of the signal, and its timing degrades as its amplitude approaches the noise.
+The angle, in contrast, is fitted to the whole drift column, using every strip and every sample. The next subsection gives the measurements that support this explanation.
+\askDylan{Three corrections from the HV rundown (\texttt{figs/out/gain\_scan.json}): (1) the time values against HV are now
+those of reference-matched tracks, as everywhere else in the paper (83/102\,ns at 425\,V); the old text and one appendix
+figure used all clean triggers, 80\,\% of which have no reference track (109/105\,ns). (2) The gain: one doubling voltage
+does not describe the curve; 16.7\,V came from a fit pulled by the long run and 18.8\,V from the bottom of the range. (3)
+``At fixed amplitude the HV barely matters'' holds for the uncorrelated part only (and a constant is disfavored at
+2.6$\sigma$ even there); the event time still falls. The old claim that the common part ``does not fall'' is about the drift
+field (\cref{app:gain}), not the voltage. The angle-by-charge-decile numbers (0.82--0.94\textdegree{} X, 0.72--0.87\textdegree{} Y) have
+no producer in the repo, so they are not quoted; the sentence ``does not depend on the charge of the track over a factor
+17'' rests on the same missing script and needs re-deriving or dropping. The fixed-window numbers are on all clean
+triggers, not on reference-matched tracks.}
+These conclusions hold down to 425\,V, where the gain is $1/13$ of the gain of the long runs. The scan does not go
+below this voltage. For
+operation, this result means that there is margin: the chamber could be operated well below 490\,V with no loss of
+efficiency, angular resolution or position resolution. The cost would be a worse time resolution.
+\askDylan{The bench runs used 490\,V; the scans support any HV from ${\sim}460$\,V up for efficiency. Is timing
+(depth, $t_0$) the argument we want to make for 490\,V, or was it chosen for gain margin at n\_TOF? Note the noise floor
+doubled there (23 July), which would favor margin, but we have no n\_TOF HV scan to show it.}
 
 \subsection{Time resolution, angle and the size of the signal}\label{app:gaintime}
 Two measurements
