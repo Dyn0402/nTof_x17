@@ -411,7 +411,7 @@ title = "X/Y pairing, Paper I v5 layout: (a) single-track charge balance, (b) fr
 state = "current"
 source = "papers/paper1_v2/figs/out/pairing_v5.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_pairing.py --root /media/ucla/work/claude-jobs/twotrack --v5   # tables refetched from EOS 2026-12-17 (cosmic_bench/Analysis_pass1_twotrack, x17rerun/paper1_eff_twotrack/budget)"
-note = "2026-12-17 (Dylan, v5 feedback on Fig. 16): fig.pairing with the old (b) and (c) swapped, so the two discriminants are side by side; labels in reading order. Same events and verdicts as out/pairing.json (567 events, checked in the script). fig.pairing stays for v2."
+note = "2026-12-17 (Dylan): (a) and (c) in f = qX/(qX+qY) instead of ln(qX/qY), the one quantity of the v5 text; inset = f_median +- f_core_sigma of rerun/paper1_charge/results/summary.json; numbers out/pairing_v5.json. Earlier the same day (v5 feedback on Fig. 16): fig.pairing with the old (b) and (c) swapped, so the two discriminants are side by side; labels in reading order. Same events and verdicts as out/pairing.json (567 events, checked in the script). fig.pairing stays for v2."
 
 [fig.gas_scatter_g4]
 title = "Geant4: multiple scattering of 3-16 MeV electrons and a 4 GeV muon in 30 mm of drift gas, paths at true scale and the angle a straight-line fit makes of it"

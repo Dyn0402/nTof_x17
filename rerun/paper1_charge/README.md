@@ -39,13 +39,18 @@ holds the per-row inputs in `v1/` and the report with its figures in `report/`.
     gain stability.
 - **X/Y charge balance** (golden rows, unsaturated). This is the rebuilt `charge_balance` figure.
 
-  | chamber | f = Q_X/(Q_X+Q_Y) median | s68 |
-  |---|---|---|
-  | det2 | 0.513 | 0.016 |
-  | det3 | 0.485 | 0.014 |
-  | det4 | 0.509 | 0.026 |
-  | det6 | 0.504 | 0.032 |
-  | det7 | 0.485 | 0.116 |
+  | chamber | f = Q_X/(Q_X+Q_Y) median | s68 | core σ (1.4826 MAD) | Gaussian core |
+  |---|---|---|---|---|
+  | det2 (B) | 0.513 | 0.016 | 0.017 | 0.016 |
+  | det3 (A) | 0.485 | 0.014 | 0.014 | 0.014 |
+  | det4 (E) | 0.509 | 0.026 | 0.024 | 0.020 |
+  | det6 (C) | 0.504 | 0.032 | 0.028 | 0.023 |
+  | det7 (D) | 0.485 | 0.116 | 0.027 | 0.014 |
+
+  - Paper I quotes the core σ (1.4826 × the median absolute deviation, `f_core_sigma`), and the Gaussian core for
+    chamber D (`f_core_gauss`); added 2026-12-17. Before that, summary.json had only s68, which equals the core σ for
+    chamber A alone, so the paper's "0.017 to 0.028" for B–E looked inconsistent with this table. It was the MAD
+    width all along. C is measured on its 8 % of unsaturated tracks (452), D on 14 % (346).
 
   - Paper I §5's placeholder text (det3 0.487, det2 0.531, σ68 0.07) is the hits proxy. The waveform charge is 4–5×
     narrower.

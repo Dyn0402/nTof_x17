@@ -69,6 +69,22 @@ def boot(fn, q, sat, n=N_BOOT):
     return float(np.std(v)) if len(v) > n // 2 else np.nan
 
 
+def gauss_core(x, m, s, n_iter=5):
+    """Width of a Gaussian fitted to the histogram of x within +-2 sigma of its mean, iterated from (m, s)."""
+    from scipy.optimize import curve_fit
+    if len(x) < 100 or not s > 0:
+        return float('nan')
+    for _ in range(n_iter):
+        h, b = np.histogram(x[np.abs(x - m) < 2 * s], 60)
+        c = 0.5 * (b[1:] + b[:-1])
+        try:
+            p, _ = curve_fit(lambda t, A, mu, sg: A * np.exp(-0.5 * ((t - mu) / sg) ** 2), c, h, p0=[h.max(), m, s])
+        except RuntimeError:                  # sparse rows outside the paper's selection
+            return float('nan')
+        m, s = float(p[1]), float(abs(p[2]))
+    return s
+
+
 def row_numbers(o, z):
     q = z['qx'] + z['qy']
     sat = z['sat_x'] | z['sat_y']
@@ -98,6 +114,12 @@ def row_numbers(o, z):
         fx = fx[np.isfinite(fx)]
         out['est']['f_median'] = float(np.median(fx))
         out['est']['f_s68'] = float(0.5 * np.diff(np.percentile(fx, [16, 84]))[0])
+        # 2026-12-17: Paper I quotes the balance in f only. Its spread there is the robust core width, 1.4826 x the
+        # median absolute deviation (as xy_ln_core_sigma for ln); f_core_gauss is a Gaussian fitted to the core
+        # (iterated within +-2 sigma), which is not pulled by a tail (chamber D: 26 % of its tracks).
+        fm = float(np.median(fx))
+        out['est']['f_core_sigma'] = float(1.4826 * np.median(np.abs(fx - fm)))
+        out['est']['f_core_gauss'] = gauss_core(fx, fm, out['est']['f_core_sigma'])
     return out
 
 
@@ -407,7 +429,8 @@ def main():
                        cens_25=e['cens_25'], cens_25_err=e['cens_25_err'], cens_50=e['cens_50'],
                        median_unsat=e['median_unsat'], cens25_extrap=ext,
                        xy_ln_median=e.get('xy_ln_median'), xy_ln_core_sigma=e.get('xy_ln_core_sigma'),
-                       xy_tail_frac=e.get('xy_tail_frac'), f_median=e.get('f_median'), f_s68=e.get('f_s68')))
+                       xy_tail_frac=e.get('xy_tail_frac'), f_median=e.get('f_median'), f_s68=e.get('f_s68'),
+                       f_core_sigma=e.get('f_core_sigma'), f_core_gauss=e.get('f_core_gauss')))
     # cross-day reproducibility: det3 at 490-495 V / 1000 V drift on different nights
     repro = [dict(key=r['key'], label=f"{r['run'][5:]}/{r['subrun']}", V=r['resist_V'], f_sat=r['est']['f_sat'], cens_25=r['est']['cens_25'],
                   cens_25_err=r['est']['cens_25_err']) for r in rows
@@ -454,7 +477,8 @@ def write_html(out, S, rows):
     op_rows = [[NAME[o['det']], f"{o['V']:.0f}/{o['drift']:.0f}", str(o['n']), fmt(o['f_sat'], 2),
                 f"{fmt(o['cens_25'], 0)} ± {fmt(o['cens_25_err'], 0)}", fmt(o['cens_50'], 0),
                 fmt(o['median_unsat'], 0), fmt(o['cens25_extrap'], 0), fmt(o['xy_ln_median']),
-                fmt(o['xy_ln_core_sigma']), fmt(o['xy_tail_frac'], 3), fmt(o['f_median']), fmt(o['f_s68'])] for o in S['golden']]
+                fmt(o['xy_ln_core_sigma']), fmt(o['xy_tail_frac'], 3), fmt(o['f_median']), fmt(o['f_s68']),
+                fmt(o['f_core_sigma'], 4), fmt(o['f_core_gauss'], 4)] for o in S['golden']]
     d_rows = []
     for s in S['drift_scans']:
         for p in s['points']:
@@ -511,7 +535,7 @@ chambers.</figcaption></figure>
 rank-censored median, against the saturated fraction. Below 1 = the unsaturated-only median is biased low.</figcaption></figure>
 <h2>Golden rows (operating points)</h2>
 {table(['chamber', 'mesh/drift V', 'n', 'f_sat', 'cens 25 %', 'cens 50 %', 'median unsat', 'cens 25 % from the HV curve',
-        'ln(Qx/Qy) median', 'core σ', 'tail |Δ| > 0.5', 'f = Qx/(Qx+Qy) median', 'f s68'], op_rows)}
+        'ln(Qx/Qy) median', 'core σ', 'tail |Δ| > 0.5', 'f = Qx/(Qx+Qy) median', 'f s68', 'f core σ (1.4826 MAD)', 'f Gaussian core'], op_rows)}
 <figure><img src="figures/golden_spectra.png"><figcaption>Figure 3. Golden-row charge spectra: all interior events
 (grey, fitted charge) and the unsaturated ones.</figcaption></figure>
 <figure><img src="figures/charge_balance.png"><figcaption>Figure 4. X/Y charge balance on the golden rows (unsaturated

@@ -80,6 +80,62 @@ def cp(k, n, cl=0.6827):
     return lo, hi
 
 
+def F(lq):
+    """f = q_X / (q_X + q_Y) from ln(q_X / q_Y)."""
+    return 1.0 / (1.0 + np.exp(-np.asarray(lq, float)))
+
+
+def core(x):
+    """Robust core width: 1.4826 x the median absolute deviation (as rerun/paper1_charge f_core_sigma)."""
+    x = np.asarray(x, float); return float(1.4826 * np.median(np.abs(x - np.median(x))))
+
+
+def draw_ab_f(aa, ab, S, lq_true, lq_swap, summ, order, band, small, numbers):
+    """2026-12-17 (Dylan): Paper I v5 uses one quantity for the charge balance, f = q_X/(q_X+q_Y), in the text, the
+    summary table and this figure. Panels (a) single tracks and (c) segment pairs (axes aa, ab) in f; the inset is
+    f_median +- f_core_sigma of rerun/paper1_charge/results/summary.json, the numbers the text quotes."""
+    import paper_style as ps
+    fS = F(S.lq); fmed = float(np.median(fS)); fsig = core(fS)
+    numbers['panel_a_main_f'] = dict(n=int(len(fS)), median=fmed, core_sigma=fsig)
+    b = np.arange(0.35, 0.6501, 0.005)
+    h, _ = np.histogram(fS, b)
+    aa.stairs(h / h.sum() / 0.005, b, color=D3, lw=1.4, fill=False)
+    aa.stairs(h / h.sum() / 0.005, b, color=D3, alpha=0.15, fill=True, lw=0)
+    aa.axvline(0.5, color=ps.MUTED, lw=0.7, ls='--', zorder=0.6)
+    aa.set_xlim(0.35, 0.65); aa.set_ylim(0, None)
+    aa.set_xlabel(r'$f = q_X/(q_X+q_Y)$, single tracks'); aa.set_ylabel('probability density')
+    aa.text(0.03, 0.96, f"chamber A\n{len(fS):,}".replace(',', ' ') + ' tracks\n' + f"core $\\sigma$ = {fsig:.3f}",
+            transform=aa.transAxes, va='top', ha='left', fontsize=small, color=ps.INK)
+    G = {g['det']: g for g in summ['golden']}
+    rows = [dict(det=d, chamber=ps.name(d), med=G[d]['f_median'], core_sigma=G[d]['f_core_sigma']) for d in order]
+    numbers['panel_a_inset_f'] = rows
+    ins = aa.inset_axes([0.66, 0.42, 0.32, 0.54])
+    ins.axhline(0.5, color=ps.MUTED, lw=0.6, ls='--', zorder=0)
+    for i, r in enumerate(rows):
+        c = ps.color(r['det'])
+        ins.errorbar(i, r['med'], yerr=r['core_sigma'], color=c, marker=ps.DET_MARKER[r['det'].replace('mx17_', 'det')],
+                     ms=4.5, lw=1.0, mec='white', mew=0.4)
+    ins.set_xticks(range(5)); ins.set_xticklabels([r['chamber'] for r in rows])
+    ins.set_xlim(-0.6, 4.6); ins.set_ylim(0.45, 0.55); ins.set_yticks([0.45, 0.5, 0.55])
+    ins.tick_params(labelsize=ps.BASE_PT * 0.78, length=2, pad=1); ins.grid(False)
+    ins.set_title(r'median $\pm$ core $\sigma$', fontsize=ps.BASE_PT * 0.78, loc='center', pad=2)
+    ft, fw = F(lq_true), F(lq_swap)
+    numbers['panel_c_f'] = dict(true_median=float(np.median(ft)), true_core=core(ft), swap_p16_p84=np.percentile(fw, [16, 84]).tolist(),
+                                swap_p5_p95=np.percentile(fw, [5, 95]).tolist())
+    bb = np.arange(0.0, 1.0001, 0.0125)
+    ab.axvspan(fmed - fsig, fmed + fsig, facecolor=band, lw=0, zorder=0.6)
+    ab.hist(ft, bb, histtype='step', color=D3, lw=1.3)
+    ab.hist(fw, bb, histtype='step', color=ps.ACCENT, lw=1.0, ls='--')
+    ymax = max(np.histogram(ft, bb)[0].max(), np.histogram(fw, bb)[0].max())
+    ab.set_xlim(0.05, 0.95); ab.set_ylim(0, ymax * 1.6)
+    ab.set_xlabel(r'$f$ of an X/Y segment pair'); ab.set_ylabel('segment pairs / 0.0125')
+    hb = [Line2D([], [], color=D3, lw=1.3, label='true'),
+          Line2D([], [], color=ps.ACCENT, lw=1.0, ls='--', label='swapped'),
+          Patch(facecolor=band, lw=0, label=r'single, $\pm1\sigma$')]
+    ab.legend(handles=hb, loc='center right', bbox_to_anchor=(1.0, 0.62), fontsize=small, handlelength=1.3,
+              title='pairing', title_fontsize=small, alignment='left')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default=os.path.expanduser('~/work_data/claude-jobs/twotrack'))
@@ -177,40 +233,43 @@ def main():
     band = tuple(0.25 * c + 0.75 for c in to_rgb(ps.MUTED))
     small = ps.BASE_PT * 0.85
 
-    # (a) single-track charge balance
-    b = np.arange(-0.6, 0.6001, 0.02)
-    h, _ = np.histogram(S.lq, b)
-    aa.stairs(h / h.sum() / 0.02, b, color=D3, lw=1.4, fill=False)
-    aa.stairs(h / h.sum() / 0.02, b, color=D3, alpha=0.15, fill=True, lw=0)
-    aa.axvline(0, color=ps.MUTED, lw=0.7, ls='--', zorder=0.6)
-    aa.set_xlim(-0.6, 0.6); aa.set_ylim(0, None)
-    aa.set_xlabel(r'$\ln(q_X/q_Y)$, single tracks'); aa.set_ylabel('probability density')
-    aa.text(0.03, 0.96, f"chamber A\n{len(S):,}".replace(',', ' ') + ' tracks\n'
-            + f"core $\\sigma$ = {numbers['panel_a_main']['core_sigma']:.3f}",
-            transform=aa.transAxes, va='top', ha='left', fontsize=small, color=ps.INK)
-    ins = aa.inset_axes([0.66, 0.42, 0.32, 0.54])
-    ins.axhline(0, color=ps.MUTED, lw=0.6, ls='--', zorder=0)
-    for i, r in enumerate(ins_rows):
-        c = ps.color(r['det'])
-        ins.errorbar(i, r['med'], yerr=r['core_sigma'], color=c, marker=ps.DET_MARKER[r['det'].replace('mx17_', 'det')],
-                     ms=4.5, lw=1.0, mec='white', mew=0.4)
-    ins.set_xticks(range(5)); ins.set_xticklabels([r['chamber'] for r in ins_rows])
-    ins.set_xlim(-0.6, 4.6); ins.set_ylim(-0.2, 0.2); ins.set_yticks([-0.2, 0, 0.2])
-    ins.tick_params(labelsize=ps.BASE_PT * 0.78, length=2, pad=1); ins.grid(False)
-    ins.set_title(r'median $\pm$ core $\sigma$', fontsize=ps.BASE_PT * 0.78, loc='center', pad=2)
+    if a.v5:
+        draw_ab_f(aa, ab, S, lq_true, lq_swap, summ, order, band, small, numbers)
+    else:
+        # (a) single-track charge balance
+        b = np.arange(-0.6, 0.6001, 0.02)
+        h, _ = np.histogram(S.lq, b)
+        aa.stairs(h / h.sum() / 0.02, b, color=D3, lw=1.4, fill=False)
+        aa.stairs(h / h.sum() / 0.02, b, color=D3, alpha=0.15, fill=True, lw=0)
+        aa.axvline(0, color=ps.MUTED, lw=0.7, ls='--', zorder=0.6)
+        aa.set_xlim(-0.6, 0.6); aa.set_ylim(0, None)
+        aa.set_xlabel(r'$\ln(q_X/q_Y)$, single tracks'); aa.set_ylabel('probability density')
+        aa.text(0.03, 0.96, f"chamber A\n{len(S):,}".replace(',', ' ') + ' tracks\n'
+                + f"core $\\sigma$ = {numbers['panel_a_main']['core_sigma']:.3f}",
+                transform=aa.transAxes, va='top', ha='left', fontsize=small, color=ps.INK)
+        ins = aa.inset_axes([0.66, 0.42, 0.32, 0.54])
+        ins.axhline(0, color=ps.MUTED, lw=0.6, ls='--', zorder=0)
+        for i, r in enumerate(ins_rows):
+            c = ps.color(r['det'])
+            ins.errorbar(i, r['med'], yerr=r['core_sigma'], color=c, marker=ps.DET_MARKER[r['det'].replace('mx17_', 'det')],
+                         ms=4.5, lw=1.0, mec='white', mew=0.4)
+        ins.set_xticks(range(5)); ins.set_xticklabels([r['chamber'] for r in ins_rows])
+        ins.set_xlim(-0.6, 4.6); ins.set_ylim(-0.2, 0.2); ins.set_yticks([-0.2, 0, 0.2])
+        ins.tick_params(labelsize=ps.BASE_PT * 0.78, length=2, pad=1); ins.grid(False)
+        ins.set_title(r'median $\pm$ core $\sigma$', fontsize=ps.BASE_PT * 0.78, loc='center', pad=2)
 
-    # (b) true vs swapped pairings, charge
-    bb = np.linspace(-2.5, 2.5, 101)
-    ab.axvspan(med - rs, med + rs, facecolor=band, lw=0, zorder=0.6)
-    ab.hist(lq_true, bb, histtype='step', color=D3, lw=1.3)
-    ab.hist(lq_swap, bb, histtype='step', color=ps.ACCENT, lw=1.0, ls='--')
-    ymax = max(np.histogram(lq_true, bb)[0].max(), np.histogram(lq_swap, bb)[0].max())
-    ab.set_xlim(-1.9, 1.9); ab.set_ylim(0, ymax * 1.6)
-    ab.set_xlabel(r'$\ln(q_X/q_Y)$ of an X/Y segment pair'); ab.set_ylabel('segment pairs / 0.05')
-    hb = [Line2D([], [], color=D3, lw=1.3, label='true'),
-          Line2D([], [], color=ps.ACCENT, lw=1.0, ls='--', label='swapped'),
-          Patch(facecolor=band, lw=0, label=r'single, $\pm1\sigma$')]
-    ab.legend(handles=hb, loc='center right', bbox_to_anchor=(1.0, 0.62), fontsize=small, handlelength=1.3, title='pairing', title_fontsize=small, alignment='left')
+        # (b) true vs swapped pairings, charge
+        bb = np.linspace(-2.5, 2.5, 101)
+        ab.axvspan(med - rs, med + rs, facecolor=band, lw=0, zorder=0.6)
+        ab.hist(lq_true, bb, histtype='step', color=D3, lw=1.3)
+        ab.hist(lq_swap, bb, histtype='step', color=ps.ACCENT, lw=1.0, ls='--')
+        ymax = max(np.histogram(lq_true, bb)[0].max(), np.histogram(lq_swap, bb)[0].max())
+        ab.set_xlim(-1.9, 1.9); ab.set_ylim(0, ymax * 1.6)
+        ab.set_xlabel(r'$\ln(q_X/q_Y)$ of an X/Y segment pair'); ab.set_ylabel('segment pairs / 0.05')
+        hb = [Line2D([], [], color=D3, lw=1.3, label='true'),
+              Line2D([], [], color=ps.ACCENT, lw=1.0, ls='--', label='swapped'),
+              Patch(facecolor=band, lw=0, label=r'single, $\pm1\sigma$')]
+        ab.legend(handles=hb, loc='center right', bbox_to_anchor=(1.0, 0.62), fontsize=small, handlelength=1.3, title='pairing', title_fontsize=small, alignment='left')
     ab.text(0.02, 0.70, f"{len(E)} two-particle\nevents", transform=ab.transAxes, va='top', ha='left',
             fontsize=small, color=ps.INK)
 
@@ -255,6 +314,8 @@ def main():
     if a.v5:
         ps.panel_labels([aa, ac, ab, ad])
         ps.save(fig, os.path.join(OUT, 'pairing_v5'))
+        json.dump({k: numbers[k] for k in ('panel_a_main_f', 'panel_a_inset_f', 'panel_c_f')},
+                  open(os.path.join(OUT, 'pairing_v5.json'), 'w'), indent=1, default=float)
         print('ok', os.path.join(OUT, 'pairing_v5'))
         return
     ps.panel_labels([aa, ab, ac, ad])

@@ -15,12 +15,14 @@ coordinate. In this design, however, they share the charge: every avalanche land
 and the Y strips, so both views read the same charge at the same time.
 
 \subsection{The two views see the same charge}\label{sec:balance}
-\Crefp{fig:pairing}{a} shows this charge balance for single tracks. We define $f=q_X/(q_X+q_Y)$ as the fraction of the
-charge read by the X strips. Its median is 0.485 in chamber~A and 0.513 in chamber~B, and between 0.485 and 0.509 in
-the other chambers. Track by track, the ratio $q_X/q_Y$ of chamber~A scatters by 6\,\% (a core spread of 0.014 in $f$;
-0.017 to 0.028 in the other chambers). The balance does not depend on the position or the angle of the track.
-Chamber~D has the same core, but a quarter of its tracks lie in a tail, which is caused by the poorly mounted readout card
-of its X view.
+We describe this charge balance by $f=q_X/(q_X+q_Y)$, the fraction of the charge read by the X strips. A chamber that
+shares the charge equally between its views has $f=0.5$. \Crefp{fig:pairing}{a} shows $f$ for single tracks. Its median
+is 0.485 in chamber~A and 0.513 in chamber~B, and between 0.485 and 0.509 in the other chambers. Track by track, $f$
+scatters around its median with a core width of 0.014 in chamber~A, and of 0.017 to 0.028 in the other chambers. We
+take the core width as 1.48 times the median absolute deviation, which equals the standard deviation for a Gaussian
+distribution and is not pulled by a tail. The balance does not depend on the position or the angle of the track.
+Chamber~D has a tail: a quarter of its tracks lie outside the core, because of the poorly mounted readout card of its
+X view. A Gaussian fitted to the core of chamber~D has a width of 0.014, the same as in chamber~A.
 
 
 \subsection{Finding the muon when it is not alone}\label{sec:twoeff}
@@ -47,20 +49,21 @@ are used here.}
 
 \subsection{Pairing the views}\label{sec:pairing}
 To test the pairing we use 567 two-particle events in which the reference track identifies one of the two particles
-in both views, so that the correct pairing is known. \Crefp{fig:pairing}{c} shows the charge ratio of the correct
-pairing and of the swapped pairing in these events. The correct pairing lies on the single-track balance, while the
-swapped pairing is spread over a factor of several. If we choose the pairing whose charge ratios are closer to the
-single-track value, the choice is correct in 95.6\,\% of the events.
+in both views, so that the correct pairing is known. \Crefp{fig:pairing}{c} shows $f$ for the correct
+pairing and for the swapped pairing in these events. The correct pairing lies on the single-track balance, with a core
+width of 0.016. The swapped pairing is spread over the range 0.31 to 0.66 (the central 68\,\%). If we choose the
+pairing whose values of $f$ are closer to the single-track value, the choice is correct in 95.6\,\% of the events.
 
 \begin{figure}[tbp]
   \centering
   % 2026-12-17 (v5 feedback, Dylan): the two discriminants (charge, time) side by side in the bottom row.
   \figorbox{pairing_v5}{charge balance, pairing fraction against charge ratio, true and swapped pairings, arrival-time difference}
-  \caption{Pairing the X and Y views when two particles cross chamber~A. (a) The X/Y charge balance $\ln(q_X/q_Y)$
-  of 24\,510 single tracks (Runs 1 and 2); inset: median and core spread per chamber (long runs, unsaturated tracks).
+  \caption{Pairing the X and Y views when two particles cross chamber~A. (a) The fraction $f=q_X/(q_X+q_Y)$ of the
+  charge read by the X strips for 24\,510 single tracks (Runs 1 and 2); inset: median and core width of $f$ per chamber
+  (long runs, unsaturated tracks), the values quoted in the text.
   (b) Fraction of events paired correctly against the ratio of the charges of the two particles, using the charge
   balance alone (open) and the charge balance with the arrival-time difference (filled); 68\,\% binomial intervals,
-  the number of events per bin below the points. (c) $\ln(q_X/q_Y)$ of the true (reference-tagged) and the swapped
+  the number of events per bin below the points. (c) $f$ of the true (reference-tagged) and the swapped
   pairings in 567 two-particle events; gray, the single-track $\pm1\sigma$ band. (d) Difference between the views of
   the median charge-arrival time for the true and the swapped pairings; gray, the single-track band.}
   \label{fig:pairing}
