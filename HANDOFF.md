@@ -4,6 +4,55 @@
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
 
+## Paper I Fig. 13 (attachment) refit to look less overfitted — updated 2026-12-17 (dylan-MS-7C84)
+
+**Resume:** Fig. 13 + §5.4 + A3 + report §9.2 done and on Overleaf; optional follow-ups below (CO2 X/Y split, trim report).
+
+**Goal:** Dylan worried that the gas-model overlay in Paper I v5 Fig. 13 (charge vs drift time, bench vs SPS) fitted too
+well. Keep the figure's look, make the fit underneath honest, and defend it in the technical report.
+
+**Done:**
+- Review (a Fable 5.2 advisor): the old curves were largely in-sample. The 4-parameter shaper and the 27.9 mm gap were
+  both fitted on the run71 stacks shown in (b). The shaper went negative before the pulse. CO2 had group chi2/ndf ~10.
+  O2 was quoted to 3 digits with no error.
+- Fixed fit in `rerun/paper1_attach/` (README there has every number and limitation):
+  - bench-measured electronics template, no fitted shaper;
+  - geometric gap 28.6 mm;
+  - drawn beam columns are predictions (O2 from the lower fields);
+  - CO2 panel is the X view only, with no borrowed ZS correction;
+  - bench panel has the same model with no O2.
+- Paper I v5: Fig. 13 = `attachment_charge_tmpl`, with new §5.4 text and caption: O2 210 ± 50 ppm (CF4), 230-460 ppm
+  (CO2), Magboltz-scale caveat.
+- Appendix A3 figure = `attachment_tmpl`, with new ranges.
+- Technical report §9.2 `app:attachmentfit` + Fig. 14 `attachment_rate`: what is fixed and fitted, fit quality,
+  model-free loss rate 0.25 ± 0.02 /us at three fields (time not length), no undershoot, bench limit < 0.07 /us.
+- Pushed to Overleaf paper1_v5 and paper1_techreport, and to origin (commits 6bb808fc, ce9e43c3).
+- v2 (the "paper1" Overleaf shared with Stephan) is untouched. Its figures `attachment_charge` and `attachment` are kept.
+
+**Next steps (optional, none started):**
+1. CO2 X vs Y: the X loss rate is 1.3-2.2x the Y rate in all 7 zero-suppressed CO2 columns, unexplained
+   (`rerun/paper1_attach/s09_zs.py`). The text states it as open.
+2. The report section is ~3.5 pages with 3 tables; trim it if the report gets long.
+3. Untested: a lower amplitude cut for saturated tracks; a pass-1 template instead of the r06 chamber A one.
+4. Show Stephan the new §5.4 / Fig. 13 when he next reads v5.
+
+**Gotchas / decisions:**
+- Dylan rejected the "model-free" replacement figure (log-slope + rate vs field) as ugly. The look of Fig. 13 stays,
+  and the model-free analysis lives in the report.
+- The 177 V/cm bench column in panel (a) was tried and cut (Dylan). It has 60 tracks and its end is outside the
+  32-sample record.
+- Don't `git pull --rebase` in this repo after `overleaf.sh push`: it tries to replay the Overleaf merge commits and
+  conflicts. Use a plain pull (merge) or just push.
+- `rerun/paper1_spsfigs/figures/attachment_charge.png` is stale (prints 443 ppm). The PDF is current. Both are v2-only now.
+
+**Key files & commands:**
+- `rerun/paper1_attach/README.md` — results, limitations, data sources.
+- `cd rerun/paper1_attach && ../../.venv/bin/python attach_charge.py` — Fig. 13. Then `attach_rate.py` (report figure),
+  `s13_groups.py && attach_groups_fig.py` (A3).
+- Data: `$WORK_DATA/paper1_attach/{stacks,bench}`. The stacks come from EOS `x17rerun/sps_gasfit/stacks`.
+- `.venv/bin/python papers/make_figures.py paper1_v2 --only attachment_charge_tmpl attachment_tmpl attachment_rate`,
+  then `papers/standalone.py`, then `overleaf.sh push paper1_v5` and `overleaf.sh push paper1_techreport`.
+
 ## Dylan's decisions of 12-17 afternoon propagated everywhere — 2026-12-17 (dylan-MS-7C84)
 
 **Resume:** nothing running. Dylan looks at the conflicts with decision 4 listed below; nothing else waits.
