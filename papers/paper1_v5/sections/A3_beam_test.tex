@@ -81,18 +81,18 @@ to 243\,V/cm, which indicates that the footprint is not caused by diffusion.
 \subsection{The gas in the beam}\label{app:beamgas}
 We apply the gas analysis of \cref{sec:gas} to each group of beam runs. This gives the water and oxygen contents of
 chamber~E as a function of time (\cref{fig:attach}). The chamber ran with more water than on the bench, 1.6 to
-1.9\,\%, and with 130 to 400\,ppm of oxygen. The oxygen is the reason its drift column falls with drift time
+1.9\,\%. The oxygen content was 160 to 230\,ppm in the CF$_4$ mixture. In the CO$_2$ mixture, where all data were
+zero-suppressed, the oxygen content is 220 to 450\,ppm, and this range is the difference between the two readout
+views (\cref*{T-app:attachmentfit}\ofTR{}). The oxygen is the reason its drift column falls with drift time
 (\cref{sec:attachment}).
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{attachment}
-  \caption{Gas of chamber~E in the beam, from the drift columns of tracks at normal incidence with a 27.9\,mm gap,
+  \includegraphics[width=\linewidth]{attachment_tmpl}
+  \caption{Gas of chamber~E in the beam, from the drift columns of tracks at normal incidence with the geometric gap of 28.6\,mm,
   against the time of each group of runs (the 22 idle hours between Saturday evening and Sunday night are cut): (a)
-  water, (b) oxygen (red: Ar/CO$_2$/iC$_4$H$_{10}$ 93/5/2; green: Ar/CF$_4$/iC$_4$H$_{10}$ 88/10/2). With the geometric gap of chamber~E,
-  28.6\,mm, the water is 0.1--0.2\,\% lower. Gray band in (a): the water of the long runs on the bench, 0.42--1.00\,\%
+  water, (b) oxygen (red: Ar/CO$_2$/iC$_4$H$_{10}$ 93/5/2; green: Ar/CF$_4$/iC$_4$H$_{10}$ 88/10/2). Squares: all views together. Up and down triangles: the X and Y views, where both were recorded at normal incidence.
+  Open markers: the fit is at the edge of the Magboltz grid. The oxygen scale is that of Magboltz, which is uncertain by
+  a factor of a few. Gray band in (a): the water of the long runs on the bench, 0.42--1.00\,\%
   for the five chambers.}
   \label{fig:attach}
 \end{figure}
-\askDylan{The label printed inside panel (a) of \cref{fig:attach} still reads ``bench golden rows, A--D''; the band includes
-chamber~E (0.42\,\%), so it should read ``bench, chambers A--E''. A one-line change in \texttt{rerun/paper1\_spsfigs/attach\_fig.py};
-not made, because that script belongs to the paper1 figure set.}

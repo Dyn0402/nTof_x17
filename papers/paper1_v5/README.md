@@ -22,6 +22,12 @@ layout changed have a new id, so the frozen v2 keeps its own (`bow`, `pairing`, 
 - Fig. 12 (`gas_drying`): colours checked, unchanged (C orange triangle, D pink diamond, as in every other figure).
 - Fig. 20 (`gas_scatter_g4`): Geant4 (option4) in 30 mm of the bench gas instead of the Highland toy at 28.2 mm; true-scale
   paths; panel (c) dropped. Section 10.2 rewritten. Open: bench gas or n_TOF gas (`\askDylan`).
+- Fig. 13 (`attachment_charge_tmpl`): same look, fit fixed (Dylan: the old overlay looked overfitted). No fitted shaper
+  (bench-measured electronics), the geometric gap 28.6 mm, and the drawn beam columns are predictions (O₂ from the lower
+  fields). O₂ quoted as 210 ± 50 ppm (CF₄) and 230–460 ppm (CO₂, the two views disagree), with the Magboltz-scale caveat.
+  The defence (model-free loss rate at three fields, undershoot, bench limit, X vs Y) is technical report
+  `app:attachmentfit` with `attachment_rate`. Appendix A3 `fig:attach` is now `attachment_tmpl` on the same fit.
+  Analysis: `rerun/paper1_attach/README.md`.
 
 Result: the body ends on page 35 of the clean build (37 before); the total stays 53 pages because the appendices grew.
 
