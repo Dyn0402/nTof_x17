@@ -10,8 +10,8 @@ the stack figure; the production details moved to \cref*{T-app:construction}\ofT
 
 Five chambers were built to the same design. We call them A--E. Chambers A--D were installed at n\_TOF, and chamber~E was
 tested in the SPS H4 beam (\cref{sec:setups}). The chambers were designed at CEA Saclay in early 2025. The
-readout boards were laid out and produced by the CERN MPT workshop, and the resistive layer and the bulk Micromegas
-were made in the bulk laboratory at CEA Saclay. The time from the design to the physics run was about one year, so
+readout boards were designed by Bertrand Mehl at the CERN MPT workshop and produced there. The resistive layer and the
+bulk Micromegas were made in the bulk laboratory at CEA Saclay. The time from the design to the physics run was about one year, so
 every design choice had to be made quickly and from techniques that were already known. Some choices were made for us
 by this schedule rather than by the physics. The clearest case is the resistive layer, where we used resistive strips
 because there was no time to make a uniform resistive layer work (choice 3 below). The readout electronics are
@@ -90,14 +90,14 @@ that loss falls. It falls at the top and bottom of the chamber, and not on the s
 chambers at n\_TOF. In $x$ the first and last resistive strips carry no HV, so the strips need no passivation there and
 the chamber is active up to its $x$ sides. The price is a fringe of the drift field at these two sides (\cref{sec:edge}). 
 
-\askDylan{Passivation: ``of the order of 100\,M$\Omega$'' uses 20\,mm / 0.486\,mm = 41 squares and the sheet
-resistance of about 4\,M$\Omega$/$\square$ (Stephan's measurement at production and the charge spread, technical report). Keep the number, or
-say only ``a large resistance''?}
+\askDylan{Passivation: ``of the order of 100\,M$\Omega$'' uses 20\,mm / 0.486\,mm = 41 squares and a sheet
+resistance of 3 to 4\,M$\Omega$/$\square$, which gives 120 to 160\,M$\Omega$. No sheet resistance has been chosen for
+the papers yet (see the box at \cref{tab:parameters}). Keep the number, or say only ``a large resistance''?}
 \askDylan{Check: M1 (no multiplexing) cards on all five chambers on the bench and on chamber E at the SPS?}
 \subsection{Chamber layout}\label{sec:layout}
 \Cref{fig:cad} shows a complete chamber, from outside and cut open. \Cref{fig:chamber} shows a chamber in section, the readout board from above and the pads and strips of the board in
 three dimensions. \Cref{tab:parameters} lists the main parameters of a chamber. A lepton from the target crosses, in
-this order, the entrance window, a 5\,mm gap of chamber gas, the drift cathode, the drift gap, the mesh, the
+this order, the entrance window, a 5\,mm gas gap, the drift cathode, the drift gap, the mesh, the
 amplification gap and the readout board. The window is a 60\,\textmu m Mylar foil aluminized on one side with
 0.2\,\textmu m of aluminum, and the aluminum faces away from the chamber. A foil of the same kind closes the back of
 the chamber, behind 5\,mm of Rohacell.
@@ -148,10 +148,10 @@ the efficiency; tone it down if you prefer.}
     entrance window & 60\,\textmu m Mylar, 0.2\,\textmu m of aluminum on the outer side \\
     gas between the window and the cathode & 5\,mm \\
     drift cathode & 50\,\textmu m Kapton, 9\,\textmu m copper on one side \\
-    field cage & three 5\,mm copper rings on a 10\,mm pitch, chain of three resistors of about 1\,G$\Omega$ \\
+    field cage & three 5\,mm copper rings on a 10\,mm pitch, joined by resistors of about 1\,G$\Omega$ (three on A, C and D, two on E, none on B) \\
     mesh & woven stainless steel (Asada MS-400/19), 19\,\textmu m wires, 45\,\textmu m openings, calendered to 23\,\textmu m \\
     amplification gap & 150\,\textmu m, bulk process with photoresist pillars \\
-    resistive strips & along $y$, ESL paste, 486\,\textmu m wide on a 780\,\textmu m pitch, 10\,\textmu m thick, about 4\,M$\Omega/\square$ \\
+    resistive strips & along $y$, ESL paste, 486\,\textmu m wide on a 780\,\textmu m pitch, about 10\,\textmu m thick, 3 to 4\,M$\Omega/\square$ \\
     insulator between resistive strips and pads & 53\,\textmu m, polyimide and prepreg \\
     pads & $512\times512$, 0.68\,mm squares on a 0.78\,mm pitch \\
     readout strips & 512 X and 512 Y, 0.78\,mm pitch, one via per pad \\
@@ -161,6 +161,11 @@ the efficiency; tone it down if you prefer.}
     \hline
   \end{tabular}
 \end{table}
+\askDylan{Sheet resistance (ground-truth ledger of 2026-12-17, \S2 and \S9.6): no value has been chosen for the papers.
+The table says ``3 to 4\,M$\Omega/\square$'', the range the sources support, in place of ``about 4''. Stephan's
+estimate is about 3\,M$\Omega/\square$, within 40 to 50\,\%. The board readings converted with the probe give
+$4.0\pm0.7$, and the charge spread in the data gives $3.6\pm0.7$ over the five chambers (both ours, technical report).
+An analysis README proposes $3.8\pm0.5$. Which value, and which uncertainty, should both papers quote?}
 
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.

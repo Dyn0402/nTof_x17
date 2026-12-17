@@ -24,7 +24,7 @@ title = "Fig. 3(a): MX17 chamber cross-section, the whole chamber to scale in z 
 state = "current"
 source = "papers/paper1_v2/figs/out/chamber_stack_a.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_chamber_stack.py --only-a"
-note = "2026-11-14: Fig. 3 rebuilt round the 3D readout-stack panel (Dylan): the 2D enlargement (b) and the pad window (d) are replaced by readout_stack_3d; no zoom box."
+note = "2026-11-14: Fig. 3 rebuilt round the 3D readout-stack panel (Dylan): the 2D enlargement (b) and the pad window (d) are replaced by readout_stack_3d; no zoom box. 2026-12-17 (audit against docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md): back foil 60 um (was 25), cathode 59 um (50 Kapton + 9 Cu; was 58), cathode copper drawn on the drift side (the pogo pin presses on it from below); copied to paper1_v5/figures. Sub-pixel changes only."
 
 [fig.readout_layout_b]
 title = "Fig. 3(b): the readout board from the Gerber files (the old panel (c) alone, relabelled (b))"

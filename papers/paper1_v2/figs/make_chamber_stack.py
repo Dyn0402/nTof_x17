@@ -82,15 +82,18 @@ if not ONLY_A:
 # Board 0.53 mm: the production stack-up (Bertrand Mehl, 2026-12-14; docs/detector_spec/stackup_3498A). Until then
 # this panel drew the 1.70 mm body of the mechanical CAD.
 TB = 0.53
-ZB = 35.268 + TB
-mm = dict(win=(0, 0.06), flange=(0.06, 5.06), cat=(5.06, 5.118), drift=(5.118, 35.118), amp=(35.118, 35.268),
-          board=(35.268, ZB), roh=(ZB, ZB + 5.0), myl=(ZB + 5.0, ZB + 5.025), plate=(ZB + 5.025, ZB + 13.025))
+ZB = 35.269 + TB
+# 2026-12-17 (ground-truth ledger, docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md): cathode 50 um Kapton + 9 um Cu
+# (was 58 um), back foil 60 um Mylar + 0.2 um Al (was 25 um); the drift gap stays at the 30 mm design value.
+mm = dict(win=(0, 0.06), flange=(0.06, 5.06), cat=(5.06, 5.119), drift=(5.119, 35.119), amp=(35.119, 35.269),
+          board=(35.269, ZB), roh=(ZB, ZB + 5.0), myl=(ZB + 5.0, ZB + 5.060), plate=(ZB + 5.060, ZB + 13.060))
 R(XI0, ya(mm['flange'][1]), XI1, ya(mm['flange'][0]), GAS, ec='none')
 R(XI0, ya(mm['drift'][1]), XI1, ya(mm['drift'][0]), GAS, ec='none')
 R(XI0 - XW, ya(0.5), XI1, ya(0), MYL, lw=0.4)
 R(XI0, ya(0.25), XI1, ya(0.06), MYL, ec=MYL, lw=0.1)
 R(XI0, ya(mm['cat'][1]) - 0.003, XI1, ya(mm['cat'][0]) + 0.003, KAP, lw=0.4)
-line([XI0, XI1], [ya(mm['cat'][0]) + 0.004] * 2, c=CU, lw=1.4)
+# cathode copper on the drift side: the pogo pin on the top field-cage ring presses on it from below (Dylan 2026-12-16)
+line([XI0, XI1], [ya(mm['cat'][1]) - 0.004] * 2, c=CU, lw=1.4)
 # left side only, widths in proportion to the frame (XW = its 15 mm wall; spec.py, CAD): Al window flange to its
 # 400.2 mm aperture (19.9 mm), Al gas frame (15 mm), Al support plate (8 mm thick) to its 402 mm aperture (19 mm):
 # no Al behind the active area.  Board, Rohacell and back Mylar are 470 mm plates offset +15 mm, so on this side they
@@ -108,8 +111,8 @@ LX = 1.00
 XIN = XI0 + 0.12                                                  # leader tips: inside the layer, past the Al
 lab = [('Mylar window', 3.05, 0.0, XIN + 0.06), ('gas gap', ya(2.6), 2.6, XIN),
        ('cathode', ya(5.09) - 0.07, 5.09, XIN), ('drift gas', ya(14), 14, XIN),
-       ('readout board', 1.24, 35.268 + TB / 2, XIN), ('Rohacell', 0.98, ZB + 2.5, XIN),
-       ('back Mylar', 0.75, ZB + 5.012, XIN), ('Al plate', 0.52, ZB + 9.0, wmm(9.5))]
+       ('readout board', 1.24, 35.269 + TB / 2, XIN), ('Rohacell', 0.98, ZB + 2.5, XIN),
+       ('back Mylar', 0.75, ZB + 5.030, XIN), ('Al plate', 0.52, ZB + 9.0, wmm(9.5))]
 for s_, y, zz, xr in lab:
     T(LX, y, s_, ha='right', linespacing=1.0)
     line([LX + 0.02, xr], [y, ya(zz)], c=MUTED, lw=0.45, z=11)
