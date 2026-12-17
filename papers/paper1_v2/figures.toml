@@ -274,7 +274,7 @@ note = "Highland width, Gaussian model; numbers out/gas_scatter.json"
 title = "The bow from data: mesh-height map and profiles of chamber A, dish depth of the five chambers, closure"
 state = "current"
 source = "papers/paper1_v2/figs/out/bow.pdf"
-producer = ".venv/bin/python papers/paper1_v2/figs/make_bow.py"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_bow.py --from-json   # without --from-json it needs ~/work_data/claude-jobs/bow_final (cleaned off)"
 note = "reproduces fb_bow_maps/results_final/summary_paper.json; replaces bow_closure in the body"
 
 [fig.loss_gallery_1]
@@ -363,3 +363,17 @@ state = "current"
 source = "papers/paper1_v2/figs/out/material_stack.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_material_stack.py"
 note = "2026-11-25: Stephan's stack-diagram idea. Board from the 3498-A production stack-up (Bertrand Mehl, 2026-12-14; 500 um in the active area), mesh Asada MS-400/19 calendered to 23 um (2026-12-14), pad via barrels as a row (20 um of plating assumed, 0.055 % X0; 2026-12-14 evening). 2026-12-16: window and back foil 60 um Mylar + 0.2 um Al (Al away from the chamber), resistive strips 486 on 780 um, 10 um. Also writes out/material_stack_table.tex, copied into sections/material_table.tex."
+
+[fig.bow_depths]
+title = "The bow of the five chambers: dish depth at 150 mm and closure of the w0 gradient (the old panels c, d of fig.bow)"
+state = "current"
+source = "papers/paper1_v2/figs/out/bow_depths.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_bow.py --from-json   # without --from-json it needs the bow_final tables"
+note = "2026-12-17 (Dylan, v5 feedback on Fig. 19): panels (c), (d) of fig.bow on their own, relabelled (a), (b); Paper I v5 Appendix B. fig.bow (four panels) stays for v2; v5 uses fig.bow_map + fig.bow_depths. Numbers unchanged (out/bow.json)."
+
+[fig.bow_map]
+title = "The bow of chamber A: mesh-height map and profiles (panels a, b of fig.bow)"
+state = "current"
+source = "papers/paper1_v2/figs/out/bow_map.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_bow.py --from-json"
+note = "2026-12-17 (Dylan, v5 feedback on Fig. 19): the body figure of Paper I v5 Section 9.1; depths and closure in fig.bow_depths."

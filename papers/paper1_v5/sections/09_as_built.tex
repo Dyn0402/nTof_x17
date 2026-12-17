@@ -20,14 +20,14 @@ of the reference track is therefore the local height of the mesh, $h(x,y)$. This
 the X and the Y strips. \Crefp{fig:bow}{a, b} shows it for chamber~A. The mesh has the shape of a dish, lower at the
 center than at the rim, in both directions and in both views. A quadratic surface fitted to all tracks places the
 center $1.31\pm0.22$\,mm below a point 150\,mm from the center for chamber~A, and between 1.7 and 1.9\,mm below for
-the other four chambers (\crefp{fig:bow}{c}). The center is the part of the mesh farthest from the cathode. This is the
+the other four chambers (\crefp{fig:bowdepths}{a}). The center is the part of the mesh farthest from the cathode. This is the
 direction in which the weight of the board, the overpressure of the gas and the tension of the mesh all push.
 
 \emph{Drift direction.} If the drift lines leave the mesh perpendicular to its surface, the fitted transverse rate
 acquires an offset $w_0=\vd\,r_f\,\partial h/\partial x$, where $r_f$ is between $1/2$ for a flat cathode and 1 for a
 cathode bowed in the same way as the board. For a dish, $w_0$ must therefore vary linearly across the chamber, with a
 slope fixed by the curvature measured from the positions. We observe this linear variation in all ten chamber views,
-with $r_f$ between 0.52 and 1.00 (\crefp{fig:bow}{d}).
+with $r_f$ between 0.52 and 1.00 (\crefp{fig:bowdepths}{b}).
 
 \emph{Cluster width.} The cluster of strips is narrowest for a track that runs along the local drift lines. The angle
 at which the cluster is narrowest changes across the chamber with the predicted sign in all ten views
@@ -58,15 +58,13 @@ gain in resolution do not depend on it.}
 
 \begin{figure}[tbp]
   \centering
-  \figorbox{bow}{mesh height map and profiles of chamber A, dish depth of five chambers, closure}
+% 2026-12-17 (v5 feedback, Dylan): panels (c) and (d) moved to Appendix B (fig:bowdepths).
+  \figorbox{bow_map}{mesh height map and profiles of chamber A}
   \caption{The bow of the readout plane, from the slope of the position residual against the slope of the reference
   track. (a) Chamber~A: height of the mesh in 70\,mm cells, X and Y strips combined, with the rigid tilt removed. (b)
   Chamber~A: the same quantity in bins along $x$ and along $y$ for tracks within 50\,mm of the center line; filled, X
-  strips; open, Y strips; lines, the quadratic surface fitted to all tracks (solid X, dashed Y). (c) Depth of the dish
-  150\,mm from the center for the five chambers: large markers, the combined value with its error; small markers, its
-  four terms (X strips filled, Y strips open; along $x$, then along $y$). (d) Measured gradient of the drift-direction
-  offset $w_0$ against the gradient predicted from the curvature of the mesh, for the ten chamber views; dashed,
-  $r_f=1$; dotted, $r_f=1/2$; filled X, open Y.}
+  strips; open, Y strips; lines, the quadratic surface fitted to all tracks (solid X, dashed Y). The dish depths of
+  the five chambers and the test with the drift direction are in \cref{fig:bowdepths}.}
   \label{fig:bow}
 \end{figure}
 
