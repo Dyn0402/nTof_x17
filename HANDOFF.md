@@ -1,5 +1,53 @@
 # Handoff
 
+> **PRIORITY (Dylan, 2026-12-17 afternoon): "for today I only want to run simulations analysis on things that will
+> affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
+> pass 2, no n_TOF Geant4 library until Paper I is finished.
+
+## Dylan's decisions of 12-17 afternoon propagated everywhere — 2026-12-17 (dylan-MS-7C84)
+
+**Resume:** nothing running. Dylan looks at the conflicts with decision 4 listed below; nothing else waits.
+
+**The decisions** (`docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md` §0; never list these as open again):
+1. Nothing fills the CAD's 1.70 mm slot: only the 5 mm Rohacell, glued directly under the board.
+2. The pad vias are NOT filled (open plated barrels). Only the barrel plating (20 µm) is assumed.
+3. The 5 mm window–cathode gap is flushed by the chamber gas.
+4. Chamber distance 239.6 (A, C) / 239.1 (B, D) mm, decided for the simulation. The n_TOF analysis frame (234.6) moves
+   only when the n_TOF work resumes.
+5. n_TOF library: 5e9 neutrons, measured drift gap per chamber (recheck vertical vs bench), best-estimate gas pressure,
+   Ar/iso 90/10. Not started (Paper I first). Settings recorded in MX17_Geant `HANDOFF.md`.
+
+**Done:**
+- Docs: ledger (stale rows §5, §7, §8, §9.7, §9.13), `CONSTRUCTION_DOSSIER.md`, `spec.py` (page rebuilt and republished),
+  stackup `README.md`, `QUESTIONS_STEPHAN`, follow-up draft, `CHANGES_2026-12-14.md`, `REWORK_PLAN` (§1, §3.1, §3.2, §5),
+  microscope `FINDINGS.md`, `PAPER1_BOARD_MESH_TODO`, `CLAUDE.md`, the n_TOF docs that listed the distance as open
+  (`MESH_DISTANCE.md`, `OPEN_QUESTIONS.md`, `AUDIT_PLAN`, `CAMPAIGN.md`, `pass2/README.md`, `AUDIT_FIX_ROADMAP.md`), older
+  HANDOFF sections, memory (`detector-ledger`, `ntof-chamber-distance`, `ntof-pass2-status`, index).
+- Paper I v5 (`02_chambers`, `A0_material`, `A2_bow`) and the technical report (`T2_design_production`): flushing,
+  slot and via asks removed, facts stated; bow paragraph on the bonded-Rohacell rows (0.68 mm nominal, 0.48–0.93 mm at
+  3 mbar). Both build clean; pushed to Overleaf.
+- MX17_Geant: bow `REPORT.md` and `make_mech_deck.py` (glued rows, empty slot, ~12 N/cm, 60 µm foil note),
+  `NEEDED_INPUTS.md`, the board report, HANDOFF (library settings). Site generators now carry the 12-16/17 hand
+  patches: `make_audit_deck.py`, `make_sim_state_deck.py`, `make_sim_status_deck.py` (MX17_Geant),
+  `papers/paper1/make_figures_deck.py` (caption override), `papers/paper1_v2/figs/render3d/` (UBE Upisel, vias).
+- Site (20ffbc9, deployed): board-mechanics, detector-spec, response-sim-state regenerated; capsule-pose,
+  chamber-bow, paper1-figures, readout-stack-3d edited.
+
+**For Dylan: conflicts with decision 4 (listed, not resolved):**
+1. Decision 5 (measured drift gaps) and decision 4 (239.6 mm) assume different anchors. 239.6 = survey window face +
+   5 mm + the 30 mm design gap. With the measured gaps (A 28.2, B 31.4, C 29.4, D 29.4 mm) the mesh is 237.8–241.0 mm if
+   the window stays at the survey, or the window moves if the mesh stays at 239.6. The library needs one anchor.
+2. The κ test, the one data-driven check, favours 239.6 only with a 30 mm gap. With the bench gaps (A 28.4, C 28.7) it
+   gives κ ≈ 1.02 at 234.6 and ≈ 1.04 at 239.6 (`MESH_DISTANCE.md`), so it leans the other way. The case for 239.6 is
+   the survey and the CAD.
+3. Decision 3 says the window inflates under gas. If the survey caught an inflated window, the mesh is farther out
+   than 239.6 (modelled sag 8 mm at 3 mbar).
+
+**Gotchas:**
+- The bow model with the glued Rohacell gives 0.5–0.9 mm at 3 mbar, against 1.2–2.3 mm measured, and its shape test
+  fits the bonded board worse than the loose one. Paper I v5 A2 now says pressure explains part of the dish.
+- `make_sim_status_deck.py` was not rerun (its waveform npz is not on this machine); the change is a box insertion only.
+
 ## Docs and site notes audited against the detector ledger — updated 2026-12-17 (dylan-MS-7C84)
 
 **Resume:** nothing running. Dylan answers the open items below; then update the ledger first, then spec.py and the docs.
@@ -14,8 +62,8 @@
   CHANGES, MESH_DISTANCE (status: not decided), PARAMETERS, CLAUDE.md, memory.
 - Site notes (dylan-cern-site e60cc94, deployed): 15 notes fixed in place or given a dated correction box.
 
-**Open for Dylan (not decided anywhere):** chamber distance 234.6 vs 239.6/239.1 mm; the sheet-resistance value for the
-papers; whether to start the 5-billion-neutron library now ("decision 3"); what fills the 1.70 mm CAD slot (also Stephan).
+**Open for Dylan:** the sheet-resistance value for the papers. (Chamber distance, decision 3 and the 1.70 mm slot were
+decided on 12-17 afternoon: see the section above.)
 
 **Gotchas:**
 - Site edits on generated decks (MX17_Geant `mechanics/pcb_bow/make_mech_deck.py`, `papers/paper1/make_figures_deck.py`,
@@ -110,7 +158,7 @@ and bring every doc and the papers in line.
 2. Stephan: screen (answered in part 12-16: M-Cube = 683 µm = Jan–May; ask only if a new 486/780 screen was used on 8–10 June,
    `docs/detector_spec/microscope_2026-12-15/FINDINGS.md` §10); CAD figures are in both documents (12-16), high-resolution exploded view asked for; grit 800 or 4000; is the bright region the
    field-cage rings (3D model expected
-   12-16); chamber B's resistor chain; the 1.70 mm board slot and Rohacell grade; which chambers had the residue; Enzo.
+   12-16); chamber B's resistor chain; the Rohacell grade (the slot is settled: nothing in it, Rohacell glued under the board, Dylan 12-17); which chambers had the residue; Enzo.
 3. Dylan: what to thank Pierfrancesco for.
    When he confirms the June screen: report T2 "For the June production a new screen ... appears to have been made" becomes a
    statement, and "most likely came from a screen ... (TomoMu)" can name the M-Cube screen and 683 um. Dylan (12-16): wait for
@@ -486,8 +534,9 @@ the Geant4 material model.
   charge spread 1.4–2.6 → 1.1–2.0 MΩ/□. Central W2 kernels (nx 1560) on EOS
   `response_sim/s1_w2_prod3498A_nx1560/`. `wft/` and the passes do not read any of this.
 - Board bow (`MX17_Geant/mechanics/pcb_bow/REPORT.md`, rewritten): 1.11 mm at 3 mbar nominal, 0.48 to 1.61 mm over the
-  mountings, measured 1.2 to 2.3 mm. Pressure can explain a large part of the dish or all of it. The in-plane hold of
-  the edge, the Rohacell bond and the unrecorded overpressure decide. Paper I bow appendix (v2 to v5) and the slide
+  mountings, measured 1.2 to 2.3 mm. **Superseded 12-17 (Rohacell glued, Dylan): 0.68 mm nominal, 0.48–0.93 mm at
+  3 mbar; pressure explains part of the dish.** The in-plane hold of the edge, the back-foil bond and the unrecorded
+  overpressure decide. Paper I bow appendix (v2 to v5) and the slide
   note `/notes/mx17-board-mechanics.html` carry the new numbers.
 - Board capacitances (`docs/detector_spec/stackup_3498A/capacitance/REPORT.md`): +10 %, not ×2.5. Strip 134–147 pF,
   direct neighbour pulse 2–2.5 %. The ranking of coupling mechanisms in Paper II is unchanged.
@@ -505,13 +554,14 @@ the Geant4 material model.
 
 **Next steps:**
 1. Meeting with Stephan on 2026-12-15: `docs/detector_spec/stackup_3498A/QUESTIONS_STEPHAN_2026-12-15.md`. The answers
-   that change numbers: what fills the 1.70 mm slot, how the Rohacell is attached, how the board edge is held, the
-   overpressure, the sheet resistance, the resistive-strip pitch, which mesh.
-2. After the answers: decide the insulator corner and whether the kernel default changes; fix the bow range; put the
-   slot answer in Geant4 if something is glued under the board.
+   that change numbers: how the board edge is held, whether the back foil is bonded to the Rohacell, the overpressure,
+   the sheet resistance. (Settled by Dylan 12-17: nothing fills the slot, the Rohacell is glued under the board; the
+   strip pitch and the mesh were settled 12-14/16.)
+2. After the answers: decide the insulator corner and whether the kernel default changes; fix the bow range (done
+   12-17 for the glued Rohacell: 0.48–0.93 mm at 3 mbar).
 3. Bertrand: Dylan thanked him on 2026-12-16 and asked for a price and lead time for new M1 cards and readout boards
    (`docs/detector_spec/stackup_3498A/email_bertrand_2026-12-16.txt`; followed up in the lnl_x17 HANDOFF). The technical
-   leftovers (28 µm before or after pressing, open pad vias, EM-370 grade, Gerber revision) were **not** asked: they are
+   leftovers (28 µm before or after pressing, the barrel plating, EM-370 grade, Gerber revision; the vias are NOT filled, Dylan 12-17) were **not** asked: they are
    not critical, and we quote the range. Do not send them unless something new depends on them.
 4. Not rebuilt: the γ-flash site note (four places listed in `ntof_gamma_flash/README.md`), the bow-maps deck HTML
    (`rerun/model_audit/followups/fb_bow_maps/deck/`, bench inputs missing on the desktop), the MPGD slides, the
@@ -830,7 +880,7 @@ the gas-detector community. Dylan wants low manual effort: Claude builds it and 
    `papers/paper1/figs/make_chamber_stack.py` (vias end at their strip layer), `02_design.tex` fig:stack caption (0.10 mm barrel → 0.25 mm drill,
    stale "shading … induced-charge profile" sentence), fig:readout caption ("leave the layer by a via to L7" → hop to the other strip layer).
 3. `papers/paper1/figs/extract_readout_gerber.py` docstring and `docs/detector_spec/spec.py` `pcb_l7` ("fan-out") → "via lands"; `MX17_Geant/design/NEEDED_INPUTS.md` §6 the same.
-4. ~~Ask Stephan/fab for the stack-up drawing~~ asked Bertrand 2026-11-24, see "Readout board stack-up" above (via fill is a follow-up question).
+4. ~~Ask Stephan/fab for the stack-up drawing~~ asked Bertrand 2026-11-24, see "Readout board stack-up" above (via fill: settled 2026-12-17, the pad vias are NOT filled).
 
 **Gotchas:** parse gerbers with `MX17_Geant/scripts/gerber/gerber_outline.py`; drill files are `pla*`. To screenshot the note headless:
 `google-chrome --headless=new --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=5000 --screenshot=…`
@@ -1352,7 +1402,7 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 
 ## n_TOF tracking: pass 2 done and audited, stage 3 next — updated 2026-12-16 (dylan-MS-7C84)
 
-**Resume:** get Dylan's three decisions (chamber distance, disk, Geant4 library), then step 1 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`.
+**Resume:** NOT NOW: Paper I first, no n_TOF analysis (Dylan, 2026-12-17). When the n_TOF work resumes: the disk decision, then step 1 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`.
 
 **Goal:** build the pass-2 track tables (A, C, D; B stays on pass 1), move the analyses onto them, redo the Geant4 comparison.
 
@@ -1365,11 +1415,11 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 **Where it stopped:** only the audit was done. No stage-3 code changed, stage 3 of pass 2 not built, every analysis still reads pass 1.
 Nothing is running.
 
-**Decisions open (asked 12-16, not answered; do not assume):**
-1. Chamber distance 239.6 (A, C) / 239.1 mm (B, D) instead of 234.6. Suggested yes. Blocks stage 3.
+**Decisions (asked 12-16; 1 and 3 answered 12-17 afternoon, 2 still open):**
+1. Chamber distance 239.6 (A, C) / 239.1 mm (B, D) instead of 234.6: **decided 12-17** for the simulation; the analysis frame moves when the n_TOF work resumes.
 2. Delete `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap`, `stage3_r2_final` in `$WORK_DATA/ntof_pass1` (132 GB). The chain
    needs ~190 GB and ucla has 105 GB free. Nothing has been deleted.
-3. New EAR2 Geant4 library with the 0.50 mm board and the real mesh (under ~1,000 core-h). Suggested yes.
+3. New EAR2 Geant4 library with the 0.50 mm board and the real mesh (under ~1,000 core-h): **decided 12-17**, 5e9 neutrons, measured drift gap per chamber, best-estimate gas pressure, Ar/iso 90/10; **not started now (Paper I first)**.
 
 **Next steps:** the nine steps with their gates are in the plan. Steps 2 (stage-3 inputs) and 6 (simulation bundle, recipe in the
 digitiser, muon closure) need no decision.

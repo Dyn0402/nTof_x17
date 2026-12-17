@@ -145,14 +145,14 @@ The material data come from the manufacturers' data sheets found online, not fro
 permittivity of 4.1 at 1 GHz, EM-528 has 3.5 to 3.8 depending on the resin content, and Upisel-N (on Upilex-VT) has
 3.2. Bertrand wrote "EM-370" without the suffix of the grade.
 
-### Not modelled
+### Not modelled in the first audit (the pad vias are modelled since 2026-12-17)
 
 - The pad vias. Each of the 262 144 pads has a plated hole of 0.25 mm diameter from L4 to L7, 334 µm deep. The pad
   vias are not filled (Dylan, 2026-12-17), so each is an open copper tube. If the plating in the hole is 20 µm thick
   (our assumption; the plating thickness is the only unknown), the barrels hold as much copper as a full sheet of about
   9 µm. That is about 0.06 % of a radiation length, behind the gas. The material table of Paper I carries it as a row
-  since 2026-12-14. The Geant4 header of 2026-12-17 (b3f1a78) has the via lands but no barrels; the simulation agent
-  owns that change.
+  since 2026-12-14. The Geant4 header places the barrels and their empty bores since MX17_Geant `dcb8e88`
+  (2026-12-17); the bores remove about as much material as the barrels add, so the net x/X0 is about zero.
 - The Ni/Au finish. It is on the top copper only, which is outside the active area.
 
 ## What is still open

@@ -177,6 +177,14 @@ def detex(s):
     return re.sub(r'\s+', ' ', s.replace('{', '').replace('}', '')).strip()
 
 
+# Captions that the frozen papers/paper1 text still carries with superseded values (paper1 is frozen; the current text
+# is paper1_v5). The deck shows these instead, so a rerun keeps the ledger-audited caption (nTof_x17
+# docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md; site hand-patch of 12-17 moved here).
+CAPTION_OVERRIDE = {
+    'chamber_stack': "Cross-section of an MX17 chamber through the centre of the active area (z vertical, readout board at the bottom). The chamber is 440 mm wide: in (a) x is not to scale and the drawing is cut off on the right. (a) The whole chamber, z to scale: Mylar window (60 µm, with 0.2 µm of Al on the outer face), gas gap (5.0 mm, flushed by the chamber gas), drift cathode (50 µm kapton with 9 µm Cu on one side) at -HV_drift, the drift gap (30.000 mm, nominal) with an inclined muon whose ionisation electrons drift to the mesh at ground, the readout board (0.53 mm; nothing fills the rest of the CAD's 1.70 mm slot, the Rohacell is glued directly under the board), Rohacell (5 mm), back Mylar (60 µm, with 0.2 µm of Al on the outer face) and the 8 mm aluminium plate, open over a 402 mm aperture behind the active area. (b) The boxed region at 30 times the scale of (a) in z, with z stretched 2.2 times against x. Widths, pitches and thicknesses are to scale in their own direction: mesh (Asada MS-400/19 stainless steel, 19 µm wire, 63.5 µm pitch, calendered to 23 µm; the weave is schematic and the pillars, 0.6 mm on a 4.68 mm grid, are not in the cut); amplification gap, 150 µm, 33 kV/cm at 490 V; resistive strips^ at +HV_resist, 486 µm wide on the 0.78 mm pad pitch with the gaps over the pad centres (measured 2026-12-15 and adopted by Dylan on 2026-12-16), 10 µm thick; insulator, 25 µm UBE Upisel polyimide on 28 µm EM-528 prepreg, 53 µm in all; pads (L4), 0.68 mm on a 0.78 mm pitch, 30 µm Cu; Y strips (L5, green): a 98 µm bus in each gap between pad columns and a 0.5 mm land where a pad is connected to it; X strip (L6, orange): the strip runs along the plane of the cut, and the shading is a schematic induced-charge profile under the avalanche; vias (0.25 mm drill, open plated barrels, not filled; drawn schematic) join alternate pads to the Y and X strips; glass-epoxy, 100 µm between copper layers (the remaining copper layers are not drawn). ^: assumed or not yet confirmed (detector specification). Updated 2026-12-17 to the ground-truth ledger; the figure image itself may still draw the older values.",
+}
+
+
 def paper_figures():
     order = re.findall(r'\\input\{sections/([^}]+)\}', (HERE / 'main.tex').read_text())
     out = []
@@ -188,7 +196,7 @@ def paper_figures():
             name = m.group(1)
             c = t.find(r'\caption{', m.end())
             cap = detex(braced(t, c + len(r'\caption'))) if c > 0 and c - m.end() < 400 else ''
-            out.append(dict(sec=sec, stitle=stitle, name=name, caption=cap))
+            out.append(dict(sec=sec, stitle=stitle, name=name, caption=CAPTION_OVERRIDE.get(name, cap)))
         for m in re.finditer(r'\\lossfig\{([^}]+)\}\{', t):
             out.append(dict(sec=sec, stitle=stitle, name=m.group(1), caption=detex(braced(t, m.end() - 1))))
     return out
