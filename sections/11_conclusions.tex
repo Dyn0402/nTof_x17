@@ -26,7 +26,7 @@ section 5.6 in three sentences (the long version is in \cref*{T-app:moved}\ofTR{
     angular resolution X / Y [\textdegree] & 0.76 / 0.69 & 0.80 / 0.90 & 1.08 / 1.35 & 1.03 / 1.15 & 2.33 / 2.02 \\
     position resolution X / Y [\textmu m] & 128 / 113 & 163 / 176 & -- & -- & 138 / 120 \\
     event time; uncorrelated part [ns] & 41; 22 & 42; 28 & 78; 53 & 46; 26 & -- \\
-    X fraction of the charge & 0.485 & 0.513 & 0.504 & 0.485 & 0.509 \\
+    X fraction of the charge, $f$ & 0.485 & 0.513 & 0.504 & 0.485 & 0.509 \\
     dish of the board at 150\,mm [mm] & 1.31 & 1.87 & 1.76 & 1.68 & 1.69 \\
     water in the gas [\%] & 0.96 & 0.69 & 1.00 & 0.44 & 0.42 \\
     dark current at 490\,V [\textmu A] & 0.3--1.1 & 1.0--2.4 & 0.45 & 6.0--6.4 & 0.58 \\
@@ -59,7 +59,7 @@ it.}
 range below half the plateau; 41\,\% two-view detection''. Which do you want?}
 
 \paragraph{The design choices, judged by the data.} \emph{Pads for an equal charge share} worked as intended. The X strips
-collect 0.485 to 0.513 of the charge, with a track-to-track spread of 6\,\% in the ratio, and this equality is what
+collect 0.485 to 0.513 of the charge, with a track-to-track core width of 0.014 in chamber~A, and this equality is what
 allows the two views to be paired (\cref{sec:pairing}). \emph{The resistive layer} did what it was chosen for: we
 measure no dead time after a discharge. Its cost is in the reconstruction, which has to model the spreading of the
 charge (\cref{sec:reco}). \emph{Resistive strips} draw a dark current of about 1\,\textmu A at the working point. No
