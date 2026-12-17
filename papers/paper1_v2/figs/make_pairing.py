@@ -85,6 +85,10 @@ def main():
     ap.add_argument('--root', default=os.path.expanduser('~/work_data/claude-jobs/twotrack'))
     ap.add_argument('--analysis', default='Analysis_pass1_twotrack')
     ap.add_argument('--eff', default='paper1_eff_twotrack')
+    ap.add_argument('--v5', action='store_true',
+                    help='Paper I v5 layout (2026-12-17, Dylan): the two pair discriminants, charge and time, side by side in '
+                         'the bottom row; single-track balance (a) and fraction paired correctly (b) on top. Writes '
+                         'out/pairing_v5.pdf only (the v2 figure and the json are left alone)')
     a = ap.parse_args()
     E, S, refs = recompute(a.root, a.analysis, a.eff)
 
@@ -96,8 +100,15 @@ def main():
                    charge_time_mismatch=int((M.charge_time_st != M.charge_time).sum()),
                    max_dlq=float(np.abs(M.lq_true_m_st - M.lq_true_m).max()),
                    max_dqasym=float(np.abs(M.q_asym_st - M.q_asym).max()))
-    assert closure['n_common'] == closure['n_stored'] == closure['n_here'], closure
-    assert closure['charge_mismatch'] == 0 and closure['charge_time_mismatch'] == 0, closure
+    if a.v5:
+        # 2026-12-17: the study's stored verdicts were rewritten since (552 events); the v5 redraw must instead give
+        # exactly the events and verdicts of the published figure (out/pairing.json, 567 events).
+        P0 = json.load(open(os.path.join(OUT, 'pairing.json')))
+        assert len(E) == P0['n_events'] and int(E.charge.sum()) == P0['charge_only']['all']['k'] \
+            and int(E.charge_time.sum()) == P0['charge_time']['all']['k'], (len(E), int(E.charge.sum()), int(E.charge_time.sum()))
+    else:
+        assert closure['n_common'] == closure['n_stored'] == closure['n_here'], closure
+        assert closure['charge_mismatch'] == 0 and closure['charge_time_mismatch'] == 0, closure
     prod = M.set_index(['row', 'event_id'])['prod']
 
     med = float(np.mean([refs[k]['lq_med'] for k in refs])); rs = float(np.mean([refs[k]['lq_rsig'] for k in refs]))
@@ -160,6 +171,8 @@ def main():
     ps.use()
     fig, axs = ps.fig_for('full', height=4.9, nrows=2, ncols=2)
     (aa, ab), (ac, ad) = axs
+    if a.v5:                     # names below follow the v2 panels: ab = charge of pairs, ac = fraction paired correctly
+        (aa, ac), (ab, ad) = axs
     from matplotlib.colors import to_rgb
     band = tuple(0.25 * c + 0.75 for c in to_rgb(ps.MUTED))
     small = ps.BASE_PT * 0.85
@@ -238,8 +251,13 @@ def main():
             + f"swapped {xp.rsig(du_swap):.0f} ns", transform=ad.transAxes, va='top', ha='right', fontsize=small,
             color=ps.INK)
 
-    ps.panel_labels([aa, ab, ac, ad])
     os.makedirs(OUT, exist_ok=True)
+    if a.v5:
+        ps.panel_labels([aa, ac, ab, ad])
+        ps.save(fig, os.path.join(OUT, 'pairing_v5'))
+        print('ok', os.path.join(OUT, 'pairing_v5'))
+        return
+    ps.panel_labels([aa, ab, ac, ad])
     data = pd.DataFrame(dict(lq_true=pd.Series(lq_true), lq_swap=pd.Series(lq_swap),
                              du_true=pd.Series(du_true), du_swap=pd.Series(du_swap)))
     ps.save(fig, os.path.join(OUT, 'pairing'), data={'pairs': data, 'panel_c': CB})

@@ -4,6 +4,7 @@
     .venv/bin/python papers/paper1_v2/figs/make_two_track_separation.py run   [--per-bin 150] [--n-val 100] [--jobs 2]
     .venv/bin/python papers/paper1_v2/figs/make_two_track_separation.py smoke [--n 6]      (timing, a few overlays)
     .venv/bin/python papers/paper1_v2/figs/make_two_track_separation.py plot                 (score + figure + json)
+    .venv/bin/python papers/paper1_v2/figs/make_two_track_separation.py replot               (both figures from the json)
 
 Method (the 10-26 bench overlay, rerun/satstudy/overlay.py + rerun/multiparticle/bench.py, redone on the final chain):
   donors   Run 1 (sat_det3) triggers with an interior reference ray, both projected reference angles within +-20 deg,
@@ -544,6 +545,34 @@ def plot(res, name='two_track_separation'):
     return ps.save(fig, os.path.join(OUT, name))
 
 
+def plot_a(res, name='two_track_separation_a'):
+    """2026-12-17 (Dylan, v5 feedback on Fig. 17): panel (a) alone, at two thirds of the text width, for the body of
+    Paper I v5. Panels (b) and (c) stay in the three-panel figure, which the technical report shows."""
+    import matplotlib.pyplot as plt
+    import paper_style as ps
+    ps.use()
+    col = ps.color('det3')
+    fig, ax = ps.fig_for('twothirds', height=2.3)
+    B = res['bins']
+    lo = np.array([b['lo'] for b in B], float); hi = np.array([b['hi'] for b in B], float)
+    xc = 0.5 * (lo + hi); xe = 0.5 * (hi - lo)
+    def P(key):
+        return (np.array([b[key]['p'] for b in B]), np.array([b[key]['err_lo'] for b in B]),
+                np.array([b[key]['err_hi'] for b in B]))
+    p, el, eh = P('reconstructed')
+    ax.errorbar(xc, p, yerr=[el, eh], xerr=xe, fmt='o', color=col, ms=4, lw=1.0, label='both reconstructed')
+    p2, el2, eh2 = P('resolved')
+    ax.errorbar(xc, p2, yerr=[el2, eh2], xerr=xe, fmt='s', color=col, mfc='white', ms=4, lw=0.8,
+                label='both found, no pairing')
+    ax.axhline(res['check_noise']['eff'] ** 2, color=ps.MUTED, lw=0.9, ls=':', label='single-track check')
+    ax.set_xscale('function', functions=((lambda v: np.sqrt(np.clip(v, 0, None))), (lambda v: np.square(v))))
+    ax.set_xlim(0, 82); ax.set_xticks([0, 3, 6, 12, 18, 24, 40, 80])
+    ax.set_xlabel('separation of the two tracks in the closer view (mm)')
+    ax.set_ylim(0, 1.05); ax.set_ylabel('probability')
+    ax.legend(loc='lower right', fontsize=7, handlelength=1.2, frameon=False)
+    return ps.save(fig, os.path.join(OUT, name))
+
+
 def merged(prefix):
     import glob
     fs = {k: sorted(glob.glob(os.path.join(WORK, f'{prefix}*_{k}.parquet'))) for k in ('overlays', 'candidates')}
@@ -553,7 +582,7 @@ def merged(prefix):
 def main():
     global WORK
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('run', 'smoke', 'plot', 'pairs'))
+    ap.add_argument('cmd', choices=('run', 'smoke', 'plot', 'pairs', 'replot'))
     ap.add_argument('--per-bin', type=int, default=150)
     ap.add_argument('--n-val', type=int, default=100)
     ap.add_argument('--n', type=int, default=6, help='smoke: overlays per separation bin (+ n singles, n noise)')
@@ -566,6 +595,10 @@ def main():
     a = ap.parse_args()
     if a.work:
         WORK = a.work
+    if a.cmd == 'replot':                 # 2026-12-17: redraw both figures from out/two_track_separation.json, no scoring
+        res = json.load(open(os.path.join(OUT, 'two_track_separation.json')))
+        print(plot(res), plot_a(res))
+        return
     if a.cmd in ('run', 'smoke', 'pairs'):
         D = donors()
         Pq, info = pairs(D, a.per_bin, a.n_val, np.random.default_rng(a.seed))

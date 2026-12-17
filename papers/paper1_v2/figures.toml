@@ -377,3 +377,17 @@ state = "current"
 source = "papers/paper1_v2/figs/out/bow_map.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_bow.py --from-json"
 note = "2026-12-17 (Dylan, v5 feedback on Fig. 19): the body figure of Paper I v5 Section 9.1; depths and closure in fig.bow_depths."
+
+[fig.two_track_separation_a]
+title = "Two-track separation from overlaid real muons: probability of reconstructing both against separation (panel a alone)"
+state = "current"
+source = "papers/paper1_v2/figs/out/two_track_separation_a.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_two_track_separation.py replot   # from out/two_track_separation.json"
+note = "2026-12-17 (Dylan, v5 feedback on Fig. 17): Paper I v5 body shows (a) only, at 4.3 in (0.705 linewidth); the three-panel fig.two_track_separation is in the technical report (app:twotrackdetail)."
+
+[fig.pairing_v5]
+title = "X/Y pairing, Paper I v5 layout: (a) single-track charge balance, (b) fraction paired correctly, (c) charge of true and swapped pairings, (d) arrival-time difference"
+state = "current"
+source = "papers/paper1_v2/figs/out/pairing_v5.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_pairing.py --root /media/ucla/work/claude-jobs/twotrack --v5   # tables refetched from EOS 2026-12-17 (cosmic_bench/Analysis_pass1_twotrack, x17rerun/paper1_eff_twotrack/budget)"
+note = "2026-12-17 (Dylan, v5 feedback on Fig. 16): fig.pairing with the old (b) and (c) swapped, so the two discriminants are side by side; labels in reading order. Same events and verdicts as out/pairing.json (567 events, checked in the script). fig.pairing stays for v2."
