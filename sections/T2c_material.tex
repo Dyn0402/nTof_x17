@@ -21,18 +21,23 @@ of the chamber, and not the chamber itself, limits the angle measurement (\cref*
 Third, the readout board is the heaviest part of the chamber, mostly because of its copper. However, the board lies
 behind the drift gas, where the track has already been measured, so it matters only through particles that scatter
 back into the drift gas. A Geant4 simulation of a chamber shows that such particles are rare. For electrons and
-positrons of 2 to 18\,MeV, 0.6\,\% of the events have a track that returns into the drift gas. This fraction does not
-change when the board is made three times thicker. In total the material behind the drift gas is 0.78\,\% of a
-radiation length, and the whole chamber, from the window to the back foil, is 0.91\,\%.
-\askDylan{Geant4 sources: \texttt{MX17\_Geant/reports/mesh\_2026-12-14/REPORT.md} (0.556\,\% with the production board and
-the MS-400/19 mesh, 2--18\,MeV at 0, 20 and 30\textdegree) and \texttt{reports/board\_2026-12-14/REPORT.md} (0.47 against
-0.46\,\% for the 1.53\,mm and the 0.50\,mm board). The ``returning track'' flag does not separate a particle scattered
-back from a delta ray thrown backward in the gas. Geant4 is not in \texttt{refs.bib} yet (Agostinelli et al., NIM A 506
-(2003) 250). The Geant4 chamber still has the old 25\,\textmu m back foil and no aluminum; at
-$2\times10^{-4}$\,\% each that does not matter, the 60\,\textmu m back foil (+0.013\,\% behind the board) hardly.}
-\askDylan{The via barrels assume 20\,\textmu m of plating (0.055\,\% of a radiation length; 0.042 to 0.068\,\% for 15 to
-25\,\textmu m). The glass-epoxy has $X_0=19.4$\,cm (G10); the FR4 of our Geant4 model has 16.9\,cm, which would add
-0.03\,\% behind the drift gas. Nothing in front of the drift gas depends on either.}
+positrons of 2 to 18\,MeV, 0.5\,\% of the events have a track that returns into the drift gas. This fraction hardly
+changes when the board is made three times thicker (0.55\,\% against 0.53\,\%). In total the material behind the drift
+gas is 0.73\,\% of a radiation length, and the whole chamber, from the window to the back foil, is 0.86\,\%.
+\askDylan{Geant4 sources: rerun on 2026-12-17 on the completed header (MX17\_Geant \texttt{dcb8e88}: 60\,\textmu m window
+and back foil with 0.2\,\textmu m Al outside, strips 486 on 780\,\textmu m, field-cage rings, open pad vias),
+\texttt{MX17\_Geant/reports/header\_dcb8e88\_2026-12-17/README.md}: 0.530\,\% (production board) and 0.549\,\% (the CAD's
+1.70\,mm board), 2--18\,MeV at 0, 20 and 30\textdegree, $1.26\times10^6$ events each. Before: 0.556\,\%
+(\texttt{reports/mesh\_2026-12-14}) and 0.47 against 0.46\,\% with the old mesh (\texttt{reports/board\_2026-12-14}). The
+``returning track'' flag does not separate a particle scattered back from a delta ray thrown backward in the gas.
+Geant4 is not in \texttt{refs.bib} yet (Agostinelli et al., NIM A 506 (2003) 250).}
+\askDylan{The pad vias are not filled (your decision of 2026-12-17). The table counts the copper barrel (20\,\textmu m
+of plating, assumed) in the three glass-epoxy layers, 0.050\,\% of a radiation length, and takes the empty bore off the
+pads, the strip lands, the L7 lands and the glass-epoxy, $-0.050$\,\%: the open vias add nothing net (between
+$-0.015$ and $+0.014$\,\% for 15 to 25\,\textmu m of plating). Until 2026-12-17 the table added the barrel alone,
++0.055\,\%, so the material behind the drift gas drops from 0.78 to 0.73\,\% and the whole chamber from 0.91 to
+0.86\,\%. The Geant4 header does the same. The glass-epoxy has $X_0=19.4$\,cm (G10); the FR4 of our Geant4 model
+has 16.9\,cm, which would add 0.03\,\% behind the drift gas. Nothing in front of the drift gas depends on either.}
 
 \begin{figure}[tbp]
   \centering

@@ -44,8 +44,14 @@ the project. It serves the TPC mode well. The record of 32 samples covers the wh
 \subsection{The capacitance of the strips and the cables}\label{app:capacitance}
 A readout strip of these chambers is long and wide. It joins 256 pads over 399\,mm, and it runs under the pads of the
 other view. Its capacitance is therefore large. We computed it from the production stack-up of the board with a
-field solver: a strip has 134 to 147\,pF with the resistive strips floating, of which 10 to 11.5\,pF is to each of its
+field solver: a strip has 138 to 142\,pF with the resistive strips floating, of which 16 to 17\,pF is to each of its
 two neighbors of the same view.
+\askDylan{Recomputed 2026-12-17 with the resistive strips as built: 486\,\textmu m on the 780\,\textmu m pad pitch, gaps over the
+pad centres, so every resistive strip lies over the border of two pad columns
+(\texttt{docs/detector\_spec/stackup\_3498A/capacitance/REPORT.md}, section of 2026-12-17). The text said 134 to 147\,pF and
+10 to 11.5\,pF, which were 550\,\textmu m strips centred on the pads. The floating strip couples the two columns under it,
+so the neighbor capacitance is larger. The direct pulse on a neighbor is then about 3\,\% of the main peak (1.1 to
+6.9\,\% over the unknown DREAM input impedance), not 2 to 2.5\,\%.}
 
 The front-end electronics sit 1.5 to 2\,m from the chamber, and the signal reaches them through the readout card, a
 connector and a cable. We used cables from Hitachi and from Samtec. These add capacitance at the input of the amplifier, which we have not measured. The noise of
