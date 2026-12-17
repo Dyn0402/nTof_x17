@@ -3,11 +3,14 @@
 
     .venv/bin/python papers/paper1_v2/figs/make_gas_scatter.py [--out papers/paper1_v2/figs/out/gas_scatter] [--n 20000]
 
+Paper I v2 figure. Paper I v5 uses make_gas_scatter_g4.py instead (2026-12-17) (Geant4, 30 mm gap), which imports walk(),
+fit_lines() and stats() from here, with the module gap L set to 30 mm, for its Gaussian-model comparison lines.
+
 Toy, no data. A particle enters the drift gas at normal incidence and crosses the measured 28.2 mm gap of
 Ar/iC4H10 95/5 (1 atm, 20 C; X0 = 20.40 g/cm^2, rho = 1.703 mg/cm^3, X0 = 119.7 m, so the gap is 2.36e-4 X0;
 mcs_common). Multiple Coulomb scattering is a Gaussian random walk of the projected angle (independent kicks on
 0.1 mm steps) whose total width over the gap is the Highland theta0, so (y, theta) at the exit have the standard
-covariance theta0^2 L^2/3, theta0^2 L/2, theta0^2. Energy loss in the gap (~70 keV) is ignored.
+covariance theta0^2 L^2/3, theta0^2 L/2, theta0^2. Energy loss in the gap (~7 keV; Geant4) is ignored.
 
 CAVEATS, stated in the paper text too: Highland is quoted by the PDG to 11 % only above 1e-3 X0; at 2.4e-4 X0 it is
 at the edge of its validity. A particle makes only ~37 elastic scatters in the gap (Lynch-Dahl Omega), so the

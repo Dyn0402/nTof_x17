@@ -391,3 +391,10 @@ state = "current"
 source = "papers/paper1_v2/figs/out/pairing_v5.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_pairing.py --root /media/ucla/work/claude-jobs/twotrack --v5   # tables refetched from EOS 2026-12-17 (cosmic_bench/Analysis_pass1_twotrack, x17rerun/paper1_eff_twotrack/budget)"
 note = "2026-12-17 (Dylan, v5 feedback on Fig. 16): fig.pairing with the old (b) and (c) swapped, so the two discriminants are side by side; labels in reading order. Same events and verdicts as out/pairing.json (567 events, checked in the script). fig.pairing stays for v2."
+
+[fig.gas_scatter_g4]
+title = "Geant4: multiple scattering of 3-16 MeV electrons and a 4 GeV muon in 30 mm of drift gas, paths at true scale and the angle a straight-line fit makes of it"
+state = "current"
+source = "papers/paper1_v2/figs/out/gas_scatter_g4.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_gas_scatter_g4.py   # builds and runs gas_scatter_g4/ (Geant4 11.4.3, ~2 min) unless the per-event cache in $WORK_DATA/claude-jobs/gas_scatter_g4/ exists; --rerun forces it"
+note = "2026-12-17 (Dylan, v5 feedback on Fig. 20): Geant4 instead of the Highland/Gaussian toy, true scale, the full 30 mm design gap, panel (c) dropped. G4EmStandardPhysics_option4, 0.1 mm steps, 1e5 events per energy. Gaussian-model lines from make_gas_scatter.py at L = 30 mm. Numbers in out/gas_scatter_g4.json. fig.gas_scatter (toy, 28.2 mm) stays for v2."
