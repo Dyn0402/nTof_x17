@@ -6,12 +6,16 @@ in place.
 
 **Detector description changed on 2026-12-14.** The board, the insulator under the resistive strips and the mesh changed. `CHANGES_2026-12-14.md` in this folder is the single ledger: what changed, which numbers follow, which simulation has which chamber, and what is still to do in each folder. The production stack-up and Bertrand Mehl's answers are in `stackup_3498A/README.md`.
 
+**Ground truth (2026-12-17):** `DECISIONS_LEDGER_2026-12-17.md` records every value with its status (decided by Dylan,
+stated by a collaborator, measured, CAD, assumed, open) and its primary source. Plans and handoffs are not ground truth.
+
 **What to rework in the analysis:** `REWORK_PLAN_2026-12-16.md` (priorities, reruns, reopened questions, what to leave alone).
 
 - `spec.py` — **the data**: every part, each value with a status (`ok` confirmed, `cad` CAD/gerber, `asm` assumed,
   `open` unknown) and its source, the side-view stack, the open questions, the glossary (calendering), the four chambers.
-  The numbers come from `MX17_Geant/shared/MX17ModuleGeometry.hh` (`AsBuiltSpec`) and `MX17_Geant/design/*.md`;
-  when an answer comes in, update both the Geant4 spec and this file.
+  The reference for every value is `DECISIONS_LEDGER_2026-12-17.md` (primary sources: Dylan's words, Stephan, Bertrand,
+  measurements). `MX17_Geant/shared/MX17ModuleGeometry.hh` (`AsBuiltSpec`) and `MX17_Geant/design/*.md` are audited
+  against it. When an answer comes in, update the ledger first, then this file and the Geant4 spec.
 - `template.html` — the page: side view (log-scaled thickness, true-scale bar), top view with zoom insets, the
   amplification region to scale, questions, all parameters, chambers, comments. Data is injected at `/*__DATA__*/null`.
 - `build_page.py` — builds `out/mx17-detector-spec.html`; `--publish` adds it to the site's notes and deploys.

@@ -30,7 +30,7 @@ a 9 µm copper foil plated up to 30 µm.
 |---|---|---|---|---|---|
 | finish | Finition NiAu | on the top copper only | Ni about 5 µm, Au about 0.1 µm | (5) | |
 | L3 | ltop | top copper: connector pads and the contacts of the resistive strips. No copper inside the active area | Cu, 9 → 30 | 30 | 10.52 |
-| | | polyimide | UBE Upisel (Upilex polyimide) | 25 | |
+| | | polyimide | UBE Upisel polyimide | 25 | |
 | | | prepreg, 1 × 28 | EM-528 | 28 | |
 | L4 | L2 | pads | Cu foil, 9 → 30 ("± a few µm") | 30 | 21.97 |
 | | | prepreg, 2 × 50 | EM-370 | 100 | |
@@ -40,7 +40,7 @@ a 9 µm copper foil plated up to 30 µm.
 | | | prepreg, 2 × 50 | EM-370 | 100 | |
 | L7 | L5 | lands of the pad vias ("only for the vias") | Cu foil, 9 → 30 | 30 | 18.47 |
 | | | prepreg, 1 × 28 | EM-528 | 28 | |
-| | | polyimide | UBE Upisel (Upilex polyimide) | 25 | |
+| | | polyimide | UBE Upisel polyimide | 25 | |
 | L8 | Bot | no copper: "the copper is removed during the production" | | 0 | 0 |
 | **total** | | | | **530** | |
 
@@ -70,12 +70,12 @@ production sheet give an indirect check (next section).
 | quantity | assumed before | production | consequence |
 |---|---|---|---|
 | board thickness | 1.70 mm in the CAD and in Geant4 (5 × 264 µm of FR4 as a residual). 528 µm in Paper I, from the design sheet | **530 µm** (500 µm in the active area) | Geant4 had about 1.0 mm too much glass-epoxy behind the gas (1349 µm against 356 µm). Paper I changes by 2 µm |
-| insulator between resistive strips and pads | response model: 50 µm Kapton + 25 µm acrylic glue, 70.5 µm effective. Paper I: 25 + 25 = 50 µm | **25 µm Upilex + 28 µm EM-528 prepreg = 53 µm** nominal | the insulator is thinner than the response model assumed, by about 20 to 40 % (below) |
+| insulator between resistive strips and pads | response model: 50 µm Kapton + 25 µm acrylic glue, 70.5 µm effective. Paper I: 25 + 25 = 50 µm | **25 µm UBE Upisel + 28 µm EM-528 prepreg = 53 µm** nominal | the insulator is thinner than the response model assumed, by about 20 to 40 % (below) |
 | pad copper (L4) | 34 µm (17 + 17) in Paper I, 26 µm in Geant4 and the response model | **30 µm** (9 → 30) | |
 | top copper (L3) and via lands (L7) | 26 µm and 34 µm in Paper I, 26 µm in Geant4 | **30 µm** each | |
 | strip copper (L5, L6) | 17 µm in Paper I, 26 µm in Geant4 | **17 µm**, possibly a little less | Geant4 had 9 µm too much on each strip layer |
 | dielectric between Y and X strips | prepreg | a 100 µm EM-370 **core** with 17 µm copper on both faces | same thickness and material class |
-| materials | "UBE polyimide", "EMC prepreg", unnamed prepreg | Upisel (Upilex); EM-528 for the 28 µm prepregs; EM-370 for the three 100 µm layers | all glass-epoxy except the polyimide, as assumed |
+| materials | "UBE polyimide", "EMC prepreg", unnamed prepreg | UBE Upisel polyimide; EM-528 for the 28 µm prepregs; EM-370 for the three 100 µm layers | all glass-epoxy except the polyimide, as assumed |
 | L7 | via lands only (from the Gerber), "GND" on the design sheet | via lands only | confirmed |
 | Ni/Au | unknown | about 5 µm Ni, 0.1 µm Au | on the top copper only, so outside the active area |
 | vias | fill unknown | not filled | the barrels are hollow copper tubes (see "not modelled") |
@@ -131,6 +131,9 @@ We solved the response kernels for the production insulator on 2026-12-14
    the level of 1 to 2 %.
 3. The sheet resistance that we inferred from the charge spread was 1.4 to 2.6 MΩ/□ with the smaller capacitance.
    Redone with the kernels of the production insulator it is 1.1 to 2.0 MΩ/□ (1.0 to 2.2 over the bracket).
+   *(2026-12-16: this band is retired. No sheet-resistance value is decided; see `../DECISIONS_LEDGER_2026-12-17.md`
+   §2. Stephan gives about 3 MΩ/□, ± 40–50 %; our derivations give 4.0 ± 0.7 from the probe and 3.6 ± 0.7 from the
+   charge spread.)*
 
 The reconstruction (`wft/`) does not use the insulator thickness, since its spreading kernel is calibrated on data.
 The shipped kernels stay the default of the solver. The production stack is selectable by name, and kernels of its
@@ -144,7 +147,7 @@ permittivity of 4.1 at 1 GHz, EM-528 has 3.5 to 3.8 depending on the resin conte
 ### Not modelled
 
 - The pad vias. Each of the 262 144 pads has a plated hole of 0.25 mm diameter from L4 to L7, 334 µm deep, and
-  Bertrand says the vias are not filled. If the plating in the hole is 20 µm thick (our assumption), the barrels hold
+  Bertrand wrote "not filled but blind" on the L3 to L4 row only, so whether the pad vias are open is not known. If the plating in the hole is 20 µm thick (our assumption), the barrels hold
   as much copper as a full sheet of about 9 µm. That is about 0.06 % of a radiation length, behind the gas. Neither
   Geant4 nor the material table of Paper I includes it.
 - The Ni/Au finish. It is on the top copper only, which is outside the active area.
@@ -156,8 +159,10 @@ of them, and item 2 moves the simulated prompt signal by 1 to 2 % only. We quote
 
 1. **The 1.70 mm of the mechanical CAD.** The CAD has a 1.70 mm slot for the readout board between the gas frame and
    the Rohacell. The board is 0.53 mm. Bertrand suggests the 1.70 mm is the multiplexing card. Whether anything else
-   sits under the board at Saclay (a stiffener, glue) is a question for Stephan. Until he answers, Geant4 puts the
-   0.53 mm board directly on the Rohacell.
+   sits under the board at Saclay (a stiffener, glue) is a question for Stephan. Dylan asked on 2026-12-17 whether
+   the slot was room for a larger board and where the empty space would be; he made no decision. Stephan's notebook
+   (p. 81) says board C was glued on the Rohacell. Until Stephan answers, Geant4 puts the 0.53 mm board directly on
+   the Rohacell.
 2. Whether 28 µm is the thickness of the top prepreg before or after pressing (the question above).
 3. Whether the pad vias (L4 to L7) are open like the L3 to L4 vias.
 4. Whether the Gerber files of 2025-05-23 are the production revision (the inner layers are consistent with it).

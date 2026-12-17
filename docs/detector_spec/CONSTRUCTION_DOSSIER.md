@@ -1,7 +1,8 @@
 # MX17 chambers: how they were designed and built (dossier for Paper I, Section 3)
 
 Compiled 2026-11-25 for the Section 3 rewrite of Paper I v2; the readout-board rows were updated on 2026-12-14 with
-Bertrand Mehl's production stack-up. This file collects everything we could find about the
+Bertrand Mehl's production stack-up. **Audited on 2026-12-17 against `DECISIONS_LEDGER_2026-12-17.md`**, which is the
+reference: where this file and the ledger disagree, the ledger wins. This file collects everything we could find about the
 design and construction of the five chambers (A–E), says where each fact comes from, and marks where the sources
 disagree. Section 3 of the paper (`papers/paper1_v2/sections/03_design.tex`) and its construction appendix
 (`A0_construction.tex`) are condensed from it.
@@ -109,8 +110,10 @@ Det-3 board is the June chamber A.
    to keep the horizontal (x) direction fully efficient: the chambers sit side by side at n_TOF. In x there is no HV
    bus on the first and last resistive strip, so the strips run the full 40 cm with nothing to passivate there.
 6. **Number of DREAM channels** [S, "fifth choice"]. The design read 512 channels per chamber through ×2 or ×4
-   multiplexing cards (M2, M4) and a full-readout card (M1). The data of this paper were taken with full readout
-   (1024 channels per chamber) [?: check M1 on all five on the bench].
+   multiplexing cards (M2, M4) and a full-readout card (M1). The data of this paper were taken with full readout:
+   M1 cards, 1024 channels per chamber, no multiplexing (Dylan, 2026-11-24: "We used M1 cards in the end"; 2026-12-16:
+   "we went with no multiplexing"). The board was built so that multiplexing remained an option. It was not used
+   because of the multiplicity of the γ flash (Dylan's note of the 15 December meeting).
 7. **The overall constraint** [S][D]: four (goal five) chambers in about one year. No R&D or long tests were possible,
    so every choice had to be made quickly from known techniques.
 
@@ -118,20 +121,21 @@ Det-3 board is the June chamber A.
 
 | layer | value | status | source / note |
 |---|---|---|---|
-| entrance window | Mylar 60 µm, aluminised on one side with 0.2 µm of Al, the Al facing away from the chamber | [S] 2026-12-15 | |
-| gas gap | 5.0 mm, flushed by the chamber gas (assumed) | CAD | spec.py |
-| drift cathode | Kapton 50 µm + Cu; "double copper drift" in Stephan's outline | Cu thickness and sides [?] | spec.py; [S] test-report outline says "Double copper drift + mylar window" |
-| drift gap | 30.000 mm design (Al frame is the spacer); 28.2 mm measured on A | CAD, [M] | §5.1 |
+| entrance window | Mylar 60 µm, aluminised on one side with 0.2 µm (200 nm) of Al, the Al facing away from the chamber | [S], relayed by Dylan 2026-12-16 | replaces 40 µm Mylar |
+| gas gap | 5.0 mm between the window and the cathode. Whether the chamber gas flushes it is not known; the model assumes it does | CAD; flushing [?] | spec.py |
+| drift cathode | Kapton 50 µm with 9 µm of copper on one side | [S], relayed by Dylan 2026-12-16 [≠] | Dylan: "Should just be one side and I think 9um, whatever was in the Overleaf paper ... he confirmed". Stephan's test-report outline says "Double copper drift + mylar window"; Dylan's statement is used. Which side faces the drift gas is assumed |
+| drift gap | 30.000 mm design (Al frame is the spacer). Measured: A 28.19 ± 0.19 mm (geometric) and 28.4 ± 0.3 mm (velocity × duration); B 31.4, C 29.4, D 29.4, E 29.5 mm (velocity × duration); all geometric gaps agree within 1.5 mm. The windows were built by hand [D] | CAD, [M] | §5.1 |
+| drift HV | some drift cathodes could not go above 800 V | [D] 2026-11-25 | |
 | field cage | 4 PCBs 408.4 × 1.62 mm (1.6 mm FR4 + 17 µm Cu); three 5 mm copper rings on a 10 mm pitch at 5–10, 15–20, 25–30 mm above the mesh, bare FR4 between and next to the mesh; top ring on the cathode by a pogo pin; ~1 GΩ resistors soldered ring to ring and bottom ring to the ground wire: three on A, C, D (2.74–3.02 GΩ), two on E (1.95 GΩ), none on B | CAD, Dylan 2026-12-16, [M] | `FIELD_CAGE.md`, spec.py |
-| mesh | Asada MS-400/19 (400 wires per inch, 19 µm wire, 45 µm opening, 49 % open), **calendered to 23 ± 1 µm** (middle calender, 42 µm as woven), 0.0071 g/cm²; AISI 316 stainless steel and 1.2 × 20 m rolls from Stephan, who gave "45/19 calendered to 20 µm" | Dylan 2026-12-14 (Asada catalogue), [S] | replaces the P2 placeholder (48 µm opening, 38 µm, uncalendered) |
-| mesh tension | 12 N/cm (nominal ~8 N/cm gave waves; 2 N/cm was fine but hard on the CLAS12 stretching bench) | [S] | |
+| mesh | Asada MS-400/19 (400 wires per inch, 19 µm wire, 45 µm opening, 49 % open), **calendered to 23 ± 1 µm** (middle calender, 42 µm as woven), 0.0071 g/cm² (derived); 1.2 × 20 m rolls from Stephan, who gave "45/19 calendered to 20 µm". **Stainless steel, grade not known** (Dylan, 2026-12-16: "I don't know the steel, but it's stainless I think?") | Dylan 2026-12-14 (Asada catalogue), [S] | replaces the P2 placeholder (48 µm opening, 38 µm, uncalendered). An earlier version of this row said AISI 316; no primary source gives that grade (ledger §9.8) |
+| mesh tension | **About 12 N/cm**, with wiggle room in the text (Dylan, 2026-12-16). Nominal ~8 N/cm gave waves; 2 N/cm was fine but hard on the CLAS12 stretching bench [S]. Stephan's notebook gives 11 N/cm for chamber A and for batch boards A and B, 9 N/cm for batch board C on an "old" mesh, and 15 N/cm for D4 | [D] [≠] notebook | `stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md` |
 | amplification gap | 150 µm: two Dynamask layers (2 × 75 µm) laminated, the mesh on them, one more Dynamask layer (75 µm) on top | [S], confirmed by the pillar Gerber | |
-| pillars | [≠] Stephan: Ø 500 µm on a 5 mm pitch. Bulk Gerber: Ø 0.6 mm on a 4.68 mm grid (85 × 85). **Microscope, June 2026 bulk: 0.69 mm across the top of the cap, 1.05 mm across the ring around it, footprint 0.75–1.0 mm** (Stephan's labels "top 940", "bot 670"); cut through a Nov 2025 pillar: 220–245 µm thick, mesh 130–150 µm from one face | [S] vs [G]; [P] | grid still from the Gerber; `microscope_2026-12-15/FINDINGS.md` §4 |
+| pillars | **Ø 0.6 mm on a 4.68 mm grid (85 × 85), the bulk-mask Gerber taken at face value: decided by Dylan, 2026-12-16** ("probably take the gerber at face value"). Pillars can come out larger than the mask, depending on the exposure, and the top can be larger than the middle and the bottom (UV exposure gradient, washing in development) [D]. Stated limits, not the model: Stephan's note gives Ø 500 µm on a 5 mm pitch; the microscope (June 2026 bulk) gives 0.69 mm across the flat top of the cap, 1.05 mm across the dark ring, footprint 0.75–1.0 mm; Stephan's labels "top 940", "bot 670" measure an edge we cannot identify. Our microscope reading (flat top, wider footprint) and Dylan's (wider top) disagree [≠]. Cut through a Nov 2025 pillar: 220–245 µm thick, mesh 130–150 µm from one face | [D] [G]; [S], [P] | `microscope_2026-12-15/FINDINGS.md` §4. Geant4 had 0.88 mm in 7d345c6 (an error, fixed in dd2d556) |
 | resistive strips | **Microscope, June 2026 (two boards): 486 ± 5 µm wide at the foot, 294 µm gaps, 780 ± 3 µm pitch = the pad pitch, with a pad via in the middle of each gap.** The same pitch is found on the bare copper HV bus, where there are no pads. Both earlier values are wrong: Stephan's 100 µm on 488 µm (tbc; 488 fits the measured *width*) and our 550 µm on 800 µm (memory). The Jan–May 2026 boards had another print with a pitch smaller than the pads: 680 ± 3 µm, ~200 µm (Jan) then ~295 µm (Apr–May) wide | [P]; [S] vs [D] superseded | `microscope_2026-12-15/FINDINGS.md` §3 and `fig_strips_vs_pads`. **Adopted for A–E by Dylan on 2026-12-16**: A, B and E show none of the 683 µm beat of the Jan–May print (§10). Table 1, Fig. 3 and the Geant4 geometry carry it |
-| resistive paste | ESL ("hard") on A–E; Saral ("soft") tried first. **No silver paste on any of the June chambers A–E** | [S][D] 2026-12-15 | §4 below |
-| strip thickness, sheet resistance | 10 µm thick [S]. Multimeter readings at production with the two-bar probe, in MΩ and not per square (June 2026, 9 points per board; Stephan 2026-12-16): before sanding PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5; after sanding PCB 4 3.1, PCB 6 3 ± 0.5, PCB 2 4; sanding: Cif + brush, 4000 grit in two directions, 50 °C 20 min; Stephan "about 3 MΩ/□ ± 40–50 %". Probe: two 40 mm bars ~19 mm apart, across the strips, so paste (MΩ/□) = reading × 1.17 ± 0.18 (geometry, coverage, contact resistance): **4.0 ± 0.7 MΩ/□ after sanding** (3.4, 3.4, 4.6). RC fit of pass 1 (`rc_D_y`): **2.9, scatter 0.7** on A–D (3.7, 2.8, 3.1, 2.1), E 6.5 in the beam and 3.5 on the bench. Consistent at ~1σ. The older 1.1–2.0 from the charge spread is retired | [S] notebook, [M] | `stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md` |
-| HV contact of the resistive strips | copper strip on L3 about 39 µm high with ~2 µm Ni on top [S, 2026-12-15]; the 10 µm paste meets the copper at the side of the step, not on top (Stephan has a photo). Production sheet says 30 µm Cu + ~5 µm Ni + 0.1 µm Au [B] | [S] vs [B] [≠] | ask for the photo |
-| insulator under the strips | 25 µm UBE Upisel (Upilex polyimide) + 28 µm EM-528 prepreg = 53 µm nominal. Whether 28 µm is before or after the resin flows into the pad gaps is not known (20.8 µm over the pads if after). Our response model assumed 50 µm Kapton + 25 µm glue (70.5 µm effective); the production stack gives 44–58 µm effective. | [B] | `stackup_3498A/README.md` |
+| resistive paste | ESL ("hard") on A–E; Saral ("soft") tried first. **No silver paste on any of the June chambers A–E** (Dylan, 2026-12-16) | [S][D] | §4 below |
+| strip thickness, sheet resistance | About 10 µm thick (Stephan, relayed by Dylan 2026-12-16; never measured after curing). **No sheet-resistance value is decided for the papers.** Stephan: about 3 MΩ/□, ± 40–50 %. All boards were sanded before integration (Dylan, 2026-12-16). Multimeter readings at production with the two-bar probe, in MΩ and not per square (June 2026, 9 points per board; Stephan 2026-12-16): before sanding PCB 4 2.5 ± 0.5, PCB 1 4.5 ± 0.5; after sanding PCB 4 3.1, PCB 6 3 ± 0.5, PCB 2 4; sanding (notebook): Cif + brush, 4000 grit in two directions, 50 °C 20 min (his earlier note says 800 paper [≠]). Probe: two 40 mm bars ~19 mm apart, across the strips, so paste (MΩ/□) = reading × 1.17 ± 0.18 (geometry, coverage, contact resistance): 4.0 ± 0.7 MΩ/□ after sanding (3.4, 3.4, 4.6; our derivation). Charge spread, mean of five chambers: 3.6 ± 0.7 MΩ/□ (our derivation; the earlier 2.9 left out E). `sheet_resistance_2026-12-16/README.md` proposes 3.8 ± 0.5; that is an analysis proposal, not Dylan's decision. The older 1.1–2.0 from the charge spread is retired | [S] notebook; derived | `stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md` |
+| HV contact of the resistive strips | copper bus on L3: **30 µm Cu (9 → 30) + ~5 µm Ni + ~0.1 µm Au** [B]; Dylan chose Bertrand's numbers on 2026-12-16. Stephan's estimate, ~39 µm Cu with ~2 µm Ni, is not used [≠]. The 10 µm paste meets the copper at the side of the step, not on top [S, via Dylan]. The bright region in the HV-contact photos is the bus (Dylan). No side view of the step exists (Dylan, 2026-12-16) | [B] [D] | |
+| insulator under the strips | 25 µm UBE Upisel polyimide + 28 µm EM-528 prepreg = 53 µm nominal. Whether 28 µm is before or after the resin flows into the pad gaps is not known (20.8 µm over the pads if after). Our response model assumed 50 µm Kapton + 25 µm glue (70.5 µm effective); the production stack gives 44–58 µm effective. | [B] | `stackup_3498A/README.md` |
 | L3 top copper | 9 µm plated to 30 µm, Ni/Au (about 5 µm Ni, 0.1 µm Au); connectors and the resistive-layer contact; **no copper inside the active area** | [B][G] | |
 | L4 pads | 9 µm foil plated to 30 µm (± a few µm); 0.68 mm squares on 0.78 mm (512 × 512) | [B][G] | |
 | dielectric | 100 µm EM-370 prepreg (2 × 50) | [B] | |
@@ -142,10 +146,11 @@ Det-3 board is the June chamber A.
 | L7 | 9 µm foil plated to 30 µm; only the 0.65 mm via lands under the pads ("only for the vias") | [B][G] | the "GND" of the design sheet is wrong |
 | dielectric | 28 µm EM-528 prepreg + 25 µm UBE Upisel | [B] | |
 | L8 bottom | no copper ("the copper is removed during the production") | [B] | |
-| **board total** | **530 µm** by the production stack-up and by the offer (500 µm in the active area, where L3 has no copper). The mechanical CAD has a 1.70 mm body. Bertrand: "May the 1,7 is the MUX board ?" | [B] vs CAD [≠] | ask Stephan whether anything sits under the board; Geant4 uses 0.53 mm since 2026-12-14 |
-| vias | Ø 0.25 mm, L3→L4 and L4→L7, one per pad, a land on every layer crossed; "not filled but blind" (written on the L3→L4 row) | [G][B] | |
-| behind the board | Rohacell 5 mm (grade?); back foil Mylar 60 µm with 0.2 µm Al on one side, Al facing away from the chamber [S, 2026-12-15]; Al plate 8 mm with a 402 × 402 mm aperture (nothing behind the active area) | CAD / [?] | "Readout on rohacell" [S] |
-| front end | M1 cards on the board edge (pogo pins onto the connector pads, MEC8 outputs), DREAM | CAD | |
+| **board total** | **530 µm** by the production stack-up and by the offer (500 µm in the active area, where L3 has no copper). The mechanical CAD has a 1.70 mm body. What fills the difference is **not known**. Bertrand: "May the 1,7 is the MUX board ?" Dylan asked on 2026-12-17 whether it was room for a larger board, and decided nothing. Stephan's notebook (p. 81): "C collage sur rohacell" (board C glued on the Rohacell) | [B] vs CAD [≠] | open, for Stephan; Geant4 uses 0.53 mm since 2026-12-14 |
+| vias | Ø 0.25 mm, L3→L4 and L4→L7, one per pad, a land on every layer crossed; "not filled but blind" (written on the L3→L4 row only). Whether the pad vias (L4→L7) are open is not known; 20 µm barrel plating is assumed | [G][B]; [?] | |
+| board face | 470 × 470 mm in the Gerber analysis; the offer says 475 × 475 mm. The mismatch is not explained | [G] vs [Q] [≠] | |
+| behind the board | Rohacell 5 mm (grade and attachment not known); back foil Mylar 60 µm with 0.2 µm Al on one side, Al facing away from the chamber [S, relayed by Dylan 2026-12-16; was 25 µm without Al]; Al plate 8 mm with a 402 × 402 mm aperture (nothing behind the active area) | CAD / [?] | "Readout on rohacell" [S] |
+| front end | M1 cards on the board edge (pogo pins onto the connector pads, MEC8 outputs), DREAM; 1024 channels per chamber, no multiplexing; Hitachi and Samtec cables, about 1.5–2 m long (Dylan, 2026-12-16) | CAD, [D] | |
 
 The 1.70 mm against 0.53 mm question matters only behind the measurement (backscatter), not for the material in front
 of the drift volume. The board itself is settled at 0.53 mm (2026-12-14); what remains is whether something else fills
@@ -159,21 +164,26 @@ the 1.70 mm slot of the CAD.
    - Saral ("RS soft paste"): did not hold at the contact with the copper HV pads. The printed strip broke at the step
      down from the copper HV contact to the board [D]. Silver glue at the contact was needed [S].
    - ESL ("hard paste"): held without silver glue. Brittle, and very hard to remove if the board has to be re-bulked
-     (Saral comes off easily) [S][D]. ESL could be sanded (800 paper, both directions) to remove resistive spikes,
-     which spark, and to help the pillars attach [S].
+     (Saral comes off easily) [S][D]. ESL could be sanded (800 paper, both directions, in his note; 4000 paper in his
+     notebook [≠]) to remove resistive spikes, which spark, and to help the pillars attach [S]. All the June boards
+     were sanded before integration (Dylan, 2026-12-16).
    - Repair: paint the strip/copper interfaces with silver paste and cover with Kapton tape [D]. It worked only some
      of the time, and silver is known to migrate in the field and grow conductive "pillars" towards the mesh until it
-     shorts, so its long-term behaviour is doubtful [D].
+     shorts, so its long-term behaviour is doubtful [D]. These repairs were made in January 2026. None of the June
+     chambers A–E has silver paste (Dylan, 2026-12-16).
 2. **Bulk**: lamination of 2 × 75 µm Dynamask, the stretched mesh, 1 × 75 µm Dynamask; UV exposure through the
    pillar mask (maximised, 20 min, so that the first layer on the Kapton polymerises under the mesh); development
    (chemical spray from below, rinse in de-ionised water); curing at 145 °C in 10 °C steps [S].
    - **Waves in the mesh** appear when the bulk is heated to cure the photoresist. Several tests on the tension: nominal
      ~8 N/cm gives waves; ~2 N/cm works but is hard to do on the CLAS12 stretching bench; 12 N/cm works but puts more
-     stress on the pillars (some lost on some detectors). All five chambers were made at 12 N/cm with the stepwise cure.
+     stress on the pillars (some lost on some detectors). Dylan (2026-12-16): the final tension was about 12 N/cm,
+     with wiggle room in the text. Stephan's notebook gives 11 N/cm for chamber A and for batch boards A and B, 9 N/cm
+     for batch board C on an old mesh, and 15 N/cm for D4 [≠].
    - **Photoresist waves** at lamination can make pillars fail. Before the mesh is added, the process can be stopped
      and restarted; after, a photoresist wave only loses the top pillar caps, and the gap is kept by the pillars under
      the mesh [S]. (The June bench notes "bubbles ... pillars underneath still there, just no caps" are this.)
-   - **Pillars**: smaller is better for dead area, but they attach less well. Ø 500 µm on a 5 mm pitch [S].
+   - **Pillars**: smaller is better for dead area, but they attach less well. Ø 500 µm on a 5 mm pitch [S]. The bulk
+     Gerber has Ø 0.6 mm on a 4.68 mm grid, and that is the value we use (Dylan, 2026-12-16).
      Development time was kept short to avoid losing pillars. The drawback: the last detectors were not completely
      developed, leaving photoresist residue under the mesh in bands (the spray develops in bands), with ~50 %
      efficiency there [S]. Dylan: over-development can also weaken and break pillars [D].
@@ -181,7 +191,8 @@ the 1.70 mm slot of the CAD.
      mesh; caused by the mesh tension against the board with some pillars failing to hold the two. Not fully
      understood; still present on the last chambers.
 3. **Floating mesh** (after February) [S]: Kapton tape all around the active area, under and over the cut mesh; ground
-   brought to the mesh through a circuit (failed on one detector).
+   brought to the mesh through a circuit (failed on one detector). Dylan's wording (2026-12-16): the meshes were built
+   floating to give access to them, and otherwise grounded explicitly with jumpers at the corners.
 4. **HV test in the clean room** (class 100 000) [S]: goal 900 V with I < 1 µA; thermal camera to find hot spots;
    washing to remove photoresist residue.
 5. **Integration** in the clean room (dust).
@@ -203,17 +214,20 @@ not yet mastered it: each step has some probability of failing, and the yield wa
 ## 5. Disagreements and open questions (to Stephan unless noted)
 
 1. ~~Resistive strip width and pitch~~ **Settled 2026-12-16 (Dylan): 486 µm on 780 µm for A–E**, from the microscope photos of the June boards and the absent 683 µm beat on A, B and E. The Jan–May strips are the M-Cube (TomoMu) screen, 683 µm. For the record only: was a new screen made for 8–10 June?
-2. Pillars: Ø 500 µm on 5 mm (Stephan) or Ø 0.6 mm on 4.68 mm (bulk Gerber)? As built (photos, June bulk) they are 0.7–1.05 mm across depending on the edge; what do his labels "top 940" and "bot 670" measure?
+2. ~~Pillars~~ **Decided 2026-12-16 (Dylan): Ø 0.6 mm on 4.68 mm, the bulk Gerber at face value.** Still open, for Stephan: what do his labels "top 940" and "bot 670" measure? (The photos give 0.69–1.05 mm depending on the edge.)
 3. Readout board: answered by Bertrand 2026-12-14, the board is 0.53 mm. Still for Stephan: the CAD has a 1.70 mm
-   slot for it. Is anything glued under the board at Saclay (a stiffener)?
-4. Insulator above the pads: answered by Bertrand 2026-12-14, 25 µm Upilex + 28 µm EM-528 prepreg. Still open [to
+   slot for it. What fills it, and how are the board and the Rohacell attached? Dylan asked this again on 2026-12-17
+   and made no decision.
+4. Insulator above the pads: answered by Bertrand 2026-12-14, 25 µm UBE Upisel + 28 µm EM-528 prepreg. Still open [to
    Bertrand, if a follow-up is sent]: is 28 µm the thickness before or after pressing, and are the pad vias open?
-5. Drift cathode: copper on one side or both ("double copper drift"), and how thick?
+5. ~~Drift cathode~~ **Answered 2026-12-16 (Stephan, via Dylan): 50 µm Kapton, 9 µm of copper on one side.**
 6. Why the plain-pattern screen was wrong ("explain ???" in his note).
-7. Resistance values of the strips (Stephan: "next week, from the bulk-lab data").
+7. Resistance values of the strips: the bulk-lab readings arrived (direct multimeter readings in MΩ; Stephan: about 3 MΩ/□, ± 40–50 %). **No value is chosen for the papers** (for Dylan).
 8. Board history: which boards were re-printed or re-bulked, and how many times, before June.
 9. Field cage: **mostly answered 2026-12-16** (`FIELD_CAGE.md`: rings from the CAD, assembly from Dylan, chain from the currents). Still open: chamber B's chain (never fitted, or removed?), the missing link in chamber E's chain, and the resistor value.
-10. Rohacell grade; back foil.
+10. Rohacell grade and attachment (the back foil is answered: 60 µm Mylar + 0.2 µm Al, Al facing away).
+13. Sanding grit: 800 (his note) or 4000 (his notebook)?
+14. Mesh steel grade (stainless; no source gives the grade).
 11. The Nov 2025 RD5 tests: is there a written result (plain vs strip, ESL vs Saral)? Only the run configurations are in
     our repositories.
 12. [Dylan] Can the µRWELL history be cited (a note or talk), or should the paper only say the tracker was redesigned?

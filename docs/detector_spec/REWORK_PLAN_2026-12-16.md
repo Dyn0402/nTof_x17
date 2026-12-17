@@ -5,6 +5,9 @@ resistance and the field cage really are. This page puts these facts together an
 investigate again, and what to leave alone. The ledger `CHANGES_2026-12-14.md` stays the folder-by-folder list for the board, the insulator
 and the mesh. This page adds the facts of 15 and 16 December, which the ledger covers only in part.
 
+**Audited 2026-12-17 against `DECISIONS_LEDGER_2026-12-17.md`.** This page is a plan, not a source of truth. Where it
+and the ledger disagree, the ledger wins.
+
 This is a synthesis. The only new calculations are four short scripts in `rework_2026-12-16/`, with their output next to them.
 No analysis was rerun.
 
@@ -29,12 +32,12 @@ No analysis was rerun.
 |---|---|---|---|
 | readout board | 1.70 mm | 0.53 mm, 0.50 mm in the active area | production sheet (Bertrand Mehl). Open: does anything fill the 1.70 mm slot of the CAD? |
 | insulator under the strips | 70.5 µm effective | 53 µm (44 to 58) | production sheet. The range comes from the resin flow and the permittivity |
-| mesh | three different models | Asada MS-400/19, 23 µm, 0.0071 g/cm² | settled |
+| mesh | three different models | Asada MS-400/19, calendered to 23 µm, 0.0071 g/cm²; stainless steel of unknown grade; tension about 12 N/cm | type decided by Dylan (2026-12-14). The grade is not known. Stephan's notebook gives 9 to 15 N/cm on single boards |
 | resistive strips | 550 on 800 µm (or 100 on 488) | 486 ± 5 on 780 ± 3 µm | microscope, two June boards. A, B and E show no 683 µm beat. **Adopted for A–E by Dylan on 2026-12-16**, without waiting for Stephan |
-| sheet resistance | 1.1 to 2.0 MΩ/□ from the old charge-spread fit | 4.0 ± 0.7 (probe) and 2.9, scatter 0.7 (pass-1 fit, A to D) | the two agree at about 1σ, with the probe higher by 1.4. The old band is retired |
+| sheet resistance | 1.1 to 2.0 MΩ/□ from the old charge-spread fit | **no value decided.** Stephan: about 3 MΩ/□, ± 40–50 %. Our derivations: 4.0 ± 0.7 (probe readings converted) and 3.6 ± 0.7 (charge spread, five chambers) | the two derivations agree (difference 0.4 ± 1.0). `sheet_resistance_2026-12-16/README.md` proposes 3.8 ± 0.5; Dylan has not adopted it. The old band is retired |
 | field cage | unknown | three 5 mm rings; three resistors on A, C, D, two on E, none on B | CAD and measured currents. The missing link on E is not known |
-| pillars | 0.6 mm | 0.69 to 1.05 mm across, depending on the edge | microscope, June bulk |
-| foils | window Al 0.1 µm, back foil 25 µm | window 60 µm and back foil 60 µm, each with 0.2 µm Al on the side away from the chamber | Stephan, 15 December |
+| pillars | 0.6 mm | **0.6 mm, the mask taken at face value** (decided by Dylan, 2026-12-16). Pillars can come out larger than the mask | the microscope (June bulk) shows 0.69 to 1.05 mm across, depending on the edge. That is a stated limit, not the model |
+| foils | window Al 0.1 µm, back foil 25 µm | window 60 µm and back foil 60 µm, each with 0.2 µm Al on the side away from the chamber | Stephan, relayed by Dylan on 16 December |
 
 ## 2. Reinvestigate
 
@@ -145,9 +148,9 @@ response below 4 MeV, the plastic and wall comparison, the wall-pointing explana
 
 **Complete the header first** (`MX17_Geant/shared/MX17ModuleGeometry.hh`), so that we produce the samples only once:
 
-**Done 2026-12-16/17 (MX17_Geant `3cb5bb8`, `7d345c6` and the replica fix `3d82172`).** The header now has every row of the table below.
+**Done 2026-12-16/17 (MX17_Geant `3cb5bb8`, `7d345c6`, the replica fix `3d82172` and the pillar fix `dd2d556`).** The header now has every row of the table below.
 
-| item | was in the header | now in the header (`7d345c6`) |
+| item | was in the header | now in the header (`7d345c6`; pillars `dd2d556`) |
 |---|---|---|
 | resistive strips | 550 on 800 µm, coverage 0.6875 | 486 on 780 µm, coverage 0.623, gaps over the pad centers (`3cb5bb8`) |
 | back foil | 25 µm Mylar, 0.1 µm Al | 60 µm, 0.2 µm, Al facing away from the chamber |
@@ -156,7 +159,7 @@ response below 4 MeV, the plastic and wall comparison, the wall-pointing explana
 | field-cage rings | plain FR4 | three 17 µm copper rings, 5 mm wide at 5–10, 15–20 and 25–30 mm above the mesh, set into the gas side of each 1.62 mm board. The copper is the same on all five chambers, since they differ only in the resistor chain |
 
 The lxplus copies are pulled and rebuilt (`CHANGES_2026-12-14.md`). A test cluster sizes the new library; the
-production sizing is in `MX17_Geant/HANDOFF.md`. The production itself waits for decision 3 and for question 2 below. New X17 signal samples also need the
+production sizing is in `MX17_Geant/HANDOFF.md`. The library size is decided: 5 billion neutrons (Dylan, 2026-12-17). Whether to start the production now is still to be confirmed (decision 3), and the plan makes it wait for question 2 below. New X17 signal samples also need the
 lifetime of 4.9 ps with the prompt case next to it. The old `nose` library cannot be repaired, since its chambers are 5 mm too close.
 
 ### 3.3 The response kernels
@@ -191,14 +194,14 @@ their amplitude deficit of a factor 1.7 to 1.9.
 ## 5. Order of work
 
 **Decisions for Dylan**
-1. Chamber distance 239.6 mm (A, C) and 239.1 mm (B, D) in place of 234.6 mm. The audit suggests yes. It blocks stage 3.
+1. Chamber distance 239.6 mm (A, C) and 239.1 mm (B, D) in place of 234.6 mm. The audit suggests yes. It blocks stage 3. **Still open (2026-12-17): no decision from Dylan is recorded.**
 2. Delete four superseded stage-3 directories on ucla (132 GB) to make room. The audit suggests yes. It blocks stage 3.
-3. One new Geant4 library, after the header is completed. We suggest yes.
+3. One new Geant4 library, after the header is completed. We suggest yes. **Size decided: 5 billion neutrons** (Dylan, 2026-12-17T10:47: "Sure let's do 5 billion neturons"). In the same message he asked what decision 3 was, so whether to produce the library now is implied but not stated. To confirm.
 4. Reopen the X asymmetry. We suggest yes.
 
 **Questions for Stephan** (both decide something above)
 1. ~~Was a new screen, 486 µm on 780 µm, used on 8 to 10 June?~~ Settled by Dylan on 2026-12-16: 486 on 780 µm is the value for A–E. The question stays open for the record only.
-2. Is anything glued under the board in the 1.70 mm slot? If so, the Geant4 board changes again, so this should be known before the production starts.
+2. What fills the 1.70 mm slot under the board in the CAD? If something is glued under the board, the Geant4 board changes again, so this should be known before the production starts. **Still open (2026-12-17).** Bertrand guesses the MUX board. Dylan asked on 2026-12-17 whether it was room for a larger board, and where the empty space would be, and made no decision. Stephan's notebook (p. 81) says board C was glued on the Rohacell.
 
 **Steps**
 
@@ -216,5 +219,5 @@ their amplitude deficit of a factor 1.7 to 1.9.
 ## 6. What this page does not establish
 
 - That the strip print causes the asymmetry. The evidence is strong, but the decisive test is step 2 and the photos are in tension with it.
-- Which sheet resistance is right. The probe is higher than the fit by a factor 1.4, and the drain times above use the fit. With the probe value the drain would be 44 ms. Both are slower than the 17 ms of the simulations.
+- Which sheet resistance is right, and which value the papers quote. Dylan has not chosen one. The probe (4.0 ± 0.7) and the charge spread with chamber E (3.6 ± 0.7) agree; the drain times above use the older fit without E (2.9). With the probe value the drain would be 44 ms. Both are slower than the 17 ms of the simulations.
 - The size of the Geant4 changes in the n_TOF results. We know the direction, and for some of them an estimate (`MX17_Geant/reports/board_2026-12-14/REPORT.md`).

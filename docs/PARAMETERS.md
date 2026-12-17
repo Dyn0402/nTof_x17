@@ -3,7 +3,7 @@
 What every model and analysis parameter means, where it is set, and where it is used. These are the values of the from-scratch
 pass (`Analysis_pass1`, code `6a0bb1f`; the 01–04 stages `b5a29af`; SPS run71 `a72b889`). When a value changes, change this file in the same commit.
 
-**Detector description changed on 2026-12-14.** The readout board (0.53 mm), the insulator under the resistive strips (53 µm effective) and the mesh (Asada MS-400/19, calendered to 23 µm) changed in our description. On 2026-12-16 the resistive strips followed: 486 µm wide on a 780 µm pitch, the pad pitch, with the gaps over the pad centres (was 550 on 800 µm). The reconstruction reads none of these numbers, so no value in this file changes. The shipped response kernels (70.5 µm insulator, 2 MΩ/□) are inputs of simulations only. Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
+**Detector description changed on 2026-12-14.** The readout board (0.53 mm), the insulator under the resistive strips (53 µm effective) and the mesh (Asada MS-400/19, calendered to 23 µm) changed in our description. On 2026-12-16 the resistive strips followed: 486 µm wide on a 780 µm pitch, the pad pitch, with the gaps over the pad centres (was 550 on 800 µm). The reconstruction reads none of these numbers, so no value in this file changes. The shipped response kernels (70.5 µm insulator, 2 MΩ/□) are inputs of simulations only; no sheet-resistance value is decided for the papers. What changed in which simulation: `docs/detector_spec/CHANGES_2026-12-14.md`. What is decided, stated or still open about the detector, from primary sources: `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md`, the reference since 2026-12-17.
 
 **Where parameters live**, from the most physical to the most procedural:
 

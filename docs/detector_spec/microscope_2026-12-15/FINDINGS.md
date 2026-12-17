@@ -23,10 +23,12 @@ the pad centres.** Stephan's confirmation of the June screen is no longer awaite
   close to the width of the June strips is a coincidence.)*
 - **The January to May print is the M-Cube screen** (section 10): the current MultiGen detector has a 683 µm pitch, and
   the cosmic data of the May board beat against the pads at 683.4 ± 0.4 µm. Chambers A, B and E do not show this beat.
-- **The bulk pillars are larger than the 0.6 mm mask.** On the June bulk a pillar measures 0.69 mm across its top cap
+- **The bulk pillars measure larger than the 0.6 mm mask.** On the June bulk a pillar measures 0.69 mm across its top cap
   and 1.05 mm across the dark ring around it, and its footprint is 0.75–1.0 mm. The file names carry Stephan's own
   readings: "top 940" and "bot 670" µm. With a 0.75–1.0 mm footprint on the 4.68 mm grid of the Gerber, the pillars
-  cover 2.0–3.6 % of the area, against 1.3 % for 0.6 mm.
+  cover 2.0–3.6 % of the area, against 1.3 % for 0.6 mm. **The model does not use these numbers.** Dylan decided on
+  2026-12-16 to take the 0.6 mm Gerber mask at face value, and noted that pillars can come out larger than the mask.
+  The measurements here are a stated limit (`../DECISIONS_LEDGER_2026-12-17.md` §3).
 - **A cut through a pillar shows the gap.** The pillar is 220–245 µm thick. The mesh is about 130–150 µm from one face
   and about 90 µm from the other. This agrees with two 75 µm layers of photoresist under the mesh and one above it.
 - **The mesh pitch agrees with 400 wires per inch.** It is 63.5 µm on the November 2025 test bulk. On the June bulk it
@@ -178,7 +180,10 @@ The two photos "top" and "top 940" carry the same stage position and show the sa
 between our inner and outer edges. They are probably his own readings with the microscope crosshair, on an edge we
 cannot identify. Every definition gives a pillar larger than the 0.6 mm in the bulk Gerber and the 0.5 mm in Stephan's
 note. A cap that grows from 0.69 mm at the top to about 1.05 mm lower down is consistent with the long (20 min) UV
-exposure Stephan described. The pillar spacing cannot be measured, since the 2.5 mm field never holds two pillars. The
+exposure Stephan described. However, this reading conflicts with Dylan's account (2026-12-16): the top of a pillar can be
+larger than the middle and the bottom, because of the UV exposure gradient and the washing in development. Stephan's
+labels ("top 940" larger than "bot 670") agree with Dylan. We do not know which edge his labels measure, so the two
+readings stand side by side, and the technical note must not mix them. The pillar spacing cannot be measured, since the 2.5 mm field never holds two pillars. The
 area covered by pillars is 1.3 % for 0.6 mm pillars on the 4.68 mm grid, 2.1 % for 0.77 mm and 3.6 % for 1.0 mm.
 
 **Pillar height.** Two photos (`B1plotcoupe`, `B1plotcoupe2`, November 2025 test bulk) show a pillar cut through, with
@@ -190,16 +195,21 @@ board. The cut is also seen at an angle, so these numbers are good to about ±20
 **Mesh pitch.** The mesh period comes from the Fourier transform of the photo. On the November 2025 test bulk it is
 63.6 µm in both directions, which is 400 wires per inch (63.5 µm). On the June bulk (four photos of 11 and 18 June) it
 is 63.2–64.2 µm along one wire direction and 64.6–65.4 µm along the other (`analysis/mesh.py`). This means the June mesh appears to be
-stretched by 1.5–3 % along one direction. At 12 N/cm each 19 µm wire carries about 270 MPa, which is close to the
-yield stress of annealed 316 steel. Straightening of the weave or a small plastic stretch could therefore explain it.
+stretched by 1.5–3 % along one direction. At about 12 N/cm each 19 µm wire carries about 270 MPa, which is close to the
+yield stress of an annealed austenitic stainless steel such as 316. The grade of our mesh is not known (Dylan: "stainless
+I think"). Straightening of the weave or a small plastic stretch could therefore explain it.
 This is an interpretation that we have not checked. The wire diameter and the opening are not measurable at these
 resolutions (a wire is 5 px wide at 3.95 µm/px).
 
 ## 5. The HV contact of the strips
 
 The resistive strips get their HV from a copper bus at their two ends. The six "rac" photos of 6 May and the
-"jonction HT" photos of 10 June show this contact. The bright, smooth region is very probably the Ni/Au copper bus,
-judging from the folder names and from its surface. The darker, scratched region is the polyimide.
+"jonction HT" photos of 10 June show this contact. The bright, smooth region is the Ni/Au copper bus (Dylan,
+2026-12-16: "the bright regions in all 3 are the bus"). The bus is 30 µm of copper with about 5 µm of Ni and 0.1 µm of
+Au (Bertrand's stack-up, which Dylan chose over Stephan's estimate of about 39 µm of copper with 2 µm of Ni). The darker,
+scratched region is the polyimide. Stephan's account, relayed by Dylan, is that the 10 µm paste does not run from the
+active area onto the top of the copper, but makes contact on the side of the copper step. No side view of the step
+exists.
 
 - **6 May** (`fig_hv_junction` a). The paste on the bus ends in a rounded tip just before the copper step. The strip
   on the polyimide starts with a fillet against the step. The two parts therefore touch only along the top edge of the
@@ -209,7 +219,7 @@ judging from the folder names and from its surface. The darker, scratched region
 
 This is the mechanism behind the failure mode in the paper: "a resistive strip can break, most often at the step from
 the copper HV contact down to the board". The January photo `strip in silver` shows the repair of that time, with the
-strips ending in silver paste.
+strips ending in silver paste. None of the June chambers A–E has silver paste (Dylan, 2026-12-16).
 
 ## 6. The development boards (September 2025 – January 2026)
 
@@ -248,9 +258,10 @@ with only a contrast stretch and a scale bar from the microscope's pixel size.
 
 - The thickness of the strips. The Z position of the focus is not reproducible between objectives (offsets of
   0 to 51 µm on the same spot), and no June photo pairs the top of a strip with the polyimide at the same
-  objective. We have no measurement of the strip thickness.
-- The sheet resistance of the strips.
-- Which board became which chamber. The photos show the June print on two boards only.
+  objective. We have no measurement of the strip thickness. Stephan states about 10 µm (relayed by Dylan, 2026-12-16).
+- The sheet resistance of the strips. Stephan's production readings are in `../stephan_bulklab_notes_2026-12-08/`.
+- Which board became which chamber. The photos show the June print on two boards only. Dylan dropped this question on
+  2026-12-16, since there is no way of knowing it.
 - The pillar spacing, and the wire diameter and opening of the mesh.
 
 ## 9. Questions for Stephan that these results raise
@@ -260,7 +271,7 @@ with only a contrast stretch and a scale bar from the microscope's pixel size.
 2. The strips of January to May are on a 680 µm pitch (his file name says 675). Was that the TomoMu screen, and was the 780 µm screen made new
    for the production?
 3. Pillars: what do "top 940" and "bot 670" measure? We find 0.69 mm (top of the cap) to 1.05 mm, and 0.75–0.77 mm
-   from below.
+   from below. *(Still open on 2026-12-17. The model uses the 0.6 mm mask, by Dylan's decision.)*
 4. Were boards mx17 1 and MX17 2 (photographed 4 September 2025) from the production of eight, or earlier prototypes?
 
 ## 10. Stephan's answer of 2026-12-16, and which screen made which print

@@ -1,5 +1,28 @@
 # Handoff
 
+## Docs and site notes audited against the detector ledger — updated 2026-12-17 (dylan-MS-7C84)
+
+**Resume:** nothing running. Dylan answers the open items below; then update the ledger first, then spec.py and the docs.
+
+**Goal:** bring every detector statement in the docs, memory and site notes in line with
+`docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md` (primary sources only; plans and handoffs are not ground truth).
+
+**Done:**
+- `spec.py` + `template.html` (close-up now draws the production stack: 25 µm Upisel, 28 µm EM-528, 30 µm pads, MS-400/19 at
+  23 µm), page republished. Dossier, REWORK_PLAN (§1 table, §3.2, §5 decisions), FIELD_CAGE, stackup README and
+  QUESTIONS_STEPHAN (answers marked), FINDINGS + its deck generator, sheet_resistance README (3.8 ± 0.5 is a proposal),
+  CHANGES, MESH_DISTANCE (status: not decided), PARAMETERS, CLAUDE.md, memory.
+- Site notes (dylan-cern-site e60cc94, deployed): 15 notes fixed in place or given a dated correction box.
+
+**Open for Dylan (not decided anywhere):** chamber distance 234.6 vs 239.6/239.1 mm; the sheet-resistance value for the
+papers; whether to start the 5-billion-neutron library now ("decision 3"); what fills the 1.70 mm CAD slot (also Stephan).
+
+**Gotchas:**
+- Site edits on generated decks (MX17_Geant `mechanics/pcb_bow/make_mech_deck.py`, `papers/paper1/make_figures_deck.py`,
+  `papers/paper1_v2/figs/make_readout_stack_3d.py`, the asymmetry and response decks) are lost if those generators rerun.
+  The microscope deck generator is fixed.
+- The top section below says "3.8 ± 0.5 MΩ/□" as done: that is an analysis proposal, not Dylan's value.
+
 ## What the new detector information changes in the analysis — updated 2026-12-16 evening (dylan-MS-7C84)
 
 **Resume:** Dylan reviews the two reports below and the proposed asymmetry text; then the asymmetry text when Stephan has confirmed the screen.
@@ -9,7 +32,7 @@ reconstruction off for now (12-16), so stage 3, the chamber distance, the 132 GB
 
 **Done:**
 - X asymmetry: `rerun/paper1_gap/xasym_registration/` (README, report.html). Copper deposition is excluded. One registration phase explains A and B, probably E.
-- Sheet resistance: `docs/detector_spec/sheet_resistance_2026-12-16/` (README, report.html). 3.8 ± 0.5 MΩ/□; chamber E's beam and bench values agree.
+- Sheet resistance: `docs/detector_spec/sheet_resistance_2026-12-16/` (README, report.html). Proposes 3.8 ± 0.5 MΩ/□ (not decided by Dylan, ledger 12-17); chamber E's beam and bench values agree.
 - Field cage against the edge bias: `FIELD_CAGE.md` §6, `field_cage/edge_potential.py`. The sign needs charged FR4, the size is half.
 - Paper text: technical report T2 (chamber E, comparison) and T7 ("chambers A and C"); Paper I v5 "about 4 MΩ/□".
 

@@ -185,8 +185,11 @@ from the control-room browser with no file-system access.
   `sept26_prelim_analysis/HANDOFF_CAPSULE_Y.md`.
 - **The detector description changed on 2026-12-14** (board 0.53 mm not 1.70 mm; insulator under the resistive strips
   53 µm effective not 70.5; mesh Asada MS-400/19, 19 µm wire, calendered to 23 µm, 0.0071 g/cm²). **On 2026-12-16 the
-  resistive strips were locked at 486 µm wide on a 780 µm pitch** (the pad pitch, gaps over the pad centres; was 550 on
-  800 µm, or 100 on 488): there is no 31.2 mm strip/pad beat. The reconstruction reads
+  resistive strips were locked at 486 µm wide on a 780 µm pitch** (the pad pitch; gaps over the pad centres, measured; was 550 on
+  800 µm, or 100 on 488): there is no 31.2 mm strip/pad beat. Pillars are Ø 0.6 mm, the bulk mask at face value (Dylan,
+  12-16; never 0.88 mm). **The reference for every detector number is `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md`**
+  (primary sources only; plan tables and handoffs are not ground truth). An OPEN item there stays open: never write a
+  decision Dylan has not made (chamber distance, sheet resistance, the 1.70 mm slot). The reconstruction reads
   none of it. Every Geant4 sample, response kernel and field map made before that date carries an older chamber. Before
   quoting a simulated number, or working in a folder that uses one, read `docs/detector_spec/CHANGES_2026-12-14.md`: it
   says which simulation has which chamber, what is redone and what is still to do, folder by folder.

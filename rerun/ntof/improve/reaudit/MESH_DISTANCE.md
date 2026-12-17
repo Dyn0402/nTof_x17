@@ -5,6 +5,12 @@ distances from the beam axis, 234.6 mm and 239.6 mm. The data analysis uses 234.
 right, and what a wrong value does to the data and to the Geant4 comparison. This is a reading of documents, the CAD
 and the code. Nothing here is a new measurement, and nothing in the products was changed.
 
+**Status on 2026-12-17: not decided.** This is "decision 1" of `docs/detector_spec/REWORK_PLAN_2026-12-16.md` §5 and
+an open item of `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md` §7. Dylan wrote on 2026-11-24: "I was also not
+aware of this distance change, so hopefully this can be explained to me in the next n_TOF tracking session." No later
+decision is recorded. The analysis still uses 234.6 mm (A, C) and 234.1 mm (B, D). The answer below is our reading,
+not a decision.
+
 ## The answer
 
 The mesh of A and C is most likely at **239.6 mm** from the beam axis, and the mesh of B and D at **239.1 mm**. The
@@ -21,7 +27,9 @@ analysis therefore places every chamber about 5 mm too close to the axis.
   between the window and the cathode, then the 30 mm drift gap.
 - **Where 234.6 mm comes from.** 234.6 = 204.5 + 30.1. The value 30.1 is `W_STRIP` in `ntof_tracking/reco/geometry.py`,
   "mylar front → strip plane (40 µm mylar + cathode + 30 mm)". It assumes that the window lies on the cathode, as in
-  the legacy Geant4 stack. The as-built module does not have this.
+  the legacy Geant4 stack. The as-built module does not have this. The comment's 40 µm is also out of date: the window
+  is 60 µm of Mylar with 0.2 µm of Al on the outer side (Stephan, via Dylan, 2026-12-16). The 20 µm difference does not
+  move the distance by a visible amount.
 - **The two Geant4 builds.** The `nose` library was built at MX17_Full_Geant `3d97437` (2026-07-23) on the legacy
   stack: its drift gas runs from w = 0.1 to 30.1 mm. The `ear2_L19p5` library was built from `ear2-beam` (`19a6a71`),
   which contains the as-built module (`ae8313f`, 2026-08-06): its drift gas runs from w = 5.1 to 35.1 mm. In both,

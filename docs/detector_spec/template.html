@@ -337,8 +337,8 @@ function drawTop() {
   o.push(`<text class="lab" x="${IX}" y="${IY + IW + 18}">Zoom, 4 × 4 mm:</text><text class="labs" x="${IX}" y="${IY + IW + 34}">pads 0.68 mm on 0.78 mm (copper), resistive</text><text class="labs" x="${IX}" y="${IY + IW + 48}">strips 0.49 mm on 0.78 mm (dark), pillar Ø 0.6 mm</text>`);
   const JY = IY + IW + 80, JW = 250, mc = JW / 0.27;           // inset 2: the mesh, 0.27 mm
   o.push(`<rect data-el="mesh" x="${IX}" y="${JY}" width="${JW}" height="${JW * 0.6}" fill="var(--view)" stroke="var(--rule)"/><clipPath id="c2"><rect x="${IX}" y="${JY}" width="${JW}" height="${JW * 0.6}"/></clipPath><g clip-path="url(#c2)">`);
-  for (let i = 0; i < 6; i++) { o.push(`<rect data-el="mesh" x="${IX + (i * 0.067 + 0.02) * mc}" y="${JY}" width="${0.019 * mc}" height="${JW * 0.6}" fill="var(--m-mesh)"/>`); o.push(`<rect data-el="mesh" x="${IX}" y="${JY + (i * 0.067 + 0.02) * mc}" width="${JW}" height="${0.019 * mc}" fill="var(--m-mesh)" opacity="0.85"/>`); }
-  o.push(`</g><text class="lab" x="${IX}" y="${JY + JW * 0.6 + 18}">Zoom, the mesh (placeholder weave):</text><text class="labs" x="${IX}" y="${JY + JW * 0.6 + 34}">19 µm wire, 48 µm opening, 67 µm pitch</text>`);
+  for (let i = 0; i < 6; i++) { o.push(`<rect data-el="mesh" x="${IX + (i * 0.0635 + 0.02) * mc}" y="${JY}" width="${0.019 * mc}" height="${JW * 0.6}" fill="var(--m-mesh)"/>`); o.push(`<rect data-el="mesh" x="${IX}" y="${JY + (i * 0.0635 + 0.02) * mc}" width="${JW}" height="${0.019 * mc}" fill="var(--m-mesh)" opacity="0.85"/>`); }
+  o.push(`</g><text class="lab" x="${IX}" y="${JY + JW * 0.6 + 18}">Zoom, the mesh (Asada MS-400/19):</text><text class="labs" x="${IX}" y="${JY + JW * 0.6 + 34}">19 µm wire, 45 µm opening, 63.5 µm pitch</text>`);
   o.push(`</svg>`);
   $("#d-top").innerHTML = o.join("") + `<p class="figcap">Looking down the beam onto the readout plane, to scale, in the detector-local frame (strip maps: x, y; the active-area axis at the origin). From the outside in: the 470 mm support plate and board (offset +15, +15), the 440 mm gas frame, the field cage lining its 410 mm aperture, the 412 mm resistive deposit with the 0.78 mm-pitch strips along y, the 399.36 mm metallised pad area (solid red) and the efficient area (dashed red), with the passivated band at each end of y hatched. The dotted square is the window flange aperture, 400.2 mm. Dots are the 85 × 85 pillar grid.</p>`;
 }
@@ -347,41 +347,41 @@ function drawTop() {
 function drawClose() {
   const Wum = 1200, sc = 0.7, L = 20, W = 1110;
   const layers = [   // z from the bottom, µm
-    ["pcb_fr4", 0, 50, "fr4", "FR4 (below the pads)"],
-    ["coverlay", 50, 76, "glue", "adhesive between pads"],
-    ["coverlay", 76, 94.8, "glue", "adhesive over the pads, 18.8 µm"],
-    ["coverlay", 94.8, 144.8, "kapton", "kapton, 50 µm"],
-    ["ampgap", 144.8, 304.8, "amp", "amplification gap, 150 µm"],
-    ["drift", 342.8, 420, "drift", "drift gas"],
+    ["pcb_fr4", 0, 50, "fr4", "EM-370 prepreg (below the pads)"],
+    ["coverlay", 50, 80, "glue", "EM-528 prepreg between the pads"],
+    ["coverlay", 80, 108, "glue", "EM-528 prepreg over the pads, 28 µm"],
+    ["coverlay", 108, 133, "kapton", "UBE Upisel polyimide, 25 µm"],
+    ["ampgap", 133, 283, "amp", "amplification gap, 150 µm"],
+    ["drift", 306, 420, "drift", "drift gas"],
   ];
   const zt = 420, H = zt * sc + 60;
   const X = x => L + x * sc, Z = z => 20 + (zt - z) * sc;
   const o = [`<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="Amplification region to scale">`];
   const rect = (el, x0, x1, z0, z1, fill, extra = "") => o.push(`<rect data-el="${el}" x="${X(x0).toFixed(2)}" y="${Z(z1).toFixed(2)}" width="${((x1 - x0) * sc).toFixed(2)}" height="${((z1 - z0) * sc).toFixed(2)}" fill="${fill}" ${extra}/>`);
   layers.forEach(([el, z0, z1, c]) => rect(el, 0, Wum, z0, z1, mat(c)));
-  rect("drift", 0, Wum, 304.8, 342.8, mat("drift"));
-  // pads, 680 on 780, 26 µm, inside the adhesive band
-  for (let k = 0; k < 3; k++) { const x0 = 50 + k * 780; rect("pcb_l4", x0, Math.min(x0 + 680, Wum), 50, 76, mat("cu")); }
-  // ESL strips 490 on 780 (microscope photos, 2026-12-15), 10 µm, on the kapton; gaps over the pad centres
-  for (let k = 0; k < 2; k++) { const x0 = 535 + (k - 1) * 780; rect("esl", Math.max(x0, 0), Math.min(x0 + 490, Wum), 144.8, 154.8, mat("esl")); }
-  // a pillar (half visible at the right edge)
-  rect("pillars", 950, 1200, 144.8, 304.8, mat("pillar"), 'stroke="var(--ink2)" stroke-width="0.5"');
-  // mesh: wires along y as circles, wire along x as a weave
-  const zc = 304.8 + 19;
+  rect("drift", 0, Wum, 283, 306, mat("drift"));
+  // pads, 680 on 780, 30 µm (9 µm foil plated to 30 µm; Bertrand Mehl, 2026-12-14), inside the prepreg
+  for (let k = 0; k < 3; k++) { const x0 = 50 + k * 780; rect("pcb_l4", x0, Math.min(x0 + 680, Wum), 50, 80, mat("cu")); }
+  // ESL strips 486 on 780 (microscope photos, 2026-12-15; locked by Dylan 2026-12-16), about 10 µm, on the polyimide; gaps over the pad centres
+  for (let k = 0; k < 2; k++) { const x0 = 537 + (k - 1) * 780; rect("esl", Math.max(x0, 0), Math.min(x0 + 486, Wum), 133, 143, mat("esl")); }
+  // a pillar (half visible at the right edge), drawn as a straight cylinder as in Geant4; Ø 0.6 mm on the mask
+  rect("pillars", 950, 1200, 133, 283, mat("pillar"), 'stroke="var(--ink2)" stroke-width="0.5"');
+  // mesh, calendered to 23 µm: 19 µm wires flattened at the crossings, so the weave rises only ~2 µm
+  const zc = 283 + 11.5;
   let d = `M${X(0)},${Z(zc)}`;
-  for (let x = 0; x <= Wum; x += 4) d += ` L${X(x).toFixed(1)},${Z(zc + 9 * Math.sin(Math.PI * (x - 10) / 67)).toFixed(2)}`;
+  for (let x = 0; x <= Wum; x += 4) d += ` L${X(x).toFixed(1)},${Z(zc + 2 * Math.sin(Math.PI * (x - 10) / 63.5)).toFixed(2)}`;
   o.push(`<path data-el="mesh" d="${d}" fill="none" stroke="var(--m-mesh)" stroke-width="${19 * sc}" stroke-linecap="round" opacity="0.85"/>`);
-  for (let x = 43.5; x < Wum; x += 67) { const up = Math.round((x - 43.5) / 67) % 2 === 0; o.push(`<circle data-el="mesh" cx="${X(x).toFixed(1)}" cy="${Z(zc + (up ? -9 : 9)).toFixed(1)}" r="${9.5 * sc}" fill="var(--m-mesh)" stroke="var(--panel)" stroke-width="0.4"/>`); }
+  for (let x = 41.75; x < Wum; x += 63.5) { const up = Math.round((x - 41.75) / 63.5) % 2 === 0; o.push(`<circle data-el="mesh" cx="${X(x).toFixed(1)}" cy="${Z(zc + (up ? -2 : 2)).toFixed(1)}" r="${9.5 * sc}" fill="var(--m-mesh)" stroke="var(--panel)" stroke-width="0.4"/>`); }
   // dimension marks on the right
   const RX = X(Wum) + 14, lab = (z, t, el) => o.push(`<g class="labrow" data-el="${el}"><line class="lead" x1="${X(Wum) + 2}" y1="${Z(z)}" x2="${RX - 2}" y2="${Z(z)}"/><text class="lab" x="${RX + 2}" y="${Z(z) + 4}">${t}</text></g>`);
-  lab(380, "drift gas (30 mm above)", "drift"); lab(zc, "mesh 38 µm (placeholder weave)", "mesh"); lab(225, "amplification gap 150 µm", "ampgap");
-  lab(149.8, "resistive strips, 10 µm?", "esl"); lab(120, "kapton 50 µm", "coverlay"); lab(85, "adhesive 18.8 µm over pads", "coverlay"); lab(63, "Cu pads 26 µm (L4)", "pcb_l4"); lab(25, "FR4", "pcb_fr4");
+  lab(380, "drift gas (30 mm above)", "drift"); lab(zc + 14, "mesh MS-400/19, calendered to 23 µm", "mesh"); lab(208, "amplification gap 150 µm", "ampgap");
+  lab(140, "resistive strips, about 10 µm", "esl"); lab(120, "Upisel polyimide 25 µm", "coverlay"); lab(94, "EM-528 prepreg 28 µm over pads", "coverlay"); lab(65, "Cu pads 30 µm (L4)", "pcb_l4"); lab(25, "EM-370 prepreg", "pcb_fr4");
   o.push(`<text class="labs" x="${X(1075)}" y="${Z(230)}" text-anchor="middle">pillar</text>`);
   // scale bar
   o.push(`<line x1="${X(0)}" y1="${H - 18}" x2="${X(200)}" y2="${H - 18}" stroke="var(--ink)" stroke-width="2"/><text class="dim" x="${X(100)}" y="${H - 24}" text-anchor="middle">200 µm</text>`);
   o.push(`<text class="dim" x="${X(Wum)}" y="${H - 14}" text-anchor="end">section along x, across the resistive strips; 1.2 mm wide</text>`);
   o.push(`</svg>`);
-  $("#d-close").innerHTML = o.join("") + `<p class="figcap"><b>To scale in both directions.</b> The 150 µm amplification gap, the mesh resting on the pillars, and the layers between the resistive strips and the pads, as the <i>response</i> (signal) model has them: kapton laminated straight onto the pads, with the adhesive filling the 100 µm gaps between pads. The Geant4 stack differs here: it has no adhesive and puts the L3 guard ring and 264 µm of FR4 between the kapton and the pads (see the <button class="lnk" data-q="q_stackup">stack-up question</button>). The strips and the pads are drawn with their own pitches, 0.80 and 0.78 mm.</p>`;
+  $("#d-close").innerHTML = o.join("") + `<p class="figcap"><b>To scale in both directions.</b> The 150 µm amplification gap, the mesh resting on the pillars, and the layers between the resistive strips and the pads, as the production stack-up gives them (Bertrand Mehl, 2026-12-14): 25 µm of UBE Upisel polyimide on 28 µm of EM-528 prepreg over 30 µm copper pads. We do not know whether the 28 µm is the thickness over the pads after pressing; if the resin fills the gaps between the pads, the prepreg over the pads is 20.8 µm (see the <button class="lnk" data-q="q_kapton">insulator question</button>). The resistive strips and the pads share the 0.78 mm pitch, and the gaps between the resistive strips lie over the pad centres. The pillar is drawn as a straight cylinder, as Geant4 models it. The mask diameter is 0.6 mm, and a real pillar can come out larger than the mask.</p>`;
 }
 
 // ------------------------------------------------------------------------------------------------ the detail panel

@@ -266,7 +266,12 @@ D.slide('pillars', sd.title('Pillars Larger Than the 0.6 mm Mask', 'Circle fits 
 A June pillar seen from above has a flat top of about 0.69 mm and a dark ring around it out to about 1.05 mm. Seen from
 below it has a bright rim of 0.75–0.77 mm. Stephan's labels in the file names, "top 940" and "bot 670", fall between our
 edges. They are probably his own crosshair readings on an edge we cannot identify.</p>
-<p>Every definition gives a pillar larger than the 0.6 mm of the bulk Gerber and the 0.5 mm of Stephan's note. On the
+<p>Every definition gives a pillar larger than the 0.6 mm of the bulk Gerber and the 0.5 mm of Stephan's note.
+Pillars can come out larger than the mask, depending on the exposure. Dylan decided on 2026-12-16 that the detector
+model takes the Gerber at face value, so the model pillar is 0.6 mm across. The sizes measured here are a stated limit,
+not the model. Dylan also noted that the top of a pillar can be larger than its middle and bottom, because of the UV
+exposure gradient and the washing in development. Our reading of a June pillar has a 0.69 mm flat top and a wider
+footprint. We do not know which edge Stephan's labels measure, so the two readings are kept apart. On the
 4.68 mm grid of the Gerber, pillars of 0.6 mm cover {cov(0.6):.1f} % of the area, 0.77 mm cover {cov(0.77):.1f} % and
 1.0 mm cover {cov(1.0):.1f} %. The pillar spacing cannot be measured, since the field never holds two pillars.</p>
 <p>Panel (c) of the photo is a cut through a pillar of the November 2025 test bulk, with the mesh running through it.
@@ -283,14 +288,19 @@ D.slide('hvcontact', sd.title('Strip-to-Bus Contact: May Fragile, June Full Widt
         + sd.row(sd.callout('May: paste on the bus stops short of the copper step → contact only along the step edge', sd.RED, 26),
                  sd.callout('June: strips run over the step at full width, fillet along the foot', sd.GREEN, 26), gap=48),
         notes="""<p>The resistive strips get their HV from a copper bus at their two ends. The bright, smooth region is
-very probably the Ni/Au bus, judging from the folder names and its surface. The darker, scratched region is the
+the Ni/Au bus (Dylan, 2026-12-16). The bus is 30 µm of copper with about 5 µm of Ni and 0.1 µm of Au (Bertrand Mehl's
+stack-up). The darker, scratched region is the
 polyimide. The stage positions place the six May photos along one edge of the board, over 54 mm.</p>
 <p>In May (panel a) the paste on the bus ends in a rounded tip just before the copper step. The strip on the polyimide
 starts with a fillet against the step. The two parts touch only along the top edge of the step, so a small shrinkage of
 the paste can open the contact. In June (panels b and c) the strips run over the step at their full width, and a
 continuous fillet of paste lies along the foot of the step.</p>
 <p>This is the mechanism behind the failure mode in Paper I, a resistive strip "broken at the step from the copper HV
-contact down to the board". A January photo shows the repair of that time, strips ending in silver paste (next slide).</p>""",
+contact down to the board". A January photo shows the repair of that time, strips ending in silver paste (next slide).
+None of the June chambers A–E has silver paste (Dylan, 2026-12-16).</p>
+<p>Stephan's account (via Dylan, 2026-12-16) is different. The paste is only about 10 µm high, so it does not run up
+onto the copper. It makes contact on the side of the copper step instead. We have no side view of the step. For this
+reason the photos from above cannot tell the two readings apart.</p>""",
         foot='Candidate figure: fig_hv_junction', short='HV contact')
 
 # ---------------------------------------------------------------- 9 defects
@@ -329,8 +339,9 @@ D.slide('mesh', sd.title('Mesh: 400 Wires per Inch, June Stretched', 'Fourier pe
 (<code>analysis/mesh.py</code>). On the November 2025 test bulk it is 63.5–63.6 µm in both directions, which is 400 wires
 per inch. On the June bulk it is 63.2–64.2 µm along one direction and 64.6–65.4 µm along the other. This means the June
 mesh appears to be stretched by about 1.5–3 % along one direction.</p>
-<p>At the 12 N/cm tension each 19 µm wire carries about 270 MPa, which is close to the yield stress of annealed 316
-steel. Straightening of the weave or a small plastic stretch could therefore explain it. We have not checked this
+<p>At a tension of about 12 N/cm (Dylan, 2026-12-16; Stephan's notebook gives 9–15 N/cm by board) each 19 µm wire
+carries about 270 MPa. The steel is stainless, but its grade is not known. For annealed 316 steel, taken here only as an
+example, 270 MPa is close to the yield stress. Straightening of the weave or a small plastic stretch could therefore explain it. We have not checked this
 interpretation. The wire diameter and the opening cannot be measured at these resolutions.</p>""",
         foot=f'{REPO}/analysis/mesh.csv · hover a point for the photo', short='Mesh')
 
@@ -339,7 +350,7 @@ D.slide('close', sd.kicker('Limits and questions') + sd.title('What the Photos C
         + sd.row(sd.col(sd.p('No measurement of', 30, sd.DINK, 600),
                         sd.p('• strip thickness (focus height not reproducible)', 26, sd.DINK),
                         sd.p('• sheet resistance', 26, sd.DINK),
-                        sd.p('• which board → which chamber', 26, sd.DINK),
+                        sd.p('• which board → which chamber (dropped by Dylan, 2026-12-16)', 26, sd.DINK),
                         sd.p('• pillar spacing, mesh wire and opening', 26, sd.DINK), gap=14, w=760),
                  sd.col(sd.p('For Stephan', 30, sd.DINK, 600),
                         sd.p('• New screen made for 8–10 June?', 26, sd.DINK),

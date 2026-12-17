@@ -1,6 +1,14 @@
-# Sheet resistance of the resistive strips: one value (2026-12-16)
+# Sheet resistance of the resistive strips: one proposed value (2026-12-16)
 
-**Use 3.8 ± 0.5 MΩ/□ for the paste, "about 4 MΩ/□" in text.** Use the value of the chamber where a chamber is named. `report.html` has the figure.
+**Status (2026-12-17, against `../DECISIONS_LEDGER_2026-12-17.md`): no value is decided.** This analysis proposes
+3.8 ± 0.5 MΩ/□ for the paste ("about 4 MΩ/□" in text), and the chamber's own value where a chamber is named. That is
+a proposal from an analysis session. Dylan has not chosen the value the papers quote. Stephan's own statement,
+relayed by Dylan on 2026-12-16, is about 3 MΩ/□, ± 40–50 %. The three numbers below (4.0 ± 0.7 from the probe,
+3.6 ± 0.7 from the charge spread, and the combined 3.8 ± 0.5) are our derivations. `report.html` has the figure.
+
+The notebook readings are direct multimeter readings in MΩ, not MΩ/□ (Stephan, relayed by Dylan at 15:39 on
+2026-12-16). The 4.0 ± 0.7 MΩ/□ comes from converting them with the probe geometry. Dylan also asked whether the
+uncertainty on each reading should be larger than 10 %.
 
 | | MΩ/□ | source |
 |---|---|---|

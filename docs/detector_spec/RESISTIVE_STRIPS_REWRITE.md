@@ -5,8 +5,10 @@ Stephan, and the rewrite is applied (next section).** The rest of this page is k
 
 ## Locked and applied 2026-12-16
 
-The resistive strips of chambers A–E are **486 µm wide, with 294 µm gaps, on the 780 µm pad pitch, and the gaps lie over
-the pad centres**. The coverage is 486/780 = 0.623, about 528 strips over the 412 mm print. There is no 31.2 mm strip/pad
+The resistive strips of chambers A–E are **486 µm wide, with 294 µm gaps, on the 780 µm pad pitch** (Dylan,
+2026-12-16: "lock in the new resistive strip pitch and width"). **The gaps lie over the pad centres**: that is measured
+on the microscope photos and was carried along by the session; Dylan's lock-in names only the pitch and the width
+(`DECISIONS_LEDGER_2026-12-17.md` §2). The coverage is 486/780 = 0.623, about 528 strips over the 412 mm print. There is no 31.2 mm strip/pad
 beat. Only the provenance of the June screen stays open, for the record (Stephan question 9).
 
 Changed:

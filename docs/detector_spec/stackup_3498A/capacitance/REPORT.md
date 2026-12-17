@@ -55,19 +55,19 @@ collects every second pad of its row or column, so 256 pads.
 |---|---|---|
 | mesh to resistive strips | 150 µm gas | 150 µm gas |
 | resistive strips | zero thickness | 10 µm |
-| insulator over the pads | 70.5 µm, ε 3.4 | 25 µm Upilex (ε 3.35) + 28 µm EM-528 (ε 3.5) **[datasheet ε]** |
+| insulator over the pads | 70.5 µm, ε 3.4 | 25 µm UBE Upisel (Upilex film, ε 3.35) + 28 µm EM-528 (ε 3.5) **[datasheet ε]** |
 | pad copper (L4) | zero thickness | 30 µm |
 | L4 to L5, L5 to L6, L6 to L7 | 264 µm each, ε 4.4 | 100 µm each, EM-370, ε 4.1 **[datasheet ε]** |
 | L5, L6 copper | zero thickness | 17 µm |
 | vias, L7 lands | none | 0.25 mm barrels, 0.65 mm lands, 30 µm |
-| below L7 | ground plane, or nothing | 28 µm EM-528 + 25 µm Upilex, then 5 mm Rohacell (ε 1.07) to the grounded aluminium |
+| below L7 | ground plane, or nothing | 28 µm EM-528 + 25 µm UBE Upisel, then 5 mm Rohacell (ε 1.07) to the grounded aluminium |
 
-The permittivity bracket is EM-370 3.9-4.4, EM-528 3.2-3.8 and Upilex 3.2-3.5. The datasheets give EM-370 at 4.1 at
+The permittivity bracket is EM-370 3.9-4.4, EM-528 3.2-3.8 and Upisel (Upilex film) 3.2-3.5. The datasheets give EM-370 at 4.1 at
 1 GHz. The upper end of the bracket allows for the usual rise of glass-epoxy permittivity toward the MHz frequencies of
 the DREAM shaper **[inference]**. The prepreg over the pads is 28 µm, or 20.8 µm if the resin fills the gaps between the
 pads during pressing (the README of the stack-up). We treat the resistive strips in three ways: left out, held at 0 V,
 and floating (no net charge, but free to move charge along their width). Floating is the right limit at the DREAM
-time scale for the total capacitance, since charge equalises across a 550 µm resistive strip in about 26 ns but spreads
+time scale for the total capacitance, since charge equalises across a 550 µm resistive strip (486 µm since 2026-12-16) in about 26 ns but spreads
 along it only by about 0.5 mm in 200 ns **[inference]**. In the periodic patch a floating strip is an equipotential
 along its whole length. This overestimates the coupling it makes between row combs that are far apart (we see 7.4 pF
 between row combs two apart, which is not physical). For this reason the same-view neighbour values quoted below are

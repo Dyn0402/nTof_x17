@@ -78,7 +78,10 @@ From Dylan [D]:
 - **The resistors are soldered directly between the rings:** one from ring 3 to ring 2, and one from ring 2 to ring 1
   (16 Dec).
 - **A wire is soldered to the bottom ring and goes out to ground.** Dylan was not sure whether a resistor sits between
-  the bottom ring and that wire (16 Dec). Section 4 answers this from the currents.
+  the bottom ring and that wire (16 Dec). Section 4 answers this from the currents. On 30 November Dylan had already
+  described this layout: "Top is drift voltage, then 3 ~1 GOhm (like 10% variation I think) resistors: 2 between each of
+  the other two bands and 1 between last band and ground. Can verify this with the current draw." The currents of
+  section 4 agree with his description.
 
 ## 4. The resistor chain, from the cathode current
 
@@ -114,8 +117,9 @@ ground, or one of the resistors may be bridged.
 
 The currents measure only the total resistance. We do not have the value of a single resistor. If the resistors were
 1.5 GΩ, A, C and D would carry two each, but then E's 1.95 GΩ would not be a whole number of resistors. We therefore
-consider three resistors on A, C and D, of about 1 GΩ each, the reading the data support. Someone could confirm it by
-reading the value printed on a resistor.
+consider three resistors on A, C and D, of about 1 GΩ each, the reading the data support. This is also Dylan's own
+description of 30 November (three resistors of about 1 GΩ, about 10 % spread). The value printed on a resistor is not
+known.
 
 **Chamber B has no chain.** Its drift channel draws 2 to 9 nA at 1000 V on every night from 17 June. Before
 16 Dec 2026, some notes and the technical report said that B drew 0.336 µA on 17 June. That was a naming mix-up. On
