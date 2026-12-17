@@ -59,16 +59,13 @@ the response kernels themselves (they enter only through K, item 5).
 - `paper1_techreport`: `sections/T2_design_production.tex`, `sections/T2b_readout.tex`, `sections/T2c_material.tex`,
   `sections/T6_parked.tex`, `sections/material_table.tex`, `figures/material_stack.pdf`.
 
-## For Dylan
-
-1. **Decided (Dylan, 12-17): all of Paper I uses 95/5.** Was: gas of the drift-gas scattering figure (item 16). Section 10 is about the leptons of n_TOF, which ran in 90/10 at
-   about 0.95 atm, but the figure uses the bench gas, 95/5 at 1 atm. The change is about 3 % in angle. Which gas and
-   pressure should that figure represent?
-2. **The bow (item 4).** With the 60 µm foil the bonded nominal mounting explains less of the measured depth (0.47 mm at
-   3 mbar against 1.2–2.3 mm). The text says so. The shape test still prefers the loose Rohacell.
-3. **The local build reads the old drawing of Fig. 3(a).** Both `main.tex` files have
-   `\graphicspath{{../paper1_v2/figures/}{figures/}}`, and `paper1_v2/figures/chamber_stack_a.pdf` is the copy of 12-14
-   (cathode 58 µm, back foil 25 µm). Overleaf uses `figures/` and is correct. This is a drawing, not a simulation, and was
-   not changed here.
-4. **The sheet-resistance proposal** in `sheet_resistance_2026-12-16/README.md` moves from 3.8 to 3.7 ± 0.5 MΩ/□. The
-   ledger (§2, §9.6) still quotes 3.8 as the analysis proposal. No value is decided for the papers.
+## For Dylan (updated 2026-12-17 evening)
+1. Gas: decided, all of Paper I uses 95/5 at 1 atm (item 16 unchanged; question box removed).
+2. Bow (item 4): superseded the same evening. Dylan: the back foil has no bearing and the glue quality is unknown. The
+   model now has no foil skin and spans a glued to a non-glued Rohacell: 0.94–1.18 mm at 3 mbar (0.67–1.61 mm with the
+   edge bracket) against the measured 1.3–1.9 mm. Shape test: not glued 781, glued 952 (w0 route). v5 `A2_bow.tex` and
+   `MX17_Geant/mechanics/pcb_bow/REPORT.md` carry it.
+3. Fig. 3(a) local copy: fixed (`paper1_v2/figures/chamber_stack_a.pdf` replaced by the corrected figure, 6a07c60f).
+4. Sheet resistance: still no value chosen for the papers (text says 3 to 4 MΩ/□).
+5. Assumptions that remain, none decided: via plating 20 µm and empty bores (resin could partly fill them; the net
+   x/X0 change is ~0 either way); G10 X0 = 19.4 cm for the glass-epoxy; Rohacell grade; the origin of the old K = 1.42.
