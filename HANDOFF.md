@@ -2,7 +2,7 @@
 
 ## What the new detector information changes in the analysis — updated 2026-12-16 evening (dylan-MS-7C84)
 
-**Resume:** Dylan reviews the two reports below and the proposed asymmetry text; then the full response simulation with 486/780 µm kernels.
+**Resume:** Dylan reviews the two reports below and the proposed asymmetry text; then the asymmetry text when Stephan has confirmed the screen.
 
 **Goal:** use the board, strip, sheet-resistance and field-cage facts of 14 to 16 December in the bench analysis and Paper I. Dylan put the n_TOF
 reconstruction off for now (12-16), so stage 3, the chamber distance, the 132 GB on ucla and the Geant4 library all wait. None of them is approved.
@@ -14,7 +14,7 @@ reconstruction off for now (12-16), so stage 3, the chamber distance, the 132 GB
 - Paper text: technical report T2 (chamber E, comparison) and T7 ("chambers A and C"); Paper I v5 "about 4 MΩ/□".
 
 **Next steps:**
-1. Response kernels at 486/780 µm at a few strip offsets, to test the size of the asymmetry. Larger job, ask Dylan first.
+1. Done 2026-12-17: the full response simulation at 486/780 µm (MX17_Geant `scratchpad/2026-12-16/strip780/`). B agrees in size, E is half, A has an unexplained constant of −0.1.
 2. Done 2026-12-16 (strips locked by Dylan): the asymmetry text of the README is in `T6_parked.tex` and v2 `A6_moved.tex`. Dylan reviews it, and moves it to the body if he wants.
    Everything the 486/780 lock changed, and what it reopens: `docs/detector_spec/RESISTIVE_STRIPS_REWRITE.md`.
 3. When n_TOF resumes: measured D per chamber in `ntof_processing/mm_flash/insulator.py` (`HOLD_D`), rerun `production_insulator.py` and `a3_fixed_tau.py`,
