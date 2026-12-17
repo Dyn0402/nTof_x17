@@ -14,6 +14,225 @@ $1.26/1.51^\circ$, $1.23/1.46^\circ$ and $2.41/2.08^\circ$. For D, the X view ha
 For chamber~E there is no map. A joint map of its two days improves its resolution by 0.2\,\% in X and 4\,\% in Y,
 and it makes the edge of the chamber worse, so the numbers of chamber~E are those of the bow block.
 
+% 2026-12-17: the defence of Paper I v5 Fig. 13 (fig:attach_charge). Producer and numbers: rerun/paper1_attach/README.md.
+\subsection{Charge lost along the drift: the gas model and its checks}\label{app:attachmentfit}
+\Cref*{I-fig:attach_charge}\ofI{} shows that the drift column of chamber~E falls with drift time in the beam, and it
+compares the drift column with a gas model that contains oxygen. This section states what is fixed and what is fitted
+in that model. It then gives the measurements that support the model and do not depend on it.
+
+\paragraph{What is fixed and what is fitted.}
+The model starts from a track at normal incidence, which deposits the same charge at every depth of the drift gap. For
+a given gas, Magboltz~\cite{Biagi1999} gives the drift velocity, the longitudinal diffusion and the attachment
+coefficient at the drift field. The charge from each depth arrives after its drift time. It is spread by the diffusion
+and reduced by the attachment. This arrival current is folded with the response of the electronics and averaged over
+the 60\,ns sampling period. \Cref{tab:attachfit} lists the ingredients of the model. Nothing that describes the
+electronics or the geometry is fitted. The gas has two parameters, the water content and the oxygen content. We enter
+the oxygen as air (N$_2$/O$_2$/Ar 78.08/20.95/0.93) that replaces argon. Each drift column has two more parameters, a
+time offset and an amplitude.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Ingredients of the gas model of the drift column of chamber~E in the beam.}
+  \label{tab:attachfit}
+  \small
+  \begin{tabular}{@{}p{0.27\linewidth}p{0.50\linewidth}p{0.14\linewidth}@{}}
+    \toprule
+    Ingredient & Value and origin & Fitted \\
+    \midrule
+    Drift velocity, diffusion, attachment & Magboltz, on a grid of water (1.2--2.0\,\%) and air (0--0.2\,\%) contents, interpolated & no \\
+    Drift gap & $28.6\pm0.5$\,mm, from the length along the strips of the drift column of inclined tracks on the bench, which uses no drift velocity and no pulse shape & no \\
+    Drift field & drift voltage divided by the drift gap: 245, 157 and 96\,V/cm & no \\
+    Response of the electronics & impulse response measured on the bench (chamber~A, X view), with the same settings of the electronics as in the beam & no \\
+    Water content & one value per mixture, from the length of the drift column at 245\,V/cm & yes \\
+    Oxygen content & one value per mixture, from the fall of the drift columns at the lower fields & yes \\
+    Time offset, amplitude & two values per drift column & yes \\
+    Zero suppression & not in the model & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The water content sets the drift velocity, and the drift velocity sets the length of the drift column. We therefore
+take the water content from the drift column at 245\,V/cm, which is the only one whose end is inside the recorded
+window. The oxygen content sets how fast the drift column falls. We fit the oxygen content to the drift columns at 157
+and 96\,V/cm, in both views, with the water content held at that value. The model curve drawn in
+\cref*{I-fig:attach_charge}b\ofI{} therefore has no oxygen fitted to the points under it. Only its time offset and its
+amplitude are adjusted. The Ar/CO$_2$/iC$_4$H$_{10}$ column of \cref*{I-fig:attach_charge}c\ofI{} is treated in the
+same way, with the oxygen content fitted at 210, 175 and 140\,V/cm.
+
+\paragraph{Result of the fit and its quality.}
+In the Ar/CF$_4$/iC$_4$H$_{10}$ mixture the water content is $1.58\pm0.01$\,\%, where the uncertainty is statistical.
+The oxygen content fitted to the two lower fields is $230\pm15$\,ppm. Fitted to each field alone, the oxygen content is
+172, 213 and 258\,ppm at 245, 157 and 96\,V/cm. Fitted to the three fields together it is 214\,ppm. These values differ
+by more than their statistical uncertainties, which are 15 to 17\,ppm. Magboltz predicts an attachment rate that
+decreases by about 20\,\% from 245 to 96\,V/cm, and the data do not show this decrease (\crefp{fig:attachrate}{b}). We
+quote $210\pm50$\,ppm, where the uncertainty covers the three fields.
+
+\Cref{tab:attachquality} gives the quality of the model for each drift column, with oxygen and without oxygen. The
+points of a drift column are not independent. The response of the electronics is about 300\,ns wide and the samples
+are 60\,ns apart, so neighboring points have a correlation of 0.89. For this reason $\chi^2$ per point is not a measure
+of the goodness of fit, and we also give the rms of the residuals in percent of the plateau. With oxygen, the model
+follows the drift columns to 3--5\,\% of the plateau. Without oxygen, with the time offset and the amplitude fitted
+again, the residuals are 8--27\,\%. Fitting the time offset again is the most favorable case for a gas with no
+oxygen. In \cref*{I-fig:attach_charge}\ofI{} the curve with no oxygen is instead drawn at the time offset of the curve
+with oxygen, since oxygen does not move the start of the drift column.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Quality of the gas model for each drift column of chamber~E in the beam, with the fitted oxygen content and
+  with no oxygen (same water content, time offset and amplitude fitted again). Each drift column has 55 points. The
+  rms of the residuals is in percent of the plateau. The oxygen content was not fitted to the columns at 245\,V/cm.
+  For Ar/CO$_2$/iC$_4$H$_{10}$ each view has its own composition.}
+  \label{tab:attachquality}
+  \small
+  \begin{tabular}{@{}llcrrrr@{}}
+    \toprule
+     & & & \multicolumn{2}{c}{With oxygen} & \multicolumn{2}{c}{No oxygen} \\
+    Mixture & Field (V/cm) & View & $\chi^2$ & rms (\%) & $\chi^2$ & rms (\%) \\
+    \midrule
+    Ar/CF$_4$/iC$_4$H$_{10}$ & 245 & X & 110 & 3.0 & 692 & 8.3 \\
+     & 245 & Y & 105 & 3.7 & 534 & 8.2 \\
+     & 157 & X & 78 & 3.5 & 2031 & 14.2 \\
+     & 157 & Y & 58 & 3.7 & 1214 & 18.0 \\
+     & 96 & X & 119 & 4.5 & 1651 & 18.7 \\
+     & 96 & Y & 20 & 2.5 & 900 & 15.8 \\
+    Ar/CO$_2$/iC$_4$H$_{10}$ & 245 & X & 209 & 3.6 & 13695 & 26.9 \\
+     & 245 & Y & 70 & 3.7 & 994 & 21.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The model curve at 245\,V/cm is a prediction, since its oxygen content comes from the other two fields. The reverse
+test gives a similar answer. When the water and oxygen contents are both fitted at 245\,V/cm alone, the oxygen content
+is 174\,ppm, and the residuals at 245\,V/cm are 2.2\,\% and 2.4\,\% in the two views. This composition predicts the
+drift columns at 157 and 96\,V/cm with residuals of 3--7\,\%, against 14--19\,\% without oxygen.
+
+\paragraph{The loss rate, measured without a model.}
+The fall of the drift column can be measured without Magboltz and without a model of the electronics. We fit a
+straight line to the logarithm of the drift column on its plateau. We call the slope of this line the loss rate. It is
+the fraction of the charge that is lost per unit of drift time. The definitions are the following. The drift column is
+the sum of the strips within $\pm2$ strips of the track in X and within $\pm8$ strips in Y. The start of the column is
+the half height of its leading edge. The end of the column is its steepest fall. The line is fitted from 350\,ns after
+the start to 300\,ns before the end. At 157 and 96\,V/cm the column is longer than the recorded window of
+3.84\,\textmu s, and the line is fitted from 350\,ns after the start to 3.70\,\textmu s. The loss rate is the mean of
+the X and Y views. The uncertainties come from a jackknife over 20 blocks of tracks.
+
+\Crefp{fig:attachrate}{a} shows the drift columns at the three drift fields as a function of the time after the start
+of the column. \Cref{tab:attachrate} gives the loss rates. The loss rate is $0.26\pm0.03$, $0.23\pm0.03$ and
+$0.28\pm0.03$\,\textmu s$^{-1}$ at 245, 157 and 96\,V/cm, while the drift velocity changes by a factor 2.8. One loss
+rate, $0.25\pm0.02$\,\textmu s$^{-1}$, describes the three fields ($\chi^2=1.3$ for 2 degrees of freedom). The charge
+is therefore lost per unit of time, and not per unit of length (\crefp{fig:attachrate}{b}). A loss per unit of length
+that matches the data at 245\,V/cm predicts 0.16 and 0.09\,\textmu s$^{-1}$ at the two lower fields, and the data
+exclude it ($\chi^2=40$ for 2 degrees of freedom). This rules out a loss that depends on the depth, such as charge that
+leaves the summed strips or a distortion of the drift field. The loss rates do not depend on these choices. When the fitted window starts between 250 and 550\,ns after the start
+of the column, and ends up to 700\,ns earlier, the loss rates change by 0.003 to 0.016\,\textmu s$^{-1}$ (rms). With
+wider sums of strips ($\pm4$ and $\pm8$ strips in X, $\pm12$ and $\pm16$ strips in Y), the loss rate at 245\,V/cm is
+0.264 and 0.265\,\textmu s$^{-1}$, where the nominal sums give 0.261\,\textmu s$^{-1}$.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Loss rate of the drift column, in \textmu s$^{-1}$. For the beam the mean of the two views is quoted, with
+  the X and Y views in parentheses. On the bench the X view is used.}
+  \label{tab:attachrate}
+  \small
+  \begin{tabular}{@{}llrl@{}}
+    \toprule
+    Setup & Field (V/cm) & Tracks & Loss rate (\textmu s$^{-1}$) \\
+    \midrule
+    Chamber~E, beam, Ar/CF$_4$/iC$_4$H$_{10}$ & 245 & 3762 & $0.26\pm0.03$ \ ($0.27\pm0.03$, $0.25\pm0.04$) \\
+     & 157 & 3733 & $0.23\pm0.03$ \ ($0.22\pm0.02$, $0.24\pm0.04$) \\
+     & 96 & 3680 & $0.28\pm0.03$ \ ($0.30\pm0.04$, $0.26\pm0.04$) \\
+    Chamber~A, bench & 106 & 65 & $-0.14\pm0.25$ \\
+     & 177 & 60 & $\phantom{-}0.09\pm0.13$ \\
+     & 248 & 66 & $-0.11\pm0.16$ \\
+     & 319 & 61 & $-0.16\pm0.16$ \\
+     & 390 & 52 & $\phantom{-}0.01\pm0.23$ \\
+    Chamber~E, bench & 197 & 722 & $-0.05\pm0.16$ \\
+    Bench, mean & & & $-0.05\pm0.07$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{attachment_rate}
+  \caption{Loss of charge along the drift, measured without a gas model. (a) Drift columns of chamber~E in the beam
+  (Ar/CF$_4$/iC$_4$H$_{10}$, no zero suppression) at three drift fields, as a function of the time after the start of
+  the column, on a logarithmic scale. Each column is the mean of the X and Y views, normalized to its plateau
+  250--450\,ns after the start. Line: an exponential with the loss rate measured at 245\,V/cm only. Squares: chamber~A
+  on the bench. (b) Loss rate as a function of the drift field. Circles: chamber~E in the beam, with the X and Y views
+  as crosses. Squares and diamond: chambers A and E on the bench, with the mean of the bench as a band. Solid line: one
+  loss rate per unit of time. Dotted line: a loss per unit of length that matches the data at 245\,V/cm. Gray lines:
+  the attachment rate from Magboltz for 170 and 230\,ppm of oxygen with 1.58\,\% of water.}
+  \label{fig:attachrate}
+\end{figure}
+
+\paragraph{The electronics.}
+A slow droop of the electronics would also remove signal per unit of time. A droop with the measured rate would leave
+an undershoot of 41\,\% of the plateau after the end of the drift column at 245\,V/cm. The measured signal, from 360
+to 900\,ns after the end of the column, is $(0.5\pm1.2)\,\%$ of the plateau. The straight-line fit has a small bias, which we measure by applying it to the gas model. For a model with no oxygen
+it gives a loss rate of 0.03, 0.01 and 0.01\,\textmu s$^{-1}$ at the three fields, where zero is expected. For a
+model with oxygen it gives 0.02 to 0.04\,\textmu s$^{-1}$ more than the attachment rate of the model. After this
+correction the attachment rate is 0.22, 0.21 and 0.26\,\textmu s$^{-1}$ at the three fields, with a mean of
+$0.23\pm0.03$\,\textmu s$^{-1}$. This corresponds to an electron lifetime of $4.4\pm0.6$\,\textmu s. At 245\,V/cm
+the electrons from the cathode drift for 2.0\,\textmu s, so $(37\pm4)\,\%$ of them are lost.
+
+\paragraph{The two views.}
+The X and Y strips collect the same electrons, so the two views must give the same loss rate. In the data without zero
+suppression they do. The differences between the X and Y loss rates are $0.02\pm0.03$, $-0.02\pm0.03$ and
+$0.04\pm0.04$\,\textmu s$^{-1}$ at 245, 157 and 96\,V/cm.
+
+\paragraph{The bench.}
+The bench chambers were read by the same electronics with the same settings. Their loss rates are consistent with zero
+(\cref{tab:attachrate}), with a mean of $-0.05\pm0.07$\,\textmu s$^{-1}$. The loss rate on the bench is therefore
+below 0.07\,\textmu s$^{-1}$ at 95\,\% confidence level. For the bench, the fitted window starts 300\,ns after the start of the column. It ends 300\,ns before the end of the
+column, or at the last sample that all tracks have when the column leaves the recorded window of 1.92\,\textmu s.
+The limit is not stronger for two reasons. The fitted window is 0.2 to 1.0\,\textmu s long on the bench, where it is
+1.4 to 2.6\,\textmu s long in the beam. Each bench row has 52 to 722 tracks, where each beam row has about 3700. The
+gas model of \cref{tab:attachfit}, with the bench mixture, the gap of chamber~A, 0.97\,\% of water and no oxygen,
+follows the drift column of chamber~A to 2.5\,\% of the plateau (\cref*{I-fig:attach_charge}a\ofI{}).
+
+\paragraph{From the loss rate to an oxygen content.}
+In our Magboltz tables the attachment rate is proportional to the oxygen content. In the CF$_4$ mixture it is 0.137,
+0.124 and 0.112\,\textmu s$^{-1}$ per 100\,ppm of oxygen at 245, 157 and 96\,V/cm, and it changes by less than
+5\,\% between 1.4 and 1.8\,\% of water. In the bench mixture it is 0.154\,\textmu s$^{-1}$ per 100\,ppm at 248\,V/cm.
+The oxygen content is therefore the attachment rate divided by one number from Magboltz. The attachment rates of the
+previous paragraph correspond to about 160, 170 and 230\,ppm at the three fields. The fit gives 172, 213 and 258\,ppm,
+so the two agree to 20\,\%, and both are covered by the $210\pm50$\,ppm that we quote. The limit on the bench
+corresponds to less than about 50\,ppm. A slow electron attaches to an oxygen molecule only with the help of a third molecule, which is water or isobutane
+in our mixtures. The rate that Magboltz calculates for this process is uncertain by a factor of a few, and so is the
+oxygen scale. The loss rate and the comparison between the beam and the bench do not depend on
+this scale. We have no independent measurement of the oxygen content in either setup, and the molecule that captures
+the electrons is not identified by these data.
+
+\paragraph{Saturated tracks.}
+Tracks with a saturated sample are not used. They are 6--8\,\% of the tracks. Their signal is 8 to 20 times larger than
+that of the other tracks, and it stays high after the end of the drift column, which shows that the electronics do not
+measure the charge of these tracks. If they are kept, the loss rate falls to 0.11\,\textmu s$^{-1}$. We have not
+tested a lower cut on the amplitude.
+
+\paragraph{The drift gap and the water content.}
+The water content and the drift gap both act through the length of the drift column, so the water content depends on
+the gap that is assumed. With a gap of 28.1, 28.6 and 29.1\,mm the water content is 1.65, 1.58 and 1.52\,\%. The
+oxygen content is 227, 230 and 229\,ppm, so it does not depend on the gap. The water content in the CF$_4$ mixture is
+therefore $1.58\pm0.01\pm0.07$\,\%, where the second uncertainty comes from the gap.
+
+\paragraph{The Ar/CO$_2$/iC$_4$H$_{10}$ mixture and zero suppression.}
+All data in the Ar/CO$_2$/iC$_4$H$_{10}$ mixture were recorded with zero suppression, which keeps only the samples
+above a threshold. We have no way to correct for it. When we apply a zero suppression offline to the data recorded
+without it, the loss rate changes by $-34$ to $+14\,\%$, depending on the field. This offline zero suppression leaves a
+signal of 1 to 3\,\% of the plateau before the drift column, where the zero-suppressed runs have 6 to 18\,\%, so it
+does not reproduce the zero suppression of the data acquisition. For this reason the model contains no zero suppression.
+In this mixture the two views disagree. At 245\,V/cm the loss rate is $0.59\pm0.03$\,\textmu s$^{-1}$ in the X view
+and $0.31\pm0.06$\,\textmu s$^{-1}$ in the Y view, and the ratio of the two is 1.3 to 2.2 in the seven
+zero-suppressed drift columns that we have in this mixture. Zero suppression alone does not explain this difference.
+In a zero-suppressed run in the CF$_4$ mixture the two views agree, with $0.18\pm0.02$ and
+$0.20\pm0.04$\,\textmu s$^{-1}$. We have not identified the cause of the difference between the views in the CO$_2$
+mixture. The gas model gives $460\pm10$\,ppm of oxygen and 1.70\,\% of water in the X
+view, and $230\pm15$\,ppm and 1.86\,\% in the Y view. Each view is described to 3.6--3.7\,\% of the plateau with its
+own composition (\cref{tab:attachquality}). We therefore do not know which view is closer to the truth.
+\Cref*{I-fig:attach_charge}c\ofI{} shows the X view. The drift column clearly falls in this mixture, in both views.
+The oxygen content is known only to be between about 230 and 460\,ppm on the Magboltz scale.
+
 \subsection{Two particles in one chamber: event displays}\label{app:twodisplays}
 \Cref{fig:twoparticle} shows one real event of chamber~A for each of two configurations of two particles in one chamber. The fractions in the titles are discussed in \cref*{I-sec:twoeff}\ofI{}.
 
