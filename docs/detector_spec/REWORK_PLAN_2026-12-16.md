@@ -145,7 +145,7 @@ response below 4 MeV, the plastic and wall comparison, the wall-pointing explana
 
 **Complete the header first** (`MX17_Geant/shared/MX17ModuleGeometry.hh`), so that we produce the samples only once:
 
-**Done 2026-12-16 (MX17_Geant `3cb5bb8` and `7d345c6`).** The header now has every row of the table below.
+**Done 2026-12-16/17 (MX17_Geant `3cb5bb8`, `7d345c6` and the replica fix `3d82172`).** The header now has every row of the table below.
 
 | item | was in the header | now in the header (`7d345c6`) |
 |---|---|---|
@@ -207,7 +207,7 @@ their amplitude deficit of a factor 1.7 to 1.9.
 | 1 | n_TOF stage 3 of pass 2, then the downstream analyses | decisions 1 and 2 |
 | 2 | Asymmetry: one phase per board on the October survey | decision 4 |
 | 3 | Correct D in the γ-flash accounting and redo the recovery fits | nothing |
-| 4 | Complete the Geant4 header, rebuild on lxplus, test cluster (**done 2026-12-16**: `7d345c6`, test cluster 4883147) | question 2 for the final version |
+| 4 | Complete the Geant4 header, rebuild on lxplus, test cluster (**done 2026-12-17**: header `7d345c6` + replica fix `3d82172`; the first test cluster 4883147 found the bug, the sizing test is 4883152) | question 2 for the final version |
 | 5 | Geant4 production, digitisation, and the comparisons of section 3.2 | steps 1 and 4, decision 3 |
 | 6 | Kernels at 486/780 µm, and the asymmetry in the full simulation | step 2 |
 | 7 | Field-cage potential and the edge bias | nothing |
