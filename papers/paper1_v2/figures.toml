@@ -63,6 +63,27 @@ source = "rerun/paper1_spsfigs/figures/attachment_charge.pdf"
 producer = "cd rerun/paper1_spsfigs && ../../.venv/bin/python attach_charge.py  # stacks from EOS x17rerun/sps_gasfit/stacks copied to WORK_DATA/claude-jobs/77eb854f/gas/stacks"
 note = "2026-11-03: new (Dylan: the key plot showing attachment at SPS vs the bench). Head-on strip-sum stacks (pass-1 waveforms), models via gasfit.fit_stack at the verdict composition, 27.9 mm."
 
+[fig.attachment_charge_tmpl]
+title = "Charge against drift time: chamber A on the bench vs chamber E at SPS (CF4, CO2), gas model with bench-measured electronics and the geometric gap"
+state = "current"
+source = "rerun/paper1_attach/figures/attachment_charge.pdf"
+producer = "cd rerun/paper1_attach && ../../.venv/bin/python attach_charge.py  # stacks in $WORK_DATA/paper1_attach/stacks (from EOS x17rerun/sps_gasfit/stacks)"
+note = "2026-12-17: Paper I v5 Fig. 13, replaces attachment_charge (still used by the paper1_v2 text). Fixed fit (Dylan: the old overlay looked overfitted): no fitted shaper (bench template), geometric gap 28.6 mm, CF4 water from the drawn column's length and O2 from the 157/96 V/cm columns (drawn column = prediction), CO2 X view only, no borrowed ZS correction; bench model with no O2 in (a). Defence: technical report app:attachmentfit, attachment_rate. README rerun/paper1_attach/README.md."
+
+[fig.attachment_tmpl]
+title = "Gas of chamber E at SPS: water and O2 of every run group under the fixed fit, X and Y views where both exist"
+state = "current"
+source = "rerun/paper1_attach/figures/attachment_tmpl.pdf"
+producer = "cd rerun/paper1_attach && ../../.venv/bin/python s13_groups.py && ../../.venv/bin/python attach_groups_fig.py"
+note = "2026-12-17: Paper I v5 Appendix A3 fig:attach, replaces attachment (still used by paper1_v2). Same fit as attachment_charge_tmpl."
+
+[fig.attachment_rate]
+title = "Model-free loss rate of the drift column: three beam fields on a log scale, rate against field with the bench limit"
+state = "current"
+source = "rerun/paper1_attach/figures/attachment_rate.pdf"
+producer = "cd rerun/paper1_attach && ../../.venv/bin/python s07_rates.py && ../../.venv/bin/python s05_bench_slope.py && ../../.venv/bin/python attach_rate.py"
+note = "2026-12-17: technical report, the defence of Paper I v5 Fig. 13 (app:attachmentfit). Windows frozen in s02_slope.py / attach_rate.py."
+
 [fig.efficiency_map]
 title = "Detection efficiency maps, all five chambers (pass 1, plateau pools, 8 mm disk)"
 state = "current"
