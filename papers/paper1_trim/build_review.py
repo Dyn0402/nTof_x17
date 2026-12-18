@@ -24,7 +24,7 @@ PAPERS = HERE.parent
 sys.path.insert(0, str(HERE))
 import make_diff  # noqa: E402
 
-KEEP = ('status', 'final', 'comment', 'applied', 'appliedText')
+KEEP = ('status', 'final', 'comment', 'applied', 'appliedText', 'appliedBefore', 'appliedAfter')
 
 
 def load(path):
@@ -69,6 +69,9 @@ def main():
     previous = {}
     if out_json.exists():
         previous = {h['id']: h for h in json.loads(out_json.read_text()).get('hunks', [])}
+        done = [i for i, h in previous.items() if h.get('applied')]
+        if done:    # the target already holds these hunks, so their old text is gone and a rebuild would lose them
+            sys.exit(f"{out_json.name}: hunks {', '.join(done)} are applied to the target. Not rebuilt.")
     hunks = []
     for h in spec.HUNKS:
         old = old_text(tex, h)
