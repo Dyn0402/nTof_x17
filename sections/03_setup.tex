@@ -52,17 +52,17 @@ the gas mixtures and the runs are described in \cref{app:beam}.
 \subsection{Reconstruction}\label{sec:reco}
 \sectionstate{ready}{added 2026-11-06 at Dylan's request (brief, points to Paper~II); \texttt{wft/model.py}, \texttt{wft/reco.py}, \texttt{RECONSTRUCTION\_BASIS.md}.
 v2: the figure shows both views (\texttt{figs/make\_displays\_v2.py}).}
-A full waveform is recorded for each readout strip. The DREAM electronics sample every 60\,ns over the drift window, so we can view an event as a picture of the amplitude as a function of strip position and time (\cref{fig:reco}, left).
+A full waveform is recorded for each readout strip. The DREAM electronics sample every 60\,ns over the drift window, so we can view an event as a picture of the amplitude as a function of strip position and time (\cref{fig:reco}, top row).
 
 Analyzing each strip's waveform on its own, to produce one hit per strip, leads to a bias: each waveform is an aggregate of charge from several different drift depths, mixed onto the strip by drift diffusion and the prompt charge footprint and, in the view read along the resistive strips (Y), by the RC spreading along those strips. This compresses the spread of the hit times across an inclined track by 20--30\,\%, so that tracks are reconstructed too steep~\cite{paperIIb}, regardless of the estimator used to define the hit time.
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{muon_data_model}
-  \caption{What a chamber records, and what the reconstruction fits: one cosmic muon in chamber~A (Run~1). Left, the
-  data: amplitude in each strip and 60\,ns sample, in the X view (top) and the Y view (bottom). The track appears as a
-  slanted column from the mesh ($t_0$) to the cathode ($t_0+g/\vd$, horizontal gray lines). Right, the forward model evaluated at
-  the fitted parameters, on the same color scale: the whole strip $\times$ time picture is fitted, not per-strip hit times and amplitudes. Solid black:
+  \includegraphics[width=\linewidth]{muon_data_model_cols}
+  \caption{What a chamber records, and what the reconstruction fits: one cosmic muon in chamber~A (Run~1). The X view is
+  on the left and the Y view on the right. Top row, the data: amplitude in each strip and 60\,ns sample. The track
+  appears as a slanted column from the mesh ($t_0$) to the cathode ($t_0+g/\vd$, horizontal gray lines). Bottom row,
+  the forward model evaluated at the fitted parameters, on the same color scale: the whole strip $\times$ time picture is fitted, not per-strip hit times and amplitudes. Solid black:
   the reference track; dashed: the fitted track. Each pulse lasts a few samples after its electrons arrive (the
   shaping and, in Y, the RC spread), so the charge extends above the cathode line.}
   \label{fig:reco}
@@ -71,7 +71,7 @@ We therefore use per-strip hits only to find candidate tracks, and then fit the 
 
 The charge deposited along the track is not predicted. The charge of each 60\,ns slice of the drift is a free,
 non-negative parameter. For each trial track the charge profile that best matches the data is solved directly, so
-that the fit searches only the three track parameters (\cref{fig:reco}, right). The model includes the diffusion of
+that the fit searches only the three track parameters (\cref{fig:reco}, bottom row). The model includes the diffusion of
 the drifting electrons, the footprint of the avalanche, the spreading of the charge along the resistive strips and
 the pulse response of the electronics~\cite{paperII}. The reconstructed angle follows from the transverse rate and the
 drift velocity, $\tan\theta=w/\vd$. The two views (X and Y) are fitted separately and paired by their charge balance
