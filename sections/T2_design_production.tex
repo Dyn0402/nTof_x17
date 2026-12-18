@@ -272,53 +272,87 @@ board became which chamber is discussed after the comparison below.
   \end{tabular}
 \end{table}
 
-\emph{Charge spread in the data.} A charge that lands on a resistive strip spreads along it by diffusion, with a diffusion
-constant $D=1/(\rho_s c')$, where $c'$ is the capacitance per unit area between the strip and its surroundings. The track
-reconstruction uses a model of the waveforms that contains this spreading in the Y view, and $D$ is fitted for each chamber. We convert $D$ to a
-sheet resistance with a calculation of the board with the production insulator, which gives $D=1.39\times10^{-3}$\,mm$^2$/ns at
-1\,M$\Omega/\square$, with an uncertainty of 5\,\%. \Cref{tab:rhosfit} lists the result. The uncertainty is dominated by the
-calibration of $D$, which is about 20\,\%. The mean of chambers A to D is 2.9\,M$\Omega/\square$, and the chambers scatter by
-0.7\,M$\Omega/\square$.
+\emph{Charge spread in the data.} A charge that lands on a resistive strip spreads along it by diffusion. The diffusion
+constant is $D=1/(\rho_s c')$, where $c'$ is the capacitance per unit area between the strip and its surroundings. A large
+sheet resistance therefore means a slow spread. The resistive strips run along $y$, so the spread is seen in the Y view
+only. We convert $D$ to a sheet resistance with a calculation of the board with the production insulator and the resistive
+strips as built. This calculation gives $D=1.39\times10^{-3}$\,mm$^2$/ns at 1\,M$\Omega/\square$, with an uncertainty of
+5\,\%.
+
+The spread along the resistive strips is not the only thing that widens the charge in the Y view. The electrons also
+diffuse while they drift, and this drift diffusion widens the charge in both views. In the Y view the two effects add, and
+a fit of the Y view alone cannot fully separate them. For this reason we have three readings of $D$ for each chamber,
+which deal with the drift diffusion in different ways. All three come from fits to the existing data, and none of them was
+made for this comparison.
+\begin{enumerate}
+  \item \emph{Pass-1 calibration.} This is the value of $D$ that the reconstruction of Paper~I uses. It is fitted for
+  each chamber on the Y view of cosmic tracks on the bench, with the forward model of the waveforms, the start time fixed
+  by the trigger and only unsaturated planes. The drift diffusion is not fitted here. It is held at a value measured once
+  per chamber from head-on tracks, which agrees with the Magboltz calculation on chambers A and E. If this value of the
+  drift diffusion is wrong, the fitted $D$ absorbs the difference. Chamber~E is the exception. Its value is not fitted on
+  the bench but measured in the SPS beam. In the beam gas the drift spread is two to three times smaller than on the
+  bench, so the spread along the strips dominates the width of the charge. The beam gives
+  $D=(2.2\pm0.2)\times10^{-4}$\,mm$^2$/ns, nearly the same at three drift fields.
+  \item \emph{Joint fit of the X and Y views.} This fit uses the pulses of head-on tracks on the bench, stacked by their
+  distance from the track and by time, and fits the two views together. The X view has no spread along the resistive
+  strips, so its width grows only by the drift diffusion. The X view therefore measures the drift diffusion, and the Y
+  view then gives $D$ with the drift diffusion taken from the data instead of assumed. This reading deals with the drift
+  diffusion most directly. Its weakness is that the fit constrains $D$ only weakly. When $D$ is moved from its best value
+  to $1\times10^{-4}$\,mm$^2$/ns, the rms residual of the stack rises by only 6 to 23\,\%. On chamber~C the best value
+  lies at the edge of the range that was scanned.
+  \item \emph{Charge on the third neighbor.} The fraction of the charge that reaches the third Y strip away from a
+  near-vertical track grows with $D$. We read $D$ from this fraction with the forward model. The model was computed with
+  the gas and the drift length of chamber~A. This reading is therefore a full measurement on chamber~A, and only a
+  cross-check on the other chambers.
+\end{enumerate}
+Earlier fits of the Y view alone on the bench, with the drift diffusion assumed, gave 1.5 to 2.7 times the beam value of
+chamber~E. The difference came from the assumed drift diffusion. The joint fit measures it, and gives
+$2.6\times10^{-4}$\,mm$^2$/ns on chamber~E, close to the beam.
+
+\Cref{tab:rhosfit} lists the three readings. The three readings are not independent measurements. They use most of the
+same bench data, and they share the conversion from $D$ to $\rho_s$. They differ in method. The spread between them
+therefore shows how much the result depends on the method, and averaging the three does not reduce it. For each chamber we
+take the mean of the three readings as the sheet resistance. As its uncertainty we take the standard deviation of the
+three readings, at least 12\,\% of the value since three values estimate a spread poorly, combined with the 5\,\% of the
+conversion. On chambers B, D and E the three readings agree within 9 to 14\,\% (standard deviation). On chamber~A the
+joint fit gives 5.0\,M$\Omega/\square$, higher than the other two readings (3.7 and 3.2\,M$\Omega/\square$), and the
+standard deviation is 23\,\%. On chamber~C the three readings differ by a factor 2, from 1.8 to 3.7\,M$\Omega/\square$.
+The sheet resistance of chamber~C is therefore the least certain. On chamber~E the two bench readings (5.4 and
+5.0\,M$\Omega/\square$) agree with the beam (6.3\,M$\Omega/\square$).
 
 \begin{table}[tbp]
   \centering\small
-  \caption{Sheet resistance of the resistive strips from the charge spread in the Y view. $D$ is the fitted diffusion constant along the strips. The
-  values of chambers A to D come from the cosmic bench. Chamber E has the value measured in the SPS beam, and the value from
-  the fit of the X and Y strips together on the bench.}
+  \caption{Sheet resistance of the resistive strips from the charge spread along the strips, three readings per chamber.
+  $D$ is the diffusion constant along the strips. Pass~1 is the calibration of the reconstruction (Y view, drift diffusion
+  held fixed); for chamber~E it is the value measured in the SPS beam. The joint fit takes the drift diffusion from the X
+  view. The third-neighbor reading uses the model of chamber~A. The last column is the mean of the three readings, with
+  the uncertainty described in the text.}
   \label{tab:rhosfit}
-  \begin{tabular}{lll}
+  \begin{tabular}{lccccccc}
     \hline
-    chamber & $D$ ($10^{-4}$\,mm$^2$/ns) & sheet resistance (M$\Omega/\square$) \\
+     & \multicolumn{3}{c}{$D$ ($10^{-4}$\,mm$^2$/ns)} & \multicolumn{3}{c}{$\rho_s$ (M$\Omega/\square$)} & $\rho_s$, mean \\
+    chamber & pass 1 & joint & 3rd neighbor & pass 1 & joint & 3rd neighbor & (M$\Omega/\square$) \\
     \hline
-    A & 3.8 & $3.7\pm0.8$ \\
-    B & 5.1 & $2.7\pm0.6$ \\
-    C & 4.6 & $3.0\pm0.9$ \\
-    D & 6.8 & $2.0\pm0.4$ \\
-    E, SPS beam & 2.2 & $6.3\pm0.7$ \\
-    E, bench & 2.6 & $5.4\pm1.1$ \\
+    A & 3.8 & 2.8 & 4.3 & 3.7 & 5.0 & 3.2 & $4.0\pm1.0$ \\
+    B & 5.1 & 4.2 & 5.5 & 2.7 & 3.3 & 2.5 & $2.9\pm0.4$ \\
+    C & 4.6 & 7.9 & 3.7 & 3.0 & 1.8 & 3.7 & $2.8\pm1.0$ \\
+    D & 6.8 & 5.7 & 5.9 & 2.0 & 2.4 & 2.4 & $2.3\pm0.3$ \\
+    E & 2.2 (beam) & 2.6 & 2.8 & 6.3 & 5.4 & 5.0 & $5.6\pm0.7$ \\
     \hline
   \end{tabular}
 \end{table}
 
-\emph{Comparison.} The two values of chamber~E agree with each other. The mean of the five chambers is
-$3.6\pm0.7$\,M$\Omega/\square$, with chamber~E taken from the beam. It agrees with the measurement on the boards, which is $4.0\pm0.7$\,M$\Omega/\square$.
-Both values also agree with the estimate of the bulk laboratory at production, which is about 3\,M$\Omega/\square$
-within 40 to 50\,\%. The sheet resistance of the resistive strips is therefore 3 to 4\,M$\Omega/\square$. The
-chambers differ from each other by more than this range. The lowest value is 2.0\,M$\Omega/\square$ on chamber~D and the highest is 6.3\,M$\Omega/\square$ on chamber~E. The boards that were measured
-with the probe also differ, from 2.9 to 5.4\,M$\Omega/\square$.
-\askDylan{2026-12-16, later the same day: the text said that the two values of chamber~E disagree (3.0 to 5.5 on the bench). Those bench
-fits used the Y strips alone and assumed the diffusion in the drift gas. The fit of X and Y together measures this diffusion on X, and it gives 2.6 (2.2 to 3.0), which agrees with the beam.
-Details: \texttt{docs/detector\_spec/sheet\_resistance\_2026-12-16/README.md}.}
-\askDylan{Quoted value (ledger of 2026-12-17, \S9.6 and \S10): no sheet resistance has been chosen for the papers.
-The text said ``about 4\,M$\Omega/\square$, with an uncertainty of about 20\,\%''. It now gives the range that the
-sources support, 3 to 4\,M$\Omega/\square$, and names Stephan's estimate (about 3, within 40 to 50\,\%). The board
-value of 4.0 and the charge-spread value of 3.6 are our derivations, and an analysis README proposes $3.7\pm0.5$.
-The conversion constant was recomputed on 2026-12-17 with the resistive strips as built (486 on 780\,\textmu m; it was
-$1.42\times10^{-3}$ with 550 on 800\,\textmu m), which lowers every value of \cref{tab:rhosfit} by 2\,\%
-(\texttt{sheet\_resistance\_2026-12-16/k\_486.py}).
-Which value and uncertainty should Paper~I and this report quote? You also asked on 12-16 whether the reading
-uncertainties of \cref{tab:rhos} (about 10 to 20\,\%) are too small; they are still the notebook spreads. 2026-12-18: Paper~I now quotes chamber~A ($3.7\pm0.8$ from the charge spread, $4.7\pm0.9$ from its board) and the
-agreement of the other chambers with their boards (\cref{tab:boardmatch}); the range ``3 to 4'' stays in this report.}
+\emph{Comparison.} The mean of the five chambers is $3.5\pm0.7$\,M$\Omega/\square$. It agrees with the measurement on
+the boards, which is $4.0\pm0.7$\,M$\Omega/\square$. Both values also agree with the estimate of the bulk laboratory at
+production, which is about 3\,M$\Omega/\square$ within 40 to 50\,\%. The sheet resistance of the resistive strips is
+therefore 3 to 4\,M$\Omega/\square$ on average. The chambers differ from each other by more than this range. The lowest
+value is 2.3\,M$\Omega/\square$ on chamber~D and the highest is 5.6\,M$\Omega/\square$ on chamber~E. The boards that
+were measured with the probe also differ, from 2.9 to 5.4\,M$\Omega/\square$.
+\askDylan{2026-12-18: \cref{tab:rhosfit} now gives all three readings of the charge spread, and the mean is the quoted
+value (your choice, for transparency). Before, the table gave pass~1 alone (A 3.7, B 2.7, C 3.0, D 2.0, E 6.3 from the
+beam and 5.4 from the bench), with about 20\,\% uncertainty each. Numbers: \texttt{docs/detector\_spec/sheet\_resistance\_2026-12-16/synthesis.py}
+and \texttt{board\_matching\_2026-12-17/paper\_numbers.py}. Still open from 12-16: whether the reading uncertainties
+of \cref{tab:rhos} (about 10 to 20\,\%) are too small; they are still the notebook spreads.}
 \askDylan{The band of 1.1 to 2.0\,M$\Omega/\square$ that stood here is withdrawn. It used two time constants (230\,ns in X, 410\,ns in Y)
 of an older model of the neighbor signals, and X has no spreading along the strips. The contact-resistance range (0.1 to 100 times
 the reference value) is our assumption.}
@@ -341,7 +375,7 @@ chamber values side by side.
   \centering\small
   \caption{Readout board of each chamber, as inferred from the resistances and the dates of the bulk-laboratory notebook
   (the notebook names only the board of chamber~C). The board value is the probe reading converted to a sheet resistance
-  (\cref{tab:rhos}), and the chamber value is the charge spread (\cref{tab:rhosfit}, chamber~E from the beam). PCB~1 was
+  (\cref{tab:rhos}), and the chamber value is the mean of the three readings of the charge spread (\cref{tab:rhosfit}). PCB~1 was
   only read before the sanding (4.5\,M$\Omega$). Its value is scaled by the rise of PCB~4 with the sanding (2.5 to 3.1\,M$\Omega$), with
   15\,\% added to its uncertainty.}
   \label{tab:boardmatch}
@@ -350,20 +384,20 @@ chamber values side by side.
     chamber & board & dates (June 2026) & reading & \multicolumn{2}{l}{sheet resistance (M$\Omega/\square$)} & ratio \\
      & & & (M$\Omega$) & board & chamber & chamber/board \\
     \hline
-    A & PCB 2 & sanded 15, HV test 16 & $4.0$ & $4.7\pm0.9$ & $3.7\pm0.8$ & $0.77\pm0.22$ \\
-    B & PCB 4 & sanded 10, bulked 12 & $3.1$ & $3.6\pm1.0$ & $2.7\pm0.6$ & $0.76\pm0.27$ \\
-    C & PCB 3 & bulked 24 & not read & & $3.0\pm0.9$ & \\
-    D & PCB 6 & sanded 15, batch of 19 & $3.0$ & $3.5\pm0.8$ & $2.0\pm0.4$ & $0.58\pm0.18$ \\
-    E & PCB 1 & read 10, batch of 19 & $4.5$ & $6.6\pm1.5$ & $6.3\pm0.7$ & $0.96\pm0.24$ \\
+    A & PCB 2 & sanded 15, HV test 16 & $4.0$ & $4.7\pm0.9$ & $4.0\pm1.0$ & $0.83\pm0.26$ \\
+    B & PCB 4 & sanded 10, bulked 12 & $3.1$ & $3.6\pm1.0$ & $2.9\pm0.4$ & $0.79\pm0.25$ \\
+    C & PCB 3 & bulked 24 & not read & & $2.8\pm1.0$ & \\
+    D & PCB 6 & sanded 15, batch of 19 & $3.0$ & $3.5\pm0.8$ & $2.3\pm0.3$ & $0.65\pm0.18$ \\
+    E & PCB 1 & read 10, batch of 19 & $4.5$ & $6.6\pm1.5$ & $5.6\pm0.7$ & $0.85\pm0.22$ \\
     \hline
   \end{tabular}
 \end{table}
 
 \Cref{tab:boardmatch} shows that the charge spread is lower than the probe value on all four chambers. The ratio of the
-two is 0.77 on average. Around this common ratio the four chambers agree with their boards within 25\,\%, and the rms
-deviation is 17\,\%. A common ratio below one is what we expect if the conversion of the probe is too high for every
+two is 0.77 on average. Around this common ratio the four chambers agree with their boards within 16\,\%, and the rms
+deviation is 10\,\%. With the pass-1 reading alone the common ratio is the same, and the largest deviation is 25\,\%. A common ratio below one is what we expect if the conversion of the probe is too high for every
 board, for example if some of the 51 strips under the bars did not touch them. On chamber~A the board gives
-$4.7\pm0.9$\,M$\Omega/\square$ and the charge spread gives $3.7\pm0.8$\,M$\Omega/\square$. These two values agree within
+$4.7\pm0.9$\,M$\Omega/\square$ and the charge spread gives $4.0\pm1.0$\,M$\Omega/\square$. These two values agree within
 their uncertainties.
 
 This match is an inference and not a record, and it has three weaknesses. First, the agreement could be chance. Four
@@ -375,10 +409,6 @@ certain. The analysis is in \texttt{docs/detector\_spec/board\_matching\_2026-12
 \askStephan{Do your records say which PCB numbers went into the bulk of 12~June (D2, chamber~B) and into the batch of
 19~June (boards A, B and C)? Our inference is B = PCB~4, D = PCB~6 and E = PCB~1, with A = PCB~2. A number on the
 underside of a chamber would also settle it.}
-\askDylan{2026-12-18: the board-to-chamber match was adopted (``works in both resistivity and timing''). The $\chi^2$
-values and the chance probability use the mean of the three readings of the charge spread (\texttt{match.py}); the table and
-the ratios use the pass-1 reading of \cref{tab:rhosfit} (\texttt{paper\_numbers.py}). With the mean of the three readings
-the chambers agree with the common ratio within 16\,\% (rms 10\,\%).}
 
 \subsection{Production and quality control: summary}\label{app:prodsummary}
 \sectionstate{partial}{TR 2026-11-30: Section 2.4 of Paper~I in its full v2 wording; Paper~I keeps two paragraphs.}
