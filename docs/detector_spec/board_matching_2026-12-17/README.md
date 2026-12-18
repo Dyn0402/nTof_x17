@@ -1,7 +1,15 @@
 # Which notebook PCB became which chamber? (2026-12-17)
 
-**Status: a proposal, not a decision.** Dylan had dropped the board-to-chamber map on 2026-12-16 ("no way of knowing"), and
-asked on 2026-12-17 whether the resistances give one that works. One does. The numbers alone do not prove it.
+**Status: ADOPTED by Dylan on 2026-12-18** ("I think this is probably the correct matching since it works in both resistivity
+and timing. Can we go ahead and codify this?"). The map is A = PCB 2, B = PCB 4, C = PCB 3, D = PCB 6, E = PCB 1. It is now the
+working map in the ledger (`../DECISIONS_LEDGER_2026-12-17.md` §2) and in the technical report (T2, sheet resistance). It is an
+inference from the resistances and the dates, not a record: the notebook never writes a PCB number next to a chamber, and the
+caveats below still hold. Quote it with them. Dylan had dropped the map on 2026-12-16 ("no way of knowing"), and asked on
+2026-12-17 whether the resistances give one that works. One does.
+
+The numbers the papers quote (board and chamber in MΩ/□, their ratio, the common factor) come from `paper_numbers.py`
+(`paper_numbers.txt`): with the pass-1 charge spread the chamber is 0.77 times its board, the same for all four read boards
+within 25 % (rms 17 %; 10 % with the mean of the three readings). Chamber A: board 4.7 ± 0.9, charge spread 3.7 ± 0.8.
 
 | chamber | board | multimeter, MΩ | chamber ρ, MΩ/□ | ρ / reading | dates |
 |---|---|---|---|---|---|
@@ -37,5 +45,5 @@ Ask Stephan which PCB numbers were in the bulk of 12 June and in the batch of 19
 E is the best chamber to check, because the prediction (PCB 1) is the strongest there.
 
 Two readings of the notebook were corrected on the way (`../stephan_bulklab_notes_2026-12-08/TRANSCRIPTION.md`): the batch of three is dated 19 June,
-not 17, and D2 after washing drew 3.1 µA at 1000 V, not 3.1 nA. The technical report (T2, "it fell from 1.65 µA to 3.1 nA") still has the
-wrong reading: the current at 1000 V rose. The ledger (mesh tension row) still says 17 June. Neither is changed yet.
+not 17, and D2 after washing drew 3.1 µA at 1000 V, not 3.1 nA. Both are now corrected (2026-12-18) in the technical report (T2: the current at 1000 V rose from 1.65 to 3.1 µA) and
+in the ledger (mesh tension row: 19 June).

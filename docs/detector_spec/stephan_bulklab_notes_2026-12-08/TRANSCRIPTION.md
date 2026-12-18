@@ -150,7 +150,7 @@ kernel as the time to spread one pitch. X has no resistive spreading, so its end
 resistance, and RESPONSE_SIM_PLAN section 3 already says that these times are not comparable to the kernels.
 `strip_geom_spread.py` stays valid for the kernel side (the strip geometry moves the spreading by 1 %).
 
-**Board to chamber.** *(2026-12-17: the resistances and dates give a proposed match, `../board_matching_2026-12-17/README.md`.)* Dylan (2026-12-16): there is no way of knowing which PCB number became which chamber, so we
+**Board to chamber.** *(2026-12-17: the resistances and dates give a match, `../board_matching_2026-12-17/README.md`. Adopted by Dylan on 2026-12-18: A = PCB 2, B = PCB 4, C = PCB 3, D = PCB 6, E = PCB 1. The paragraph below is the state of 12-16.)* Dylan (2026-12-16): there is no way of knowing which PCB number became which chamber, so we
 drop this. What the pages do say: D2 (bulked Friday 12 June, larger pillars) is chamber B (det2), and D3 (16 June) is chamber A
 (det3), as in the dossier. Bulk D on PCB 3 (24 June) is chamber C (det6). The batch of 19 June (A, B, C) holds chambers
 D and E; the dossier has board "B" → D (det7) and board "C" → E (det4). Which PCB number (1, 2, 4, 6) went into which

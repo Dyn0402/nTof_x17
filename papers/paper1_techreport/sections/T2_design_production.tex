@@ -250,8 +250,8 @@ proportional to the resistance that is measured, the sanded boards would have 1.
 \Cref{tab:rhos} lists the readings of June 2026 and the sheet resistance of the paste. Two boards were measured before the
 sanding (\cref{app:process}), and three after it. One of the three is a board that was also measured before. Sanding raises the resistance. On PCB~4 the
 mean reading was 2.5\,M$\Omega$ before and 3.1\,M$\Omega$ after the sanding. The chambers were built from sanded boards, so the values after
-the sanding are the ones to compare with the data. Their mean is $4.0\pm0.7$\,M$\Omega/\square$. We do not know which
-of these boards became which chamber.
+the sanding are the ones to compare with the data. Their mean is $4.0\pm0.7$\,M$\Omega/\square$. Which
+board became which chamber is discussed after the comparison below.
 
 \begin{table}[tbp]
   \centering\small
@@ -317,10 +317,68 @@ The conversion constant was recomputed on 2026-12-17 with the resistive strips a
 $1.42\times10^{-3}$ with 550 on 800\,\textmu m), which lowers every value of \cref{tab:rhosfit} by 2\,\%
 (\texttt{sheet\_resistance\_2026-12-16/k\_486.py}).
 Which value and uncertainty should Paper~I and this report quote? You also asked on 12-16 whether the reading
-uncertainties of \cref{tab:rhos} (about 10 to 20\,\%) are too small; they are still the notebook spreads.}
+uncertainties of \cref{tab:rhos} (about 10 to 20\,\%) are too small; they are still the notebook spreads. 2026-12-18: Paper~I now quotes chamber~A ($3.7\pm0.8$ from the charge spread, $4.7\pm0.9$ from its board) and the
+agreement of the other chambers with their boards (\cref{tab:boardmatch}); the range ``3 to 4'' stays in this report.}
 \askDylan{The band of 1.1 to 2.0\,M$\Omega/\square$ that stood here is withdrawn. It used two time constants (230\,ns in X, 410\,ns in Y)
 of an older model of the neighbor signals, and X has no spreading along the strips. The contact-resistance range (0.1 to 100 times
 the reference value) is our assumption.}
+
+\emph{Which board became which chamber.} The chambers were produced quickly, and the notebook of the bulk laboratory
+does not write the number of the board next to each chamber. Only chamber~C is named. Chamber~C is PCB~3, which was
+never read with the probe. We therefore matched the four boards that were read (PCB~1, 2, 4 and 6) to chambers A, B, D
+and E, with two kinds of information. The first is the resistance. We assume that the sheet resistance from the charge
+spread is the reading of the board times one factor, and that this factor is the same for all the boards. We then score
+each of the 24 possible assignments with a $\chi^2$. The second is the dates in the notebook. Chamber~B was bulked on
+12~June, and PCB~2 and PCB~6 were only measured and sanded on 15~June. Chamber~B can therefore carry neither of them.
+
+The best assignment is A = PCB~2, B = PCB~4, D = PCB~6 and E = PCB~1, with $\chi^2=1.4$ for 3 degrees of freedom. The
+second best has $\chi^2=1.7$. It swaps PCB~4 and PCB~6, and the dates exclude it. The next assignment that the dates
+allow has $\chi^2=6.6$. Each of the three readings of the charge spread gives the same best assignment on its own. The
+resistances and the dates therefore point to the same match. \Cref{tab:boardmatch} lists it, with the board and the
+chamber values side by side.
+
+\begin{table}[tbp]
+  \centering\small
+  \caption{Readout board of each chamber, as inferred from the resistances and the dates of the bulk-laboratory notebook
+  (the notebook names only the board of chamber~C). The board value is the probe reading converted to a sheet resistance
+  (\cref{tab:rhos}), and the chamber value is the charge spread (\cref{tab:rhosfit}, chamber~E from the beam). PCB~1 was
+  only read before the sanding (4.5\,M$\Omega$). Its value is scaled by the rise of PCB~4 with the sanding (2.5 to 3.1\,M$\Omega$), with
+  15\,\% added to its uncertainty.}
+  \label{tab:boardmatch}
+  \begin{tabular}{lllllll}
+    \hline
+    chamber & board & dates (June 2026) & reading & \multicolumn{2}{l}{sheet resistance (M$\Omega/\square$)} & ratio \\
+     & & & (M$\Omega$) & board & chamber & chamber/board \\
+    \hline
+    A & PCB 2 & sanded 15, HV test 16 & $4.0$ & $4.7\pm0.9$ & $3.7\pm0.8$ & $0.77\pm0.22$ \\
+    B & PCB 4 & sanded 10, bulked 12 & $3.1$ & $3.6\pm1.0$ & $2.7\pm0.6$ & $0.76\pm0.27$ \\
+    C & PCB 3 & bulked 24 & not read & & $3.0\pm0.9$ & \\
+    D & PCB 6 & sanded 15, batch of 19 & $3.0$ & $3.5\pm0.8$ & $2.0\pm0.4$ & $0.58\pm0.18$ \\
+    E & PCB 1 & read 10, batch of 19 & $4.5$ & $6.6\pm1.5$ & $6.3\pm0.7$ & $0.96\pm0.24$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\Cref{tab:boardmatch} shows that the charge spread is lower than the probe value on all four chambers. The ratio of the
+two is 0.77 on average. Around this common ratio the four chambers agree with their boards within 25\,\%, and the rms
+deviation is 17\,\%. A common ratio below one is what we expect if the conversion of the probe is too high for every
+board, for example if some of the 51 strips under the bars did not touch them. On chamber~A the board gives
+$4.7\pm0.9$\,M$\Omega/\square$ and the charge spread gives $3.7\pm0.8$\,M$\Omega/\square$. These two values agree within
+their uncertainties.
+
+This match is an inference and not a record, and it has three weaknesses. First, the agreement could be chance. Four
+boards unrelated to the chambers, with the same spread of resistances, reach an equally good best match in 17\,\% of
+random trials once the dates are applied. Second, a board that was never read could have gone into a chamber. PCB~5,
+for example, is never mentioned in the notebook. Third, the match requires PCB~1, which was ready on 10~June, to wait
+until the batch of 19~June. We consider the match likely, since the resistances and the dates agree, but it is not
+certain. The analysis is in \texttt{docs/detector\_spec/board\_matching\_2026-12-17/}.
+\askStephan{Do your records say which PCB numbers went into the bulk of 12~June (D2, chamber~B) and into the batch of
+19~June (boards A, B and C)? Our inference is B = PCB~4, D = PCB~6 and E = PCB~1, with A = PCB~2. A number on the
+underside of a chamber would also settle it.}
+\askDylan{2026-12-18: the board-to-chamber match was adopted (``works in both resistivity and timing''). The $\chi^2$
+values and the chance probability use the mean of the three readings of the charge spread (\texttt{match.py}); the table and
+the ratios use the pass-1 reading of \cref{tab:rhosfit} (\texttt{paper\_numbers.py}). With the mean of the three readings
+the chambers agree with the common ratio within 16\,\% (rms 10\,\%).}
 
 \subsection{Production and quality control: summary}\label{app:prodsummary}
 \sectionstate{partial}{TR 2026-11-30: Section 2.4 of Paper~I in its full v2 wording; Paper~I keeps two paragraphs.}
@@ -395,8 +453,11 @@ photoresist. The chambers were then assembled in the clean room and tested on th
 The bulk-laboratory notebook of June 2026 records these tests. A typical sequence is the following. A freshly
 developed board draws a current that grows with the voltage, from about 0.1\,\textmu A at 100\,V to several
 \textmu A at 800\,V, and it draws tens of \textmu A at 1000\,V. The board is washed in water and de-ionized water and
-dried at 50\,\textdegree C, and the current falls. On one board (D2, 15 June) it fell from 1.65\,\textmu A to 3.1\,nA at
-1000\,V. The current also depends on the humidity of the room. One test was made at 98\,\% relative humidity, and the
+dried at 50\,\textdegree C, and the current is measured again. A wash does not always lower the current. On one board
+(D2, which became chamber~B, tested on 15 June) the current at 1000\,V was 1.65\,\textmu A before the wash and
+3.1\,\textmu A after it, and the board was integrated into a chamber.
+\askDylan{2026-12-17: the notebook was first read as ``3.1\,nA'' after the wash, and the text said the current fell. The unit
+is \textmu A (the same \textmu{} as ``21\,\textmu A'' on the next page), so the current at 1000\,V rose.} The current also depends on the humidity of the room. One test was made at 98\,\% relative humidity, and the
 others at 82 to 83\,\%. Boards with missing pillars over a few square centimeters still passed the test at 800\,V.
 
 \subsection{The five chambers}\label{app:chambers}

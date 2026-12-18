@@ -262,7 +262,8 @@ with only a contrast stretch and a scale bar from the microscope's pixel size.
   objective. We have no measurement of the strip thickness. Stephan states about 10 µm (relayed by Dylan, 2026-12-16).
 - The sheet resistance of the strips. Stephan's production readings are in `../stephan_bulklab_notes_2026-12-08/`.
 - Which board became which chamber. The photos show the June print on two boards only. Dylan dropped this question on
-  2026-12-16, since there is no way of knowing it.
+  2026-12-16, since there is no way of knowing it. On 2026-12-18 he adopted a map from the resistances and the dates
+  (`../board_matching_2026-12-17/`); the photos still do not test it.
 - The pillar spacing, and the wire diameter and opening of the mesh.
 
 ## 9. Questions for Stephan that these results raise

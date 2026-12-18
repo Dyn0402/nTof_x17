@@ -33,7 +33,7 @@ By chamber (mean and spread of three readings of the same charge spread): A 4.0 
 - **Conversion** (`strip_capacitance.py`). Real strips over real pads have 6 % more capacitance than the sheet formula. This would lower ρ by 6 %. It is not applied.
 
 ## What stays open
-- **The chambers differ by a factor 2.5** (D to E). The probe found 2.8 to 5.2 between boards, and a factor 2.2 between single points of PCB 4. Inside one chamber D varies by about 10 to 13 % rms (`d_map.py`, chamber A). We do not know which board became which chamber.
+- **The chambers differ by a factor 2.5** (D to E). The probe found 2.8 to 5.2 between boards, and a factor 2.2 between single points of PCB 4. Inside one chamber D varies by about 10 to 13 % rms (`d_map.py`, chamber A). Board to chamber: adopted 2026-12-18 from the resistances and the dates (A = PCB 2, B = PCB 4, C = PCB 3, D = PCB 6, E = PCB 1; `../board_matching_2026-12-17/`). With it each chamber is 0.77 times its board, within 25 %.
 - **The three readings of the charge spread are not independent.** They share the conversion and most of the data. On C they differ by a factor 2.
 - **The probe's conversion assumes that all 51 strips under the bars are in contact.** If some are not, the probe value is too high. With 46 in contact the two means are equal.
   Point-like contacts would also add a resistance proportional to ρ, which would lower the result to 1.4 to 1.9. The charge spread disfavors this.
