@@ -91,7 +91,7 @@ chambers at n\_TOF. In $x$ the first and last resistive strips carry no HV, so t
 the chamber is active up to its $x$ sides. The price is a fringe of the drift field at these two sides (\cref{sec:edge}). 
 
 \askDylan{Passivation: ``of the order of 100\,M$\Omega$'' uses 20\,mm / 0.486\,mm = 41 squares and a sheet
-resistance of 3.7\,M$\Omega$/$\square$ (chamber~A), which gives 150\,M$\Omega$, or 80 to 260\,M$\Omega$ over the five chambers. Keep the number, or say only ``a large resistance''?}
+resistance of 4.0\,M$\Omega$/$\square$ (chamber~A), which gives 160\,M$\Omega$, or 90 to 230\,M$\Omega$ over the five chambers. Keep the number, or say only ``a large resistance''?}
 \askDylan{Check: M1 (no multiplexing) cards on all five chambers on the bench and on chamber E at the SPS?}
 \subsection{Chamber layout}\label{sec:layout}
 \Cref{fig:cad} shows a complete chamber, from outside and cut open. \Cref{fig:chamber} shows a chamber in section, the readout board from above and the pads and strips of the board in
@@ -151,7 +151,7 @@ the efficiency; tone it down if you prefer.}
     field cage & three 5\,mm copper rings on a 10\,mm pitch, joined by resistors of about 1\,G$\Omega$ (three on A, C and D, two on E, none on B) \\
     mesh & woven stainless steel (Asada MS-400/19), 19\,\textmu m wires, 45\,\textmu m openings, calendered to 23\,\textmu m \\
     amplification gap & 150\,\textmu m, bulk process with photoresist pillars \\
-    resistive strips & along $y$, ESL paste, 486\,\textmu m wide on a 780\,\textmu m pitch, about 10\,\textmu m thick, $3.7\pm0.8$\,M$\Omega/\square$ on chamber~A (see text) \\
+    resistive strips & along $y$, ESL paste, 486\,\textmu m wide on a 780\,\textmu m pitch, about 10\,\textmu m thick, $4.0\pm1.0$\,M$\Omega/\square$ on chamber~A (see text) \\
     insulator between resistive strips and pads & 53\,\textmu m, polyimide and prepreg \\
     pads & $512\times512$, 0.68\,mm squares on a 0.78\,mm pitch \\
     readout strips & 512 X and 512 Y, 0.78\,mm pitch, one via per pad \\
@@ -164,20 +164,21 @@ the efficiency; tone it down if you prefer.}
 We measured the sheet resistance of the resistive strips of chamber~A in two ways. Before the bulk, the bulk
 laboratory read the resistance of the board of chamber~A with a probe of two parallel bars. Converted with the geometry
 of the probe, this reading gives $4.7\pm0.9$\,M$\Omega/\square$. In the data, the charge of an avalanche spreads along
-the resistive strips at a speed that is set by the sheet resistance, and the forward model of the reconstruction fits
-this speed (\cref{sec:reco}). The fit gives $3.7\pm0.8$\,M$\Omega/\square$. The two values agree within their
-uncertainties. On chambers B, D and E the charge spread is also lower than the probe reading of the board. The ratio of
-the two is 0.77 on average, and each of the four chambers agrees with this common ratio within 25\,\%. The notebook of
+the resistive strips at a speed that is set by the sheet resistance. We have three readings of this speed from the
+data, which differ in how they separate it from the diffusion of the drifting electrons (\cref*{T-app:rhos}\ofTR{}).
+Their mean gives $4.0\pm1.0$\,M$\Omega/\square$, where the uncertainty is mostly the spread between the three readings.
+The two values agree within their uncertainties. On chambers B, D and E the charge spread is also lower than the probe reading of the board. The ratio of
+the two is 0.77 on average, and each of the four chambers agrees with this common ratio within 16\,\%. The notebook of
 the production does not record which board went into which chamber. This comparison therefore rests on a match of boards
 to chambers that we infer from the resistances and the dates of the production (\cref*{T-app:rhos}\ofTR{}). The sheet
-resistance also differs between the chambers. From the charge spread it ranges from 2.0\,M$\Omega/\square$ on chamber~D
-to 6.3\,M$\Omega/\square$ on chamber~E.
-\askDylan{2026-12-18, from your request to focus on chamber~A: the table now gives chamber~A's charge spread,
-$3.7\pm0.8$\,M$\Omega/\square$, in place of ``3 to 4''. The ``25\,\%'' is the largest deviation from the common ratio with the
-pass-1 charge spread (rms 17\,\%); with the mean of the three readings of the charge spread it is 16\,\% (rms 10\,\%).
-The board-to-chamber match (A = PCB~2, B = PCB~4, C = PCB~3, D = PCB~6, E = PCB~1) and its caveats are in the technical
-report. Numbers: \texttt{docs/detector\_spec/board\_matching\_2026-12-17/paper\_numbers.txt}. Stephan's own estimate,
-about 3\,M$\Omega/\square$ within 40 to 50\,\%, is no longer quoted here.}
+resistance also differs between the chambers. From the charge spread it ranges from 2.3\,M$\Omega/\square$ on chamber~D
+to 5.6\,M$\Omega/\square$ on chamber~E.
+\askDylan{2026-12-18: the table and this paragraph give chamber~A's sheet resistance as the mean of the three readings
+of the charge spread ($4.0\pm1.0$; pass~1 alone is 3.7), as you chose. The ``16\,\%'' is the largest deviation of the four
+matched chambers from the common ratio (rms 10\,\%). The three readings, the board-to-chamber match (A = PCB~2, B = PCB~4,
+C = PCB~3, D = PCB~6, E = PCB~1) and its caveats are in the technical report. Numbers:
+\texttt{docs/detector\_spec/board\_matching\_2026-12-17/paper\_numbers.txt}. Stephan's own estimate, about
+3\,M$\Omega/\square$ within 40 to 50\,\%, is no longer quoted here.}
 
 The active area in $x$ is the full 399.4\,mm. In $y$ the passivated bands leave an efficient length of
 $359.9\pm1.8$\,mm.
