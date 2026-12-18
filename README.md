@@ -42,7 +42,8 @@ Result: the body ends on page 35 of the clean build (37 before); the total stays
   not built for a TPC; window and back foil 60 µm Mylar + 0.2 µm Al facing away; strips 486 on 780 µm, 10 µm, ~3–4 MΩ/□.
 - Material: new Section 2.3 with three panels (`material_pies`, from `paper1_v2/figs/make_material_pies.py`): x/X0 in front
   of the drift gas (0.11 %, 59 % cathode copper), x/X0 of the whole chamber (0.91 %), and the scattering angle against
-  energy. The old Appendix A (stack figure, table, discussion) is Section 4 of the report. `sections/A0_material.tex` and
+  energy. On 2026-12-18 the third panel (it repeated Figure 2(b)) moved to the report as its own figure
+  (`material_scatter`, `make_material_scatter.py`: linear axis, the cathode copper alone dashed). The old Appendix A (stack figure, table, discussion) is Section 4 of the report. `sections/A0_material.tex` and
   `sections/material_table.tex` here are no longer input.
 
 The chain of versions, each a copy of the one before:
