@@ -113,8 +113,8 @@ TAG = {'data': dict(fc='#dce9f7', ec='#7a9cc6'), 'model': dict(fc='#fbe3cf', ec=
 def muon_data_model_cols(D=None):
     """muon_data_model rearranged for Paper I v5 (Dylan, 2026-12-18): X view left, Y view right, data top, model
     bottom; no gap between the views, a small one between the rows; x shared per column; one "data" and one "model"
-    tag (pastel boxes) centred on the X|Y border; the legend inside the X data panel, as large as fits clear of the
-    cells and lines (8 pt; 8.5 just fits); 3.3 in tall (was 5.3). The v2-v4 papers keep muon_data_model."""
+    tag (pastel boxes) centred on the X|Y border at mid-height of each row; the legend inside the X data panel at
+    7.2 pt (Dylan: 90 % of 8; clear of the cells and lines); 3.3 in tall (was 5.3). The v2-v4 papers keep muon_data_model."""
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MultipleLocator
     ev = 7884
@@ -127,7 +127,7 @@ def muon_data_model_cols(D=None):
     allW = np.concatenate([np.asarray(r['views'][v]['W'], float).ravel() for v in 'xy'])
     vmax = max(float(np.percentile(allW, 99.5)), 60.0)
     fig, axs = plt.subplots(2, 2, figsize=(ps.FULL[0], 3.3), sharex='col', sharey=True)
-    fig.subplots_adjust(left=0.095, right=0.80, bottom=0.135, top=0.915, wspace=0.0, hspace=0.05)
+    fig.subplots_adjust(left=0.095, right=0.83, bottom=0.135, top=0.915, wspace=0.0, hspace=0.05)
     pc = None
     for j, v in enumerate('xy'):
         d = r['views'][v]
@@ -163,10 +163,11 @@ def muon_data_model_cols(D=None):
     xm = (top.x1 + rt.x0) / 2
     for i, lab in enumerate(('data', 'model')):
         st = TAG[lab]
-        fig.text(xm, axs[i, 0].get_position().y1 - 0.012, lab, ha='center', va='top', fontsize=8.5, zorder=20,
+        pp = axs[i, 0].get_position()
+        fig.text(xm, (pp.y0 + pp.y1) / 2, lab, ha='center', va='center', fontsize=8.5, zorder=20,
                  bbox=dict(boxstyle='round,pad=0.25', fc=st['fc'], ec=st['ec'], lw=0.7))
     q = axs[1, 1].get_position()
-    cax = fig.add_axes([0.885, q.y0, 0.016, rt.y1 - q.y0])
+    cax = fig.add_axes([0.895, q.y0, 0.016, rt.y1 - q.y0])
     cb = fig.colorbar(pc, cax=cax)
     cb.set_label('amplitude [ADC]', fontsize=7.5)
     cb.ax.tick_params(labelsize=7)
@@ -174,7 +175,7 @@ def muon_data_model_cols(D=None):
     for ax in axs.ravel():
         for hh, ll in zip(*ax.get_legend_handles_labels()):
             h.setdefault(ll, hh)
-    axs[0, 0].legend([h['reference track'], h['fit']], ['reference track', 'fit'], loc='lower right', fontsize=8.0,
+    axs[0, 0].legend([h['reference track'], h['fit']], ['reference track', 'fit'], loc='lower right', fontsize=7.2,
                      frameon=True, framealpha=0.9, edgecolor='none', handlelength=1.2, borderpad=0.2,
                      labelspacing=0.15, borderaxespad=0.55, handletextpad=0.4)
     ps.save(fig, os.path.join(OUT, 'muon_data_model_cols'))
