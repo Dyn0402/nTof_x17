@@ -8,8 +8,10 @@ caveats below still hold. Quote it with them. Dylan had dropped the map on 2026-
 2026-12-17 whether the resistances give one that works. One does.
 
 The numbers the papers quote (board and chamber in MΩ/□, their ratio, the common factor) come from `paper_numbers.py`
-(`paper_numbers.txt`): with the pass-1 charge spread the chamber is 0.77 times its board, the same for all four read boards
-within 25 % (rms 17 %; 10 % with the mean of the three readings). Chamber A: board 4.7 ± 0.9, charge spread 3.7 ± 0.8.
+(`paper_numbers.txt`). The chamber value is the mean of the three readings of the charge spread (Dylan, 2026-12-18), with the
+spread of the readings (at least 12 %) and 5 % on the conversion as its uncertainty. Each chamber is 0.77 times its board, the
+same for all four read boards within 16 % (rms 10 %; 25 % with the pass-1 reading alone). Chamber A: board 4.7 ± 0.9, charge
+spread 4.0 ± 1.0 MΩ/□.
 
 | chamber | board | multimeter, MΩ | chamber ρ, MΩ/□ | ρ / reading | dates |
 |---|---|---|---|---|---|

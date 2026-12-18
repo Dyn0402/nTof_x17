@@ -2,8 +2,10 @@
 
 Board side: the probe conversion of each notebook reading (../stephan_bulklab_notes_2026-12-08/rhos_compare.json), in MOhm/sq.
 PCB 1 was only read before sanding; it is scaled by the rise of PCB 4 with the sanding (2.5 -> 3.07 MOhm), with 15 % added.
-Chamber side: the sheet resistance from the charge spread, pass-1 reading (the one the technical report tabulates, tab:rhosfit),
-with the uncertainties of that table, and the mean of the three readings (synthesis.json) as a check.
+Chamber side (adopted 2026-12-18, Dylan): the sheet resistance from the charge spread, the mean of the three readings of
+synthesis.json (pass 1, joint X+Y fit, third-neighbour shape). Uncertainty: the standard deviation of the three readings, at
+least 12 % of the value since three values estimate a spread poorly, combined with 5 % on the conversion K. The pass-1
+reading alone, with the uncertainties of the earlier report table, is printed as a check.
 Prints, per matched chamber, board and chamber values, their ratio, and the common factor and the scatter around it.
 Writes paper_numbers.json.
 """
@@ -19,11 +21,13 @@ SAND = 3.07 / 2.5
 board = {k: (v['mean'], v['sd']) for k, v in probe.items() if 'before' not in k}
 m, s = probe['PCB 1 (before sanding)']['mean'], probe['PCB 1 (before sanding)']['sd']
 board['PCB 1'] = (m * SAND, m * SAND * np.hypot(s / m, .15))
-TAB_ERR = {'A': .8, 'B': .6, 'C': .9, 'D': .4, 'E': .7}                               # tab:rhosfit (E from the SPS beam)
+TAB_ERR = {'A': .8, 'B': .6, 'C': .9, 'D': .4, 'E': .7}                               # report table before 12-18 (E from the SPS beam)
 
 out = {}
-for lab, cham in (('pass 1', {k: (syn[k]['rho'][0], TAB_ERR[k]) for k in 'ABCDE'}),
-                  ('mean of three readings', {k: (syn[k]['mean'], max(syn[k]['sd'], .12 * syn[k]['mean'])) for k in 'ABCDE'})):
+KERR = .05
+adopted = {k: (syn[k]['mean'], float(np.hypot(max(syn[k]['sd'], .12 * syn[k]['mean']), KERR * syn[k]['mean']))) for k in 'ABCDE'}
+for lab, cham in (('mean of three readings (adopted)', adopted),
+                  ('pass 1 alone (check)', {k: (syn[k]['rho'][0], TAB_ERR[k]) for k in 'ABCDE'})):
     print(f'\n== chamber values: {lab}\n chamber board    board rho_s    chamber rho_s   chamber/board')
     rows = {}
     for k in 'ABCDE':
@@ -42,4 +46,7 @@ for lab, cham in (('pass 1', {k: (syn[k]['rho'][0], TAB_ERR[k]) for k in 'ABCDE'
           + f'; rms {100 * np.sqrt((dev ** 2).mean()):.0f} %, largest {100 * abs(dev).max():.0f} %; chi2 {chi2:.1f} for 3 dof')
     out[lab] = dict(rows=rows, common_factor=f, deviation={k: d for k, d in zip('ABDE', dev)},
                     rms=float(np.sqrt((dev ** 2).mean())), chi2=chi2)
+print('\nadopted chamber values: ' + ', '.join(f"{k} {adopted[k][0]:.1f} +- {adopted[k][1]:.1f}" for k in 'ABCDE'))
+print('per reading: ' + '; '.join(f"{k} " + ' / '.join(f'{r:.1f}' for r in syn[k]['rho']) for k in 'ABCDE'))
+print('D per reading (1e-4 mm2/ns): ' + '; '.join(f"{k} " + ' / '.join(f'{r:.1f}' for r in syn[k]['D']) for k in 'ABCDE'))
 json.dump(out, open(H / 'paper_numbers.json', 'w'), indent=1, default=float)

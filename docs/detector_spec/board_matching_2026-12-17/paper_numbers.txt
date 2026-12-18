@@ -1,5 +1,14 @@
 
-== chamber values: pass 1
+== chamber values: mean of three readings (adopted)
+ chamber board    board rho_s    chamber rho_s   chamber/board
+ A       PCB 2     4.7 +- 0.9      4.0 +- 1.0      0.83 +- 0.26
+ B       PCB 4     3.6 +- 1.0      2.9 +- 0.4      0.79 +- 0.25
+ C       PCB 3    not read        2.8 +- 1.0
+ D       PCB 6     3.5 +- 0.8      2.3 +- 0.3      0.65 +- 0.18
+ E       PCB 1     6.6 +- 1.5      5.6 +- 0.7      0.85 +- 0.22
+ common factor chamber/board 0.77 (weighted, 4 chambers); deviations from it A +8 %, B +3 %, D -16 %, E +10 %; rms 10 %, largest 16 %; chi2 0.6 for 3 dof
+
+== chamber values: pass 1 alone (check)
  chamber board    board rho_s    chamber rho_s   chamber/board
  A       PCB 2     4.7 +- 0.9      3.7 +- 0.8      0.77 +- 0.22
  B       PCB 4     3.6 +- 1.0      2.7 +- 0.6      0.76 +- 0.27
@@ -8,11 +17,6 @@
  E       PCB 1     6.6 +- 1.5      6.3 +- 0.7      0.96 +- 0.24
  common factor chamber/board 0.77 (weighted, 4 chambers); deviations from it A -1 %, B -2 %, D -25 %, E +24 %; rms 17 %, largest 25 %; chi2 1.6 for 3 dof
 
-== chamber values: mean of three readings
- chamber board    board rho_s    chamber rho_s   chamber/board
- A       PCB 2     4.7 +- 0.9      4.0 +- 0.9      0.83 +- 0.25
- B       PCB 4     3.6 +- 1.0      2.9 +- 0.4      0.79 +- 0.24
- C       PCB 3    not read        2.8 +- 1.0
- D       PCB 6     3.5 +- 0.8      2.3 +- 0.3      0.65 +- 0.17
- E       PCB 1     6.6 +- 1.5      5.6 +- 0.7      0.85 +- 0.22
- common factor chamber/board 0.77 (weighted, 4 chambers); deviations from it A +8 %, B +3 %, D -16 %, E +10 %; rms 10 %, largest 16 %; chi2 0.6 for 3 dof
+adopted chamber values: A 4.0 +- 1.0, B 2.9 +- 0.4, C 2.8 +- 1.0, D 2.3 +- 0.3, E 5.6 +- 0.7
+per reading: A 3.7 / 5.0 / 3.2; B 2.7 / 3.3 / 2.5; C 3.0 / 1.8 / 3.7; D 2.0 / 2.4 / 2.4; E 6.3 / 5.4 / 5.0
+D per reading (1e-4 mm2/ns): A 3.8 / 2.8 / 4.3; B 5.1 / 4.2 / 5.5; C 4.6 / 7.9 / 3.7; D 6.8 / 5.7 / 5.9; E 2.2 / 2.6 / 2.8

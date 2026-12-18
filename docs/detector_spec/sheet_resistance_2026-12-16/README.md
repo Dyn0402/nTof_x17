@@ -1,6 +1,11 @@
 # Sheet resistance of the resistive strips: one proposed value (2026-12-16)
 
-**Status (2026-12-17, against `../DECISIONS_LEDGER_2026-12-17.md`): no value is decided.** This analysis proposes
+**2026-12-18 (Dylan):** the papers quote, per chamber, the mean of the three readings below (pass 1, joint, shape), with
+their spread (at least 12 %) and 5 % on K as the uncertainty: A 4.0 ± 1.0, B 2.9 ± 0.4, C 2.8 ± 1.0, D 2.3 ± 0.3, E 5.6 ± 0.7
+(`../board_matching_2026-12-17/paper_numbers.py`). Paper I quotes chamber A; the technical report gives all three readings
+and how each one handles the drift diffusion.
+
+**Status (2026-12-17, against `../DECISIONS_LEDGER_2026-12-17.md`): no single paste value is decided.** This analysis proposes
 3.7 ± 0.5 MΩ/□ for the paste (3.8 ± 0.5 before the K update of 12-17 below), and the chamber's own value where a chamber is named. That is
 a proposal from an analysis session. Dylan has not chosen the value the papers quote. Stephan's own statement,
 relayed by Dylan on 2026-12-16, is about 3 MΩ/□, ± 40–50 %. The three numbers below (4.0 ± 0.7 from the probe,
@@ -33,7 +38,7 @@ By chamber (mean and spread of three readings of the same charge spread): A 4.0 
 - **Conversion** (`strip_capacitance.py`). Real strips over real pads have 6 % more capacitance than the sheet formula. This would lower ρ by 6 %. It is not applied.
 
 ## What stays open
-- **The chambers differ by a factor 2.5** (D to E). The probe found 2.8 to 5.2 between boards, and a factor 2.2 between single points of PCB 4. Inside one chamber D varies by about 10 to 13 % rms (`d_map.py`, chamber A). Board to chamber: adopted 2026-12-18 from the resistances and the dates (A = PCB 2, B = PCB 4, C = PCB 3, D = PCB 6, E = PCB 1; `../board_matching_2026-12-17/`). With it each chamber is 0.77 times its board, within 25 %.
+- **The chambers differ by a factor 2.5** (D to E). The probe found 2.8 to 5.2 between boards, and a factor 2.2 between single points of PCB 4. Inside one chamber D varies by about 10 to 13 % rms (`d_map.py`, chamber A). Board to chamber: adopted 2026-12-18 from the resistances and the dates (A = PCB 2, B = PCB 4, C = PCB 3, D = PCB 6, E = PCB 1; `../board_matching_2026-12-17/`). With it each chamber is 0.77 times its board, within 16 %.
 - **The three readings of the charge spread are not independent.** They share the conversion and most of the data. On C they differ by a factor 2.
 - **The probe's conversion assumes that all 51 strips under the bars are in contact.** If some are not, the probe value is too high. With 46 in contact the two means are equal.
   Point-like contacts would also add a resistance proportional to ρ, which would lower the result to 1.4 to 1.9. The charge spread disfavors this.
