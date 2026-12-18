@@ -9,6 +9,11 @@ Each suggestion gives the proposed wording as LaTeX, ready to paste, and then wh
 
 All the figures and Table 1 stay.
 
+**To see the changes word by word, open `papers/paper1_trim/S02_chambers_diff.html`.** It shows the current text with
+the removed words in red and the new words in green, with a note above each changed paragraph. The proposed section as
+one file is `papers/paper1_trim/02_chambers_proposed.tex`. It compiles in place of `sections/02_chambers.tex`.
+The page is made by `papers/paper1_trim/make_diff.py`.
+
 ---
 
 ## 1. Opening paragraph (159 → 97 words)
@@ -185,10 +190,9 @@ Removed:
 The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
 strips were screen printed, cured and lightly sanded, the bulk process laminated the mesh and made the pillars, the
 board was tested with HV in a clean room, and the chamber was assembled. The five chambers of this paper were bulked
-between 12 and 24 June 2026, and were tested on the cosmic bench in the days that followed (\cref{sec:datasets}).
-Several of these steps could fail, and with little time to repeat them the five chambers came out with different
-defects, which \cref{sec:datasets} describes. The production steps and the failure modes are described in
-\TR{T-app:construction}.
+between 12 and 24 June 2026, and were tested on the cosmic bench in the days that followed. Several of these steps could fail, and with little time to
+repeat them the five chambers came out with different defects (\cref{sec:datasets}). The production steps and the
+failure modes are described in \TR{T-app:construction}.
 ```
 
 Removed: "The process works, as chamber A shows", and the list of which chamber has which defect. Section 3.4 gives

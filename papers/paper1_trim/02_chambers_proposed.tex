@@ -1,0 +1,193 @@
+\section{The chambers: design and production}\label{sec:design}
+\sectionstate{partial}{v5 2026-12-01: shorter opening (the \textmu RWELL history is cut); design choice (1) shortened; the expected better resolution across the strips cut from (4); design choice (5), readout channels, cut (the parameter table has the channels); the routing of the strips and the aluminum plate cut from the layout. The full v4 text of the design choices is in the technical report.}
+\sectionstate{partial}{v3 2026-11-30: the layer-by-layer text of ``Chamber layout and the old Appendix A (pad pattern, board stack-up, production at Saclay) moved to the technical report. Here: the design choices (unchanged, each now names the section that tests it), a short layout with \cref{tab:parameters}, and a short production summary. Cuts of 2026-11-30 (Dylan agreed): design choice (3) shortened and the production subsection reduced to two paragraphs; the full v2 text of both and the production table are in the technical report.}
+\sectionstate{partial}{v3 second pass 2026-11-30 (Dylan): the material subsection and its figure moved to an appendix (now in the technical report, 2026-12-16), with three sentences left in the layout; the views and the voltages are defined here, at first use.}
+\askStephan{The long account of the design and the production, with photographs, has its place in the technical report (its Section 2, \texttt{papers/paper1\_techreport/sections/T2\_design\_production.tex}). There is no length constraint there. This section should stay at about three pages: what a reader needs in order to understand the results.}
+\sectionstate{partial}{\texttt{docs/detector\_spec/CONSTRUCTION\_DOSSIER.md} (every fact below with its source and the
+open conflicts); Stephan's notes of 2026-11-24; the 3498-A offer and stack-up; production Gerbers; bench run
+configurations (who bulked each board and when). v2 2026-11-25: rewritten from the dossier; Tables 1 and 2 replaced by
+the stack figure; the production details moved to \TR{T-app:construction}.}
+
+%%S 1. Opening: The sentences that say the schedule chose the resistive strips and DREAM are removed. Both statements stay where the choice is described (choice 3 and the DREAM sentence).
+Five chambers were built to the same design. We call them A--E. Chambers A--D were installed at n\_TOF, and chamber~E was
+tested in the SPS H4 beam (\cref{sec:setups}). The chambers were designed at CEA Saclay in early 2025. The
+readout boards were designed by Bertrand Mehl at the CERN MPT workshop and produced there. The resistive layer and the
+bulk Micromegas were made in the bulk laboratory at CEA Saclay. The time from the design to the physics run was about
+one year, so every design choice had to use a technique that was already known.
+\sectionstate{partial}{2026-12-16 (Dylan, after the meeting with Stephan on 12-15): say explicitly that the schedule
+made some of the choices (resistive strips, DREAM); passivation explained (choice 4); the modular board and the
+multiplexing cards; window and back foil; strips 486 on 780\,\textmu m; material as pie charts (\cref{sec:material}),
+the full stack to the technical report.}
+
+\subsection{Design choices}\label{sec:design_choices}
+Four choices set these chambers apart from a standard bulk Micromegas~\cite{Giomataris2006bulk}.
+
+%%S 2. Design choice (1): The cost of one via per pad is removed (Table 1 and the caption of Figure 3 say it; TR Sections 2.3 and 9.9). The two cross-references to Sections 7.1 and 7.3 become one.
+\textbf{(1) One readout plane of pads for an equal X/Y charge share.} A chamber has a single readout plane, so this
+plane must give both coordinates from the same avalanche. We call the two strip orientations of a chamber its
+\emph{views}. The X view measures $x$ and $\tan\theta_x$, and the Y view measures $y$ and $\tan\theta_y$. The usual
+way to do this is to read two layers of copper strips, one for each view, and in that layout the two views see the
+charge differently. We chose instead a plane of square copper pads, each joined by its own via to an X strip or a
+Y strip in the layers below, as in the CAST Micromegas~\cite{Abbon2007CAST}. The pads alternate between the two views
+in a checkerboard (\crefp{fig:chamber}{c}). Both views therefore collect the same charge, and we use this equality to
+pair the views (\cref{sec:twoparticle}).
+
+%%S 3. Design choice (2): The dead time is removed (Section 6.2 gives it with its number). The explanation of the hit-time bias is removed (Section 3.3 gives it).
+\textbf{(2) A resistive Micromegas in TPC mode.} The resistive layer protects the chamber against discharges, which a
+pulsed, high-intensity facility makes likely. The resistive layer also spreads the charge of each avalanche along the
+resistive strips, so the reconstruction must include this spreading (\cref{sec:reco}). With the spreading included,
+the view read along the resistive strips is not systematically worse than the other view (\cref{sec:angle}).
+
+%%S 13. Caption of Figure 3: Panel (c) carries its own labels, so the caption no longer repeats them. '33 kV/cm at 490 V' was added to TR Section 2.1 on 12-18.
+\begin{figure}[tbp]
+  \centering
+  \includegraphics{chamber_stack_a}\hfill\includegraphics{readout_layout_b}\\[6pt]
+  \includegraphics[width=\linewidth]{readout_stack_3d}
+  \caption{A chamber. (a) Cross-section through the center of the active area, $z$ to scale and $x$ cut off on the right
+  (the chamber is 440\,mm wide): window, gas gap, drift cathode, the drift gap with an inclined muon whose ionization
+  electrons drift to the mesh, the readout board, Rohacell, back foil and the aluminum plate. (b) The readout board
+  from above, from the production Gerber files: $512\times512$ pads, the Y strips running along $y$ to two connectors on
+  the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge. The resistive strips run along $y$ (faint
+  lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
+  from the mesh down to the lowest copper layer, drawn in 3D from the same Gerber files with $z$ stretched 4 times.
+  Each layer above the pads starts one pad row further back, and the glass-epoxy between the copper layers is not
+  drawn. Every pad has one plated via, which joins a strip only on that strip's own layer. Pads alternate between the
+  two views in a checkerboard. The resistive strips are 486\,\textmu m wide on a 780\,\textmu m pitch, with the gaps
+  over the pad centers.}
+  \label{fig:chamber}
+\end{figure}
+
+%%S 4. Design choice (3): The cause of the hot spots and how strips solve it are removed (TR Section 2.2). Choice (4) still says why the ends are covered.
+\textbf{(3) Resistive strips rather than a uniform resistive layer.} A uniform resistive layer was the first choice,
+since it treats $x$ and $y$ the same. However, the boards with a uniform layer drew current through local ``hot
+spots''. A uniform layer can be made to work, but we did not have the time to develop it before the physics run. We
+therefore used resistive strips, as in the ATLAS NSW and CLAS12 Micromegas~\cite{Alexopoulos2011,Acker2020MVT}. The
+strips are 486\,\textmu m wide on a 780\,\textmu m pitch, which is the pitch of the pads
+\TR{T-app:resistivechoice}.
+
+%%S 5. Design choice (4): Removed: what a small resistance would cause, the 40 squares and 100 MΩ, the 18.0 and 18.7 mm (all in TR Sections 2.2 and 9.9).
+\textbf{(4) Strip direction and passivation.} The resistive strips run along $y$, and the HV reaches each strip
+through a copper contact at each of its two $y$ ends. If the mesh were above the strip right next to this contact,
+the resistance between the HV contact and the mesh would be small. For this reason the photoresist of the bulk covers
+each strip over about 20\,mm next to each contact. We call the covered part of a strip \emph{passivated}. The
+passivated bands remove about 10\,\% of the active area (\crefp{fig:chamber}{b}). The orientation of the strips was
+chosen mainly for where that loss falls. It falls at the top and bottom of the chamber, and not on the sides that
+face the neighboring chambers at n\_TOF. In $x$ the first and last resistive strips carry no HV, so the strips need
+no passivation there and the chamber is active up to its $x$ sides. The price is a fringe of the drift field at these
+two sides (\cref{sec:edge}).
+
+\askDylan{Check: M1 (no multiplexing) cards on all five chambers on the bench and on chamber E at the SPS?}
+\subsection{Chamber layout}\label{sec:layout}
+%%S 6. Layout: The material of the window is removed (it is a row of Table 1). The gas flow in the 5 mm gap is in TR Section 2.1.
+\Cref{fig:cad} shows a complete chamber, from outside and cut open. \Cref{fig:chamber} shows a chamber in section, the
+readout board from above and the pads and strips of the board in three dimensions. \Cref{tab:parameters} lists the
+main parameters of a chamber. A lepton from the target crosses, in this order, the entrance window, a 5\,mm gas gap,
+the drift cathode, the drift gap, the mesh, the amplification gap and the readout board. The readout board is glued
+onto 5\,mm of Rohacell, and a foil of the same kind as the window closes the back of the chamber.
+
+The drift gap is set by the aluminum frame of the chamber, and it is lined by a field cage of four printed circuit
+boards (\cref{sec:edge}). The mesh is at ground. The resistive strips are at $+HV_\mathrm{resist}$, which sets the amplification gain. The
+cathode is at $HV_\mathrm{drift}$, which sets the drift field $E=HV_\mathrm{drift}/g$, with $g$ the measured gap
+(\cref{sec:gap}). The chamber is described layer by layer in
+\TR{T-app:layout}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{chamber_cad}
+  \caption{A complete chamber, from the mechanical design (CAD). (a) From outside. The entrance window is on top, held
+  by the aluminum frame. The readout board extends beyond the frame on two sides, where the readout cards are pressed
+  onto it. (b) The same chamber cut open. From top to bottom: the entrance window, the 5\,mm gas gap closed by the
+  drift cathode (drawn as one orange layer), the drift gap with a field-cage board on each side, the readout board, the
+  Rohacell (light gray) and the aluminum plate, which is open behind the active area.}
+  \label{fig:cad}
+\end{figure}
+\askStephan{\Cref{fig:cad} uses your CAD pictures of 2026-12-16. Please check the names of the parts.}
+
+%%S 8. Readout cards and DREAM: Two paragraphs become one. Removed: the modular board and the definition of multiplexing (TR Section 3.1), 'serves the TPC mode well' (TR Section 3.2), the cables and the capacitance (TR Section 3.3). The gamma flash stays as the reason.
+The 512 X strips and the 512 Y strips end on contact pads at two edges of the board, and a readout card is pressed
+onto each group of pads. The cards can read every strip, or join two or four strips onto one electronics channel.
+We did not use this option, because the gamma flash at n\_TOF can put many strips above threshold in one event. All
+the data in this paper were taken with every strip read, which is 1024 channels per chamber
+\TR{T-app:readout}. The strips are read by the DREAM front-end electronics~\cite{Flouzat2014DREAM}, which sample the
+signal of each strip every 60\,ns. DREAM was designed for the Micromegas trackers of CLAS12~\cite{Acker2020MVT}, and
+not for a TPC. We used it because it was available at Saclay when the chambers were built.
+
+%%S 10. Table 1: The row of the active area takes the ± 1.8 mm from the two sentences that are removed further down. The readout row no longer uses the word multiplexing.
+\begin{table}[tbp]
+  \centering\small
+  \caption{Main parameters of a chamber. The gap of chamber~A is measured in \cref{sec:gap}.}
+  \label{tab:parameters}
+  \begin{tabular}{p{0.40\linewidth}p{0.52\linewidth}}
+    \hline
+    active area ($x\times y$) & $399.4\times(359.9\pm1.8)$\,mm$^2$ \\
+    drift gap, design (measured, chamber~A) & 30\,mm (28.2\,mm) \\
+    entrance window & 60\,\textmu m Mylar, 0.2\,\textmu m of aluminum on the outer side \\
+    gas between the window and the cathode & 5\,mm \\
+    drift cathode & 50\,\textmu m Kapton, 9\,\textmu m copper on one side \\
+    field cage & three 5\,mm copper rings on a 10\,mm pitch, joined by resistors of about 1\,G$\Omega$ (three on A, C and D, two on E, none on B) \\
+    mesh & woven stainless steel (Asada MS-400/19), 19\,\textmu m wires, 45\,\textmu m openings, calendered to 23\,\textmu m \\
+    amplification gap & 150\,\textmu m, bulk process with photoresist pillars \\
+    pillars & 0.6\,mm in diameter on the bulk mask, on a 4.68\,mm grid; slightly wider as made \\
+    resistive strips & along $y$, ESL paste, 486\,\textmu m wide on a 780\,\textmu m pitch, about 10\,\textmu m thick, $4.0\pm1.0$\,M$\Omega/\square$ on chamber~A (see text) \\
+    insulator between resistive strips and pads & 53\,\textmu m, polyimide and prepreg \\
+    pads & $512\times512$, 0.68\,mm squares on a 0.78\,mm pitch \\
+    readout strips & 512 X and 512 Y, 0.78\,mm pitch, one via per pad \\
+    readout board & five copper layers, 0.53\,mm thick \\
+    behind the board & 5\,mm of Rohacell, 60\,\textmu m Mylar with 0.2\,\textmu m of aluminum on the outer side \\
+    readout & 1024 channels (every strip read), DREAM electronics, 60\,ns samples \\
+    \hline
+  \end{tabular}
+\end{table}
+%%S 9 and 10. Sheet resistance and active area: Removed: the probe, the three readings, the ratio 0.77 and its 16 % (all in TR Section 2.5). One sentence on the inferred board match stays. The two sentences on the active area repeat Table 1.
+We measured the sheet resistance of the resistive strips of chamber~A in two ways. A probe reading of its board
+before the bulk gives $4.7\pm0.9$\,M$\Omega/\square$. The speed at which the charge of an avalanche spreads along
+the resistive strips in the data gives $4.0\pm1.0$\,M$\Omega/\square$. The two values agree within their
+uncertainties. The production records do not say which board went into which chamber, so the board of chamber~A is
+identified by an inference from these records. From the charge spread, the sheet resistance of the five chambers
+ranges from 2.3 to 5.6\,M$\Omega/\square$ \TR{T-app:rhos}.
+\askDylan{Fig.~3(a) draws the board at 0.53\,mm (production stack-up from Bertrand, 2026-12-14). Panel (c) draws the
+mesh as the Asada MS-400/19. Its wires are 19\,\textmu m thick on a 63.5\,\textmu m pitch, and the mesh is 23\,\textmu m
+thick. Panels (b) and (c) draw the resistive strips 486\,\textmu m wide on a 780\,\textmu m pitch since 2026-12-16 (microscope
+photos). Chambers A, B and E show no trace of the 683\,\textmu m print of January to May, so all five chambers are taken to carry this print (Dylan, 2026-12-16).}
+
+\subsection{Material in front of the measurement}\label{sec:material}
+%%S 11. Material: Removed: the deflections at 4 and 16 MeV (added to TR Section 4 on 12-18), the 18 MeV statement and its conclusion (TR Section 4; it will stay in Section 10.1), and what the pies already show. 'Averaged over the pattern' moves to the caption of Figure 5.
+The chambers are meant as low-material trackers. What matters most is the material in front of the drift gas, since it
+scatters the lepton before its direction is measured. \Cref{fig:pies} shows this material and the material of the
+whole chamber in radiation lengths ($x/X_0$).
+
+In front of the drift gas the chamber has 0.11\,\% of a radiation length (\crefp{fig:pies}{a}). The copper of the
+drift cathode is 59\,\% of it. This material deflects an 8\,MeV electron by 2.2\textdegree{} rms in each projection
+\TR{T-fig:frontscatter}. At n\_TOF, the 200\,mm of air between the target and the chamber raise the total to
+0.17\,\% of a radiation length and the deflection at 8\,MeV to 2.9\textdegree. We compare this scattering with the
+resolution of the chamber in \cref{sec:pointing}.
+
+The whole chamber, from the window to the back foil, is 0.86\,\% of a radiation length (\crefp{fig:pies}{b}). The
+readout board is about 70\,\% of it. The board lies behind the drift gas, where the track has already been measured.
+It matters only through particles that scatter back into the drift gas, and in a Geant4 simulation of a chamber these
+are 0.5\,\% of the events for electrons and positrons of 2 to 18\,MeV \TR{T-app:material}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{material_pies}
+  \caption{The material of a chamber at the center of the active area, in radiation lengths. (a) The layers in front
+  of the drift gas: the window (Mylar and its aluminum), the 5\,mm gas gap, and the Kapton and copper of the drift
+  cathode. (b) The whole chamber, from the window to the back foil, by part. ``Other'' is the amplification gap and
+  the resistive strips. For a patterned layer, such as the pads or the mesh, $x/X_0$ is averaged over the
+  pattern. Every layer and its numbers, and the scattering angle that the material in front of the drift
+  gas causes against the electron energy: \TR{T-app:material}.}
+  \label{fig:pies}
+\end{figure}
+\askDylan{Pie charts as you asked (2026-12-16). The old panel (c), the scattering angle against energy, repeated
+\crefp{fig:pointing}{b} and moved to the technical report on 12-18, with a linear axis and the cathode copper drawn
+alone. The air is left out of the pies (it belongs to the setup). The cathode copper (9\,\textmu m, one side) was
+confirmed by Stephan on 12-15.}
+
+\subsection{Production and quality control}\label{sec:production}
+%%S 12. Production: 'The process works, as chamber A shows' and the list of defects are removed. Section 3.4 gives the list with the efficiency maps; TR Section 2.6 has this paragraph in full.
+The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
+strips were screen printed, cured and lightly sanded, the bulk process laminated the mesh and made the pillars, the
+board was tested with HV in a clean room, and the chamber was assembled. The five chambers of this paper were bulked
+between 12 and 24 June 2026, and were tested on the cosmic bench in the days that followed. Several of these steps could fail, and with little time to
+repeat them the five chambers came out with different defects (\cref{sec:datasets}). The production steps and the
+failure modes are described in \TR{T-app:construction}.
