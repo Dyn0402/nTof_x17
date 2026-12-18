@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make_tiers_table.py -- Paper IIa Table (sec. 6): hits (H0 / hits line), H2c and W on the same planes.
+"""make_tiers_table.py -- Paper II Table (sec. 6): hits (H0 / hits line), H2c and W on the same planes.
 
 Reads the scored tables in results/ and writes ../tables/tiers.tex (a LaTeX tabular, \\input by sections/06).
 

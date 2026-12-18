@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper IIa, figure forward_model (section 4): the production forward model on one real plane.
+"""Paper II, figure forward_model (section 4): the production forward model on one real plane.
 
 The model is the physical kernel of wft.model.build_matrix_rc (no fitted copy amplitudes): charge in 60 ns depth bins
 along a straight track (p0, w, t0); each bin lands as a Gaussian of variance sigma0^2 + Dp^2 u (+ the bin's own width);

@@ -3,6 +3,19 @@
 
 Reads results/coupling_summary.json, results/coupling_boundary.json, results/coupling_fits/*.json (made by observables.py, profile.py,
 boundary.py, fit_kernel.py on the window pickles), so every number in the tables and the verdict text follows the tables.
+
+Detector description changed on 2026-12-14: what this folder still carries
+  The text of this script is updated (direct strip-to-strip coupling 0.7-4.7 %, best 2-2.5 %, with the production
+  stack-up of board 3498-A; 0.3-4.5 %, best 1-2 % before). The generated report_coupling/report.html was rebuilt on 2026-12-16
+  (with the resistive strips locked at 486 um on 780 um, which reopens the imaging route). The capacitances are in research_notes/Capacitive coupling in strip
+  microTPCs/mechanism_and_scaling.md, and the older copy reports/Capacitive coupling in strip microTPCs.md carries a
+  dated banner. Not affected: the fits of kappa, footprint and
+  diffusion (data). Ledger: docs/detector_spec/CHANGES_2026-12-14.md in nTof_x17.
+
+Imaging route computed 2026-12-16 (section 4 of the report): imaging_kernel.py reads the comb kernels of the strips as built
+(486 on 780 um, MX17_Geant scratchpad/2026-12-16/strip780) on lxplus -> results/coupling_imaging_kernel.json; imaging_phase.py
+(desktop, window pickles) -> results/coupling_imaging_phase.json. The strips straddling two columns supply the prompt width
+on X (Gaussian-equivalent 0.26-0.34 mm against sigma0 0.32), but not the far-side floor.
 """
 import glob
 import json
@@ -94,6 +107,89 @@ def main():
     fig.savefig(os.path.join(OUT, 'figures', 'profile.png'))
     plt.close(fig)
 
+    # F4 (2026-12-16): the imaging route with the strips as built (imaging_kernel.py on lxplus, imaging_phase.py)
+    IK = json.load(open(os.path.join(RES, 'coupling_imaging_kernel.json')))
+    IP = json.load(open(os.path.join(RES, 'coupling_imaging_phase.json')))
+    kern = {k.split('_u')[1].split('_')[0]: v for k, v in IK['kernels'].items()}
+
+    def ik(u, arm, fun, sm, view='x'):
+        return kern[u]['views'][view][f'{view}|{arm}|funnel{fun}|smear{sm}']
+    IMG = [('+390', 'ions_feff02', 0, 'as built, charge over a gap stays', C['base'], 's', '-'),
+           ('+390', 'ions_feff02', 1, 'as built, charge over a gap goes to a strip', C['free'], '^', '-'),
+           ('+0', 'ions_feff02', 0, 'strips centred on the pads (contrast)', '#8a8f98', 'v', ':')]
+    fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.1))
+    for j, strip in enumerate(('near', 'far')):
+        a = ax[j]
+        for u_, arm, fun, lab, col, mk, ls in IMG:
+            a.plot(px, ik(u_, arm, fun, '0.15')['bins_peak'][strip], color=col, marker=mk, ms=5, lw=1.6, ls=ls, label=lab)
+        a.plot(px, [ratio('x', k, 'base', strip) for k in range(3)], color=C['s033'], marker='D', ms=4, lw=1.2, label='fitted Gaussian, σ₀ 0.32 mm')
+        a.plot(px, [ratio('x', k, 'data', strip) for k in range(3)], color=INK, marker='o', ms=6, lw=0, label='data')
+        a.set_title(f'X view, {strip} strip / centre', fontsize=10, color=INK)
+        a.set_xlabel('|position in strip| (pitch)')
+        a.set_ylim(bottom=0)
+    ax[0].legend(fontsize=7.5, loc='upper left')
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, 'figures', 'imaging.png'))
+    plt.close(fig)
+    fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.3))
+    a = ax[0]
+    for arm, lab, col in (('ions_feff02|funnel0', 'gap charge stays', C['base']), ('ions_feff02|funnel1', 'gap charge to a strip', C['free'])):
+        cu = IP['u_fit'][arm]
+        a.plot(cu['curve_cos'], cu['curve_sin'], color=col, lw=1.4, label=f'prediction, {lab}')
+        for uu in (0, 100, 200, 300, 390, -200):
+            i = cu['curve_u'].index(float(uu))
+            a.plot(cu['curve_cos'][i], cu['curve_sin'][i], 'o', color=col, ms=3)
+            if arm.endswith('0'):
+                a.annotate(f'{uu:+d}', (cu['curve_cos'][i], cu['curve_sin'][i]), fontsize=7, color=MUT, xytext=(3, 3), textcoords='offset points')
+    bp = IP['by_position']['x']
+    a.errorbar([b['cos1'] for b in bp], [b['sin1'] for b in bp], xerr=[b['err'] for b in bp], yerr=[b['err'] for b in bp], fmt='o', color=INK, ms=4,
+               label='data X, six position bins')
+    for b in (bp[0], bp[-1]):
+        a.annotate(f"{(b['lo'] + b['hi']) / 2:.0f} mm", (b['cos1'], b['sin1']), fontsize=7.5, color=INK, xytext=(4, -9), textcoords='offset points')
+    dy = IP['data']['y']
+    a.errorbar([dy['cos1']], [dy['sin1']], xerr=[dy['err']], yerr=[dy['err']], fmt='s', color='#eda100', ms=5, label='data Y (all)')
+    a.axhline(0, color=MUT, lw=.6)
+    a.axvline(0, color=MUT, lw=.6)
+    a.set_xlabel('⟨cos 2πφ⟩ (+: centroids at strip centres)')
+    a.set_ylabel('⟨sin 2πφ⟩')
+    a.set_title('0.78 mm term of the mesh-end centroid', fontsize=10, color=INK)
+    a.legend(fontsize=7, loc='lower left')
+    a = ax[1]
+    for arm, lab, col, mk in (('ions_feff02|funnel0', 'gap charge stays', C['base'], 's'), ('ions_feff02|funnel1', 'gap charge to a strip', C['free'], '^')):
+        bb = IP['u_fit'][arm]['bins']
+        a.plot([(b['lo'] + b['hi']) / 2 for b in bb], [b['u_complex'] for b in bb], color=col, marker=mk, ms=5, lw=1.4, label=lab)
+    a.axhline(390, color=MUT, lw=.8, ls=':')
+    a.text(30, 375, 'photos: gaps over pad centres (u = 390)', fontsize=7.5, color=MUT)
+    a.set_xlabel('strip position on chamber A (mm)')
+    a.set_ylabel('offset u that matches (µm)')
+    a.set_title('Registration implied by the phase', fontsize=10, color=INK)
+    a.set_ylim(0, 420)
+    a.legend(fontsize=7.5, loc='lower left')
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, 'figures', 'imaging_phase.png'))
+    plt.close(fig)
+
+    def img(u_, arm='ions_feff02', fun=0, sm='0'):
+        return ik(u_, arm, fun, sm)
+    sig_lo = min(img('+390', a_, 0)['fit_gauss']['sigma'] for a_ in ('no_ions', 'ions_feff02', 'ions'))
+    sig_hi = max(img('+390', a_, 0)['fit_gauss']['sigma'] for a_ in ('no_ions', 'ions_feff02', 'ions'))
+    sig_fu = [img('+390', a_, 1)['fit_gauss']['sigma'] for a_ in ('no_ions', 'ions')]
+    sig_u0 = img('+0')['fit_gauss']['sigma']
+    sig_reg = [img(u_)['fit_gauss']['sigma'] for u_ in ('+200', '+300', '+390')]
+    k1free = max(abs(img('+390', a_, f_)['fit_free']['k1']) for a_ in ('no_ions', 'ions_feff02', 'ions') for f_ in (0, 1))
+    st390 = kern['+390']['views']['x']['static']
+    sh = {u_: img(u_, sm='0.15')['share1_peak'] for u_ in ('+390', '+300', '+200', '+0')}
+    sh_ions = img('+390', 'ions', 0, '0.15')['share1_peak']
+    farimg = [img('+390', a_, f_, '0.15')['bins_peak']['far'][2] for a_ in ('no_ions', 'ions_feff02', 'ions') for f_ in (0, 1)]
+    f2img = max(abs(v) for a_ in ('no_ions', 'ions_feff02', 'ions') for f_ in (0, 1) for v in img('+390', a_, f_, '0.15')['bins_peak']['far2'])
+    dnear = [ratio('x', k, 'data', 'near') for k in range(3)]
+    dfar = [ratio('x', k, 'data', 'far') for k in range(3)]
+    i0 = img('+390', sm='0.15')['bins_peak']
+    i1 = img('+390', fun=1, sm='0.15')['bins_peak']
+    ufit = {a_: [b['u_complex'] for b in IP['u_fit'][a_]['bins']] for a_ in ('ions_feff02|funnel0', 'ions_feff02|funnel1', 'ions|funnel0')}
+    amp = [b['amp_ratio'] for b in IP['u_fit']['ions_feff02|funnel0']['bins']]
+    ypred = [h['cos1'] for k, h in IP['predicted'].items() if '|y|' in k]
+
     u = S['uratio']
     pts = {v: dict(point=u[v]['point'], full=u[v]['s033'], nok=u[v]['s033nok'], nod=u[v]['s033nodiff'], data=u[v]['data'], pas=u[v]['pass'], base=u[v]['base'], free=u[v]['free'], freenok=u[v]['freenok']) for v in 'xy'}
 
@@ -125,13 +221,13 @@ def main():
 <li><b>A flat floor is still there</b>: the X far neighbour stays at 0.07–0.09 where a Gaussian falls to 0.04. That caps a same-time nearest-neighbour term at about 7 % on X and 9 % on Y, with a smooth width of about 0.25 mm still needed on X.</li>
 <li><b>Same-time sharing matters for the bias.</b> With σ₀ removed, X compression goes from {f(pts["x"]["point"], ".3f")} (geometry) to {f(pts["x"]["nok"], ".3f")} with diffusion only, {f(pts["x"]["nod"], ".3f")} with coupling only, and {f(pts["x"]["full"], ".3f")} with both (data {f(pts["x"]["data"], ".3f")}): equal shares on X. It is not negligible, and our text must not say so.</li>
 <li><b>The −2 strip is mostly electronics.</b> It reads {f(bd("x")[0]["r2"]*100, ".1f")} % (X) within one chip and {f(bd("x")[3]*100, ".1f")} ± {f(bd("x")[4]*100, ".1f")} % when the strip sits across a chip or connector boundary.</li></ul>
-<b>Physics we cannot supply:</b> nothing we can calculate gives a 7 % same-time term. Direct strip-to-strip capacitance estimates at 1–2 % and is derivative-shaped, and the 31.2 mm resistive-strip beat that could give more is not seen. So the data fix the size of the same-time sharing better than they fix its origin.</div>''')
+<b>What the imaging route supplies (computed 2026-12-16, section 4).</b> The resistive strips are 486 µm wide on the 780 µm pad pitch, with the gaps over the pad centres (microscope photos, adopted 2026-12-16). Every resistive strip therefore lies over the boundary between two pad columns. Charge that lands on a strip is shared about equally between these two columns, at the same time and with the same sign. On X this acts as a prompt footprint equivalent to a Gaussian of {f(sig_lo, ".2f")}–{f(sig_hi, ".2f")} mm, against the fitted σ₀ of {f(F["base_x"]["params"]["sigma"], ".2f")} mm. With the strips centred on the pads it would be {f(sig_u0, ".2f")} mm. So the registration of the resistive strips can supply the whole prompt width on X. It does not supply the far-side floor. At the strip edge the far neighbour receives at most {f(max(farimg), ".3f")} of the centre, where the data show {f(dfar[2], ".3f")}. The −2 strip receives nothing ({f(f2img * 100, ".2f")} % or less). Direct strip-to-strip capacitance gives 2–2.5 % and is derivative-shaped. So the floor of about 7 % and the −2 strip still have no calculated origin.</div>''')
 
-    A('''<h2>1. What "capacitive coupling" physically is</h2>
+    A(f'''<h2>1. What "capacitive coupling" physically is</h2>
 <p>The phrase covers separate mechanisms. They differ in time structure, in net charge and in what sets their size, and a citation for one does not support another.</p>
 <table><tr><th>Mechanism</th><th>Physics</th><th>Time on the neighbour</th><th>Net charge</th><th>Estimate for MX17</th></tr>
-<tr><td>Direct capacitance between amplifier-fed strips (combs)</td><td>A real charge pulse on strip 0 drives C_is into the neighbour's input. A charge-sensitive amplifier is close to a virtual ground, so the transferred charge flows back: Z<sub>in</sub> ≈ R<sub>in</sub> + 1/(sC<sub>in</sub>), neighbour = k<sub>HF</sub>·transient + k<sub>LF</sub>, k<sub>HF</sub> ≈ C<sub>is</sub>/C<sub>node</sub>, k<sub>LF</sub> ≈ C<sub>is</sub>/(C<sub>in</sub> + C<sub>node</sub>)</td><td>Prompt, derivative-like, leading the main peak by 40–115 ns</td><td>Small</td><td>0.3–4.5 %, best 1–2 % (computed; DREAM R<sub>in</sub>, C<sub>in</sub> assumed)</td></tr>
-<tr><td>Charge on a floating electrode imaged onto several strips</td><td>Charge on a resistive strip has no amplifier of its own. It images on the pads below in the ratio of the capacitances. This is the route of the LMU LTspice models (0.25–0.29 q)</td><td>Same time, same shape: a true scaled copy</td><td>Non-zero</td><td>~1 % per side when centred on a column; up to 1:1 where a 0.80 mm strip straddles two 0.78 mm columns (31.2 mm beat), projected-area mean 22 %</td></tr>
+<tr><td>Direct capacitance between amplifier-fed strips (combs)</td><td>A real charge pulse on strip 0 drives C_is into the neighbour's input. A charge-sensitive amplifier is close to a virtual ground, so the transferred charge flows back: Z<sub>in</sub> ≈ R<sub>in</sub> + 1/(sC<sub>in</sub>), neighbour = k<sub>HF</sub>·transient + k<sub>LF</sub>, k<sub>HF</sub> ≈ C<sub>is</sub>/C<sub>node</sub>, k<sub>LF</sub> ≈ C<sub>is</sub>/(C<sub>in</sub> + C<sub>node</sub>)</td><td>Prompt, derivative-like, leading the main peak by 40–115 ns</td><td>Small</td><td>0.7–4.7 %, best 2–2.5 % (computed with the production stack-up of 2026-12-14; 0.3–4.5 %, best 1–2 % with the board assumed before; DREAM R<sub>in</sub>, C<sub>in</sub> assumed)</td></tr>
+<tr><td>Charge on a floating electrode imaged onto several strips</td><td>Charge on a resistive strip has no amplifier of its own. It images on the pads below in the ratio of the capacitances. This is the route of the LMU LTspice models (0.25–0.29 q)</td><td>Same time, same shape: a true scaled copy</td><td>Non-zero</td><td>Computed 2026-12-16 for the strips as built (486 µm on the 780 µm pad pitch, gaps over the pad centres; section 4). Charge on a strip images {f(st390["image_on_columns_t0"]["0"], ".3f")} and {f(st390["image_on_columns_t0"]["-1"], ".3f")} on the two columns under it at once, and {f(st390["image_on_columns_200ns"]["0"], ".3f")} on each after 200 ns: 1:1, same sign. Charge over a gap images {f(st390["deposit_on_pad_centre"]["0"], ".3f")} on its own column and {f(st390["deposit_on_pad_centre"]["1"], ".4f")} ({f(st390["deposit_on_pad_centre"]["1"] / st390["deposit_on_pad_centre"]["0"] * 100, ".1f")} %) on each neighbour. The second neighbour gets {f(st390["image_on_columns_200ns"]["1"] / st390["image_on_columns_200ns"]["0"] * 100, ".2f")} %. As a footprint: Gaussian-equivalent {f(sig_lo, ".2f")}–{f(sig_hi, ".2f")} mm on X, and no part that behaves as a fixed coupling (k₁ below {max(k1free, 0.001):.3f})</td></tr>
 <tr><td>Weighting-field induction on non-collecting strips</td><td>Shockley–Ramo: signal while the charge moves, returning to zero unless electrons land there</td><td>Bipolar, ends when charge arrives</td><td>Zero</td><td>≈ 0 after shaping</td></tr>
 <tr><td>RC spreading along resistive strips (Y view)</td><td>Charge moves along the strip with diffusion constant 1/(R□c′)</td><td>Delayed, longer with distance</td><td>Non-zero</td><td>Already in the model (rc_D_y)</td></tr>
 <tr><td>Front-end or connector cross-talk</td><td>Mutual capacitance in the ASIC or flex</td><td>Same time, or derivative</td><td>Depends on path</td><td>Unknown; no DREAM measurement found. Measured here at chip boundaries</td></tr></table>
@@ -149,14 +245,42 @@ def main():
 <tr><td>Reach: ±2 only as κ²</td><td>−2 carries 1.3–1.7 %, in both runs and views, and −3, −4 ≈ 0.1 %</td><td>Above κ² for κ near 0.06, but see the next row</td></tr>
 <tr><td>Board coupling survives across an ASIC/connector boundary; electronics does not</td><td>X −2: {f(bd("x")[0]["r2"]*100, ".2f")} ± {f(bd("x")[0]["r2e"]*100, ".2f")} % inside a chip, {f(bd("x")[3]*100, ".2f")} ± {f(bd("x")[4]*100, ".2f")} % across. Y: {f(bd("y")[0]["r2"]*100, ".2f")} ± {f(bd("y")[0]["r2e"]*100, ".2f")} % against {f(bd("y")[3]*100, ".2f")} ± {f(bd("y")[4]*100, ".2f")} %. The −1 strip changes little</td><td>The −2 signal is mostly front-end or connector. −1 is mostly on the board</td></tr>
 <tr><td>Derivative-shaped neighbour (direct C into a charge amplifier)</td><td>χ² is minimal at zero derivative amplitude, both views</td><td>Not requested above a few % per sample; 60 ns sampling limits sensitivity</td></tr>
-<tr><td>Imaging from 0.80 mm strips: charge pinned to that grid, 31.2 mm beat in the near share</td><td>No 0.80 mm periodicity in first-sample centroids (Rayleigh Z 2.5 X, 1.4 Y; 281 and 152 at 0.78). Near share shows no beat structure at the predicted size</td><td>Large geometric route disfavoured; early-charge smearing by diffusion weakens the pinning test</td></tr>
+<tr><td>Imaging from the resistive strips: charge pinned to the strip grid</td><td>No 0.80 mm periodicity in first-sample centroids (Rayleigh Z 2.5 X, 1.4 Y), and no 31.2 mm beat in the near share. At 0.78 mm: 281 (X) and 152 (Y). The phase of the 0.78 mm term (2026-12-16): on Y ⟨cos 2πφ⟩ = {f(IP["data"]["y"]["cos1"], "+.3f")} ± {f(IP["data"]["y"]["err"], ".3f")} and ⟨sin⟩ = {f(IP["data"]["y"]["sin1"], "+.3f")}, the same everywhere on the chamber. On X the term turns with position, from ({f(IP["by_position"]["x"][0]["cos1"], "+.2f")}, {f(IP["by_position"]["x"][0]["sin1"], "+.2f")}) at 60 mm to ({f(IP["by_position"]["x"][-1]["cos1"], "+.2f")}, {f(IP["by_position"]["x"][-1]["sin1"], "+.2f")}) at 340 mm</td><td>Y agrees with the prediction for any registration (+{f(min(ypred), ".2f")} to +{f(max(ypred), ".2f")}): the Y view runs along the strips and cannot see their position. On X the centroids are pinned to the resistive strips, and the registration changes across chamber A (section 4)</td></tr>
 <tr><td>Linearity: fixed ratio at every amplitude</td><td>−2 flat (1.1–1.4 % X, 1.6–1.8 % Y across five charge quintiles); −1 falls from 8.2 % to 5.4 % (X)</td><td>−2 agrees. The −1 trend is not explained by a fixed ratio; not understood</td></tr>
 <tr><td>Correlated noise between neighbours</td><td>Not measurable: the window tables keep 9–12 strips around the track and too few quiet samples</td><td>Stated limitation</td></tr></table>
 <img src="figures/phase.png" alt="neighbour against position in strip"><p class="cap">Neighbour/centre at the first four samples against position in strip, near-normal tracks, Runs 1+2. Pure coupling (green) is too low on the near side and flat at too high a level on the far side; no coupling (blue) falls too fast on the far side.</p>
 <img src="figures/far2.png" alt="−2 strip"><p class="cap">The −2 strip rises with the centre strip. The same-time term with k₂ follows it; the pass model has almost none.</p>''')
 
+
+    def row(lab, sig, k1, nb, fb, shr):
+        return (f'<tr><td>{lab}</td><td>{sig}</td><td>{k1}</td><td>' + ' / '.join(f(v, '.2f') for v in nb) + '</td><td>'
+                + ' / '.join(f(v, '.3f') for v in fb) + f'</td><td>{shr}</td></tr>')
+    rows = [row('Data, chamber A', f'fit: {f(F["base_x"]["params"]["sigma"], ".2f")}', f'{f(F["free_x"]["params"]["k1"], ".3f")} with σ₀ {f(F["free_x"]["params"]["sigma"], ".2f")}', dnear, dfar, '0.50 ± 0.02 (Paper III)'),
+            row('Fitted Gaussian, no coupling', f(F["base_x"]["params"]["sigma"], ".2f"), '0', [ratio('x', k, 'base', 'near') for k in range(3)], [ratio('x', k, 'base', 'far') for k in range(3)], '–')]
+    for u_, arm, fun, lab in (('+390', 'ions_feff02', 0, 'Imaging as built, charge over a gap stays'), ('+390', 'ions_feff02', 1, 'Imaging as built, charge over a gap goes to a strip'),
+                              ('+390', 'ions', 0, 'Imaging as built, f_ion 0.91, gap charge stays'), ('+300', 'ions_feff02', 0, 'Strips offset by 300 µm, gap charge stays'),
+                              ('+200', 'ions_feff02', 0, 'Strips offset by 200 µm, gap charge stays'), ('+0', 'ions_feff02', 0, 'Strips centred on the pads (contrast)')):
+        r0, r15 = img(u_, arm, fun), img(u_, arm, fun, '0.15')
+        rows.append(row(lab, f(r0['fit_gauss']['sigma'], '.2f'), f(r0['fit_free']['k1'], '.3f'), r15['bins_peak']['near'], r15['bins_peak']['far'], f(r15['share1_peak'], '.2f')))
+    ub = IP['u_fit']['ions_feff02|funnel0']['bins']
+    urows = ''.join(f'<tr><td>{b["lo"]:.0f}–{b["hi"]:.0f}</td><td>{IP["by_position"]["x"][i]["cos1"]:+.3f}</td><td>{IP["by_position"]["x"][i]["sin1"]:+.3f}</td>'
+                    f'<td>±{IP["by_position"]["x"][i]["err"]:.3f}</td><td>{b["u_complex"]:.0f}</td><td>{IP["u_fit"]["ions_feff02|funnel1"]["bins"][i]["u_complex"]:.0f}</td>'
+                    f'<td>{b["amp_ratio"]:.1f}</td></tr>' for i, b in enumerate(ub))
+    A(f'''<h2>4. The imaging route with the strips as built (added 2026-12-16)</h2>
+<p>Until 2026-12-16 we believed that the resistive strips were 550 µm wide on an 800 µm pitch. Their position relative to the pads would then beat with a 31.2 mm period. We saw no such beat, and this closed the imaging route. The microscope photos give strips 486 µm wide on the 780 µm pad pitch, with the gaps over the pad centres. Every strip then lies over the boundary between two pad columns, everywhere on the board, and no beat is expected. We therefore computed the route again.</p>
+<p><b>How we computed it.</b> We use the comb response kernels that MX17_Geant solves for the print as built (production insulator of 53 µm, 4 MΩ/□, scratchpad/2026-12-16/strip780). A kernel gives the charge induced on each X column by a unit charge put on the resistive layer, while that charge relaxes along its strip. We call u the offset of the pad centre from the strip centre: u = 390 µm puts the gaps over the pad centres. We average the kernel over y across one comb period, add the ion transit as the digitizer does (f<sub>ion</sub> 0.91, the working value 0.2, or 0, spread over 340 ns), shape it with CR-RC² at a 180 ns peaking time, and read the ratios at the peak of the channel under the charge. We do not know what happens to charge that lands over a gap. We therefore show both limits: it stays where it lands, or it moves to the nearer strip. For the comparison with the data we smear the landing point by 0.15 mm. A Gaussian footprint of 0.32 mm with this smear reproduces the stack of the fitted Gaussian arm of section 3 to within 0.03, so the smear stands for the drift diffusion of the first samples. The kernels are 1.3 GB each and were read on lxplus (<code>imaging_kernel.py</code>).</p>
+<p><b>Which channels, with what sign and size.</b> A charge put at the centre of a strip sits over the boundary between two columns. It images {f(st390["image_on_columns_t0"]["0"], ".3f")} on each of them at once, and {f(st390["image_on_columns_200ns"]["0"], ".3f")} on each after 200 ns, when it has spread over the strip. The two channels see the same sign at the same time. A charge over a gap, at a pad centre, images {f(st390["deposit_on_pad_centre"]["0"], ".3f")} on its own column and {f(st390["deposit_on_pad_centre"]["1"] / st390["deposit_on_pad_centre"]["0"] * 100, ".1f")} % of that on each neighbour. The second neighbour receives less than 0.1 %, with a negative sign. So the imaging couples exactly two channels: the two columns under the strip that carries the charge. The column on the other side of a gap receives almost nothing.</p>
+<table><tr><th>X view</th><th>Gaussian-equivalent width (mm)</th><th>k₁ with the width free</th><th>near / centre, |position| 0.1 / 0.3 / 0.45</th><th>far / centre</th><th>(W₋₁ + W₊₁)/W₀</th></tr>{''.join(rows)}</table>
+<p class="cap">Width and k₁: fit of the predicted footprint, with no diffusion, by the same-time kernel of <code>fit_kernel.py</code>. Ratios and the share: with the 0.15 mm smear, at the peak of the centre channel, f<sub>ion</sub> 0.2 unless stated. The data ratios are the first four samples of section 3. The share of the data is the mesh-end value of Paper III, whose metallic arm gives 0.27.</p>
+<p><b>What the table shows.</b> With the strips as built, the imaging gives a footprint {f(sig_lo, ".2f")}–{f(sig_hi, ".2f")} mm wide on X if the gap charge stays, and {f(min(sig_fu), ".2f")}–{f(max(sig_fu), ".2f")} mm if it goes to a strip. The fitted σ₀ is {f(F["base_x"]["params"]["sigma"], ".2f")} mm. Strips centred on the pads would give {f(sig_u0, ".2f")} mm, which is the static induction through the insulator. So the registration of the resistive strips can supply the whole prompt width on X. The near-side ratios agree with the data in the two outer bins ({f(i0["near"][1], ".2f")} and {f(i0["near"][2], ".2f")} against {f(dnear[1], ".2f")} and {f(dnear[2], ".2f")}). In the central bin the two gap limits bracket the data ({f(i0["near"][0], ".2f")} and {f(i1["near"][0], ".2f")} against {f(dnear[0], ".2f")}). The predicted share of the two neighbours, {f(sh["+390"], ".2f")} ({f(sh_ions, ".2f")} with f<sub>ion</sub> 0.91), agrees with the measured 0.50, and the contrast case gives the metallic value. However, the imaging footprint has no part that acts as a fixed coupling: with the width free, the fit gives k₁ below {max(k1free, 0.001):.3f} in every case. At the strip edge the far neighbour receives {f(min(farimg), ".3f")}–{f(max(farimg), ".3f")} of the centre, where the data show {f(dfar[2], ".3f")}. So the imaging explains the near-side sharing, and with it σ₀ on X. It does not explain the flat far-side floor of 6–7 %, and it gives nothing on the −2 strip.</p>
+<img src="figures/imaging.png" alt="imaging prediction against the data"><p class="cap">Near and far neighbour over the centre against the position in the strip, X view, chamber A, first four samples (data, black) and the imaging prediction with the strips as built, for the two limits of the gap charge (blue, orange) and for strips centred on the pads (grey). Green: the fitted Gaussian of 0.32 mm with the same diffusion.</p>
+<p><b>The phase of the 0.78 mm term.</b> The strips are on the pad pitch, so charge pinned to them would show as a 0.78 mm term in the mesh-end centroids, where the readout non-linearity also shows. The two pull the centroids to different places. Here φ is the position of the centroid in the readout strip, in pitches. A narrow footprint read by discrete readout strips pulls the centroid to the centre of a readout strip, so ⟨cos 2πφ⟩ is positive. Charge pinned to resistive strips that lie over the boundaries between readout strips pulls it to a boundary, so ⟨cos 2πφ⟩ is negative. An offset between 0 and 390 µm gives a sine term as well. The Y view runs along the resistive strips, so its term cannot depend on the registration. It is +{f(IP["data"]["y"]["cos1"], ".3f")} ± {f(IP["data"]["y"]["err"], ".3f")} in the data, the same in every position bin, against +{f(min(ypred), ".2f")} to +{f(max(ypred), ".2f")} predicted. On X the term turns with the position on the chamber. The table gives it in six bins of strip position (Runs 1 and 2 together; the two runs agree within 0.01).</p>
+<table><tr><th>X strip position (mm)</th><th>⟨cos 2πφ⟩</th><th>⟨sin 2πφ⟩</th><th>error</th><th>u that matches, gap charge stays (µm)</th><th>u, gap charge to a strip (µm)</th><th>data / prediction, amplitude</th></tr>{urows}</table>
+<p>A uniform registration cannot make the term turn. So the X centroids are pinned to the resistive strips, and the registration changes across chamber A. In the model the offset falls from about {f(ufit["ions_feff02|funnel0"][0], ".0f")} µm at the low end to about {f(ufit["ions_feff02|funnel0"][-1], ".0f")} µm at the high end (gap charge to a strip: {f(ufit["ions_feff02|funnel1"][0], ".0f")} to {f(ufit["ions_feff02|funnel1"][-1], ".0f")} µm). This agrees in kind with the X-asymmetry study (<code>rerun/paper1_gap/xasym_registration</code>), whose fit also needs the offset to change across the board, by about 390 µm on A. We fix only |u|: the sign of u depends on the orientation of the solver frame against the strip map, which we have not pinned. The amplitude of the X term is {f(min(amp), ".1f")}–{f(max(amp), ".1f")} times the prediction with the gap charge staying, so the pinning is stronger than that limit predicts. The photos show the gap within 25 µm of the pad centre (u ≈ 390 µm) at the three places where it can be seen. This is in tension with the 200–340 µm found here, unless the photos lie at the low end of the board.</p>
+<img src="figures/imaging_phase.png" alt="phase of the 0.78 mm term"><p class="cap">Left: the 0.78 mm term of the mesh-end centroid on X in six position bins (black), on Y over the whole chamber (yellow), and the prediction as a function of the offset u (labels in µm; f<sub>ion</sub> 0.2, 0.15 mm smear). Right: the offset that matches each X bin, for the two limits of the gap charge.</p>
+<p><b>What this changes.</b> The prompt width on X now has a physical origin: charge on resistive strips that straddle two pad columns. It predicts that σ₀ on X follows the registration, from {f(sig_reg[0], ".2f")} mm at u = 200 µm to {f(sig_reg[2], ".2f")} mm at u = 390 µm, so σ₀ on X should vary across chamber A. The existing tracks can test this by fitting σ₀ in position bins. The far-side floor and the −2 strip are untouched by this result.</p>''')
     x, y = F, F
-    A(f'''<h2>4. Removing σ₀: joint fits</h2>
+    A(f'''<h2>5. Removing σ₀: joint fits</h2>
 <p>All planes share σ₀, D<sub>p</sub>, RC (Y) and same-shape k₁, k₂; charge per plane by NNLS; track at the pass values; 2,000 planes per view. Mean ln χ² relative to the no-coupling fit. Parity halves give k₁ {f(F["s033_p0_x"]["params"]["k1"])}/{f(F["s033_p1_x"]["params"]["k1"])} (X), {f(F["s033_p0_y"]["params"]["k1"])}/{f(F["s033_p1_y"]["params"]["k1"])} (Y).</p>
 <table><tr><th>X view</th><th>Δ mean ln χ²</th><th>σ₀ (mm)</th><th>D<sub>p</sub></th><th>k₁</th><th>k₂</th></tr>{fitrow("base","no coupling","x")}{fitrow("free","all free","x")}{fitrow("s070","σ₀ 0.07","x")}{fitrow("s033","σ₀ 0.033","x")}{fitrow("s033_nok2","σ₀ 0.033, k₂ = 0","x")}</table>
 <table><tr><th>Y view</th><th>Δ mean ln χ²</th><th>σ₀ (mm)</th><th>D<sub>p</sub></th><th>k₁</th><th>k₂</th></tr>{fitrow("base","no coupling","y")}{fitrow("free","all free","y")}{fitrow("s070","σ₀ 0.07","y")}{fitrow("s033","σ₀ 0.033","y")}{fitrow("s033_nok2","σ₀ 0.033, k₂ = 0","y")}</table>
@@ -169,23 +293,29 @@ def main():
 <tr><td>X: σ₀ 33 µm, k₁ 0.131, k₂ 0.010</td><td>no coupling</td><td>σ₀ {f(F["inj_s033tobase_x"]["params"]["sigma"])}</td><td>{f(F["inj_s033tobase_x"]["mean_ln_chi2"], ".2f")}</td></tr>
 <tr><td>X: σ₀ 33 µm, k₁ 0.131, k₂ 0.010</td><td>everything free</td><td>recovers σ₀ {f(F["inj_s033tofree_x"]["params"]["sigma"])}, k₁ {f(F["inj_s033tofree_x"]["params"]["k1"])}</td><td>{f(F["inj_s033tofree_x"]["mean_ln_chi2"], ".2f")}</td></tr></table>
 <p>The fit recovers truth, and with white noise the two forms differ by 1.7–2.4 in mean ln χ². In the data they differ by 0.01–0.07, because model error sets the χ². So the χ² cannot separate them on real data; only the shape tests in section 3 can. That is why fitted k₁ on its own is not evidence.</p>
-<h2>5. Where along the track the hit time moves</h2>
+<h2>6. Where along the track the hit time moves</h2>
 <img src="figures/profile.png" alt="time shift along the track"><p class="cap">Median hit time relative to the track, 0.1 &lt; |tan| &lt; 0.45, Run 1, relative to mid-track. All arms use σ₀ = 33 µm with the fit's other parameters.</p>
 <table><tr><th>Ladder slope ratio (median)</th><th>Data</th><th>Pass model</th><th>Geometry only</th><th>Diffusion only</th><th>Coupling only</th><th>Both</th></tr>
 <tr><td>X</td><td>{f(pts["x"]["data"])}</td><td>{f(pts["x"]["pas"])}</td><td>{f(pts["x"]["point"])}</td><td>{f(pts["x"]["nok"])}</td><td>{f(pts["x"]["nod"])}</td><td>{f(pts["x"]["full"])}</td></tr>
 <tr><td>Y (RC kept on)</td><td>{f(pts["y"]["data"])}</td><td>{f(pts["y"]["pas"])}</td><td>{f(pts["y"]["point"])}</td><td>{f(pts["y"]["nok"])}</td><td>{f(pts["y"]["nod"])}</td><td>{f(pts["y"]["full"])}</td></tr></table>
 <p>In the σ₀-removed arms, coupling and diffusion each add about 0.07 on X. With σ₀ kept, the same term falls to {f(pts["x"]["free"] - pts["x"]["freenok"], ".3f")} of the {f(pts["x"]["free"] - pts["x"]["point"], ".3f")} excess. So the size of "coupling's share" depends on how same-time sharing is parametrised. <b>What is firm is that same-time sharing, by any name, is a substantial part of the X bias.</b> The time shift sits at the track ends and beyond them, as the argument in section 2 expects. In the middle 60 % of the track, data move about half as much as any arm with diffusion, close to the arm with coupling only. At and beyond the ends, the data need diffusion. This is one chamber and the difference inside the track is about 5 ns in 780 ns.</p>''')
 
-    A('''<h2>6. Wording for the paper</h2>
-<p><i>"Single-time-per-strip reconstruction reads tracks too steep. The literature attributes this to capacitive coupling and edge strips; those studies have not separated coupling from diffusion and geometry. In our chamber, the bias arises from same-time charge sharing between neighbouring strips combined with depth mixing by drift diffusion, each comparable on the view across the resistive strips' direction [X], with resistive spreading added on the other. The same-time sharing cannot be a pure nearest-neighbour coupling of the size needed to replace the prompt width: its dependence on the position in the strip requires a smooth component and caps a same-time floor at about 7–9 %. Its physical origin is not identified."</i></p>
-<h2>7. What this does not rule out</h2><ul>
+    A('''<h2>7. Wording for the paper</h2>
+<p><i>"Single-time-per-strip reconstruction reads tracks too steep. The literature attributes this to capacitive coupling and edge strips; those studies have not separated coupling from diffusion and geometry. In our chamber, the bias arises from same-time charge sharing between neighbouring strips combined with depth mixing by drift diffusion, each comparable on the view across the resistive strips' direction [X], with resistive spreading added on the other. The same-time sharing cannot be a pure nearest-neighbour coupling of the size needed to replace the prompt width: its dependence on the position in the strip requires a smooth component and caps a same-time floor at about 7–9 %. On the view across the resistive strips, the smooth component is what the position of the resistive strips predicts: each strip lies over the boundary between two pad columns and shares its charge between them. The physical origin of the floor is not identified."</i></p>
+<h2>8. What this does not rule out</h2><ul>
 <li>Only chamber A. The strength of coupling depends on the board stack and the electronics, so other chambers may differ.</li>
 <li>Near-normal samples for sections 3 and the track held at the pass fit for the joint fits; the pass itself was calibrated with no coupling.</li>
 <li>The bottom-up circuit estimate uses an assumed board stack and DREAM impedances; a factor of 3–5 either way is not excluded.</li>
 <li>Non-Gaussian footprints with long tails are not excluded by the floor; Lorentzian tails match the −2 strip on X but not Y.</li>
 <li>The fall of the −1 ratio with amplitude and the data lying below all models near the strip centre are unexplained.</li>
-<li>Noise correlations could not be tested with the saved windows.</li></ul>
-<h2>Regenerate</h2><pre>coupling/observables.py, profile.py, boundary.py, fit_kernel.py (run_fits.sh) on the window pickles → results/coupling_*; coupling/make_report.py</pre>''')
+<li>Noise correlations could not be tested with the saved windows.</li>
+<li>Section 4 uses kernels at one sheet resistance (4 MΩ/□) and the production insulator. The fate of charge that lands over a gap is not known, and the two limits differ by up to 0.15 mm in the equivalent width. The ion share is not settled (f<sub>ion</sub> 0.91 against the 0.2 that reproduces the rise), and it moves the width by 0.04 mm.</li>
+<li>The registration from the phase is model-dependent, fixes only |u|, and disagrees with the photos unless they lie at the low end of the board. The X kernel is averaged over y; at the deposit row the checkerboard puts only one of the two columns under the strip, and the second one fills in as the charge spreads along the strip.</li></ul>
+<h2>Regenerate</h2><pre>coupling/observables.py, profile.py, boundary.py, fit_kernel.py (run_fits.sh) on the window pickles → results/coupling_*;
+coupling/imaging_kernel.py KERNELS.npz --out results/coupling_imaging_kernel.json   (on lxplus: the kernels are 1.3 GB each,
+    EOS /eos/user/d/dneff/coupling_imaging_2026-12-16/kern/, copies of $WORK_DATA/MX17_Geant/strip780/kern/)
+coupling/imaging_phase.py $WORK_DATA/paper2_hits/windows/*.pkl --kernel results/coupling_imaging_kernel.json --out results/coupling_imaging_phase.json
+coupling/make_report.py</pre>''')
     open(os.path.join(OUT, 'report.html'), 'w').write('\n'.join(html))
     print(os.path.join(OUT, 'report.html'))
 

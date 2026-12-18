@@ -1,11 +1,30 @@
 # The SPS known-angle rows against the bench law — 2026-11-18
 
-Question (IIb §5 `\tbw`, HANDOFF 11-13): chamber E at 25.4° in Ar/CO2/iso reads a hits-ladder / waveform-fit slope
+Question (III §5 `\tbw`, HANDOFF 11-13): chamber E at 25.4° in Ar/CO2/iso reads a hits-ladder / waveform-fit slope
 ratio of 1.07–1.13 on the inclined (Y) view, where the bench law 1 + C/N² gives 1.03–1.05. Does the beam need its own
 arm (gas, field), or is it something else?
 
 **Answer: the ladder follows the bench law. The excess is hits that are not on the ladder.** Existing data only
 (the 11-09 window pickles, EOS `hits_daq/windows/sps_*.pkl`; desktop copy `$WORK_DATA/paper2_hits/sps/`).
+
+> **Correction 2026-11-20 (GAS9352): the gas Dp was 0.006 from a Magboltz grid for Ar/CO2/iso 95/3/2, a wrong label; the
+> gas was the ATLAS NSW mixture 93/5/2 (`docs/GAS_MIXTURES.md`).** On 93/5/2, at each row's composition from the SPS gas
+> fit (run57 1.69 % water / 322 ppm O2, run59 1.75 % / 282 ppm) and the row's own v, `sps_resim.gas_dp` gives
+> D_T = 179 / 175 / 172 / 170 / 169 µm/√cm and **Dp = 0.0049 / 0.0051 / 0.0052 / 0.0054 / 0.0053** (d550 … d700, run59).
+> Everything that used the gas Dp was rerun at those values; every other arm reproduced to the last digit.
+> - "model, Magboltz Dp" column: 1.040 / 1.032 / 1.027 / 1.024 / 1.023 → **1.038 / 1.030 / 1.025 / 1.023 / 1.022**;
+>   "gas Dp, RC off": 1.026 / 1.021 / 1.016 / 1.015 / 1.015 → **1.023 / 1.019 / 1.015 / 1.014 / 1.014**.
+>   Data without far hits minus model: +0.008…+0.011 → **+0.009…+0.013**. Model far hits per plane 0.23 / 0.30 → 0.24 / 0.30
+>   (d550 / d700). `results/sps_resim.json` (now written by `sps_resim.py --summary`) and `results/sps_outliers.json`.
+> - **Dp refit** (`sps_dp_scan.py --dp 0.003,gas,0.006,0.009,0.014,0.020`, 200 planes per view, the 0.006 column
+>   reproduces the table below exactly): at d550's gas value 0.0049, **74 % (X) / 81 % (Y)** of planes have χ² below their
+>   χ²(0.020) (75 / 81 % at 0.006), median Δχ²/χ² **−13 % / −18 %** (−13 / −18), 69 % / 80 % have their best χ² at ≤ 0.009;
+>   median |w| 0.192 / 3.599 µm/ns against 0.229 / 3.543 at 0.020, so **the Y slope moves by 1.6 %** (1.4 % at 0.006).
+>   At d700's 0.0054: 80 % / 83 %, −13 % / −12 %, 94 % / 92 % of planes best below 0.020, Y slope **+0.65 %** (4.859 against
+>   4.828; 0.6 % at 0.006). The summed χ² still favours 0.020. Conclusions unchanged.
+> - The old products are kept beside the new ones: `$WORK_DATA/paper2_hits/sps/resim_sps_dp0.006_95-3-2.parquet`,
+>   `dpscan_d{550,700}_95-3-2grid.parquet`.
+> The numbers below are as first written.
 
 ## Numbers (inclined view, 3000 planes per row)
 
@@ -37,7 +56,7 @@ noise, no residual. Statistical error of a median ratio: 0.003–0.004.
 5. **What the far hits are is not established** (second beam particles in the 3.84 µs window, δ electrons). They are
    also where the waveform fit's tail is: W within 5° of the stage angle is 92–93 % on planes with no far hit, 86–90 %
    with one, 51–56 % with two or more (a third of the planes; their χ²/dof is twice the others'). That answers the
-   IIa §6 question about W's 77–79 % in5 at SPS against 96–97 % on the bench.
+   II §6 question about W's 77–79 % in5 at SPS against 96–97 % on the bench.
 
 ## A model finding on the way: the SPS rows carry the bench Dp
 
@@ -64,15 +83,16 @@ Result on run57 d550 (191 V/cm), 200 planes per view, Dp = 0.003 / 0.006 / 0.009
 - **The fitted slope moves by 1.4 %** (Y) between 0.020 and 0.006. On these rows v is set from W at the stage angle, so
   the angle is unaffected by construction; where v is independent (the CF4 known-angle rows) a 1–2 % scale shift is
   inside the quoted 0.98 ± 0.03, but it has not been measured there.
-- The d700 scan (`dpscan_d700.parquet`) was still running when this was written.
+- **run57 d700 (243 V/cm) agrees:** the median plane's χ² is lower at every Dp below 0.020 in both views, 91–93 % of planes
+  have their best χ² below 0.020, and the Y slope moves by 0.6 % (4.855 against 4.828 µm/ns).
 
 ## Files
 
 - `sps_resim.py` → `$WORK_DATA/paper2_hits/sps/resim_sps.parquet`, summary `results/sps_resim.json`
 - `sps_outliers.py` → `results/sps_outliers.json` (also holds the plain line without far hits, per row)
 - `sps_dp_scan.py` → `$WORK_DATA/paper2_hits/sps/dpscan_d{550,700}.parquet`
-- Figure: IIb `fig:knownangle` (`papers/tpc_mixing_review/scripts/make_figures.py:known_angle`)
-- Text: IIb §5 "A known angle in the beam" and conclusions; IIa §6 (W's tail) and §4.3
+- Figure: III `fig:knownangle` (`papers/tpc_mixing_review/scripts/make_figures.py:known_angle`)
+- Text: III §5 "A known angle in the beam" and conclusions; II §6 (W's tail) and §4.3
 
 ## Not done / limits
 
