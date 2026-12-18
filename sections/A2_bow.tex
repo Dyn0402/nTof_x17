@@ -152,23 +152,21 @@ limits: a Rohacell glued over its whole face, which bends together with the boar
 which only shares the deflection of the board. A partial glue lies between the two. The thin back foil behind the
 Rohacell is not included. At a gas overpressure of 3\,mbar, the model gives a depth of 0.94\,mm for the glued Rohacell
 and 1.18\,mm for the Rohacell that is not glued. At 5\,mbar the two limits are 1.25 and 1.44\,mm. The result also
-depends on how firmly the edge of the board is held in its plane. With this included, the depth at 3\,mbar is between
-0.67 and 1.61\,mm. This is between about one third and all of the measured depth of 1.3 to 1.9\,mm. The model reaches
-a depth of 1.2\,mm at an overpressure of 1.7 to 9.5\,mbar, depending on the mounting, and at 3.1 to 4.6\,mbar for the
-nominal edge. The weight of the board gives 0.06 to 0.18\,mm on the bench. The tension of the mesh, about 12\,N/cm,
-adds about 0.1\,mm or less without overpressure. The overpressure of the chambers was not recorded. A gas
-overpressure of a few mbar can therefore explain most or all of the measured depth. It is the largest of the loads
-we can compute. A shape built into the board when it was laminated would add to it, and we cannot compute that shape.
-\askDylan{Rewritten 2026-12-17 after your comments: the 60\,\textmu m back foil is left out of the model, and the glue
-of the Rohacell runs from perfect to none. The earlier text took the Rohacell and the back foil as one glued sandwich.
-The foil then sits 5\,mm from the board and stiffens the panel strongly, which is why the thicker foil lowered the depth
-(0.68 to 0.47\,mm). Without the foil, the foil thickness changes nothing (0.93 to 0.94\,mm). The thinner board does bow
-more, as expected: the 1.6\,mm board of the CAD gave 0.25 to 0.44\,mm at 3\,mbar, against 0.94 to 1.18\,mm for the
-0.53\,mm board. The depths are the model's values of the measured observable (the fitted dish), not its dip at
-150\,mm. Shape test (route through $w_0$, nine views): the Rohacell not glued fits best ($\Sigma\chi^2 = 781$), the
-glued Rohacell less well (952), and the glued sandwich with the foil worst (1328); a uniform curvature gives 1065. The
-route through the positions cannot tell them apart (105--107). This leans toward a partial glue, but every shape is a
-poor fit for 63 degrees of freedom, so we do not quote it in the text. Numbers: \texttt{MX17\_Geant/mechanics/pcb\_bow/REPORT.md}, scenarios \texttt{N\_*}.}
+depends on how firmly the edge of the board is held in its plane. We do not know how the edge was held on the bench,
+and it may only have been taped. With the edge between fully held and free to slide, the depth at 3\,mbar is between
+0.67 and 1.61\,mm. The model reaches a depth of 1.2\,mm at an overpressure of 1.7 to 9.5\,mbar, depending on the
+mounting. The weight of the board gives 0.06 to 0.18\,mm on the bench. The tension of the mesh, about 12\,N/cm, adds
+about 0.1\,mm or less without overpressure. The overpressure of the chambers was not recorded. A shape built into the
+board when it was laminated would add to all of this, and we cannot compute that shape.
+
+The glue, the edge and the overpressure are all unknown, so the model gives only a rough estimate, with a large
+uncertainty. However, the estimate is of the same size as the measured depth of 1.3 to 1.9\,mm. A gas overpressure of
+a few mbar on a board 0.5\,mm thick is therefore a reasonable explanation of the bow. It is the largest of the loads
+we can compute.
+% Numbers: MX17_Geant/mechanics/pcb_bow/REPORT.md, scenarios N_* (no back foil; glue perfect to none; edge held to free).
+% Shape test (route through w0, nine views): Rohacell not glued 781, glued 952, a uniform curvature 1065, for 63 dof;
+% every shape is a poor fit, so it is not quoted. Dylan 2026-12-18: "ball park reasonable with large uncertainty".
+
 
 \subsection{Correction, and its transfer to the beam}\label{sec:bowcorr}
 The bow enters the reconstruction in only two places: the conversion of the fitted transverse rate into an angle, and

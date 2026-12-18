@@ -106,5 +106,5 @@ Section 3
 
 - Appendix B (efficiency, 7 pages with two pages of event displays) and Appendix C (bow, 3 pages) are as in v2.
 - Angular resolution before the gas section is still my choice. Gas first is a swap of two lines in `main.tex`.
-- The parked Appendix H of v2 (report, Section 6): Paper IIa, the report, or cut.
+- The parked Appendix H of v2 (report, Section 6): Paper II, the report, or cut.
 - Nothing has been read end to end as a reader would. The joins around the cuts need a pass by Dylan.
