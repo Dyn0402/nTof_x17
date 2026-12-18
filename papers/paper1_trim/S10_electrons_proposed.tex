@@ -1,0 +1,74 @@
+\section{From muons to electrons}\label{sec:electrons}
+\sectionstate{partial}{v3 2026-11-30: new section made of ``What the resolution means for a pair'' (old 6.2) and the electron half of the old Section 9. The $\delta$-ray half of the old Section 9 is now \cref{sec:delta}. The opening paragraph is new.}
+%%S 1. Opening paragraph: The three sentences that list the subsections go. The subsection titles follow directly.
+The results of the previous sections were measured with cosmic muons and high-energy beam particles, for which a
+straight track is an excellent model. This section discusses what these results mean for the leptons of a few MeV that
+the chambers were built for.
+
+
+\subsection{The resolution of the chamber and the scattering in front of it}\label{sec:pointing}
+%%S 2. Section 10.1, the chamber against the scattering in front of it: Removed: the 1.3° of the two chambers alone, "a chamber with a better resolution would improve it only slightly", the 0.2 % of the pointing variance from the position resolution, and "here again, the resolution of the chamber itself is not the limit". Added: the 18 MeV statement, which Section 2.3 loses in its own suggestion 11.
+\Cref{sec:requirement} set the requirement of an angular resolution of about one degree. This scale is set by the
+scattering of the leptons before they are measured. Chamber~A meets this requirement. To see what this means for a
+pair, consider again the symmetric pair at the $^4$He edge, with two leptons of 9.8\,MeV. The scattering in 20\,cm of
+air alone gives an uncertainty on the opening angle of 2.0\textdegree. With the resolution of chamber~A,
+0.7\textdegree, the two effects together give 2.2\textdegree, where a resolution of 1\textdegree{} gave
+2.4\textdegree{} (\cref{sec:requirement}). The chamber is therefore not what limits the measurement of the opening
+angle.
+
+The same track can be extrapolated back to test whether the particle came from the target. Using
+\cref{eq:pointing}, a track with an angular resolution of 0.76\textdegree{} (0.69\textdegree) points back to a
+target 230\,mm away with an uncertainty of 3.0\,mm (2.8\,mm). For the leptons these chambers were built to measure,
+the multiple scattering in the air and in the entrance foils of the chamber produces a larger uncertainty at the
+target at every energy: 4.5\,mm at 16\,MeV, 8.8\,mm at 8\,MeV and 17\,mm at 4\,MeV \TR{T-tab:material}. For this
+reason the material of the entrance foils deserves attention. Below about 18\,MeV the material of the chamber in
+front of the drift gas alone deflects a lepton by more than the 1\textdegree{} that the chamber resolves
+(\cref{sec:material}), and the 9\,\textmu m of copper on the cathode alone scatters the leptons as much as the
+20\,cm of air.
+
+\subsection{Scattering in the drift gas}\label{sec:gasscatter}
+For electrons and positrons of 3 to 16\,MeV the track is not straight even inside the chamber, since
+they scatter in the gas while they are being measured. None of the data sets of this paper contains such electrons
+with a known direction, so we cannot measure this effect here. Instead, we estimate its size with a Geant4 simulation.
+
+%%S 3. Section 10.2, the simulation: The remark on the physics list goes to the TR.
+The simulation uses Geant4~\cite{Agostinelli2003Geant4,Allison2016Geant4} (version 11.4.3) with the physics list
+G4EmStandardPhysics\_option4. A particle
+enters 30\,mm of the bench gas, the design drift gap, at normal incidence. \Crefp{fig:gasscatter}{a} shows a few of
+the simulated paths at true scale. A 3\,MeV electron typically ends about half a millimeter away from the extension of
+its initial direction.
+
+%%S 4. Section 10.2, the scattering angles: The agreement with the Highland formula goes. The caption of the figure says that the thin lines are the Highland formula, and panel (b) shows the agreement.
+An 8\,MeV electron changes direction by 0.96\textdegree{} between entering and leaving the gap, and a 3\,MeV electron
+by 2.4\textdegree. These are the widths of the Gaussian core of the angle distribution. The TPC samples the path uniformly along the gap, so we fit a straight line to each
+simulated path sampled in the same way. The direction of this fitted line differs from the direction at entry by
+0.56\textdegree{} at 8\,MeV and by 1.4\textdegree{} at 3\,MeV.
+
+%%S 5. Section 10.2, the two conclusions: Removed: the single large scatter that moves the path by more than one strip pitch (about 1 % of the electrons at 3 MeV), and the sentence that the gas, the foils and the air each add a contribution, which is merged into the sentence that follows it.
+Two conclusions follow. First, the chamber cannot see this bend. For a typical 3\,MeV electron the path deviates from
+its fitted line by only 0.04\,mm rms, well below the position resolution. The fit is therefore as good as for a muon,
+and nothing identifies the event as scattered. Second, the size of the effect is comparable to the resolution of the
+chamber itself. For leptons below about 6\,MeV, the direction of the fitted line in the gas differs from the direction
+with which the particle entered by more than the 0.7\textdegree{} measured on muons (\crefp{fig:gasscatter}{b}). The
+resolution of \cref{sec:angle} is therefore only the contribution of the detector. We have not combined it with the
+scattering in the gas, in the foils and in the air into one resolution. In addition, the simulation covers only normal
+incidence. A particle that crosses the gap at an angle has a longer path in the gas, and it scatters more.
+
+\begin{figure}[tbp]
+  \centering
+  \figorbox{gas_scatter_g4}{simulated electron paths in the drift gas and the angle they cost}
+  \caption{Multiple scattering in 30\,mm of drift gas (Ar/iC$_4$H$_{10}$ 95/5 at 1\,atm, $2.5\times10^{-4}$
+  radiation lengths), simulated with Geant4 at normal incidence. (a) Five simulated paths each for a 4\,GeV muon and
+  for electrons of 16, 8 and 3\,MeV, drawn at true scale, with the straight line fitted to one of them (dashed). The
+  groups are offset vertically. (b) The width of the Gaussian core of the angle between entry and exit (black
+  circles) and of the angle between the fitted line and the direction at entry (orange squares), in one projection,
+  as a function of the kinetic energy. The thin lines show a Gaussian model with the width of the Highland formula.
+  The dashed line shows the resolution of the chamber measured on muons.}
+  \label{fig:gasscatter}
+\end{figure}
+
+%%S 6. Section 10.3, what the forward model leaves out: The subsection becomes the last paragraph of Section 10.2. The third case, events set aside as discharges, goes: its numbers (0.47 %, 0.76 %, 1.0 %) are in Section 6.4 and Appendix A, and the veto that counts strips per cluster is TR Section 8.4. This also removes the second value of the edge loss (1.0 % here, 0.9 points in Section 6.4).
+Two further cases lie outside a model of one straight track, and are not measured in this paper. The first is a
+low-energy electron that stops, or scatters through large angles, inside the gap. Such an electron leaves a deposit
+that does not span the gap as a column, and the reconstruction does not search for it. The second is a track with a
+single hard scatter (a kink), which is fitted with one line.
