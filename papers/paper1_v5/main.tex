@@ -38,6 +38,9 @@
 % and falls back to the copy that papers/standalone.py puts in this folder. Run it before `overleaf.sh push`.
 \IfFileExists{../paper1_techreport/main.aux}{\externaldocument[T-]{../paper1_techreport/main}}{\externaldocument[T-]{xref_paper1_techreport}}
 \newcommand{\ofTR}{ of the technical report~\cite{MX17TR}}
+% Short pointer to the technical report (Dylan, 2026-12-18): \TR{T-app:x} prints "[16, Section 9.2]", the standard
+% citation with a locator, instead of "Section 9.2 of the technical report [16]". It replaces \cref*{T-..}\ofTR{}.
+\newcommand{\TR}[1]{\cite[{\cref*{#1}}]{MX17TR}}
 % Drift velocity: v_d everywhere (Dylan, feedback note 2026-11-06)
 \newcommand{\vd}{v_\mathrm{d}}
 % A figure that may not exist yet: includes figures/<name>.pdf when it is there, else draws a labeled box, so the

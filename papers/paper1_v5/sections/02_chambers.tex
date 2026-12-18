@@ -6,7 +6,7 @@
 \sectionstate{partial}{\texttt{docs/detector\_spec/CONSTRUCTION\_DOSSIER.md} (every fact below with its source and the
 open conflicts); Stephan's notes of 2026-11-24; the 3498-A offer and stack-up; production Gerbers; bench run
 configurations (who bulked each board and when). v2 2026-11-25: rewritten from the dossier; Tables 1 and 2 replaced by
-the stack figure; the production details moved to \cref*{T-app:construction}\ofTR{}.}
+the stack figure; the production details moved to \TR{T-app:construction}.}
 
 Five chambers were built to the same design. We call them A--E. Chambers A--D were installed at n\_TOF, and chamber~E was
 tested in the SPS H4 beam (\cref{sec:setups}). The chambers were designed at CEA Saclay in early 2025. The
@@ -32,12 +32,12 @@ strips, one for each view, and in that layout the two views see the charge diffe
 square copper pads, each joined by its own via to an X strip or a Y strip in the layers below, as in the CAST
 Micromegas~\cite{Abbon2007CAST}. The pads alternate between the two views in a checkerboard
 (\crefp{fig:chamber}{c}). Both views then collect charge from the same pads, so they see the same charge. The cost of
-this choice is one via per pad (\cref*{T-app:pattern}\ofTR{}). We measure the charge seen by the two views in
+this choice is one via per pad \TR{T-app:pattern}. We measure the charge seen by the two views in
 \cref{sec:balance}, and we use its equality to pair the views in \cref{sec:pairing}.
 
 \textbf{(2) A resistive Micromegas in TPC mode.} The resistive layer protects the chamber against discharges, which a
 pulsed, high-intensity facility makes likely. On the bench a discharge costs no measurable dead time
-(\cref*{T-app:discharges}\ofTR{}). The resistive layer also spreads the charge of each avalanche along the resistive strips. In a
+\TR{T-app:discharges}. The resistive layer also spreads the charge of each avalanche along the resistive strips. In a
 TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the
 footprint of the avalanche already cause. It therefore adds to the bias of per-strip hit times~\cite{paperIIb}. Once
 the waveforms are fitted with a forward model that includes the charge spreading (\cref{sec:reco}), this costs little.
@@ -75,7 +75,7 @@ used resistive strips, which solve this problem with a technique that was alread
 two ends, and covering a length of the strip next to its HV contact adds resistance, as in the ATLAS NSW and CLAS12
 Micromegas~\cite{Alexopoulos2011,Acker2020MVT}. The strips are 486\,\textmu m wide on a 780\,\textmu m pitch, the
 pitch of the pads, and the gaps between them lie over the pad centers
-(\cref*{T-app:resistivechoice}\ofTR{}).
+\TR{T-app:resistivechoice}.
 
 \textbf{(4) Strip direction and passivation.} The resistive strips run along $y$. The HV reaches each strip through a
 copper contact at each of its two $y$ ends. If the mesh were above the strip right next to this contact, the
@@ -106,7 +106,7 @@ The drift gap is set by the aluminum frame of the chamber, and it is lined by a 
 boards (\cref{sec:edge}). The mesh is at ground. The resistive strips are at $+HV_\mathrm{resist}$, which sets the amplification gain. The
 cathode is at $HV_\mathrm{drift}$, which sets the drift field $E=HV_\mathrm{drift}/g$, with $g$ the measured gap
 (\cref{sec:gap}). The chamber is described layer by layer in
-\cref*{T-app:layout}\ofTR{}.
+\TR{T-app:layout}.
 
 \begin{figure}[tbp]
   \centering
@@ -126,13 +126,13 @@ strips onto one electronics channel. This joining is called \emph{multiplexing},
 electronics channels that a chamber needs by two or four. We chose not to multiplex. At n\_TOF the gamma flash and the
 neutron-induced background can put many strips above threshold in one event, and with multiplexing a hit could no longer
 be assigned to a single strip. All the data in this paper were taken with every strip read, which is 1024 channels per
-chamber. The multiplexing cards are described in \cref*{T-app:readout}\ofTR{}.
+chamber. The multiplexing cards are described in \TR{T-app:readout}.
 
 The strips are read by the DREAM front-end electronics~\cite{Flouzat2014DREAM}, which sample the signal of each strip
 every 60\,ns. DREAM was designed for the Micromegas trackers of CLAS12~\cite{Acker2020MVT}, and not for a TPC. We used it
 because it was available at Saclay when the chambers were built. As this paper shows, it serves the TPC mode well.
 The electronics sit 1.5 to 2\,m from the chamber, and the large capacitance of the strips and the cables is discussed
-in \cref*{T-app:readout}\ofTR{}.
+in \TR{T-app:readout}.
 \askDylan{Multiplexing: the reason not to multiplex is from your note of the 12-15 meeting (``multiplicity of the gamma
 flash''). Is the wording right? The DREAM sentence: ``serves the TPC mode well'' rests on the angular resolution and
 the efficiency; tone it down if you prefer.}
@@ -166,12 +166,12 @@ We measured the sheet resistance of the resistive strips of chamber~A in two way
 laboratory read the resistance of the board of chamber~A with a probe of two parallel bars. Converted with the geometry
 of the probe, this reading gives $4.7\pm0.9$\,M$\Omega/\square$. In the data, the charge of an avalanche spreads along
 the resistive strips at a speed that is set by the sheet resistance. We have three readings of this speed from the
-data, which differ in how they separate it from the diffusion of the drifting electrons (\cref*{T-app:rhos}\ofTR{}).
+data, which differ in how they separate it from the diffusion of the drifting electrons \TR{T-app:rhos}.
 Their mean gives $4.0\pm1.0$\,M$\Omega/\square$, where the uncertainty is mostly the spread between the three readings.
 The two values agree within their uncertainties. On chambers B, D and E the charge spread is also lower than the probe reading of the board. The ratio of
 the two is 0.77 on average, and each of the four chambers agrees with this common ratio within 16\,\%. The notebook of
 the production does not record which board went into which chamber. This comparison therefore rests on a match of boards
-to chambers that we infer from the resistances and the dates of the production (\cref*{T-app:rhos}\ofTR{}). The sheet
+to chambers that we infer from the resistances and the dates of the production \TR{T-app:rhos}. The sheet
 resistance also differs between the chambers. From the charge spread it ranges from 2.3\,M$\Omega/\square$ on chamber~D
 to 5.6\,M$\Omega/\square$ on chamber~E.
 \askDylan{2026-12-18: the table and this paragraph give chamber~A's sheet resistance as the mean of the three readings
@@ -200,7 +200,7 @@ over the pattern.
 In front of the drift gas the chamber has 0.11\,\% of a radiation length (\crefp{fig:pies}{a}). The copper of the
 drift cathode is 59\,\% of it, and the window and the cathode Kapton make up most of the rest. This material deflects
 an 8\,MeV electron by 2.2\textdegree{} rms in each projection, a 4\,MeV electron by 4.2\textdegree{} and a 16\,MeV
-electron by 1.1\textdegree{} (\cref*{T-fig:frontscatter}\ofTR{}). The air between a target and the chamber adds to this. At n\_TOF,
+electron by 1.1\textdegree{} \TR{T-fig:frontscatter}. The air between a target and the chamber adds to this. At n\_TOF,
 the 200\,mm of air raise the total to 0.17\,\% of a radiation length and the deflection at 8\,MeV to 2.9\textdegree.
 Below about 18\,MeV the scattering in front of the drift gas is therefore larger than the 1\textdegree{} that the
 chamber resolves. For leptons of a few MeV, this scattering, and not the chamber itself, limits the angle measurement
@@ -211,7 +211,7 @@ readout board is about 70\,\% of it, and most of that is the copper of the pads,
 drift gas, where the track has already been measured. It matters only through particles that scatter back into the
 drift gas, and in a Geant4 simulation of a chamber these are 0.5\,\% of the events for electrons and positrons of 2 to
 18\,MeV. Every layer of the chamber, with its thickness and the scattering it causes alone, is listed in
-\cref*{T-app:material}\ofTR{}.
+\TR{T-app:material}.
 
 \begin{figure}[tbp]
   \centering
@@ -220,7 +220,7 @@ drift gas, and in a Geant4 simulation of a chamber these are 0.5\,\% of the even
   of the drift gas: the window (Mylar and its aluminum), the 5\,mm gas gap, and the Kapton and copper of the drift
   cathode. (b) The whole chamber, from the window to the back foil, by part. ``Other'' is the amplification gap and
   the resistive strips. Every layer and its numbers, and the scattering angle that the material in front of the drift
-  gas causes against the electron energy: \cref*{T-app:material}\ofTR{}.}
+  gas causes against the electron energy: \TR{T-app:material}.}
   \label{fig:pies}
 \end{figure}
 \askDylan{Pie charts as you asked (2026-12-16). The old panel (c), the scattering angle against energy, repeated
@@ -238,4 +238,4 @@ The process works, as chamber~A shows. However, several steps could fail, and wi
 five chambers came out with different defects. Chamber~A and chamber~B are uniform. Chambers C and D discharge over
 their whole area, and chamber~E has bands of broken resistive strips (\cref{app:beam}). The production steps, the
 failure modes and what was seen on each chamber at production are described in
-\cref*{T-app:construction}\ofTR{}.
+\TR{T-app:construction}.
