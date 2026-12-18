@@ -4,6 +4,40 @@
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
 
+## Board-to-chamber match and sheet resistance per chamber in Paper I — updated 2026-12-18 (dylan-MS-7C84)
+
+**Resume:** board map adopted and in both papers; next: Dylan reviews the T2 sheet-resistance text, Stephan confirms PCB numbers.
+
+**Goal:** codify the board-to-chamber match (resistances + notebook dates) and quote the sheet resistance transparently in
+Paper I (chamber A) and the technical report (all chambers, all three charge-spread readings).
+
+**Done:**
+- Map ADOPTED by Dylan 12-18: A = PCB 2, B = PCB 4, C = PCB 3, D = PCB 6, E = PCB 1 (ledger §2, `docs/detector_spec/board_matching_2026-12-17/README.md`).
+- Per-chamber sheet resistance DECIDED 12-18: mean of the three charge-spread readings (pass 1, joint X+Y, third neighbour);
+  uncertainty = their spread (floor 12 %) ⊕ 5 % on K. A 4.0 ± 1.0, B 2.9 ± 0.4, C 2.8 ± 1.0, D 2.3 ± 0.3, E 5.6 ± 0.7 MΩ/□.
+  Boards quoted only as probe-converted MΩ/□ (never the raw multimeter MΩ as a sheet resistance).
+- Tech report T2 (`app:rhos`): the three readings explained one by one (how each handles drift diffusion, weaknesses),
+  Table 3 with all three, board-match paragraph + Table 4 + caveats + askStephan. Chamber/board ratio 0.77 for all four
+  matched chambers within 16 % (rms 10 %; 25 % with pass 1 alone).
+- Paper I §2: chamber A 4.0 ± 1.0 (charge spread) vs 4.7 ± 0.9 (board); others within 16 %; table row updated.
+- Fixed: D2 wash current rose 1.65 → 3.1 µA (was "fell to 3.1 nA"); ledger mesh-tension row now "batch of 19 June".
+- Pushed to origin main and to Overleaf paper1_v5 + paper1_techreport.
+
+**Next steps:**
+1. Dylan reads T2 "Sheet resistance of the resistive strips" (tech report p. 14–16) and Paper I §2 paragraph after Table 1.
+2. Review the 12 % floor and 5 % on K (my choice; without the floor D would be ± 0.2).
+3. Stephan: which PCB numbers went into the 12 June bulk and the 19 June batch (askStephan box in T2).
+
+**Gotchas / decisions:**
+- χ² values of the matching (1.4/1.7/6.6) come from `match.py` (mean of three readings); the table numbers from `paper_numbers.py`.
+- The match is an inference: 17 % chance-level with the date cut; PCB 5 never mentioned; PCB 1 waits 10 → 19 June.
+- The 3 readings share most bench data: spread = method uncertainty, not averaged down.
+
+**Key files & commands:**
+- `docs/detector_spec/board_matching_2026-12-17/paper_numbers.py` → `paper_numbers.txt` (all quoted numbers)
+- `docs/detector_spec/sheet_resistance_2026-12-16/synthesis.py` (the three readings)
+- `papers/paper1_techreport/sections/T2_design_production.tex`, `papers/paper1_v5/sections/02_chambers.tex`
+
 ## Paper I v5 feedback note worked through (shorter body) — updated 2026-12-17 (dylan-MS-7C84)
 
 **Resume:** nothing running. Dylan reads the joins around the moved text; new items go in the hub note "Paper I v5 Feedback".
