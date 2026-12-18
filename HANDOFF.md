@@ -4,6 +4,38 @@
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
 
+## Paper I pillars/bow wording, X asymmetry placed, Paper II merge, II/III names — updated 2026-12-18 (dylan-MS-7C84)
+
+**Resume:** Done and pushed. Next: Dylan reads the two new paragraphs (TR registration, Paper II K) and renames the Overleaf titles.
+
+**Goal:** close the open Paper I items left by session edd8bcff (17 Dec) and unblock Paper II.
+
+**Done:**
+- v5 table row: pillars "0.6 mm on the bulk mask, slightly wider as made". TR T2: mechanism (UV dose largest at the top,
+  developer removes more at the bottom, top wider), microscope 0.69–1.05 mm, notebook 940/670 µm; question box gone.
+- v5 `A2_bow.tex`: model is a ballpark with large uncertainty (glue, edge possibly only taped, overpressure unknown).
+- X neighbour asymmetry: out of parked T6. Cause (strip registration) → TR T2 `sec:xasym`; K = −0.77 ± 0.13 and the
+  symmetric-model cost → Paper II §4 (new bib entry `paperItr`). Reconciled: K is a data-on-data regression
+  (`wft/xasym.py`), the sharing study measures no K; 44/116 µm match `wft/xasym_maps.json`.
+- Paper II Overleaf "conflict": Overleaf tip f7372f43 = repo 02b1e5af text; adopted (293a8d72), then pushed.
+- IIa → Paper II, IIb → Paper III in current docs (naming note in `papers/README.md`; BibTeX keys unchanged).
+- Ledger §0b records Dylan's 12-18 decisions (chamber B rings = n_TOF detail, not in Paper I).
+
+**Next steps:**
+1. Dylan: read TR T2 "Registration of the resistive strips" and Paper II §4 K paragraph (new prose, unreviewed).
+2. Dylan: rename the Overleaf projects "MX17 Paper IIa/IIb …" to Paper II / Paper III in the web page.
+3. Remaining T6 items (two-track fit history, rescue, pairing, what could be recovered): keep, move or cut — open.
+4. ~25 askDylan boxes in v5 and ~24 in the TR: writing decisions, deferred by Dylan.
+
+**Gotchas / decisions:**
+- v5 and the TR build locally against `../paper1_v2/refs.bib` (frozen v2), so don't rename cite keys there.
+- Build: pdflatex v5, pdflatex TR, then bibtex + pdflatex ×2 each (xr); no latexmk on PATH (`~/bin/latexmk`).
+
+**Key files:**
+- `papers/paper1_techreport/sections/T2_design_production.tex` (pillars, registration), `T6_parked.tex`
+- `papers/paper1_v5/sections/02_chambers.tex`, `A2_bow.tex`; `papers/paper2/sections/04_forward_model.tex`
+- `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md` §0b
+
 ## Board-to-chamber match and sheet resistance per chamber in Paper I — updated 2026-12-18 (dylan-MS-7C84)
 
 **Resume:** board map adopted and in both papers; next: Dylan reviews the T2 sheet-resistance text, Stephan confirms PCB numbers.
