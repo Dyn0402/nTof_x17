@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""make_material_pies.py -- Paper I (v5 Section 2): the material of a chamber in two pie charts and one curve.
+"""make_material_pies.py -- Paper I (v5 Section 2): the material of a chamber in two pie charts.
 
     .venv/bin/python papers/paper1_v2/figs/make_material_pies.py
 
 Dylan, 2026-12-16: the material section of the paper is cut down to pie charts, with the weight on the material in
 front of the drift gas, and the full layer-by-layer stack (make_material_stack.py, Figure and Table of the technical
-report) goes to the technical report. Three panels:
+report) goes to the technical report. Two panels:
   (a) x/X0 of the chamber in front of the drift gas (window, gas gap, cathode), by layer. The air between the target
       and the window is left out: it belongs to a setup, not to the chamber (Dylan, 2026-12-16).
   (b) x/X0 of the whole chamber, window to back foil, by part.
-  (c) the rms multiple-scattering angle per projection that the material in front of the drift gas causes, against the
-      electron kinetic energy (Highland on the summed x/X0), with the 1 degree benchmark of Section 1.
+Dylan, 2026-12-18: the third panel (scattering angle against energy) repeated Figure 2(b) of the paper and moved to
+the technical report as its own figure, make_material_scatter.py. The theta0 numbers stay in the json for the text.
 Numbers come from the same LAYERS list as make_material_stack.py, so the two figures cannot disagree.
 
 Writes out/material_pies.{pdf,png,json}.
@@ -44,7 +44,6 @@ WHOLE = [('front', 'in front of drift gas', ('window_al', 'window', 'gap5', 'kap
          ('roh', 'Rohacell', ('roh',), '#e3d3a4'),
          ('back', 'back foil', ('backfoil', 'backfoil_al'), '#5aa9d6'),
          ('other', 'other', ('ampgap', 'esl'), '#cccccc')]
-RES_DEG = 1.0          # the benchmark angular resolution of Section 1
 TS = (4, 8, 16)
 
 
@@ -75,34 +74,14 @@ def main():
     missing = set(xs) - used - {'air'}
     assert not missing, f'layers not in a slice: {missing}'
 
-    fig = plt.figure(figsize=(6.1, 3.9))
-    gs = fig.add_gridspec(2, 4, height_ratios=[1, 0.9], width_ratios=[0.8, 1.0, 0.8, 1.0], left=0.03, right=0.99,
-                          top=0.90, bottom=0.11, wspace=0.05, hspace=0.62)
+    fig = plt.figure(figsize=(6.1, 1.95))
+    gs = fig.add_gridspec(1, 4, width_ratios=[0.8, 1.0, 0.8, 1.0], left=0.03, right=0.99, top=0.80, bottom=0.03,
+                          wspace=0.05)
     axa, axb = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 2])
-    axc = fig.add_subplot(gs[1, 0:4])
-    axc.set_position([0.12, 0.11, 0.84, 0.33])
     x_front = pie(axa, FRONT, xs, 'in front of the drift gas')
     x_whole = pie(axb, WHOLE, xs, 'whole chamber')
-
-    T = np.linspace(2, 20, 200)
-    th = np.degrees([mc.highland(x_front, t) for t in T])
-    th_air = np.degrees([mc.highland(x_front + xs['air'], t) for t in T])
-    axc.plot(T, th, color=ps.MODEL, lw=1.6, label='chamber')
-    axc.plot(T, th_air, color=ps.MODEL, lw=1.0, ls='--', label='+ 200 mm of air')
-    axc.axhline(RES_DEG, color=ps.ACCENT, lw=0.9, ls=':')
-    axc.text(2.2, RES_DEG * 1.06, '1°', color=ps.ACCENT, fontsize=7.5, ha='left', va='bottom')
-    axc.set_yscale('log')
-    axc.set_ylim(0.4, 10)
-    axc.set_yticks([0.5, 1, 2, 5, 10])
-    axc.set_yticklabels(['0.5°', '1°', '2°', '5°', '10°'])
-    axc.set_xlim(2, 20)
-    axc.set_xlabel('electron kinetic energy (MeV)')
-    axc.set_ylabel(r'$\theta_0$ per projection')
-    axc.legend(loc='upper right', fontsize=7, handlelength=1.8, borderaxespad=0.3)
-    axc.set_title('multiple scattering in front of the drift gas', fontsize=8, pad=4)
-    for ax, k in zip((axa, axb, axc), 'abc'):
-        ax.text(-0.02 if k != 'c' else -0.10, 1.13 if k != 'c' else 1.04, f'({k})', transform=ax.transAxes,
-                fontweight='bold', ha='left', va='bottom')
+    for ax, k in zip((axa, axb), 'ab'):
+        ax.text(-0.02, 1.13, f'({k})', transform=ax.transAxes, fontweight='bold', ha='left', va='bottom')
     out = HERE / 'out' / 'material_pies'
     ps.save(fig, out)
 

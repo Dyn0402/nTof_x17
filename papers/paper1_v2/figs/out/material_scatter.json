@@ -1,0 +1,32 @@
+{
+ "front_chamber_pct": 0.1056,
+ "cathode_cu_pct": 0.0627,
+ "front_without_cu_pct": 0.0429,
+ "air_200mm_pct": 0.0658,
+ "theta0_front_deg": {
+  "4MeV": 4.209,
+  "8MeV": 2.209,
+  "16MeV": 1.136
+ },
+ "theta0_front_plus_air_deg": {
+  "4MeV": 5.495,
+  "8MeV": 2.884,
+  "16MeV": 1.483
+ },
+ "theta0_cu_alone_deg": {
+  "4MeV": 3.156,
+  "8MeV": 1.656,
+  "16MeV": 0.851
+ },
+ "theta0_front_without_cu_deg": {
+  "4MeV": 2.559,
+  "8MeV": 1.343,
+  "16MeV": 0.69
+ },
+ "theta0_front_without_cu_plus_air_deg": {
+  "4MeV": 4.277,
+  "8MeV": 2.245,
+  "16MeV": 1.154
+ },
+ "notes": "Highland per projection on the summed x/X0; cathode copper 9 um on one side (Stephan, 2026-12-15)."
+}

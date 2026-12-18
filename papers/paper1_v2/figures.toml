@@ -372,11 +372,18 @@ producer = ".venv/bin/python papers/paper1_v2/figs/make_chamber_cad.py"
 note = "2026-12-16: same renders as chamber_cad. Panel (a) is a design stage of June 2025, not the production chamber."
 
 [fig.material_pies]
-title = "v5 Sec. 2: material of a chamber in two pies (x/X0 in front of the drift gas by layer, whole chamber by part) and the scattering angle in front of the drift gas against electron energy"
+title = "v5 Sec. 2: material of a chamber in two pies (x/X0 in front of the drift gas by layer, whole chamber by part)"
 state = "current"
 source = "papers/paper1_v2/figs/out/material_pies.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_material_pies.py"
 note = "2026-12-16 (Dylan): the material section of Paper I cut to pie charts, the stack figure and table to the technical report. Same LAYERS as make_material_stack.py. Air left out of the pies (setup, not chamber); drawn as a dashed curve in (c)."
+
+[fig.material_scatter]
+title = "Technical report, material section: scattering angle in front of the drift gas against electron energy (linear), with the cathode copper alone"
+state = "current"
+source = "papers/paper1_v2/figs/out/material_scatter.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_material_scatter.py"
+note = "2026-12-18 (Dylan): was panel (c) of material_pies, which repeated Figure 2(b) of Paper I; moved to the technical report, y axis linear, cathode copper alone drawn dashed (the part that could be thinned)."
 
 [fig.material_stack]
 title = "Sec. 3: the chamber as a stack of layers: thickness, x/X0 and multiple-scattering angle per layer (replaces Tables 1 and 2)"

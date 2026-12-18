@@ -199,7 +199,7 @@ over the pattern.
 In front of the drift gas the chamber has 0.11\,\% of a radiation length (\crefp{fig:pies}{a}). The copper of the
 drift cathode is 59\,\% of it, and the window and the cathode Kapton make up most of the rest. This material deflects
 an 8\,MeV electron by 2.2\textdegree{} rms in each projection, a 4\,MeV electron by 4.2\textdegree{} and a 16\,MeV
-electron by 1.1\textdegree{} (\crefp{fig:pies}{c}). The air between a target and the chamber adds to this. At n\_TOF,
+electron by 1.1\textdegree{} (\cref*{T-fig:frontscatter}\ofTR{}). The air between a target and the chamber adds to this. At n\_TOF,
 the 200\,mm of air raise the total to 0.17\,\% of a radiation length and the deflection at 8\,MeV to 2.9\textdegree.
 Below about 18\,MeV the scattering in front of the drift gas is therefore larger than the 1\textdegree{} that the
 chamber resolves. For leptons of a few MeV, this scattering, and not the chamber itself, limits the angle measurement
@@ -218,16 +218,14 @@ drift gas, and in a Geant4 simulation of a chamber these are 0.5\,\% of the even
   \caption{The material of a chamber at the center of the active area, in radiation lengths. (a) The layers in front
   of the drift gas: the window (Mylar and its aluminum), the 5\,mm gas gap, and the Kapton and copper of the drift
   cathode. (b) The whole chamber, from the window to the back foil, by part. ``Other'' is the amplification gap and
-  the resistive strips. (c) The rms multiple-scattering angle per projection that the material in front of the drift
-  gas causes for an electron, against its kinetic energy (Highland formula), alone (solid) and with the 200\,mm of air
-  between the target and the window at n\_TOF (dashed). Dotted: an angular resolution of 1\textdegree.
-  Every layer and its numbers: \cref*{T-app:material}\ofTR{}.}
+  the resistive strips. Every layer and its numbers, and the scattering angle that the material in front of the drift
+  gas causes against the electron energy: \cref*{T-app:material}\ofTR{}.}
   \label{fig:pies}
 \end{figure}
-\askDylan{Pie charts as you asked (2026-12-16). A pie of the scattering angle would show the same split as (a),
-since the angles of the layers add in quadrature, roughly in proportion to $x/X_0$. So panel (c) shows the scattering
-against energy instead. The air is left out of the pies (it belongs to the setup) and shown only in (c). The cathode
-copper (9\,\textmu m, one side) was confirmed by Stephan on 12-15.}
+\askDylan{Pie charts as you asked (2026-12-16). The old panel (c), the scattering angle against energy, repeated
+\crefp{fig:pointing}{b} and moved to the technical report on 12-18, with a linear axis and the cathode copper drawn
+alone. The air is left out of the pies (it belongs to the setup). The cathode copper (9\,\textmu m, one side) was
+confirmed by Stephan on 12-15.}
 
 \subsection{Production and quality control}\label{sec:production}
 The CERN MPT workshop produced the readout boards. At Saclay each board then went through four steps. The resistive
