@@ -124,5 +124,11 @@
     "cls": "loss_multi_deposit"
    }
   ]
+ },
+ "muon_data_model_cols": {
+  "run": "Run 1",
+  "event": 7884,
+  "layout": "X | Y columns, data / model rows",
+  "vmax_adc": 2315.7724999999996
  }
 }

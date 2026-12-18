@@ -221,6 +221,13 @@ source = "papers/paper1_v2/figs/out/setups.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_setups.py"
 note = "calls the paper1 bench and SPS drawing scripts; 'reference planes' instead of 'M3'"
 
+[fig.muon_data_model_cols]
+title = "v5 Sec. 3: one chamber-A muon (Run 1, event 7884): X view left, Y view right, data top, model bottom"
+state = "current"
+source = "papers/paper1_v2/figs/out/muon_data_model_cols.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_displays_v2.py --only muon_data_model_cols"
+note = "2026-12-18 (Dylan): muon_data_model rearranged, 3.3 in tall (was 5.3), legend 8 pt inside the X data panel, shared data/model tags on the X|Y border. v2-v4 keep muon_data_model."
+
 [fig.muon_data_model]
 title = "One chamber-A muon (Run 1, event 7884), both views: data and the forward model at the fit"
 state = "current"

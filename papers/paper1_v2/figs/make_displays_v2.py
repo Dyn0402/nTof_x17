@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make_displays_v2.py -- Paper I v2 event displays, recombined from the existing producers (2026-11-10).
 
-    WORK_DATA=~/work_data .venv/bin/python papers/paper1_v2/figs/make_displays_v2.py [--only muon_data_model,two_particle_ab,
+    WORK_DATA=~/work_data .venv/bin/python papers/paper1_v2/figs/make_displays_v2.py [--only muon_data_model,muon_data_model_cols,two_particle_ab,
                                                                                     not_straight,loss_gallery]
 Writes papers/paper1_v2/figs/out/{muon_data_model,two_particle_ab,not_straight,loss_gallery_1,loss_gallery_2}.{pdf,png}
 and displays_v2.json (run / event of every displayed event).  Event selection and display style are those of
@@ -107,6 +107,82 @@ def muon_data_model(D=None):
     print('wrote muon_data_model', flush=True)
 
 
+TAG = {'data': dict(fc='#dce9f7', ec='#7a9cc6'), 'model': dict(fc='#fbe3cf', ec='#d0955c')}
+
+
+def muon_data_model_cols(D=None):
+    """muon_data_model rearranged for Paper I v5 (Dylan, 2026-12-18): X view left, Y view right, data top, model
+    bottom; no gap between the views, a small one between the rows; x shared per column; one "data" and one "model"
+    tag (pastel boxes) centred on the X|Y border; the legend inside the X data panel, as large as fits clear of the
+    cells and lines (8 pt; 8.5 just fits); 3.3 in tall (was 5.3). The v2-v4 papers keep muon_data_model."""
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import MultipleLocator
+    ev = 7884
+    r = pickle.load(open(os.path.join(CACHE, f'principle_{ev}.pkl'), 'rb'))
+    v_mm = float(r['v_drift']) * 1e-3
+    g = evd.GAP
+    t0m = np.mean([r['views'][v]['t0'] for v in 'xy'])
+    tlim = (t0m - 5.0 / v_mm, t0m + (g + 7.0) / v_mm)
+    half = 7.5
+    allW = np.concatenate([np.asarray(r['views'][v]['W'], float).ravel() for v in 'xy'])
+    vmax = max(float(np.percentile(allW, 99.5)), 60.0)
+    fig, axs = plt.subplots(2, 2, figsize=(ps.FULL[0], 3.3), sharex='col', sharey=True)
+    fig.subplots_adjust(left=0.095, right=0.80, bottom=0.135, top=0.915, wspace=0.0, hspace=0.05)
+    pc = None
+    for j, v in enumerate('xy'):
+        d = r['views'][v]
+        dt = t0m - float(d['t0'])
+        cen = float(d['p0'] + d['w'] * 0.5 * g / v_mm)
+        P = np.asarray(d['pos'], float)
+        for i, key in enumerate(('W', 'M')):
+            ax = axs[i, j]
+            pc = evd.cells(ax, np.asarray(d[key], float), P, cen, half, vmax, dt=dt)
+            evd.gap_lines(ax, t0m, v_mm, label=False)
+            ax.set_xlim(cen - half, cen + half)
+            ax.set_ylim(*tlim)
+            evd.reference(ax, float(r['m3'][f'mesh_{v}']), float(r['m3'][f'tan_{v}']), t0m, v_mm)
+            evd.fit(ax, dict(view=v, p0=d['p0'], w=d['w'], t0=float(d['t0']), role='first'), v_mm, dt=dt)
+            ax.tick_params(direction='in', top=True, right=(j == 0), length=2.5)
+            ax.xaxis.set_major_locator(MultipleLocator(5))
+            ax.xaxis.set_minor_locator(MultipleLocator(1))
+            ax.yaxis.set_major_locator(MultipleLocator(200))
+            ax.tick_params(which='minor', direction='in', top=True, length=1.3)
+            for sp in ax.spines.values():
+                sp.set_visible(True); sp.set_color('#555555')
+            if i == 0:
+                ax.set_title(f'{v.upper()} view', fontsize=9, pad=3, loc='center')
+            else:
+                ax.set_xlabel(f'${v}$ [mm]', labelpad=1)
+            if j == 1:
+                sec = ax.secondary_yaxis('right', functions=(lambda t: (t - t0m) * v_mm, lambda z: z / v_mm + t0m))
+                sec.tick_params(direction='in', length=2.5)
+    top, bot, rt = axs[0, 0].get_position(), axs[1, 0].get_position(), axs[0, 1].get_position()
+    ymid = (top.y1 + bot.y0) / 2
+    fig.text(top.x0 - 0.072, ymid, 'drift time [ns]', rotation=90, ha='center', va='center')
+    fig.text(rt.x1 + 0.047, ymid, 'distance from mesh [mm]', rotation=90, ha='center', va='center')
+    xm = (top.x1 + rt.x0) / 2
+    for i, lab in enumerate(('data', 'model')):
+        st = TAG[lab]
+        fig.text(xm, axs[i, 0].get_position().y1 - 0.012, lab, ha='center', va='top', fontsize=8.5, zorder=20,
+                 bbox=dict(boxstyle='round,pad=0.25', fc=st['fc'], ec=st['ec'], lw=0.7))
+    q = axs[1, 1].get_position()
+    cax = fig.add_axes([0.885, q.y0, 0.016, rt.y1 - q.y0])
+    cb = fig.colorbar(pc, cax=cax)
+    cb.set_label('amplitude [ADC]', fontsize=7.5)
+    cb.ax.tick_params(labelsize=7)
+    h = {}
+    for ax in axs.ravel():
+        for hh, ll in zip(*ax.get_legend_handles_labels()):
+            h.setdefault(ll, hh)
+    axs[0, 0].legend([h['reference track'], h['fit']], ['reference track', 'fit'], loc='lower right', fontsize=8.0,
+                     frameon=True, framealpha=0.9, edgecolor='none', handlelength=1.2, borderpad=0.2,
+                     labelspacing=0.15, borderaxespad=0.55, handletextpad=0.4)
+    ps.save(fig, os.path.join(OUT, 'muon_data_model_cols'))
+    INFO['muon_data_model_cols'] = dict(run='Run 1', event=ev, layout='X | Y columns, data / model rows',
+                                        vmax_adc=vmax)
+    print('wrote muon_data_model_cols', flush=True)
+
+
 def two_particle_ab(D):
     T = json.load(open(md.TWO_JSON))['classes']
     rows, ids = [], []
@@ -163,6 +239,8 @@ def main():
     evd.OPT['mark_sat'] = False
     if want('muon_data_model'):
         muon_data_model()
+    if want('muon_data_model_cols'):
+        muon_data_model_cols()
     if want('two_particle_ab') or want('not_straight') or want('loss_gallery'):
         D = md.Data(*md.TREES['tt'], md.DEF_EOS)
         picks = {c: (fid, title, e) for c, fid, title, e in md.a1.PAPER_DET3}
