@@ -18,6 +18,25 @@ the total is 0.17\,\%. This total deflects an 8\,MeV electron by 2.9\textdegree{
 larger than the 1\textdegree{} angular resolution of the chamber, so for leptons of a few MeV the scattering in front
 of the chamber, and not the chamber itself, limits the angle measurement (\cref*{I-sec:pointing}\ofI{}).
 
+\Cref{fig:frontscatter} shows this scattering as a function of the electron energy. The chamber alone deflects an
+electron by more than 1\textdegree{} below about 18\,MeV, and with the air below about 24\,MeV. The copper of the drift
+cathode is the part of this material that could be made thinner. The dashed curve in \cref{fig:frontscatter} shows the
+deflection that this copper causes alone: 1.7\textdegree{} at 8\,MeV. Without the copper, the material in front of the
+drift gas would deflect an 8\,MeV electron by 1.3\textdegree{} instead of 2.2\textdegree{}, and by 2.2\textdegree{}
+instead of 2.9\textdegree{} with the air. The deflections of the layers do not simply add, since they combine roughly
+in quadrature.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{material_scatter}
+  \caption{The rms multiple-scattering angle per projection that the material in front of the drift gas causes for an
+  electron, against its kinetic energy (Highland formula). Solid: the chamber (window, 5\,mm gas gap and drift
+  cathode, 0.11\,\% of a radiation length). Dash-dotted: the same with the 200\,mm of air between the target and the
+  window at n\_TOF. Dashed: the 9\,\textmu m copper of the drift cathode alone (0.063\,\% of a radiation length), the
+  part of this material that could be made thinner. Dotted: an angular resolution of 1\textdegree.}
+  \label{fig:frontscatter}
+\end{figure}
+
 Third, the readout board is the heaviest part of the chamber, mostly because of its copper. However, the board lies
 behind the drift gas, where the track has already been measured, so it matters only through particles that scatter
 back into the drift gas. A Geant4 simulation of a chamber shows that such particles are rare. For electrons and
