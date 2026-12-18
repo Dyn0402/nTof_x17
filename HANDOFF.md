@@ -4,6 +4,39 @@
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
 
+## Paper I v5 Fig. 5(c) to the report, Fig. 7 relaid out — updated 2026-12-18 (dylan-MS-7C84)
+
+**Resume:** done and on Overleaf; only Dylan's read of the two figures and the askDylan box under Fig. 5 remain.
+
+**Goal:** make Figs. 5 and 7 of Paper I v5 shorter and less repetitive (Dylan, 12-18).
+
+**Done:**
+- Fig. 5 (`fig:pies`) is two pies only. Its old panel (c) (scattering vs energy) repeated Fig. 2(b), so it moved to the
+  technical report as Fig. 3, `fig:frontscatter`. The y axis is linear, with the chamber solid, +200 mm of air dash-dotted,
+  the 9 µm cathode copper alone dashed, and 1° dotted. A new paragraph in `T2c_material.tex` gives the numbers. The copper
+  alone deflects 8 MeV by 1.7°. Without the copper, 8 MeV is deflected 1.3° instead of 2.2°, and 2.2° instead of 2.9° with air.
+  1° is crossed at 18 MeV for the chamber and at 24 MeV with air.
+- Fig. 7 (`fig:reco`) is the new `muon_data_model_cols`, with X and Y as columns and data and model as rows. There is no gap
+  between X and Y and a small gap between the rows. Pastel "data" and "model" tags sit on the X|Y line at mid-row. The legend
+  is 7.2 pt in the X-data panel and is checked clear of cells and lines. The figure is 3.3 in tall (was 5.3). The caption and
+  the two in-text pointers now say top/bottom row.
+- Both pushed to Overleaf (paper1_v5, paper1_techreport) and origin main.
+
+**Next steps:**
+1. Dylan: read the `\askDylan` box under Fig. 5 (rewritten 12-18) and drop it if happy.
+2. Optional: draw "chamber without the copper" instead of "copper alone" in `make_material_scatter.py`.
+
+**Gotchas / decisions:**
+- v2 (shared "MX17 Paper I" Overleaf, Stephan), v3 and v4 still use the old `muon_data_model`. The new layout is a separate
+  figure so that their captions stay true.
+- The legend has room up to about 8.5 pt before it touches the track.
+- Five rejected layouts (one row of four; colour bar below; legend band on top) are not kept. They were in job scratch only.
+
+**Key files & commands:**
+- `papers/paper1_v2/figs/make_material_scatter.py`, `make_material_pies.py`, `make_displays_v2.py --only muon_data_model_cols`
+- `.venv/bin/python papers/make_figures.py paper1_v2 --only <id>`, then build v5 + report and run `papers/standalone.py`
+  before `papers/overleaf.sh push paper1_v5|paper1_techreport`
+
 ## Paper I pillars/bow wording, X asymmetry placed, Paper II merge, II/III names — updated 2026-12-18 (dylan-MS-7C84)
 
 **Resume:** Done and pushed. Next: Dylan reads the two new paragraphs (TR registration, Paper II K) and renames the Overleaf titles.
