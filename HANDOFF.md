@@ -521,7 +521,7 @@ figures (efficiency maps, angular resolution, gas) early, without losing results
    adjust the opening of Section 4).
 3. Decide Appendix B (efficiency, 7 pages, two pages of event displays) and Appendix C (bow, 3 pages): moving the
    displays and the bow detail to the report takes about 5 more pages out.
-4. Decide the parked old Appendix H (report Section 6): Paper IIa, the report, or cut.
+4. Decide the parked old Appendix H (report Section 6): Paper II, the report, or cut.
 5. When a version is accepted: copy it over `paper1_v2` (or repoint `overleaf_remotes.txt`), tell Stephan where his
    design and production text goes, make the report its own Overleaf project, and hardcode the cross-document
    references before submission.
@@ -842,7 +842,7 @@ and the others.
 3. Cuts proposed, not made: doubling-voltage parenthesis and fixed-window event-time sentences (6.4), core chi2/ndf (6.1),
    10/15/65 V sentence (7.2), cost-function 96.6 % sentence (8.3), delta-ray strip counts (9.1), g/pi sentence (10.2),
    X-Y ramp ratio and drift-column-duration paragraph (`A4_bow.tex`).
-4. Same treatment for Paper IIa / IIb when he asks; teaching manuals in the corpus are still unread.
+4. Same treatment for Paper II / III when he asks; teaching manuals in the corpus are still unread.
 
 **Gotchas / decisions:**
 - Interpretations to confirm: "event time" defined in 6.3 (track time relative to the scintillator trigger); 8.4 efficiency
@@ -855,18 +855,18 @@ and the others.
 - `papers/WRITING_STYLE.md` - the style guide; `papers/check_rewrite.py <before> <after>` - content-preservation check
 - `$WORK_DATA/writing_style_corpus/` - 16 Overleaf projects cloned read-only (regenerable)
 
-## SPS CO2-epoch gas = NSW 93/5/2: redone everywhere; FIRST: Paper IIa consistency review — updated 2026-11-20 (dylan-MS-7C84)
+## SPS CO2-epoch gas = NSW 93/5/2: redone everywhere; FIRST: Paper II consistency review — updated 2026-11-20 (dylan-MS-7C84)
 
-**Resume:** FIRST THING: review the Dp 0.006 -> 0.005 change for consistency across Paper IIa/IIb, then the IIa Overleaf conflict.
+**Resume:** FIRST THING: review the Dp 0.006 -> 0.005 change for consistency across Paper II/III, then the II Overleaf conflict.
 
 **Next steps (Dylan, 2026-11-20: "should be the first thing we do"):**
-1. Paper IIa: go through the Dp change carefully and make sure everything is still consistent: `papers/paper2/sections/
+1. Paper II: go through the Dp change carefully and make sure everything is still consistent: `papers/paper2/sections/
    04_forward_model.tex` ~l.108 (Dp 0.005 (0.0049-0.0054), 74 % of X planes, slope move 1.6 %), `hits_daq/sps_dp_scan.py`,
-   `hits_daq/sps_{resim,outliers}.py` + `results/sps_{resim,outliers}.json`, `hits_daq/SPS_EXCESS_2026-11-18.md`; and IIb
+   `hits_daq/sps_{resim,outliers}.py` + `results/sps_{resim,outliers}.json`, `hits_daq/SPS_EXCESS_2026-11-18.md`; and III
    (`papers/tpc_mixing_review/sections/05_measurements.tex`: D_T 169-179, model ratios 1.038...1.022, data-model
    0.009-0.013, RC-off 1.023-1.014, "about a fifteenth"). Check every place that quotes these numbers agrees, and that the
-   conclusions (IIb "1.02 to 1.04") still read right.
-2. Then resolve the IIa Overleaf pull conflict (below) with Dylan: he decides; the repo version of the note is the newer rerun.
+   conclusions (III "1.02 to 1.04") still read right.
+2. Then resolve the II Overleaf pull conflict (below) with Dylan: he decides; the repo version of the note is the newer rerun.
 - Paper I v2 checked 2026-11-20: unaffected (its 0.98 +- 0.03 is the column-v data ratio, `known_angle.json` unchanged; it
   quotes no Dp or model ratio; the footprint quote is run71 CF4).
 
@@ -880,12 +880,12 @@ and the others.
   - CO2 midpoints regenerated (condor 4696665, 12/12), `mb_mid_check.json` and the drop-one test redone; quoted in
     `rerun/sps_gasfit/README.md` and `MB_FINE_2026-10-31.md`;
   - SPS known-angle model (`sps_resim.py`, `sps_outliers.py`) and the Dp refit (`sps_dp_scan.py`) at the 93/5/2 Dp per row
-    (0.0049-0.0054, was 0.006); `SPS_EXCESS_2026-11-18.md` correction; IIb text + figure pushed to Overleaf; IIa §4 edited.
+    (0.0049-0.0054, was 0.006); `SPS_EXCESS_2026-11-18.md` correction; III text + figure pushed to Overleaf; II §4 edited.
   - cloud_basics FINDINGS §18/§25, det4_gap, PAPER1_NUMBERS, paper1_spsfigs README, PARAMETERS: dated CO2 corrections.
 - "What still carries 95/3/2" is down to parked legacy files that nothing reads.
 
 **Waiting for Dylan:** `papers/overleaf.sh pull paper2` conflicts in `hits_daq/SPS_EXCESS_2026-11-18.md` (Overleaf has the
-pre-d700 version of that note; the repo's is newer). Not resolved, nothing pushed to the IIa Overleaf. The IIa files changed in
+pre-d700 version of that note; the repo's is newer). Not resolved, nothing pushed to the II Overleaf. The II files changed in
 the repo since: `sections/04_forward_model.tex` (Dp 0.005, 74 %, 1.6 %), `hits_daq/SPS_EXCESS_2026-11-18.md`,
 `hits_daq/sps_{resim,outliers,dp_scan}.py`, `hits_daq/results/sps_{resim,outliers}.json`.
 
@@ -998,45 +998,45 @@ the gas-detector community. Dylan wants low manual effort: Claude builds it and 
 `google-chrome --headless=new --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=5000 --screenshot=…`
 on a copy with a script that clicks the preset button (`v-pap`, `v-fig`, …). After editing the note: `python3 scripts/build.py && ./scripts/deploy-eos.sh` in the site repo.
 
-## Papers IIa and IIb: first IIa draft, beam rows explained, both on Overleaf — updated 2026-11-18 (dylan-MS-7C84)
+## Papers II and III: first II draft, beam rows explained, both on Overleaf — updated 2026-11-18 (dylan-MS-7C84)
 
-**Resume:** Dylan reads the IIa draft (`papers/paper2/main.pdf`, 14 pages) and answers its five `\askDylan` boxes; IIb needs only authors.
+**Resume:** Dylan reads the II draft (`papers/paper2/main.pdf`, 14 pages) and answers its five `\askDylan` boxes; III needs only authors.
 
 **Done 11-18:**
-- IIa `papers/paper2/`: every section in prose from the pass-1 result files, abstract, three new figures
+- II `papers/paper2/`: every section in prose from the pass-1 result files, abstract, three new figures
   (`figs/make_{event_waveforms,forward_model,toy_floor}.py`). Still `\tbw`: authors, the sharing cartoon, one sentence on the
   template measurement, the outlook, the cost table (R10).
-- IIb `papers/tpc_mixing_review/`: the SPS known-angle excess is closed (`papers/paper2/hits_daq/SPS_EXCESS_2026-11-18.md`):
+- III `papers/tpc_mixing_review/`: the SPS known-angle excess is closed (`papers/paper2/hits_daq/SPS_EXCESS_2026-11-18.md`):
   the ladder follows the bench law (1.03–1.05); far hits in 60–65 % of planes make the plain line read 1.07–1.13. New fig.
   `known_angle`. NUMBERS.md and figures regenerate unchanged on the desktop.
 - Found: SPS pass rows carry the bench Dp 0.020 (Magboltz 0.006 for the CO2 gas; 0.0049-0.0054 on 93/5/2, 2026-11-20); slope effect 1.4 % (1.6 % at the 93/5/2 value) (`docs/PARAMETERS.md` §2).
-- Overleaf: "MX17 Paper IIa (reconstruction)" and "MX17 Paper IIb (single-time bias)", linked (`papers/overleaf_remotes.txt`), not shared.
+- Overleaf: "MX17 Paper II (reconstruction)" and "MX17 Paper III (single-time bias)", linked (`papers/overleaf_remotes.txt`), not shared.
 
 **Next steps:** the `\askDylan` answers (k_w and the reference; CF4 rows with a Magboltz Dp; gain invariance number; the
-cartoon); R10 cost table; what the far hits are (the X view of the same events); elsarticle class for IIa at submission.
+cartoon); R10 cost table; what the far hits are (the X view of the same events); elsarticle class for II at submission.
 
 **Gotchas:** lxplus shared connection was down; EOS was read with `~/.venvs/xrd` (XRootD python, Kerberos). SPS windows are in
 `$WORK_DATA/paper2_hits/sps/` (regenerable from EOS `hits_daq/windows/`). The first Overleaf project title lost its "MX"
-on creation and must read "MX17 Paper IIa (reconstruction)" (check it was renamed).
+on creation and must read "MX17 Paper II (reconstruction)" (check it was renamed).
 
-## Paper split I / IIa / IIb: work list done — updated 2026-11-13 pm (dylan-Yoga)
+## Paper split I / II / III: work list done — updated 2026-11-13 pm (dylan-Yoga)
 
-**Resume:** the D01–D11 work list is done. Next: Dylan reads IIb's corrected draft and the IIa skeleton; IIa needs its §6 table built.
+**Resume:** the D01–D11 work list is done. Next: Dylan reads III's corrected draft and the II skeleton; II needs its §6 table built.
 
 **Done 11-13 (all committed and pushed to `origin main`; Overleaf paper1 `fcfe1d83`, paper1_v2 `66011a95`):**
 - DAGs 4646000 / 4647206 accounted (120/120, 22/22, one start each, exit 0) and scored: `papers/paper2/hits_daq/DAG_SCORES_2026-11-13.md`.
   SPS chamber E at 25.4°: hits ladder 7–13 % steeper than W; H2c with row v ratio 0.98 but s68 1.5–2.0° (W 1.0–1.1°).
   det3 V7 (charge-weighted) = V0, V8 (ToT midpoint) worse everywhere.
-- `JOURNAL_STRATEGY.md`, `paper2/OUTLINE_PLAN_2026-11-05.md` (now IIa), `tpc_mixing_review/README.md` (now IIb), `papers/README.md`.
-- IIa `paper2/`: title, abstract, intro, §3 = one motivating figure, §6 = one H0/H2c/W table, §7 cut to a sentence.
-- IIb `tpc_mixing_review/`: jinstpub + JHEP.bst (Times fallback when newtx is missing), abstract reframed as a
+- `JOURNAL_STRATEGY.md`, `paper2/OUTLINE_PLAN_2026-11-05.md` (now II), `tpc_mixing_review/README.md` (now III), `papers/README.md`.
+- II `paper2/`: title, abstract, intro, §3 = one motivating figure, §6 = one H0/H2c/W table, §7 cut to a sentence.
+- III `tpc_mixing_review/`: jinstpub + JHEP.bst (Times fallback when newtx is missing), abstract reframed as a
   measurement, all 11-09 draft corrections applied, Scholer 28° + Klitzner, new §5 known-angle subsection, V7/V8 in §6.
-- Paper I (both copies): D09 design lesson, bias cited to new `paperIIb`, `paperII` retitled as IIa; stale abstract
+- Paper I (both copies): D09 design lesson, bias cited to new `paperIIb`, `paperII` retitled as II; stale abstract
   `\requote` replaced (paper1 only; v2 had none).
 
-**Next steps:** build IIa's §6 table (det3 numbers in `hits_daq/results/ana1106_*`, SPS in `sps_h2crow_score.json`);
-regenerate IIb's `NUMBERS.md` and the depth/phase/remedies figures on the desktop (inputs on `$WORK_DATA`); check the
-`Klitzner2016` bib title; decide the IIb `\tbw` on the beam rows reading steeper than the bench law. Hub to-do "Think about
+**Next steps:** build II's §6 table (det3 numbers in `hits_daq/results/ana1106_*`, SPS in `sps_h2crow_score.json`);
+regenerate III's `NUMBERS.md` and the depth/phase/remedies figures on the desktop (inputs on `$WORK_DATA`); check the
+`Klitzner2016` bib title; decide the III `\tbw` on the beam rows reading steeper than the bench law. Hub to-do "Think about
 splitting up? Ask Gianpiero" is Dylan's to tick.
 
 **Gotchas:** `git pull --rebase` across the Overleaf merge commits replays them (conflict): use `git pull --ff-only` / merge.

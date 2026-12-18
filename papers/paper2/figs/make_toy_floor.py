@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper IIa, figure toy_floor: the angle-resolution floor of the method against track angle.
+"""Paper II, figure toy_floor: the angle-resolution floor of the method against track angle.
 
 (a) s68 against angle for chamber A (det3) from the electron-by-electron toy of rerun/model_audit/ws_floor
     (F3, 2026-10-27; results/*.json, nothing re-run): perfect model with 60 ns depth bins (production) and with 20 ns

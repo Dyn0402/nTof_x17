@@ -53,19 +53,16 @@ board by photoresist pillars. These pillars are made in the bulk process~\cite{G
 and a third layer is laminated over it. The pillars are then exposed through a mask with UV light and developed. The
 mesh is at ground, and the resistive strips are at $+HV_\mathrm{resist}$.
 The pillars are 0.6\,mm in diameter on a 4.68\,mm grid, as drawn on the bulk mask, and they cover 1.3\,\% of the
-active area. Depending on the UV exposure, a pillar can come out larger than the mask. A pillar is also not a perfect
-cylinder. The UV light enters from the top, so the top of the photoresist receives the largest dose and the dose falls
-with depth. In addition, the developer washes the less exposed photoresist away from the sides of the pillar. For
-these two reasons the top of a pillar can be wider than its middle and its bottom. Microscope photographs of a June
-board show pillars larger than the mask. Seen from above, a pillar has a flat center 0.69\,mm across inside a dark
-ring 1.05\,mm across. Seen from below, its bright rim is 0.75 to 0.77\,mm across. From these photographs
-alone we cannot tell which edge belongs to which height of the pillar.
-\askDylan{Pillar shape (ledger of 2026-12-17, \S9.2). Your statement that the top can be wider than the middle and the
-bottom is kept, and Stephan's labels agree (``top 940'', ``bot 670''). Our own reading of the microscope photographs
-(\texttt{docs/detector\_spec/microscope\_2026-12-15/FINDINGS.md}, \S4) went the other way: a 0.69\,mm flat top on a
-cap that widens to about 1.05\,mm lower down. The text used to quote only the 0.69\,mm ``top cap'' next to your
-statement, which mixed the two readings. It now gives the three measured edges without saying which height each one
-is. We do not know which edge Stephan's labels measure. The model stays at the 0.6\,mm mask, as you decided.}
+active area. A pillar made in this way is wider than the mask, and it is not a perfect cylinder. Two steps of the
+process cause this. The first step is the UV exposure. The UV light enters the photoresist from the top, through the
+mask. The top of the photoresist therefore receives the largest dose, and the dose falls with depth. The second step is the development. The developer removes the photoresist that was not exposed enough. Since the dose is lowest
+at the bottom, the developer washes more photoresist away from the bottom of a pillar than from its top. For these
+two reasons a pillar comes out wider than the 0.6\,mm of the mask, and its top is wider than its bottom. How much
+wider depends on the exposure time and on the development time. Microscope photographs of a June board agree with
+this picture. Every edge we can see on a pillar is larger than the mask, between 0.69 and 1.05\,mm across. The
+notebook of the bulk laboratory labels one pillar with 940\,\textmu m at the top and 670\,\textmu m at the bottom. In the simulation we keep the
+0.6\,mm of the mask. With the measured sizes the pillars would cover about 2 to 4\,\% of the area instead of 1.3\,\%, so this
+choice changes the material and the dead area very little.
 
 
 \emph{The resistive strips.} The resistive strips are screen printed with a resistive paste from ESL on the polyimide
@@ -84,6 +81,36 @@ June boards have 486 on 780\,\textmu m, and chambers A, B and E show no trace of
 486 on 780\,\textmu m for all five chambers (Dylan, 2026-12-16). Your email of 2026-12-16 describes the inverted screen
 and the M-Cube screen. Was a new screen made for the boards of 8--10 June? The answer changes only the two sentences
 above on where the screens came from.}
+
+\emph{Registration of the resistive strips against the pads.}\label{sec:xasym} The resistive strips of the June
+boards are printed on a pitch of $780\pm3$\,\textmu m, which is the pitch of the pads. However, the print can be shifted
+against the pads, and its scale can differ from the pad grid by a small fraction. The offset between a strip and the pad column under it therefore changes slowly across the board.
+Where a strip sits off center, it spreads more charge to one neighboring X strip than to the other. We see this in
+the data as an asymmetry of the two neighbors of the X strip with the most charge. We define it as
+$a_Q=(Q_{-1}-Q_{+1})/(Q_{-1}+Q_{+1})$, where $Q_{-1}$ is the charge of the neighbor at the lower position. For
+head-on tracks on chamber~A, $a_Q=+0.165\pm0.019$ averaged over the board. The excess charge looks like a copy of the
+central pulse, 0.13 times its size and about 110\,ns late. The other chambers give $+0.08$ (B), $+0.08$ (E),
+$+0.19$ (D) and $-0.02$ (C). The asymmetry changes smoothly across each board and takes both signs on one board. It
+is absent in the Y view, where the resistive strips run along the Y strips.
+
+The asymmetry follows the board and not the front-end card, so it does not come from the electronics or the
+connectors. The direct capacitive coupling between neighboring strips (\cref{app:capacitance}) is about four times too
+weak, and it is a pulse that leads the main peak, while the measured copy is late. Uneven plating of the copper
+gives at most 0.003, against the measured 0.1 to 0.25. The track angle (we measure at the angle where the
+signal is symmetric in time) and the bulk pillars are also excluded.
+The registration of the strips is the explanation that remains. We fit the offset of the strips to the asymmetry
+alone. This offset then predicts how the total charge of the two neighbors varies across chambers A and B, which it
+was not fitted to. The fit needs a print 0.05 to 0.15\,\% larger than the pad grid. A board printed with the older
+683\,\textmu m screen shows instead the short beat that a different pitch must give. A full simulation of the
+response with the strips at 486 on 780\,\textmu m reproduces the size and the shape of the asymmetry on chamber~B. It
+gives only about half of it on chamber~E. Chamber~A carries in addition a constant asymmetry of $-0.08$ to $-0.13$,
+which an offset of the strips cannot give, and which we do not understand. We have no direct measurement of the
+position of the strips, since the print was never surveyed against the pads. How the asymmetry affects the
+reconstructed position and angle is described in the reconstruction paper~\cite{paperII}.
+% Sources: rerun/paper1_gap/xasym_registration/README.md (registration fit, copper, May board),
+% MX17_Geant scratchpad/2026-12-16/strip780 (full simulation: B factor 1.04 +- 0.19, E 2.3 +- 0.4),
+% rerun/paper1_gap/sharing/README.md (one phase describes sharing and asymmetry), capacitance REPORT.md (x4).
+% Moved here from the parked section T6 on 2026-12-18 (Dylan: reconcile K and place it); K is in Paper II.
 
 \emph{The HV contact of the resistive strips.} Each resistive strip is fed at its two $y$ ends by a copper bus on the
 top copper layer of the board, outside the active area. The production stack-up of the board gives this copper as a

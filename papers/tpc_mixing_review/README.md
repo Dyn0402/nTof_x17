@@ -1,19 +1,19 @@
-# Paper IIb ("Paper III" internally): one time per channel, charge spreading and the track-angle bias of time**Status 2026-11-13: this is Paper IIb** (Dylan's decisions D01–D11, `../paper_split_decision/DECISIONS_2026-11-13.md`).
+# Paper III: one time per channel, charge spreading and the track-angle bias of time**Status 2026-11-13: this is Paper III** (Dylan's decisions D01–D11, `../paper_split_decision/DECISIONS_2026-11-13.md`).
 Framing: **a measurement with a literature survey**, not a review across TPC families (D06). Venue **JINST** (D07),
-Dylan first author. It goes out **a few weeks after Paper I and IIa** (D05), so nothing here blocks them. Internally it
+Dylan first author. It goes out **a few weeks after Paper I and II** (D05), so nothing here blocks them. Internally it
 keeps the name "Paper III" (D10); the public title is chosen at submission.
 
 Started 2026-11-09 as a review across TPC families plus a unified account of how lateral charge spreading (diffusion,
 prompt footprint, same-time coupling, resistive spreading) biases single-time-per-channel track angles, with MX17
 chamber A as the test bed. Complete first draft (24 pages, `pdflatex` + `bibtex`); `\tbw{}` marks the open items.
 
-## What IIb owns (moved from Paper II)
+## What III owns (moved from Paper II)
 
 - The compression numbers: 20–30 % on the drift-time ladder, tan_rec/tan_true - 1 = C/N^2 + b with C = 7.0 (X) / 11.7 (Y)
   on chamber A and |b| < 0.02, the forward-model decomposition (geometry, footprint, diffusion, RC), the four-chamber C
-  table and the toy law (D04). IIa shows one motivating figure and cites these.
+  table and the toy law (D04). II shows one motivating figure and cites these.
 - The estimator and remedy scans: V0–V8 (incl. V7 charge-weighted, V8 ToT midpoint), robust line, edge cuts, edge shift,
-  neighbour subtraction; the H2c variants and the SPS H2c scans (D02; IIa keeps the single H0 / H2c / W row).
+  neighbour subtraction; the H2c variants and the SPS H2c scans (D02; II keeps the single H0 / H2c / W row).
 - **What a hit readout must record** (old Paper II §6.1 / outline §7, D03).
 - The capacitive-coupling tests (position-in-strip, phase closure, depth ratio, chip boundary, ghost census) and the
   survey of the published strip-µTPC biases (Bortfeldt, Iodice, Flierl, Scholer, Ntekas, Klitzner, Sessa, Farinelli, ...).
@@ -81,5 +81,5 @@ the beam" (SPS chamber E, DAG 4646000) and the V7/V8 full-sample numbers in §6 
   new `fig:knownangle` (`scripts/make_figures.py:known_angle`), one sentence in the conclusions. Study and numbers:
   `../paper2/hits_daq/SPS_EXCESS_2026-11-18.md`.
 - `NUMBERS.md` and the nine older figures were regenerated on the desktop from `$WORK_DATA/paper2_hits`: unchanged.
-- Overleaf project "MX17 Paper IIb (single-time bias)", `papers/overleaf.sh status|pull|push tpc_mixing_review`. Not shared.
+- Overleaf project "MX17 Paper III (single-time bias)", `papers/overleaf.sh status|pull|push tpc_mixing_review`. Not shared.
 - Left open: the author list / acknowledgements `\tbw`; chamber C; what the far hits are.

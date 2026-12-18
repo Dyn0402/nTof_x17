@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper IIa, figure event_waveforms (section 3, the motivating display): one cosmic track on chamber A, both views.
+"""Paper II, figure event_waveforms (section 3, the motivating display): one cosmic track on chamber A, both views.
 
 Each panel is the strip x time map of one view's window (ADC, pedestal and common mode subtracted), with
   - the per-strip leading-edge hit times (V0 of hits_daq/emulate.py: the DREAM hit finder, 30 % leading edge) and the

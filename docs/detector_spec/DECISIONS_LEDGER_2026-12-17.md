@@ -50,6 +50,17 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 - **Chamber distance** is an n_TOF question and does not enter Paper I.
 - **Priority:** "for today I only want to run simulations analysis on things that will affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."
 
+## 0b. Decisions of 2026-12-18 (Dylan, relayed through session 70b2ec9e)
+
+| item | decision |
+|---|---|
+| Pillars in Paper I | Main paper: "0.6 mm on the mask, slightly wider as made" (one table row). The technical report gives the mechanism: the UV dose is largest at the top, the developer washes more away at the bottom, so the top is wider. The pillar-shape conflict of §9.2 is closed. The model stays at 0.6 mm. |
+| Board bow (Paper I) | The plate model is a ballpark estimate with a large uncertainty. The edge on the bench may only have been taped (Dylan's guess, not a measurement). The glue of the Rohacell is unknown, from perfect to none. The back foil plays no part. |
+| Chamber B's field-cage rings | n_TOF detail, not in Paper I. |
+| X neighbour asymmetry (old T6 §xasym) | Cause (registration of the resistive strips) in the technical report, T2. Position factor K = −0.77 ± 0.13 and the cost of the symmetric model in Paper II §4. K is an empirical data-on-data regression and does not depend on the strip geometry. No later study gives another K. |
+| Paper names | The reconstruction paper (`papers/paper2`) is **Paper II**. The single-time-bias paper (`papers/tpc_mixing_review`) is **Paper III**. "IIa" and "IIb" are retired. |
+| Sheet resistance | Settled in another session on 2026-12-18 (commit `e89b480b`): per chamber, the mean of the three charge-spread readings; Paper I quotes chamber A at 4.0 ± 1.0 MΩ/□. |
+
 ## 1. Readout board
 
 | item | current value | status | primary source | superseded | notes |

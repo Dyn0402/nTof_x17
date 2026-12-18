@@ -24,7 +24,7 @@ Inclined view (Y), s68 [deg] and median u / w_W:
 
 Findings:
 - **The compression at a known angle:** the DREAM hits ladder reads 7–13 % steeper than W at 25.4° (V0 ratio
-  1.07–1.13), falling with drift field (d550 → d700). This is IIb's known-angle point (no M3, no v involved).
+  1.07–1.13), falling with drift field (d550 → d700). This is III's known-angle point (no M3, no v involved).
 - **The row's v fixes H2c's scale, not its spread.** Ratio 1.00–1.05 → 0.98–0.99 and s68 2.4–2.6° → 1.5–2.0°, but H2c
   still has 30–35 % of planes outside ±5° (in5 0.66–0.69 against W 0.77) and loses to the plain robust line V0r
   (s68 1.02–1.12°, though V0r is biased steep by +0.6–1.0°). The 11-09 tuning finding stands: about a fifth of H2c fits
@@ -48,11 +48,11 @@ V0 from `results/ana1106_tiers_*`. s68 [deg] against M3.
 
 Findings (confirm the 210-plane smoke and `remedies.py`):
 - **Charge-weighted time does nothing for the compression** (naive identical to V0, H0 0.1–0.2° worse): a time
-  per strip cannot remove charge of the wrong depth, whichever way it is weighted (IIb §remedies).
+  per strip cannot remove charge of the wrong depth, whichever way it is weighted (III §remedies).
 - **ToT midpoint is worse everywhere.** Its ladder is ~1.2× (X) and ~2.2× (Y) flatter in time than the rising edge
   (implied v 56 / 124 against 45 / 56 µm/ns): the fall time grows with amplitude and with the Y view's RC tail. Consistent
   with amplitude walk; a per-strip check needs the windows, not done.
 
 ## Use in the papers
-- IIa: the H0 / H2c / W table row (D02). The SPS row gives H2c 1.5–2.0° at a known angle with the row's v, W 1.0–1.1°.
-- IIb: known-angle compression ratio 1.07–1.13 (chamber E, CO2, 25.4°), and V7/V8 in the estimator table.
+- II: the H0 / H2c / W table row (D02). The SPS row gives H2c 1.5–2.0° at a known angle with the row's v, W 1.0–1.1°.
+- III: known-angle compression ratio 1.07–1.13 (chamber E, CO2, 25.4°), and V7/V8 in the estimator table.

@@ -1,14 +1,14 @@
 \section{Development of the two-particle reconstruction, and what could be recovered}\label{app:moved}
-\sectionstate{partial}{TR 2026-11-30: parked here unchanged from the old Appendix H of Paper I. To decide: companion paper IIa, this report, or cut.}
+\sectionstate{partial}{TR 2026-11-30: parked here unchanged from the old Appendix H of Paper I. To decide: companion paper II, this report, or cut.}
 \sectionstate{partial}{v2 2026-11-10: text of papers/paper1 that the reorganized body no longer carries, kept here verbatim
 (apart from references and public wording) so that nothing is lost.}
 \askDylan{Nothing was deleted in the reorganization; what the body no longer needs is here. My recommendation for each:
 \textbf{(1)} the development of the two-track fit, \textbf{(2)} the rescue of vetoed events and \textbf{(3)} the earlier pairing
 selection are about how the reconstruction got to its present state: companion paper, or cut. \textbf{(4)} ``What could be
 recovered'' is summarized in three sentences in \cref*{I-sec:conclusions}\ofI{}; the long version could go to the companion paper
-too. \textbf{(5)} The X neighbor asymmetry has no figure, an unproven hypothesis and an effect of at most 5\,\textmu m:
-companion paper, since it is a property the forward model does not describe. Tell me which to keep and this appendix
-goes.}
+too. Tell me which to keep and this appendix goes. (The X neighbor asymmetry that was item (5) is placed since
+2026-12-18: its cause, the registration of the resistive strips, is in \cref{sec:xasym}, and its effect on the
+position, $K$, is in Paper~II.)}
 
 \subsection{The joint two-track fit}
 The reconstruction is built for it: a joint two-track fit offers a merged
@@ -65,28 +65,3 @@ Together these bound what the named improvements could add at ${\approx}4$\,pt (
 full area from 94.8 toward ${\approx}98.8\,\%$); the remaining 0.7\,pt of reconstruction losses (fits off with nothing
 flagged, non-particle second deposits, right-angle tracks far from the reference) have no identified cause. The hardware alone
 would allow 99.4\,\%.
-
-\subsection{A measured X neighbor asymmetry}\label{sec:xasym}
-Every board shows an X-only field of unequal $\pm1$ neighbors: smooth over the board, fixed per
-board, both signs, absent in Y. Chamber~A head-on: $a_Q=(Q_{-1}-Q_{+1})/(Q_{-1}+Q_{+1})=+0.165\pm0.019$, the excess a copy of
-the center pulse $0.13\times$ its size, $\approx$110\,ns late (B $+0.08$, E $+0.08$, D $+0.19$, C $-0.02$).
-Excluded: electronics and connectors (it follows the board, not the front-end card), copper/bus coupling ($\times$4 too weak),
-track angle and walk (measured at the time-symmetric angle), uneven plating of the copper, the bulk pillars.
-The most likely cause is the position of the resistive strips relative to the pads. The resistive strips of these boards
-were printed with a pitch of 780$\pm$3\,\textmu m, which is the pitch of the pads. The offset between the strips and the
-pads therefore changes slowly over the board. We fit this offset to the asymmetry alone, and it then predicts how the
-total charge of the two neighbors varies over chambers A and B. A board printed with a pitch of 683\,\textmu m shows no
-such smooth variation. A full simulation of the response with strips at this pitch reproduces the size of the
-asymmetry on chamber B, but only about half of it on chamber E. Chamber A has an additional constant asymmetry that
-the strip offset does not explain. Effect: the production X position
-carries $K=-0.77\pm0.13$ times the raw centroid-bias map, $\le44$\,\textmu m (A) and $\le116$\,\textmu m (B) per
-50\,mm cell after the board mean; resolution unchanged within 5\,\textmu m after correction and re-alignment. The
-forward model of~\cite{paperII} is symmetric in X; the cost of that is quoted there.
-\askDylan{Board stack-up (2026-12-14): ``copper/bus coupling ($\times$10 too weak)'' was estimated with the old
-board (264\,\textmu m between the copper layers). We recomputed the capacitances for the production board
-(\texttt{docs/detector\_spec/stackup\_3498A/capacitance/REPORT.md}). They grow by about 10\,\%, not by a factor 2.5,
-and the direct coupling between neighbouring strips goes from 1--2\,\% to about 3\,\% of the main peak with the strips
-as built (486 on 780\,\textmu m, every strip over the border of two pad columns; recomputed 2026-12-17). The statement
-therefore still holds, although the factor is now about 4 against the measured 0.13 copy, not 10 (our reading); the
-text says $\times$4.
-The direct coupling is also a pulse that leads the main peak, while the measured copy is 110\,ns late. The strip/pad beat of an 800\,\textmu m print is no longer listed: the strips are on the 780\,\textmu m pad pitch (2026-12-16), so there is no beat, and the registration of the strips is now the leading cause (\texttt{rerun/paper1\_gap/xasym\_registration/README.md}).}

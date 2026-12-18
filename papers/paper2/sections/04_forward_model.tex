@@ -116,8 +116,25 @@ on $w$ is 1.6\,\%; I have not run the CF$_4$ known-angle rows. Re-reconstruct th
 $0.98\pm0.03$ is quoted, or state the bench value as used?}
 
 The main known mismatch of the model is that it is symmetric in the X view and the boards are
-not (\cref{sec:kernel}). It shows as structure in the X $\chi^2$ and as a tension between the footprint preferred by
-single fits and by averaged profiles. In a simulation with the asymmetry put in, its cost is $-0.05$\textdegree{}
-on the mean angle, $\mp0.19$\textdegree{} for tracks at normal incidence depending on the side, and
-$+0.007$\textdegree{} on the resolution. It is not modelled: no mechanism predicts its size, so a term for it would be
-a free parameter per board and per run condition.
+not (\cref{sec:kernel}). On every June board the two neighbors of the X strip with the most charge are unequal. The
+excess on one side looks like a copy of the central pulse, about 0.13 times its size and 110\,ns late on chamber~A,
+and it changes smoothly across the board. The cause is most likely the registration of the resistive strips against
+the pads, which drifts slowly across the board~\cite{paperItr}. A full simulation of the response with this
+registration reproduces the asymmetry on chamber~B, but only about half of it on chamber~E, and it does not give a
+constant part seen on chamber~A. For this reason we do not put the asymmetry in the model, since a term for it would
+still be a free parameter per board. It shows as structure in the X $\chi^2$ and as a tension between the footprint
+preferred by single fits and by averaged profiles. In a simulation with the asymmetry put in, its cost is
+$-0.05$\textdegree{} on the mean angle, $\mp0.19$\textdegree{} for tracks at normal incidence depending on the side,
+and $+0.007$\textdegree{} on the resolution.
+
+The asymmetry also moves the fitted X position. We measure this against the reference tracks of the bench. On each
+board we make a map of the bias of the raw three-strip centroid, in cells of 50\,mm. The X residual of the fit follows
+this map with one factor, $K=-0.77\pm0.13$, fitted to all bench runs. The maps are usable only on chambers A
+and B, since the other boards have too few tracks per cell. After the alignment removes the mean of the board,
+the shift is at most 44\,\textmu m (chamber~A) and 116\,\textmu m (chamber~B) in one cell. Correcting the positions
+with $K$ times the map and aligning again changes the position resolution by less than 5\,\textmu m. The correction
+does not change the angle, since it moves only the position at the mesh.
+% K: wft/xasym.py and xasym_maps.json (2026-10-21, MX17_Geant scratchpad/2026-10-19/asym_deck, 2026-10-21/reco_resid_map.py);
+% systematic on pass 1: rerun/paper1_floor/xasym_sys.py -> results/xasym_sys.json (det2 core 460 -> 455 um, det3 466 -> 466 um).
+% K is an empirical regression of data on data. It does not depend on the strip geometry, so the 486/780 lock (2026-12-16)
+% does not change it. Moved here from the technical report T6 on 2026-12-18 (reconciled: no later study gives another K).

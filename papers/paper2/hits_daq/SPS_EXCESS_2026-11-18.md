@@ -1,6 +1,6 @@
 # The SPS known-angle rows against the bench law — 2026-11-18
 
-Question (IIb §5 `\tbw`, HANDOFF 11-13): chamber E at 25.4° in Ar/CO2/iso reads a hits-ladder / waveform-fit slope
+Question (III §5 `\tbw`, HANDOFF 11-13): chamber E at 25.4° in Ar/CO2/iso reads a hits-ladder / waveform-fit slope
 ratio of 1.07–1.13 on the inclined (Y) view, where the bench law 1 + C/N² gives 1.03–1.05. Does the beam need its own
 arm (gas, field), or is it something else?
 
@@ -56,7 +56,7 @@ noise, no residual. Statistical error of a median ratio: 0.003–0.004.
 5. **What the far hits are is not established** (second beam particles in the 3.84 µs window, δ electrons). They are
    also where the waveform fit's tail is: W within 5° of the stage angle is 92–93 % on planes with no far hit, 86–90 %
    with one, 51–56 % with two or more (a third of the planes; their χ²/dof is twice the others'). That answers the
-   IIa §6 question about W's 77–79 % in5 at SPS against 96–97 % on the bench.
+   II §6 question about W's 77–79 % in5 at SPS against 96–97 % on the bench.
 
 ## A model finding on the way: the SPS rows carry the bench Dp
 
@@ -91,8 +91,8 @@ Result on run57 d550 (191 V/cm), 200 planes per view, Dp = 0.003 / 0.006 / 0.009
 - `sps_resim.py` → `$WORK_DATA/paper2_hits/sps/resim_sps.parquet`, summary `results/sps_resim.json`
 - `sps_outliers.py` → `results/sps_outliers.json` (also holds the plain line without far hits, per row)
 - `sps_dp_scan.py` → `$WORK_DATA/paper2_hits/sps/dpscan_d{550,700}.parquet`
-- Figure: IIb `fig:knownangle` (`papers/tpc_mixing_review/scripts/make_figures.py:known_angle`)
-- Text: IIb §5 "A known angle in the beam" and conclusions; IIa §6 (W's tail) and §4.3
+- Figure: III `fig:knownangle` (`papers/tpc_mixing_review/scripts/make_figures.py:known_angle`)
+- Text: III §5 "A known angle in the beam" and conclusions; II §6 (W's tail) and §4.3
 
 ## Not done / limits
 

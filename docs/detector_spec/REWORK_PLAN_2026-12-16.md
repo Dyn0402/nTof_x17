@@ -172,12 +172,12 @@ the same pitch, the box shrinks from 31.2 mm to one pitch, but the print offset 
 simulation comparisons (T13, T14, `hv_slope`) only if Paper II quotes them. The slower spreading raises the Y amplitude, but we have not computed whether this closes
 their amplitude deficit of a factor 1.7 to 1.9.
 
-**Checked 2026-12-16/17: which older simulation comparisons the papers quote.** We searched Paper IIa (`papers/paper2`), Paper IIb
+**Checked 2026-12-16/17: which older simulation comparisons the papers quote.** We searched Paper II (`papers/paper2`), Paper III
 (`papers/tpc_mixing_review`), Paper I v5 and the technical report for the study names and for their numbers.
 - T13 (wft on simulated waveforms), T14 (simulated against measured waveforms: amplitude ×0.53–0.64, f_eff 0.1–0.25) and `hv_slope`
   (Garfield gain slope 0.296 against 0.449 per 10 V) are not quoted. The gain slope in Paper I v5 (doubling every 17.5 V) and in the
   technical report (current doubling every 13.3 V) are data. **Not repeated.**
-- The `fc_headon` arms are quoted indirectly: Paper IIa §4 gives σ0 = 0.30 mm "from the beam measurement at normal incidence", which
+- The `fc_headon` arms are quoted indirectly: Paper II §4 gives σ0 = 0.30 mm "from the beam measurement at normal incidence", which
   is FC item 5. We reran the SPS arms with the 486 µm box (condor 4883146). The box moves σ0 by 0 to +0.007 mm, so the paper text needs
   no change for the geometry. The rerun on today's code gives 0.31–0.34 mm at either box width, because the reference fit chooses
   another t0 sample on about half of the head-on tracks. That is a reproducibility question of the FC measurement, not of the strips:

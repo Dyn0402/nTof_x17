@@ -87,7 +87,7 @@ below the fitted 0.3 mm and below the 0.78 mm pitch. `wft.model.CORE_SIGMA` (0.0
 reason. The numbers above are left as they were computed.
 
 ## Addendum 2026-12-16/17: the head-on arms with the 486 µm strips
-Paper IIa quotes σ0 = 0.30 mm for all chambers and both views "from the beam measurement at normal incidence", which is item 5.
+Paper II quotes σ0 = 0.30 mm for all chambers and both views "from the beam measurement at normal incidence", which is item 5.
 The X arms with the across-strip term bound the spread by the strip box w²/12, and they ran with w = 0.55 mm. We reran the three SPS
 fields on lxplus (condor 4883146, 36 jobs, all exit 0, no retries; code 646a530): X and Y with w = 0.486 mm, and X again with w = 0.55 mm
 on the same code. The same 800 events per view were selected. `rerun_w486.py` → `results/fc_headon_w486.json`.
@@ -247,7 +247,7 @@ t0 by hundreds of ns there. Neither the October nor the December value is a meas
 - Nothing has to be reprocessed for this finding. If Dylan wants σ0 changed in the bundles, the cost is a new pass.
   The item 6 arms suggest that the angles would not change beyond the kw recalibration.
 
-### 4. What Paper IIa should quote
+### 4. What Paper II should quote
 The forward model needs σ0 only as the width of the charge at the moment it lands. That width is defined together with
 the time origin, so σ0 has to be quoted at the t0 convention the reconstruction uses. The bench pass pins t0 at the
 trigger latency, and the latency agrees with the χ² on the bench. At that convention the five chambers give 0.17–0.32 mm
