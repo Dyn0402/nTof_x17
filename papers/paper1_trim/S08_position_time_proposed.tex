@@ -1,0 +1,39 @@
+\section{Position and time resolution}\label{sec:postime}
+\sectionstate{partial}{v4 2026-11-30: the position resolution is two paragraphs without a figure; the full measurement, the two-chamber check of the pointing resolution and the position figure are in the technical report, as is the full explanation of the gain dependence.}
+\sectionstate{partial}{v3 2026-11-30: the position, time and gain subsections of the old ``Tracking performance'', text unchanged, placed after the efficiency and the two-particle sections. The opening paragraph is new.}
+%%S 1. Opening paragraph: The sentence that lists the content of the section goes.
+The position and the time of a track matter less for the search than its angle (\cref{sec:requirement}). 
+
+\subsection{Position resolution}\label{sec:position}
+We measure the position resolution from the residual between the reconstructed position of the track at the mesh
+and the reference ray. For chamber~A, this residual has a Gaussian core of 0.55\,mm in X and 0.53\,mm in Y. Only a
+small part of this width comes from the chamber. The residual also contains the pointing resolution of the reference
+%%S 2. Section 8.1, the subtraction: The method of the subtraction (the extrapolation to χ² → 0, the pointing resolution from two chambers) is in the TR. The result, its uncertainty and the second estimate stay.
+ray (0.24 and 0.21\,mm) and the scattering of the muon between the reference planes. After both are removed, the contribution of the chamber is $128\pm33$\,\textmu m in X and $113\pm36$\,\textmu m in Y
+\TR{T-app:positiondetail}.
+The subtraction dominates the uncertainty. A second measurement of the pointing resolution gives between 128 and
+170\,\textmu m. We therefore quote an intrinsic
+resolution of about $120\pm60$\,\textmu m for chamber~A near normal incidence. The same procedure for chamber~B gives
+$163\pm29$ and $176\pm21$\,\textmu m.
+
+The beam data provide an independent check with a different reference. In its working region (\cref{app:beam}),
+chamber~E has a resolution of $138$\,\textmu m in X and $120$\,\textmu m in Y after the pointing resolution of the
+%%S 3. Section 8.1, the beam: The pointer to the TR moved into suggestion 2, so this sentence goes. If you reject suggestion 2, reject this one too.
+telescope is subtracted. The two setups agree.
+
+\subsection{Time resolution}\label{sec:time}
+For each view, the reconstruction returns the time at which the charge of a track begins to arrive. We call the
+time of the track, measured relative to the scintillator trigger, the event time. For chamber~A the event time has a
+%%S 4. Section 8.2, the two parts of the time resolution: The part common to the two views (38 and 37 ns) goes to the TR. The values of chambers B, C and D are in Table 3.
+resolution of 41.6\,ns in Run~1 and 40.3\,ns in Run~2. The part of this resolution that is uncorrelated between the two views, measured from the width of
+$(t_X-t_Y)/\sqrt2$, is 22\,ns. In a TPC a time corresponds to a depth: at a
+drift velocity of 36\,\textmu m/ns, the event time resolution corresponds to 1.5\,mm along the drift direction.
+The event time resolutions of the other chambers are between 42 and 78\,ns (\cref{tab:summary}; \TR{T-app:gain}).
+
+The time resolution depends on the size of the signal. In a scan of $HV_\mathrm{resist}$ from 425 to 490\,V, the charge
+of a track increases by a factor of 13. Over this range the event time resolution improves from 102 to 38\,ns, while
+the angular resolution, the position resolution and the efficiency do not change \TR{T-app:gainscan}. The
+%%S 5. Section 8.2, time walk and drift field: The two sentences go to the TR, which has the time-walk correction and the drift-field scan.
+chamber could therefore be operated well below 490\,V, and the cost would be a worse time resolution only. 
+% 2026-12-17 (v5 feedback, Dylan): the subsection ``What the gain buys'' and its figure (gain_scan) moved to the
+% technical report (app:gainscan); the summary above stays.

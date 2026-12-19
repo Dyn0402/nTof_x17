@@ -1,0 +1,68 @@
+{
+ "format": "claude-hub-review/1",
+ "title": "Paper I, Section 4: proposed shorter text",
+ "target": "../paper1_v5/sections/04_angle.tex",
+ "intro": "Section 4 carries the main result, so the argument stays. The suggestions remove the opening paragraph, numbers that are given a second time in Section 9.1 or in Table 3, and details of the method. Suggestion 2 also removes one of the inconsistencies (the tail fraction was given at two thresholds). The definition of the angle scale and the paragraph on the beam do not change, because the appendices use the term.",
+ "hunks": [
+  {
+   "id": "1",
+   "title": "Opening paragraph",
+   "note": "The three sentences repeat Section 3.3 and announce Section 5. The section then starts with \"We measure the angular resolution with cosmic muons\".",
+   "old": "The angle of a track follows from the fitted transverse rate of the charge and the drift velocity (\\cref{sec:reco}).\nWe measure the drift velocity from the data of each run (\\cref{sec:gas}). This section gives the angular resolution\nthat results.",
+   "new": "",
+   "oldDisplay": "The angle of a track follows from the fitted transverse rate of the charge and the drift velocity (Section 3.3). We measure the drift velocity from the data of each run (Section 5). This section gives the angular resolution that results.",
+   "newDisplay": "",
+   "status": "pending"
+  },
+  {
+   "id": "2",
+   "title": "Figure 9, caption",
+   "note": "Three things go. The map and its cross-validation, which the text explains. The definition of s68, which the text gives. The fraction of tracks beyond ±6° (3.2 and 3.3 %): the text gives 3.4 % beyond 5°, and two thresholds for the same tail read as an inconsistency.",
+   "old": "\\caption{Angular resolution of chamber~A on cosmic muons (Runs 1 and 2, 25\\,400 reference-matched single tracks per\n  view), with the angle of the map of the drift direction, cross-validated in five blocks of time. (a) Fitted angle $\\theta_\\mathrm{fit}$ as a function of the reference angle $\\theta_\\mathrm{ref}$, X and Y views\n  together, in 0.5\\textdegree{} cells (logarithmic color scale; empty cells white). The dashed line is $\\theta_\\mathrm{fit}=\\theta_\\mathrm{ref}$.\n  (b) The residual $\\theta_\\mathrm{fit}-\\theta_\\mathrm{ref}$ in 0.2\\textdegree{} bins, X filled and Y open, with a\n  Gaussian fitted within $\\pm2\\,s_{68}$ of the median (solid for X, dashed for Y, over the fit range; dotted beyond it).\n  The residual is beyond $\\pm6$\\textdegree{} for 3.2\\,\\% (X) and 3.3\\,\\% (Y) of the tracks.\n  (c) $s_{68}$ in 2\\textdegree{} bins of the reference angle, X solid and Y dashed, with bootstrap errors. $s_{68}$ is the 68th\n  percentile of $|\\theta_\\mathrm{fit}-\\theta_\\mathrm{ref}-\\mathrm{median}|$, with no clipping.}",
+   "new": "\\caption{Angular resolution of chamber~A on cosmic muons (Runs 1 and 2, 25\\,400 reference-matched single tracks per\n  view). (a) Fitted angle $\\theta_\\mathrm{fit}$ as a function of the reference angle $\\theta_\\mathrm{ref}$, X and Y views\n  together, in 0.5\\textdegree{} cells (logarithmic color scale; empty cells white). The dashed line is $\\theta_\\mathrm{fit}=\\theta_\\mathrm{ref}$.\n  (b) The residual $\\theta_\\mathrm{fit}-\\theta_\\mathrm{ref}$ in 0.2\\textdegree{} bins, X filled and Y open, with a\n  Gaussian fitted within $\\pm2\\,s_{68}$ of the median (solid for X, dashed for Y, over the fit range; dotted beyond it).\n  (c) $s_{68}$ in 2\\textdegree{} bins of the reference angle, X solid and Y dashed, with bootstrap errors. }",
+   "oldDisplay": "Angular resolution of chamber A on cosmic muons (Runs 1 and 2, 25 400 reference-matched single tracks per view), with the angle of the map of the drift direction, cross-validated in five blocks of time. (a) Fitted angle θ_fit as a function of the reference angle θ_ref, X and Y views together, in 0.5° cells (logarithmic color scale; empty cells white). The dashed line is θ_fit=θ_ref. (b) The residual θ_fit-θ_ref in 0.2° bins, X filled and Y open, with a Gaussian fitted within ±2 s_68 of the median (solid for X, dashed for Y, over the fit range; dotted beyond it). The residual is beyond ±6° for 3.2 % (X) and 3.3 % (Y) of the tracks. (c) s_68 in 2° bins of the reference angle, X solid and Y dashed, with bootstrap errors. s_68 is the 68th percentile of |θ_fit-θ_ref-median|, with no clipping.",
+   "newDisplay": "Angular resolution of chamber A on cosmic muons (Runs 1 and 2, 25 400 reference-matched single tracks per view). (a) Fitted angle θ_fit as a function of the reference angle θ_ref, X and Y views together, in 0.5° cells (logarithmic color scale; empty cells white). The dashed line is θ_fit=θ_ref. (b) The residual θ_fit-θ_ref in 0.2° bins, X filled and Y open, with a Gaussian fitted within ±2 s_68 of the median (solid for X, dashed for Y, over the fit range; dotted beyond it). (c) s_68 in 2° bins of the reference angle, X solid and Y dashed, with bootstrap errors.",
+   "status": "pending"
+  },
+  {
+   "id": "3",
+   "title": "The map of the drift direction",
+   "note": "The resolution with the quadratic correction alone goes. The comparison paragraph at the end of the section gives the same information (1.0° without the map).",
+   "old": "The map improves the resolution of chamber~A by 23\\,\\% in both views. With\nthe quadratic correction of the bow alone (\\cref{sec:bow}), the resolution on the same tracks is 0.99\\textdegree{} and\n0.90\\textdegree.",
+   "new": "The map improves the resolution of chamber~A by 23\\,\\% in both views.",
+   "oldDisplay": "The map improves the resolution of chamber A by 23 % in both views. With the quadratic correction of the bow alone (Section 9.1), the resolution on the same tracks is 0.99° and 0.90°.",
+   "newDisplay": "The map improves the resolution of chamber A by 23 % in both views.",
+   "status": "pending"
+  },
+  {
+   "id": "4",
+   "title": "The properties of the result",
+   "note": "The second of the three properties goes to the TR: the resolutions of Run 1 and Run 2 separately. Section 3.4 already says that the two runs agree on every quantity. The estimate of 0.05° for the reference goes too, and the measured bound stays.",
+   "old": "Three properties of this result are important. First, the resolution is that of the chamber. The reference telescope\nand the multiple scattering of the muons between its planes contribute about 0.05\\textdegree{} to the residual, and the\ndata bound that contribution at 0.11\\textdegree{} in X and 0.14\\textdegree{} in Y. These contributions change the\nresult by at most 2\\,\\%. Second, the resolution is the same in the two runs. The kernel and the drift velocity of the\nreconstruction were calibrated on Run~1 only. Run~1 gives $0.75^\\circ$ and $0.68^\\circ$, and Run~2 gives $0.76^\\circ$\nand $0.70^\\circ$. Third, the resolution depends little on the track angle. Between $-16$ and $+16$\\textdegree{} the\nresolution stays between 0.65 and 0.85\\textdegree{} (\\crefp{fig:angle}{c}). It rises to 0.9--1.1\\textdegree{} in the\nouter 4\\textdegree{} of the range of the bench, where each bin holds only 50 to 340 tracks.",
+   "new": "Two properties of this result are important. First, the resolution is that of the chamber. The reference telescope\nand the multiple scattering of the muons between its planes contribute at most 0.11\\textdegree{} in X and\n0.14\\textdegree{} in Y to the residual, which changes the result by at most 2\\,\\%. Second, the resolution depends\nlittle on the track angle. Between $-16$ and $+16$\\textdegree{} the\nresolution stays between 0.65 and 0.85\\textdegree{} (\\crefp{fig:angle}{c}). It rises to 0.9--1.1\\textdegree{} in the\nouter 4\\textdegree{} of the range of the bench, where each bin holds only 50 to 340 tracks.",
+   "oldDisplay": "Three properties of this result are important. First, the resolution is that of the chamber. The reference telescope and the multiple scattering of the muons between its planes contribute about 0.05° to the residual, and the data bound that contribution at 0.11° in X and 0.14° in Y. These contributions change the result by at most 2 %. Second, the resolution is the same in the two runs. The kernel and the drift velocity of the reconstruction were calibrated on Run 1 only. Run 1 gives 0.75° and 0.68°, and Run 2 gives 0.76° and 0.70°. Third, the resolution depends little on the track angle. Between -16 and +16° the resolution stays between 0.65 and 0.85° (Figure 9c). It rises to 0.9–1.1° in the outer 4° of the range of the bench, where each bin holds only 50 to 340 tracks.",
+   "newDisplay": "Two properties of this result are important. First, the resolution is that of the chamber. The reference telescope and the multiple scattering of the muons between its planes contribute at most 0.11° in X and 0.14° in Y to the residual, which changes the result by at most 2 %. Second, the resolution depends little on the track angle. Between -16 and +16° the resolution stays between 0.65 and 0.85° (Figure 9c). It rises to 0.9–1.1° in the outer 4° of the range of the bench, where each bin holds only 50 to 340 tracks.",
+   "status": "pending"
+  },
+  {
+   "id": "5",
+   "title": "The other chambers",
+   "note": "The six numbers of chambers C, D and E are in Table 3. The text gives their range.",
+   "old": "Chamber~B, the second good chamber, has a resolution of $0.80^\\circ$ and $0.90^\\circ$. Chambers C, D and E have\nresolutions of $1.08/1.35^\\circ$, $1.03/1.15^\\circ$ and $2.33/2.02^\\circ$. They are the chambers with the defects\ndescribed in \\cref{sec:datasets} (\\cref{fig:effmap}). The conditions of these measurements differ between the\nchambers, and they are given in \\TR{T-app:chamberangles}.",
+   "new": "Chamber~B, the second good chamber, has a resolution of $0.80^\\circ$ and $0.90^\\circ$. The resolutions of chambers C,\nD and E, which have the defects described in \\cref{sec:datasets}, are between 1.0 and 2.3\\textdegree{}\n(\\cref{tab:summary}). The conditions of these measurements differ between the chambers, and they are given in\n\\TR{T-app:chamberangles}.",
+   "oldDisplay": "Chamber B, the second good chamber, has a resolution of 0.80° and 0.90°. Chambers C, D and E have resolutions of 1.08/1.35°, 1.03/1.15° and 2.33/2.02°. They are the chambers with the defects described in Section 3.4 (Figure 8). The conditions of these measurements differ between the chambers, and they are given in [TR, Section 9.1].",
+   "newDisplay": "Chamber B, the second good chamber, has a resolution of 0.80° and 0.90°. The resolutions of chambers C, D and E, which have the defects described in Section 3.4, are between 1.0 and 2.3° (Table 3). The conditions of these measurements differ between the chambers, and they are given in [TR, Section 9.1].",
+   "status": "pending"
+  },
+  {
+   "id": "6",
+   "title": "What it is compared with",
+   "note": "Two sentences become one. The factor of 1.5 to 2 and the part that comes from saturated strips go to the TR, and they belong to the companion paper.",
+   "old": "A simulation of ideal events, passed through the same\nreconstruction, gives 0.3--0.5\\textdegree. The measured resolution is therefore 1.5 to 2 times larger than what the\ngeometry and the sampling of the chamber allow. Part of this excess comes from events with saturated strips or with\nan unusually large charge. We have not identified the origin of the rest~\\cite{paperII}.",
+   "new": "A simulation of ideal events, passed through the same\nreconstruction, gives 0.3--0.5\\textdegree. We have not identified the origin of the whole\ndifference~\\cite{paperII}.",
+   "oldDisplay": "A simulation of ideal events, passed through the same reconstruction, gives 0.3–0.5°. The measured resolution is therefore 1.5 to 2 times larger than what the geometry and the sampling of the chamber allow. Part of this excess comes from events with saturated strips or with an unusually large charge. We have not identified the origin of the rest [ref].",
+   "newDisplay": "A simulation of ideal events, passed through the same reconstruction, gives 0.3–0.5°. We have not identified the origin of the whole difference [ref].",
+   "status": "pending"
+  }
+ ]
+}

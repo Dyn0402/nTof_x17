@@ -1,0 +1,88 @@
+{
+ "format": "claude-hub-review/1",
+ "title": "Paper I, Section 5: proposed shorter text",
+ "target": "../paper1_v5/sections/05_gas.tex",
+ "intro": "Section 5 has the most to give after Section 2. The two velocity measurements, the gap, the water fit and the drying stay as they are. The suggestions shorten the opening, the paragraph on the gaps of the other chambers, the oxygen paragraph and two captions. Suggestion 3 removes an inconsistency: the map of the drift direction improved the resolution by 25 % here and by 23 % in Section 4.",
+ "hunks": [
+  {
+   "id": "1",
+   "title": "Opening paragraph",
+   "note": "The definition of the transverse drift rate is in Section 3.3 and is not repeated. The sentence on depth and time goes: the paper does not use the depth.",
+   "old": "A TPC measures the depth at which charge was deposited in its active volume from the time the charge takes to drift to the mesh. The drift velocity $\\vd$ converts this time into a depth. The angle of a track is reconstructed as $\\tan\\theta=w/\\vd$, where\n$w$ is the transverse drift rate of \\cref{sec:reco}: the distance the arriving charge moves across the strips per unit\nof drift time. The angular resolution of \\cref{sec:angle} therefore depends on $\\vd$.",
+   "new": "The angle of a track is reconstructed as $\\tan\\theta=w/\\vd$, where $w$ is the transverse drift rate\n(\\cref{sec:reco}). The angular resolution of \\cref{sec:angle} therefore depends on the drift velocity $\\vd$.",
+   "oldDisplay": "A TPC measures the depth at which charge was deposited in its active volume from the time the charge takes to drift to the mesh. The drift velocity v_d converts this time into a depth. The angle of a track is reconstructed as tan θ=w/v_d, where w is the transverse drift rate of Section 3.3: the distance the arriving charge moves across the strips per unit of drift time. The angular resolution of Section 4 therefore depends on v_d.",
+   "newDisplay": "The angle of a track is reconstructed as tan θ=w/v_d, where w is the transverse drift rate (Section 3.3). The angular resolution of Section 4 therefore depends on the drift velocity v_d.",
+   "status": "pending"
+  },
+  {
+   "id": "2",
+   "title": "Figure 10, caption",
+   "note": "The sentence on how the map enters panel (b) goes to the TR, with the remark in parentheses on panel (a).",
+   "old": "The tilt and the scale of the map of the drift direction \\TR{T-app:gapmap} are\n  applied to the reference slope, and only tracks inside the region of the map are used. The slope of each line is the\n  angle-scale velocity, which is independent of the gap. (c) The\n  product $g=\\vd\\,T$ per field: mean of the four fields from 248 to 390\\,V/cm, $28.4\\pm0.3$\\,mm (gray band), against the geometric\n  gap $28.19\\pm0.19$\\,mm (hatched), obtained without any drift velocity from the extent in strips of inclined tracks.\n  At 177\\,V/cm the column is longer than the recorded waveform (in (a), the signal is still high where the data end),\n  so this point is a lower limit (open circle, arrow).",
+   "new": " The slope of each line is the\n  angle-scale velocity, which is independent of the gap. (c) The\n  product $g=\\vd\\,T$ per field: mean of the four fields from 248 to 390\\,V/cm, $28.4\\pm0.3$\\,mm (gray band), against the geometric\n  gap $28.19\\pm0.19$\\,mm (hatched), obtained without any drift velocity from the extent in strips of inclined tracks.\n  At 177\\,V/cm the column is longer than the recorded waveform,\n  so this point is a lower limit (open circle, arrow).",
+   "oldDisplay": "The tilt and the scale of the map of the drift direction [TR, Section 7] are applied to the reference slope, and only tracks inside the region of the map are used. The slope of each line is the angle-scale velocity, which is independent of the gap. (c) The product g=v_d T per field: mean of the four fields from 248 to 390 V/cm, 28.4±0.3 mm (gray band), against the geometric gap 28.19±0.19 mm (hatched), obtained without any drift velocity from the extent in strips of inclined tracks. At 177 V/cm the column is longer than the recorded waveform (in (a), the signal is still high where the data end), so this point is a lower limit (open circle, arrow).",
+   "newDisplay": "The slope of each line is the angle-scale velocity, which is independent of the gap. (c) The product g=v_d T per field: mean of the four fields from 248 to 390 V/cm, 28.4±0.3 mm (gray band), against the geometric gap 28.19±0.19 mm (hatched), obtained without any drift velocity from the extent in strips of inclined tracks. At 177 V/cm the column is longer than the recorded waveform, so this point is a lower limit (open circle, arrow).",
+   "status": "pending"
+  },
+  {
+   "id": "3",
+   "title": "Section 5.1, the gaps of the other chambers",
+   "note": "The gaps of chambers B to E, their agreement with the geometric gaps and the cells of 100 mm go to the TR. The 25 % goes: Section 4 gives the improvement by the map as 23 %.",
+   "old": "The same product gives the gap of the other four chambers: 31.4\\,mm for chamber~B, 29.4\\,mm for chambers C and D, and\n29.5\\,mm for chamber~E. The geometric gaps of all five chambers agree with these values within 1.5\\,mm. The mean of the\nfive gaps is 29.6\\,mm, and they scatter by 1.1\\,mm rms around the design value of 30\\,mm. The design\nvalue is set by the aluminum frame that acts as the spacer, while the cathode foil is mounted on a drift window that is\nassembled by hand. We therefore attribute the spread between chambers to the construction of the drift windows. The\ngap also varies across the surface of a chamber. On chamber~A we measured it in cells of about 100\\,mm over the\ninterior, both with the geometric method and with the product of the velocity and the drift time\n\\TR{T-app:gapsurface}. The gap ranges from about 27 to about 29\\,mm. This variation tilts the drift direction\nlocally. Correcting for it with a map of the drift direction improves the angle resolution of chamber~A by 25\\,\\%\n\\TR{T-app:gapmap}.",
+   "new": "The same product gives the gaps of the other four chambers. The mean of the\nfive gaps is 29.6\\,mm, and they scatter by 1.1\\,mm rms around the design value of 30\\,mm. The design\nvalue is set by the aluminum frame that acts as the spacer, while the cathode foil is mounted on a drift window that is\nassembled by hand. We therefore attribute the spread between chambers to the construction of the drift windows. The\ngap also varies across the surface of a chamber, from about 27 to about 29\\,mm on chamber~A\n\\TR{T-app:gapsurface}. This variation tilts the drift direction\nlocally, and the map of the drift direction corrects for it (\\cref{sec:angle}).",
+   "oldDisplay": "The same product gives the gap of the other four chambers: 31.4 mm for chamber B, 29.4 mm for chambers C and D, and 29.5 mm for chamber E. The geometric gaps of all five chambers agree with these values within 1.5 mm. The mean of the five gaps is 29.6 mm, and they scatter by 1.1 mm rms around the design value of 30 mm. The design value is set by the aluminum frame that acts as the spacer, while the cathode foil is mounted on a drift window that is assembled by hand. We therefore attribute the spread between chambers to the construction of the drift windows. The gap also varies across the surface of a chamber. On chamber A we measured it in cells of about 100 mm over the interior, both with the geometric method and with the product of the velocity and the drift time [TR, Section 7.1]. The gap ranges from about 27 to about 29 mm. This variation tilts the drift direction locally. Correcting for it with a map of the drift direction improves the angle resolution of chamber A by 25 % [TR, Section 7].",
+   "newDisplay": "The same product gives the gaps of the other four chambers. The mean of the five gaps is 29.6 mm, and they scatter by 1.1 mm rms around the design value of 30 mm. The design value is set by the aluminum frame that acts as the spacer, while the cathode foil is mounted on a drift window that is assembled by hand. We therefore attribute the spread between chambers to the construction of the drift windows. The gap also varies across the surface of a chamber, from about 27 to about 29 mm on chamber A [TR, Section 7.1]. This variation tilts the drift direction locally, and the map of the drift direction corrects for it (Section 4).",
+   "status": "pending"
+  },
+  {
+   "id": "4",
+   "title": "Section 5.2, the dry-gas velocity",
+   "note": "One dry-gas value instead of two. The dotted curve of Figure 11 shows the rest.",
+   "old": "These velocities are not consistent with dry Ar/iC$_4$H$_{10}$, for which\nMagboltz~\\cite{Biagi1999} gives 40.9\\,\\textmu m/ns at 248\\,V/cm and 37.7\\,\\textmu m/ns at 390\\,V/cm. At 248\\,V/cm the\nmeasured timing velocity is 25.2\\,\\textmu m/ns, which is 38\\,\\% lower than the dry-gas value.",
+   "new": "These velocities are not consistent with dry Ar/iC$_4$H$_{10}$. At 248\\,V/cm the\nmeasured timing velocity is 25.2\\,\\textmu m/ns, which is 38\\,\\% lower than the 40.9\\,\\textmu m/ns that\nMagboltz~\\cite{Biagi1999} gives for the dry gas.",
+   "oldDisplay": "These velocities are not consistent with dry Ar/iC_4H_10, for which Magboltz [ref] gives 40.9 µm/ns at 248 V/cm and 37.7 µm/ns at 390 V/cm. At 248 V/cm the measured timing velocity is 25.2 µm/ns, which is 38 % lower than the dry-gas value.",
+   "newDisplay": "These velocities are not consistent with dry Ar/iC_4H_10. At 248 V/cm the measured timing velocity is 25.2 µm/ns, which is 38 % lower than the 40.9 µm/ns that Magboltz [ref] gives for the dry gas.",
+   "status": "pending"
+  },
+  {
+   "id": "5",
+   "title": "Section 5.3, where the water comes from",
+   "note": "The correlation coefficient and the sentence on the tubing go to the TR.",
+   "old": "(\\crefp{fig:drying}{c}; correlation 0.976). This is what we expect if each chamber adds\nabout the same amount of water to the gas that flows through it. We believe that most of this water enters by permeation\nof room humidity through the Mylar entrance window of each chamber. Plastic gas tubing also lets water through, but the\ntube between chambers D and C is short, so we expect the window to dominate.",
+   "new": "(\\crefp{fig:drying}{c}). This is what we expect if each chamber adds\nabout the same amount of water to the gas that flows through it. We believe that most of this water enters by permeation\nof room humidity through the Mylar entrance window of each chamber.",
+   "oldDisplay": "(Figure 12c; correlation 0.976). This is what we expect if each chamber adds about the same amount of water to the gas that flows through it. We believe that most of this water enters by permeation of room humidity through the Mylar entrance window of each chamber. Plastic gas tubing also lets water through, but the tube between chambers D and C is short, so we expect the window to dominate.",
+   "newDisplay": "(Figure 12c). This is what we expect if each chamber adds about the same amount of water to the gas that flows through it. We believe that most of this water enters by permeation of room humidity through the Mylar entrance window of each chamber.",
+   "status": "pending"
+  },
+  {
+   "id": "6",
+   "title": "Section 5.3, the consequence",
+   "note": "The sentence that announces the consequence goes. The consequence follows directly.",
+   "old": "The changing water content has a practical consequence for a TPC of this kind. The water content is at the percent level and can change by\na factor of two overnight.",
+   "new": "The water content is at the percent level and can change by\na factor of two overnight.",
+   "oldDisplay": "The changing water content has a practical consequence for a TPC of this kind. The water content is at the percent level and can change by a factor of two overnight.",
+   "newDisplay": "The water content is at the percent level and can change by a factor of two overnight.",
+   "status": "pending"
+  },
+  {
+   "id": "7",
+   "title": "Section 5.4, the oxygen fit",
+   "note": "The ingredients of the model are in the caption of Figure 13 and in the TR. \"On the bench the same model needs no oxygen\" repeats the start of the paragraph (the column of chamber A is flat).",
+   "old": "To describe this we use the same Magboltz model, now including drift,\ndiffusion and attachment, with the response of the electronics measured on the bench and the geometric drift gap of\nchamber~E. Only the water and oxygen contents are fitted. The model follows the two falling drift columns with\n$210\\pm50$\\,ppm of oxygen in the CF$_4$ mixture and 230 to 460\\,ppm in the CO$_2$ mixture. With the same water content\nand no oxygen, the model column stays flat and does not describe the data (\\crefp{fig:attach_charge}{b, c}). On the\nbench the same model needs no oxygen.",
+   "new": "A Magboltz model of the drift column, in which only the water and oxygen contents are fitted, follows the two\nfalling drift columns with\n$210\\pm50$\\,ppm of oxygen in the CF$_4$ mixture and 230 to 460\\,ppm in the CO$_2$ mixture. With the same water content\nand no oxygen, the model column stays flat and does not describe the data (\\crefp{fig:attach_charge}{b, c}).",
+   "oldDisplay": "To describe this we use the same Magboltz model, now including drift, diffusion and attachment, with the response of the electronics measured on the bench and the geometric drift gap of chamber E. Only the water and oxygen contents are fitted. The model follows the two falling drift columns with 210±50 ppm of oxygen in the CF_4 mixture and 230 to 460 ppm in the CO_2 mixture. With the same water content and no oxygen, the model column stays flat and does not describe the data (Figure 13b,c). On the bench the same model needs no oxygen.",
+   "newDisplay": "A Magboltz model of the drift column, in which only the water and oxygen contents are fitted, follows the two falling drift columns with 210±50 ppm of oxygen in the CF_4 mixture and 230 to 460 ppm in the CO_2 mixture. With the same water content and no oxygen, the model column stays flat and does not describe the data (Figure 13b,c).",
+   "status": "pending"
+  },
+  {
+   "id": "8",
+   "title": "Figure 13, caption",
+   "note": "The list of what the model contains goes to the TR, with the remark that the columns last longer in the beam.",
+   "old": "(b, c) The two beam columns with the gas model (solid). The model contains Magboltz drift, diffusion and attachment, the response of the\n  electronics measured on the bench, the geometric drift gap of 28.6\\,mm and a free time offset and amplitude. The\n  water is set by the length of the column shown, and the oxygen is fitted to columns at lower drift fields, which are\n  not shown (230 and 460\\,ppm of O$_2$, respectively). Dashed: the same water with no oxygen. The columns last longer\n  in the beam because the drift is slower in these mixtures.",
+   "new": "(b, c) The two beam columns with the gas model (solid) \\TR{T-app:attachmentfit}. The\n  water is set by the length of the column shown, and the oxygen is fitted to columns at lower drift fields, which are\n  not shown (230 and 460\\,ppm of O$_2$, respectively). Dashed: the same water with no oxygen.",
+   "oldDisplay": "(b, c) The two beam columns with the gas model (solid). The model contains Magboltz drift, diffusion and attachment, the response of the electronics measured on the bench, the geometric drift gap of 28.6 mm and a free time offset and amplitude. The water is set by the length of the column shown, and the oxygen is fitted to columns at lower drift fields, which are not shown (230 and 460 ppm of O_2, respectively). Dashed: the same water with no oxygen. The columns last longer in the beam because the drift is slower in these mixtures.",
+   "newDisplay": "(b, c) The two beam columns with the gas model (solid) [TR, Section 9.2]. The water is set by the length of the column shown, and the oxygen is fitted to columns at lower drift fields, which are not shown (230 and 460 ppm of O_2, respectively). Dashed: the same water with no oxygen.",
+   "status": "pending"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+<!doctype html><meta charset='utf-8'><title>Paper I, Section 8: proposed shorter text</title><style>
+body{font:16px/1.55 Georgia,'Times New Roman',serif;color:#222;max-width:860px;margin:2em auto;padding:0 1.2em;background:#fff}
+h1{font-size:1.5em;margin-bottom:.2em} h2{font-size:1.25em;margin-top:2em;border-bottom:1px solid #ccc;padding-bottom:.2em}
+h3{font-size:1.08em;margin-top:1.6em}
+.meta{font:14px/1.5 system-ui,sans-serif;color:#444;background:#f5f5f2;border:1px solid #ddd;border-radius:6px;padding:.7em 1em}
+del{color:#b3261e;background:#fdecea;text-decoration:line-through;text-decoration-thickness:1px}
+ins{color:#17632b;background:#e3f4e6;text-decoration:none}
+p{margin:.7em 0} p.same{color:#8a8a8a}
+p.float{font-size:.9em;border-left:3px solid #bbb;padding-left:.8em;margin-left:.2em}
+p.row{font:13px/1.4 system-ui,sans-serif;margin:.15em 0 .15em 1.2em}
+.note{font:14px/1.45 system-ui,sans-serif;background:#eef3fb;border-left:4px solid #3b6fc4;border-radius:0 6px 6px 0;
+ padding:.5em .9em;margin:1.6em 0 .4em}
+.note b{color:#1f4a94}
+.pil{color:#b3261e;font-weight:bold}
+</style>
+<h1>Paper I, Section 8: proposed shorter text</h1>
+<div class='meta'>Running text: <b>553</b> words now, <b>410</b> proposed (-26 %). <br><del>red, struck through</del>: text that is removed. <ins>green</ins>: text that is new. Black: text that stays. Gray paragraphs do not change. A blue box is a note on the paragraph below it. A red ¶ marks two paragraphs that become one. References are written out as numbers; drafting boxes are not shown.</div>
+<h2>Position and time resolution</h2>
+<div class='note'><b>1. Opening paragraph:</b> The sentence that lists the content of the section goes.</div>
+<p class=''>The position and the time of a track matter less for the search than its angle (Section 1.1). <del>This section reports the position resolution and the time resolution of a chamber, and it shows how the performance depends on the gain.</del></p>
+<h3>Position resolution</h3>
+<p class='same'>We measure the position resolution from the residual between the reconstructed position of the track at the mesh and the reference ray. For chamber A, this residual has a Gaussian core of 0.55 mm in X and 0.53 mm in Y. Only a small part of this width comes from the chamber. The residual also contains the pointing resolution of the reference</p>
+<div class='note'><b>2. Section 8.1, the subtraction:</b> The method of the subtraction (the extrapolation to χ² → 0, the pointing resolution from two chambers) is in the TR. The result, its uncertainty and the second estimate stay.</div>
+<p class=''>ray (0.24 and 0.21 mm) and the scattering of the muon between the reference planes. <del>We remove the scattering by extrapolating the core width to a reference track of χ²0, and we then subtract the pointing resolution in quadrature. This leaves</del> <ins>After both are removed,</ins> the contribution of the <del>chamber:</del> <ins>chamber is</ins> 128±33 µm in X and 113±36 µm in <del>Y.</del> <ins>Y [TR, Section 9.5].</ins> The subtraction dominates the uncertainty. <del>With</del> <ins>A second measurement of</ins> the pointing resolution <del>measured from two chambers that were in the telescope at the same time, the resolution of chamber A becomes 152–170 µm in X and 128–148 µm in Y.</del> <ins>gives between 128 and 170 µm.</ins> We therefore quote an intrinsic resolution of about 120±60 µm for chamber A near normal incidence. The same procedure for chamber B gives 163±29 and 176±21 µm.</p>
+<p class='same'>The beam data provide an independent check with a different reference. In its working region (Appendix C), chamber E has a resolution of 138 µm in X and 120 µm in Y after the pointing resolution of the</p>
+<div class='note'><b>3. Section 8.1, the beam:</b> The pointer to the TR moved into suggestion 2, so this sentence goes. If you reject suggestion 2, reject this one too.</div>
+<p class=''>telescope is subtracted. The two setups agree. <del>The measurement is described in full, with its figure, in [TR, Section 9.5].</del></p>
+<h3>Time resolution</h3>
+<p class='same'>For each view, the reconstruction returns the time at which the charge of a track begins to arrive. We call the time of the track, measured relative to the scintillator trigger, the event time. For chamber A the event time has a</p>
+<div class='note'><b>4. Section 8.2, the two parts of the time resolution:</b> The part common to the two views (38 and 37 ns) goes to the TR. The values of chambers B, C and D are in Table 3.</div>
+<p class=''>resolution of 41.6 ns in Run 1 and 40.3 ns in Run 2. The <del>resolution can be separated into two parts. The difference between the times of the two views cancels everything the two views have in common, so the width of (t_X-t_Y)/√2 gives the part of the</del> <ins>part of this</ins> resolution that is uncorrelated between the <del>views. This part is 22.4 and 22.2 ns. The part that is common to the two views is 38 and 37</del> <ins>two views, measured from the width of (t_X-t_Y)/√2, is 22</ins> ns. In a TPC a time corresponds to a depth: at a drift velocity of 36 µm/ns, the event time resolution corresponds to 1.5 mm along the drift direction. <del>Chambers B and D have</del> <ins>The</ins> event time resolutions of <del>42 and 46 ns, and chamber C of 78 ns [TR, Section 6].</del> <ins>the other chambers are between 42 and 78 ns (Table 3; [TR, Section 6]).</ins></p>
+<p class='same'>The time resolution depends on the size of the signal. In a scan of HV_resist from 425 to 490 V, the charge of a track increases by a factor of 13. Over this range the event time resolution improves from 102 to 38 ns, while the angular resolution, the position resolution and the efficiency do not change [TR, Section 9.6]. The</p>
+<div class='note'><b>5. Section 8.2, time walk and drift field:</b> The two sentences go to the TR, which has the time-walk correction and the drift-field scan.</div>
+<p class=''>chamber could therefore be operated well below 490 V, and the cost would be a worse time resolution only. <del>A correction for time walk changes the time resolution by less than 1 %. Its dependence on the drift field is shown in [TR, Section 6].</del></p>

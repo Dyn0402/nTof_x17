@@ -1,0 +1,48 @@
+{
+ "format": "claude-hub-review/1",
+ "title": "Paper I, Section 11: proposed shorter text",
+ "target": "../paper1_v5/sections/11_conclusions.tex",
+ "intro": "The conclusions are the one place where repeating a result is right, so the suggestions are few. They remove qualifications that belong to the sections. The paragraph that compares with the literature is still to be written (the note at the end of the section): it needs numbers from the ATLAS, T2K and charge-dispersion papers that I have not checked, so I did not draft it.",
+ "hunks": [
+  {
+   "id": "1",
+   "title": "Table 3, caption",
+   "note": "The conditions of the angular resolutions are in the TR section that Section 4 already cites.",
+   "old": "The angular resolutions are those of the maps of the drift direction, cross-validated in blocks of time (\\cref{sec:angle}). Chamber~E has no map, and the tracks of D and E that reach the end of the depth grid are left out.",
+   "new": "The conditions of the angular resolutions are given in \\TR{T-app:chamberangles}.",
+   "oldDisplay": "The angular resolutions are those of the maps of the drift direction, cross-validated in blocks of time (Section 4). Chamber E has no map, and the tracks of D and E that reach the end of the depth grid are left out.",
+   "newDisplay": "The conditions of the angular resolutions are given in [TR, Section 9.1].",
+   "status": "pending"
+  },
+  {
+   "id": "2",
+   "title": "What a chamber delivers",
+   "note": "Three clauses go: the held-out tracks (Section 4), the velocity as a monitor of the water (Section 5.3) and the uncertainty on the opening angle (Section 7.4).",
+   "old": "This resolution\ndepends little on the track angle, the gain and the drift field, and it is measured on tracks that were held out of the\nfit of the map of the drift direction. It meets the first requirement of \\cref{sec:requirement}, an angular resolution of about one degree. It is\nalso smaller than the multiple scattering that leptons of 3 to 16\\,MeV undergo in the air and in the entrance foils\nbefore they are measured. The chamber needs no external calibration of its drift velocity. Two velocity measurements\nand a geometric measurement of the gap, all taken from the data, agree to 2\\,\\%, and the measured velocity also serves\nas a monitor of the water content of the gas. The chamber detects 94.8\\,\\% of single tracks over its full active area,\nwhich addresses the second requirement, a high efficiency. In two-particle events, the two views are paired correctly\nin 97.7\\,\\% of cases. When two tracks are more than 18\\,mm apart, both are reconstructed in 95\\,\\% of cases, and the\nuncertainty on their opening angle is 1.0\\textdegree.",
+   "new": "This resolution\ndepends little on the track angle, the gain and the drift field. It meets the first requirement of \\cref{sec:requirement}, an angular resolution of about one degree. It is\nalso smaller than the multiple scattering that leptons of 3 to 16\\,MeV undergo in the air and in the entrance foils\nbefore they are measured. The chamber needs no external calibration of its drift velocity. Two velocity measurements\nand a geometric measurement of the gap, all taken from the data, agree to 2\\,\\%. The chamber detects 94.8\\,\\% of single tracks over its full active area,\nwhich addresses the second requirement, a high efficiency. In two-particle events, the two views are paired correctly\nin 97.7\\,\\% of cases. When two tracks are more than 18\\,mm apart, both are reconstructed in 95\\,\\% of cases.",
+   "oldDisplay": "This resolution depends little on the track angle, the gain and the drift field, and it is measured on tracks that were held out of the fit of the map of the drift direction. It meets the first requirement of Section 1.1, an angular resolution of about one degree. It is also smaller than the multiple scattering that leptons of 3 to 16 MeV undergo in the air and in the entrance foils before they are measured. The chamber needs no external calibration of its drift velocity. Two velocity measurements and a geometric measurement of the gap, all taken from the data, agree to 2 %, and the measured velocity also serves as a monitor of the water content of the gas. The chamber detects 94.8 % of single tracks over its full active area, which addresses the second requirement, a high efficiency. In two-particle events, the two views are paired correctly in 97.7 % of cases. When two tracks are more than 18 mm apart, both are reconstructed in 95 % of cases, and the uncertainty on their opening angle is 1.0°.",
+   "newDisplay": "This resolution depends little on the track angle, the gain and the drift field. It meets the first requirement of Section 1.1, an angular resolution of about one degree. It is also smaller than the multiple scattering that leptons of 3 to 16 MeV undergo in the air and in the entrance foils before they are measured. The chamber needs no external calibration of its drift velocity. Two velocity measurements and a geometric measurement of the gap, all taken from the data, agree to 2 %. The chamber detects 94.8 % of single tracks over its full active area, which addresses the second requirement, a high efficiency. In two-particle events, the two views are paired correctly in 97.7 % of cases. When two tracks are more than 18 mm apart, both are reconstructed in 95 % of cases.",
+   "status": "pending"
+  },
+  {
+   "id": "3",
+   "title": "What varies between chambers",
+   "note": "The 17 and 24 % of tracks lost at the voltage of the long runs are in Section 6.2.",
+   "old": "At the voltage of the long runs, these discharges cost 17 and\n24\\,\\% of the tracks. In short voltage scans, both chambers were more efficient at lower voltage, at around 85 to\n90\\,\\% (\\cref{sec:hvscan}).",
+   "new": "In short voltage scans, both chambers were more efficient at lower voltage, at around 85 to\n90\\,\\% (\\cref{sec:hvscan}).",
+   "oldDisplay": "At the voltage of the long runs, these discharges cost 17 and 24 % of the tracks. In short voltage scans, both chambers were more efficient at lower voltage, at around 85 to 90 % (Section 6.2).",
+   "newDisplay": "In short voltage scans, both chambers were more efficient at lower voltage, at around 85 to 90 % (Section 6.2).",
+   "status": "pending"
+  },
+  {
+   "id": "4",
+   "title": "The orientation of the strips",
+   "note": "The two numbers in parentheses are in the first paragraph of the conclusions and in Table 3.",
+   "old": "Chamber~A measures the angle better along the strips (0.76\\textdegree{} across,\n0.69\\textdegree{} along), chamber~B measures it better across them",
+   "new": "Chamber~A measures the angle better along the strips, chamber~B measures it better across them",
+   "oldDisplay": "Chamber A measures the angle better along the strips (0.76° across, 0.69° along), chamber B measures it better across them",
+   "newDisplay": "Chamber A measures the angle better along the strips, chamber B measures it better across them",
+   "status": "pending"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "format": "claude-hub-review/1",
+ "title": "Paper I, Section 8: proposed shorter text",
+ "target": "../paper1_v5/sections/08_position_time.tex",
+ "intro": "The position and the time matter less for the search than the angle, so this section can be short. The TR describes both measurements in full (its Sections on the position resolution and on timing), and Table 3 gives the numbers of the other chambers.",
+ "hunks": [
+  {
+   "id": "1",
+   "title": "Opening paragraph",
+   "note": "The sentence that lists the content of the section goes.",
+   "old": "This section\nreports the position resolution and the time resolution of a chamber, and it shows how the performance depends on\nthe gain.",
+   "new": "",
+   "oldDisplay": "This section reports the position resolution and the time resolution of a chamber, and it shows how the performance depends on the gain.",
+   "newDisplay": "",
+   "status": "pending"
+  },
+  {
+   "id": "2",
+   "title": "Section 8.1, the subtraction",
+   "note": "The method of the subtraction (the extrapolation to χ² → 0, the pointing resolution from two chambers) is in the TR. The result, its uncertainty and the second estimate stay.",
+   "old": "We remove the scattering by\nextrapolating the core width to a reference track of $\\chi^2\\to0$, and we then subtract the pointing resolution in\nquadrature. This leaves the contribution of the chamber: $128\\pm33$\\,\\textmu m in X and $113\\pm36$\\,\\textmu m in Y.\nThe subtraction dominates the uncertainty. With the pointing resolution measured from two chambers that were in the telescope at the same time, the resolution\nof chamber~A becomes 152--170\\,\\textmu m in X and 128--148\\,\\textmu m in Y.",
+   "new": "After both are removed, the contribution of the chamber is $128\\pm33$\\,\\textmu m in X and $113\\pm36$\\,\\textmu m in Y\n\\TR{T-app:positiondetail}.\nThe subtraction dominates the uncertainty. A second measurement of the pointing resolution gives between 128 and\n170\\,\\textmu m.",
+   "oldDisplay": "We remove the scattering by extrapolating the core width to a reference track of χ²0, and we then subtract the pointing resolution in quadrature. This leaves the contribution of the chamber: 128±33 µm in X and 113±36 µm in Y. The subtraction dominates the uncertainty. With the pointing resolution measured from two chambers that were in the telescope at the same time, the resolution of chamber A becomes 152–170 µm in X and 128–148 µm in Y.",
+   "newDisplay": "After both are removed, the contribution of the chamber is 128±33 µm in X and 113±36 µm in Y [TR, Section 9.5]. The subtraction dominates the uncertainty. A second measurement of the pointing resolution gives between 128 and 170 µm.",
+   "status": "pending"
+  },
+  {
+   "id": "3",
+   "title": "Section 8.1, the beam",
+   "note": "The pointer to the TR moved into suggestion 2, so this sentence goes. If you reject suggestion 2, reject this one too.",
+   "old": "The two setups agree. The measurement is described in full, with its figure, in\n\\TR{T-app:positiondetail}.",
+   "new": "The two setups agree.",
+   "oldDisplay": "The two setups agree. The measurement is described in full, with its figure, in [TR, Section 9.5].",
+   "newDisplay": "The two setups agree.",
+   "status": "pending"
+  },
+  {
+   "id": "4",
+   "title": "Section 8.2, the two parts of the time resolution",
+   "note": "The part common to the two views (38 and 37 ns) goes to the TR. The values of chambers B, C and D are in Table 3.",
+   "old": "The resolution can be separated into two parts. The difference\nbetween the times of the two views cancels everything the two views have in common, so the width of\n$(t_X-t_Y)/\\sqrt2$ gives the part of the resolution that is uncorrelated between the views. This part is 22.4 and\n22.2\\,ns. The part that is common to the two views is 38 and 37\\,ns. In a TPC a time corresponds to a depth: at a\ndrift velocity of 36\\,\\textmu m/ns, the event time resolution corresponds to 1.5\\,mm along the drift direction.\nChambers B and D have event time resolutions of 42 and 46\\,ns, and chamber~C of 78\\,ns \\TR{T-app:gain}.",
+   "new": "The part of this resolution that is uncorrelated between the two views, measured from the width of\n$(t_X-t_Y)/\\sqrt2$, is 22\\,ns. In a TPC a time corresponds to a depth: at a\ndrift velocity of 36\\,\\textmu m/ns, the event time resolution corresponds to 1.5\\,mm along the drift direction.\nThe event time resolutions of the other chambers are between 42 and 78\\,ns (\\cref{tab:summary}; \\TR{T-app:gain}).",
+   "oldDisplay": "The resolution can be separated into two parts. The difference between the times of the two views cancels everything the two views have in common, so the width of (t_X-t_Y)/√2 gives the part of the resolution that is uncorrelated between the views. This part is 22.4 and 22.2 ns. The part that is common to the two views is 38 and 37 ns. In a TPC a time corresponds to a depth: at a drift velocity of 36 µm/ns, the event time resolution corresponds to 1.5 mm along the drift direction. Chambers B and D have event time resolutions of 42 and 46 ns, and chamber C of 78 ns [TR, Section 6].",
+   "newDisplay": "The part of this resolution that is uncorrelated between the two views, measured from the width of (t_X-t_Y)/√2, is 22 ns. In a TPC a time corresponds to a depth: at a drift velocity of 36 µm/ns, the event time resolution corresponds to 1.5 mm along the drift direction. The event time resolutions of the other chambers are between 42 and 78 ns (Table 3; [TR, Section 6]).",
+   "status": "pending"
+  },
+  {
+   "id": "5",
+   "title": "Section 8.2, time walk and drift field",
+   "note": "The two sentences go to the TR, which has the time-walk correction and the drift-field scan.",
+   "old": "A\ncorrection for time walk changes the time resolution by less than 1\\,\\%. Its dependence on the drift field is shown in\n\\TR{T-app:gain}.",
+   "new": "",
+   "oldDisplay": "A correction for time walk changes the time resolution by less than 1 %. Its dependence on the drift field is shown in [TR, Section 6].",
+   "newDisplay": "",
+   "status": "pending"
+  }
+ ]
+}

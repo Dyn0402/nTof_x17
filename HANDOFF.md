@@ -4,6 +4,59 @@
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
 
+## Paper I trim: suggestions for every section, to review in the hub — updated 2026-12-19 (dylan-MS-7C84)
+
+**Resume:** Dylan reviews `papers/paper1_trim/S*.review.json` in the hub; then read his decisions, build, commit, push v5 to Overleaf.
+
+**Goal:** cut the word count of Paper I v5. The body keeps what tells the story (all figures stay); everything else goes to
+the technical report (TR) or an appendix. Claude proposes, Dylan accepts, edits or rejects, and Claude migrates what is
+removed. The trim removes statements (repetitions, announcements, details with another home). It does not compress sentences.
+
+**Done:**
+- Whole-document plan with Dylan's decisions, per-section state and open points: `papers/paper1_trim/TRIM_PLAN_2026-12-18.md`.
+- A Review view in Claude Hub (`~/workspace`, commit `26b4b9d`, built by an Opus agent): a `*.review.json` opens as cards
+  with a word diff and Accept / Reject / Edit / Comment / Apply / Undo. Format `claude-hub-review/1`, in `~/workspace/README.md`.
+- Suggestions for the abstract and Sections 1 to 11: 68 hunks in 12 review files, each with a diff page and the proposed
+  section. Body 12,330 → 10,130 words (−18 %), 33 → 29 pages. With all applied the paper compiles with 0 errors (scratch copy).
+- `\TR{T-app:x}` in `paper1_v5/main.tex`: a short pointer to the TR ("[16, Section 9.2]"), applied to all 38 pointers.
+- TR keeps what is removed: `paper1_techreport/sections/T8_removed_from_paper1.tex` (generated), the subsection "From muons
+  to electrons" in T7, and two sentences in T2 and T2c.
+
+**In progress / where it stopped:**
+- **No paper text has changed.** Every review file has all hunks `pending`.
+- The pass gives 18 %, not the planned 40 % (7,200 words). The plan lists seven whole blocks that could leave the body
+  (about 8,900 words if all move). None is proposed: each is Dylan's decision.
+
+**Next steps:**
+1. After Dylan applies a section in the hub: read `status`, `final`, `comment` in its review file, then
+   `overleaf.sh status paper1_v5` and `pull`, build v5 (pdflatex, then the clean build), `standalone.py`, commit, push
+   `origin main` and `overleaf.sh push paper1_v5`. Remove drafting boxes that the accepted text makes moot.
+2. Ask Dylan which of the seven blocks to move, if he wants more than 18 %.
+3. Section 11: draft the literature-comparison paragraph (`\tbw` at its end). Check the numbers in the ATLAS NSW, T2K
+   and charge-dispersion papers first.
+4. Section 6.4: the loss classes named in the text add up to 4.6 %, the total is 5.2 %. Check against Appendix A.
+5. Appendices A, B, C have no suggestions yet (budgets 900 / 600 / 450 words). Appendix C.1 cites itself.
+6. Place the paragraphs of T8 in the TR sections they belong to.
+
+**Gotchas / decisions:**
+- Dylan's decisions (12-18): 7,200 words "ok for now, see how it looks"; say the results early in fewer words; appendices
+  later; `\TR` pointer accepted; removed details are migrated by Claude; one cross-reference per topic.
+- `build_review.py` refuses to rebuild a review file that has applied hunks, and keeps decisions on unchanged hunks.
+  Never rebuild a section Dylan has started to apply.
+- Section 2 (`S02_chambers.review.json`) was made by hand and has no spec. Its notes are in `S02_chambers.md`.
+- The hub's Review view was tested in a test page, not inside the live hub. Dylan had to press Update. If it misbehaves,
+  the code is `~/workspace/packages/web/src/ReviewView.tsx` and `review.ts`.
+- A hunk goes stale if its section is edited on Overleaf first. Ask Dylan not to edit a section on Overleaf while its
+  review is open.
+- T8 is generated: change a spec and run `--tr`, do not edit it.
+
+**Key files & commands:**
+- `papers/paper1_trim/S<nn>_<name>.review.json`, `..._diff.html`, `..._proposed.tex`: one set per section
+- `papers/paper1_trim/specs/s<nn>.py`: the suggestions as source
+- `.venv/bin/python papers/paper1_trim/build_review.py papers/paper1_trim/specs/s05.py`: rebuild one section
+- `.venv/bin/python papers/paper1_trim/build_review.py --tr papers/paper1_trim/specs/s0[3-9].py papers/paper1_trim/specs/s11.py`: rebuild T8
+- `.venv/bin/python papers/paper1_trim/make_diff.py OLD.tex NEW.tex OUT.html`: word diff of any two versions
+
 ## Paper I v5 Fig. 5(c) to the report, Fig. 7 relaid out — updated 2026-12-18 (dylan-MS-7C84)
 
 **Resume:** done and on Overleaf; only Dylan's read of the two figures and the askDylan box under Fig. 5 remain.
