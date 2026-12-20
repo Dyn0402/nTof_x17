@@ -21,6 +21,6 @@ Any test made on the square 4.68 mm grid finds nothing and says nothing about th
 | closure of the diameter | `calib.py det3 1` |
 | simulation (on `rerun/model_audit/ws_floor/floor_toy.py`) | `toy.py det3 1. 840 bench` (8 min, 14 cores) + `toy_ana.py bench`, `charge_scan.py bench 1. 3000`, `charge_scan.py co2cf4 .45 3000`, `valid.py A det3 8` |
 | drift-field lines at a pillar cap | `field.py` |
-| figures, report | `folded.py`, `figs_data.py`, `figs_toy.py`, `make_report.py` |
+| figures, report | `folded.py`, `grid_fig.py` (mask file against data), `figs_data.py`, `figs_toy.py`, `make_report.py` |
 
 CH is A to E, `SPS` (own position) or `SPStel` (telescope position). Chamber E at the SPS is the same board as on the bench.
