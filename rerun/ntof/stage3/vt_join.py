@@ -38,7 +38,9 @@ import os
 import numpy as np
 import pandas as pd
 
-KAPPA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vt_score', 'vt_kappa.json')
+#: $X17_KAPPA_FILE selects another fit (pass 2: $WORK_DATA/ntof_pass2/kappa/<distance>/vt_kappa.json)
+KAPPA_FILE = os.environ.get('X17_KAPPA_FILE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vt_score',
+                                                                  'vt_kappa.json')
 TAN_MAX_VT = 0.5
 VT_ARMS = ('A', 'C', 'D')
 TRIGGER_OF_RCLASS = {'production': 'beam', 'cosmic': 'cosmic'}
@@ -51,7 +53,12 @@ SYST_NOTE = ('the frozen v also chose which candidate ranks first: ~1 % of track
 
 def load_kappa(path=KAPPA_FILE) -> dict:
     """{(arm, view): kappa}; D = 1 (no A-C line)."""
-    k = json.load(open(path))['kappa']
+    J = json.load(open(path))
+    k = J['kappa']
+    # kappa comes from lines between two chambers, so it belongs to one chamber distance (files without the field: 30.1)
+    from ntof_tracking.reco import geometry as G
+    if abs(float(J.get('w_strip_mm', 30.1)) - G.W_STRIP) > 1e-6:
+        raise ValueError(f"{path}: kappa was fitted with W_STRIP = {J.get('w_strip_mm', 30.1)} mm, the geometry uses {G.W_STRIP}")
     out = {(a[0], a[1]): float(v['kappa']) for a, v in k.items()}
     out.update({('D', 'x'): 1.0, ('D', 'y'): 1.0})
     return out

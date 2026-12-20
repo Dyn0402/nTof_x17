@@ -29,6 +29,7 @@ NT = os.path.abspath(os.path.join(HERE, '..'))
 REPO = os.path.abspath(os.path.join(NT, '..', '..'))
 sys.path[:0] = [HERE, NT, REPO]
 warnings.filterwarnings('ignore')
+from ntof_tracking.reco import geometry as G   # noqa: E402
 
 WD = os.environ.get('WORK_DATA') or '/media/ucla/work'
 RUNS = '/media/dylan/data/x17/beam_july/runs'
@@ -126,7 +127,7 @@ def main():
     kap = dict(doc='kappa = v_angle / v_t: the A-C cosmic line (fitted/true tan) over v_t/v_bundle per cosmic sub-run, '
                    'slope fixed at 1, weighted mean.  tan_vt = tan * v_bundle / (kappa * v_t).  D has no A-C line: '
                    'kappa_D = 1 (timing ratio only, absolute scale unanchored).',
-               source='vt_line_campaign.py', window=WIN, kappa={}, syst_early_late={})
+               source='vt_line_campaign.py', stage2=a.stage2, w_strip_mm=G.W_STRIP, window=WIN, kappa={}, syst_early_late={})
     for (arm, view), d in s.groupby(['arm', 'view']):
         k, e, c = wm(d)
         ke, _, _ = wm(d[~d.late])
