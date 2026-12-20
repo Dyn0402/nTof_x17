@@ -76,7 +76,7 @@ board. The board thickness therefore does not enter, and the case for 239.6 / 23
 - **D1. Chamber distance.** ~~We suggest 239.6 mm (A, C) and 239.1 mm (B, D).~~ **Decided 2026-12-17 (Dylan): 239.6 /
   239.1 mm**, for the simulation now; the analysis frame moves at step 1 when the n_TOF work resumes. **Nothing in this
   plan runs now: Paper I first, no n_TOF analysis (Dylan, 2026-12-17).**
-- **D2. Disk.** **Done 2026-12-20 (Dylan):** the four views named here are deleted and ucla has 230 GB free. We suggested deleting `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap` and `stage3_r2_final` in
+- **D2. Disk.** **Done 2026-12-20 (Dylan):** the four views named here are deleted, with `stage3_r2_train` and `stage3_r3_vtmap`; ucla has 421 GB free. We suggested deleting `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap` and `stage3_r2_final` in
   `$WORK_DATA/ntof_pass1` (132 GB). They can be rebuilt from stage 2. `stage3_vt` (the current analysis view),
   `stage3_r2_vt` and `stage3_r3_final` (the reference) stay. Scripts of the November studies still name the first four.
 - **D3. New Geant4 library.** **Decided 2026-12-17 (Dylan):** 5 × 10⁹ neutrons, the measured drift gap of each chamber,

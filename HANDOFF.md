@@ -1682,7 +1682,8 @@ Nothing is running.
 **Decisions (asked 12-16; 1 and 3 answered 12-17 afternoon, 2 still open):**
 1. Chamber distance 239.6 (A, C) / 239.1 mm (B, D) instead of 234.6: **decided 12-17** for the simulation; the analysis frame moves when the n_TOF work resumes.
 2. Disk: **done 2026-12-20.** `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap`, `stage3_r2_final` deleted from `$WORK_DATA/ntof_pass1`
-   (log `~/cleanup-log/dylan-MS-7C84-ucla-2026-12-20.md`). ucla has 230 GB free; the chain needs ~190 GB.
+   (log `~/cleanup-log/dylan-MS-7C84-ucla-2026-12-20.md`). Later that day also `stage3_r2_train`,
+   `stage3_r3_vtmap`, `claude-jobs/fe02fe1d` and the det0_old / mx17_stageb copies (on EOS). ucla has 421 GB free; the chain needs ~190 GB.
 3. New EAR2 Geant4 library with the 0.50 mm board and the real mesh (under ~1,000 core-h): **decided 12-17**, 5e9 neutrons, measured drift gap per chamber, best-estimate gas pressure, Ar/iso 90/10; **not started now (Paper I first)**.
 
 **Next steps:** the nine steps with their gates are in the plan. Steps 2 (stage-3 inputs) and 6 (simulation bundle, recipe in the
@@ -2076,7 +2077,7 @@ found three things the r3 fit should be checked for, not yet verified on n_TOF:
 
 **Next:**
 1. Nothing open on the pass itself: analysis reads `Analysis_pass1/stage3/` (final) and the ledger is clean.
-2. Delete `$WORK_DATA/claude-jobs/fe02fe1d/` once N-G1 is written up (38 GB backups, all superseded).
+2. `$WORK_DATA/claude-jobs/fe02fe1d/` deleted 2026-12-20 (superseded; csv and report kept in `~/cleanup-log/kept/ucla-2026-12-20/`).
 3. Optional: x17 board log entry (κ finding; stage 3 final).
 4. AFS quota is 82 % (was 75 % on 11-15): `lxstore offload` the biggest dirs in `~` before the next big submission.
 
