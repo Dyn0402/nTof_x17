@@ -301,6 +301,8 @@ def versus_k(R: pd.DataFrame, K: pd.DataFrame) -> pd.DataFrame:
     is a lead about the excursion and not a fault in this estimator.
     """
     from scipy import stats
+    if K.empty:              # no per-run k (n_TOF pass 1 and later have none: k = 1)
+        return pd.DataFrame()
     m = R[R.condition == 'post_access_27jul'].merge(K, on=['run', 'arm'])
     rows = []
     for arm, g in m.groupby('arm'):

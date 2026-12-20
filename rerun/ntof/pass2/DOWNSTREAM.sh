@@ -11,6 +11,6 @@ set -euo pipefail
 cd "$(dirname "$0")/../../.."
 export WORK_DATA=${WORK_DATA:-/media/ucla/work} X17_PASS=ntof_pass2
 export X17_PASS1=$WORK_DATA/ntof_pass2 LABEL=pass2 RESOLUTION_OUT=rerun/ntof/stage3/resolution/resolution_pass2.csv
-export SKIP="vt_view reco_tree g4_nose g4_ear2"
+export SKIP="vt_view reco_tree g4_nose g4_ear2 ${SKIP_MORE:-}"
 for d in stage3 stage3_vt reco_tree g4_digi; do [ -e "$X17_PASS1/$d" ] || { echo "missing $X17_PASS1/$d"; exit 1; }; done
 exec bash rerun/ntof/PASS1_DOWNSTREAM.sh "$@"
