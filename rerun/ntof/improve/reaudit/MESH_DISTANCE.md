@@ -47,6 +47,13 @@ analysis therefore places every chamber about 5 mm too close to the axis.
   **Added 2026-12-16: this test does not decide.** It assumes a drift gap of 30 mm. The gaps measured on the bench are
   28.4 mm (A) and 28.7 mm (C). With those values κ is about 1.02 at 234.6 mm and about 1.04 at 239.6 mm. The gap differs
   from mounting to mounting, and we have no independent gap for the n_TOF mounting. The case rests on the survey and the CAD.
+  **Corrected 2026-12-20: both statements above use the wrong definition of v(t).** `rerun/ntof/vt/vt_table.py` computes
+  v(t) as the bundle's gap divided by the column duration (28.08 mm for A, 28.0 mm for C, 29.44 mm for D), not 30 mm divided by it.
+  In addition, κ leaves out the factor `kw`, which the reconstructed tangent already contains. The gap that the data imply is
+  therefore κ × kw × the bundle gap. With the same definitions on both sides, it is 26.1 / 27.1 / 25.2 mm (A / C / D) at the
+  old distance and 26.6 / 27.7 / 25.8 mm at the new one, each with an error of about 0.8 mm. The last bench mountings gave
+  28.4 / 29.4 / 29.4 mm. All three chambers are closer to the bench at the new distance, but none agrees fully.
+  Script and numbers: `../../pass2/distance/insitu_gaps.py`.
 - **What remains unknown.** We do not know whether the window was bulged when it was measured. The modelled sag is
   8 mm at 3 mbar. If the survey caught a bulged window, the mesh is farther out still.
 

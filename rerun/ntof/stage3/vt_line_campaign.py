@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """vt_line_campaign.py -- does the angle scale follow the timing v(t)?  The A-C cosmic line on every beam-off sub-run.
 
-The P7a v(t) (`vt_smooth.parquet`, v_fit) is a TIMING velocity: 30 mm / column duration.  The table correction
+The P7a v(t) (`vt_smooth.parquet`, v_fit) is a TIMING velocity: the bundle's gap / column duration
+(28.08 / 28.0 / 29.44 mm for A / C / D, vt_table.GAP).  The table correction
 tan_vt = tan * v_bundle / v_t assumes it is also the ANGLE velocity (the A/B 4677861 showed tan scales exactly as 1/v
 at a fixed fit, so the question is only which v).  The A-C through-going line (ac_line.score; positions only, so
 independent of v) measures the angle velocity directly: fitted/true tan = v_angle / v_bundle on each chamber.
