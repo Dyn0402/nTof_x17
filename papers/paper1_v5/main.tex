@@ -59,6 +59,11 @@
 % Clean build without editing this file: pdflatex -jobname=clean "\def\cleanbuild{1}\input{main}"
 \ifdefined\cleanbuild\draftnotesfalse\fi
 
+% PUBLICATION BLOCK (Dylan, 2026-12-20): not to be submitted or posted until the bulk mask is identified.
+% See papers/PUBLICATION_BLOCK.md in the repo. Only Dylan removes this. It replaces the line "Prepared for submission to
+% JINST" on the title page.
+\makeatletter\gdef\@fpheader{\textcolor{red}{\normalfont\bfseries NOT FOR PUBLICATION: pillar mask unresolved (2026-12-20)}}\makeatother
+
 % Figures are those of paper1_v2 (one copy, made by papers/make_figures.py paper1_v2).
 \graphicspath{{../paper1_v2/figures/}{figures/}}
 

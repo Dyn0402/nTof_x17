@@ -128,6 +128,12 @@ Don't edit a section Overleaf changed since your last pull, don't regenerate a f
 often, and list the pushed files in the report.
 Full rules and the command table: `papers/README.md` § "Shared editing with Stephan".
 
+## Paper I is BLOCKED from publication (Dylan, 2026-12-20)
+
+Do not submit, post or publish Paper I (`paper1_v5`) or the technical report, on arXiv, to JINST or on a public page, until
+the bulk-mask question is resolved. Writing, building and Overleaf pushes go on as usual. The reason, what resolves it and
+how to lift it: `papers/PUBLICATION_BLOCK.md`. Only Dylan lifts it; don't remove the banner in the two `main.tex`.
+
 ## Paper prose: Dylan's style
 
 Before writing or editing paper text, read `papers/WRITING_STYLE.md`: simple and pedagogical, one claim per sentence, no
@@ -186,8 +192,9 @@ from the control-room browser with no file-system access.
 - **The detector description changed on 2026-12-14** (board 0.53 mm not 1.70 mm; insulator under the resistive strips
   53 µm effective not 70.5; mesh Asada MS-400/19, 19 µm wire, calendered to 23 µm, 0.0071 g/cm²). **On 2026-12-16 the
   resistive strips were locked at 486 µm wide on a 780 µm pitch** (the pad pitch; gaps over the pad centres, measured; was 550 on
-  800 µm, or 100 on 488): there is no 31.2 mm strip/pad beat. Pillars are Ø 0.6 mm, the bulk mask at face value (Dylan,
-  12-16; never 0.88 mm). **The reference for every detector number is `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md`**
+  800 µm, or 100 on 488): there is no 31.2 mm strip/pad beat. **Pillars (2026-12-20): `3498A_bulk.gbr` is the WRONG mask** (Dylan). The
+  tracks show a triangular grid, 4.49–4.50 mm spacing, effective Ø 1.0–1.5 mm, 4–10 % of the area; never quote Ø 0.6 mm on a
+  square 4.68 mm grid for A–E. The real mask's dot size is open (Stephan). Geant4 still has the wrong grid; ledger §0c. **The reference for every detector number is `docs/detector_spec/DECISIONS_LEDGER_2026-12-17.md`**
   (primary sources only; plan tables and handoffs are not ground truth). An OPEN item there stays open: never write a
   decision Dylan has not made (e.g. the sheet resistance). **Decided 2026-12-17 afternoon, never ask again** (ledger §0):
   nothing fills the CAD's 1.70 mm slot (only the 5 mm Rohacell, glued directly under the board); the pad vias are NOT

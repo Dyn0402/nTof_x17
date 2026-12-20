@@ -50,6 +50,23 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 - **Chamber distance** is an n_TOF question and does not enter Paper I.
 - **Priority:** "for today I only want to run simulations analysis on things that will affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."
 
+## 0c. The bulk-mask Gerber is the wrong mask (Dylan, 2026-12-20)
+
+Dylan, 2026-12-20, after the pillar study: "we clearly must have the wrong mask gerber. Please record this everywhere and
+put a block on the paper (don't publish, though can still work) until we resolve it. I trust your analysis for grid and the
+fact that the microscope and analysis give similar diameter is a good sign."
+
+| item | status since 2026-12-20 |
+|---|---|
+| `3498A_bulk.gbr` (Ø 0.600 mm on a square 4.680 mm grid, 7225 pillars) | **Not the mask of chambers A to E.** Do not quote its grid, its 85 × 85 count or its 1.3 % coverage for these chambers |
+| Pillar grid, A to E | **Triangular, 4.49 to 4.50 mm between neighbours** (nominal probably 4.5 mm), one pillar per 17.5 mm². MEASURED with tracks on all five chambers (bench, and SPS for E); accepted by Dylan |
+| Pillar diameter, as made | Effective (charge-absorbing) diameter MEASURED with tracks: A 1.25, B 1.43, C 1.51, D 1.27, E 1.04 mm (E at the SPS 0.96). Shadowed area 4 to 10 %. One June 2026 photo from below shows a solid pillar of 0.76 mm inside a photoresist film of 1.25 mm under the mesh |
+| Diameter of the dots on the real mask | **OPEN.** 0.6 mm is known only for the wrong Gerber. Question for Stephan |
+| Geant4 header and response constants | Still the wrong grid (Ø 0.6 mm, square 4.68 mm). **Not changed**: no replacement is decided. The error is about 1.3 % against 4 to 10 % of dead gap |
+| Paper I and the technical report | **Publication blocked** until this is resolved: `papers/PUBLICATION_BLOCK.md`. Work on the text continues |
+
+Evidence: `detector_rnd/pillars/report.html`. This section overrides the pillar rows of §0b, §3 and §9 below.
+
 ## 0b. Decisions of 2026-12-18 (Dylan, relayed through session 70b2ec9e)
 
 | item | decision |
@@ -104,8 +121,8 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 | Mesh tension | **About 12 N/cm**, with wiggle room in the text | DECIDED (wording); conflicts with the notebook | Dylan 2026-12-16T11:10 S/2f48acef: "I think the final tension we ended up with was around 12 N/cm ... let's put some wiggle room on that in the text (say around 12)" | Nominal ~8 N/cm gave waves [S] | Notebook: D3 (= A) ~11 N/cm; batch of 19 June (read 17 June until 12-17) A and B 11 N/cm, C 9 N/cm on an "old" mesh; D4 15 N/cm (`TRANSCRIPTION.md:35,41,45`) |
 | Mesh grounding | **Built floating, to give access to the mesh; otherwise grounded explicitly with jumpers at the corners** | DECIDED (wording) | Dylan 2026-12-16T12:54 S/2f48acef: "Don't say the "didn't work", just say were built floating to give access, explicitly grounded with jumpers otherwise." | Dylan 12:14: "built with floading meshes for potential gamma flash mitigation schemes at n_TOF which ultimately didn't work, so now they are grounded explicitly on the corners" (wording replaced at 12:54) | |
 | Amplification gap | **150 µm**: two 75 µm Dynamask layers under the mesh, one 75 µm layer above | STATED [S]; MEASURED consistent | `CONSTRUCTION_DOSSIER.md:128,167-169`; pillar cut 220–245 µm thick, mesh 130–150 µm from one face (`FINDINGS.md:180-184`) | | |
-| Pillar diameter | **Ø 0.6 mm, the bulk-mask Gerber taken at face value.** Pillars can come out larger than the mask depending on the exposure, and the top can be larger than the middle and bottom (UV exposure gradient and washing in development; detail for the technical note) | **DECIDED** | Dylan 2026-12-16T12:54 S/2f48acef: "The pillars can be larger than the mask depending upon the exposure. In this case, probably take the gerber at face value." 13:11: "Also make a note that the top can be larger than the middle/bottom due to the top UV exposure gradient and washing in development (this detail should go in technical note)". Restated 2026-12-17T10:37 S/edd8bcff: "I thought we had agreed that pillars were 600um on the mask and could come out a bit larger?" | **0.88 mm** (Geant4 header 7d345c6, 2026-12-17, an error; corrected in dd2d556); Ø 500 µm on 5 mm (Stephan's note); "0.75 to 1.0 mm" (REWORK_PLAN §3.2 before 12-17) | Microscope, June bulk: 0.69 mm across the flat top of the cap, 1.05 mm across the dark ring, footprint 0.75–1.0 mm; Stephan's labels "top 940", "bot 670" (`FINDINGS.md:166-178`). These are a stated limit, not the model |
-| Pillar grid | **4.68 mm grid, 85 × 85** | GERBER | `3498A_bulk.gbr`; `CONSTRUCTION_DOSSIER.md:129` | 5 mm pitch (Stephan's note) | Covered area 1.3 % at 0.6 mm (DERIVED) |
+| Pillar diameter | **REOPENED 2026-12-20, see §0c: the Gerber is not the mask that was used.** Before that: **Ø 0.6 mm, the bulk-mask Gerber taken at face value.** Pillars can come out larger than the mask depending on the exposure, and the top can be larger than the middle and bottom (UV exposure gradient and washing in development; detail for the technical note) | **DECIDED** | Dylan 2026-12-16T12:54 S/2f48acef: "The pillars can be larger than the mask depending upon the exposure. In this case, probably take the gerber at face value." 13:11: "Also make a note that the top can be larger than the middle/bottom due to the top UV exposure gradient and washing in development (this detail should go in technical note)". Restated 2026-12-17T10:37 S/edd8bcff: "I thought we had agreed that pillars were 600um on the mask and could come out a bit larger?" | **0.88 mm** (Geant4 header 7d345c6, 2026-12-17, an error; corrected in dd2d556); Ø 500 µm on 5 mm (Stephan's note); "0.75 to 1.0 mm" (REWORK_PLAN §3.2 before 12-17) | Microscope, June bulk: 0.69 mm across the flat top of the cap, 1.05 mm across the dark ring, footprint 0.75–1.0 mm; Stephan's labels "top 940", "bot 670" (`FINDINGS.md:166-178`). These are a stated limit, not the model |
+| Pillar grid | **Triangular, 4.49 to 4.50 mm spacing (§0c).** ~~4.68 mm grid, 85 × 85~~ is the wrong Gerber | MEASURED; accepted by Dylan 2026-12-20 | `3498A_bulk.gbr`; `CONSTRUCTION_DOSSIER.md:129` | 5 mm pitch (Stephan's note) | Covered area 1.3 % at 0.6 mm (DERIVED) |
 | Pillar shape in simulation | Straight cylinders | ASSUMED | (Geant4 modelling choice) | | Not reviewed by Dylan |
 | Chamber B pillars | "Giant pillars on parts of the detector", because the mask shifted during the UV exposure | LOGBOOK; Dylan | bench run configuration of 12 June; notebook p. 78 "Pb inso → plot + gros"; Dylan's note of 25 Nov: "pillars too large due to a shift of the mask during UV insulation (B)" | | |
 
@@ -168,7 +185,7 @@ Times are UTC (Dylan's local time is UTC+1). "S/" below means "session id prefix
 
 ## 9. Conflicts between primary sources
 
-1. **Pillar size.** Dylan decided to model the 0.6 mm Gerber mask. Stephan's note gives Ø 500 µm on a 5 mm pitch. The
+1. **Pillar size** (superseded by §0c, 2026-12-20). Dylan decided to model the 0.6 mm Gerber mask. Stephan's note gives Ø 500 µm on a 5 mm pitch. The
    microscope gives 0.69 mm across the flat top of a June cap and 0.75–1.0 mm across the footprint. The model follows
    Dylan; the other numbers are stated limits.
 2. **Which end of a pillar is wider.** Dylan (2026-12-16T13:11) says the top can be larger than the middle and bottom.
@@ -222,6 +239,7 @@ For Stephan (from records only; no new measurement is possible):
   chain was never fitted or was removed; the resistor value.
 - Whether a new screen (486 on 780 µm) was used on 8–10 June (for the record only).
 - Sanding grit, 800 or 4000.
+- **Which mask film was used for the June bulks, its dot diameter and its spacing (§0c; blocks Paper I).**
 - What his pillar labels "top 940" and "bot 670" measure.
 
 For Bertrand:

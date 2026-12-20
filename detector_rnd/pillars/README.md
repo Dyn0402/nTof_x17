@@ -8,6 +8,8 @@ A to E (E in the SPS beam: 0.96), so 4 to 10 % of the area is shadowed. Efficien
 −1.3 ± 0.2 at the SPS (low gain, head-on). More pillars are better than larger ones: about 1 mm as made at 3 mm spacing
 is a reasonable limit (10 % shadowed). No data show that this makes a chamber more stable; that part is an argument.
 
+Dylan accepted on 2026-12-20 that the Gerber is the wrong mask: ledger §0c, `papers/PUBLICATION_BLOCK.md`.
+
 Any test made on the square 4.68 mm grid finds nothing and says nothing about the pillars (`search.py`, `shadow.py`,
 `sps_joint.py` as first written, and the October search in MX17_Geant).
 

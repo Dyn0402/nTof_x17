@@ -1,5 +1,8 @@
 # MX17 papers: manuscripts
 
+> **Paper I and its technical report are blocked from publication since 2026-12-20 (Dylan).** Work and Overleaf pushes
+> continue. Reason and how to lift it: `PUBLICATION_BLOCK.md`.
+
 The two companion papers of `mx_june_cosmic_qa/PAPER_PLAN.md`, as LaTeX, at outline stage.
 
 | dir | paper | Overleaf |

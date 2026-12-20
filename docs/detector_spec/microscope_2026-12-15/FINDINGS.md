@@ -163,6 +163,10 @@ have a scale error of 2.5 %.
 
 ## 4. The bulk: pillars and mesh
 
+**Added 2026-12-20.** The bulk Gerber is not the mask of chambers A to E (ledger §0c). The tracks show a triangular grid
+with a spacing of 4.49 to 4.50 mm. Their effective pillar diameter (1.25 mm for A, 1.27 mm for D) agrees with the
+1.25 mm translucent film in the photo from below. The comparisons with the Gerber in this section are superseded.
+
 **Pillar diameter.** We fit circles to the pillar edges (`analysis/circles.py`; overlays in `analysis/circles/`). The
 mesh adds scatter of 13–60 µm rms to the edge points, so the diameters are good to roughly ±20 µm.
 

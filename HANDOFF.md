@@ -4,6 +4,40 @@
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
 
+## Pillars: wrong bulk mask, Paper I blocked from publication — updated 2026-12-20 (dylan-MS-7C84)
+
+**Resume:** Dylan emails Stephan on Monday 12-21: which mask film made the June pillars? Then fix the paper and lift the block.
+
+**Goal:** know what the pillars of chambers A to E are, correct the papers, and say what pillars a future chamber can afford.
+
+**Done:**
+- Study of the pillars in all bench and SPS data, with a toy simulation: `detector_rnd/pillars/report.html`. The pillars are on a
+  triangular grid, 4.49 to 4.50 mm apart, with an effective diameter of 1.0 to 1.5 mm. They shadow 4 to 10 % of the area. The
+  efficiency loss on the bench is 2 points or less. A future chamber can afford about 10 % shadowed area, and many small
+  pillars (about 3 mm apart) are better than few large ones.
+- Dylan accepted on 2026-12-20 that `3498A_bulk.gbr` (0.6 mm on a square 4.68 mm grid) is not the mask that was used. Recorded in
+  the ledger (§0c), dossier, microscope findings, changes page, spec page, `CLAUDE.md`, and in MX17_Geant.
+- Publication block on Paper I and the technical report: `papers/PUBLICATION_BLOCK.md`, with a red line on both title pages and
+  open notes at the two places in the text. Writing and Overleaf pushes continue.
+
+**In progress / where it stopped:**
+- The paper text itself still has the old numbers. Only notes were added.
+- The Geant4 header still builds the wrong grid. No replacement is decided.
+
+**Next steps:**
+1. Stephan's answer: mask film, dot diameter, spacing; what his photo labels "top 940" and "bot 670" measure.
+2. Correct the three places listed in `papers/PUBLICATION_BLOCK.md`.
+3. Repeat the test "pillars do not cause the X asymmetry" on the triangular grid. The October test used the wrong grid, so it is void.
+4. Dylan decides the pillar model for Geant4, and lifts the block.
+
+**Gotchas / decisions:**
+- Every "no pillar effect" result before 2026-12-20 tested the square 4.68 mm grid and means nothing.
+- The 0.6 mm dot size belongs to the wrong file too. Do not combine it with the triangular grid as if it were known.
+- Figures (PNG) and the working tables are only on the desktop (`/media/ucla/work/pillars`); the result tables are in the repo.
+
+**Key files & commands:**
+- `detector_rnd/pillars/README.md`: list of scripts. `make_report.py` rebuilds the report.
+
 ## Paper I trim: suggestions for every section, to review in the hub — updated 2026-12-19 (dylan-MS-7C84)
 
 **Resume:** Dylan reviews `papers/paper1_trim/S*.review.json` in the hub; then read his decisions, build, commit, push v5 to Overleaf.

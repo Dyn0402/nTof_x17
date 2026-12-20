@@ -9,6 +9,8 @@ in place.
 **Ground truth (2026-12-17):** `DECISIONS_LEDGER_2026-12-17.md` records every value with its status (decided by Dylan,
 stated by a collaborator, measured, CAD, assumed, open) and its primary source. Plans and handoffs are not ground truth.
 
+**Wrong bulk mask (2026-12-20):** `3498A_bulk.gbr` is not the mask of chambers A to E. See ledger §0c.
+
 **What to rework in the analysis:** `REWORK_PLAN_2026-12-16.md` (priorities, reruns, reopened questions, what to leave alone).
 
 - `spec.py` — **the data**: every part, each value with a status (`ok` confirmed, `cad` CAD/gerber, `asm` assumed,

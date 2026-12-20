@@ -91,7 +91,8 @@ edge is held.
     think". The grade is still open; no primary source gives 316.)*
 15. **Is the mesh of chambers A to E floating or grounded at the board?** *(Answered, Dylan 2026-12-16: built
     floating to give access to the mesh, otherwise grounded explicitly with jumpers at the corners.)*
-16. **Pillars:** Ø 500 µm on 5 mm, or Ø 0.6 mm on the 4.68 mm grid of the Gerber? *(Decided by Dylan,
+16. **Pillars — REOPENED 2026-12-20, blocks Paper I:** which mask film was used for the June bulks, with which dot
+    diameter and spacing? The tracks show a triangular 4.5 mm grid, so the Gerber below is not it. Old question: Ø 500 µm on 5 mm, or Ø 0.6 mm on the 4.68 mm grid of the Gerber? *(Decided by Dylan,
     2026-12-16: Ø 0.6 mm on 4.68 mm, the Gerber at face value. Pillars can come out larger than the mask. Still open,
     for Stephan: what his labels "top 940" and "bot 670" measure.)*
 

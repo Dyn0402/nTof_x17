@@ -22,7 +22,7 @@ If one of those changes, change it here and rebuild (build_page.py). Status of e
   open  unknown; the model does not use it, or uses a scan
 """
 
-UPDATED = "2026-12-17"
+UPDATED = "2026-12-20"
 TITLE = "MX17 Micromegas: detector specification for review"
 SLUG = "mx17-detector-spec"
 FEEDBACK_ENDPOINT = ("https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwz"
@@ -120,15 +120,17 @@ ELEMENTS = [
                  P("Field", "490 V / 150 µm = 32.7 kV/cm nominal; 31.0 kV/cm mid-gap in the woven-mesh map", "asm")],
          questions=["q_ampgap"]),
     dict(id="pillars", group="amp", name="Bulk pillars", color="pillar",
-         short="Ø 0.6 mm (the mask), 4.68 mm grid",
-         params=[P("Diameter (the value we use)", "0.6 mm, the bulk-mask gerber taken at face value", "ok",
-                   "3498A_bulk.gbr; decided by Dylan, 2026-12-16 (\"probably take the gerber at face value\")"),
+         short="triangular grid, 4.5 mm spacing (measured); mask file not found",
+         params=[P("Diameter on the mask", "not known. 0.6 mm is the value in 3498A_bulk.gbr, which is not the mask that was used", "open",
+                   "Dylan, 2026-12-20"),
+                 P("Effective diameter as made", "A 1.25, B 1.43, C 1.51, D 1.27, E 1.04 mm: the disc that absorbs all the charge landing on it", "ok",
+                   "measured with tracks, 2026-12-20, detector_rnd/pillars"),
                  P("Real pillars against the mask", "can come out larger than the mask, depending on the exposure; the top can be larger than the middle and the bottom (UV exposure gradient, washing in development)", "ok", "Dylan, 2026-12-16"),
                  P("Microscope, June 2026 bulk (a stated limit, not the model)", "0.69 mm across the flat top of the cap, 1.05 mm across the dark ring; footprint 0.75–1.0 mm. Stephan's file labels say top 940, bottom 670 µm; we do not know which edge they measure", "ok",
                    "microscope photos of 2026-06-11/18, docs/detector_spec/microscope_2026-12-15/FINDINGS.md §4. Our reading (wide footprint, flat top) and Dylan's (wider top) disagree, and the ledger keeps both"),
-                 P("Stephan's note", "Ø 500 µm on a 5 mm pitch", "ok", "superseded by the gerber (0.6 mm on 4.68 mm)"),
+                 P("Stephan's note", "Ø 500 µm on a 5 mm pitch", "ok", "does not match the measured grid"),
                  P("Shape in Geant4", "straight cylinders", "asm", "not reviewed by Dylan"),
-                 P("Grid", "85 × 85 on a 4.68 mm pitch, spanning ±196.56 mm", "cad", "exact in the gerber"),
+                 P("Grid", "triangular, 4.49 to 4.50 mm between neighbours, on all five chambers", "ok", "measured with tracks, 2026-12-20. The gerber 3498A_bulk.gbr has a square 4.68 mm grid, so it is not the mask that was used"),
                  P("Height", "the amplification gap, 150 µm", "ok"),
                  P("Material", "photoimageable coverlay (modelled as kapton)", "asm"),
                  P("Dead area", "1.3 % of the gap for 0.6 mm; 2.0–3.6 % if the footprint is 0.75–1.0 mm", "asm", "computed from the grid")],
@@ -359,8 +361,8 @@ QUESTIONS = [
       "Answered (Stephan, relayed by Dylan on 2026-12-16): one side, 9 µm of copper, as in the Paper I draft (50 µm Kapton). Which side faces the drift gas is assumed.",
       "Material budget, and where exactly the drift field starts."),
     Q("q_ampgap", "ampgap", 2,
-      "The amplification gap: 150 µm? Which photoresist (and how many laminations), and are the pillars Ø 0.6 mm on a 4.68 mm grid?",
-      "150 µm: two 75 µm Dynamask layers under the mesh and one above (Stephan). Pillars Ø 0.6 mm on 4.68 mm, the bulk gerber taken at face value (Dylan, 2026-12-16). "
+      "The amplification gap: 150 µm? Which photoresist (and how many laminations), and which mask film was used for the June 2026 pillars (dot diameter, spacing)?",
+      "150 µm: two 75 µm Dynamask layers under the mesh and one above (Stephan). The tracks show pillars on a triangular grid with 4.5 mm spacing, so our gerber (Ø 0.6 mm on a square 4.68 mm grid) is not the mask that was used. "
       "Real pillars can come out larger than the mask; the June microscope photos give 0.69 mm across the flat top and 0.75–1.0 mm across the footprint.",
       "The gap sets the gain and the field map."),
     Q("q_stackup", "pcb_fr4", 2,
