@@ -33,6 +33,7 @@
 #   MAP_APPLY [MAP_OUT if FIT=1, else rerun/ntof/stage3/angle_map/angle_map_r3.json]
 #   VTMAP [$P/stage3_r3_vtmap]  FINAL [$P/stage3_r3_final]  JOBS [6] (view build)  FIT_JOBS [3] (readers)
 #   STOP_AFTER [ ] (a step number: stop after it)  BEAM_CHECK [1]
+#   CENSOR_ARGS [ ] (censor_join.py --canon / --stage2 / --pass1-stage2 of another pass)
 #   QUALITY_ARGS [ ] (quality_join.py apply, e.g. "--low-charge r28 --b-box-cut" for pass 2)
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -58,6 +59,7 @@ FIT_JOBS=${FIT_JOBS:-3}
 STOP_AFTER=${STOP_AFTER:-}
 BEAM_CHECK=${BEAM_CHECK:-1}
 QUALITY_ARGS=${QUALITY_ARGS:-}
+CENSOR_ARGS=${CENSOR_ARGS:-}
 PY="nice -n 10 $REPO/.venv/bin/python"
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-3} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-3} MKL_NUM_THREADS=${MKL_NUM_THREADS:-3}
 mkdir -p "$ANA"
@@ -89,7 +91,7 @@ TRAIN_BUILT=0
 if [ "$REBUILD_TRAIN" = 1 ] || [ "$(ntab "$TRAIN")" != "$N_TABLES" ]; then
   TRAIN_BUILT=1
   rm -rf "$TRAIN"; cp -r "$SRC_VT" "$TRAIN"
-  $PY rerun/ntof/stage3/censor_join.py --view "$TRAIN" --jobs "$JOBS" >> "$LOG" 2>&1
+  $PY rerun/ntof/stage3/censor_join.py --view "$TRAIN" --jobs "$JOBS" $CENSOR_ARGS >> "$LOG" 2>&1
 else
   say "   reusing $TRAIN ($(ntab "$TRAIN") tables)"
 fi
@@ -137,7 +139,7 @@ stop_after 5
 
 say "6. censored-window cut + quality flags -> $FINAL"
 rm -rf "$FINAL"; cp -r "$VTMAP" "$FINAL"
-$PY rerun/ntof/stage3/censor_join.py --view "$FINAL" --jobs "$JOBS" >> "$LOG" 2>&1
+$PY rerun/ntof/stage3/censor_join.py --view "$FINAL" --jobs "$JOBS" $CENSOR_ARGS >> "$LOG" 2>&1
 $PY rerun/ntof/stage3/quality_join.py refs --view "$FINAL" >> "$LOG" 2>&1
 $PY rerun/ntof/stage3/quality_join.py apply --view "$FINAL" --jobs "$JOBS" $QUALITY_ARGS >> "$LOG" 2>&1
 stop_after 6
