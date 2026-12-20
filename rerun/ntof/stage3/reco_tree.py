@@ -67,12 +67,14 @@ def main():
     ap.add_argument('--rerun-dbeam', default=f'{wd}/ntof_pass1/rerun_dbeam_L1')
     ap.add_argument('--out', default=f'{wd}/ntof_pass1/reco_tree')
     ap.add_argument('--canon', default=os.path.join(NT, 'ledger_canon.json'))
+    ap.add_argument('--pass1-stage2', default=f'{wd}/ntof_pass1/stage2', help='for arms a canon sends to pass 1 (pass 2: B)')
     ap.add_argument('--runs', default=None)
     ap.add_argument('--jobs', type=int, default=8)
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
     canon = L.load_canon(a.canon)
-    roots = {'stage2': a.stage2, 'side': a.side, 'tests': a.tests, 'rerun_dbeam_L1': a.rerun_dbeam}
+    roots = {'stage2': a.stage2, 'side': a.side, 'tests': a.tests, 'rerun_dbeam_L1': a.rerun_dbeam,
+             'pass1_stage2': a.pass1_stage2}
     reg = [r for r in csv.DictReader(open(os.path.join(NT, 'ntof_registry.csv'))) if r['excluded'] != 'True']
     if a.runs:
         reg = [r for r in reg if r['run'] in a.runs.split(',')]

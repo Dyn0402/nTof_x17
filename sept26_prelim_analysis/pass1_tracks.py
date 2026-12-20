@@ -37,7 +37,13 @@ from typing import Iterable, Sequence
 import pandas as pd
 
 EOS_PASS1 = '/eos/experiment/ntof/data/x17/july_beam/Analysis_pass1'
-EOS_STAGE3 = EOS_PASS1 + '/stage3'
+#: the n_TOF pass the analysis reads.  Since 2026-12-20 pass 2 (Dylan: chambers at 239.6 / 239.1 mm, stage 3 + the r3 spline
+#: map + quality flags, EOS Analysis_pass2/stage3; rerun/ntof/pass2/distance/report.html).  The module keeps its name, and the
+#: chain label 'pass1' in the downstream scripts means 'the current n_TOF pass through this module'.  $X17_PASS (a directory
+#: name under $WORK_DATA) or $X17_PASS1 (a full path) select another; X17_PASS=ntof_pass1 is the previous pass.
+PASS = os.environ.get('X17_PASS', 'ntof_pass2')
+EOS_PASS = {'ntof_pass1': EOS_PASS1, 'ntof_pass2': EOS_PASS1.replace('pass1', 'pass2')}.get(PASS, EOS_PASS1)
+EOS_STAGE3 = EOS_PASS + '/stage3'
 #: the analysis acceptance on the v(t) angle (vt_join.TAN_MAX_VT); `gated` in the view applies it
 TAN_MAX_VT = 0.5
 CHAIN = 'pass1'
@@ -56,12 +62,12 @@ def base() -> Path:
     cands = [Path(env).expanduser()] if env else []
     wd = os.environ.get('WORK_DATA')
     if wd:
-        cands.append(Path(wd) / 'ntof_pass1')
-    cands += [Path('/media/ucla/work/ntof_pass1'), Path.home() / 'work_data' / 'ntof_pass1']
+        cands.append(Path(wd) / PASS)
+    cands += [Path('/media/ucla/work') / PASS, Path.home() / 'work_data' / PASS]
     for p in cands:
         if (p / 'stage3').is_dir():
             return p
-    raise FileNotFoundError('n_TOF pass-1 products not found; tried ' + ', '.join(map(str, cands)) +
+    raise FileNotFoundError(f'n_TOF {PASS} products not found; tried ' + ', '.join(map(str, cands)) +
                             f'; set $X17_PASS1, or fetch stage3/ from {EOS_STAGE3}')
 
 
@@ -166,7 +172,7 @@ def nomap(d: pd.DataFrame) -> pd.DataFrame:
 
 def _main():
     b = base()
-    print(f'pass-1 base {b}')
+    print(f'{PASS} base {b}')
     for n in ('stage3', 'stage3_vt', 'reco_tree'):
         p = b / n
         k = len(list(p.glob('tracks_run_*.parquet'))) if n.startswith('stage3') else \

@@ -12,7 +12,10 @@ set -uo pipefail
 cd "$(dirname "$0")/../.."
 PY=.venv/bin/python
 export PYTHONPATH=.:ntof_athens_26
-P=${WORK_DATA:-/media/ucla/work}/ntof_pass1
+# the pass root (pass1_tracks.base()): $X17_PASS1 or $WORK_DATA/$X17_PASS, default ntof_pass2 since 2026-12-20.  For pass 2 the view,
+# stage 3 and reco_tree are built beforehand (rerun/ntof/pass2/DOWNSTREAM.sh), so skip the vt_view and reco_tree steps.
+P=${X17_PASS1:-${WORK_DATA:-/media/ucla/work}/${X17_PASS:-ntof_pass2}}
+export X17_PASS1=$P
 # the analysis view and the output root; a side-by-side rerun (e.g. on another view) sets both, e.g.
 #   X17_PASS1_VIEW=stage3_vtmap X17_PASS1_ANA=$P/ana_map LABEL=pass1map bash rerun/ntof/PASS1_DOWNSTREAM.sh <steps>
 VIEW=${X17_PASS1_VIEW:-stage3_vt}
@@ -32,6 +35,7 @@ print(','.join(f'run_{i}' for i in sorted({int(x['run']) for x in r})))")
 step() {                                   # step <name> <cmd...>
   local n=$1; shift
   if [ ${#WANT[@]} -gt 0 ] && [[ ! " ${WANT[*]} " =~ " $n " ]]; then return 0; fi
+  if [[ " ${SKIP:-} " =~ " $n " ]]; then echo "--- [$n] skipped (SKIP)" | tee -a "$LOG/chain.log"; return 0; fi
   echo "=== [$n] $*" | tee -a "$LOG/chain.log"
   if ! "$@" > "$LOG/$n.log" 2>&1; then
     echo "!!! [$n] FAILED -- see $LOG/$n.log" | tee -a "$LOG/chain.log"; tail -20 "$LOG/$n.log"; exit 1
