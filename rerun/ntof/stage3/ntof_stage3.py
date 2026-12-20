@@ -180,7 +180,9 @@ def one(run, sub, rows, canon, roots, out, force, vt_path, vt_md5, stage1_dir=No
         if 'B' in meta.get('provenance', {}):
             meta['provenance']['B']['acceptance']['n_gated'] = int(tracks.loc[b, 'gated'].sum())
             meta['provenance']['B']['acceptance']['b_rule'] = 'gated = gated_reco (no angle, no acceptance cut)'
-        meta.update(pass_name='n_TOF pass 1', code_stage2=sorted({c for c in [canon['code'][0]]}),
+        meta['geometry'].update(w_strip_mm=G.W_STRIP, strip_dist_mm=G.STRIP_DIST)
+        meta.update(pass_name=canon.get('pass_name', 'n_TOF pass 1'),
+                    code_stage2=canon.get('code_by_arm') or [canon['code'][0]],
                     canon=canon, k_rule='k = 1 on A, C, D: tan is true at the bundle v (NTOF_PASS_PLAN G2); B no angle',
                     stage1_context=str(s1) if s1.exists() else None,
                     context_note=None if s1.exists() else 'no stage-1 / trigger-time product for this sub-run '
@@ -216,6 +218,8 @@ def main():
     ap.add_argument('--tests', default=f'{wd}/ntof_pass1/tests', help='local copy of Analysis_pass1/tests')
     ap.add_argument('--rerun-dbeam', default=f'{wd}/ntof_pass1/rerun_dbeam_L1',
                     help='local copy of Analysis_pass1/rerun_dbeam_L1 (D L2-era beam on L1, 11-17)')
+    ap.add_argument('--pass1-stage2', default=f'{wd}/ntof_pass1/stage2',
+                    help='pass-1 stage 2, read only for the arms a canon sends there (pass 2: chamber B)')
     ap.add_argument('--vt', default=f'{wd}/ntof_pass1/vt/vt_smooth.parquet',
                     help='local copy of EOS Analysis_pass1/vt_table/vt_smooth.parquet (check its md5 against EOS)')
     ap.add_argument('--out', default=f'{wd}/ntof_pass1/stage3')
@@ -232,7 +236,8 @@ def main():
                     help='test outputs only: skip (tag, arm) pairs that have no candidates table instead of failing')
     a = ap.parse_args()
     canon = L.load_canon(a.canon)
-    roots = {'stage2': a.stage2, 'side': a.side, 'tests': a.tests, 'rerun_dbeam_L1': a.rerun_dbeam}
+    roots = {'stage2': a.stage2, 'side': a.side, 'tests': a.tests, 'rerun_dbeam_L1': a.rerun_dbeam,
+             'pass1_stage2': a.pass1_stage2}
     reg = [r for r in csv.DictReader(open(os.path.join(NT, 'ntof_registry.csv'))) if r['excluded'] != 'True']
     if a.runs:
         reg = [r for r in reg if r['run'] in a.runs.split(',')]

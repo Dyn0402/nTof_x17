@@ -112,7 +112,8 @@ from sept26_prelim_analysis import paths  # noqa: E402
 from sept26_prelim_analysis.build_tracks import (  # noqa: E402
     IN_PLANE_SIGN, IN_PLANE_SIGN_Y, TAN_SIGN_Y, STRIP_MAP_HALF)
 
-D_PERP_MM = 234.6
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PERP_MM = _GEO.STRIP_DIST['A']
 #: Window along the drift direction the training corridor spans, in mm, and the
 #: padding either side.  Same numbers build_cache uses, so the channel windows
 #: are comparable between a bench and a beam cache.

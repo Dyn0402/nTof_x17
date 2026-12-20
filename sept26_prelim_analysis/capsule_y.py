@@ -152,7 +152,8 @@ V_SUB = 2.0
 NOMINAL_Y0 = 0.8
 
 #: Strips to the beam axis along the normal -- the band crossing's lever.
-D_PERP_MM = 234.6
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PERP_MM = _GEO.STRIP_DIST['A']
 
 #: Source-height grid the profile likelihood is scanned on, then refined.  The
 #: nominal is put ON the grid so the CAD answer's own likelihood is evaluated

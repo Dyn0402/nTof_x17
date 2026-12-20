@@ -189,11 +189,12 @@ def slim_wall_events(slim_path, arm):
 # so mirroring the frame flips the order with it. What does NOT cancel is the
 # 2 x pinwheel offset the old frame carried, and removing it is why the
 # confirmed fraction goes up (arm A 50.6 % -> 53.4 %).
-STRIPS_TO_WALL = 96.4
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+STRIPS_TO_WALL = 126.5 - _GEO.W_STRIP
 PINWHEEL = {'D': 15.5, 'B': 15.75, 'A': 16.35, 'C': 17.3}
 SIPM_BAR_W, SIPM_N_BARS, N_WALL_SEG = 25.0, 20, 4
 PLASTIC_U_OFFSET, PLASTIC_HALF_U = 101.72, 100.0
-STRIPS_TO_PLASTIC = {'A': 188.1, 'B': 186.1, 'C': 186.1, 'D': 190.1}
+STRIPS_TO_PLASTIC = {a: w0 + 10.0 - _GEO.W_STRIP for a, w0 in _GEO.PLASTIC_W0.items()}
 DT_WINDOW = (-100.0, 60.0)     # in-time window on slim dt_ns (peak ~[-30,-2])
 
 

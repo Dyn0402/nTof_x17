@@ -146,7 +146,8 @@ CHARGE_WINDOW = (25.0, 75.0)
 #: 30 mm the lever is too short to carry angle information.  Same window
 #: ``run145_target_imaging`` uses.
 LEVER_WINDOW_MM = (30.0, 130.0)
-D_PERP_MM = 234.6
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PERP_MM = _GEO.STRIP_DIST['A']
 
 
 #: the analysis-view sample's ToF floor [ms] (imaging review 3b, 2026-11-22: 5-13 % of the reco-tree sample is < 12 ms,

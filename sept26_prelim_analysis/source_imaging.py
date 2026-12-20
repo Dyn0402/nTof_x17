@@ -59,7 +59,8 @@ from sept26_prelim_analysis import k_arm as K  # noqa: E402
 
 SCHEMA = 'sept26_prelim/source_imaging/1'
 ARMS = ('A', 'B', 'C', 'D')
-D_PERP_MM = 234.6
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PERP_MM = _GEO.STRIP_DIST['A']
 #: A dead run is >= this many consecutive occupancy bins below THRESH of the
 #: plane's own median.  Both are the values the 2026-09-08 dead-channel scan
 #: used; they are recomputed here rather than transcribed.

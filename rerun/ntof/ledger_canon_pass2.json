@@ -1,0 +1,40 @@
+{
+ "_doc": "Canonical output per (row, arm) for n_TOF PASS 2 (ntof_stage3.py --canon). A and C: code 6561d588; D: 9aef4870; chamber B was not re-run and is read from pass 1 (ed0b1162). Every D row, including run_104 and the L2-era beam rows, comes from pass 2, never from the pass-1 side directories. dir = <root>/<sub-dir>; the roots are ntof_stage3.py's --stage2 (pass 2) and --pass1-stage2.",
+ "pass_name": "n_TOF pass 2",
+ "code": [
+  "6561d588",
+  "9aef4870",
+  "ed0b1162"
+ ],
+ "code_by_arm": {
+  "A": "6561d588",
+  "B": "ed0b1162",
+  "C": "6561d588",
+  "D": "9aef4870"
+ },
+ "rules": [
+  {
+   "arm": "B",
+   "dir": "pass1_stage2",
+   "code": [
+    "ed0b1162"
+   ],
+   "why": "B has no angle and was not re-run in pass 2"
+  },
+  {
+   "arm": "D",
+   "lat_epoch": "unplaced",
+   "dir": "stage2/run104_D_L1",
+   "bundle": "D_E2_beam_L1",
+   "why": "run_104 D on the L1 pin, as in pass 1"
+  },
+  {
+   "arm": "D",
+   "rclass": "production",
+   "lat_epoch": "L2",
+   "dir": "stage2",
+   "bundle": "D_E2_beam_L1",
+   "why": "L2-era beam rows ran on the L1 pin directly in pass 2"
+  }
+ ]
+}

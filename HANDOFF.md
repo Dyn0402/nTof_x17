@@ -3,6 +3,10 @@
 > **PRIORITY (Dylan, 2026-12-17 afternoon): "for today I only want to run simulations analysis on things that will
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
+>
+> **Changed 2026-12-20 (Dylan: "let's go ahead and lift the hold and continue"):** the hold is lifted for the n_TOF track
+> reconstruction, i.e. stage 3 of pass 2, κ, the angle map, and the test of the two chamber distances. The n_TOF Geant4 library and
+> the physics comparisons still wait for Paper I.
 
 ## Pillars: wrong bulk mask, Paper I blocked from publication — updated 2026-12-20 (dylan-MS-7C84)
 
@@ -1664,9 +1668,12 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 done and audited, stage 3 next — updated 2026-12-16 (dylan-MS-7C84)
+## n_TOF tracking: pass 2 stage 3 in progress — updated 2026-12-20 (dylan-MS-7C84)
 
-**Resume:** NOT NOW: Paper I first, no n_TOF analysis (Dylan, 2026-12-17). When the n_TOF work resumes: the disk decision, then step 1 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`.
+**Resume:** hold lifted 2026-12-20. Steps 1 and 2 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md` are done (one distance constant
+`W_STRIP` / `$X17_W_STRIP`, canon `rerun/ntof/ledger_canon_pass2.json`). Dylan asked to test both distances (234.6 and 239.6 mm) and to check
+the assumption that the drift gaps are those of the last bench mounting. Work in `rerun/ntof/pass2/distance/`. Show him the result
+before any analysis is switched.
 
 **Goal:** build the pass-2 track tables (A, C, D; B stays on pass 1), move the analyses onto them, redo the Geant4 comparison.
 

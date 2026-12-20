@@ -160,8 +160,8 @@ def selection_tiers(run: str, subruns, arm: str, fullpass: str) -> pd.DataFrame:
             u_w = xl + TI.STRIPS_TO_WALL * tan * k - fx
             u_p = xl + TI.STRIPS_TO_PLASTIC[arm] * tan * k
         else:
-            u_w = xl * (1.0 + TI.STRIPS_TO_WALL / 234.6) - fx
-            u_p = xl * (1.0 + TI.STRIPS_TO_PLASTIC[arm] / 234.6)
+            u_w = xl * (1.0 + TI.STRIPS_TO_WALL / TI._GEO.STRIP_DIST['A']) - fx
+            u_p = xl * (1.0 + TI.STRIPS_TO_PLASTIC[arm] / TI._GEO.STRIP_DIST['A'])
         edges = [TI._wall_seg_u(g) for g in range(TI.N_WALL_SEG)]
         seg = np.full(len(df), -1)
         for g, (lo, hi) in enumerate(edges):

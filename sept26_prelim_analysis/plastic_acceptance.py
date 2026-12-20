@@ -66,8 +66,9 @@ BSC_TAPE_HU = (BSC_U_MM + _WRAP) / 2.0
 U_OFFSET = BSC_TAPE_HU + BSC_GAP_MM / 2.0          # 101.72 mm
 
 #: Distances in the reconstruction's frame, which is what the measured maps use.
-D_PERP_MM = 234.6
-STRIPS_TO_PLASTIC = {'A': 188.1, 'B': 186.1, 'C': 186.1, 'D': 190.1}
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PERP_MM = _GEO.STRIP_DIST['A']
+STRIPS_TO_PLASTIC = {a: w0 + 10.0 - _GEO.W_STRIP for a, w0 in _GEO.PLASTIC_W0.items()}   # bar centres
 PINWHEEL = {'D': 15.5, 'B': 15.75, 'A': 16.35, 'C': 17.3}
 #: MM active area (SimConfig mm_size_u_cm / mm_size_v_cm).
 MM_U_MM, MM_V_MM = 399.0, 360.0

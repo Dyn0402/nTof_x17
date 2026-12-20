@@ -54,7 +54,8 @@ TOF_EDGES_MS = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 
 Y_EDGES = np.arange(-120.0, 61.0, 20.0)
 R_FOCUS = 15.0
 #: the plane's distance from the axis (geometry.MM_DIST_Z + W_STRIP)
-D_PLANE = 234.6
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PLANE = _GEO.STRIP_DIST['A']
 #: the axis foot in each sim arm's own u (ntof_cosmics/g4_digi/analyse.py)
 FOOT_SIM = {'A': 16.35, 'C': 17.3}   # C 17.3 = the Geant4 geometry (g4_digi run_digi.FOOT) (was 16.4 until 2026-11-22, audit finding 17)
 HALF = 199.29

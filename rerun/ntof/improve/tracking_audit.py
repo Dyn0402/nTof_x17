@@ -46,7 +46,11 @@ PRE_ACCESS = ('run_79', 'run_81')
 TOF = [1, 4, 8, 12, 15, 20, 30, 75]
 TOF_PAIRS = [4, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 75]
 #: the plane's distance from the axis (geometry.MM_DIST_Z + W_STRIP), as capsule_tof.D_PLANE
-D_PLANE = 234.6
+try:
+    from ntof_tracking.reco.geometry import STRIP_DIST as _SD      # the one constant ($X17_W_STRIP)
+    D_PLANE = _SD['A']
+except ImportError:          # the XRootD venv of the `slim` step has no numpy
+    D_PLANE = None
 FID = 100.0            # |x_local| below this: the capsule can reach every strip with |tan| < 0.5
 COLS = ['run', 'subrun', 'tag', 'event_id', 'arm', 'track_id', 'gated', 'gated_nomap', 'censored_window',
         'x_local', 'y_local', 'tanx', 'tany', 'p0_x', 'p0_y', 'p0_z', 'd_x', 'd_y', 'd_z', 'x_t0', 'y_t0',

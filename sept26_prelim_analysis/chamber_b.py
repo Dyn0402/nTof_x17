@@ -55,9 +55,10 @@ from sept26_prelim_analysis import paths  # noqa: E402
 
 SCHEMA = 'sept26_prelim/chamber_b/1'
 ARMS = ('A', 'B', 'C', 'D')
-D_PERP_MM = 234.6
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PERP_MM = _GEO.STRIP_DIST['A']
 #: strip plane -> scintillator wall, mm.  geometry: SIPM_SCINT_W0 - W_STRIP.
-WALL_DEPTH_MM = 126.0 - 30.1
+WALL_DEPTH_MM = 126.0 - _GEO.W_STRIP
 LEVER = (D_PERP_MM + WALL_DEPTH_MM) / D_PERP_MM
 
 

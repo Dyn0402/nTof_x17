@@ -75,7 +75,8 @@ board. The board thickness therefore does not enter, and the case for 239.6 / 23
 **Decisions for Dylan**
 - **D1. Chamber distance.** ~~We suggest 239.6 mm (A, C) and 239.1 mm (B, D).~~ **Decided 2026-12-17 (Dylan): 239.6 /
   239.1 mm**, for the simulation now; the analysis frame moves at step 1 when the n_TOF work resumes. **Nothing in this
-  plan runs now: Paper I first, no n_TOF analysis (Dylan, 2026-12-17).**
+  plan runs now: Paper I first, no n_TOF analysis (Dylan, 2026-12-17).** **Hold lifted 2026-12-20 (Dylan) for steps 1 to 5; he asked
+  to test both distances, so stage 3 is compared at 234.6 and 239.6 mm before one is chosen. Steps 6 to 8 still wait.**
 - **D2. Disk.** **Done 2026-12-20 (Dylan):** the four views named here are deleted, with `stage3_r2_train` and `stage3_r3_vtmap`; ucla has 421 GB free. We suggested deleting `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap` and `stage3_r2_final` in
   `$WORK_DATA/ntof_pass1` (132 GB). They can be rebuilt from stage 2. `stage3_vt` (the current analysis view),
   `stage3_r2_vt` and `stage3_r3_final` (the reference) stay. Scripts of the November studies still name the first four.
@@ -86,9 +87,9 @@ board. The board thickness therefore does not enter, and the case for 239.6 / 23
 
 | # | step | needs | gate |
 |---|---|---|---|
-| 1 | One constant for the chamber distance in `geometry.py`, read by stage 3 and the live scripts. An override in code; the DAQ `run_config.json` files are not edited | D1 | with the constant at 234.6 the trial sub-run is unchanged |
-| 2 | Pass-2 canon file, B links, correct sidecar; one script for stage 3 → v(t) → r3 chain → quality flags | – | every D row reads pass 2; sidecars name both codes |
-| 3 | Fetch `Analysis_pass2/stage2` (16 GB), build stage 3 (543 sub-runs) with `context_r2` | 1, 2, D2 | 543/543, y guard, gated tracks after 20 ms not below pass 1 in any run |
+| 1 (done 12-20: `W_STRIP`, `$X17_W_STRIP`; trial sub-run identical) | One constant for the chamber distance in `geometry.py`, read by stage 3 and the live scripts. An override in code; the DAQ `run_config.json` files are not edited | D1 | with the constant at 234.6 the trial sub-run is unchanged |
+| 2 (canon done 12-20: `ledger_canon_pass2.json`, all 15,748 tables resolve) | Pass-2 canon file, B links, correct sidecar; one script for stage 3 → v(t) → r3 chain → quality flags | – | every D row reads pass 2; sidecars name both codes |
+| 3 | Fetch `Analysis_pass2/stage2` (41 GB), build stage 3 (543 sub-runs) with `context_r2` | 1, 2, D2 | 543/543, y guard, gated tracks after 20 ms not below pass 1 in any run |
 | 4 | Refit κ, v(t) view, spline map on the new cosmic lines, flags `--low-charge r28 --b-box-cut` | 3 | held-out cosmic-line width not worse than r3; A's map checked on both sides of the 27 July access |
 | 5 | Copy to EOS `Analysis_pass2/stage3`, switch the ledger and `paths.STAGE3`, then `PASS1_DOWNSTREAM.sh` (about 6 h) without its two Geant4 steps | 4 | before/after table; explain every number that moves by more than its error |
 | 6 | Simulation bundle, `ntof_recipe.install` in the digitiser, muon closure | – (can start now) | median reco/true tangent 1.00 ± 0.005 per chamber and view |

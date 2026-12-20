@@ -29,6 +29,7 @@ from MX17_Full_Geant/scripts/plot_geometry.py (2026-07-15 stack) for display.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
@@ -43,14 +44,21 @@ PINWHEEL = {'D': 15.5, 'B': 15.75, 'A': 16.35, 'C': 17.3}   # mm, along -u_hat
 MM_SIZE_U = 380.0
 MM_SIZE_V = 340.0
 DRIFT_GAP = 30.0
-W_STRIP = 30.1           # mylar front -> strip plane (40um mylar + cath + 30mm)
+# Window face -> strip plane: THE one constant behind the chamber distance (STRIP_DIST below, detector_transforms and
+# every script that needs the lever arm).  30.1 = window lying on the cathode (pass 1, every product before pass 2);
+# 35.1 = 5 mm of chamber gas between window and cathode (CAD 35.01 mm; Dylan 2026-12-17).  Override with $X17_W_STRIP
+# (inherited by worker processes).  Evidence: rerun/ntof/improve/reaudit/MESH_DISTANCE.md, rerun/ntof/pass2/distance/.
+W_STRIP_PASS1, W_STRIP_CAD = 30.1, 35.1
+W_STRIP = float(os.environ.get('X17_W_STRIP', W_STRIP_PASS1))
+#: strip plane's perpendicular distance from the beam axis per arm [mm]
+STRIP_DIST = {'A': MM_DIST_Z + W_STRIP, 'C': MM_DIST_Z + W_STRIP, 'B': MM_DIST_X + W_STRIP, 'D': MM_DIST_X + W_STRIP}
 
 # ---- ACTIVE volumes only (SimConfig.hh / DetectorConstruction.cc) ----------
 # Re-synced 2026-07-31 against the current Geant build (SimConfig.hh via
 # scripts/plot_geometry.py) and cross-checked against the DAQ
 # run_79/run_config.json, which places every scintillator in the global frame.
 # Depths below are from the arm's mylar front face; the strip plane is at
-# W_STRIP, so subtract 30.1 mm for "past the strips".
+# W_STRIP, so subtract W_STRIP for "past the strips".
 #
 # SiPM wall: 20 bars x 25 mm on the STRUCTURE; 16 instrumented, window
 # shifted 1 bar toward the MM = toward -u (DetectorConstruction.cc:620-632,
@@ -136,7 +144,10 @@ class DetTransform:
 
 
 def detector_transforms(cfg: dict) -> Dict[str, DetTransform]:
-    """Build transforms from run_config.json detector entries."""
+    """Build transforms from run_config.json detector entries.
+
+    The DAQ configs were written with the strip plane 30.1 mm behind the window (W_STRIP_PASS1) and are not edited:
+    each chamber is moved along its outward normal to STRIP_DIST, i.e. by W_STRIP - 30.1 (0 at the default)."""
     out = {}
     for det_cfg in cfg.get('detectors', []):
         name = det_cfg['name']
@@ -147,7 +158,8 @@ def detector_transforms(cfg: dict) -> Dict[str, DetTransform]:
         o = det_cfg.get('det_orientation', {}) or {}
         out[name] = DetTransform(
             name=name, arm=arm,
-            center=np.array([c['x'], c.get('y', 0.0), c['z']], float),
+            center=(np.array([c['x'], c.get('y', 0.0), c['z']], float)
+                    + W_HAT[arm] * (W_STRIP - W_STRIP_PASS1)),
             R=_rot_y(float(o.get('y', 0.0))),
         )
     return out

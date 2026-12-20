@@ -73,7 +73,8 @@ IPC_SHAPE = paths.out('ipc') / 'al_shape_comparison.csv'
 RESOLUTION = (Path(__file__).resolve().parent.parent / 'ntof_cosmics' / 'results'
               / 'tracking' / 'pooled' / 'resolution.csv')
 #: strip plane distance from the beam axis, mm (geometry.MM_DIST_Z + W_STRIP)
-D_PLANE = 234.6
+from ntof_tracking.reco import geometry as _GEO   # noqa: E402  (the one chamber-distance constant, $X17_W_STRIP)
+D_PLANE = _GEO.STRIP_DIST['A']
 #: active half-sizes, mm (geometry.MM_SIZE_U/V)
 HALF_U, HALF_V = 190.0, 170.0
 #: the axis foot in the chamber's own u (geometry.PINWHEEL)
