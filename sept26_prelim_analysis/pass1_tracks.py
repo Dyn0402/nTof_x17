@@ -81,8 +81,29 @@ def _need(name: str, how: str) -> Path:
 def stage3_dir(view: str = 'vt') -> Path:
     """``view='vt'`` the analysis view (default), ``'raw'`` the stage 3 as on EOS."""
     if view == 'raw':
-        return _need('stage3', f'a copy of {EOS_STAGE3}')
-    return _need(os.environ.get('X17_PASS1_VIEW', 'stage3_vt'), 'rerun/ntof/stage3/vt_view.py (+ map_view.py)')
+        return check_distance(_need('stage3', f'a copy of {EOS_STAGE3}'))
+    return check_distance(_need(os.environ.get('X17_PASS1_VIEW', 'stage3_vt'), 'rerun/ntof/stage3/vt_view.py (+ map_view.py)'))
+
+
+_CHECKED = set()
+
+
+def check_distance(d: Path) -> Path:
+    """Refuse tables built at another chamber distance than the geometry this process uses (ntof_tracking.reco.geometry
+    W_STRIP, $X17_W_STRIP): positions, pointing and every extrapolation would be off by the difference (5 mm between pass 1
+    and pass 2).  Sidecars without the field were built at 30.1 mm."""
+    if d in _CHECKED:
+        return d
+    import json
+    from ntof_tracking.reco import geometry as G
+    m = next(iter(sorted(d.glob('tracks_run_*.meta.json'))), None)
+    if m is not None:
+        w = float(json.load(open(m)).get('geometry', {}).get('w_strip_mm', G.W_STRIP_PASS1))
+        if abs(w - G.W_STRIP) > 1e-6:
+            raise RuntimeError(f'{d}: tables built with W_STRIP = {w} mm, the geometry uses {G.W_STRIP} mm '
+                               f'(set X17_W_STRIP={w} for these tables)')
+    _CHECKED.add(d)
+    return d
 
 
 def ana_dir() -> Path:

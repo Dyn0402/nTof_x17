@@ -49,7 +49,8 @@ DRIFT_GAP = 30.0
 # 35.1 = 5 mm of chamber gas between window and cathode (CAD 35.01 mm; Dylan 2026-12-17).  Override with $X17_W_STRIP
 # (inherited by worker processes).  Evidence: rerun/ntof/improve/reaudit/MESH_DISTANCE.md, rerun/ntof/pass2/distance/.
 W_STRIP_PASS1, W_STRIP_CAD = 30.1, 35.1
-W_STRIP = float(os.environ.get('X17_W_STRIP', W_STRIP_PASS1))
+# Default 35.1 since 2026-12-20 (n_TOF pass 2; Dylan chose 239.6 / 239.1 mm).  Pass 1 and anything built before: X17_W_STRIP=30.1.
+W_STRIP = float(os.environ.get('X17_W_STRIP', W_STRIP_CAD))
 #: strip plane's perpendicular distance from the beam axis per arm [mm]
 STRIP_DIST = {'A': MM_DIST_Z + W_STRIP, 'C': MM_DIST_Z + W_STRIP, 'B': MM_DIST_X + W_STRIP, 'D': MM_DIST_X + W_STRIP}
 
