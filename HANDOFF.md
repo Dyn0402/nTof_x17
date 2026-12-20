@@ -1681,8 +1681,8 @@ Nothing is running.
 
 **Decisions (asked 12-16; 1 and 3 answered 12-17 afternoon, 2 still open):**
 1. Chamber distance 239.6 (A, C) / 239.1 mm (B, D) instead of 234.6: **decided 12-17** for the simulation; the analysis frame moves when the n_TOF work resumes.
-2. Delete `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap`, `stage3_r2_final` in `$WORK_DATA/ntof_pass1` (132 GB). The chain
-   needs ~190 GB and ucla has 105 GB free. Nothing has been deleted.
+2. Disk: **done 2026-12-20.** `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap`, `stage3_r2_final` deleted from `$WORK_DATA/ntof_pass1`
+   (log `~/cleanup-log/dylan-MS-7C84-ucla-2026-12-20.md`). ucla has 230 GB free; the chain needs ~190 GB.
 3. New EAR2 Geant4 library with the 0.50 mm board and the real mesh (under ~1,000 core-h): **decided 12-17**, 5e9 neutrons, measured drift gap per chamber, best-estimate gas pressure, Ar/iso 90/10; **not started now (Paper I first)**.
 
 **Next steps:** the nine steps with their gates are in the plan. Steps 2 (stage-3 inputs) and 6 (simulation bundle, recipe in the
