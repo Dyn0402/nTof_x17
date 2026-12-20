@@ -1668,12 +1668,20 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 stage 3 in progress — updated 2026-12-20 (dylan-MS-7C84)
+## n_TOF tracking: pass 2 stage 3 built at both distances, waiting for Dylan — updated 2026-12-20 evening (dylan-MS-7C84)
 
-**Resume:** hold lifted 2026-12-20. Steps 1 and 2 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md` are done (one distance constant
-`W_STRIP` / `$X17_W_STRIP`, canon `rerun/ntof/ledger_canon_pass2.json`). Dylan asked to test both distances (234.6 and 239.6 mm) and to check
-the assumption that the drift gaps are those of the last bench mounting. Work in `rerun/ntof/pass2/distance/`. Show him the result
-before any analysis is switched.
+**Resume:** steps 1–4 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md` are done and every gate passed. Report for Dylan:
+`rerun/ntof/pass2/distance/report.html`. **Waiting for Dylan's go** for step 5 (copy to EOS `Analysis_pass2/stage3`, switch `paths.STAGE3`,
+downstream). Recommended: the 239.6 / 239.1 mm set, `$WORK_DATA/ntof_pass2/d239/final` (543 sub-runs).
+- The tracks cannot tell 234.6 from 239.6 mm: κ is fitted on A–C lines built from positions, so it follows the distance (+2.1 %) and
+  pointing, maps and held-out widths agree to ~1 %. The choice rests on the survey and the CAD.
+- Drift gaps at n_TOF are 2 (A, C) and 4 (D) mm below the last bench mounting at either distance (5 mm moves them only 0.55 mm). Unexplained;
+  stated as a limitation. B's window fits no other chamber; swaps among A/C/D not excluded.
+- Pass 2 vs pass 1: late gated A +4.5 %, C +8.2 %, D +1.4 %, no run lower; early A −38 % / C −14 % are low-charge fakes (`early_loss.py`).
+- Build: `rerun/ntof/pass2/build_stage3.sh <W_STRIP> <dir>` then `run_chain.sh <W_STRIP> <dir> <n>`; κ per distance in
+  `$WORK_DATA/ntof_pass2/kappa/d234|d239` (`$X17_KAPPA_FILE`, refused if fitted at another W_STRIP). Logs `$WORK_DATA/ntof_pass2/logs`.
+- ucla at 79 %: `d234` (33 GB) can go once Dylan has decided; `d239` has stage3, stage3_vt, train, vtmap, final (138 GB): keep final,
+  the rest is regenerable. Nothing of pass 2 stage 3 is on EOS yet, so ucla holds the only copy (regenerable from EOS stage 2 in ~4 h).
 
 **Goal:** build the pass-2 track tables (A, C, D; B stays on pass 1), move the analyses onto them, redo the Geant4 comparison.
 

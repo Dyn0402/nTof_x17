@@ -89,8 +89,8 @@ board. The board thickness therefore does not enter, and the case for 239.6 / 23
 |---|---|---|---|
 | 1 (done 12-20: `W_STRIP`, `$X17_W_STRIP`; trial sub-run identical) | One constant for the chamber distance in `geometry.py`, read by stage 3 and the live scripts. An override in code; the DAQ `run_config.json` files are not edited | D1 | with the constant at 234.6 the trial sub-run is unchanged |
 | 2 (canon done 12-20: `ledger_canon_pass2.json`, all 15,748 tables resolve) | Pass-2 canon file, B links, correct sidecar; one script for stage 3 → v(t) → r3 chain → quality flags | – | every D row reads pass 2; sidecars name both codes |
-| 3 | Fetch `Analysis_pass2/stage2` (41 GB), build stage 3 (543 sub-runs) with `context_r2` | 1, 2, D2 | 543/543, y guard, gated tracks after 20 ms not below pass 1 in any run |
-| 4 | Refit κ, v(t) view, spline map on the new cosmic lines, flags `--low-charge r28 --b-box-cut` | 3 | held-out cosmic-line width not worse than r3; A's map checked on both sides of the 27 July access |
+| 3 (done 12-20: 543/543, y guard, no late loss; `gate_step3.py`) | Fetch `Analysis_pass2/stage2` (41 GB), build stage 3 (543 sub-runs) with `context_r2` | 1, 2, D2 | 543/543, y guard, gated tracks after 20 ms not below pass 1 in any run |
+| 4 (done 12-20 at 234.6 and 239.6 mm: `distance/report.html`) | Refit κ, v(t) view, spline map on the new cosmic lines, flags `--low-charge r28 --b-box-cut` | 3 | held-out cosmic-line width not worse than r3; A's map checked on both sides of the 27 July access |
 | 5 | Copy to EOS `Analysis_pass2/stage3`, switch the ledger and `paths.STAGE3`, then `PASS1_DOWNSTREAM.sh` (about 6 h) without its two Geant4 steps | 4 | before/after table; explain every number that moves by more than its error |
 | 6 | Simulation bundle, `ntof_recipe.install` in the digitiser, muon closure | – (can start now) | median reco/true tangent 1.00 ± 0.005 per chamber and view |
 | 7 | Pull and rebuild the lxplus Geant4 clones (still the old board), rewrite the job with `eosio`, test cluster, new EAR2 library | D3 | geometry dump shows 0.50 mm board and 0.0071 g/cm² mesh |
