@@ -8,41 +8,46 @@
 > reconstruction, i.e. stage 3 of pass 2, κ, the angle map, and the test of the two chamber distances. The n_TOF Geant4 library and
 > the physics comparisons still wait for Paper I.
 
-## Paper II audit and update plan — updated 2026-12-21 (dylan-MS-7C84)
+## Paper II update — updated 2026-12-21 (dylan-MS-7C84)
 
-**Resume:** run `papers/paper2/PLAN_2026-12-21.md` with parallel agents (WS1-WS5 first); WS3 stops to explain the known angle to Dylan.
+**Resume:** Dylan answers D2 (`papers/paper2/update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md`) and goes through the
+review files in the hub; then apply the accepted hunks, rebuild, check numbers, push Overleaf.
 
-**Goal:** bring Paper II (reconstruction) up to date with a month of detector knowledge and with Paper I v5, so the two papers agree.
+**Goal:** bring Paper II up to date with a month of detector knowledge and with Paper I v5 (plan `papers/paper2/PLAN_2026-12-21.md`).
 
-**Done:**
-- Six-area audit of Paper II (`papers/paper2/AUDIT_2026-12-21.md`; per-area findings and check scripts in
-  `papers/paper2/audit_2026-12-21/`). No data needs reconstructing again; pass 1 stands.
-- Dylan's decisions recorded in `papers/paper2/PLAN_2026-12-21.md`: quote both angle footings (map headline + bow-only);
-  chamber A carries the paper as in Paper I; run the CF4 known-angle rows with the Magboltz D_p; σ0: investigate and make
-  both papers consistent; sheet resistance = Paper I's per-chamber values (ledger line 231 is stale). The known-angle
-  convention (D2) is NOT decided: Dylan did not know the test, so the next session explains it first.
+**Done (steps 1-3 of the plan; all on main):**
+- WS1 angles on both footings: `papers/paper2/update_2026-12-21/ws1_angles/` (fleet table/figure, tiers map block,
+  pinned toy_floor input, §7 map statements). Tables/figures regenerated in `papers/paper2/` directly.
+- WS2 floor: `rerun/paper1_floor/UPDATE_2026-12-21.md` (about 2x the floor; pillars 18-28 % of the X remainder²;
+  sub-pitch effect on A X is real and NOT the imaging footprint).
+- WS3 known angle + WS4 CF4 Magboltz D_p: `ws3_known_angle/`, `ws4_cf4_dp/`. D_p moves the ratio +0.6 %; the duration
+  estimator in the beam moves it ±5 %. Recommendation (a): 0.98 ± 0.06 CF4, 0.95 ± 0.06 run 60.
+- WS5 σ0/k_w/sheet R/R7/R8: `ws5_model/`; PARAMETERS.md, ledger l.204/231 and the coupling report corrected directly.
+- WS6 review files (all pending): Paper II `papers/paper2/review/P2_*.review.json` (abstract, §1-§7, conclusions, refs);
+  cross-paper `papers/paper2/review/crosspaper/` (Paper I §2/§3/§4/refs, TR T7, Paper III §5/refs). Specs in `specs/`;
+  rebuild with `.venv/bin/python papers/paper1_trim/build_review.py <spec>` (now takes OUT_DIR).
+- New drawing `figs/make_known_angle_geometry.py` (old PNG kept until accepted); Paper III placeholders removed;
+  housekeeping (outline plan, collection, PASS1 status, lesson 145).
 
-**In progress / where it stopped:**
-- Nothing started. Paper II text, Paper I and Paper III are unchanged. Overleaf paper2 was in sync, no hold (12-21).
+**Waiting on Dylan:**
+1. D2 (convention of the known angle). Nothing in any paper's 0.98 changed yet; §7.1 hunks left it alone.
+2. Defaults the text agents chose, each flagged in its hunk note: σ0 as "inside 0.17-0.35 mm" (not ±0.05); event
+   display kept, labelled "without the map"; bow-only column on the same tracks; fields on the measured gap (177-390
+   V/cm for A); Y remainder as a range; bootstrap share dropped; budget on A and B only.
+3. P1_S04 hunk naming the pillars (Paper I is under the publication block). P1_S02 hunk collides with his accepted S02
+   hunk 3 (reject one).
+4. WS1 open: map correction on the hit tiers (optional §6 hunk gives H2c ~0.9-1.0°).
 
-**Next steps:**
-1. Launch WS1 (angles on both footings), WS2 (floor and remainder on the map angles, pillars), WS3 steps 1-2 (known-angle
-   estimator check), WS4 (CF4 D_p rerun), WS5 (σ0, k_w/gaps, sheet resistance, R7/R8) as parallel agents, each briefed with
-   the plan, the audit and its own findings file.
-2. WS3: one-page explanation of the known-angle test for Dylan with a recommendation; stop and ask (D2).
-3. WS6: text changes as `*.review.json` per section (hub Review view), then rebuild and check numbers.
+**Next steps after D2:** WS3 step 4 (known angle in Paper II §4/§7.1, Paper I §4/App. A3, Paper III §5 together, plus the
+SPS field labels on E's gap); apply accepted hunks; build; `papers/check_rewrite.py`; `papers/overleaf.sh push paper2`
+(and paper1_v5 / techreport / tpc_mixing_review for the cross-paper ones).
 
-**Gotchas / decisions:**
-- The known angle 0.98 ± 0.03 is quoted in Papers I, II and III; it may read 0.93-0.95 if the gap convention is made
-  consistent, unless the SPS box-fit duration differs from the bench column duration. Change no paper's 0.98 before D2.
-- Paper I cites Paper II for "1.0° without the map", the known angle and the origin of the remainder: keep both footings.
-- The pillar report's caption gives 0.8-0.9° for the M3 angle contribution; Paper I says 0.05°. Don't copy it.
-- σ0 "avalanche and induction" is wrong in Paper I too (v5 02_chambers.tex:42, 03_setup.tex:75, TR T7:491).
-
-**Key files & commands:**
-- `papers/paper2/AUDIT_2026-12-21.md` — what is wrong, stale, to recompute, and what holds
-- `papers/paper2/PLAN_2026-12-21.md` — decisions and the multi-agent plan
-- `papers/overleaf.sh status paper2` then `pull` before editing
+**Gotchas:**
+- The regenerated tables/figures in papers/paper2 (tiers.tex, fleet.pdf, toy_floor.pdf) are not on Overleaf yet; they go
+  with the first push after Dylan applies the text.
+- §5 grew from ~560 to ~1,360 words; Dylan may want to trim.
+- Unsourced: Paper III 06_remedies:122 "a second of CPU per projection"; the far-hit in5 split (audit R10).
+- Scratch: `/media/ucla/work/paper2_update/` (ws1-ws5, ~0.3 GB) — delete when the text is final.
 
 ## Pillars: wrong bulk mask, Paper I blocked from publication — updated 2026-12-20 (dylan-MS-7C84)
 

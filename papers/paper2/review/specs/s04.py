@@ -8,8 +8,9 @@ INTRO = ("Section 4 gets the model corrections of the audit of 2026-12-21 and th
          "sigma0 is given with its definition, its measured range and its origin (D5), the gap behind each drift velocity "
          "is stated and k_w is explained with Paper I's two velocities, and the sheet resistance replaces the open "
          "question on D_RC (D6). The traps paragraph is split into its four lessons, the X-asymmetry costs come from the "
-         "pass-1 model (R7), and the position factor K becomes alpha. The two askDylan boxes (k_w transfer / known angle, "
-         "CF4 D_p) and the 0.98 are left untouched: they wait for D2 and WS4.")
+         "pass-1 model (R7), and the position factor K becomes alpha. The askDylan box on the CF4 D_p is "
+         "answered by WS4 (hunk 21). The askDylan box on k_w transfer / the known angle and the 0.98 are left untouched: "
+         "they wait for D2.")
 HUNKS = [
     dict(id='1', title='4.1: the X footprint is not a Gaussian',
          old=r'''In the Y view it then spreads along the resistive strips, its variance growing by
@@ -233,8 +234,7 @@ However, the drift in this gas was three to four times slower than in the Ar/iC$
 Magboltz gives $D_p = 0.005$ for this gas (0.0049 to 0.0054 at these fields).''',
          note="'The last point' no longer points anywhere after hunk 14. The semicolon is split; the two gases are "
               "named (docs/GAS_MIXTURES.md: CO2 epoch 93/5/2; crosspaper row 53). Every number is unchanged (audit §7: "
-              "verified). The rest of the paragraph and the \\askDylan box on the CF4 D_p are untouched: WS4 is still "
-              "running."),
+              "verified). The rest of the paragraph and the \\askDylan box on the CF4 D_p are hunk 21 (WS4)."),
     dict(id='16', title='4.3: the X asymmetry, how it varies across a board',
          start=r'On every June board the two neighbors of the X strip with the most charge are unequal.',
          end=r'and it changes smoothly across the board.',
@@ -286,4 +286,26 @@ position at the mesh.''',
                (r'% K is an empirical regression', r'% alpha is an empirical regression'),
                (r'gives another K).', r'gives another alpha).')],
          note="Comment only, to keep the source note in step with hunk 19."),
+    dict(id='21', title='4.3: the CF4 known-angle rows at the Magboltz D_p (answers the askDylan, WS4)',
+         start=r'The summed $\chi^2$ nevertheless',
+         end=r'$0.98\pm0.03$ is quoted, or state the bench value as used?}',
+         new=r'''On this row the summed $\chi^2$ nevertheless favours the bench value. The summed $\chi^2$ is carried by the minority
+of planes with charge off the track (\cref{sec:tiers}), which a wide diffusion partly absorbs. On this row, a constant
+fitted on a summed $\chi^2$ would therefore come out too large. The slope is robust to the error at the per-cent level.
+
+The rows at the known angle (\cref{sec:knownangle}), in Ar/CF$_4$/iC$_4$H$_{10}$ and during the change to it from the
+CO$_2$ mixture, were refitted in the same way with the Magboltz value of their gas, $D_p = 0.0054$ to $0.0058$. This
+increases the fitted slope of the inclined view by 0.65\,\% on average (between $-0.2$ and $+1.5$\,\% per setting).
+The known-angle ratio of \cref{sec:knownangle} therefore increases by about 0.6\,\%. On these rows 75 to 91\,\% of the
+inclined planes fit better at the gas value. Unlike on the CO$_2$ row, the summed $\chi^2$ of the inclined view also
+favours the gas value on every setting, by 5 to 22\,\%.''',
+         note="WS4 (papers/paper2/update_2026-12-21/ws4_cf4_dp/README.md, results/results.json): the 13 known-angle "
+              "settings refitted at D_p 0.0054-0.0058 (Magboltz, gas-fit composition; run 60 by the flush fraction). "
+              "Slope s_y +0.65 % mean (-0.17 to +1.47 %; CF4 +0.54 %, run 60 +0.72 %); 75-91 % of Y planes prefer the "
+              "new D_p; summed chi2 Y -5 to -22 % on all 13 (X falls on 11 of 13). The 'too large' statement is scoped "
+              "to the CO2 row, which is where it was measured (on these rows the summed chi2 prefers the gas value). "
+              "No absolute ratio is quoted: the value and its convention are D2 (WS3, "
+              "update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md). The box removed here mentioned the 0.98 only as "
+              "the number awaiting this refit; the 0.98 of section 7.1 and the k_w askDylan box are untouched. "
+              "Colon and semicolon sentences split."),
 ]

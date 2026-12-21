@@ -21,6 +21,9 @@ The other conventions follow by arithmetic on R_c:
       floor).  That 1.7 % is carried as the 'gap' term of (a), the same size as the gap term of (b).
 Errors: per group the mean, the sample standard deviation (rms, ddof = 1) and the error of the mean (rms / sqrt n);
 then the correlated terms (the gap 1.75 %; in (a) also T_bench) added in quadrature to the error of the mean.
+Since WS4 (2026-12-21) the CF4/run-60 rows are refitted with the Magboltz D_p: the slope factor s_y of each setting
+multiplies R_c, and so every convention (the column durations do not depend on D_p).  results.json holds the new
+values at the top level and the pass values (bench D_p 0.020) under 'bench_Dp'.
 Writes results.json (this folder).
 """
 import json
@@ -32,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 KA = os.path.join(REPO, 'rerun', 'paper1_spsfigs', 'results', 'known_angle.json')
 TE = os.path.join(HERE, 'results_t_estimators.json')
+WS4 = os.path.join(HERE, '..', 'ws4_cf4_dp', 'results', 'results.json')
 KW_Y = 0.9608639429304104          # Analysis_pass1/mx17_det4_day_6-24-26/long_run/mx17_4/wft/calib_bundle/w0kw.json
 V_BUNDLE = 33.0                    # rerun/calib/physics_inputs.json det4 v_timing_um_ns (the bundle v k_w is relative to)
 T_INPUT = 30.48 / 33.0             # us: the bench T behind v_timing (gap_input / v), S4 closure 924.1 ns
@@ -49,7 +53,8 @@ def stats(r, corr):
                 rows=[round(float(x), 4) for x in r])
 
 
-def main():
+def compute(S):
+    """S: {row key: slope factor s_y} applied to every convention (None = the pass, bench D_p)."""
     K = json.load(open(KA))['rows']
     TEst = json.load(open(TE))
     rows = {k: o for k, o in K.items() if o.get('tan_y_column') is not None and o['stage_deg'] == 25.4
@@ -58,7 +63,7 @@ def main():
     groups = {'CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)': [k for k, o in rows.items() if 'CF4/iso' in o['gas']],
               'run 60 (8 settings, CO2 -> CF4 change)': [k for k, o in rows.items() if o['gas'].startswith('Ar/CO2->CF4')],
               'all 13': list(rows)}
-    Rc = {k: abs(o['tan_y_column']) / TAN for k, o in rows.items()}
+    Rc = {k: abs(o['tan_y_column']) / TAN * (S[k] if S else 1.0) for k, o in rows.items()}
     Tprod = {k: G_SPS_COL * 1e3 / o['v_col'] for k, o in rows.items()}          # ns
 
     # ---- the beam-side estimator factors f = T_beam(estimator) / T_prod, per CF4 row (t_estimators.py)
@@ -147,6 +152,21 @@ def main():
                  'loses 37-70 % of its charge; the gradient box reads 0.5-4 % long'
     out['placeholder_WS4'] = 'CF4 rows refitted with the Magboltz D_p: pending (WS4). The D_p moves w, so it scales every ' \
                              'convention of the CF4 group by the same factor.'
+    return out
+
+
+def main():
+    W4 = json.load(open(WS4))['rows']
+    S = {k: r['s_y'] for k, r in W4.items()}
+    new, old = compute(S), compute(None)
+    new['Dp'] = ('Magboltz D_p of each setting (WS4, papers/paper2/update_2026-12-21/ws4_cf4_dp/results/results.json): '
+                 'every convention times s_y per setting')
+    new['s_y'] = {k: round(v, 5) for k, v in S.items()}
+    new['inputs']['ws4'] = os.path.relpath(WS4, REPO)
+    new['bench_Dp'] = {k: old[k] for k in ('conventions', 'estimator_envelope', 'summary')}
+    new['bench_Dp']['Dp'] = 'the pass: chamber E bench D_p = 0.020 (values before WS4)'
+    new.pop('placeholder_WS4', None)
+    out = new
     json.dump(out, open(os.path.join(HERE, 'results.json'), 'w'), indent=1)
     for name, d in out['conventions'].items():
         print(f'{name:34s}', '  '.join(f"{g.split(' (')[0]}: {q['mean']:.3f} rms {q['rms']:.3f} eom {q['err_mean']:.3f} tot {q['err_total']:.3f}"

@@ -10,4 +10,4 @@
 - `ratio_conventions.py` → `results.json`: the ratio in each convention, CF4 and run 60 apart (`summary` holds the
   quoted values and uncertainties).
 - Inputs copied from EOS with adler32 to `$WORK_DATA/paper2_update/ws3/` (paths in each script's docstring).
-- Pending: the CF4 rows with the Magboltz D_p (WS4) go into the placeholder of `KNOWN_ANGLE_D2.md` §5.
+- WS4 (Magboltz D_p) is folded in: `ratio_conventions.py` multiplies every convention by WS4's s_y per setting; the pass values are kept under `bench_Dp` in `results.json`.
