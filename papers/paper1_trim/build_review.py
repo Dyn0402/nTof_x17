@@ -162,11 +162,17 @@ def main():
     out_json.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
 
     proposed = tex
-    for h in reversed(hunks):                       # from the end, so earlier positions stay valid
+    for i in reversed(range(len(hunks))):           # from the end, so earlier positions stay valid
+        h = hunks[i]
         a = proposed.index(h['old'])
         proposed = proposed[:a] + h['new'] + proposed[a + len(h['old']):]
         n = note_position(proposed, a)
-        proposed = proposed[:n] + f"%%S {h['id']}. {h['title']}: {h['note']}\n" + proposed[n:]
+        note = f"%%S {h['id']}. {h['title']}: {h['note']}\n"
+        prev_end = proposed.index(hunks[i - 1]['old']) + len(hunks[i - 1]['old']) if i else 0
+        if n < prev_end:    # the line also holds the end of the previous hunk: break the line here, do not split that hunk
+            proposed = proposed[:a] + '\n' + note + proposed[a:]
+        else:
+            proposed = proposed[:n] + note + proposed[n:]
     out_tex = out_dir / f'{spec.OUT}_proposed.tex'
     out_tex.write_text(proposed)
 

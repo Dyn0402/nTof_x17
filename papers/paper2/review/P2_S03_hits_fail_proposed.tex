@@ -1,0 +1,38 @@
+\section{Why hit times fail}\label{sec:hitsfail}
+\sectionstate{partial}{first prose draft 2026-11-18; figure \texttt{figs/make\_event\_waveforms.py} (event chosen by rule, json next to it). Motivation only (D04): the numbers and the law are III.}
+\Cref{fig:event_waveforms} shows one cosmic muon in chamber~A at about 9\textdegree{} from the drift direction. The
+%%S 1. Several strips carry charge at once: Style only: the colon join becomes three sentences (audit 1h).
+charge of the track appears in each view as a slanted band in the plane of strip and time. Each strip's pulse is
+several samples long. More important, several strips carry charge at any one time. The spreads of \cref{sec:kernel}
+share the charge of one depth among neighbouring strips, so one strip receives charge from a range of depths. Its leading-edge time is set by the earliest charge that reaches it in sufficient amount. At the two ends
+of the band the strips receive only charge that has spread from depths inside the band, and their times are pulled
+%%S 2. The angles of the event; the fit angle is without the map: Audit section 4 (section 3 event display); tiers_sps/findings.md 14, lineage_figs/findings.md 15; WS1 step 4 (update_2026-12-21/ws1_angles/README.md, results.json event6693_x/_y). Event 6693: fit no map 8.73/8.09 (the figure), bow only 8.87/8.38, map cross-validated 8.36/7.92 degrees (production map 8.40/7.96). WS1 recommends the label (open question 2 for Dylan); the alternative is to remake the figure on the map footing, where the rule picks Run 2 event 49971 and 6693 is rank 189. The name 'map of the drift direction' is Paper I's; it must match whatever section 4 calls the map step (D1). The colon join becomes separate sentences.
+towards those of their inner neighbours. The ladder of hit times is therefore shorter in time than the drift across
+the column, and a line through it gives a steeper track. In this event the hit line is at 10.4\textdegree{} in both
+views, while the reference track is at 9.0\textdegree{} (X) and 8.3\textdegree{} (Y). The waveform fit of
+\cref{sec:model} gives 8.7\textdegree{} and 8.1\textdegree. These two fit angles are converted without the bow
+correction and without the map of the drift direction (\cref{sec:calibration}). 
+%%S 3. How the event was chosen: tiers_sps/findings.md 14: the 2,082 also include the >= 5 hit strips and no-censored-strip cuts (rule in figs/make_event_waveforms.py:13-16, figs/out/event_waveforms.json n_candidates 2082; 0.14 <= |tan_ref| < 0.28 is 8.0-15.6 degrees). 'Converted as above' is needed because the rule picks this event only on the no-map footing (WS1 step 4). 1.16/1.27 are the medians of the set (med_r 1.159/1.271), unchanged.
+The event was not chosen for effect. We take the 2\,082 tracks of the two runs between 8\textdegree{} and
+16\textdegree{} that have at least five hit strips and no saturated strip in both views. Of these, it is the one
+closest to the median in both the hit-line bias (ratio of the slopes 1.16 in X and 1.27 in Y) and the residual of
+the waveform fit, with the fit angle converted as above.
+
+%%S 4. Why the effect grows near the drift direction: Style only: one sentence with two claims becomes two.
+The effect grows as the track approaches the drift direction, because the column then covers fewer strips and its
+ends weigh more. The effect is the same for a rising-edge, constant-fraction, peak or matched-filter time, because it
+is in the charge that reaches the strip and not in how the time is read off. Its measurement on four chambers and at a known angle in the beam, the law
+it follows and its decomposition into the spreads are in the companion paper~\cite{paperIIb}.
+%%S 5. Figure caption: the fit angles are without the map: Same label as hunk 2, in the caption (WS1 step 4: 'say without the angle map in the text and in the caption'). The semicolon and the joined list become sentences.
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{event_waveforms}
+  \caption{One cosmic track in chamber~A, (a) X and (b) Y view: the strip signals against time, with the leading-edge
+  hit time of each strip (circles), the amplitude-weighted line through the hits, the track of the waveform fit and the
+  reference track. The fit and reference lines are drawn at the time the charge crosses the 30\,\% leading edge of the
+  pulse response. The reference angle is 9.0\textdegree{} (X) and 8.3\textdegree{} (Y). The waveform fit gives
+  8.7\textdegree{} and 8.1\textdegree, converted without the bow correction and without the map of the drift
+  direction. The hit line gives 10.4\textdegree{} in both views. The event is the most typical of 2\,082 in both the
+  hit bias and the fit residual. The measurement of the bias is in~\cite{paperIIb}.}
+  \label{fig:event_waveforms}
+\end{figure}
