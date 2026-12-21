@@ -1668,7 +1668,21 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: pass 2 stage 3 built at both distances, waiting for Dylan — updated 2026-12-20 evening (dylan-MS-7C84)
+## n_TOF tracking: the analysis is on pass 2 — updated 2026-12-21 (dylan-MS-7C84)
+
+**Resume:** step 5 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md` is done. Dylan chose 239.6 / 239.1 mm (12-20: "go with your preferred
+distance and delete the other"). Next: steps 6–9 (simulation bundle and muon closure; the new Geant4 library waits for Paper I).
+- Stage 3 on EOS `july_beam/Analysis_pass2/stage3/` (1,087 files, adler32-checked) and `stage3_calib/`. Desktop root
+  `$WORK_DATA/ntof_pass2/`: `stage3` → `d239/stage3`, `stage3_vt` → `d239/final` (the analysis view), `reco_tree`, `g4_digi` → pass 1's, `ana/`.
+- `geometry.W_STRIP` = 35.1 by default now; pass 1 or anything older needs `X17_W_STRIP=30.1`. `pass1_tracks.stage3_dir()` refuses a mismatch
+  (the first pass-2 downstream run forgot the distance; that is how the guard came about).
+- Before/after on the same code: `rerun/ntof/pass2/before_after.html`. Pass 2 has 5–13 % more late tracks, near-normal resolution 14–31 %
+  better in x, capsule position within 0.2 mm, focus/pointing/wall match unchanged; the distance alone moves only the scint-stack λ (+5 %).
+  **Open:** A's correlated same-chamber excess in the opening-angle fit 144 → 82 (± ~20) while its vertexed ratio is unchanged.
+- Pass-1 baseline on today's code: `$WORK_DATA/ntof_pass1/ana_base` (`rerun/ntof/pass2/BASELINE_PASS1.sh`, q600 + B box, 234.6 mm).
+- Open from the distance study: drift gaps 2 (A, C) and 4 (D) mm below the last bench mounting, unexplained.
+
+## (earlier) n_TOF tracking: pass 2 stage 3 built at both distances — updated 2026-12-20 evening (dylan-MS-7C84)
 
 **Resume:** steps 1–4 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md` are done and every gate passed. Report for Dylan:
 `rerun/ntof/pass2/distance/report.html`. **Waiting for Dylan's go** for step 5 (copy to EOS `Analysis_pass2/stage3`, switch `paths.STAGE3`,

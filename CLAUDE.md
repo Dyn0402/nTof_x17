@@ -235,3 +235,9 @@ from the control-room browser with no file-system access.
   `gated` = true |tan| < 0.5, no k; `sept26_prelim_analysis/pass1_tracks.py`, `paths.STAGE3` / `paths.RECO`). The earlier sets
   (`stage3_fullpass`, `stage3_is2_v2[_cf]`, `kcal_*`, the is2 bundles) are retired: `rerun/ntof/RETIRE_PRE_PASS1_2026-11-20.md`.
   Migration status and every number against the retired chain: `rerun/ntof/PASS1_DOWNSTREAM.md`.
+- **n_TOF pass 2 replaces it (2026-12-21, Dylan).** Chambers at **239.6 / 239.1 mm** (`geometry.W_STRIP` = 35.1 by default; pass 1
+  needs `X17_W_STRIP=30.1`, and `pass1_tracks` refuses tables built at another distance). Stage 3 on EOS `Analysis_pass2/stage3/`
+  (+ `stage3_calib/`: κ, angle maps, lines); `pass1_tracks` reads `$WORK_DATA/ntof_pass2/` (`X17_PASS=ntof_pass1` for the old pass;
+  the module and the chain label `pass1` keep their names). Analysis view = stage 3 + v(t) + r3 spline map + censored window + flags
+  r28 and B box. Downstream: `rerun/ntof/pass2/DOWNSTREAM.sh`; before/after `rerun/ntof/pass2/before_after.html`; the tracks cannot
+  measure the distance, and the n_TOF drift gaps are 2–4 mm below the bench (`rerun/ntof/pass2/distance/report.html`).

@@ -1,5 +1,8 @@
 # n_TOF pass 1: moving the downstream analysis onto it (NTOF_PASS_PLAN P7)
 
+> **Superseded 2026-12-21 by pass 2** (chambers at 239.6 / 239.1 mm). The same chain runs on pass 2 through
+> `rerun/ntof/pass2/DOWNSTREAM.sh`; the numbers against a pass-1 run on the same code are in `rerun/ntof/pass2/before_after.html`.
+
 *Started and finished 2026-11-20 (open items: HANDOFF.md, "n_TOF pass 1 downstream"). Visual before/after of everything here:
 <https://dylan-neff.web.cern.ch/notes/ntof-pass1-before-after.html> (`compare_page/make_page.py`). One row per downstream study: what it now reads, the command, and its headline number on pass 1
 next to the retired chain's. Chain script: `rerun/ntof/PASS1_DOWNSTREAM.sh`.*
