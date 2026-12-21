@@ -1,45 +1,112 @@
 \section{How far from the physics floor}\label{sec:floor}
-\sectionstate{partial}{\texttt{rerun/model\_audit/ws\_floor} (F3, 2026-10-27); figure \texttt{figs/make\_toy\_floor.py} (numbers re-read from the result files 2026-11-18); budget and bootstrap \texttt{rerun/paper1\_floor/README.md}. Replaces the withdrawn ``$\sim$1\textdegree{} physics floor''.}
-What limits the angle once the bias is gone? An electron-by-electron simulation (cluster sizes and
-$\delta$-ray ranges, Magboltz diffusion, Polya gain, the measured footprint, pulse response, sampling, noise and ADC
-ceiling), fitted by the production estimator with the simulation's own mean model, gives the resolution a perfect
-model would reach (\cref{fig:toy_floor}). For chamber~A it is 0.34 to 0.36\textdegree{} ($s_{68}$) up to 20\textdegree, and 0.30 to
-0.35\textdegree{} over the five chambers. Transverse diffusion sets it: without diffusion the simulated resolution is below
-0.1\textdegree{} up to 35\textdegree, and the electronics noise alone gives at most 0.03\textdegree. The closed form
-$\sigma_\theta\approx D_T\sqrt{6(1+f)/(NG)}$, with $N$ drift electrons, gap $G$ and $f=1/(1+\theta_\mathrm{Polya})$,
-gives 0.29\textdegree{} for chamber~A.
+\sectionstate{partial}{rewritten 2026-12-21, not yet read by Dylan. Simulation \texttt{rerun/model\_audit/ws\_floor} (F3); figure \texttt{figs/make\_toy\_floor.py}; budget on the map angles, pillars and sub-pitch test \texttt{rerun/paper1\_floor/UPDATE\_2026-12-21.md}; Y-view simulation \texttt{update\_2026-12-21/ws7\_followup}. The $\chi^2$/dof ratio is from \texttt{rerun/paper1\_floor/README.md} (10-31).}
+In this section we ask what limits the angular resolution once the bias of the hit times is gone. We first calculate the best resolution that
+the chamber allows, then we compare it with the measured resolution, and then we look for the origin of the difference.
 
-The measured resolution of chamber~A, 0.99\textdegree{} (X) and 0.90\textdegree{} (Y), is about three times this
-floor and flat in angle up to the 20\textdegree{} the reference tracker reaches. The difference was taken apart on
-the calibration runs, with the mean dependence of the residual on angle and position removed. In that convention
-chamber~A measures 0.81\textdegree{} (X) and 0.73\textdegree{} (Y), the simulation with every known effect 0.42 and
-0.48\textdegree, and the difference in quadrature is 0.69 and 0.54\textdegree. It is not the reference (no dependence
-on the reference's $\chi^2$), not a cause common to the two views (their residuals correlate by less than 0.09), not
-position structure finer than the map (at most 3\,\% of its variance) and not a non-linearity in angle (at most
-2\,\%). Saturated planes, the brightest events and events with a second particle account for 12 to 37\,\% of it on
-chambers A, B, C and E, and for most of it on chamber~D. What remains on clean events is 0.56 to 0.65\textdegree{} in the X view of chambers A, B and D. It is
-present at normal incidence, the fit partly sees it (keeping the best quarter in $\chi^2$ removes more of the variance
-in the data than in the simulation), and the $\chi^2$ per degree of freedom of the data is 4 to 15 times the
-simulation's and grows with the charge. When the data's own fit residuals are added to simulated tracks they move
-the angle 1.5 to 2 times as much as the simulation's residuals do, and account for $59\pm10$\,\% of the remaining
-variance on chamber~A. The remainder therefore behaves as an event-to-event fluctuation of the charge pattern that
-is larger in the data than in the simulation. Which part of the signal carries it is not identified; it is bounded
-and characterised, not explained.
+\paragraph{The floor.} We simulate the chamber electron by electron. The simulation contains the sizes of the ionization
+clusters and the ranges of the $\delta$ electrons, the measured transverse diffusion, the longitudinal diffusion from Magboltz, the
+Polya fluctuation of the gain, a Gaussian prompt footprint of 0.24\,mm, the measured pulse response, the sampling, the noise and
+the ceiling of the ADC. It does not contain the pillars of the amplification gap. We fit the simulated events with the
+production fit, using the mean response of the simulation as the model. The result is the resolution that a perfect model
+would reach. We call it the floor, and \cref{fig:toy_floor} shows it as a function of the track angle.
 
-\paragraph{The depth-bin bias.} The waveform fit describes the charge column in bins of one sample, 60\,ns. Even with a
-perfect model this degrades steep tracks and reads them shallow: in the simulation the bias is $-0.08$, $-0.23$ and
-$-0.51$\textdegree{} at 25, 30 and 40\textdegree, and the resolution grows from 0.34\textdegree{} at 20\textdegree{} to
-1.35\textdegree{} at 40\textdegree. With 20\,ns bins the bias stays within 0.1\textdegree{} up to 45\textdegree{} and
-the resolution within 0.27 to 0.41\textdegree. The cause is that when $v\,\Delta t\tan\theta$ approaches the strip pitch,
-a charge uniform within a bin cannot represent clustered ionisation; the effect vanishes in the simulation without
-clustering. On the bench it is small ($\sim-0.05$\textdegree{} at 20\textdegree), but it is the main term for tracks
-at 30 to 45\textdegree. A finer charge grid costs about three times more columns and has not been tested on data.
+For chamber~A the floor is 0.34 to 0.36\textdegree{} up to 20\textdegree. Over the five chambers it is 0.30 to 0.35\textdegree. The
+transverse diffusion sets this floor. Without diffusion the simulated resolution is below 0.1\textdegree{} up to 35\textdegree,
+and the electronics noise alone gives at most 0.03\textdegree. The prompt footprint has little effect on the floor. When
+we simulate the footprint that is used in the fit, $\sigma_0 = 0.30$\,mm (\cref{sec:calibration}), the floor is again
+0.34\textdegree{} on chamber~A and 0.33\textdegree{} on chamber~B. An estimate in closed form gives a similar value. For $N$ drift electrons
+in a gap $G$, the floor is approximately
+\begin{equation}
+  \sigma_\theta \approx D_T\sqrt{\frac{6\,(1+f)}{N\,G}}, \qquad f = \frac{1}{1+\theta_\mathrm{Polya}},
+\end{equation}
+where $f$ describes the fluctuation of the gain. This gives 0.29\textdegree{} for chamber~A.
+
+\paragraph{The measured resolution.} With the map of the drift direction (\cref{sec:calibration}), the resolution of
+chamber~A is 0.76\textdegree{} in X and 0.69\textdegree{} in Y (\cref{sec:fleet}), which is about two times the floor. With the bow
+correction alone it is 0.99\textdegree{} and 0.90\textdegree, which is about three times the floor.
+
+We study the difference on two runs of each of chambers A and~B, with the angles of the map. For this study we also remove the mean
+dependence of the residual on the angle, and we take $s_{68}$ over the residuals within 5\textdegree. The resolution
+of chamber~A is then 0.69 to 0.71\textdegree{} in X and 0.61 to 0.62\textdegree{} in Y. The resolution of chamber~B is 0.70 to
+0.72\textdegree{} in X and 0.75 to 0.78\textdegree{} in Y. The simulation in \cref{fig:toy_floor} is of the X view. For
+the Y view we also simulated the spreading along the resistive strips, with the $D_{RC}$ of each chamber, and we fitted the simulated events with
+the production model. The floor of the Y view is 0.33\textdegree{} on chamber~A and 0.32\textdegree{} on chamber~B, so the resistive spreading does
+not make it worse. The ratio of the measured resolution to the floor of the same view is 1.9 to 2.4. We do not include chambers C
+and~D, because they have too few clean events where they have a map. Chamber~C has a saturated strip on 92\,\% of its
+tracks, and chamber~D has only 65 clean events in the part of its X view that its map covers.
+
+\paragraph{What does not explain the difference.} The error of the reference tracker is about 0.05\textdegree~\cite{paperI}, which is
+too small. A cause that is common to the two views, such as an error of the reference track, is excluded as well, since the residuals of the
+two views correlate by at most 0.03. A mean bias that varies with the position on a scale finer than the map
+contributes at most 0.045\textdegree{} (rms). This last test sees only a mean bias. It does not see a spread that varies with
+the position, such as the effect of the pillars below. A non-linearity in the angle contributes at most
+0.07\textdegree{} (rms).
+
+\paragraph{Event conditions.} Planes with saturated strips, the brightest events and events with a second particle explain 12 to
+27\,\% of the squared difference on chambers A and~B. We call an event clean when it has no saturated strip, when its
+amplitude is between the 10th and the 80th percentile, and when it contains one track and no noisy strip. On clean events a remainder
+is left after we subtract the simulation and the reference in quadrature. In the X view the remainder is 0.48 to
+0.53\textdegree{} on chambers A and~B. In the Y view it is 0.43 to 0.46\textdegree{} on chamber~A and 0.58 to
+0.62\textdegree{} on chamber~B. The remainder therefore has a similar size in the two views, although the charge reaches the X and the Y
+strips in different ways.
+
+The remainder is already present at normal incidence. There the measured resolution of chambers A and~B is 0.45 to
+0.57\textdegree, compared with 0.33 to 0.40\textdegree{} in the simulation. In most views the $\chi^2$ of the fit partly identifies the affected
+events. On chamber~A and in the Y view of chamber~B, keeping the quarter of the events with the best $\chi^2$ removes 24 to
+41\,\% of the variance in the data, compared with 13 to 16\,\% in the simulation. In the X view of chamber~B this is
+not the case (6 to 9\,\% compared with 19\,\%). The $\chi^2$ per degree of freedom of the data is 4 to 15 times that of the
+simulation, and it grows with the charge. The remainder therefore behaves as a fluctuation of the charge pattern from event to
+event that is larger in the data than in the simulation.
+
+\paragraph{The pillars.} One part of the remainder comes from the pillars of the amplification gap. The pillars hold the
+mesh. On our chambers we find them on a triangular lattice with a spacing of 4.49\,mm, from the charge that the tracks lose above
+them. The electrons that land on a pillar are lost, and this removes 4 to 10\,\% of the charge of a track. The lost charge is missing on one part
+of the track, so it changes the fitted angle.
+
+We added the pillars to the simulation with the effective diameter that we measure on each chamber, which is 1.25\,mm on
+chamber~A and 1.43\,mm on chamber~B. The pillars then add 0.23\textdegree{} in quadrature on chamber~A and 0.27\textdegree{} on
+chamber~B. The data allow effective diameters from 1.0 to 1.5\,mm, for which the pillars add 0.15 to 0.29\textdegree. The data
+also show the effect directly. The angles of tracks that pass close to pillars have a wider distribution than the
+angles of tracks that avoid them, by about the amount that the simulation predicts. The pillars therefore explain about a quarter of the squared
+remainder in X (18 to 28\,\%). After we subtract them, 0.43 to 0.48\textdegree{} remain in X. We simulated the pillars in the X
+view only. If they add the same amount in Y, they explain 20 to 28\,\% of the squared remainder there, and 0.37 to 0.55\textdegree{} remain.
+
+\paragraph{The position within one strip pitch.} The X resolution of chamber~A also depends on where the track crosses the mesh
+within one strip pitch. For clean tracks within 8.5\textdegree{} of the normal, it varies between 0.57 and 0.71\textdegree{} over
+six bins of this position ($\chi^2$ of 41 for 5 degrees of freedom). The Y view of chamber~A and the X view of chamber~B do not
+show this dependence.
+
+A prompt footprint that is not a Gaussian could produce such a dependence, and in X the prompt footprint is the image of the resistive
+strips on the pads (\cref{sec:kernel}). We therefore simulated the image of the resistive strips as built, and we fitted it with
+the Gaussian footprint of the model. The simulated variation is at most about a quarter of the measured one, which is not larger than the
+statistical fluctuation of the simulation. The image of the resistive strips is therefore not the cause of
+this dependence, and we do not know the cause.
+
+On average, the image of the resistive strips does widen the X angle. It adds 0.08 to 0.22\textdegree{} in quadrature, depending on
+where the resistive strips lie relative to the pads. This term exists only in the X view, so it cannot explain the remainder
+in Y. We have not identified the rest of the remainder.
+
+\paragraph{The bias of the depth bins.} The waveform fit describes the charge column in depth bins of one sample, or 60\,ns. Even
+with a perfect model, this makes steep tracks less precise and biases them toward smaller angles. In the simulation the bias is
+$-0.23$\textdegree{} at 30\textdegree{} and $-0.51$\textdegree{} at 40\textdegree. At 25\textdegree{} it is
+$-0.08\pm0.06$\textdegree, which is not significant. The resolution increases from 0.34\textdegree{} at 20\textdegree{} to
+1.35\textdegree{} at 40\textdegree. With depth bins of 20\,ns, the bias stays within 0.1\textdegree{} up to 45\textdegree, and the
+resolution stays between 0.27 and 0.41\textdegree.
+
+The bias appears when the track moves by about one strip pitch within one depth bin, that is when $v\,\Delta t\tan\theta$ approaches the
+pitch. The model then assumes a uniform charge inside the bin, while the real ionization comes in clusters. When we
+simulate the ionization without clusters, the bias disappears. On the bench the effect is small, about
+$-0.05$\textdegree{} at 20\textdegree. For tracks at 30 to 45\textdegree{} it would be the largest contribution. Depth bins of
+20\,ns need about three times more free charges in the fit. On the bench data, where the tracks are within 20\textdegree, they
+improve the resolution by 1 to 3\,\% on three of the five chambers. We have not tested them on steep tracks.
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{toy_floor}
-  \caption{(a) Angle resolution of chamber~A against track angle: the electron-by-electron simulation fitted with its
-  exact mean model, with 60\,ns (production) and 20\,ns depth bins, the same without diffusion, and electronics noise
-  alone; markers are the measured resolution against the reference (X filled, Y open; the widths include the
-  reference's error). (b) Bias of the simulated fit. The simulation is of the X view.}
+  \caption{(a) Angular resolution of chamber~A as a function of the track angle. The lines show the electron-by-electron simulation, fitted with its
+  exact mean response as the model. They are given for depth bins of 60\,ns (the production value) and of 20\,ns, without
+  diffusion, and with the electronics noise alone. The markers show the resolution measured against the reference, with the map of the drift
+  direction (colored) and with the bow correction alone (gray). Filled markers are the X view and open markers are the Y view.
+  The measured values include the error of the reference, about 0.05\textdegree. (b) Bias of the simulated fit. The simulation is of the X
+  view.}
   \label{fig:toy_floor}
 \end{figure}

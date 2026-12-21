@@ -1,0 +1,23 @@
+{
+ "n_samples": 64,
+ "depth_bins": 55,
+ "strips_med": 16.5,
+ "w_vs_table_med": 7.860465750519907e-19,
+ "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+ "load": 5.55712890625,
+ "hit_line": {
+  "n": 30,
+  "mean_s": 0.00020006496666669834,
+  "median_s": 0.00018960500000275715
+ },
+ "waveform_fit": {
+  "n": 30,
+  "mean_s": 0.5991813573666666,
+  "median_s": 0.5244987989999963
+ },
+ "hit_list_fit": {
+  "n": 10,
+  "mean_s": 3.1982311170000006,
+  "median_s": 2.903253822
+ }
+}

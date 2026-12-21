@@ -110,11 +110,11 @@ def main():
     ac = np.array(sorted(int(k) for k in crb)); yc = np.array([crb[str(k)]['sig_deg'] for k in ac])
     # s68 error of a toy point: ~ s68 / sqrt(2 n) x 1.3 (percentile of a near-Gaussian core)
     e60, e20 = 1.3 * y60 / np.sqrt(2 * n60), 1.3 * y20 / np.sqrt(2 * n20)
-    ax.plot(a, y60, '-', c=C60, lw=1.6, label='toy, perfect model, 60 ns depth bins')
+    ax.plot(a, y60, '-', c=C60, lw=1.6, label='simulation, 60 ns depth bins')
     ax.fill_between(a, y60 - e60, y60 + e60, color=C60, alpha=0.15, lw=0)
-    ax.plot(a2, y20, '-', c=C20, lw=1.6, label='toy, perfect model, 20 ns depth bins')
+    ax.plot(a2, y20, '-', c=C20, lw=1.6, label='simulation, 20 ns depth bins')
     ax.fill_between(a2, y20 - e20, y20 + e20, color=C20, alpha=0.15, lw=0)
-    ax.plot(a3, ynd, '--', c=CND, lw=1.2, label='toy, 20 ns, no diffusion')
+    ax.plot(a3, ynd, '--', c=CND, lw=1.2, label='simulation, 20 ns, no diffusion')
     ax.plot(ac, yc, ':', c=CNO, lw=1.2, label='electronics noise alone')
     for f, lab in (('bow', 'bow correction only'), ('map', 'angle map')):
         for v in 'xy':
@@ -134,7 +134,7 @@ def main():
     bx.axhline(0, c='#555555', lw=0.6)
     bx.plot(a, b60, 'o-', c=C60, ms=3, label='60 ns bins')
     bx.plot(a2, b20, 's-', c=C20, ms=3, label='20 ns bins')
-    bx.set_xlabel('track angle in the view [deg]'); bx.set_ylabel('toy bias, fit $-$ true [deg]')
+    bx.set_xlabel('track angle in the view [deg]'); bx.set_ylabel('bias of the simulated fit [deg]')
     bx.set_xlim(-1, 46); bx.set_ylim(-0.62, 0.25)
     bx.legend(loc='lower left', fontsize=7.5)
     bx.text(0.04, 0.97, '(b)', transform=bx.transAxes, fontweight='bold', va='top')

@@ -8,46 +8,34 @@
 > reconstruction, i.e. stage 3 of pass 2, κ, the angle map, and the test of the two chamber distances. The n_TOF Geant4 library and
 > the physics comparisons still wait for Paper I.
 
-## Paper II update — updated 2026-12-21 (dylan-MS-7C84)
+## Paper II rewritten, WS7 analyses done — updated 2026-12-21 (dylan-MS-7C84)
 
-**Resume:** Dylan answers D2 (`papers/paper2/update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md`) and goes through the
-review files in the hub; then apply the accepted hunks, rebuild, check numbers, push Overleaf.
+**Resume:** discuss the decisions below with Dylan, D2 first (`papers/paper2/update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md`).
 
-**Goal:** bring Paper II up to date with a month of detector knowledge and with Paper I v5 (plan `papers/paper2/PLAN_2026-12-21.md`).
+**Goal:** a Paper II draft that is accurate now, for Dylan's first real read. He asked for it on 2026-12-21 ("rewrite it as accurately as
+possible for now ... then run any new analysis that is straightforward ... afterwards we can discuss decisions").
 
-**Done (steps 1-3 of the plan; all on main):**
-- WS1 angles on both footings: `papers/paper2/update_2026-12-21/ws1_angles/` (fleet table/figure, tiers map block,
-  pinned toy_floor input, §7 map statements). Tables/figures regenerated in `papers/paper2/` directly.
-- WS2 floor: `rerun/paper1_floor/UPDATE_2026-12-21.md` (about 2x the floor; pillars 18-28 % of the X remainder²;
-  sub-pitch effect on A X is real and NOT the imaging footprint).
-- WS3 known angle + WS4 CF4 Magboltz D_p: `ws3_known_angle/`, `ws4_cf4_dp/`. D_p moves the ratio +0.6 %; the duration
-  estimator in the beam moves it ±5 %. Recommendation (a): 0.98 ± 0.06 CF4, 0.95 ± 0.06 run 60.
-- WS5 σ0/k_w/sheet R/R7/R8: `ws5_model/`; PARAMETERS.md, ledger l.204/231 and the coupling report corrected directly.
-- WS6 review files (all pending): Paper II `papers/paper2/review/P2_*.review.json` (abstract, §1-§7, conclusions, refs);
-  cross-paper `papers/paper2/review/crosspaper/` (Paper I §2/§3/§4/refs, TR T7, Paper III §5/refs). Specs in `specs/`;
-  rebuild with `.venv/bin/python papers/paper1_trim/build_review.py <spec>` (now takes OUT_DIR).
-- New drawing `figs/make_known_angle_geometry.py` (old PNG kept until accepted); Paper III placeholders removed;
-  housekeeping (outline plan, collection, PASS1 status, lesson 145).
+**Done:**
+- All sections, abstract and conclusions of `papers/paper2/` rewritten directly (US spelling, Dylan's style) from the WS1-WS6 results. The P2
+  hunk files are superseded (`papers/paper2/review/superseded_2026-12-21/`). `sharing_cartoon` dropped; new `known_angle` and
+  `known_angle_geometry` figures.
+- WS7 (`papers/paper2/update_2026-12-21/ws7_followup/README.md`): far-hit split with script; CO2 settings at the gas D_p; a true Y view of the
+  floor simulation (Y remainder A 0.43-0.46, B 0.58-0.62 deg); CPU cost.
 
 **Waiting on Dylan:**
-1. D2 (convention of the known angle). Nothing in any paper's 0.98 changed yet; §7.1 hunks left it alone.
-2. Defaults the text agents chose, each flagged in its hunk note: σ0 as "inside 0.17-0.35 mm" (not ±0.05); event
-   display kept, labelled "without the map"; bow-only column on the same tracks; fields on the measured gap (177-390
-   V/cm for A); Y remainder as a range; bootstrap share dropped; budget on A and B only.
-3. P1_S04 hunk naming the pillars (Paper I is under the publication block). P1_S02 hunk collides with his accepted S02
-   hunk 3 (reject one).
-4. WS1 open: map correction on the hit tiers (optional §6 hunk gives H2c ~0.9-1.0°).
-
-**Next steps after D2:** WS3 step 4 (known angle in Paper II §4/§7.1, Paper I §4/App. A3, Paper III §5 together, plus the
-SPS field labels on E's gap); apply accepted hunks; build; `papers/check_rewrite.py`; `papers/overleaf.sh push paper2`
-(and paper1_v5 / techreport / tpc_mixing_review for the cross-paper ones).
+1. D2, the known-angle convention. The text keeps 0.98 (first-draft convention) with "scale uncertainty about 6 %". Recommended: (a).
+   Then Paper I §4/App. A3 and Paper III §5 follow together.
+2. `tab:tiers` SPS rows: keep them at the bench D_p (text gives the change) or move them to the gas D_p (needs H2c again, ~17 CPU h).
+3. Home of the imaging calculation (0.26-0.34 mm): an appendix of Paper II or the technical report.
+4. Defaults taken in the text: sigma0 "inside 0.17-0.35 mm"; §5 budget on chambers A and B only; bootstrap share dropped; the run_66
+   gain-invariance statement left out; no n_TOF calibration in the outlook; map not applied to the hit tiers in the table.
+5. Cross-paper hunks still pending in `papers/paper2/review/crosspaper/` (Paper I §2/§3/§4/refs, TR T7, Paper III §5/refs). The P1_S02 hunk
+   collides with his accepted S02 hunk 3, and Paper I is under the publication block. Its Y-remainder numbers, if any, predate WS7.
+6. Author list (C4).
 
 **Gotchas:**
-- The regenerated tables/figures in papers/paper2 (tiers.tex, fleet.pdf, toy_floor.pdf) are not on Overleaf yet; they go
-  with the first push after Dylan applies the text.
-- §5 grew from ~560 to ~1,360 words; Dylan may want to trim.
-- Unsourced: Paper III 06_remedies:122 "a second of CPU per projection"; the far-hit in5 split (audit R10).
-- Scratch: `/media/ucla/work/paper2_update/` (ws1-ws5, ~0.3 GB) — delete when the text is final.
+- §5 numbers for Y come from WS7, not from `rerun/paper1_floor/update_2026-12-21/results.json` (its Y toy was X-like in the generation).
+- Scratch: `/media/ucla/work/paper2_update/` (ws1-ws7); delete when the text is final.
 
 ## Pillars: wrong bulk mask, Paper I blocked from publication — updated 2026-12-20 (dylan-MS-7C84)
 

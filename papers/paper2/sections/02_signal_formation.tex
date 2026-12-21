@@ -1,51 +1,99 @@
 \section{Signal formation on resistive strips}\label{sec:kernel}
-\sectionstate{partial}{first prose draft 2026-11-18. Numbers: \texttt{rerun/paper1\_spsfigs/README.md} (kernel\_forms, angled\_kernel; condor 4605384), \texttt{docs/PARAMETERS.md} \S2. The copy-kernel numbers of the old outline ($c_2/c_1$ 0.42--0.47, 49\,ns) are superseded and not used.}
-An electron cloud that has drifted for a time $u$ arrives at the mesh with a lateral width set by transverse
-diffusion, is multiplied, and induces its signal through the resistive layer onto the two layers of readout strips
-below (\cref{fig:sharing_cartoon}). Three things put the charge of one depth on more than one strip. The diffusion
-during the drift grows as $\sqrt{u}$. The avalanche and the induction through the resistive layer give a prompt
-footprint that is the same for every depth. And the charge deposited on a resistive strip does not stay where it
-landed: it spreads along the strip as on an RC line, with a variance that grows linearly with the time since it
-landed. The resistive strips run along one direction, so this last term acts in one view only: the Y strips, which
-measure the coordinate along the resistive strips, see the charge spread onto their neighbours over the following
-samples, while the X strips, which measure the coordinate across them, do not.
+\sectionstate{partial}{rewritten 2026-12-21, not yet read by Dylan. Neighbor fractions: \texttt{rerun/paper1\_spsfigs/README.md} (kernel\_forms, angled\_kernel; condor 4605384). Readout: \texttt{docs/detector\_spec/DECISIONS\_LEDGER\_2026-12-17.md}. Origin of the footprint, direct pulse, far-side floor, model against the neighbor fractions, sheet resistance: \texttt{update\_2026-12-21/ws5\_model/README.md}. The copy-kernel numbers of the old outline are superseded and not used.}
+In this section we describe how the charge of one drift depth reaches more than one strip. We first describe the readout,
+then the three spreads that the model contains, and then we measure their combined size without a model.
 
-The size of these terms is measured without a model in the beam, on tracks at normal incidence recorded without zero
-suppression. For such a track all depths land on the same strip, so the signals of the neighbours of the leading
-strip, relative to it, are the response of the readout to charge on one strip (\cref{fig:kernel_forms}). At
-243\,V/cm a first neighbour carries on average 0.377 (X) and 0.390 (Y) of the leading strip's amplitude, and
-a second neighbour 0.19 (X) and 0.26 (Y) of the first; the values at 156 and 96\,V/cm agree within 0.01, on about
-2\,100 tracks per view. The second neighbour is below the first in both views, as it must be if charge reaches it
-only through the first. The X view is not symmetric: the first neighbour on the low side is larger by 0.07 to
-0.085 of the leading strip, where the Y view is symmetric within 0.01~\cite{paperI}. The neighbour signals of the Y
-view outlast the 3.84\,\textmu s readout window, so the long-time part of the spreading is bounded, not measured.
+\paragraph{The readout.} An electron cloud that has drifted for a time $u$ arrives at the mesh with a lateral width set by
+the transverse diffusion, and it is multiplied in the amplification gap. The charge of the avalanche lands on the
+resistive strips. These run along $y$ and are 486\,\textmu m wide on a 780\,\textmu m pitch~\cite{paperI}. Below them,
+behind an insulator of 53\,\textmu m, lies a single readout plane of square copper pads, 0.68\,mm wide on a 0.78\,mm
+pitch. The pads alternate between the two views in a checkerboard, and each pad is joined by a via to an X strip or to a Y
+strip in the layers below. The charge on the resistive strips induces its signal on the pads, so both views see the charge
+of the same avalanche. The gaps between the resistive strips lie over the centers of the pads. Each resistive strip
+therefore lies over the border between two columns of pads.
 
-The same quantities do not depend on the track angle in the view that stays at normal incidence. With chamber E
-turned by 25.4\textdegree{}, so that the Y view is inclined and the X view is not, the X view reads first-neighbour fractions of 0.43 and
-0.35 on its two sides, against 0.43 and 0.36 with the chamber flat in the same run (\cref{fig:angled_kernel}).
-\askDylan{The old outline also quoted gain invariance to 1--3\,\% (run\_66). I have not found it re-derived on the
-final cache builder; keep it out, or point me to the current number.}
-\askStephan{Expected RC constant of the resistive strips through the insulator (sheet resistance; insulator of 25\,\textmu m polyimide and 28\,\textmu m prepreg): does $D_{RC}$ = 2.2--6.8$\times10^{-4}$\,mm$^2$/ns match the design?}
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=0.7\linewidth]{sharing_cartoon}
-  \caption{\tbw{How charge reaches the neighbouring strips: diffusion in the drift, the prompt footprint, and the
-  spreading along the resistive strips, which the Y view sees.} \askDylan{This is the engineer-package schematic; it
-  predates the physical RC picture. Redraw, or drop in favour of panel (b) of \cref{fig:forward_model}?}}
-  \label{fig:sharing_cartoon}
-\end{figure}
+\paragraph{The three spreads.} Three effects put the charge of one depth on more than one strip. The first is the diffusion
+during the drift, whose width grows as $\sqrt{u}$.
+
+The second is the prompt footprint, which is the width with which the charge reaches the readout. It is the same for every
+depth. The avalanche and the induction through the insulator are much narrower than a strip (about 0.03 and 0.05\,mm), so
+they do not set this footprint. In the X view, which measures the coordinate across the resistive strips, the footprint
+comes from the resistive strips themselves. The charge that lands on a resistive strip is seen at once by the two columns
+of pads below it. A calculation of the induced signals for the board as built gives a footprint equivalent to a Gaussian
+of 0.26 to 0.34\,mm, depending on how much of the signal is induced by the ions. In the Y view the footprint is the
+spreading of the charge along the resistive strip during the first sample. With the spreading constants of
+\cref{tab:calib} this reaches 0.16 to 0.29\,mm.
+\askDylan{The imaging calculation behind the 0.26--0.34\,mm (in \texttt{hits\_daq/coupling}) has no home in a paper yet.
+A short appendix here, or the technical report?}
+
+The third effect is this spreading itself. The charge deposited on a resistive strip does not stay where it landed. It
+spreads along the strip as on an RC line, with a variance that grows linearly with the time since it landed. Since the
+resistive strips run along $y$, this effect acts in one view only. The Y strips measure the coordinate along the resistive
+strips, so they see the charge spread onto their neighbors over the following samples. The X strips measure the coordinate
+across the resistive strips, and they do not see this spread. In the Y view the prompt footprint and this spreading share
+the first sample, and we have no measurement of how they divide it. Panel (b) of \cref{fig:forward_model} shows the
+profile of the charge of one depth when it lands and after it has spread along the resistive strips.
+
+\paragraph{The size of the spreads.} We measure the combined size of these effects without a model, in the beam, on tracks
+at normal incidence recorded without zero suppression. For such a track the charge of all depths lands on the same strip.
+The signals of the neighbors of the leading strip, relative to the leading strip, are therefore the response of the readout
+to charge on one strip. \Cref{fig:kernel_forms} shows this response for chamber~E at three drift fields. At 243\,V/cm a
+first neighbor carries on average 0.377 (X) and 0.390 (Y) of the amplitude of the leading strip. A second neighbor carries
+0.19 (X) and 0.26 (Y) of the amplitude of the first. The values at 156 and 96\,V/cm agree with these within 0.01, on about
+2\,100 tracks per view. The second neighbor is below the first in both views, as it must be if charge reaches it only
+through the first. The neighbor signals of the Y view outlast the 3.84\,\textmu s readout window of the beam data.
+Therefore the long-time part of the spreading is bounded, and not measured.
+
+The X view is not symmetric. The first neighbor on the low side is larger than the first neighbor on the high side by 0.07
+to 0.085 of the leading strip, while the Y view is symmetric within 0.01. The technical report of Paper~I finds the same
+asymmetry on the bench, in the X view only, and attributes it to the registration of the resistive strips against the
+pads~\cite{paperItr}. We discuss its effect on the reconstruction in \cref{sec:traps}.
+
+The response does not depend on the track angle in the view that stays at normal incidence. \Cref{fig:angled_kernel} shows
+the response of the X view with chamber~E flat and with chamber~E turned by 25.4\textdegree{}, so that the Y view is
+inclined and the X view is not. With the chamber turned, the first-neighbor fractions of the X view are 0.43 and 0.35 on
+its two sides. With the chamber flat in the same run they are 0.43 and 0.36.
+
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{kernel_forms}
-  \caption{The response of the neighbouring strips to charge on one strip, from tracks at normal incidence in the SPS
-  beam recorded without zero suppression (chamber E): amplitudes of the first to third neighbours relative to the
-  leading strip and their time forms, X and Y view, at three drift fields.}
+  \caption{The response of the neighboring strips to charge on one strip, from tracks at normal incidence in the SPS beam
+  recorded without zero suppression (chamber~E). The figure shows the amplitudes of the first to third neighbors relative
+  to the leading strip, and their shapes in time, for the X and Y views at three drift fields.}
   \label{fig:kernel_forms}
 \end{figure}
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=0.7\linewidth]{angled_kernel}
-  \caption{The neighbour response of the X view with the chamber flat and turned by 25.4\textdegree{} (the X view
-  stays at normal incidence), same run.}
+  \caption{The response of the neighboring strips in the X view with chamber~E flat and turned by 25.4\textdegree{}, in the
+  same run. The X view stays at normal incidence in both cases.}
   \label{fig:angled_kernel}
 \end{figure}
+
+\paragraph{Two further effects.} Two smaller effects also put charge on the neighboring strips, and the forward model of
+\cref{sec:model} contains neither of them. The first is the direct capacitance between neighboring readout strips. With the
+resistive strips as built, a pulse on one strip induces on its neighbor a short pulse of about 3\,\% of the main peak (1.1
+to 6.9\,\% over the possible input impedances of the electronics)~\cite{paperItr}. This pulse has the shape of a
+derivative of the main pulse, and it comes earlier than the main pulse.
+
+The second effect is a floor on the far side of the track. On chamber~A, we take bench tracks at normal incidence that land
+in the outer half of the leading strip. The neighbor on the far side then carries 6 to 7\,\% (X) and about 10\,\% (Y) of
+the signal of the leading strip. This fraction does not decrease further as the track moves toward the edge of the strip,
+while a Gaussian footprint of the fitted width decreases to about 4\,\% (X) and 7\,\% (Y). We have not found the physical
+origin of this floor.
+
+To see how much these effects matter, we fitted the forward model to beam tracks at normal incidence, with the
+constants of \cref{tab:calib} and the diffusion of the beam gas. We then measured the neighbor fractions in the same way
+on the data and on the fitted model. The model reproduces the first-neighbor fraction in both views. However, it gives
+only about two thirds of the measured second neighbor, in both views. The missing part is about 0.02 of the amplitude of
+the leading strip. This is similar in size to the excess of the far-side floor over a Gaussian footprint, so the two are
+likely the same effect.
+
+\paragraph{The sheet resistance.} The constant $D_{RC}$ of the spreading along the resistive strips is set by their sheet
+resistance $\rho_s$. The relation is $D_{RC} = 1/(\rho_s c')$, where $c'$ is the capacitance per unit area between a
+resistive strip and the pads below it. For the production insulator and the resistive strips as built, a sheet resistance
+of 1\,M$\Omega/\square$ corresponds to $D_{RC} = 1.39\times10^{-3}$\,mm$^2$/ns~\cite{paperItr}. The values of $D_{RC}$ in
+\cref{tab:calib} therefore correspond to 2.0 to 6.3\,M$\Omega/\square$. They are one of three readings of the charge
+spread that the technical report gives for each chamber. Paper~I quotes the mean of the three readings, which is
+$4.0\pm1.0$ (A), $2.9\pm0.4$ (B), $2.8\pm1.0$ (C), $2.3\pm0.3$ (D) and
+$5.6\pm0.7$\,M$\Omega/\square$ (E)~\cite{paperI,paperItr}.

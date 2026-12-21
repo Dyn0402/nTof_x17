@@ -54,6 +54,14 @@ OUT = os.path.join(HERE, 'results')
 # generation (footprint core + X tails, pulse, noise, CM) is the X one: Y has no measured tails of its own.
 VIEW = os.environ.get('FD_VIEW', 'x')
 VSUF = '' if VIEW == 'x' else f'_{VIEW}'
+# FD_GENRC=1 (with FD_VIEW=y, 2026-12-21, papers/paper2/update_2026-12-21/ws7_followup): the GENERATION is a Y view too.  The
+# charge of every electron spreads along the resistive strip after it lands, sigma^2 += 2 D_RC s with the bundle's rc_D_y,
+# in 20 ns steps up to the end of the window (finer than the fit's RC_EDGES).  Before, the Y fit (which has the RC term)
+# was applied to events generated without it, which made the Y toy an upper estimate of the Y floor only.
+GENRC = VIEW == 'y' and os.environ.get('FD_GENRC') == '1'
+if GENRC:
+    VSUF = '_yrc'
+RC_STEP = 20.0       # ns
 NBLK = 64            # strips per DREAM chip = per common-mode block
 PITCH = ft.PITCH
 
@@ -240,6 +248,7 @@ def gen_event(det, tan, flags, adc, tmpl_gen, rng, chamber_state):
         a_lo = np.arctan((pos[:, None] - PITCH / 2 - xl[None, :]) / gam)
         F = (1 - eta) * F + eta * (a_hi - a_lo) / np.pi
     A = F * (gain * adc)[None, :]
+    F0gauss = ft.footprint(pos, xl, sig0) if GENRC else None
     ts = np.arange(ft.NSAMP) * ft.DT_SAMP
     H = np.interp(ts[None, :] - (t0 + ul)[:, None], g_t, h_t, left=0, right=0)
     if 'tskew' in flags or 'chshape' in flags or 'k1t' in flags or 'k1w' in flags:
@@ -254,6 +263,15 @@ def gen_event(det, tan, flags, adc, tmpl_gen, rng, chamber_state):
             W[s_] = A[s_] @ np.interp(ipk + (tt - dt_s - ipk) / sc_s, g_t, h_t, left=0, right=0)
     else:
         W = A @ H
+        if GENRC:
+            D = float(_CAL.hyper['rc_D_y'])
+            wq = (1 - R['lor_eta'] if 'footprint' in flags else 1.0) * (gain * adc)      # the tails do not spread
+            Gp = F0gauss
+            for s_ in np.arange(RC_STEP, ft.NSAMP * ft.DT_SAMP + 1, RC_STEP):
+                Gn = ft.footprint(pos, xl, np.sqrt(sig0 ** 2 + 2 * D * s_))
+                Hs = np.interp(ts[None, :] - (t0 + ul + s_ - 0.5 * RC_STEP)[:, None], g_t, h_t, left=0, right=0)
+                W = W + ((Gn - Gp) * wq[None, :]) @ Hs
+                Gp = Gn
     if 'xcopy' in flags and R['asym'] > 0 and VIEW == 'x':
         Hd = np.interp(ts[None, :] - (t0 + ul + R['asym_tau'])[:, None], g_t, h_t, left=0, right=0)
         Wd = A @ Hd

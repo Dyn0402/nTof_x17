@@ -1,30 +1,38 @@
 \section{Why hit times fail}\label{sec:hitsfail}
-\sectionstate{partial}{first prose draft 2026-11-18; figure \texttt{figs/make\_event\_waveforms.py} (event chosen by rule, json next to it). Motivation only (D04): the numbers and the law are III.}
-\Cref{fig:event_waveforms} shows one cosmic muon in chamber~A at about 9\textdegree{} from the drift direction. The
-charge of the track appears in each view as a slanted band in the plane of strip and time. Each strip's pulse is
-several samples long and, more important, several strips carry charge at any one time: the charge of one depth is
-shared among neighbouring strips by the spreads of \cref{sec:kernel}, so one strip receives charge from a range of
-depths. Its leading-edge time is set by the earliest charge that reaches it in sufficient amount. At the two ends
-of the band the strips receive only charge that has spread from depths inside the band, and their times are pulled
-towards those of their inner neighbours. The ladder of hit times is therefore shorter in time than the drift across
-the column, and a line through it gives a steeper track: here 10.4\textdegree{} in both views, where the reference
-track is at 9.0\textdegree{} (X) and 8.3\textdegree{} (Y) and the waveform fit of \cref{sec:model} gives
-8.7\textdegree{} and 8.1\textdegree. The event was not chosen for effect: of the 2\,082 tracks of the two runs
-between 8\textdegree{} and 16\textdegree{} it is the one closest to the median in both the hit-line bias (ratio of
-the slopes 1.16 in X and 1.27 in Y) and the residual of the waveform fit.
+\sectionstate{partial}{rewritten 2026-12-21, not yet read by Dylan. Figure \texttt{figs/make\_event\_waveforms.py} (event chosen by rule, json next to it); its fit angles are without the map (\texttt{update\_2026-12-21/ws1\_angles}, step 4). Motivation only (D04): the numbers and the law are in Paper~III.}
+We now show on one event what the spreads of \cref{sec:kernel} do to the hit times. \Cref{fig:event_waveforms} shows a
+cosmic muon in chamber~A at about 9\textdegree{} from the drift direction. The charge of the track appears in each view as
+a slanted band in the plane of strip and time. The pulse of each strip is several samples long. More important, several
+strips carry charge at any one time. The spreads share the charge of one depth among neighboring strips, so one strip
+receives charge from a range of depths.
 
-The effect grows as the track approaches the drift direction, because the column then covers fewer strips and its
-ends weigh more, and it is the same for a rising-edge, constant-fraction, peak or matched-filter time, because it is
-in the charge that reaches the strip and not in how the time is read off. Its measurement on four chambers and at a known angle in the beam, the law
-it follows and its decomposition into the spreads are in the companion paper~\cite{paperIIb}.
+The leading-edge time of a strip is set by the earliest charge that reaches it in sufficient amount. At the two ends of the
+band, the outer strips receive only charge that has spread from depths inside the band. Their times are therefore pulled
+toward the times of their inner neighbors. For this reason the ladder of hit times covers a shorter time than the drift
+of the charge column, and a line through the hits gives a track that is too steep. In this event the hit line is at
+10.4\textdegree{} in both views, while the reference track is at 9.0\textdegree{} (X) and 8.3\textdegree{} (Y). The
+waveform fit of \cref{sec:model} gives 8.7\textdegree{} and 8.1\textdegree. These two fit angles are converted without the
+bow correction and without the map of the drift direction, which are introduced in \cref{sec:calibration}.
+
+We did not choose this event for its effect. We take the 2\,082 tracks of the two runs between 8\textdegree{} and
+16\textdegree{} that have at least five hit strips and no saturated strip in both views. Among these, the event shown is
+the one closest to the median in two quantities, which are the bias of the hit line and the residual of the waveform fit.
+The median bias of the hit line, expressed as a ratio of slopes, is 1.16 in X and 1.27 in Y.
+
+The effect increases as the track approaches the drift direction. The charge column then covers fewer strips, so the strips
+at its two ends have a larger weight in the line. The effect is the same for a rising-edge, constant-fraction, peak or
+matched-filter time. This is because the mixing is in the charge that reaches the strip, and not in how the time is
+extracted from the pulse. The companion paper~\cite{paperIIb} measures the bias on four chambers and at a known angle in
+the beam. It also gives the law that the bias follows and the contribution of each spread.
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{event_waveforms}
-  \caption{One cosmic track in chamber~A, (a) X and (b) Y view: the strip signals against time, with the leading-edge
-  hit time of each strip (circles), the amplitude-weighted line through the hits, the track of the waveform fit and the
-  reference track. The fit and reference lines are drawn at the time the charge crosses the 30\,\% leading edge of the
-  pulse response. The reference angle is 9.0\textdegree{} (X) and 8.3\textdegree{} (Y), the waveform fit gives
-  8.7\textdegree{} and 8.1\textdegree, and the hit line 10.4\textdegree{} in both views. The event is the most typical of
-  2\,082 in both the hit bias and the fit residual; the measurement of the bias is in~\cite{paperIIb}.}
+  \caption{One cosmic track in chamber~A, in (a) the X view and (b) the Y view. The figure shows the strip signals as a
+  function of time, the leading-edge hit time of each strip (circles), the amplitude-weighted line through the hits, the
+  track of the waveform fit and the reference track. The lines of the fit and of the reference are drawn at the time at
+  which the charge crosses the 30\,\% leading edge of the pulse response. The reference angle is 9.0\textdegree{} (X) and
+  8.3\textdegree{} (Y). The waveform fit gives 8.7\textdegree{} and 8.1\textdegree, converted without the bow correction
+  and without the map of the drift direction. The hit line gives 10.4\textdegree{} in both views. Of 2\,082 tracks, this
+  event is the most typical in both the bias of the hit line and the residual of the fit.}
   \label{fig:event_waveforms}
 \end{figure}

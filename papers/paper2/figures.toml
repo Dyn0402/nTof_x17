@@ -4,11 +4,7 @@
 
 # --- 2 Signal formation -------------------------------------------------------
 
-[fig.sharing_cartoon]
-title = "Charge sharing on resistive strips"
-state = "current"
-source = "mx_june_cosmic_qa/engineer_package/figures/03-charge-sharing-schematic.pdf"
-note = "Check it shows c2 < c1 (the +-2 strip is reached only through +-1)."
+# sharing_cartoon (the retired delayed-copy kernel) was dropped on 2026-12-21; panel (b) of forward_model shows the lateral spread.
 
 [fig.kernel_forms]
 title = "Sharing kernel measured head-on at SPS without zero suppression (run71 RAW): +-1..3 responses and time forms, X and Y, three drift fields"
@@ -66,15 +62,16 @@ state = "current"
 section_state = "partial"
 source = "papers/paper2/figs/out/known_angle_geometry.pdf"
 producer = ".venv/bin/python papers/paper2/figs/make_known_angle_geometry.py  (a drawing; no inputs)"
-note = "2026-12-21 (WS6): a real drawing replaces the old source sps_beam_test_26/analysis/angled_kernel/figures/geometry.png, which was a zero-suppressed Y-view bar chart, not a geometry (lineage audit finding 12). PENDING DYLAN: figures/known_angle_geometry.png (the old file) is kept until he accepts the drawing; make_figures.py --only known_angle_geometry then writes the PDF and deletes the PNG. The only number on the drawing is the stage angle; the known-angle ratio and the gap are left off (D2). Suggested caption: 'Chamber E turned by 25.4 deg on the stage. (a) Seen along the stage axis: the beam crosses the drift gap g at 25.4 deg to the chamber normal, and the electrons of the charge column drift normal to the mesh, so the column lands on the Y strips over g tan(theta). The X view is not inclined. (b) The Y strips see the landing position move at the rate w for the column duration T.'"
+note = "2026-12-21 (WS6): a real drawing replaces the old source sps_beam_test_26/analysis/angled_kernel/figures/geometry.png, which was a zero-suppressed Y-view bar chart, not a geometry (lineage audit finding 12). The only number on the drawing is the stage angle; the known-angle ratio and the gap are left off (D2)."
 
 [fig.known_angle]
-title = "Reconstructed vs stage angle at SPS: |tan| of the inclined view, rescaled to each drift velocity"
+title = "Reconstructed over stage tangent of the inclined view at SPS, 13 settings, against drift field"
 state = "current"
 section_state = "partial"
-source = "rerun/paper1_spsfigs/figures/known_angle.pdf"
-producer = "cd rerun/paper1_spsfigs && ../../.venv/bin/python make_figs.py --only known_angle  (inputs: tan_known.py, vbox.py)"
-note = "R7. With the column-duration v (13 rows >= 180 V/cm) the 25.4 deg mount reads 0.981 +- 0.03 of the stage tan; with the registry v 0.927 (and falling to 0.5 at 110 V/cm). The 15.465 deg run61 rows have no column v (32 samples) and the angle is not measured. Only |tan| (COORDINATES.md 4b)."
+source = "papers/paper2/figs/out/known_angle.pdf"
+producer = ".venv/bin/python papers/paper2/figs/make_known_angle.py  (input: rerun/paper1_spsfigs/results/known_angle.json, tan_known.py)"
+note = "2026-12-21 (ws7): one panel with the 13 settings of the text, the two gases apart, and the +-6 % scale uncertainty. Replaces rerun/paper1_spsfigs/figures/known_angle.pdf, which also showed points with the retired registry velocity and with the bench velocity. Convention of the first draft (bench k_w, 28.8 mm, bench Dp) until D2 is decided."
+
 # --- 9 Fleet ------------------------------------------------------------------
 
 [fig.fleet]

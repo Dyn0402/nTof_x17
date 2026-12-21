@@ -1,140 +1,227 @@
 \section{The waveform forward model and its calibration}\label{sec:model}
-\sectionstate{partial}{first prose draft 2026-11-18. Model: \texttt{wft/model.py:build\_matrix\_rc}, \texttt{docs/PARAMETERS.md} \S2--3. Calibration chain: \texttt{rerun/PASS\_PLAN\_2026-10-28.md} (CAL0--CAL4), \texttt{rerun/PASS1\_STATUS\_2026-10-30.md}. Figure: \texttt{figs/make\_forward\_model.py}.}
+\sectionstate{partial}{rewritten 2026-12-21, not yet read by Dylan. Model: \texttt{wft/model.py:build\_matrix\_rc}, \texttt{docs/PARAMETERS.md} \S2--3. Calibration chain: \texttt{rerun/PASS\_PLAN\_2026-10-28.md} (CAL0--CAL4), \texttt{rerun/PASS1\_STATUS\_2026-10-30.md}; map of the drift direction \texttt{rerun/calib/phimap/map1}. $\sigma_0$, $k_w$, X asymmetry: \texttt{update\_2026-12-21/ws5\_model}. Known-angle rows at the gas $D_p$: \texttt{ws4\_cf4\_dp}. Figure: \texttt{figs/make\_forward\_model.py}.}
+In this section we describe the forward model and the fit, and then how each constant of the model is measured. At the end
+we list the mistakes that shaped the calibration, and the known limits of the model.
 
 \subsection{The model}
-One view of one track is described by three geometric parameters and a charge profile (\cref{fig:forward_model}).
-The track crosses the mesh plane at position $p_0$ at time $t_0$; charge from deeper in the gap arrives later and,
-for an inclined track, further along the strips, at $p_0 + w\,u$ after a drift time $u$. The transverse rate $w$ is
-what the fit measures; the angle follows from it and the drift velocity. The drift time is divided into $K$ bins of
-one sample, $\Delta t = 60$\,ns, and the charge $q_k$ arriving in each bin is free: the fit assumes nothing about the
-ionisation along the track, its fluctuations or its loss to attachment.
+We describe one view of one track by three geometric parameters and a charge profile. \Cref{fig:forward_model} shows the
+model for one plane. The track crosses the plane of the mesh at position $p_0$ and time $t_0$. Charge from deeper in the
+gap arrives later. For an inclined track it also arrives further along the strips, at $p_0 + w\,u$ after a drift time $u$.
+The transverse rate $w$ is the quantity that the fit measures. The angle follows from $w$ and the drift velocity. We divide
+the drift time into $K$ bins of one sample, $\Delta t = 60$\,ns, and the charge $q_k$ that arrives in each bin is a free
+parameter. The fit therefore assumes nothing about the ionization along the track, about its fluctuations, or about the
+loss of charge to attachment.
 
 The charge of bin $k$ lands as a Gaussian of variance
 \begin{equation}
-  \sigma_k^2 = \sigma_0^2 + D_p^2\,u_k + \frac{(w\,\Delta t)^2}{12},
+  \sigma_k^2 = \sigma_0^2 + D_p^2\,u_k + \frac{(w\,\Delta t)^2}{12}.
   \label{eq:sigma}
 \end{equation}
-the prompt footprint, the transverse diffusion over the drift time $u_k$ ($D_p^2 = D_T^2\,v$), and the extent of the
-track within the bin. In the Y view it then spreads along the resistive strips, its variance growing by
-$2\,D_{RC}\,s$ at a time $s$ after landing; in the X view it does not. A strip sees every increment of the charge
-above it through the pulse response of the electronics, measured per chamber, and the result is sampled every
-60\,ns. There are no fitted couplings between strips: the fractions of \cref{sec:kernel} are what
-\cref{eq:sigma} and the RC term produce, not parameters.
+The first term is the prompt footprint. The second term is the transverse diffusion over the drift time $u_k$, with
+$D_p^2 = D_T^2\,v$, where $D_T$ is the transverse diffusion constant of the gas and $v$ is the drift velocity. The third
+term is the extent of the track within the bin. In the Y view the charge then spreads along the resistive strips, and its
+variance grows by $2\,D_{RC}\,s$ at a time $s$ after it landed. In the X view the charge does not spread in this way.
 
-The model is linear in the $q_k$. For given $(p_0, w, t_0)$ they are solved by non-negative least squares, and
-the three geometric parameters are found by minimising the $\chi^2$ over every sample of every strip in a window
-around the candidate, with the noise of each strip measured from the data. Samples at the ADC ceiling and channels
-known to be dead are censored: they are treated as unknown, not as zero charge. The two views are fitted
-separately. The angle is
+The prompt footprint of the X view is the image of the resistive strips on the pads (\cref{sec:kernel}). This image is not
+a Gaussian, and it depends on where the charge lands relative to the resistive strips. The model approximates it by one
+Gaussian of width $\sigma_0$.
+
+Each strip sees every increment of the charge above it through the pulse response of the electronics, which is measured
+for each chamber. The result is sampled every 60\,ns. There are no fitted couplings between strips. The fractions of
+\cref{sec:kernel} are therefore not parameters of the model. They are a test of it, and the model reproduces the first
+neighbor but only about two thirds of the second.
+
+The model is linear in the charges $q_k$. For given $(p_0, w, t_0)$ we solve for them by non-negative least squares. We then
+find the three geometric parameters by a Levenberg--Marquardt minimization of the $\chi^2$ over every sample of every strip
+in a window around the candidate track. The noise of each strip is measured from the data. On the bench $t_0$ is fixed by
+the trigger (\cref{sec:calibration}). In the beam $t_0$ is a free parameter of the fit, which is kept within 180\,ns of its
+starting value. Samples at the ceiling of the ADC enter the fit only as lower limits. The charge of channels known to be
+dead is treated as unknown, and not as zero. The two views are fitted separately.
+
+The angle follows from $w$ as
 \begin{equation}
-  \tan\theta = \frac{w - w_0}{k_w\,v},
+  \tan\theta = \frac{w - w_0}{k_w\,v}.
   \label{eq:tan}
 \end{equation}
-where $v$ is the drift velocity, $w_0$ the transverse rate of a track along the chamber normal (the drift field
-is not exactly along it) and $k_w$ a scale factor of order one, both measured per view (\cref{sec:calibration}).
+Here $v$ is the drift velocity. The constant $w_0$ is the transverse rate of a track along the normal of the chamber,
+which is not zero because the drift field is not exactly along the normal. The constant $k_w$ is a scale factor close to
+one. Both constants are measured for each view (\cref{sec:calibration}). On the bench, the tilt of the drift lines and the
+angle scale also vary with the position of the track in the chamber. The last two steps of the calibration, the bow
+correction and the map of the drift direction, describe this variation.
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{forward_model}
-  \caption{The forward model on one plane (Y view of the track of \cref{fig:event_waveforms}). (a) The fitted track and
-  its charge in 60\,ns depth bins (marker area). (b) Lateral profile of the charge of one bin when it lands, for the
-  mesh end and the cathode end of the column (drift diffusion added to the prompt footprint), and 300\,ns later after
-  spreading along the resistive strips. (c) The pulse response, with the 60\,ns samples. (d) Seven neighbouring strips:
-  samples, the fitted model, and the model's contributions from the mesh-end and cathode-end thirds of the column; a
-  strip receives charge from several depths, and the charge leaving a strip gives the undershoot.}
+  \caption{The forward model on one plane, for the Y view of the track of \cref{fig:event_waveforms}. (a) The fitted track
+  and its charge in depth bins of 60\,ns (the area of each marker is the charge). (b) The lateral profile of the charge of
+  one bin when it lands, for the mesh end and the cathode end of the charge column (drift diffusion added to the prompt
+  footprint), and 300\,ns later, after it has spread along the resistive strips. (c) The pulse response, with the 60\,ns
+  samples. (d) Seven neighboring strips, with the samples, the fitted model, and the contributions to the model from the
+  third of the column nearest to the mesh and the third nearest to the cathode. Each strip receives charge from several
+  depths. The charge that leaves a strip causes the undershoot.}
   \label{fig:forward_model}
 \end{figure}
 
 \subsection{Calibration from the chamber's own data}\label{sec:calibration}
-Every constant of the model is measured per chamber and per run condition, in a fixed order, starting from nothing
-(\cref{tab:calib}). Hit times enter once, to find the candidate tracks and a first alignment with the reference
-tracker; no constant is taken from them.
+The model needs a small number of constants, listed in \cref{tab:calib}. The prompt footprint $\sigma_0$ is one value for
+all chambers. We measure every other constant for each chamber and for each run condition, in a fixed order, starting from
+nothing. The hit times enter once, to find the candidate tracks and to make a first alignment with the reference tracker.
+No constant is taken from the hit times. The reference angles enter in steps 5 and 6, where they set the angle scale and
+the map of the drift direction.
 \begin{enumerate}
-  \item \emph{Pulse response and trigger latency.} The response is measured from the chamber's own pulses in the X
-  view \tbw{one sentence on how (\texttt{wft.calibrate.measure\_templates})}; it is used for both views, because the Y
-  view's own average shape already contains the resistive spreading. The time $t_0$ is fixed by the trigger up to the phase of a 10\,ns clock, so the
-  latency is one number per view.
-  \item \emph{Resistive spreading.} $D_{RC}$ is fitted on unsaturated planes with $t_0$ pinned and the track position
-  profiled, the other constants fixed. Chamber~E's value is the one measured in the beam.
-  \item \emph{Footprint and diffusion.} $\sigma_0 = 0.30$\,mm for all chambers and both views, from the beam
-  measurement at normal incidence; left free on the bench it trades against the other constants and is not a
-  measurement. $D_p$ comes from the growth of the width with drift time on unsaturated tracks at normal
-  incidence and agrees with Magboltz for chambers A and E.
-  \item \emph{Drift velocity.} $v$ is the gap divided by the duration of the charge column of the fitted tracks, with
-  no gas simulation as a prior.
-  \item \emph{Angle mapping and bow.} $w_0$ and $k_w$ are measured against the reference angles, the alignment is
-  redone with waveform positions, and the map of the mesh height over the board (its bow~\cite{paperI}) is measured
-  and applied. The chain is iterated once more and checked for convergence.
+  \item \emph{Pulse response and trigger latency.} We measure the pulse response from the chamber's own pulses in the X
+  view. In each clearly inclined track ($|\tan\theta|>0.22$) we take the two strips with the largest pulses, because their
+  rising edge is not mixed with the pulse of a neighbor. We keep the pulses whose peak is between 500\,ADC counts and the
+  ceiling of the ADC. The pulses are normalized to their peak and aligned at the time at which they reach half of it, and
+  the response is their median. We use the X response for both views, because the average pulse of the Y view already
+  contains the resistive spreading. On the bench the time $t_0$ is fixed by the trigger up to the phase of a 10\,ns clock,
+  so the latency is one number for each view.
+  \item \emph{Resistive spreading.} We fit $D_{RC}$ on planes without saturated samples, with $t_0$ fixed, the track
+  position free, and the other constants fixed. The value of chamber~E is the one measured in the beam. In the Y view, the
+  spreading along the resistive strips and the drift diffusion both widen the charge. This fit can therefore exchange
+  $D_{RC}$ for $D_p$. When $D_p$ is taken from the X view instead, $D_{RC}$ changes by 16 to 26\,\% on chambers A, B, D
+  and~E, and by a factor of 1.7 on chamber~C~\cite{paperItr}.
+  \item \emph{Footprint and diffusion.} The prompt footprint $\sigma_0$ is the width of the charge of one depth bin at the
+  start of the sample in which it lands. On tracks at normal incidence $\sigma_0$ cannot be separated from the time origin
+  $t_0$. An earlier $t_0$ gives the charge a longer drift time and therefore more diffusion, so the fit then needs a
+  smaller $\sigma_0$. For this reason we measure $\sigma_0$ with $t_0$ fixed. On the bench, with $t_0$ fixed by the
+  trigger, the five chambers give 0.17 to 0.32\,mm, with an average of 0.26\,mm. In the beam, with $t_0$ at the start of
+  the charge column, chamber~E gives 0.35\,mm. We use $\sigma_0 = 0.30$\,mm for all chambers and both views, which is
+  inside this measured range. The choice has little effect on the angles. When $\sigma_0$ is changed from 0.24 to 0.31\,mm
+  on the bench, the angle scale changes by 0.5 to 2.5\,\%, which $k_w$ absorbs, and the angular resolution changes by at
+  most 0.08\textdegree. The diffusion constant $D_p$ comes from the growth of the width with the drift time, on unsaturated
+  tracks at normal incidence. It agrees with Magboltz~\cite{Biagi1999} for chambers A and~E.
+  \item \emph{Drift velocity.} The drift velocity $v$ is the drift gap divided by the duration of the charge column of the
+  fitted tracks. No gas simulation is used as a prior. Paper~I calls this velocity the timing velocity, and the charge
+  column the drift column~\cite{paperI}. The gap is measured without any timing, from the extent of inclined tracks
+  across the strips (\cref{tab:calib}). We have no such measurement for chamber~C, and we use 28\,mm for it.
+  \item \emph{Angle scale and bow.} We measure $w_0$ and $k_w$ against the reference angles, and we repeat the alignment
+  with the positions of the waveform fit. We then measure and apply the bow correction of Paper~I~\cite{paperI}. The bow
+  correction describes the height of the mesh over the board and the tilt of the drift lines by quadratic surfaces, and
+  the variation of the angle scale across the chamber by a linear term. The chain is then repeated once and checked for
+  convergence.
+  \item \emph{Map of the drift direction.} The bow correction describes the tilt of the drift lines by a quadratic surface.
+  However, the drift lines are tilted by the slopes of both the mesh and the cathode, and the cathode changes from one
+  mounting of a chamber to the next~\cite{paperItr}. As the last step we therefore fit a map of the drift direction for
+  each mounting (for each run on chamber~C), as in Paper~I~\cite{paperI}. The map is a smooth function (a cubic spline) of
+  the reconstructed position of the track. It gives the tilt of the drift lines and a local scale of the angle. It is
+  fitted to the reference tracks in the interior of the chamber, and $w_0$ and $k_w$ are then measured again with the map
+  applied. Chamber~E has no map, because there the map gains less than 4\,\% and makes the angles worse near the
+  edges~\cite{paperItr}.
 \end{enumerate}
-Templates, latency, $D_{RC}$, $w_0$, $k_w$ and the bow converge at the first check on every chamber; the alignment along the
-drift direction needed one more iteration on three. After the last step $k_w$ is 1.00 to 1.08: the velocity from
-the column duration and the velocity that makes the angles agree with the reference differ by a few per cent, in one
-direction, and $k_w$ carries the difference. \askDylan{This few-per-cent scale is the one place the reference angles
-enter the angle. On the SPS rows with a column velocity the known angle reads $0.98\pm0.03$ with $k_w$ from the bench
-(\cref{sec:knownangle}). Is that the statement you want here, i.e. $k_w$ transfers, or should the text say the
-angle scale is tied to the reference?}
+Since the map is fitted to the reference tracks, a resolution measured on the same tracks would be too good. For this
+reason every resolution that we quote with the map is cross-validated. We divide the data of a mounting into five blocks of
+time, and we convert the tracks of each block with a map and constants that were fitted without that block. On chamber~A
+the map improves the angular resolution from 0.99\textdegree{} (X) and 0.90\textdegree{} (Y) with the bow correction alone to
+0.76\textdegree{} and 0.69\textdegree. We quote the bench angles with the map, as Paper~I does, and next to them the angles
+with the bow correction alone.
+
+The pulse response, the latency, $D_{RC}$, $w_0$, $k_w$ and the bow converge at the first check on every chamber. The
+alignment along the drift direction needed one more iteration on three chambers. The map of step 6 is made once, on the
+final tables of this chain.
+
+\paragraph{The scale factor $k_w$.} At the end of step 5, $k_w$ is between 0.93 and 1.08 (\cref{tab:calib}). It is above
+one on some chambers and below one on others. The product $k_w v$ is the velocity that makes the fitted angles agree with
+the reference angles, and Paper~I calls it the angle-scale velocity~\cite{paperI}. The factor $k_w$ is therefore the ratio
+of the angle-scale velocity to the timing velocity. Most of the difference from one is the error of the gap that was used
+for the timing velocity. We see this because Paper~I measures the gap in a second way, as the product of the angle-scale
+velocity and the duration of the drift column. The ratio of that gap to the gap used here is 0.97 to 1.05, and it follows
+$k_w$ from chamber to chamber (the correlation over the five chambers is 0.93). The extreme values of $k_w$ belong to
+chambers~E (0.93 and 0.96) and C (1.08), which are the two chambers whose gap is least certain. A difference of up to
+3\,\% remains that we cannot explain. The bench angles do not depend on the gap, since $k_w v$ is measured against the
+reference. The beam test at a known angle does depend on this question, and we discuss it in \cref{sec:knownangle}.
 
 \begin{table}[tbp]
   \centering
   \small
-  \caption{Constants of the forward model for the five chambers on the bench (their long runs). $D_{RC}$ of chamber~E
-  is the beam value.}
+  \caption{Constants of the forward model for the five chambers on the bench (their long runs, in Ar/iC$_4$H$_{10}$
+  95/5\,\%). The gap is the one used for the drift velocity $v$ (step 4). For chamber~C it is an adopted value (*), and not
+  a measurement. The scale factor $k_w$ is given for the X and Y views at the end of step 5. The value of $D_{RC}$ for
+  chamber~E is measured in the beam. $K$ is the number of depth bins.}
   \label{tab:calib}
-  \begin{tabular}{@{}lccccc@{}}
+  \begin{tabular}{@{}lccccccc@{}}
     \toprule
-    chamber & $\sigma_0$ [mm] & $D_p$ [mm/$\sqrt{\mathrm{ns}}$] & $D_{RC}$ [$10^{-4}$\,mm$^2$/ns] & $v$ [\textmu m/ns] & depth bins $K$ \\
+    chamber & $\sigma_0$ [mm] & $D_p$ [mm/$\sqrt{\mathrm{ns}}$] & $D_{RC}$ [$10^{-4}$\,mm$^2$/ns] & gap [mm] & $v$ [\textmu m/ns] & $k_w$ (X/Y) & $K$ \\
     \midrule
-    A & 0.30 & 0.023  & 3.8 & 35.8 & 24 \\
-    B & 0.30 & 0.025  & 5.1 & 39.3 & 24 \\
-    C & 0.30 & 0.018  & 4.6 & 24.2 & 24 \\
-    D & 0.30 & 0.0225 & 6.8 & 36.8 & 24 \\
-    E & 0.30 & 0.020  & 2.2 & 33.0 & 24 \\
+    A & 0.30 & 0.023  & 3.8 & 28.1 & 35.8 & 1.04/1.01 & 24 \\
+    B & 0.30 & 0.025  & 5.1 & 31.1 & 39.3 & 0.98/0.98 & 24 \\
+    C & 0.30 & 0.018  & 4.6 & 28.0* & 24.2 & 1.08/1.08 & 24 \\
+    D & 0.30 & 0.0225 & 6.8 & 29.4 & 36.8 & 1.00/1.01 & 24 \\
+    E & 0.30 & 0.020  & 2.2 & 30.5 & 33.0 & 0.93/0.96 & 24 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{What goes wrong, and what does not transfer}\label{sec:traps}
-Three things were got wrong before the chain above was fixed, and each is silent. A reference position taken from
-an alignment made with hit times biases the fitted $v$ by 3 to 15\,\%, which is why the positions are profiled and the
-velocity is taken from the column duration, never from a gas simulation. A set of
-free coupling amplitudes between strips, which we used before the RC term, has a direction the cosmic data do not
-constrain; fitted freely it returned a second neighbour larger than the first on every chamber, which is not
-physical. And a calibration is a property of a chamber \emph{and} of its conditions: the readout constants
-($\sigma_0$, the pulse response, $D_{RC}$) carry from the beam to the bench, the gas constants ($v$, $D_p$, the gain)
-do not.
+We learned four lessons while developing the calibration chain. In each case a wrong choice does not make the fit worse, so
+the $\chi^2$ gives no warning.
 
-The last point can be quantified on the beam data themselves. The rows of chamber~E at the known angle in
-Ar/CO$_2$/iC$_4$H$_{10}$ were fitted with the bench diffusion constant, $D_p = 0.020$, in a gas that was three to four
-times slower than the bench gas; Magboltz gives $D_p = 0.005$ for it (0.0049 to 0.0054 at these fields). Refitting 200 planes per view of the lowest-field row with $D_p$ between 0.003 and 0.020 and everything else unchanged,
-74\,\% (X) and 81\,\% (Y) of the planes fit better at the gas value than at the bench value, by a median of 13 and
-18\,\% of their $\chi^2$, and the fitted slope of the inclined view moves by 1.6\,\%. The summed $\chi^2$ nevertheless
-favours the bench value: it is carried by the minority of planes with charge off the track (\cref{sec:tiers}), which a
-wide diffusion partly absorbs. A constant fitted on a summed $\chi^2$ in a beam would therefore come out too large,
-and the slope is robust to the error at the per-cent level.
-\askDylan{The SPS rows of the pass (CF$_4$ and CO$_2$) all carry chamber E's bench $D_p$. For the CO$_2$ rows the effect
-on $w$ is 1.6\,\%; I have not run the CF$_4$ known-angle rows. Re-reconstruct them with a Magboltz $D_p$ before the
-$0.98\pm0.03$ is quoted, or state the bench value as used?}
+First, the alignment of the chamber with the reference tracker must be made with the waveform fit. When the reference
+position comes from an alignment made with hit times, the fitted drift velocity is biased by 3 to 15\,\%. For this reason
+we repeat the alignment with the positions of the waveform fit (step 5), and the fits of the calibration leave the
+position of the track free.
 
-The main known mismatch of the model is that it is symmetric in the X view and the boards are
-not (\cref{sec:kernel}). On every June board the two neighbors of the X strip with the most charge are unequal. The
-excess on one side looks like a copy of the central pulse, about 0.13 times its size and 110\,ns late on chamber~A,
-and it changes smoothly across the board. The cause is most likely the registration of the resistive strips against
-the pads, which drifts slowly across the board~\cite{paperItr}. A full simulation of the response with this
-registration reproduces the asymmetry on chamber~B, but only about half of it on chamber~E, and it does not give a
-constant part seen on chamber~A. For this reason we do not put the asymmetry in the model, since a term for it would
-still be a free parameter per board. It shows as structure in the X $\chi^2$ and as a tension between the footprint
-preferred by single fits and by averaged profiles. In a simulation with the asymmetry put in, its cost is
-$-0.05$\textdegree{} on the mean angle, $\mp0.19$\textdegree{} for tracks at normal incidence depending on the side,
-and $+0.007$\textdegree{} on the resolution.
+Second, the waveform fit cannot measure the drift velocity, because its $\chi^2$ hardly changes with $v$. The duration of
+the charge column does measure the drift velocity. For this reason we take $v$ from the duration of the column (step 4),
+and not from the fit or from a gas simulation.
 
-The asymmetry also moves the fitted X position. We measure this against the reference tracks of the bench. On each
-board we make a map of the bias of the raw three-strip centroid, in cells of 50\,mm. The X residual of the fit follows
-this map with one factor, $K=-0.77\pm0.13$, fitted to all bench runs. The maps are usable only on chambers A
-and B, since the other boards have too few tracks per cell. After the alignment removes the mean of the board,
-the shift is at most 44\,\textmu m (chamber~A) and 116\,\textmu m (chamber~B) in one cell. Correcting the positions
-with $K$ times the map and aligning again changes the position resolution by less than 5\,\textmu m. The correction
-does not change the angle, since it moves only the position at the mesh.
-% K: wft/xasym.py and xasym_maps.json (2026-10-21, MX17_Geant scratchpad/2026-10-19/asym_deck, 2026-10-21/reco_resid_map.py);
+Third, the couplings between strips must not be fitted freely. Before we used the RC term, we used a set of free coupling
+amplitudes between strips. The cosmic data do not constrain one combination of these amplitudes. When they were fitted
+freely, the second neighbor came out larger than the first on four chambers, with ratios of 1.14 to 2.12. This is not
+physical, since charge reaches the second neighbor only through the first (\cref{sec:kernel}).
+
+Fourth, a calibration belongs to a chamber \emph{and} to its run conditions. The constants of the readout differ little
+between the beam and the bench. The pulse response measured on the bench is used in the beam. The footprint $\sigma_0$ is
+0.35\,mm in the beam and 0.17 to 0.32\,mm on the bench (step 3). The value of $D_{RC}$ for chamber~E is
+$2.2\times10^{-4}$\,mm$^2$/ns in the beam, and two measurements on the bench give 2.6 and
+$2.8\times10^{-4}$\,mm$^2$/ns~\cite{paperItr}. The constants of the gas ($v$, $D_p$ and the gain) do not carry over from one
+gas to another.
+
+\paragraph{The diffusion constant in the beam.} We can measure the size of this last effect on the beam data themselves.
+The beam data of chamber~E were first fitted with the diffusion constant of the bench, $D_p = 0.020$ (in mm/$\sqrt{\mathrm{ns}}$). In
+Ar/CO$_2$/iC$_4$H$_{10}$ 93/5/2\,\% the drift was 3.3 to 4.4 times slower than on the bench, and Magboltz gives
+$D_p = 0.0049$ to 0.0054 for this gas at the fields of the data. We refitted 7\,000 inclined planes of the five settings
+of \cref{tab:tiers} with the value of the gas and with everything else unchanged. Between 82 and 84\,\% of the planes then have a lower
+$\chi^2$, and the slope $w$ of the inclined view increases by 1.0 to 1.6\,\%, depending on the setting.
+
+The settings used for the test at a known angle (\cref{sec:knownangle}) were taken in Ar/CF$_4$/iC$_4$H$_{10}$ and during
+the change to it from the CO$_2$ mixture. We refitted 300 planes per view and setting in the same way, with
+$D_p = 0.0054$ to 0.0058. The slope of the inclined view increases by 0.65\,\% on average (between $-0.2$ and $+1.5$\,\%
+for a single setting), and 75 to 91\,\% of the inclined planes have a lower $\chi^2$. The slope is therefore robust against
+an error in $D_p$ at the level of 1 to 2\,\%, even when $D_p$ is wrong by a factor of about four.
+
+A constant of the model should not be fitted on the summed $\chi^2$ of beam tracks. In the five CO$_2$ settings, the summed $\chi^2$ is
+10 to 26\,\% higher with the value of the gas, although most planes prefer this value. The sum is dominated by the minority of
+planes that contain charge away from the track (\cref{sec:tiers}), and a wide diffusion partly absorbs this charge.
+
+\paragraph{The asymmetry of the X view.} The main known mismatch of the model is that the model is symmetric in the X view
+and the boards are not (\cref{sec:kernel}). On the June boards the two neighbors of the X strip with the most charge are
+unequal. On chamber~A the excess on one side looks like a copy of the central pulse, about 0.13 times its size and 110\,ns
+late. The asymmetry changes smoothly across each board, and it can take both signs on one board. The cause is most likely
+the registration of the resistive strips against the pads, which drifts slowly across the board~\cite{paperItr}. A full
+simulation of the response with this registration reproduces the asymmetry on chamber~B. However, it reproduces only about
+half of it on chamber~E, and it does not give a constant part that is seen on chamber~A. The direct capacitive pulse
+between neighboring strips is about four times smaller than this copy, and it comes before the main pulse and not after
+it, so it is not the cause. For this reason we do not put the asymmetry in the model, since a term for it would still be a
+free parameter for each board. The asymmetry appears as structure in the $\chi^2$ of the X view, and as a difference
+between the footprint preferred by single fits and the footprint preferred by averaged profiles.
+
+We estimate the cost of the asymmetry with a simulation of chamber~A. We generate the waveforms with the asymmetry, and we
+fit them with the symmetric model of \cref{tab:calib}, with $t_0$ fixed by the trigger as in the reconstruction. The mean
+angle moves by $-0.07$ or $+0.09$\textdegree, depending on the side of the copy. For tracks at normal incidence it moves by
+$\mp0.23$\textdegree. The angular resolution increases by 0.01\textdegree. In this simulation the copy has the size measured
+on the averaged pulse. If its size were chosen to reproduce the measured charge asymmetry of tracks at normal incidence
+instead, these costs would be up to about 1.4 times larger.
+
+The asymmetry also moves the fitted X position. We measure this with the reference tracks of the bench. On each board we
+make a map of the bias of the raw three-strip centroid, in cells of 50\,mm. The X residual of the fit follows this
+centroid-bias map with one factor, $\alpha=-0.77\pm0.13$. We fitted $\alpha$ to all bench runs with an earlier version of
+the reconstruction, and we checked it, without fitting it again, on the reconstruction used in this paper. The
+centroid-bias maps are usable only on chambers A and~B, since the other boards have too few tracks per cell. After the
+alignment removes the mean of the board, the shift is at most 44\,\textmu m (chamber~A) and 116\,\textmu m (chamber~B) in
+one cell. When we correct the positions with $\alpha$ times the centroid-bias map and align again, the position resolution
+changes by at most 5\,\textmu m. The correction does not change the angle, since it moves only the position at the mesh.
+% alpha (called K before 2026-12-21; renamed, K is the number of depth bins): wft/xasym.py and xasym_maps.json (2026-10-21, MX17_Geant scratchpad/2026-10-19/asym_deck, 2026-10-21/reco_resid_map.py);
 % systematic on pass 1: rerun/paper1_floor/xasym_sys.py -> results/xasym_sys.json (det2 core 460 -> 455 um, det3 466 -> 466 um).
-% K is an empirical regression of data on data. It does not depend on the strip geometry, so the 486/780 lock (2026-12-16)
-% does not change it. Moved here from the technical report T6 on 2026-12-18 (reconciled: no later study gives another K).
+% alpha is an empirical regression of data on data. It does not depend on the strip geometry, so the 486/780 lock (2026-12-16)
+% does not change it. Moved here from the technical report T6 on 2026-12-18 (reconciled: no later study gives another alpha).

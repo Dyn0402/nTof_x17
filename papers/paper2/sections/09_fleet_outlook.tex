@@ -1,80 +1,160 @@
 \section{Performance on five chambers}\label{sec:fleet}
-\sectionstate{partial}{first prose draft 2026-11-18. Pass 1: \texttt{rerun/paper1\_res/PASS1\_RESOLUTION\_2026-10-31.md} (headline rows), \texttt{rerun/paper1\_floor/README.md} (\texttt{hits\_arm.py}, the fleet figure). Open: R10 (cost table).}
-The five chambers were calibrated independently by the chain of \cref{sec:calibration} and reconstructed with the same
-code. \Cref{tab:fleet} gives the angle resolution of each on its long run, for tracks in the interior of the active
-area. Chambers A and B, which are uniform, reach 0.9 to 1.1\textdegree{} in both views; chambers C and D, which
-discharge, 1.2 to 1.5\textdegree; chamber~E, whose amplification is not uniform, 2.1 to 2.4\textdegree{}~\cite{paperI}.
-These widths include the error of the reference angle. Up to the 20\textdegree{} the reference reaches, the
-resolution is flat in angle within 0.15\textdegree{} on chambers A, B and D. It is best at the low end of each
-chamber's gain scan and degrades by 30 to 50\,\% towards the top, as more of the charge saturates, and it is constant
-within 0.87 to 1.00\textdegree{} on chamber~A for drift fields from 166 to 366\,V/cm.
+\sectionstate{partial}{rewritten 2026-12-21, not yet read by Dylan. \cref{tab:fleet} from \texttt{papers/paper1\_v2/figs/out/angle\_resolution\_v2.json} (recomputed in \texttt{update\_2026-12-21/ws1\_angles/confirm\_fleet.py}); fleet figure \texttt{ws1\_angles/fleet\_map1.py}; angle, gain and field statements \texttt{ws1\_angles/sec7\_map.py}.}
+We calibrated the five chambers independently with the chain of \cref{sec:calibration}, and we reconstructed them with the same
+code. \Cref{tab:fleet} gives the angular resolution of each chamber for tracks in the interior of the active area. It gives
+two values for each view, measured on the same tracks. The first value uses the map of the drift direction, as Paper~I
+does~\cite{paperI}. The second value uses the bow correction alone.
+
+With the map, chamber~A reaches 0.76\textdegree{} in X and 0.69\textdegree{} in Y. With the bow correction alone it reaches
+0.99\textdegree{} and 0.90\textdegree. Chamber~B is the second uniform chamber, and it reaches 0.80\textdegree{} and
+0.90\textdegree{} with the map. Chambers C and D discharge during operation, and they reach 1.03 to 1.35\textdegree{} with the map.
+The amplification of chamber~E is not uniform. This chamber has no map, and it reaches 2.0 to 2.3\textdegree~\cite{paperI}. These widths include
+the error of the reference angle, which is about 0.05\textdegree{} and changes them by at most 2\,\%~\cite{paperI}.
 
 \begin{table}[tbp]
   \centering
   \small
-  \caption{Angle resolution $s_{68}$ of the waveform fit against the reference, per view, on each chamber's long run
-  (interior of the active area; the widths include the reference's error). Chamber~D: half of the X view.}
+  \caption{Angular resolution $s_{68}$ of the waveform fit against the reference tracker, for tracks in the interior of the
+  active area. \emph{Map}: with the map of the drift direction, cross-validated in blocks of time, as in~\cite{paperI}.
+  \emph{Bow only}: with the bow correction alone, on the same tracks. The values of chamber~A are from Runs 1 and 2
+  of~\cite{paperI}, and those of chambers B to E from their long runs. On chamber~C, the tracks whose charge column reaches the end
+  of the depth grid of the fit are kept with a rescaled angle. On chambers D and E these tracks are left
+  out~\cite{paperItr}. The X view of chamber~D is given for the half of the board that its map covers. Chamber~E has no map.
+  The widths include the error of the reference.}
   \label{tab:fleet}
-  \begin{tabular}{@{}lcc@{}}
+  \begin{tabular}{@{}lcccc@{}}
     \toprule
-    chamber & X [\textdegree] & Y [\textdegree] \\
+    & \multicolumn{2}{c}{X [\textdegree]} & \multicolumn{2}{c}{Y [\textdegree]} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    chamber & map & bow only & map & bow only \\
     \midrule
-    A & 0.99 & 0.90 \\
-    B & 1.05 & 1.13 \\
-    C & 1.26 & 1.51 \\
-    D & 1.23 & 1.46 \\
-    E & 2.41 & 2.08 \\
+    A & 0.76 & 0.99 & 0.69 & 0.90 \\
+    B & 0.80 & 1.04 & 0.90 & 1.13 \\
+    C & 1.08 & 1.26 & 1.35 & 1.51 \\
+    D & 1.03 & 1.18 & 1.15 & 1.36 \\
+    E & --   & 2.33 & --   & 2.02 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\Cref{fig:fleet} compares the waveform fit with the hit chain that was in production before it, on the same events
-of the five chambers. With its angle scale calibrated on the reference per run, the hit line has a resolution of 2.0
-to 2.6\textdegree, the waveform fit 0.73 to 1.56\textdegree{} (in this comparison the mean dependence of the residual
-on angle and position is removed for both, which is why these values are below those of \cref{tab:fleet}). The
-position at the mesh has a core width of 550 to 805\,\textmu m from the hits and 430 to 620\,\textmu m from the
-waveforms, both dominated by the scattering of the muon in the reference tracker~\cite{paperI}, and the efficiency
-within 5\,mm of the reference is the same within 1 to 5 points.
-\analysis{R10}{cost table: CPU per plane for the hit line, H2c and the waveform fit, bench and SPS window lengths}
+\paragraph{Dependence on angle, gain and drift field.} On chamber~A, the angular resolution depends little on the track
+angle, on the gain and on the drift field. Between $-16$\textdegree{} and $+16$\textdegree{} it stays between
+0.65\textdegree{} and 0.85\textdegree. In the outer 4\textdegree{} of the $\pm20$\textdegree{} that the reference tracker covers, it
+increases to 0.8 to 1.1\textdegree. Each angular bin there contains only 50 to 340 tracks.
+
+When the amplification voltage is raised from 425 to 490\,V, the charge of a track grows by a factor of
+13~\cite{paperItr}. Even so, the resolution stays within 0.68 to 0.81\textdegree{} in X and 0.62 to
+0.74\textdegree{} in Y for all voltages up to 505\,V. It becomes worse only from 510\,V, where nearly every track has a saturated strip. There it is
+0.86 to 1.09\textdegree. When the drift field is changed from 177 to 390\,V/cm, the resolution stays within 0.68
+to 0.78\textdegree{} in X and 0.66 to 0.80\textdegree{} in Y. The drift field is the drift voltage divided by the
+measured gap of the chamber, which is 28.19\,mm for chamber~A~\cite{paperI}.
+
+\paragraph{Comparison with the hit line.} \Cref{fig:fleet} compares the waveform fit with the production hit chain on the same
+events of the five chambers. The angle scale of the hit line is calibrated on the reference tracker for each run. The
+waveform fit uses the map of the drift direction. For both, we remove the mean dependence of the residual on the angle and
+on the position, and we take $s_{68}$ over the residuals within 5\textdegree. The hit line has a resolution of 2.0 to
+2.6\textdegree, and of 2.0 to 2.3\textdegree{} on the uniform chambers A and~B. The waveform fit has a resolution of 0.65 to
+1.53\textdegree.
+
+The position at the mesh has a core width of 500 to 805\,\textmu m from the hits and of 430 to 620\,\textmu m from the
+waveforms. Both widths contain a large contribution from the scattering of the muon and the extrapolation of the reference
+track~\cite{paperI}. The efficiency within 5\,mm of the reference is the same for the two methods within 0.3 points on
+chambers A and~B. On chambers C, D and~E the efficiency of the waveform fit is 2 to 5 points higher.
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{fleet}
-  \caption{Five chambers, the same events: angle resolution, position resolution and efficiency of the hit chain
-  (angle scale calibrated on the reference per run) and of the waveform fit.}
+  \caption{The hit line (gray) and the waveform fit (blue) on the same events of the five chambers. (a) Angular resolution.
+  (b) Core width of the position residual at the mesh. (c) Efficiency within 5\,mm of the reference. The angle scale of the hit
+  line is calibrated on the reference for each run, and the waveform fit uses the map of the drift direction. The dark bars are the X view
+  and the light bars are the Y view. On chambers D and~E, the tracks whose charge column reaches the end of the depth grid
+  are left out for both methods.}
   \label{fig:fleet}
 \end{figure}
 
 \subsection{A known angle in the beam}\label{sec:knownangle}
-\sectionstate{partial}{R7 done: \texttt{rerun/paper1\_spsfigs/README.md} (\texttt{tan\_known.py}); hit-arm point in \cref{tab:tiers}.}
-On the bench the angle scale is measured against the reference tracker. The beam gives a test without one: chamber~E
-was mounted on a stage turned by 25.4\textdegree{} (the yaw measured from the alignment of the run; the stage was set
-to 25.64\textdegree), so that every beam track crosses the inclined view at $\tan\theta = 0.475$
-(\cref{fig:known_angle_geometry}). The fit gives $w$, and the angle needs the drift velocity; it is taken from the
-duration of the charge column, which is inside the 64-sample window for drift fields of about 180\,V/cm and above in
-Ar/CF$_4$/iC$_4$H$_{10}$. On the 13 settings that satisfy this, the reconstructed $\tan\theta$ is 0.467 to 0.496,
-that is $0.98\pm0.03$ of the stage value (\cref{fig:known_angle}). The settings at a second stage angle,
-15.5\textdegree, were recorded with 32 samples; the column does not fit, there is no velocity, and the angle is not
-measured there. Only the magnitude of the angle is tested: no existing measurement fixes the sign of a tangent in the
-beam setup.
+\sectionstate{partial}{Rows \texttt{rerun/paper1\_spsfigs} (\texttt{tan\_known.py}); conventions and the gas $D_p$ \texttt{update\_2026-12-21/ws3\_known\_angle}, \texttt{ws4\_cf4\_dp}. The value 0.98 is quoted in the convention of the first draft until Dylan decides D2.}
+On the bench, the angle scale is measured against the reference tracker. The beam offers a test without a reference tracker.
+We mounted chamber~E on a stage that was turned by 25.4\textdegree, so every beam track crosses the inclined view at
+$\tan\theta = 0.475$. \Cref{fig:known_angle_geometry} shows the geometry. The value of 25.4\textdegree{} is the rotation
+measured from the alignment of the run, and the stage was set to 25.64\textdegree.
+
+The waveform fit gives the transverse rate $w$, and we need the drift velocity to convert it to an angle. We obtain the drift
+velocity in the beam as on the bench, by dividing the drift gap by the duration of the charge column. The column fits in the
+64-sample window when the drift field is about 180\,V/cm or higher, and we use the settings at 190\,V/cm and above. Thirteen
+settings satisfy this condition. Five of them were taken in Ar/CF$_4$/iC$_4$H$_{10}$ 88/10/2\,\%, and eight were taken while
+the gas was changing from the CO$_2$ mixture to the CF$_4$ mixture.
+
+\Cref{fig:known_angle} shows the result. The reconstructed $|\tan\theta|$ of the 13 settings is between 0.442 and 0.495. On average it is
+0.98 times the value of the stage. The average is 1.00 in Ar/CF$_4$/iC$_4$H$_{10}$ and 0.97 during the change of gas. The settings scatter
+around the common average by 0.03 (rms). The number 0.03 is therefore the
+scatter from setting to setting, and it is not the uncertainty of the average. These values were obtained with the bench value of
+$D_p$. With the value of the gas, the average ratio increases by 0.6\,\% (\cref{sec:traps}).
+
+The accuracy of this test is limited by the angle scale and not by the scatter. Three inputs enter the scale directly. The first is the drift gap of chamber~E,
+for which we use 28.8\,mm here. The second is the scale factor $k_w$ of \cref{eq:tan}, for which we use the values
+that chamber~E has on the bench. As we explained in \cref{sec:calibration}, $k_w$ mostly corrects the gap that was used
+on the bench, and that gap is not the gap used here. The third is the definition of the duration of the charge column. In the beam the column loses
+much of its charge along the drift, and for this reason the estimators of its duration disagree. The choice of the estimator
+changes the result by about $\pm$5\,\%. We therefore take the result as a test of the angle scale at the level of about
+6\,\%, and at this level the reconstruction agrees with the known angle.
+\askDylan{D2, the convention of the known-angle ratio. (a) Compare the product $wT$ in the beam with the same product on the
+bench, so that the gap and $k_w$ cancel. This gives $0.98\pm0.06$ in CF$_4$ and $0.95\pm0.06$ during the change of gas. I recommend
+this one. (b) Leave out $k_w$ and use the measured gap of 28.6\,mm. This gives 0.974 and 0.944 with the duration used here, and
+$1.02\pm0.06$ and $0.99\pm0.06$ over the range of duration estimators. (c) Keep the convention of the first draft, with the bench $k_w$ and a gap of
+28.8\,mm. This gives 1.006 and 0.976. All these numbers use the $D_p$ of the gas. The text above, the abstract and the
+conclusions keep (c) with the bench $D_p$ (0.98 over all 13 settings) until you choose. Details:
+\texttt{update\_2026-12-21/ws3\_known\_angle/KNOWN\_ANGLE\_D2.md}.}
+
+This test has two further limits. The settings at a second stage angle of 15.5\textdegree{} were recorded with 32 samples. The
+charge column does not fit in this window, so there is no drift velocity and the angle is not measured there. In addition, we test
+only the magnitude of the angle, since no existing measurement fixes the sign of the angle in the beam setup.
+
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.6\linewidth]{known_angle_geometry}
-  \caption{Chamber E turned by 25.4\textdegree{} in the SPS H4 beam.}
+  \includegraphics[width=\linewidth]{known_angle_geometry}
+  \caption{Chamber~E turned by 25.4\textdegree{} on the stage in the SPS H4 beam. (a) View along the axis of the stage. The
+  beam crosses the drift gap $g$ at 25.4\textdegree{} to the normal of the chamber. The electrons of the charge column drift
+  along the normal, so the column lands on the Y strips over a length $g\tan\theta$. The X view is not inclined. (b) On the Y
+  strips the landing position moves at the rate $w$ during the column duration~$T$.}
   \label{fig:known_angle_geometry}
 \end{figure}
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=0.8\linewidth]{known_angle}
-  \caption{Reconstructed $|\tan\theta|$ of the inclined view against the stage angle, with the drift velocity of each
-  setting from the duration of its charge column.}
+  \caption{Reconstructed $|\tan\theta|$ of the inclined view divided by the tangent of the stage angle, as a function of the drift
+  field. Each point is the median of one setting, and its drift velocity comes from the duration of the charge column. The filled points are
+  the five settings in Ar/CF$_4$/iC$_4$H$_{10}$. The open points are the eight settings that were taken during the change of gas. The
+  gray band is the uncertainty of the angle scale.}
   \label{fig:known_angle}
 \end{figure}
 
 \subsection{Limits and outlook}\label{sec:outlook}
-The model fits one straight track per window. Two tracks in the same chamber are reconstructed when their windows separate~\cite{paperI}; a joint fit of two tracks to one window exists and is not in production.
-The depth bins of one sample bias tracks steeper than 25\textdegree{} (\cref{sec:floor}). The X view's asymmetry is not
-modelled (\cref{sec:traps}). The slow part of the resistive spreading outlasts the readout window, so its constants
-are bounds. And the comparison with a hit-based front end in \cref{sec:tiers} is an emulation on the sampled
-waveforms, not a measurement with such a front end.
-\tbw{Outlook, two or three sentences: calibration in situ at n\_TOF (no reference tracker: what replaces $k_w$),
-chamber~C on its own bundle (C3).}
+\paragraph{Straight tracks only.} The model describes one straight track in each window. It cannot follow a curved or strongly scattered
+trajectory, as a pad-readout TPC can. When two particles cross a chamber together, they are reconstructed as two tracks if their
+windows are separate. If the two tracks merge in one view, a joint fit of two tracks to the same window can share the
+merged charge between them, provided that the charge of the other view supports a second track. This joint fit is part of the
+bench reconstruction of Paper~I. On a fixed set of 195 merged events it raises the detection of the muon from 41 to
+54\,\%~\cite{paperI}.
+
+\paragraph{Limits of the model.} The depth bins of one sample bias tracks steeper than about 30\textdegree{}
+(\cref{sec:floor}). The asymmetry of the X view is not in the model (\cref{sec:traps}). The model assumes that the charge is
+collected uniformly over the board. However, the pillars that hold the mesh cover 4 to 10\,\% of the area, and
+they widen the distribution of the angle (\cref{sec:floor}).
+
+The model also uses one value of $D_{RC}$ for each chamber. With the map of the drift direction applied, the Y resolution of
+clean tracks increases from 0.50 to 0.68\textdegree{} across chamber~A, and from 0.55 to 0.74\textdegree{} across
+chamber~B. On chamber~A we measured $D_{RC}$ over the board, and its variation does not follow the variation of the
+resolution. We have not identified the cause. The slow part of the resistive spreading lasts longer than the
+readout window, so we can only give bounds for it. Finally, the hit lists of \cref{sec:tiers} are emulated from the
+sampled waveforms. They were not recorded with a hit-only front end.
+
+\paragraph{Use without a reference tracker.} The calibration chain of \cref{sec:calibration} uses the reference tracker for the
+alignment and for the angle constants, which are $w_0$, $k_w$, the bow and the map of the drift direction. Every other constant
+comes from the chamber's own data. In a setup without a reference tracker, the angle constants must therefore come from a
+bench calibration of the same chamber.
+
+\paragraph{Possible improvements.} Two of the limits above can be reduced with the existing data. The first is the depth
+grid. In the simulation, depth bins of 20\,ns remove most of the bias of steep tracks (\cref{sec:floor}). On the bench data,
+where the tracks are within 20\textdegree, they improve the resolution by 1 to 3\,\% on three of the five chambers. We have
+not applied them to steep tracks. The second is the uniformity of the board. The pillars and a map of $D_{RC}$ can be added to
+the response of the model.

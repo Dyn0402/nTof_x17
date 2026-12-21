@@ -1,28 +1,36 @@
 \section{Introduction}\label{sec:intro}
-\sectionstate{partial}{first prose draft 2026-11-18; \texttt{RECONSTRUCTION\_BASIS.md}; \texttt{WAVEFORM\_FIRST\_THREADING.md}}
-A Micromegas with a drift gap of a few centimetres can be read as a small time projection chamber: the electrons
-of an inclined track reach the mesh one after the other, the strip they land on gives one coordinate and their
-arrival time the depth, and a single plane measures a track segment with its angle (the micro-TPC
-mode~\cite{paperI}). The usual reconstruction reduces each strip to one hit, a time and an amplitude, and fits a
-line through the hit times. That line is biased. A strip collects charge from several drift depths, because the
-charge spreads laterally on its way to the readout, and the one time it reports is an aggregate of them; the
-resulting ladder of hit times is compressed and the track reads too steep, by an amount that depends on the angle and
-that no choice of threshold or time estimator removes. The measurement of that bias, its scaling law and what a
-hit-based readout would have to record to avoid it are the subject of a companion paper~\cite{paperIIb}.
+\sectionstate{partial}{rewritten 2026-12-21 after the audit (\texttt{AUDIT\_2026-12-21.md}); not yet read by Dylan. \texttt{RECONSTRUCTION\_BASIS.md}; Paper~I v5 for the chamber.}
+A Micromegas with a drift gap of a few centimeters can be read as a small time projection chamber. The electrons of an
+inclined track reach the mesh one after the other. The strip on which they land gives one coordinate, and their arrival
+time gives the depth in the gap. A single plane therefore measures a track segment together with its angle. This is the
+micro-TPC mode~\cite{paperI}.
 
-This paper gives the reconstruction that avoids the bias when the waveforms are available. The lateral spreads that
-mix the depths are few and physical: drift diffusion, the prompt footprint of the avalanche and its induction, and,
-on a resistive anode, the spreading of the charge along the resistive strips. We put them in a forward model of the
-sampled strip signals of a straight track and fit that model to the whole picture of amplitude against strip and
-time, instead of fitting a line to times extracted strip by strip. What is given up is generality: the model
-describes one straight track per fit, not the curved or scattered trajectories a true TPC can follow.
+The usual reconstruction reduces the signal of each strip to one hit, which is a time and an amplitude, and fits a line
+through the hit times. This line is biased. The charge spreads laterally on its way to the readout, so each strip
+collects charge from several drift depths. The single time that the strip reports is an aggregate of the arrival times of
+all this charge. For this reason the ladder of hit times is compressed in time, and the reconstructed track is too steep.
+The size of the bias depends on the track angle, and no choice of threshold or time estimator removes it. The
+measurement of the bias, its scaling law, and what a hit-based readout would have to record to avoid it are the subject
+of a companion paper~\cite{paperIIb}.
 
-The detector is the MX17 chamber of~\cite{paperI}: a resistive-strip bulk Micromegas with a 30\,mm drift gap, two
-strip views at 0.78\,mm pitch, read by the DREAM front end, which samples every strip every 60\,ns. Five chambers
-(A to E) were measured with cosmic muons on a test bench against an external tracker (M3), and chamber E in the SPS H4
-beam, where it was also rotated to a known angle. Section~\ref{sec:kernel} measures how charge reaches the
-neighbouring strips; \cref{sec:hitsfail} shows what this does to hit times; \cref{sec:model} defines the model, the fit
-and the calibration, which uses the chamber's own data only; \cref{sec:floor} compares the resolution with what the
-ionisation and diffusion allow; \cref{sec:tiers} compares, on the same events, the hit line, the same model fitted
-to hit lists, and the waveform fit; \cref{sec:fleet} gives the performance of the five chambers and the test at a
-known angle.
+In this paper we describe a reconstruction that avoids the bias when the waveforms are available. Only a few lateral
+spreads mix the depths, and all of them are physical. They are the drift diffusion, the prompt footprint with which the
+charge reaches the readout, and, on a resistive anode, the spreading of the charge along the resistive strips. We put
+these spreads in a forward model, which is a calculation that predicts the sampled strip signals of a given track. We
+then fit this model to the whole picture of amplitude as a function of strip and time, instead of fitting a line to times
+that were extracted strip by strip. The cost of this approach is generality. The model describes one straight track per
+fit, and not the curved or scattered trajectories that a true TPC can follow.
+
+The detector is the MX17 chamber of Paper~I~\cite{paperI}. It is a resistive-strip bulk Micromegas with a drift gap of
+30\,mm by design. The gaps measured on the five chambers are 28.2 to 31.4\,mm~\cite{paperI}. A single plane of pads,
+joined by vias to X and Y strips, gives two views with a pitch of 0.78\,mm. The DREAM front end samples every strip every
+60\,ns. We measured five chambers (A to E) with cosmic muons on a test bench, in Ar/iC$_4$H$_{10}$ 95/5\,\%, against an
+external tracker (M3). As in Paper~I, chamber~A carries the main results, and chambers~B to E support them. We also
+measured chamber~E in the SPS H4 beam, where it was rotated to a known angle.
+
+The paper is organized as follows. \Cref{sec:kernel} measures how the charge reaches the neighboring strips.
+\Cref{sec:hitsfail} shows what this does to the hit times. \Cref{sec:model} defines the model, the fit and the
+calibration, which uses only the chamber's own data and its reference tracks. \Cref{sec:floor} compares the measured
+resolution with what the ionization and the diffusion allow. \Cref{sec:tiers} compares three reconstructions on the same
+events, which are the hit line, the same model fitted to hit lists, and the waveform fit. \Cref{sec:fleet} gives the
+performance of the five chambers and the test at a known angle.
