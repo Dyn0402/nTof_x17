@@ -8,6 +8,42 @@
 > reconstruction, i.e. stage 3 of pass 2, κ, the angle map, and the test of the two chamber distances. The n_TOF Geant4 library and
 > the physics comparisons still wait for Paper I.
 
+## Paper II audit and update plan — updated 2026-12-21 (dylan-MS-7C84)
+
+**Resume:** run `papers/paper2/PLAN_2026-12-21.md` with parallel agents (WS1-WS5 first); WS3 stops to explain the known angle to Dylan.
+
+**Goal:** bring Paper II (reconstruction) up to date with a month of detector knowledge and with Paper I v5, so the two papers agree.
+
+**Done:**
+- Six-area audit of Paper II (`papers/paper2/AUDIT_2026-12-21.md`; per-area findings and check scripts in
+  `papers/paper2/audit_2026-12-21/`). No data needs reconstructing again; pass 1 stands.
+- Dylan's decisions recorded in `papers/paper2/PLAN_2026-12-21.md`: quote both angle footings (map headline + bow-only);
+  chamber A carries the paper as in Paper I; run the CF4 known-angle rows with the Magboltz D_p; σ0: investigate and make
+  both papers consistent; sheet resistance = Paper I's per-chamber values (ledger line 231 is stale). The known-angle
+  convention (D2) is NOT decided: Dylan did not know the test, so the next session explains it first.
+
+**In progress / where it stopped:**
+- Nothing started. Paper II text, Paper I and Paper III are unchanged. Overleaf paper2 was in sync, no hold (12-21).
+
+**Next steps:**
+1. Launch WS1 (angles on both footings), WS2 (floor and remainder on the map angles, pillars), WS3 steps 1-2 (known-angle
+   estimator check), WS4 (CF4 D_p rerun), WS5 (σ0, k_w/gaps, sheet resistance, R7/R8) as parallel agents, each briefed with
+   the plan, the audit and its own findings file.
+2. WS3: one-page explanation of the known-angle test for Dylan with a recommendation; stop and ask (D2).
+3. WS6: text changes as `*.review.json` per section (hub Review view), then rebuild and check numbers.
+
+**Gotchas / decisions:**
+- The known angle 0.98 ± 0.03 is quoted in Papers I, II and III; it may read 0.93-0.95 if the gap convention is made
+  consistent, unless the SPS box-fit duration differs from the bench column duration. Change no paper's 0.98 before D2.
+- Paper I cites Paper II for "1.0° without the map", the known angle and the origin of the remainder: keep both footings.
+- The pillar report's caption gives 0.8-0.9° for the M3 angle contribution; Paper I says 0.05°. Don't copy it.
+- σ0 "avalanche and induction" is wrong in Paper I too (v5 02_chambers.tex:42, 03_setup.tex:75, TR T7:491).
+
+**Key files & commands:**
+- `papers/paper2/AUDIT_2026-12-21.md` — what is wrong, stale, to recompute, and what holds
+- `papers/paper2/PLAN_2026-12-21.md` — decisions and the multi-agent plan
+- `papers/overleaf.sh status paper2` then `pull` before editing
+
 ## Pillars: wrong bulk mask, Paper I blocked from publication — updated 2026-12-20 (dylan-MS-7C84)
 
 **Resume:** Dylan emails Stephan on Monday 12-21: which mask film made the June pillars? Then fix the paper and lift the block.
