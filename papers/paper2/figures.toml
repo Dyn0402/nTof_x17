@@ -59,7 +59,7 @@ state = "current"
 section_state = "partial"
 source = "papers/paper2/figs/out/toy_floor.pdf"
 producer = ".venv/bin/python papers/paper2/figs/make_toy_floor.py"
-note = "From the existing results of rerun/model_audit/ws_floor (F3, 2026-10-27; nothing re-run) and the Paper I per-angle resolution of chamber A (paper1_v2/figs/out/angle_resolution_v2.json, folded in |angle|, bins with >= 200 tracks). Toy is the X view only. The noise-only curve in det3_crb.json reaches 0.029 deg at 30 deg; the section text says 0.015 (REPORT.md): one of the two is stale. 2026-11-18."
+note = "From the existing results of rerun/model_audit/ws_floor (F3, 2026-10-27; nothing re-run) and the Paper I per-angle resolution of chamber A on two footings, angle map (angle_resolution_v2.json) and bow correction only (angle_resolution_v2_pass1.json), folded in |angle|, bins with >= 200 tracks. The measured points are PINNED in papers/paper2/figs/inputs/toy_floor_measured.json (sha256 of each source); --refresh to take new Paper I numbers (2026-12-21, WS1). Toy is the X view only. The noise-only curve in det3_crb.json reaches 0.029 deg at 30 deg; the section text says 0.015 (REPORT.md): one of the two is stale. 2026-11-18, measured points 2026-12-21."
 
 # --- 6 Hits vs waveforms ------------------------------------------------------
 
@@ -101,6 +101,6 @@ note = "R7. With the column-duration v (13 rows >= 180 V/cm) the 25.4 deg mount 
 title = "Fleet: sigma_theta, position and efficiency for five chambers, H0 hits vs W waveforms, same events"
 state = "current"
 section_state = "partial"
-source = "rerun/paper1_floor/figures/fleet.pdf"
-producer = "cd rerun/paper1_floor && FLOOR_HITS=<rr1 event_results pkls> FLOOR_RAYS=<effbudget rays> FLOOR_FRAMES=<frames> ../../.venv/bin/python hits_arm.py"
-note = "Pass 1 (2026-10-31): H0 = the rr1 hits chain (event_results_veto50), its angle scale calibrated on M3 per row; W = pass-1 v(t) arm; interior_good, calibration rows; FD convention (slope + 2D 40 mm tilt removed). rerun/paper1_floor/README.md."
+source = "papers/paper2/update_2026-12-21/ws1_angles/figures/fleet_map1.pdf"
+producer = "~/.venvs/xrd/bin/python papers/paper2/update_2026-12-21/ws1_angles/fetch_inputs.py && .venv/bin/python papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py  (hits_arm.py with W on the map angles)"
+note = "2026-12-21 (WS1): W = the per-mounting map angle (map1, cross-validated, Paper I's angle), joined by event id; H0 = the rr1 hits chain (event_results_veto50), its angle scale calibrated on M3 per row; both arms in the FD convention (slope + 2D 40 mm tilt removed, s68 over |d| <= 5 deg); interior_good, calibration rows; railed D/E tracks left out of both arms; chambers A-E. Numbers: ws1_angles/results/fleet_map1.json. The 10-31 version (W = pass-1 v(t) arm) is rerun/paper1_floor/figures/fleet.pdf."

@@ -7,7 +7,7 @@ is a dict with `id`, `title`, `note`, optionally `migrate`, and the old text giv
 and the last words of the old text, each found exactly once in the target; the old text runs from the start of
 `start` to the end of `end`). The new text is `new`, or `subs`, a list of (from, to) replacements made in the old text.
 
-It writes, in papers/paper1_trim/:
+It writes, in papers/paper1_trim/ (or in papers/<OUT_DIR>/ when the spec sets OUT_DIR, e.g. 'paper2/review'):
     <OUT>.review.json     the hunks, for the Review view of Claude Hub (format claude-hub-review/1)
     <OUT>_proposed.tex    the section with every hunk applied (notes as %%S comment lines)
     <OUT>_diff.html       the word-by-word diff page (make_diff.py)
@@ -18,6 +18,7 @@ unchanged.
 """
 import importlib.util
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -137,7 +138,9 @@ def main():
     spec = load(sys.argv[1])
     target = PAPERS / spec.TARGET
     tex = target.read_text()
-    out_json = HERE / f'{spec.OUT}.review.json'
+    out_dir = PAPERS / spec.OUT_DIR if hasattr(spec, 'OUT_DIR') else HERE     # e.g. OUT_DIR = 'paper2/review'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_json = out_dir / f'{spec.OUT}.review.json'
     previous = {}
     if out_json.exists():
         previous = {h['id']: h for h in json.loads(out_json.read_text()).get('hunks', [])}
@@ -155,7 +158,7 @@ def main():
             item.update({k: was[k] for k in KEEP if k in was})
         hunks.append(item)
     hunks.sort(key=lambda x: tex.index(x['old']))
-    doc = dict(format='claude-hub-review/1', title=spec.TITLE, target='../' + spec.TARGET, intro=spec.INTRO, hunks=hunks)
+    doc = dict(format='claude-hub-review/1', title=spec.TITLE, target=os.path.relpath(target, out_dir), intro=spec.INTRO, hunks=hunks)
     out_json.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
 
     proposed = tex
@@ -164,7 +167,7 @@ def main():
         proposed = proposed[:a] + h['new'] + proposed[a + len(h['old']):]
         n = note_position(proposed, a)
         proposed = proposed[:n] + f"%%S {h['id']}. {h['title']}: {h['note']}\n" + proposed[n:]
-    out_tex = HERE / f'{spec.OUT}_proposed.tex'
+    out_tex = out_dir / f'{spec.OUT}_proposed.tex'
     out_tex.write_text(proposed)
 
     if not getattr(spec, 'HTML', True):       # e.g. the abstract in main.tex: the preamble would fill the page
@@ -175,7 +178,7 @@ def main():
     new_r, notes = make_diff.readable(proposed)
     page = make_diff.render(make_diff.diff(old_r, new_r), notes, spec.TITLE, make_diff.count(old_r),
                             make_diff.count(new_r), getattr(spec, 'EXTRA', ''))
-    (HERE / f'{spec.OUT}_diff.html').write_text(page)
+    (out_dir / f'{spec.OUT}_diff.html').write_text(page)
     print(f"{spec.OUT}: {len(hunks)} hunks, {make_diff.count(old_r)} -> {make_diff.count(new_r)} words of running text")
 
 
