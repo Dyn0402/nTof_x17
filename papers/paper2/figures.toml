@@ -24,14 +24,8 @@ source = "rerun/paper1_spsfigs/figures/angled_kernel.pdf"
 producer = "cd rerun/paper1_spsfigs && ../../.venv/bin/python make_figs.py --only angled_kernel  (inputs: kernel_job.py on condor)"
 note = "ZS rows, pass selection (peak >= 300 ADC, >= 4 strips): X (normal in both mounts) +-1 0.43/0.36 flat vs 0.43/0.35 rotated."
 # --- 3 Why hit times fail -----------------------------------------------------
-
-[fig.ladder_compression]
-# Moved to IIb (D04, 2026-11-13); IIa keeps only event_waveforms as the motivating figure.
-title = "Drift-time ladder compressed 20-30 % by every hit-time estimator (det3)"
-state = "placeholder"
-section_state = "partial"
-producer = "cd mx_june_cosmic_qa/waveform_first_threading && ../../.venv/bin/python 05_estimator_compare.py"
-note = "WAVEFORM_FIRST_THREADING section 3; fleet extension is R1."
+# ladder_compression, tiers_benchmark and threshold_neighbours (placeholders) moved to Paper III on 2026-11-13
+# (D02-D04) and were removed from this manifest and from figures/ on 2026-12-21 (WS6; lineage audit finding 17).
 
 [fig.event_waveforms]
 title = "One cosmic track on chamber A, X and Y: strip x time map with the leading-edge hits and their line, the waveform fit and the reference"
@@ -62,31 +56,17 @@ producer = ".venv/bin/python papers/paper2/figs/make_toy_floor.py"
 note = "From the existing results of rerun/model_audit/ws_floor (F3, 2026-10-27; nothing re-run) and the Paper I per-angle resolution of chamber A on two footings, angle map (angle_resolution_v2.json) and bow correction only (angle_resolution_v2_pass1.json), folded in |angle|, bins with >= 200 tracks. The measured points are PINNED in papers/paper2/figs/inputs/toy_floor_measured.json (sha256 of each source); --refresh to take new Paper I numbers (2026-12-21, WS1). Toy is the X view only. The noise-only curve in det3_crb.json reaches 0.029 deg at 30 deg; the section text says 0.015 (REPORT.md): one of the two is stale. 2026-11-18, measured points 2026-12-21."
 
 # --- 6 Hits vs waveforms ------------------------------------------------------
-
-[fig.tiers_benchmark]
-# After the split IIa shows a table (H0, H2c, W); the all-tier benchmark is IIb (D02).
-title = "Same events, every tier: H0, H1, H2a/b, H2c (forward fit on hits), W"
-state = "placeholder"
-section_state = "open"
-aspect = 0.7
-note = "The core new result: R1-R5. sigma_theta vs angle, bias, implied-v flatness, threading."
-
-# --- 7 What a hit readout must record ----------------------------------------
-
-[fig.threshold_neighbours]
-# Moved to IIb (D03, 2026-11-13).
-title = "Hit threshold 3-7 sigma and +-1/+-2 neighbour readout"
-state = "placeholder"
-section_state = "open"
-note = "R4."
+# (a table, tab:tiers; no figure)
 
 # --- 8 Known angle ------------------------------------------------------------
 
 [fig.known_angle_geometry]
-title = "det4 rotated 25.6 deg at SPS"
+title = "Chamber E turned by 25.4 deg on the stage in the SPS beam: (a) the beam crossing the drift gap, the charge column and its drift to the Y strips; (b) what the Y strips record, the slope w and the column duration T"
 state = "current"
-source = "sps_beam_test_26/analysis/angled_kernel/figures/geometry.png"
-producer = "cd sps_beam_test_26/analysis/angled_kernel && ../../../.venv/bin/python make_figures.py"
+section_state = "partial"
+source = "papers/paper2/figs/out/known_angle_geometry.pdf"
+producer = ".venv/bin/python papers/paper2/figs/make_known_angle_geometry.py  (a drawing; no inputs)"
+note = "2026-12-21 (WS6): a real drawing replaces the old source sps_beam_test_26/analysis/angled_kernel/figures/geometry.png, which was a zero-suppressed Y-view bar chart, not a geometry (lineage audit finding 12). PENDING DYLAN: figures/known_angle_geometry.png (the old file) is kept until he accepts the drawing; make_figures.py --only known_angle_geometry then writes the PDF and deletes the PNG. The only number on the drawing is the stage angle; the known-angle ratio and the gap are left off (D2). Suggested caption: 'Chamber E turned by 25.4 deg on the stage. (a) Seen along the stage axis: the beam crosses the drift gap g at 25.4 deg to the chamber normal, and the electrons of the charge column drift normal to the mesh, so the column lands on the Y strips over g tan(theta). The X view is not inclined. (b) The Y strips see the landing position move at the rate w for the column duration T.'"
 
 [fig.known_angle]
 title = "Reconstructed vs stage angle at SPS: |tan| of the inclined view, rescaled to each drift velocity"

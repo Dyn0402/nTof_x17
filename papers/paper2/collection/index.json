@@ -5,7 +5,7 @@
   "3_model": "The forward model and its calibration",
   "4_floor": "The physics floor",
   "5_hits_vs_waveforms": "Hits against waveforms, same events",
-  "6_readout": "What a hit readout must record",
+  "6_readout": "What a hit readout must record (moved to Paper III on 2026-11-13)",
   "7_known_angle": "A known angle in the beam",
   "8_fleet": "Fleet performance",
   "0_context": "Context: detector, displays, supporting studies",
@@ -134,6 +134,18 @@
   },
   {
    "section": "2_hits_fail",
+   "name": "event_waveforms_paper",
+   "caption": "THE PAPER FIGURE (fig:event_waveforms): one chamber A cosmic (Run 1 event 6693), X and Y strip \u00d7 time maps with the leading-edge hits and their line, the waveform fit and the reference. Hits 10.4\u00b0 against the reference 9.0/8.3\u00b0; the fit angles on the figure are without the map (8.7/8.1\u00b0; with the map 8.40/7.96\u00b0).",
+   "basis": "pass1 2026-11-18",
+   "rating": "A",
+   "producer": "papers/paper2/figs/make_event_waveforms.py",
+   "files": [
+    "event_waveforms_paper.pdf"
+   ],
+   "src": "papers/paper2/figs/out/event_waveforms.pdf"
+  },
+  {
+   "section": "2_hits_fail",
    "name": "event_waveforms",
    "caption": "Raw strip-waveform matrices (X and Y) of one det3 cosmic plus three single-strip pulses: later when deeper.",
    "basis": "waveform 2026-07-18 display",
@@ -212,6 +224,18 @@
     "forward_fit_walkthrough_10.png"
    ],
    "src": "published note forward-fit-det3"
+  },
+  {
+   "section": "3_model",
+   "name": "forward_model",
+   "caption": "THE PAPER FIGURE (fig:forward_model): the production physical-RC model on the Y plane of the same event: charge column, landing footprint and RC spreading, pulse response, seven strips with the mesh-end and cathode-end contributions.",
+   "basis": "pass1 2026-11-18",
+   "rating": "A",
+   "producer": "papers/paper2/figs/make_forward_model.py",
+   "files": [
+    "forward_model.pdf"
+   ],
+   "src": "papers/paper2/figs/out/forward_model.pdf"
   },
   {
    "section": "3_model",
@@ -309,6 +333,18 @@
   },
   {
    "section": "4_floor",
+   "name": "toy_floor",
+   "caption": "THE PAPER FIGURE (fig:toy_floor): the toy floor against angle (60 and 20 ns depth bins, no diffusion, noise alone) with chamber A measured on both footings (map angles and bow only; measured points pinned in figs/inputs/toy_floor_measured.json, 2026-12-21).",
+   "basis": "toy 2026-10-27 + Paper I map angles",
+   "rating": "A",
+   "producer": "papers/paper2/figs/make_toy_floor.py",
+   "files": [
+    "toy_floor.pdf"
+   ],
+   "src": "papers/paper2/figs/out/toy_floor.pdf"
+  },
+  {
+   "section": "4_floor",
    "name": "floor_vs_angle_det3",
    "caption": "det3 s68 vs angle: information limit 0.18\u00b0, noise-only 0.01\u00b0, perfect model 0.34\u00b0, 60 ns bins degrade past 20\u00b0, 20 ns flat; measured ~1\u00b0 on top.",
    "basis": "toy 2026-10-27, bench",
@@ -367,10 +403,22 @@
   },
   {
    "section": "5_hits_vs_waveforms",
-   "name": "fleet_H0_vs_W",
-   "caption": "Five chambers, same interior_good events: H0 hits vs W waveforms. Angle s68 (H0 2.0\u20132.6\u00b0 vs W 0.73\u20131.56\u00b0), position core \u03c3, efficiency within 5 mm. The only H0-vs-W figure on pass 1.",
-   "basis": "pass1 2026-10-31",
+   "name": "fleet_map1",
+   "caption": "THE PAPER FIGURE (fig:fleet): chambers A\u2013E, same interior_good events, H0 hits against W waveforms, with W on the per-mounting map angles (Paper I's angle). Numbers in ws1_angles/results/fleet_map1.json.",
+   "basis": "map1 2026-12-21 (WS1)",
    "rating": "A",
+   "producer": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "files": [
+    "fleet_map1.pdf"
+   ],
+   "src": "papers/paper2/update_2026-12-21/ws1_angles/figures/fleet_map1.pdf"
+  },
+  {
+   "section": "5_hits_vs_waveforms",
+   "name": "fleet_H0_vs_W",
+   "caption": "SUPERSEDED by fleet_map1: the 10-31 version, W on the pass-1 bow-only angles, internal chamber names. Angle s68 H0 2.0\u20132.6\u00b0 vs W 0.73\u20131.56\u00b0, position core \u03c3, efficiency within 5 mm.",
+   "basis": "pass1 2026-10-31, superseded",
+   "rating": "C",
    "producer": "rerun/paper1_floor/hits_arm.py",
    "files": [
     "fleet_H0_vs_W.pdf"
@@ -413,8 +461,20 @@
   },
   {
    "section": "7_known_angle",
+   "name": "known_angle_geometry",
+   "caption": "Drawing of chamber E turned by 25.4\u00b0 on the stage: the beam crossing the drift gap, the charge column drifting to the Y strips over g tan\u03b8, and what the Y strips record (slope w, column duration T). Replaces the manifest PNG (a ZS bar chart, angled_ladder_bars below) once Dylan accepts it. No convention-dependent number on it (D2).",
+   "basis": "schematic 2026-12-21",
+   "rating": "A (pending Dylan)",
+   "producer": "papers/paper2/figs/make_known_angle_geometry.py",
+   "files": [
+    "known_angle_geometry.pdf"
+   ],
+   "src": "papers/paper2/figs/out/known_angle_geometry.pdf"
+  },
+  {
+   "section": "7_known_angle",
    "name": "known_angle",
-   "caption": "det4 at 25.4\u00b0: inclined-view |tan| against the stage angle, three v treatments. 0.981 \u00b1 0.03 of the stage tan with the column-duration v (13 rows), 0.927 with the registry v.",
+   "caption": "Chamber E at 25.4\u00b0: inclined-view |tan| against the stage angle, three v treatments. 0.981 \u00b1 0.03 (rms) of the stage tan with the column-duration v (13 rows \u2265 190 V/cm), 0.927 with the registry v. The convention of this ratio is decision D2 (update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md). Axis labels still use the internal name det4.",
    "basis": "pass1 2026-11-01",
    "rating": "A",
    "producer": "rerun/paper1_spsfigs/make_figs.py --only known_angle",
@@ -507,71 +567,11 @@
   },
   {
    "section": "9_gaps",
-   "name": "ladder_compression_fleet",
-   "caption": "Ladder compression on pass 1 for all five chambers, with CFD / peak / leading-edge / matched-filter estimators and the implied-v-vs-angle line. det3 July exists only inside the report PDF.",
-   "basis": "",
-   "rating": "",
-   "producer": "manifest placeholder ladder_compression; R1",
-   "files": [],
-   "src": "None"
-  },
-  {
-   "section": "9_gaps",
-   "name": "forward_model_diagram",
-   "caption": "A forward-model diagram on the production (physical RC) model. mpgd26 share_cartoon/share_build exist only embedded in the talk note and use the R&D kernel.",
-   "basis": "",
-   "rating": "",
-   "producer": "mpgd26/make_share.py --only cartoon|build; cloud_basics model deck",
-   "files": [],
-   "src": "None"
-  },
-  {
-   "section": "9_gaps",
-   "name": "toy_floor_production",
-   "caption": "Floor/toy closure figure in paper style on pass 1 (ws_floor is the content; the manifest note \"electronics 0.02\u00b0, centroid jitter ~1\u00b0\" was WITHDRAWN 2026-10-27).",
-   "basis": "",
-   "rating": "",
-   "producer": "rerun/model_audit/ws_floor",
-   "files": [],
-   "src": "None"
-  },
-  {
-   "section": "9_gaps",
-   "name": "tiers_H1_H2abc",
-   "caption": "Tiers H1 (best per-strip estimator), H2a (slope remap), H2b (unsharing hybrid), H2c (forward fit on hit lists) on pass 1. Nothing computed; H2c is new work (R3).",
-   "basis": "",
-   "rating": "",
-   "producer": "R1\u2013R3, R5",
-   "files": [],
-   "src": "None"
-  },
-  {
-   "section": "9_gaps",
    "name": "v_flatness_bias_vs_angle",
    "caption": "Bias and implied-v vs angle, H0 vs W, on pass 1 (hits_arm.py has the H0 data; only s68, position, efficiency are plotted).",
    "basis": "",
    "rating": "",
    "producer": "rerun/paper1_floor/hits_arm.py",
-   "files": [],
-   "src": "None"
-  },
-  {
-   "section": "9_gaps",
-   "name": "threshold_neighbours",
-   "caption": "Angular resolution vs hit threshold (3\u20137\u03c3) and \u00b11/\u00b12 neighbour readout, amplitude on/off (R4). No data; VMM emulation (V1) deferred.",
-   "basis": "",
-   "rating": "",
-   "producer": "R4",
-   "files": [],
-   "src": "None"
-  },
-  {
-   "section": "9_gaps",
-   "name": "known_angle_geometry",
-   "caption": "A real schematic of the rotated det4 in the beam. The manifest PNG is a Y-view bar chart. Mount angle quoted as 25.4/25.6/25.64\u00b0 in different places.",
-   "basis": "",
-   "rating": "",
-   "producer": "mpgd26/scenes_sps.py is a candidate",
    "files": [],
    "src": "None"
   },

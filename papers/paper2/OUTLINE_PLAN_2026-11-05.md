@@ -1,5 +1,12 @@
 # Paper II outline and plan (2026-11-05, re-scoped to II 2026-11-13)
 
+> **Superseded as the working plan (2026-12-21).** The current plan is `PLAN_2026-12-21.md`, with Dylan's decisions
+> D1–D6 at its top, after the audit `AUDIT_2026-12-21.md`. The decisions below were all answered: 1–2 on 11-13
+> (`../paper_split_decision/DECISIONS_2026-11-13.md`), 3–6 on 11-08 (`HITS_DAQ_PLAN_2026-11-05.md`, "Dylan's decisions
+> 2026-11-08"). The numbers in this file are the pass-1 bow-only values of early November. The bench angles of record
+> are now the per-mounting map angles (since 11-24): use the plan and the update folder `update_2026-12-21/`, not this
+> file, for any number.
+
 **Re-scope (2026-11-13, `../paper_split_decision/DECISIONS_2026-11-13.md`).** Paper II is now two papers. This file is
 **II, the reconstruction** (NIM A, ## The claim the paper makes
 
@@ -18,6 +25,8 @@ Companion to `papers/paper1`, target NIM A (short, focused). Figure inventory: `
 (`collect_figures.py` rebuilds it). Slide-note version: `make_collection_deck.py`.
 
 ## The claim the paper makes
+
+(Pre-split claim, kept for history. Its first sentence is the retired copy-kernel wording; see the note above it.)
 
 > On resistive-strip micro-TPCs a per-strip hit time is an aggregate of the strip's own charge and delayed copies of its
 > neighbours'. That compresses the drift-time ladder by 20–30 % whatever the estimator, so no threshold or timing choice
@@ -75,7 +84,7 @@ Order by what unblocks the most. Sizes as in `mx_june_cosmic_qa/PAPER_PLAN.md`.
 5. **R4 (M) — III.** Threshold 3–7σ, ±1/±2 neighbour readout, amplitude on/off, as re-extractions from the stored waveforms.
 6. **R6 (S).** Floor figure in paper style from `ws_floor` and the pass-1 budget (`rerun/paper1_floor`); write the withdrawn-claim
    correction into §5.
-7. **Diagrams (S).** Forward-model diagram; known-angle geometry; kernel/sharing schematic that shows c2 < c1.
+7. **Diagrams (S).** Forward-model diagram (done 11-18, `figs/make_forward_model.py`); known-angle geometry (drawn 12-21, `figs/make_known_angle_geometry.py`, waiting for Dylan); kernel/sharing schematic that shows c2 < c1 (the §2 review file proposes dropping `sharing_cartoon` instead).
 8. **R9, R10, X1 (S).** Calibration protocol and traps, cost table, X-asymmetry as the model's stated mismatch.
 9. **R7 (S) — done** (SPS H2c / V0 against W, `hits_daq/DAG_SCORES_2026-11-13.md`). Known angle: add a hits-arm point so it is a hits-vs-waveforms comparison, not only a waveform check.
 
@@ -89,9 +98,15 @@ Order by what unblocks the most. Sizes as in `mx_june_cosmic_qa/PAPER_PLAN.md`.
 
 ## Decisions for Dylan
 
+All answered. Items 3–6 were decided on 11-08 (`HITS_DAQ_PLAN_2026-11-05.md`); the open questions of December are
+D1–D6 in `PLAN_2026-12-21.md`.
+
 1. ~~Is H2c (R3) in scope?~~ Decided 11-13 (D02): one row in II's table.
 2. ~~Merge §7 into §6?~~ Decided 11-13 (D03): §7 goes to III. §8 into §9 still open.
-3. Which chambers carry the headline: all five, or the calibration-row subset used in `fleet.pdf`?
-4. Floor framing: report the 0.30–0.35° diffusion floor with the 3–6× gap, or leave the floor out of Paper II and keep it in Paper I?
-5. Is the 60 ns depth-bin bias worth a paragraph? It matters for n_TOF steep tracks.
-6. One mount angle for the text: 25.4° (pass-1 figure), 25.6° (tex) or 25.64° (README) are all in circulation.
+3. ~~Which chambers carry the headline: all five, or the calibration-row subset used in `fleet.pdf`?~~ Decided 11-08:
+   det3 (chamber A) carries the paper, det4 (E) where SPS adds something, the others where they help. Confirmed on 12-21
+   (D3).
+4. ~~Floor framing?~~ Decided 11-08: the floor is in Paper II (§5). On 12-21 (WS2) the map angles are about two times
+   the floor (`rerun/paper1_floor/UPDATE_2026-12-21.md`).
+5. ~~Is the 60 ns depth-bin bias worth a paragraph?~~ Decided 11-08: yes, a paragraph in §5.
+6. ~~One mount angle for the text?~~ Decided 11-08: 25.4°, the measured yaw. The stage was set to 25.64°.

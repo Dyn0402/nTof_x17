@@ -1,0 +1,18 @@
+{
+ "format": "claude-hub-review/1",
+ "title": "Paper II, bibliography: the title of Paper III (2026-12-21)",
+ "target": "../refs.bib",
+ "intro": "Paper II's entry for Paper III (key paperIIb, kept on purpose) carries the title from before the rename. This suggestion syncs it with Paper III's title page, as the same suggestion does for Paper I.",
+ "hunks": [
+  {
+   "id": "1",
+   "title": "Paper III title",
+   "note": "Title from papers/tpc_mixing_review/main.tex:33. The key stays paperIIb (papers/README.md, 'Names', 2026-12-18). Same change as crosspaper/P1_refs.",
+   "old": "title  = {One time per channel: how lateral charge spreading biases track angles in micro-{TPC} readouts},",
+   "new": "  title  = {One time per channel: how lateral charge spreading biases track angles in micro-{TPC} readouts, measured},",
+   "oldDisplay": "title = One time per channel: how lateral charge spreading biases track angles in micro-TPC readouts,",
+   "newDisplay": "title = One time per channel: how lateral charge spreading biases track angles in micro-TPC readouts, measured,",
+   "status": "pending"
+  }
+ ]
+}

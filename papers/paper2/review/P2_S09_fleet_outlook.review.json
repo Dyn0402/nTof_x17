@@ -85,6 +85,16 @@
    "status": "pending"
   },
   {
+   "id": "12",
+   "title": "Figure of the rotated chamber: the new drawing",
+   "note": "The old figure was a zero-suppressed Y-view bar chart, not a geometry (lineage audit finding 12). The new drawing is papers/paper2/figs/make_known_angle_geometry.py; it is drawn full width, so it is included at \\linewidth (at 0.6 the text on it is about 6 pt). After accepting, run make_figures.py --only known_angle_geometry, which writes the PDF and deletes the old PNG. Only the stage angle is on the drawing; the ratio and the gap wait for D2.",
+   "old": "\\includegraphics[width=0.6\\linewidth]{known_angle_geometry}\n  \\caption{Chamber E turned by 25.4\\textdegree{} in the SPS H4 beam.}",
+   "new": "  \\includegraphics[width=\\linewidth]{known_angle_geometry}\n  \\caption{Chamber E turned by 25.4\\textdegree{} on the stage in the SPS H4 beam. (a) Seen along the axis of the\nstage: the beam crosses the drift gap $g$ at 25.4\\textdegree{} to the normal of the chamber. The electrons of the charge\ncolumn drift normal to the mesh, so the column lands on the Y strips over a length $g\\tan\\theta$. The X view is not\ninclined. (b) The Y strips see the landing position move at the rate $w$ for the column duration $T$.}",
+   "oldDisplay": "known_angle_geometry Chamber E turned by 25.4° in the SPS H4 beam.",
+   "newDisplay": "known_angle_geometry Chamber E turned by 25.4° on the stage in the SPS H4 beam. (a) Seen along the axis of the stage: the beam crosses the drift gap g at 25.4° to the normal of the chamber. The electrons of the charge column drift normal to the mesh, so the column lands on the Y strips over a length gtan θ. The X view is not inclined. (b) The Y strips see the landing position move at the rate w for the column duration T.",
+   "status": "pending"
+  },
+  {
    "id": "9",
    "title": "Outlook: the joint two-track fit is in production",
    "note": "Audit §3 and crosspaper findings (P2 09:74): Paper I v5 07_*.tex:40-43 (195 merged events, 41 -> 54 %); Paper I's chamber A tables come from the two-track re-pass; docs/PARAMETERS.md §4 (split_corrob 'charge' on the bench from 2026-11-02). The development of the fit is parked in TR T6 ('companion paper II, this report, or cut'), so this text only states that it is used.",

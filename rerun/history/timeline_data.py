@@ -293,7 +293,8 @@ LESSONS = [
     ('2026-10-29', 'model', 'Bow = one block per chamber from its golden row, no per-mount/per-run bow (Dylan); tan form '
      'transfers across drift fields; every dataset of every chamber improves (det3 -0.07..-0.21 deg, positions 33/34).',
      'PASS_PLAN CAL3 BOW2 (rerun/calib/bow_node.py) + W0KW --bow-json; reco stores x/y_bow_h; wft.compat.mesh_position '
-     'uses p0 - tan h; gate bow_finalize.py --manifest', 'chain'),
+     'uses p0 - tan h; gate bow_finalize.py --manifest. The bow block stays in the pass; "no per-mount" is superseded '
+     'by the per-mounting angle maps (2026-11-24 lesson)', 'sup'),
     ('2026-10-29', 'model', 'No extra model-shape parameter: none wins on det3 (T15); the centre/+-1 error is symmetric '
      'about the track, so it cannot move angles (T16). Separate Y template worse on all five.', '-', 'doc'),
     ('2026-10-29', 'model', 'Clipping all samples >= ~1200 ADC (SAT_CAP) helps the ANGLE (det3 X -0.06 on clean tracks) '
@@ -365,6 +366,13 @@ LESSONS = [
      'single tracks. The two-track contract (split-ab, F) was set on the is2-era bundles.',
      'treat pass-1 pair fractions as upper bounds until Geant4 through the pass-1 reco (run_pass1.sh) gives the fake-'
      'pair rate per separation (PASS1_DOWNSTREAM.md, same-chamber section)', 'open'),
+    ('2026-11-24', 'model', 'One bow block per chamber is not enough for the angle: a per-mounting spline map of the '
+     'drift direction over the chamber (bow[\'phi\'], fitted on the interior of each mounting, cross-validated in five '
+     'time blocks) lowers the bench angle s68 on every mapped mounting (chamber A 6-27 X 0.92 -> 0.69 deg, Y 0.82 -> '
+     '0.61 deg) and passes every gate against pass 1. Dylan accepted it on 11-24; Paper I quotes only these angles, '
+     'Paper II both (D1, 12-21). No map on chamber E, A 6-22/6-23, B 6-17 and the A 100/300 V rows.',
+     'wft/bow_phi.py; rerun/calib/phimap/map1/ (build_map1.py, GATES.md); EOS Analysis_pass1/<row>/wft/map1/ '
+     '(x/y_tan_theta, pass-1 value kept as x/y_tan_pass1); addendum in rerun/PASS1_STATUS_2026-10-30.md', 'chain'),
 ]
 
 # (claimed, claim, corrected, by what)
