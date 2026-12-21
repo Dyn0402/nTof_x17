@@ -1,0 +1,559 @@
+\section{Further detail on results of Paper~I}\label{app:further}
+\sectionstate{partial}{TR 2026-11-30: passages and figures taken out of Paper~I in its reduced version (\texttt{papers/paper1\_v4}), in their v3 wording. Each subsection is cited from the place in Paper~I where a summary stays.}
+
+\subsection{Angular resolution of chambers B to E: conditions}\label{app:chamberangles}
+Chamber~B, the second good chamber, has a resolution of $0.80^\circ$ and $0.90^\circ$ (not shown), against $1.05^\circ$
+and $1.13^\circ$ with the bow block alone. Chambers C, D and E have resolutions of $1.08/1.35^\circ$,
+$1.03/1.15^\circ$ and $2.33/2.02^\circ$. They are the chambers with the defects described in \cref*{I-sec:datasets}\ofI{}
+(\cref*{I-fig:effmap}\ofI{}). These resolutions are cross-validated in the same way, with conditions that differ
+between the chambers. In chamber~C, a fifth of the tracks have a drift column that reaches the end of the depth grid
+of the fit, and these tracks are reconstructed too flat by 0.3 to 1.2\textdegree. We rescale their angle with a factor
+fitted on these tracks, and we keep them. In chambers D and E, the same tracks are 6--17\,\% (D) and 8--9\,\% (E) of the
+sample, and we leave them out. The resolutions of C, D and E with the bow block alone, on all tracks, are
+$1.26/1.51^\circ$, $1.23/1.46^\circ$ and $2.41/2.08^\circ$. For D, the X view has a map only for $x\ge200$\,mm.
+For chamber~E there is no map. A joint map of its two days improves its resolution by 0.2\,\% in X and 4\,\% in Y,
+and it makes the edge of the chamber worse, so the numbers of chamber~E are those of the bow block.
+
+% 2026-12-17: the defence of Paper I v5 Fig. 13 (fig:attach_charge). Producer and numbers: rerun/paper1_attach/README.md.
+\subsection{Charge lost along the drift: the gas model and its checks}\label{app:attachmentfit}
+\Cref*{I-fig:attach_charge}\ofI{} shows that the drift column of chamber~E falls with drift time in the beam, and it
+compares the drift column with a gas model that contains oxygen. This section states what is fixed and what is fitted
+in that model. It then gives the measurements that support the model and do not depend on it.
+
+\paragraph{What is fixed and what is fitted.}
+The model starts from a track at normal incidence, which deposits the same charge at every depth of the drift gap. For
+a given gas, Magboltz~\cite{Biagi1999} gives the drift velocity, the longitudinal diffusion and the attachment
+coefficient at the drift field. The charge from each depth arrives after its drift time. It is spread by the diffusion
+and reduced by the attachment. This arrival current is folded with the response of the electronics and averaged over
+the 60\,ns sampling period. \Cref{tab:attachfit} lists the ingredients of the model. Nothing that describes the
+electronics or the geometry is fitted. The gas has two parameters, the water content and the oxygen content. We enter
+the oxygen as air (N$_2$/O$_2$/Ar 78.08/20.95/0.93) that replaces argon. Each drift column has two more parameters, a
+time offset and an amplitude.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Ingredients of the gas model of the drift column of chamber~E in the beam.}
+  \label{tab:attachfit}
+  \small
+  \begin{tabular}{@{}p{0.27\linewidth}p{0.50\linewidth}p{0.14\linewidth}@{}}
+    \toprule
+    Ingredient & Value and origin & Fitted \\
+    \midrule
+    Drift velocity, diffusion, attachment & Magboltz, on a grid of water (1.2--2.0\,\%) and air (0--0.2\,\%) contents, interpolated & no \\
+    Drift gap & $28.6\pm0.5$\,mm, from the length along the strips of the drift column of inclined tracks on the bench, which uses no drift velocity and no pulse shape & no \\
+    Drift field & drift voltage divided by the drift gap: 245, 157 and 96\,V/cm & no \\
+    Response of the electronics & impulse response measured on the bench (chamber~A, X view), with the same settings of the electronics as in the beam & no \\
+    Water content & one value per mixture, from the length of the drift column at 245\,V/cm & yes \\
+    Oxygen content & one value per mixture, from the fall of the drift columns at the lower fields & yes \\
+    Time offset, amplitude & two values per drift column & yes \\
+    Zero suppression & not in the model & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The water content sets the drift velocity, and the drift velocity sets the length of the drift column. We therefore
+take the water content from the drift column at 245\,V/cm, which is the only one whose end is inside the recorded
+window. The oxygen content sets how fast the drift column falls. We fit the oxygen content to the drift columns at 157
+and 96\,V/cm, in both views, with the water content held at that value. The model curve drawn in
+\cref*{I-fig:attach_charge}b\ofI{} therefore has no oxygen fitted to the points under it. Only its time offset and its
+amplitude are adjusted. The Ar/CO$_2$/iC$_4$H$_{10}$ column of \cref*{I-fig:attach_charge}c\ofI{} is treated in the
+same way, with the oxygen content fitted at 210, 175 and 140\,V/cm.
+
+\paragraph{Result of the fit and its quality.}
+In the Ar/CF$_4$/iC$_4$H$_{10}$ mixture the water content is $1.58\pm0.01$\,\%, where the uncertainty is statistical.
+The oxygen content fitted to the two lower fields is $230\pm15$\,ppm. Fitted to each field alone, the oxygen content is
+172, 213 and 258\,ppm at 245, 157 and 96\,V/cm. Fitted to the three fields together it is 214\,ppm. These values differ
+by more than their statistical uncertainties, which are 15 to 17\,ppm. Magboltz predicts an attachment rate that
+decreases by about 20\,\% from 245 to 96\,V/cm, and the data do not show this decrease (\crefp{fig:attachrate}{b}). We
+quote $210\pm50$\,ppm, where the uncertainty covers the three fields.
+
+\Cref{tab:attachquality} gives the quality of the model for each drift column, with oxygen and without oxygen. The
+points of a drift column are not independent. The response of the electronics is about 300\,ns wide and the samples
+are 60\,ns apart, so neighboring points have a correlation of 0.89. For this reason $\chi^2$ per point is not a measure
+of the goodness of fit, and we also give the rms of the residuals in percent of the plateau. With oxygen, the model
+follows the drift columns to 3--5\,\% of the plateau. Without oxygen, with the time offset and the amplitude fitted
+again, the residuals are 8--27\,\%. Fitting the time offset again is the most favorable case for a gas with no
+oxygen. In \cref*{I-fig:attach_charge}\ofI{} the curve with no oxygen is instead drawn at the time offset of the curve
+with oxygen, since oxygen does not move the start of the drift column.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Quality of the gas model for each drift column of chamber~E in the beam, with the fitted oxygen content and
+  with no oxygen (same water content, time offset and amplitude fitted again). Each drift column has 55 points. The
+  rms of the residuals is in percent of the plateau. The oxygen content was not fitted to the columns at 245\,V/cm.
+  For Ar/CO$_2$/iC$_4$H$_{10}$ each view has its own composition.}
+  \label{tab:attachquality}
+  \small
+  \begin{tabular}{@{}llcrrrr@{}}
+    \toprule
+     & & & \multicolumn{2}{c}{With oxygen} & \multicolumn{2}{c}{No oxygen} \\
+    Mixture & Field (V/cm) & View & $\chi^2$ & rms (\%) & $\chi^2$ & rms (\%) \\
+    \midrule
+    Ar/CF$_4$/iC$_4$H$_{10}$ & 245 & X & 110 & 3.0 & 692 & 8.3 \\
+     & 245 & Y & 105 & 3.7 & 534 & 8.2 \\
+     & 157 & X & 78 & 3.5 & 2031 & 14.2 \\
+     & 157 & Y & 58 & 3.7 & 1214 & 18.0 \\
+     & 96 & X & 119 & 4.5 & 1651 & 18.7 \\
+     & 96 & Y & 20 & 2.5 & 900 & 15.8 \\
+    Ar/CO$_2$/iC$_4$H$_{10}$ & 245 & X & 209 & 3.6 & 13695 & 26.9 \\
+     & 245 & Y & 70 & 3.7 & 994 & 21.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The model curve at 245\,V/cm is a prediction, since its oxygen content comes from the other two fields. The reverse
+test gives a similar answer. When the water and oxygen contents are both fitted at 245\,V/cm alone, the oxygen content
+is 174\,ppm, and the residuals at 245\,V/cm are 2.2\,\% and 2.4\,\% in the two views. This composition predicts the
+drift columns at 157 and 96\,V/cm with residuals of 3--7\,\%, against 14--19\,\% without oxygen.
+
+\paragraph{The loss rate, measured without a model.}
+The fall of the drift column can be measured without Magboltz and without a model of the electronics. We fit a
+straight line to the logarithm of the drift column on its plateau. We call the slope of this line the loss rate. It is
+the fraction of the charge that is lost per unit of drift time. The definitions are the following. The drift column is
+the sum of the strips within $\pm2$ strips of the track in X and within $\pm8$ strips in Y. The start of the column is
+the half height of its leading edge. The end of the column is its steepest fall. The line is fitted from 350\,ns after
+the start to 300\,ns before the end. At 157 and 96\,V/cm the column is longer than the recorded window of
+3.84\,\textmu s, and the line is fitted from 350\,ns after the start to 3.70\,\textmu s. The loss rate is the mean of
+the X and Y views. The uncertainties come from a jackknife over 20 blocks of tracks.
+
+\Crefp{fig:attachrate}{a} shows the drift columns at the three drift fields as a function of the time after the start
+of the column. \Cref{tab:attachrate} gives the loss rates. The loss rate is $0.26\pm0.03$, $0.23\pm0.03$ and
+$0.28\pm0.03$\,\textmu s$^{-1}$ at 245, 157 and 96\,V/cm, while the drift velocity changes by a factor 2.8. One loss
+rate, $0.25\pm0.02$\,\textmu s$^{-1}$, describes the three fields ($\chi^2=1.3$ for 2 degrees of freedom). The charge
+is therefore lost per unit of time, and not per unit of length (\crefp{fig:attachrate}{b}). A loss per unit of length
+that matches the data at 245\,V/cm predicts 0.16 and 0.09\,\textmu s$^{-1}$ at the two lower fields, and the data
+exclude it ($\chi^2=40$ for 2 degrees of freedom). This rules out a loss that depends on the depth, such as charge that
+leaves the summed strips or a distortion of the drift field. The loss rates do not depend on these choices. When the fitted window starts between 250 and 550\,ns after the start
+of the column, and ends up to 700\,ns earlier, the loss rates change by 0.003 to 0.016\,\textmu s$^{-1}$ (rms). With
+wider sums of strips ($\pm4$ and $\pm8$ strips in X, $\pm12$ and $\pm16$ strips in Y), the loss rate at 245\,V/cm is
+0.264 and 0.265\,\textmu s$^{-1}$, where the nominal sums give 0.261\,\textmu s$^{-1}$.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Loss rate of the drift column, in \textmu s$^{-1}$. For the beam the mean of the two views is quoted, with
+  the X and Y views in parentheses. On the bench the X view is used.}
+  \label{tab:attachrate}
+  \small
+  \begin{tabular}{@{}llrl@{}}
+    \toprule
+    Setup & Field (V/cm) & Tracks & Loss rate (\textmu s$^{-1}$) \\
+    \midrule
+    Chamber~E, beam, Ar/CF$_4$/iC$_4$H$_{10}$ & 245 & 3762 & $0.26\pm0.03$ \ ($0.27\pm0.03$, $0.25\pm0.04$) \\
+     & 157 & 3733 & $0.23\pm0.03$ \ ($0.22\pm0.02$, $0.24\pm0.04$) \\
+     & 96 & 3680 & $0.28\pm0.03$ \ ($0.30\pm0.04$, $0.26\pm0.04$) \\
+    Chamber~A, bench & 106 & 65 & $-0.14\pm0.25$ \\
+     & 177 & 60 & $\phantom{-}0.09\pm0.13$ \\
+     & 248 & 66 & $-0.11\pm0.16$ \\
+     & 319 & 61 & $-0.16\pm0.16$ \\
+     & 390 & 52 & $\phantom{-}0.01\pm0.23$ \\
+    Chamber~E, bench & 197 & 722 & $-0.05\pm0.16$ \\
+    Bench, mean & & & $-0.05\pm0.07$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{attachment_rate}
+  \caption{Loss of charge along the drift, measured without a gas model. (a) Drift columns of chamber~E in the beam
+  (Ar/CF$_4$/iC$_4$H$_{10}$, no zero suppression) at three drift fields, as a function of the time after the start of
+  the column, on a logarithmic scale. Each column is the mean of the X and Y views, normalized to its plateau
+  250--450\,ns after the start. Line: an exponential with the loss rate measured at 245\,V/cm only. Squares: chamber~A
+  on the bench. (b) Loss rate as a function of the drift field. Circles: chamber~E in the beam, with the X and Y views
+  as crosses. Squares and diamond: chambers A and E on the bench, with the mean of the bench as a band. Solid line: one
+  loss rate per unit of time. Dotted line: a loss per unit of length that matches the data at 245\,V/cm. Gray lines:
+  the attachment rate from Magboltz for 170 and 230\,ppm of oxygen with 1.58\,\% of water.}
+  \label{fig:attachrate}
+\end{figure}
+
+\paragraph{The electronics.}
+A slow droop of the electronics would also remove signal per unit of time. A droop with the measured rate would leave
+an undershoot of 41\,\% of the plateau after the end of the drift column at 245\,V/cm. The measured signal, from 360
+to 900\,ns after the end of the column, is $(0.5\pm1.2)\,\%$ of the plateau. The straight-line fit has a small bias, which we measure by applying it to the gas model. For a model with no oxygen
+it gives a loss rate of 0.03, 0.01 and 0.01\,\textmu s$^{-1}$ at the three fields, where zero is expected. For a
+model with oxygen it gives 0.02 to 0.04\,\textmu s$^{-1}$ more than the attachment rate of the model. After this
+correction the attachment rate is 0.22, 0.21 and 0.26\,\textmu s$^{-1}$ at the three fields, with a mean of
+$0.23\pm0.03$\,\textmu s$^{-1}$. This corresponds to an electron lifetime of $4.4\pm0.6$\,\textmu s. At 245\,V/cm
+the electrons from the cathode drift for 2.0\,\textmu s, so $(37\pm4)\,\%$ of them are lost.
+
+\paragraph{The two views.}
+The X and Y strips collect the same electrons, so the two views must give the same loss rate. In the data without zero
+suppression they do. The differences between the X and Y loss rates are $0.02\pm0.03$, $-0.02\pm0.03$ and
+$0.04\pm0.04$\,\textmu s$^{-1}$ at 245, 157 and 96\,V/cm.
+
+\paragraph{The bench.}
+The bench chambers were read by the same electronics with the same settings. Their loss rates are consistent with zero
+(\cref{tab:attachrate}), with a mean of $-0.05\pm0.07$\,\textmu s$^{-1}$. The loss rate on the bench is therefore
+below 0.07\,\textmu s$^{-1}$ at 95\,\% confidence level. For the bench, the fitted window starts 300\,ns after the start of the column. It ends 300\,ns before the end of the
+column, or at the last sample that all tracks have when the column leaves the recorded window of 1.92\,\textmu s.
+The limit is not stronger for two reasons. The fitted window is 0.2 to 1.0\,\textmu s long on the bench, where it is
+1.4 to 2.6\,\textmu s long in the beam. Each bench row has 52 to 722 tracks, where each beam row has about 3700. The
+gas model of \cref{tab:attachfit}, with the bench mixture, the gap of chamber~A, 0.97\,\% of water and no oxygen,
+follows the drift column of chamber~A to 2.5\,\% of the plateau (\cref*{I-fig:attach_charge}a\ofI{}).
+
+\paragraph{From the loss rate to an oxygen content.}
+In our Magboltz tables the attachment rate is proportional to the oxygen content. In the CF$_4$ mixture it is 0.137,
+0.124 and 0.112\,\textmu s$^{-1}$ per 100\,ppm of oxygen at 245, 157 and 96\,V/cm, and it changes by less than
+5\,\% between 1.4 and 1.8\,\% of water. In the bench mixture it is 0.154\,\textmu s$^{-1}$ per 100\,ppm at 248\,V/cm.
+The oxygen content is therefore the attachment rate divided by one number from Magboltz. The attachment rates of the
+previous paragraph correspond to about 160, 170 and 230\,ppm at the three fields. The fit gives 172, 213 and 258\,ppm,
+so the two agree to 20\,\%, and both are covered by the $210\pm50$\,ppm that we quote. The limit on the bench
+corresponds to less than about 50\,ppm. A slow electron attaches to an oxygen molecule only with the help of a third molecule, which is water or isobutane
+in our mixtures. The rate that Magboltz calculates for this process is uncertain by a factor of a few, and so is the
+oxygen scale. The loss rate and the comparison between the beam and the bench do not depend on
+this scale. We have no independent measurement of the oxygen content in either setup, and the molecule that captures
+the electrons is not identified by these data.
+
+\paragraph{Saturated tracks.}
+Tracks with a saturated sample are not used. They are 6--8\,\% of the tracks. Their signal is 8 to 20 times larger than
+that of the other tracks, and it stays high after the end of the drift column, which shows that the electronics do not
+measure the charge of these tracks. If they are kept, the loss rate falls to 0.11\,\textmu s$^{-1}$. We have not
+tested a lower cut on the amplitude.
+
+\paragraph{The drift gap and the water content.}
+The water content and the drift gap both act through the length of the drift column, so the water content depends on
+the gap that is assumed. With a gap of 28.1, 28.6 and 29.1\,mm the water content is 1.65, 1.58 and 1.52\,\%. The
+oxygen content is 227, 230 and 229\,ppm, so it does not depend on the gap. The water content in the CF$_4$ mixture is
+therefore $1.58\pm0.01\pm0.07$\,\%, where the second uncertainty comes from the gap.
+
+\paragraph{The Ar/CO$_2$/iC$_4$H$_{10}$ mixture and zero suppression.}
+All data in the Ar/CO$_2$/iC$_4$H$_{10}$ mixture were recorded with zero suppression, which keeps only the samples
+above a threshold. We have no way to correct for it. When we apply a zero suppression offline to the data recorded
+without it, the loss rate changes by $-34$ to $+14\,\%$, depending on the field. This offline zero suppression leaves a
+signal of 1 to 3\,\% of the plateau before the drift column, where the zero-suppressed runs have 6 to 18\,\%, so it
+does not reproduce the zero suppression of the data acquisition. For this reason the model contains no zero suppression.
+In this mixture the two views disagree. At 245\,V/cm the loss rate is $0.59\pm0.03$\,\textmu s$^{-1}$ in the X view
+and $0.31\pm0.06$\,\textmu s$^{-1}$ in the Y view, and the ratio of the two is 1.3 to 2.2 in the seven
+zero-suppressed drift columns that we have in this mixture. Zero suppression alone does not explain this difference.
+In a zero-suppressed run in the CF$_4$ mixture the two views agree, with $0.18\pm0.02$ and
+$0.20\pm0.04$\,\textmu s$^{-1}$. We have not identified the cause of the difference between the views in the CO$_2$
+mixture. The gas model gives $460\pm10$\,ppm of oxygen and 1.70\,\% of water in the X
+view, and $230\pm15$\,ppm and 1.86\,\% in the Y view. Each view is described to 3.6--3.7\,\% of the plateau with its
+own composition (\cref{tab:attachquality}). We therefore do not know which view is closer to the truth.
+\Cref*{I-fig:attach_charge}c\ofI{} shows the X view. The drift column clearly falls in this mixture, in both views.
+The oxygen content is known only to be between about 230 and 460\,ppm on the Magboltz scale.
+
+\subsection{Two particles in one chamber: event displays}\label{app:twodisplays}
+\Cref{fig:twoparticle} shows one real event of chamber~A for each of two configurations of two particles in one chamber. The fractions in the titles are discussed in \cref*{I-sec:twoeff}\ofI{}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{two_particle_ab}
+  \caption{Two particles in chamber~A, with one real event per configuration (Run~1). Both views are shown as strip
+  position against drift time, with the amplitude normalized to the full scale of the ADC. Solid black: the reference
+  track. Dashed: the fitted tracks, magenta for the first track and brown for the second. Dotted: a fitted candidate
+  that was not kept. Gray lines: mesh and cathode. Each title gives the fraction of such events in which the muon is
+  reconstructed within 5\,mm of the reference. (a) The two particles are separate in both views. Both are fitted, and
+  the muon is found as often as when it is alone. (b) Two columns 63\,mm apart in X are merged into one broad column
+  in Y, and the joint fit splits the Y column in two. The track within 5\,mm of the reference counts as the muon. In
+  this event, however, it is paired with the X segment of the other particle, and its angle differs from that of the
+  reference.}
+  \label{fig:twoparticle}
+\end{figure}
+
+% 2026-12-17 (v5 feedback, Dylan): panels (b) and (c) of the two-track figure of Paper I, with their paragraph.
+\subsection{Two tracks in one chamber: opening angle and separation}\label{app:twotrackdetail}
+\Cref{fig:separationfull} repeats the overlay measurement of \cref*{I-sec:separation}\ofI{} with two further panels.
+When both muons are reconstructed, the opening angle of the pair is measured with a resolution of 0.9 to
+1.2\textdegree{} in space above 3\,mm, and of 1.4\textdegree{} below 3\,mm (\crefp{fig:separationfull}{b}). These
+angles use the map of the drift direction, as in \cref*{I-sec:angle}\ofI{}. The resolution of the opening angle is
+close to $\sqrt2$ times the resolution of a single track. The separation of the two tracks is measured to 0.7 to
+1.1\,mm above 3\,mm (\crefp{fig:separationfull}{c}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{two_track_separation}
+  \caption{Two tracks in chamber~A, from overlays of two real single-muon events (300 per bin). (a) Probability that
+  both muons are reconstructed with their views paired correctly (filled), or found in both views without the
+  requirement on pairing (open), against the separation of the two tracks at mid-gap in the view where they are
+  closer; binomial 68\,\% intervals; dotted, the same for a muon overlaid with an empty event. (b) Resolution of the
+  opening angle of the pair ($s_{68}$) in space and in each projection, for pairs with both muons reconstructed.
+  (c) Error on the reconstructed separation: $s_{68}$ (filled) and median (open). Angles with the map of the drift
+  direction (\cref*{I-sec:angle}\ofI{}). The horizontal axis is not linear.}
+  \label{fig:separationfull}
+\end{figure}
+
+\subsection{Position resolution: the measurement in full}\label{app:positiondetail}
+We measure the position resolution from the residual between the reconstructed position of the track at the mesh
+and the reference ray. For chamber~A, this residual has a Gaussian core of 0.55\,mm in X and 0.53\,mm in Y. Only a
+small part of this width comes from the chamber. The residual contains three contributions: the resolution of the
+chamber, the pointing resolution of the reference ray (0.24 and 0.21\,mm), and the scattering of the muon between the
+reference planes. The scattering can be recognized because it makes the residual grow with the $\chi^2$ of the
+reference track. To remove it, we take tracks near normal incidence and extrapolate the core width to $\chi^2\to0$
+(\crefp{fig:posres}{a}). This leaves $275\pm15$ and $236\pm18$\,\textmu m. We then subtract the pointing resolution
+in quadrature, which leaves the contribution of the chamber: $128\pm33$\,\textmu m in X and $113\pm36$\,\textmu m in
+Y. This subtraction dominates the uncertainty. If the pointing resolution is changed by 10\,\%, the results move to
+63--166 and 62--145\,\textmu m (\crefp{fig:posres}{b}).
+% Two-chamber covariance: rerun/m3_pointing/crosscov.py (pairs 6-22 B/A, 6-23 E/A, 6-26 D/C; |theta| < 5 deg; linear
+% in chi2 of the matched M3 coordinate). Covariance at chi2 -> 0: 0.0405 +- 0.0053 (X view) and 0.0304 +- 0.0033 mm^2
+% (Y view), against 0.0499 and 0.0395 mm^2 predicted. Full per-track model fit: a0 = 0.91 +- 0.04 / 0.89 +- 0.04.
+% Chamber A with these factors: sqrt(275^2 - f 240^2) and sqrt(236^2 - f 210^2), f = 0.81-0.91 / 0.77-0.89.
+
+The pointing resolution used here applies to tracks near normal incidence whose reference track has a $\chi^2$ close to zero.
+The pointing resolution is not the same for every track. It grows with the angle of the track, because the
+resolution of the reference planes degrades at large angle. It also grows with the $\chi^2$ of the reference track,
+because a large $\chi^2$ often signals a scattering kink or a wrong cluster in one of the planes. It depends more weakly on
+where the track crosses the telescope. Within the selection $\chi^2<1.0$, the pointing resolution stays below about 1\,mm.
+
+We check the pointing resolution with a measurement that assumes nothing about any chamber. In three bench runs, two
+chambers were in the telescope at the same time, one in each slot. The residual of each chamber is the error of
+that chamber minus the error of the reference ray at that chamber. The errors of the two chambers are independent of
+each other. Therefore, the covariance of the two residuals contains only the error of the reference ray. For tracks
+within 5\textdegree{} of normal incidence, we extrapolate this covariance linearly to $\chi^2\to0$, as for the width
+above. The result is $0.81\pm0.11$ (X) and $0.77\pm0.08$ (Y) times the covariance predicted from the resolution of the
+reference planes, which is the prediction behind the pointing resolution used here. A fit of a full model of the
+pointing, track by track, to the same events gives 0.91 and 0.89. This means that the pointing resolution used here is
+not too small. If anything, it is 5--12\,\% too large in width. With the measured values, the resolution of chamber~A
+becomes 152--170\,\textmu m in X and 128--148\,\textmu m in Y. These values lie in the upper half of the range above.
+The covariance only contains the part of the error of the reference ray that the two slots share. For this reason,
+it cannot exclude an additional error that affects one slot alone.
+
+We therefore quote an intrinsic resolution of about
+$120\pm60$\,\textmu m for chamber~A near normal incidence. The same procedure for chamber~B gives $163\pm29$ and
+$176\pm21$\,\textmu m.
+
+The beam data provide an independent check with a different reference. In its working region (\cref*{I-app:beam}\ofI{}),
+chamber~E has a resolution of $138$\,\textmu m in X and $120$\,\textmu m in Y after the pointing resolution of the
+telescope is subtracted. The uncertainty on the resolution of the telescope gives ranges of 112--153 and
+89--136\,\textmu m. If nothing is assumed about the telescope, the upper bounds are 153 and 145\,\textmu m
+(\crefp{fig:posres}{c--e}). Chamber~E operates at reduced gain over most of its board, so we treat this as a
+cross-check rather than as the main result. The two setups agree.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{position_res}
+  \caption{Position resolution. Top, bench: (a) core width of the chamber~A residual for tracks within 5\textdegree{}
+  of normal incidence, against the mean $\chi^2$ of the reference track in the matching coordinate, with $\sigma^2$
+  linear in $\chi^2$ extrapolated to $\chi^2\to0$ (stars); horizontal lines, the pointing of the reference ray. (b) The
+  chamber term, the extrapolated width less the pointing in quadrature, against the pointing error assumed, in units of
+  its nominal estimate, for chambers A and B (X solid, Y dashed); the vertical band is $\pm10$\,\% on the pointing, the
+  horizontal band chamber~E in the beam. Bottom, beam, chamber~E in its working region: (c) X and (d) Y residuals to
+  the telescope for all tracks and for tracks with a two-strip cluster in the back plane of the telescope, with
+  Gaussian cores; (e) the resolution of chamber~E after subtracting the telescope against the resolution assumed for
+  that back plane in units of its pitch (shaded: its measured value), with the upper bounds that assume none.}
+  \label{fig:posres}
+\end{figure}
+
+% 2026-12-17 (v5 feedback, Dylan): moved here from Section 8.3 of Paper I v5, text and figure unchanged except the
+% cross-references; Paper I keeps a four-sentence summary at the end of its Section 8.2.
+\subsection{What the gain buys: time, and nothing else}\label{app:gainscan}
+To study how the performance depends on the gain, the voltage $HV_\mathrm{resist}$ of chamber~A was scanned from
+425 to 525\,V at a fixed drift field (\cref{fig:gainscan}). Between 425 and 490\,V, the charge of a track increases
+by a factor of $13.1\pm0.5$. On average the charge doubles every $17.5\pm0.3$\,V (every 19\,V at the bottom of the
+range and every 15\,V at the top). Over the same range, the fraction of tracks with at least one strip at the limit
+of the ADC rises from zero to 30\,\%.
+
+While the charge changes by this factor of 13, the angular resolution does not change. It stays within
+0.68--0.81\textdegree{} in X and 0.62--0.74\textdegree{} in Y up to 505\,V, with an angle scale of 0.995--1.005 in both
+views (\crefp{fig:gainscan}{b}). These resolutions use the map of the drift direction of the mounting, cross-validated
+in blocks of time, as in \cref*{I-sec:angle}\ofI{}. The core of the position residual does not change either
+(\crefp{fig:gainscan}{c}), and neither does the efficiency (\cref*{I-sec:hvscan}\ofI{}). The time resolution, however,
+improves strongly with the gain. Its uncorrelated part falls from $83\pm10$\,ns at 425\,V to $24\pm1$\,ns at 490\,V,
+and the event time resolution falls from $102\pm8$ to $38\pm2$\,ns (\crefp{fig:gainscan}{d}).
+
+\begin{figure}[tbp]
+  \centering
+  \figorbox{gain_scan}{chamber A against the resist HV: charge and saturation, angle, position, time}
+  \caption{Chamber~A against $HV_\mathrm{resist}$ (scan of 27 June at 1000\,V on the cathode). (a) Track charge, the
+  25th percentile with saturated tracks ranked above all others (diamonds, logarithmic scale; dotted, an exponential
+  fitted from 425 to 495\,V) and, right axis, the fraction of tracks with a saturated strip (stars). (b) Angular
+  resolution $s_{68}$ (map angle, cross-validated) and, right axis, the angle scale (the slope of the fitted against the reference $\tan\theta$).
+  (c) Core of the position residual at the mesh, reference pointing and scattering included. (d) Time resolution of
+  reference-matched tracks: event time (filled) and the uncorrelated part $(t_X-t_Y)/\sqrt2$ (open). X filled and solid,
+  Y open and dashed. Dotted vertical line: 490\,V, the voltage of Runs 1 and 2.}
+  \label{fig:gainscan}
+\end{figure}
+The reason for this difference is that the time and the angle are measured from different parts of the signal. The
+time is taken from the start of the drift column, which is made by the first electrons to arrive, those produced
+next to the mesh. This is a small part of the signal, and its timing degrades as its amplitude approaches the noise.
+The angle, in contrast, is fitted to the whole drift column, using every strip and every sample. The next subsection gives the measurements that support this explanation.
+\askDylan{Three corrections from the HV rundown (\texttt{figs/out/gain\_scan.json}): (1) the time values against HV are now
+those of reference-matched tracks, as everywhere else in the paper (83/102\,ns at 425\,V); the old text and one appendix
+figure used all clean triggers, 80\,\% of which have no reference track (109/105\,ns). (2) The gain: one doubling voltage
+does not describe the curve; 16.7\,V came from a fit pulled by the long run and 18.8\,V from the bottom of the range. (3)
+``At fixed amplitude the HV barely matters'' holds for the uncorrelated part only (and a constant is disfavored at
+2.6$\sigma$ even there); the event time still falls. The old claim that the common part ``does not fall'' is about the drift
+field (\cref{app:gain}), not the voltage. The angle-by-charge-decile numbers (0.82--0.94\textdegree{} X, 0.72--0.87\textdegree{} Y) have
+no producer in the repo, so they are not quoted; the sentence ``does not depend on the charge of the track over a factor
+17'' rests on the same missing script and needs re-deriving or dropping. The fixed-window numbers are on all clean
+triggers, not on reference-matched tracks.}
+These conclusions hold down to 425\,V, where the gain is $1/13$ of the gain of the long runs. The scan does not go
+below this voltage. For
+operation, this result means that there is margin: the chamber could be operated well below 490\,V with no loss of
+efficiency, angular resolution or position resolution. The cost would be a worse time resolution.
+\askDylan{The bench runs used 490\,V; the scans support any HV from ${\sim}460$\,V up for efficiency. Is timing
+(depth, $t_0$) the argument we want to make for 490\,V, or was it chosen for gain margin at n\_TOF? Note the noise floor
+doubled there (23 July), which would favor margin, but we have no n\_TOF HV scan to show it.}
+
+\subsection{Time resolution, angle and the size of the signal}\label{app:gaintime}
+Two measurements
+support this explanation. First, we look track by track at the unsaturated tracks of the scan points below 510\,V,
+and find that the angle residual does not depend on the charge of the track over a factor 17 in charge. Second, we
+select tracks in a fixed window of early amplitude. In this window, the uncorrelated time resolution changes only
+from $44\pm5$\,ns at 435\,V to $30\pm4$\,ns at 490\,V, while for all signal sizes it changes by a factor of about
+four over the same voltages. Most of the dependence of the uncorrelated time resolution on the voltage is therefore
+a dependence on the size of the signal. The event time resolution in the same window still falls, from $82\pm8$ to
+$39\pm4$\,ns. The part of the time resolution that is common to the two views therefore has a dependence on the
+voltage that is not explained by the amplitude.
+
+\subsection{The fringe field at the unpassivated sides, and the field cage}\label{app:edgedetail}
+The resistive strips end at the two $y$ sides, where their ends are passivated. The two $x$ sides, at strip
+coordinates 0 and 398.6\,mm, are not passivated (\cref*{I-sec:design_choices}\ofI{}). Within 20 to 30\,mm of the $x$ sides the
+chamber behaves differently from the interior. We observe three effects, all of which extend over the same distance
+from the side (\cref{fig:edge}).
+
+First, the X angle is biased. Within 5 to 20\,mm of an $x$ side, the fitted slope differs from the reference by up to
+0.1--0.36 in $\tan\theta$, and beyond 30\,mm it differs by less than 0.01. The bias has opposite signs on the two sides
+(chambers A and C). This is the behavior expected if the drift lines converge inwards, so that charge released near
+the cathode lands further inside than it started. Second, the drift column is longer, by up to 1.1\,\textmu s at 5 to
+10\,mm from a side in chamber~A, and it has more charge on more strips. This is expected if the edge strips collect
+electrons from outside the strip area, over longer paths. Third, the efficiency reaches its plateau only 10 to 20\,mm
+from an $x$ side, compared to about 5\,mm from a passivated $y$ side. The second of these observations uses no track
+model, and the other two use the reference tracks. A fringe field that extends this far is what we expect for a gap of
+28\,mm: the field of an open edge decays with a length of about $g/\pi\approx9$\,mm, so three such lengths reach
+30\,mm.
+
+\emph{The field cage.} The drift volume is closed on its four sides by the field cage of \cref*{I-sec:design}\ofI{}. Each
+of its four printed circuit boards is 1.6\,mm of FR4 and carries three copper bands that run along the board. The bands
+are 5\,mm wide and lie 5--10, 15--20 and 25--30\,mm above the mesh. Bare FR4 therefore separates the bands, and the
+5\,mm next to the mesh are bare as well. At each corner the bands of neighboring boards are joined by a small soldered
+connection, so each band becomes a ring all the way around the drift volume. A pogo pin soldered to the top ring
+presses on the copper of the cathode, so the top ring is at $HV_\mathrm{drift}$. One resistor of about 1\,G$\Omega$ is
+soldered between the top ring and the middle ring, a second between the middle ring and the bottom ring, and a third
+between the bottom ring and a wire to ground.
+
+The cathode current verifies this chain. The cathode draws no other current, so $HV_\mathrm{drift}/I$ is the
+resistance of the chain. For chamber~A the current is proportional to the voltage from 100 to 1100\,V, with
+$HV_\mathrm{drift}/I=3.0$\,G$\Omega$. For chambers C and D it is 2.7 and 3.0\,G$\Omega$. Each resistor is
+therefore 0.9 to 1.0\,G$\Omega$. Chamber~E's chain is 1.95\,G$\Omega$, two thirds of chamber~A's, so it carries
+only two of the three resistors. Chamber~B draws almost no current (2--9\,nA at 1000\,V), because it has no chain.
+
+A chain of three equal resistors puts the rings at $HV_\mathrm{drift}$, $\frac{2}{3}HV_\mathrm{drift}$ and
+$\frac{1}{3}HV_\mathrm{drift}$. The potential of the interior falls linearly from the cathode to the mesh. These ring
+potentials are therefore the potentials of the interior at the upper edge of each ring, 30, 20 and 10\,mm above the
+mesh. At the center of each ring, the ring is $\frac{1}{12}HV_\mathrm{drift}$ closer to the cathode potential than the
+interior next to it. This offset pushes the electrons away from the wall, so the drift lines converge inwards, which is
+the sign of the X angle bias. Between the rings, and over the 5\,mm next to the mesh, the wall is bare FR4, whose
+potential is set by the charge on its surface. A difference of potential on the side wall decays into the drift
+volume over about $g/\pi$, as an open edge does. For this reason the field cage does not shorten the region over
+which we observe the fringe field.
+\askDylan{Updated 2026-12-16 from the 3D model (ring heights) and your description (pogo pin, resistors soldered
+between the rings, ground wire). Changes: (1) the bottom ring is 5--10\,mm above the mesh, not next to it, so the
+mismatch is $\frac{1}{12}$ of $HV_\mathrm{drift}$, not $\frac{1}{3}$; the inward sign holds. (2) The third resistor,
+between the bottom ring and the ground wire, is inferred from the currents: A, C and D are three times about
+1\,G$\Omega$, and E (1.953\,G$\Omega$ at a measured 599.5\,V) is two thirds of A. (3) Chamber~B: the 0.336\,\textmu A
+of 17 June was chamber~A (the run configuration named the boards the other way round that night); B drew 2--9\,nA on
+every night. Still open: B's rings float, yet on the bench it reaches $0.80^\circ$/$0.90^\circ$
+(\cref*{I-sec:angle}\ofI{}), so the missing chain does not spoil its interior. Should the text say so? Record:
+\texttt{docs/detector\_spec/FIELD\_CAGE.md}.}
+
+This effect is distinct from the bow. The bow places the mesh nearer the cathode at the rim, and therefore predicts a
+shorter drift column there, by 45 to 64\,ns. The fringe field makes the drift column longer. The shifts measured at the
+edges of the five chambers, between $-115$ and $+78$\,ns, are the sum of the two effects.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{edge_turnon}
+  \caption{Chamber~A near its sides, against the distance of the reference ray (or of the charge centroid in (c)) to
+  the physical edge of the strip plane: (a) the efficiency, (b) the bias of the angle of the view perpendicular to the
+  side, against the reference (within 30\,mm of the border the angle of the bow block, beyond 30\,mm the angle of the map), (c) the duration of the drift column relative to the interior. Solid: the unpassivated
+  $x$ sides; dashed: the passivated $y$ sides. Dotted vertical lines: where the passivation ends on the low-$y$
+  (18.0\,mm) and high-$y$ (18.7\,mm) side. Error bars: binomial in (a); $1.25\,s_{68}/\sqrt{n}$ in (b). In (b), bins in
+  which fewer than 30\,\% of the rays are detected are not shown; in (c) no trigger has its charge centroid in the
+  passivated band.}
+  \label{fig:edge}
+\end{figure}
+
+\subsection{The design choices of Paper~I in full}\label{app:designchoices}
+\sectionstate{partial}{TR 2026-12-01: the five design choices in the wording of \texttt{papers/paper1\_v4}; \texttt{papers/paper1\_v5} has a shorter version of four of them.}
+Five choices set these chambers apart from a standard bulk Micromegas~\cite{Giomataris2006bulk}.
+
+\textbf{(1) One readout plane of pads for an equal X/Y charge share.} A chamber has a single readout plane, so this
+plane must give both coordinates from the same avalanche. We call the two strip orientations of a chamber its
+\emph{views}. The X view reads the $x$ position from its strips, and the Y view reads the $y$ position from the strips
+perpendicular to them. Each view gives one coordinate and one angle, $\tan\theta_x$ or $\tan\theta_y$. The usual way to do this is to read two layers of copper
+strips, one for each view, through the insulator under a resistive layer. In that layout the two views see the charge
+differently, and the difference is large when the resistive layer is made of strips, since the copper strips
+perpendicular to the resistive strips collect charge from many more strips than those parallel to them. We chose
+instead a plane of square copper pads, each joined by its own via to an X strip or a Y strip in the layers below, as
+in the CAST Micromegas~\cite{Abbon2007CAST}. Both views then collect charge from the same pads, so they see the same
+charge. The pads alternate between the two views in a checkerboard (\cref*{I-fig:chamber}c\ofI{}). With this pattern no two
+pads that share an edge belong to the same strip, which makes the clusters as wide as possible, and the X and Y strips
+run straight along $x$ and $y$ to the edges of the board. The cost of this choice is one via per pad, which is
+262\,144 vias on each board, and two more copper layers. The CERN MPT workshop confirmed that such a board could be
+made. Details of the pattern are given in \cref{app:pattern}. We measure the charge seen by the two views in
+\cref*{I-sec:balance}\ofI{}, and we use its equality to pair the views in \cref*{I-sec:pairing}\ofI{}.
+
+\textbf{(2) A resistive Micromegas in TPC mode.} The resistive layer protects the chamber against discharges, which a
+pulsed, high-intensity facility makes likely. On the bench a discharge costs no measurable dead time
+(\cref{app:discharges}). The resistive layer also spreads the charge of each avalanche along the resistive strips. In a
+%%S 1. Prompt footprint: set by the resistive strips, not by the avalanche: Wording from papers/paper2/update_2026-12-21/ws5_model/README.md ('T7_further_detail.tex:490-491'). Same physics as hunk 1 of P1_S02_chambers. Dylan's S02 review removes this sentence from Paper I, but not from the report, so this hunk stands on its own. The citation paperIIb in the next sentence is the intended key for Paper III (papers/README.md, 'Names'); its bib title is synced in P1_refs.
+TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the
+prompt footprint of the charge already cause. This prompt footprint, about 0.3\,mm, is set by the resistive strips and
+not by the avalanche~\cite{paperII}. It therefore adds to the bias of per-strip hit times~\cite{paperIIb}. Once
+the waveforms are fitted with a forward model that includes the charge spreading (\cref*{I-sec:reco}\ofI{}), this costs little.
+The view read along the resistive strips is not systematically worse than the other (\cref*{I-sec:angle}\ofI{}).
+
+
+
+\textbf{(3) Resistive strips rather than a uniform resistive layer.} A uniform resistive layer was the first choice,
+since it treats $x$ and $y$ the same. However, the boards with a uniform layer drew current through local ``hot
+spots'', because the resistance between the HV contact and the part of the layer under the mesh was too small.
+Resistive strips solve this problem. Each strip is fed only at its two ends, and covering a length of the strip next
+to its HV contact adds resistance, as in the ATLAS NSW and CLAS12 Micromegas~\cite{Alexopoulos2011,Acker2020MVT}. Our
+strips are covered over about 20\,mm at each end (\cref{app:resistivechoice}).
+
+\textbf{(4) Strip direction and passivation.} The resistive strips run along $y$ and are covered at their two $y$ ends.
+We call the covered part of a strip \emph{passivated}. The passivated bands are 18.0 and 18.7\,mm wide on chamber~A
+(\cref*{I-fig:chamber}b\ofI{}), and they remove about 10\,\% of the active area. The orientation was chosen mainly for where
+that loss falls. It falls at the top and bottom of the chamber, and not on the sides that face the neighboring
+chambers at n\_TOF. In $x$ the first and last resistive strips carry no HV, so the strips need no passivation there and
+the chamber is active up to its $x$ sides. The price is a fringe of the drift field at these two sides (\cref*{I-sec:edge}\ofI{}). We also expected a better resolution across the resistive strips than along
+them, since the charge spreads along them.
+
+\textbf{(5) Readout channels.} Each chamber has 512 X and 512 Y strips. The design allowed these to be read through
+cards that multiplex two or four strips onto one channel, so that one DREAM front-end card of 512 channels could read a
+whole chamber. All the data in this paper were taken without multiplexing, with 1024 channels per chamber.
+\askDylan{Check: M1 (no multiplexing) cards on all five chambers on the bench and on chamber E at the SPS?}
+
+\subsection{From muons to electrons: the text of Paper~I in full}\label{app:electronsfull}
+\sectionstate{partial}{TR 2026-12-18: Sections 10.1 and 10.3 of Paper~I in the wording of \texttt{papers/paper1\_v5} before its text was shortened, and the sentences removed from its Section 10.2. Paper~I keeps a shorter version (\texttt{papers/paper1\_trim/S10\_electrons.review.json}).}
+Paper~I compares the resolution of a chamber with the scattering of leptons of a few MeV in a short form
+(\cref*{I-sec:electrons}\ofI{}). This section keeps the full text.
+
+\emph{The resolution of the chamber and the scattering in front of it.} \Cref*{I-sec:requirement}\ofI{} set the requirement of an angular resolution of about one degree. This scale is set by the
+scattering of the leptons before they are measured. Chamber~A meets this requirement. To see what this means for a
+pair, consider again the symmetric pair at the $^4$He edge, with two leptons of 9.8\,MeV. The resolution of the two
+chambers alone would give an uncertainty on the opening angle of 1.3\textdegree. The scattering in 20\,cm of air
+alone gives 2.0\textdegree, and the two effects together give 2.4\textdegree{} (\cref*{I-sec:requirement}\ofI{}). The chamber
+is therefore not what limits the measurement of the opening angle, and a chamber with a better resolution would
+improve it only slightly. With the resolution of chamber~A, 0.7\textdegree{} instead of 1\textdegree, the two effects
+together give 2.2\textdegree{} instead of 2.4\textdegree.
+
+The same track can be extrapolated back to test whether the particle came from the target. Using
+\cref*{I-eq:pointing}\ofI{}, a track with an angular resolution of 0.76\textdegree{} (0.69\textdegree) points back to a
+target 230\,mm away with an uncertainty of 3.0\,mm (2.8\,mm). The position resolution (\cref*{I-sec:position}\ofI{})
+contributes only 0.2\,\% of that variance. For the leptons these chambers were built to measure, the
+multiple scattering in the air and in the entrance foils of the chamber produces a larger uncertainty at the target
+than this at every energy: 4.5\,mm at 16\,MeV, 8.8\,mm at 8\,MeV and 17\,mm at 4\,MeV (\cref{tab:material}). Here
+again, the resolution of the chamber itself is not the limit. For the same reason, the material of the entrance foils
+deserves attention. The 9\,\textmu m of copper on the cathode alone scatters the leptons as much
+as the 20\,cm of air.
+
+\emph{Scattering in the drift gas.} The simulation of the scattering in the drift gas
+(\cref*{I-sec:gasscatter}\ofI{}) uses the Geant4 physics list G4EmStandardPhysics\_option4, which is its most accurate
+description of multiple scattering at low energy. The widths of the Gaussian core of the simulated angle distribution
+agree with the Highland formula to within 4\,\%. For a typical 3\,MeV electron the path deviates from its fitted line
+by only 0.04\,mm rms. Only a single large scatter moves the path by more than one strip pitch away from its fitted
+line, and this happens to about 1\,\% of the electrons at 3\,MeV. The angular resolution of Paper~I is only the
+contribution of the detector. For the leptons of interest, scattering in the gas adds a further contribution, and the
+foils and the air in front of the chamber add more (\cref{tab:material}).
+
+\emph{What the forward model leaves out by construction.} Three further cases lie outside a model of one straight track, and are not measured in this paper. The first is a
+low-energy electron that stops, or scatters through large angles, inside the gap. Such an electron leaves a deposit
+that does not span the gap as a column, and the reconstruction does not search for it. The second is a track with a
+single hard scatter (a kink), which is fitted with one line. The third is any event with more than 50 strips above
+threshold, which is set aside as a discharge before a fit is attempted. Of the tracks lost in this way, the true
+discharges are a minority: they are 0.47\,\% of single tracks, compared to 0.76\,\% for large $\delta$-rays and
+1.0\,\% in the edge zone. A veto that counts strips per cluster instead of per plane would be the first step toward
+recovering these tracks (\cref{app:moved}).

@@ -33,7 +33,7 @@ SECTIONS = {
     '3_model': 'The forward model and its calibration',
     '4_floor': 'The physics floor',
     '5_hits_vs_waveforms': 'Hits against waveforms, same events',
-    '6_readout': 'What a hit readout must record',
+    '6_readout': 'What a hit readout must record (moved to Paper III on 2026-11-13)',
     '7_known_angle': 'A known angle in the beam',
     '8_fleet': 'Fleet performance',
     '0_context': 'Context: detector, displays, supporting studies',
@@ -74,6 +74,9 @@ ITEMS = [
     ('2_hits_fail', 'estimator_residual_curves', 'WF:001',
      'Per-strip time residual vs reference drift time, x and y, for matched-filter t50 and leading edge 20 %: +40 ns late at the mesh, −100…−130 ns early at the cathode. The ladder compression, estimator-independent. det3.',
      'rnd 2026-07-25 (hits timing vs M3)', 'A-', 'waveform_first_threading/05_estimator_compare.py: REMAKE on pass 1, all chambers (manifest: ladder_compression)'),
+    ('2_hits_fail', 'event_waveforms_paper', REPO / 'papers/paper2/figs/out/event_waveforms.pdf',
+     'THE PAPER FIGURE (fig:event_waveforms): one chamber A cosmic (Run 1 event 6693), X and Y strip × time maps with the leading-edge hits and their line, the waveform fit and the reference. Hits 10.4° against the reference 9.0/8.3°; the fit angles on the figure are without the map (8.7/8.1°; with the map 8.40/7.96°).',
+     'pass1 2026-11-18', 'A', 'papers/paper2/figs/make_event_waveforms.py'),
     ('2_hits_fail', 'event_waveforms', SC.parent / 'event_displays/event_display_waveforms.pdf',
      'Raw strip-waveform matrices (X and Y) of one det3 cosmic plus three single-strip pulses: later when deeper.',
      'waveform 2026-07-18 display', 'A-', 'engineer_package/make_event_displays.py'),
@@ -94,6 +97,9 @@ ITEMS = [
      'rnd Sept 2026', 'B', 'forward-fit-det3 make_figures.py'),
     # ---- 3 model
     ('3_model', 'mixing_diagram', None, None, None, None, None),  # placeholder removed below
+    ('3_model', 'forward_model', REPO / 'papers/paper2/figs/out/forward_model.pdf',
+     'THE PAPER FIGURE (fig:forward_model): the production physical-RC model on the Y plane of the same event: charge column, landing footprint and RC spreading, pulse response, seven strips with the mesh-end and cathode-end contributions.',
+     'pass1 2026-11-18', 'A', 'papers/paper2/figs/make_forward_model.py'),
     ('3_model', 'templates_perplane', 'WF:002',
      'Measured impulse templates, X vs Y, and the Y−X difference (Y undershoot 4× deeper).',
      'rnd 2026-07-26', 'A-', 'waveform_first_threading/11_templates_perplane.py'),
@@ -118,6 +124,9 @@ ITEMS = [
      'det3 forward-fit v(E) against refined Magboltz grids (Paper I gas topic; shows v comes from the fit, not a prior).',
      'rnd 2026-07-26', 'C', 'waveform_first_threading/20_vE_figure.py'),
     # ---- 4 floor
+    ('4_floor', 'toy_floor', REPO / 'papers/paper2/figs/out/toy_floor.pdf',
+     'THE PAPER FIGURE (fig:toy_floor): the toy floor against angle (60 and 20 ns depth bins, no diffusion, noise alone) with chamber A measured on both footings (map angles and bow only; measured points pinned in figs/inputs/toy_floor_measured.json, 2026-12-21).',
+     'toy 2026-10-27 + Paper I map angles', 'A', 'papers/paper2/figs/make_toy_floor.py'),
     ('4_floor', 'floor_vs_angle_det3', R / 'model_audit/ws_floor/figures/floor_vs_angle_det3.png',
      'det3 s68 vs angle: information limit 0.18°, noise-only 0.01°, perfect model 0.34°, 60 ns bins degrade past 20°, 20 ns flat; measured ~1° on top.',
      'toy 2026-10-27, bench', 'A', 'rerun/model_audit/ws_floor/make_figure.py'),
@@ -134,9 +143,12 @@ ITEMS = [
      'NOT copied (inline SVG): the 60 ns jump mechanism, realism ladder (31–46 % of measured), "47–75 % of the variance is in nothing we simulated". Producer: rerun/model_audit/followups/fd_floor_realism/make_floor_deck.py.',
      'toy + pass1 refresh 2026-11-03', 'B', 'fd_floor_realism/make_floor_deck.py'),
     # ---- 5 tiers
+    ('5_hits_vs_waveforms', 'fleet_map1', REPO / 'papers/paper2/update_2026-12-21/ws1_angles/figures/fleet_map1.pdf',
+     'THE PAPER FIGURE (fig:fleet): chambers A–E, same interior_good events, H0 hits against W waveforms, with W on the per-mounting map angles (Paper I\'s angle). Numbers in ws1_angles/results/fleet_map1.json.',
+     'map1 2026-12-21 (WS1)', 'A', 'papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py'),
     ('5_hits_vs_waveforms', 'fleet_H0_vs_W', R / 'paper1_floor/figures/fleet.pdf',
-     'Five chambers, same interior_good events: H0 hits vs W waveforms. Angle s68 (H0 2.0–2.6° vs W 0.73–1.56°), position core σ, efficiency within 5 mm. The only H0-vs-W figure on pass 1.',
-     'pass1 2026-10-31', 'A', 'rerun/paper1_floor/hits_arm.py'),
+     'SUPERSEDED by fleet_map1: the 10-31 version, W on the pass-1 bow-only angles, internal chamber names. Angle s68 H0 2.0–2.6° vs W 0.73–1.56°, position core σ, efficiency within 5 mm.',
+     'pass1 2026-10-31, superseded', 'C', 'rerun/paper1_floor/hits_arm.py'),
     ('5_hits_vs_waveforms', 'three_way_comparison', 'WF:004',
      'Per-event angle residual histograms and cumulative max line deviation over 29 mm, same 2000 det3 events: production ladder vs SOTA hybrid vs forward fit. July prototype of the tier table.',
      'rnd 2026-07-26', 'A (flagship layout; remake with the H0…W tiers on pass 1)', 'waveform_first_threading/09_three_way.py'),
@@ -148,8 +160,11 @@ ITEMS = [
      'rnd 2026-07', 'B', 'mx_june_cosmic_qa/make_paper_plan_deck.py'),
     # ---- 6 readout: nothing
     # ---- 7 known angle
+    ('7_known_angle', 'known_angle_geometry', REPO / 'papers/paper2/figs/out/known_angle_geometry.pdf',
+     'Drawing of chamber E turned by 25.4° on the stage: the beam crossing the drift gap, the charge column drifting to the Y strips over g tanθ, and what the Y strips record (slope w, column duration T). Replaces the manifest PNG (a ZS bar chart, angled_ladder_bars below) once Dylan accepts it. No convention-dependent number on it (D2).',
+     'schematic 2026-12-21', 'A (pending Dylan)', 'papers/paper2/figs/make_known_angle_geometry.py'),
     ('7_known_angle', 'known_angle', R / 'paper1_spsfigs/figures/known_angle.pdf',
-     'det4 at 25.4°: inclined-view |tan| against the stage angle, three v treatments. 0.981 ± 0.03 of the stage tan with the column-duration v (13 rows), 0.927 with the registry v.',
+     'Chamber E at 25.4°: inclined-view |tan| against the stage angle, three v treatments. 0.981 ± 0.03 (rms) of the stage tan with the column-duration v (13 rows ≥ 190 V/cm), 0.927 with the registry v. The convention of this ratio is decision D2 (update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md). Axis labels still use the internal name det4.',
      'pass1 2026-11-01', 'A', 'rerun/paper1_spsfigs/make_figs.py --only known_angle'),
     ('7_known_angle', 'sps_resolution', R / 'paper1_spsfigs/figures/sps_resolution.pdf',
      'det4 SPS residuals X/Y, 3-zone decomposition (Paper I figure; an intrinsic-resolution anchor for the telescope-free comparison).',
@@ -171,28 +186,11 @@ ITEMS = [
     ('0_context', 'xwidth_note', 'NOTE:x-width-excess',
      'NOT copied (inline SVG, 15): the X-width excess: saturation, det3 remainder, closure toy. The model\'s main known mismatch.',
      'rnd 2026-10-17', 'C', 'sps_beam_test_26/analysis/cloud_basics/make_xwidth_deck.py'),
-    # ---- 9 gaps (src None)
-    ('9_gaps', 'ladder_compression_fleet', None,
-     'Ladder compression on pass 1 for all five chambers, with CFD / peak / leading-edge / matched-filter estimators and the implied-v-vs-angle line. det3 July exists only inside the report PDF.',
-     '', '', 'manifest placeholder ladder_compression; R1'),
-    ('9_gaps', 'forward_model_diagram', None,
-     'A forward-model diagram on the production (physical RC) model. mpgd26 share_cartoon/share_build exist only embedded in the talk note and use the R&D kernel.',
-     '', '', 'mpgd26/make_share.py --only cartoon|build; cloud_basics model deck'),
-    ('9_gaps', 'toy_floor_production', None,
-     'Floor/toy closure figure in paper style on pass 1 (ws_floor is the content; the manifest note "electronics 0.02°, centroid jitter ~1°" was WITHDRAWN 2026-10-27).',
-     '', '', 'rerun/model_audit/ws_floor'),
-    ('9_gaps', 'tiers_H1_H2abc', None,
-     'Tiers H1 (best per-strip estimator), H2a (slope remap), H2b (unsharing hybrid), H2c (forward fit on hit lists) on pass 1. Nothing computed; H2c is new work (R3).',
-     '', '', 'R1–R3, R5'),
+    # ---- 9 gaps (src None). Removed 2026-12-21: ladder_compression_fleet, tiers_H1_H2abc and threshold_neighbours
+    # belong to Paper III (D02-D04, 11-13); forward_model_diagram, toy_floor_production and known_angle_geometry exist now.
     ('9_gaps', 'v_flatness_bias_vs_angle', None,
      'Bias and implied-v vs angle, H0 vs W, on pass 1 (hits_arm.py has the H0 data; only s68, position, efficiency are plotted).',
      '', '', 'rerun/paper1_floor/hits_arm.py'),
-    ('9_gaps', 'threshold_neighbours', None,
-     'Angular resolution vs hit threshold (3–7σ) and ±1/±2 neighbour readout, amplitude on/off (R4). No data; VMM emulation (V1) deferred.',
-     '', '', 'R4'),
-    ('9_gaps', 'known_angle_geometry', None,
-     'A real schematic of the rotated det4 in the beam. The manifest PNG is a Y-view bar chart. Mount angle quoted as 25.4/25.6/25.64° in different places.',
-     '', '', 'mpgd26/scenes_sps.py is a candidate'),
     ('9_gaps', 'seeder_performance_pass1', None,
      'Seeder performance on pass 1 (the min-3 result and the 2-strip head-on rule exist only as note slides from 10-07 and 10-28).',
      '', '', 'two-track-limit and det3-loss-categories notes'),
@@ -260,7 +258,10 @@ def main():
     (OUT / 'index.json').write_text(json.dumps(dict(sections=SECTIONS, items=cat), indent=1))
     L = ['# Paper II figure collection', '',
          'Generated by `papers/paper2/collect_figures.py`. Rating A paper-ready, B needs a remake, C context. '
-         'Basis `rnd` = July R&D model (pre-audit), `hits` = superseded for position/angle.', '']
+         'Basis `rnd` = July R&D model (pre-audit), `hits` = superseded for position/angle. '
+         'Since 2026-11-24 the bench angles of record are the per-mounting map angles (`map1`, the angles Paper I '
+         'quotes); a `pass1` figure made before that date carries the bow-only angles. Paper II\'s own figures are '
+         'listed in `figures.toml`; the rows marked THE PAPER FIGURE are the same files.', '']
     for sec, title in sorted(SECTIONS.items()):
         rows = [c for c in cat if c['section'] == sec]
         L += [f'## {sec.split("_")[0]}. {title}', '']

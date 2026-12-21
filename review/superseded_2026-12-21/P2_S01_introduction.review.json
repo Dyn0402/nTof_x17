@@ -1,0 +1,68 @@
+{
+ "format": "claude-hub-review/1",
+ "title": "Paper II, Section 1 (Introduction): update of 2026-12-21",
+ "target": "../sections/01_introduction.tex",
+ "intro": "The introduction gets the corrections of the audit of 2026-12-21 that touch it: the drift gap is the design value with the measured 28 to 31 mm next to it, the footprint is no longer attributed to the avalanche and the induction, the readout is a plane of pads, the bench gas is named once, chamber A carries the paper (D3), and the calibration uses the reference tracks as well as the chamber's own data. The other suggestions split sentences joined by colons and semicolons (WRITING_STYLE.md). No number depends on WS2, WS3 or WS4.",
+ "hunks": [
+  {
+   "id": "1",
+   "title": "Opening: the micro-TPC mode",
+   "note": "Style only: the colon and the three joined claims become four sentences. Audit 1h (crosspaper/findings.md, style).",
+   "old": "A Micromegas with a drift gap of a few centimetres can be read as a small time projection chamber: the electrons\nof an inclined track reach the mesh one after the other, the strip they land on gives one coordinate and their\narrival time the depth, and a single plane measures a track segment with its angle (the micro-TPC\nmode~\\cite{paperI}).",
+   "new": "A Micromegas with a drift gap of a few centimetres can be read as a small time projection chamber. The electrons\nof an inclined track reach the mesh one after the other. The strip on which they land gives one coordinate, and their\narrival time gives the depth. A single plane therefore measures a track segment with its angle. This is the micro-TPC\nmode~\\cite{paperI}.",
+   "oldDisplay": "A Micromegas with a drift gap of a few centimetres can be read as a small time projection chamber: the electrons of an inclined track reach the mesh one after the other, the strip they land on gives one coordinate and their arrival time the depth, and a single plane measures a track segment with its angle (the micro-TPC mode [ref]).",
+   "newDisplay": "A Micromegas with a drift gap of a few centimetres can be read as a small time projection chamber. The electrons of an inclined track reach the mesh one after the other. The strip on which they land gives one coordinate, and their arrival time gives the depth. A single plane therefore measures a track segment with its angle. This is the micro-TPC mode [ref].",
+   "status": "pending"
+  },
+  {
+   "id": "2",
+   "title": "Opening: why the hit line is biased",
+   "note": "Style only: the semicolon becomes a full stop, and the last relative clause becomes its own sentence. No claim changes.",
+   "old": "A strip collects charge from several drift depths, because the\ncharge spreads laterally on its way to the readout, and the one time it reports is an aggregate of them; the\nresulting ladder of hit times is compressed and the track reads too steep, by an amount that depends on the angle and\nthat no choice of threshold or time estimator removes.",
+   "new": "A strip collects charge from several drift depths, because the\ncharge spreads laterally on its way to the readout, and the one time it reports is an aggregate of them. The resulting\nladder of hit times is compressed, and the track reads too steep. The size of this bias depends on the angle, and no\nchoice of threshold or time estimator removes it.",
+   "oldDisplay": "A strip collects charge from several drift depths, because the charge spreads laterally on its way to the readout, and the one time it reports is an aggregate of them; the resulting ladder of hit times is compressed and the track reads too steep, by an amount that depends on the angle and that no choice of threshold or time estimator removes.",
+   "newDisplay": "A strip collects charge from several drift depths, because the charge spreads laterally on its way to the readout, and the one time it reports is an aggregate of them. The resulting ladder of hit times is compressed, and the track reads too steep. The size of this bias depends on the angle, and no choice of threshold or time estimator removes it.",
+   "status": "pending"
+  },
+  {
+   "id": "3",
+   "title": "The lateral spreads: the footprint is not the avalanche",
+   "note": "WS5 (D5, the origin of sigma0): the avalanche (about 0.025 mm) and the static induction (about 0.05 mm) cannot give the 0.3 mm footprint. On X it is the imaging by the resistive strips, on Y the spread along the strip in the first sample (update_2026-12-21/ws5_model/README.md section 1, results.json sigma0.physics). Section 2 now says this; here the phrase is WS5's proposed wording. The colon list becomes two sentences.",
+   "old": "The lateral spreads that\nmix the depths are few and physical: drift diffusion, the prompt footprint of the avalanche and its induction, and,\non a resistive anode, the spreading of the charge along the resistive strips.",
+   "new": "Only a few lateral spreads mix the\ndepths, and all of them are physical. They are the drift diffusion, the prompt footprint with which the charge reaches\nthe readout, and, on a resistive anode, the spreading of the charge along the resistive strips.",
+   "oldDisplay": "The lateral spreads that mix the depths are few and physical: drift diffusion, the prompt footprint of the avalanche and its induction, and, on a resistive anode, the spreading of the charge along the resistive strips.",
+   "newDisplay": "Only a few lateral spreads mix the depths, and all of them are physical. They are the drift diffusion, the prompt footprint with which the charge reaches the readout, and, on a resistive anode, the spreading of the charge along the resistive strips.",
+   "status": "pending"
+  },
+  {
+   "id": "4",
+   "title": "What the model gives up",
+   "note": "Style only: the colon becomes a full stop.",
+   "old": "What is given up is generality: the model\ndescribes one straight track per fit, not the curved or scattered trajectories a true TPC can follow.",
+   "new": "The cost of this approach is generality. The\nmodel describes one straight track per fit, not the curved or scattered trajectories that a true TPC can follow.",
+   "oldDisplay": "What is given up is generality: the model describes one straight track per fit, not the curved or scattered trajectories a true TPC can follow.",
+   "newDisplay": "The cost of this approach is generality. The model describes one straight track per fit, not the curved or scattered trajectories that a true TPC can follow.",
+   "status": "pending"
+  },
+  {
+   "id": "5",
+   "title": "The detector: drift gap, pad plane, gas, chamber A",
+   "note": "(a) '30 mm drift gap' is the design value. Paper I v5 05_gas.tex:43-58 measures 28.19 (A, geometric; 28.4 from v x T), 31.4 (B), 29.4 (C, D) and 29.5 mm (E): audit section 4 and crosspaper/findings.md 1c, new_physics row 4. (b) 'two strip views' becomes the pad plane (audit section 3; Paper I 02_chambers.tex:27-34, ledger). (c) The bench gas is named once, as crosspaper 1c asks (section 4 later calls it 'the bench gas'); wording of Paper I 03_setup.tex:28. (d) Dylan's decision D3: chamber A carries the paper, B to E support it. Paper II keeps British spelling ('centimetres'); the series choice is open (audit 1h).",
+   "old": "The detector is the MX17 chamber of~\\cite{paperI}: a resistive-strip bulk Micromegas with a 30\\,mm drift gap, two\nstrip views at 0.78\\,mm pitch, read by the DREAM front end, which samples every strip every 60\\,ns. Five chambers\n(A to E) were measured with cosmic muons on a test bench against an external tracker (M3), and chamber E in the SPS H4\nbeam, where it was also rotated to a known angle.",
+   "new": "The detector is the MX17 chamber of Paper~I~\\cite{paperI}. It is a resistive-strip bulk Micromegas with a drift\ngap of 30\\,mm by design. The gaps measured on the five chambers are 28.2 to 31.4\\,mm~\\cite{paperI}. A single plane of\npads, joined by vias to X and Y strips, gives two views with a pitch of 0.78\\,mm. The DREAM front end samples every\nstrip every 60\\,ns. Five chambers (A to E) were measured with cosmic muons in Ar/iC$_4$H$_{10}$ 95/5\\,\\% on a test\nbench, against an external tracker (M3). As in Paper~I, chamber~A carries the main results, and chambers B to E\nsupport them. Chamber~E was also measured in the SPS H4 beam, where it was rotated to a known angle.",
+   "oldDisplay": "The detector is the MX17 chamber of [ref]: a resistive-strip bulk Micromegas with a 30 mm drift gap, two strip views at 0.78 mm pitch, read by the DREAM front end, which samples every strip every 60 ns. Five chambers (A to E) were measured with cosmic muons on a test bench against an external tracker (M3), and chamber E in the SPS H4 beam, where it was also rotated to a known angle.",
+   "newDisplay": "The detector is the MX17 chamber of Paper I [ref]. It is a resistive-strip bulk Micromegas with a drift gap of 30 mm by design. The gaps measured on the five chambers are 28.2 to 31.4 mm [ref]. A single plane of pads, joined by vias to X and Y strips, gives two views with a pitch of 0.78 mm. The DREAM front end samples every strip every 60 ns. Five chambers (A to E) were measured with cosmic muons in Ar/iC_4H_10 95/5 % on a test bench, against an external tracker (M3). As in Paper I, chamber A carries the main results, and chambers B to E support them. Chamber E was also measured in the SPS H4 beam, where it was rotated to a known angle.",
+   "status": "pending"
+  },
+  {
+   "id": "6",
+   "title": "Outline of the paper; calibration uses the reference",
+   "note": "(a) Style: the 78-word sentence with four semicolons (the worst one in the paper, audit 1h) becomes six sentences. Section~\\ref becomes \\Cref, as elsewhere. (b) 'uses the chamber's own data only' is not true: w0, k_w and the map of the drift direction are fitted to the reference angles (crosspaper/findings.md 1c, 'Every constant is measured on the chamber's own data'; D1 makes the map the last step of the chain).",
+   "old": "Section~\\ref{sec:kernel} measures how charge reaches the\nneighbouring strips; \\cref{sec:hitsfail} shows what this does to hit times; \\cref{sec:model} defines the model, the fit\nand the calibration, which uses the chamber's own data only; \\cref{sec:floor} compares the resolution with what the\nionisation and diffusion allow; \\cref{sec:tiers} compares, on the same events, the hit line, the same model fitted\nto hit lists, and the waveform fit; \\cref{sec:fleet} gives the performance of the five chambers and the test at a\nknown angle.",
+   "new": "\\Cref{sec:kernel} measures how charge reaches the\nneighbouring strips. \\Cref{sec:hitsfail} shows what this does to hit times. \\Cref{sec:model} defines the model, the fit\nand the calibration, which uses only the chamber's own data and its reference tracks. \\Cref{sec:floor} compares the\nresolution with what the ionisation and the diffusion allow. \\Cref{sec:tiers} compares three reconstructions on the\nsame events: the hit line, the same model fitted to hit lists, and the waveform fit. \\Cref{sec:fleet} gives the\nperformance of the five chambers and the test at a known angle.",
+   "oldDisplay": "Section sec:kernel measures how charge reaches the neighbouring strips; Section ? shows what this does to hit times; Section ? defines the model, the fit and the calibration, which uses the chamber's own data only; Section ? compares the resolution with what the ionisation and diffusion allow; Section ? compares, on the same events, the hit line, the same model fitted to hit lists, and the waveform fit; Section 6.3 gives the performance of the five chambers and the test at a known angle.",
+   "newDisplay": "Section ? measures how charge reaches the neighbouring strips. Section ? shows what this does to hit times. Section ? defines the model, the fit and the calibration, which uses only the chamber's own data and its reference tracks. Section ? compares the resolution with what the ionisation and the diffusion allow. Section ? compares three reconstructions on the same events: the hit line, the same model fitted to hit lists, and the waveform fit. Section 6.3 gives the performance of the five chambers and the test at a known angle.",
+   "status": "pending"
+  }
+ ]
+}

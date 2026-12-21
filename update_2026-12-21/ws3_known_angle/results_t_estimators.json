@@ -1,0 +1,473 @@
+{
+ "about": "t_estimators.py -- WS3 step 1: do the SPS column duration (vbox.py) and the bench column duration of chamber E\nmeasure the same thing?",
+ "bench": {
+  "det4_golden_X_mask_in30_unsat": {
+   "n": 1293,
+   "xwidth": {
+    "T": 932.1150878616139,
+    "T_err": 12.870155837823146,
+    "Dp": 0.021537948295363613,
+    "sig0": 0.40905855023788823
+   },
+   "box_beamstack": {
+    "T": 905.0,
+    "T_err": 17.06421694658152
+   },
+   "flat_beamstack": {
+    "T": 900.0,
+    "T_err": 17.09532099727876
+   },
+   "box_aligned": {
+    "T": 955.0,
+    "T_err": 13.988834833537782
+   },
+   "flat_aligned": {
+    "T": 955.0,
+    "T_err": 14.611639196202457
+   }
+  }
+ },
+ "sps": {
+  "run62_rot25_ladder__d500": {
+   "n_all": 1000,
+   "n_intime": 641,
+   "xwidth_X_intime": {
+    "T": 2752.646581642385,
+    "T_err": 89.8747537761608,
+    "Dp": 0.018033478994892504,
+    "sig0": 0.22516762889452266,
+    "rms": 0.03554671955703805
+   },
+   "box_beamstack_X_all": {
+    "T": 3340.0,
+    "T_err": 23.157072353818823
+   },
+   "flat_beamstack_X_all": {
+    "T": 2850.0,
+    "T_err": 29.266021253323792
+   },
+   "box_beamstack_Y_all": {
+    "T": 2960.0,
+    "T_err": 90.44715307846897
+   },
+   "flat_beamstack_Y_all": {
+    "T": 2815.0,
+    "T_err": 29.260681810238122
+   },
+   "box_beamstack_X_intime": {
+    "T": 3285.0,
+    "T_err": 58.29665513560791
+   },
+   "flat_beamstack_X_intime": {
+    "T": 2130.0,
+    "T_err": 293.04436524185206
+   },
+   "box_aligned_X_intime": {
+    "T": 3350.0,
+    "T_err": 12.794041581923986
+   },
+   "flat_aligned_X_intime": {
+    "T": 2785.0,
+    "T_err": 111.74161042333334
+   },
+   "box_beamstack_Y_intime": {
+    "T": 3365.0,
+    "T_err": 29.891470355270247
+   },
+   "flat_beamstack_Y_intime": {
+    "T": 2845.0,
+    "T_err": 300.45631962067296
+   },
+   "vbox": {
+    "x": {
+     "T_box": 3340.0,
+     "T_flat": 2850.0,
+     "n": 1000
+    },
+    "y": {
+     "T_box": 2960.0,
+     "T_flat": 2820.0,
+     "n": 1000
+    }
+   }
+  },
+  "run62_rot25_ladder__d600": {
+   "n_all": 1000,
+   "n_intime": 676,
+   "xwidth_X_intime": {
+    "T": 2470.886410629427,
+    "T_err": 48.78221407948031,
+    "Dp": 0.01660514022681103,
+    "sig0": 0.30397022446944383,
+    "rms": 0.03328398224832978
+   },
+   "box_beamstack_X_all": {
+    "T": 2560.0,
+    "T_err": 20.155644370746373
+   },
+   "flat_beamstack_X_all": {
+    "T": 2430.0,
+    "T_err": 39.97733733004238
+   },
+   "box_beamstack_Y_all": {
+    "T": 2440.0,
+    "T_err": 31.91688424642982
+   },
+   "flat_beamstack_Y_all": {
+    "T": 2355.0,
+    "T_err": 40.40034034510106
+   },
+   "box_beamstack_X_intime": {
+    "T": 2675.0,
+    "T_err": 30.629846555280032
+   },
+   "flat_beamstack_X_intime": {
+    "T": 2330.0,
+    "T_err": 156.81418143777685
+   },
+   "box_aligned_X_intime": {
+    "T": 2770.0,
+    "T_err": 26.405491853021786
+   },
+   "flat_aligned_X_intime": {
+    "T": 2465.0,
+    "T_err": 64.84789896365186
+   },
+   "box_beamstack_Y_intime": {
+    "T": 2550.0,
+    "T_err": 38.64178437908891
+   },
+   "flat_beamstack_Y_intime": {
+    "T": 2315.0,
+    "T_err": 53.376024580330075
+   },
+   "vbox": {
+    "x": {
+     "T_box": 2560.0,
+     "T_flat": 2430.0,
+     "n": 1000
+    },
+    "y": {
+     "T_box": 2440.0,
+     "T_flat": 2360.0,
+     "n": 1000
+    }
+   }
+  },
+  "run62_rot25_ladder__d700": {
+   "n_all": 1000,
+   "n_intime": 691,
+   "xwidth_X_intime": {
+    "T": 2119.8965000765925,
+    "T_err": 22.905949647642046,
+    "Dp": 0.016570073976330594,
+    "sig0": 0.3461470445492006,
+    "rms": 0.03007068645824701
+   },
+   "box_beamstack_X_all": {
+    "T": 2140.0,
+    "T_err": 14.428704030508076
+   },
+   "flat_beamstack_X_all": {
+    "T": 2085.0,
+    "T_err": 17.291616465790582
+   },
+   "box_beamstack_Y_all": {
+    "T": 2045.0,
+    "T_err": 23.2379000772445
+   },
+   "flat_beamstack_Y_all": {
+    "T": 2025.0,
+    "T_err": 19.356846334049358
+   },
+   "box_beamstack_X_intime": {
+    "T": 2215.0,
+    "T_err": 24.06241883103193
+   },
+   "flat_beamstack_X_intime": {
+    "T": 2040.0,
+    "T_err": 42.80405938693198
+   },
+   "box_aligned_X_intime": {
+    "T": 2325.0,
+    "T_err": 28.734778579275673
+   },
+   "flat_aligned_X_intime": {
+    "T": 2140.0,
+    "T_err": 25.878321042911576
+   },
+   "box_beamstack_Y_intime": {
+    "T": 2125.0,
+    "T_err": 23.371991785040485
+   },
+   "flat_beamstack_Y_intime": {
+    "T": 2050.0,
+    "T_err": 19.122957407263137
+   },
+   "vbox": {
+    "x": {
+     "T_box": 2140.0,
+     "T_flat": 2080.0,
+     "n": 1000
+    },
+    "y": {
+     "T_box": 2040.0,
+     "T_flat": 2030.0,
+     "n": 1000
+    }
+   }
+  },
+  "run63_flat__flat700": {
+   "n_all": 1000,
+   "n_intime": 651,
+   "xwidth_X_intime": {
+    "T": 2113.746663282469,
+    "T_err": 22.69214436532135,
+    "Dp": 0.015859618248857274,
+    "sig0": 0.3344841742132473,
+    "rms": 0.026569520305622988
+   },
+   "box_beamstack_X_all": {
+    "T": 2065.0,
+    "T_err": 22.39419567655869
+   },
+   "flat_beamstack_X_all": {
+    "T": 2015.0,
+    "T_err": 18.648056198971517
+   },
+   "box_beamstack_Y_all": {
+    "T": 2045.0,
+    "T_err": 31.355820831226854
+   },
+   "flat_beamstack_Y_all": {
+    "T": 2015.0,
+    "T_err": 31.869852525545205
+   },
+   "box_beamstack_X_intime": {
+    "T": 2155.0,
+    "T_err": 24.899799195977465
+   },
+   "flat_beamstack_X_intime": {
+    "T": 2010.0,
+    "T_err": 23.678840765544244
+   },
+   "box_aligned_X_intime": {
+    "T": 2255.0,
+    "T_err": 30.408674749156695
+   },
+   "flat_aligned_X_intime": {
+    "T": 2125.0,
+    "T_err": 25.622255950637914
+   },
+   "box_beamstack_Y_intime": {
+    "T": 2195.0,
+    "T_err": 36.17578610065025
+   },
+   "flat_beamstack_Y_intime": {
+    "T": 2015.0,
+    "T_err": 265.45185533350485
+   },
+   "vbox": {
+    "x": {
+     "T_box": 1980.0,
+     "T_flat": 1940.0,
+     "n": 1000
+    },
+    "y": {
+     "T_box": 2070.0,
+     "T_flat": 2030.0,
+     "n": 1000
+    }
+   }
+  },
+  "run63_rot25__d575": {
+   "n_all": 1000,
+   "n_intime": 673,
+   "xwidth_X_intime": {
+    "T": 2564.7769994409273,
+    "T_err": 37.19536445445041,
+    "Dp": 0.017843547461580293,
+    "sig0": 0.25534843751864017,
+    "rms": 0.035644283928407156
+   },
+   "box_beamstack_X_all": {
+    "T": 2680.0,
+    "T_err": 17.825543469975887
+   },
+   "flat_beamstack_X_all": {
+    "T": 2545.0,
+    "T_err": 33.699962907991456
+   },
+   "box_beamstack_Y_all": {
+    "T": 2585.0,
+    "T_err": 24.869660230891775
+   },
+   "flat_beamstack_Y_all": {
+    "T": 2505.0,
+    "T_err": 57.390656905109566
+   },
+   "box_beamstack_X_intime": {
+    "T": 2805.0,
+    "T_err": 33.1841453106751
+   },
+   "flat_beamstack_X_intime": {
+    "T": 1905.0,
+    "T_err": 259.8233775086453
+   },
+   "box_aligned_X_intime": {
+    "T": 2905.0,
+    "T_err": 47.799058568135
+   },
+   "flat_aligned_X_intime": {
+    "T": 2570.0,
+    "T_err": 49.25634476897367
+   },
+   "box_beamstack_Y_intime": {
+    "T": 2740.0,
+    "T_err": 32.87381176559846
+   },
+   "flat_beamstack_Y_intime": {
+    "T": 2200.0,
+    "T_err": 144.26429738504257
+   },
+   "vbox": {
+    "x": {
+     "T_box": 2680.0,
+     "T_flat": 2550.0,
+     "n": 1000
+    },
+    "y": {
+     "T_box": 2590.0,
+     "T_flat": 2500.0,
+     "n": 1000
+    }
+   }
+  },
+  "run63_rot25__d625": {
+   "n_all": 1000,
+   "n_intime": 683,
+   "xwidth_X_intime": {
+    "T": 2356.2529202155515,
+    "T_err": 40.18223081284664,
+    "Dp": 0.017779353855362424,
+    "sig0": 0.2916557180228427,
+    "rms": 0.03151767119431501
+   },
+   "box_beamstack_X_all": {
+    "T": 2405.0,
+    "T_err": 18.538810641462412
+   },
+   "flat_beamstack_X_all": {
+    "T": 2310.0,
+    "T_err": 26.36759374687042
+   },
+   "box_beamstack_Y_all": {
+    "T": 2270.0,
+    "T_err": 23.209642392764263
+   },
+   "flat_beamstack_Y_all": {
+    "T": 2200.0,
+    "T_err": 26.280934153869037
+   },
+   "box_beamstack_X_intime": {
+    "T": 2485.0,
+    "T_err": 28.568995432111365
+   },
+   "flat_beamstack_X_intime": {
+    "T": 2260.0,
+    "T_err": 61.11208963863042
+   },
+   "box_aligned_X_intime": {
+    "T": 2630.0,
+    "T_err": 36.25861966484659
+   },
+   "flat_aligned_X_intime": {
+    "T": 2370.0,
+    "T_err": 41.97916149710473
+   },
+   "box_beamstack_Y_intime": {
+    "T": 2335.0,
+    "T_err": 34.75269773701029
+   },
+   "flat_beamstack_Y_intime": {
+    "T": 2210.0,
+    "T_err": 29.303370113350443
+   },
+   "vbox": {
+    "x": {
+     "T_box": 2400.0,
+     "T_flat": 2310.0,
+     "n": 1000
+    },
+    "y": {
+     "T_box": 2270.0,
+     "T_flat": 2200.0,
+     "n": 1000
+    }
+   }
+  },
+  "run63_rot25__d675": {
+   "n_all": 1000,
+   "n_intime": 696,
+   "xwidth_X_intime": {
+    "T": 2169.6004893811787,
+    "T_err": 34.62484120690022,
+    "Dp": 0.01806217569200748,
+    "sig0": 0.2916166490986167,
+    "rms": 0.0318272614148065
+   },
+   "box_beamstack_X_all": {
+    "T": 2245.0,
+    "T_err": 15.819292019556375
+   },
+   "flat_beamstack_X_all": {
+    "T": 2135.0,
+    "T_err": 23.41340428045439
+   },
+   "box_beamstack_Y_all": {
+    "T": 2140.0,
+    "T_err": 24.423349483639626
+   },
+   "flat_beamstack_Y_all": {
+    "T": 2080.0,
+    "T_err": 25.367301787931645
+   },
+   "box_beamstack_X_intime": {
+    "T": 2335.0,
+    "T_err": 17.426631917843448
+   },
+   "flat_beamstack_X_intime": {
+    "T": 2045.0,
+    "T_err": 75.28280016046162
+   },
+   "box_aligned_X_intime": {
+    "T": 2400.0,
+    "T_err": 24.12985702402731
+   },
+   "flat_aligned_X_intime": {
+    "T": 2180.0,
+    "T_err": 42.98546265890365
+   },
+   "box_beamstack_Y_intime": {
+    "T": 2225.0,
+    "T_err": 14.515078366994786
+   },
+   "flat_beamstack_Y_intime": {
+    "T": 2050.0,
+    "T_err": 31.459299102173272
+   },
+   "vbox": {
+    "x": {
+     "T_box": 2250.0,
+     "T_flat": 2140.0,
+     "n": 1000
+    },
+    "y": {
+     "T_box": 2140.0,
+     "T_flat": 2080.0,
+     "n": 1000
+    }
+   }
+  }
+ }
+}

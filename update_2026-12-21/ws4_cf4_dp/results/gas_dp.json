@@ -1,0 +1,280 @@
+{
+ "grids": {
+  "beam": {
+   "files": 990,
+   "wrong_mixture": 0,
+   "expected": {
+    "cf4": 10.0,
+    "ic4h10": 2.0
+   }
+  },
+  "co2": {
+   "files": 432,
+   "wrong_mixture": 0,
+   "expected": {
+    "co2": 5.0,
+    "ic4h10": 2.0
+   }
+  }
+ },
+ "recipe": [
+  "Same recipe as papers/paper2/hits_daq/sps_resim.gas_dp (the CO2 rows, 2026-11-20):",
+  "    D_p = D_T sqrt(v)",
+  "with D_T from Magboltz (cloud_basics GasGrid on results/air_merged) at the row's water and air from the SPS gas fit",
+  "(rerun/sps_gasfit/results/verdict.json), at the registry field (HV / 28.8 mm), and v the row's own drift velocity",
+  "(median |w| of the inclined view / tan 25.4 deg), since the diffusion acts over the measured drift time.",
+  "",
+  "The grids: 'beam' = Ar/CF4/iC4H10 88/10/2 (all 990 air_merged files carry that composition, water and air replacing"
+ ],
+ "flush": {
+  "switch_s": 74700,
+  "lag_h": 1.72,
+  "tau_h": 3.49
+ },
+ "rows": {
+  "run60_flush__ov01": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 10.045178939164332,
+   "t_wall_median_s": 78644.31221193043,
+   "group": "run60 transition",
+   "cf4_fraction": 0.0,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 168.87961191961318,
+   "Dp_co2_end": 0.005352492421045625,
+   "Dp_cf4_end": 0.005019234475950683,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.005352492421045625
+  },
+  "run60_flush__ov07": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 11.354618360042892,
+   "t_wall_median_s": 91247.76382250042,
+   "group": "run60 transition",
+   "cf4_fraction": 0.5614322573713864,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 162.9762550905854,
+   "Dp_co2_end": 0.005690671197914123,
+   "Dp_cf4_end": 0.005336357498716516,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.005491748057956003
+  },
+  "run60_flush__ov08": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 11.420183615394228,
+   "t_wall_median_s": 91351.34226280774,
+   "group": "run60 transition",
+   "cf4_fraction": 0.5650329759419634,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 162.9383941976924,
+   "Dp_co2_end": 0.005707077440415637,
+   "Dp_cf4_end": 0.005351742252492276,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.005506301341726403
+  },
+  "run60_flush__ov09": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 11.515659883476998,
+   "t_wall_median_s": 93174.79274633915,
+   "group": "run60 transition",
+   "cf4_fraction": 0.6237938503410339,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 162.3205344210071,
+   "Dp_co2_end": 0.00573088425240225,
+   "Dp_cf4_end": 0.005374066800027523,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.0055083037199165396
+  },
+  "run60_flush__ov11": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 11.970819136446389,
+   "t_wall_median_s": 96803.58552834546,
+   "group": "run60 transition",
+   "cf4_fraction": 0.7181675844717609,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 161.32821198041577,
+   "Dp_co2_end": 0.005843044002932565,
+   "Dp_cf4_end": 0.0054792432379169595,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.0055817740862923295
+  },
+  "run60_flush__ov12": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 12.197477528435796,
+   "t_wall_median_s": 98607.8762695592,
+   "group": "run60 transition",
+   "cf4_fraction": 0.755869080505096,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 160.9317876903064,
+   "Dp_co2_end": 0.005898101413381018,
+   "Dp_cf4_end": 0.005530872652952256,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.005620524547900704
+  },
+  "run60_flush__ov13": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 12.392719138413574,
+   "t_wall_median_s": 100422.23054976985,
+   "group": "run60 transition",
+   "cf4_fraction": 0.7886964620507221,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 160.58661381673204,
+   "Dp_co2_end": 0.005945118641942892,
+   "Dp_cf4_end": 0.00557496248550083,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.005653177790950744
+  },
+  "run60_flush__ov14": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 12.570463525525563,
+   "t_wall_median_s": 102237.42607473454,
+   "group": "run60 transition",
+   "cf4_fraction": 0.8171219123841986,
+   "DT_co2_end": 168.87961191961318,
+   "DT_cf4_end": 158.36479601525605,
+   "DT_um_rtcm": 160.2877254394771,
+   "Dp_co2_end": 0.005987601223001536,
+   "Dp_cf4_end": 0.005614800007668728,
+   "co2_end": {
+    "group": "co2_run59",
+    "water": 1.75,
+    "air": 0.13461538461538464
+   },
+   "cf4_end": {
+    "group": "cf4_run62_ladder",
+    "water": 1.85,
+    "air": 0.12307692307692308
+   },
+   "Dp": 0.005682977180989639
+  },
+  "run62_rot25_ladder__d600": {
+   "E_Vcm": 208.5,
+   "v_row_um_ns": 11.067290803724958,
+   "t_wall_median_s": 80042.57772481804,
+   "group": "cf4_run62_ladder",
+   "water": 1.85,
+   "air": 0.12307692307692308,
+   "o2_ppm": 257.84615384615387,
+   "DT_um_rtcm": 167.6540120112208,
+   "v_magboltz_um_ns": 9.842537526848128,
+   "Dp": 0.005577436204830104
+  },
+  "run62_rot25_ladder__d700": {
+   "E_Vcm": 243.2,
+   "v_row_um_ns": 13.207156812838887,
+   "t_wall_median_s": 79664.98875721556,
+   "group": "cf4_run62_ladder",
+   "water": 1.85,
+   "air": 0.12307692307692308,
+   "o2_ppm": 257.84615384615387,
+   "DT_um_rtcm": 158.36479601525605,
+   "v_magboltz_um_ns": 11.743038905253332,
+   "Dp": 0.00575523833022899
+  },
+  "run63_rot25__d575": {
+   "E_Vcm": 199.8,
+   "v_row_um_ns": 10.690938680418357,
+   "t_wall_median_s": 86220.39955170082,
+   "group": "cf4_run63_ladder",
+   "water": 1.8,
+   "air": 0.12307692307692308,
+   "o2_ppm": 257.84615384615387,
+   "DT_um_rtcm": 170.4838359647807,
+   "v_magboltz_um_ns": 9.606854712266124,
+   "Dp": 0.005574310138464013
+  },
+  "run63_rot25__d625": {
+   "E_Vcm": 217.1,
+   "v_row_um_ns": 11.78838219469492,
+   "t_wall_median_s": 86797.68506186141,
+   "group": "cf4_run63_ladder",
+   "water": 1.8,
+   "air": 0.12307692307692308,
+   "o2_ppm": 257.84615384615387,
+   "DT_um_rtcm": 165.923867214879,
+   "v_magboltz_um_ns": 10.580968046348735,
+   "Dp": 0.00569686548848124
+  },
+  "run63_rot25__d675": {
+   "E_Vcm": 234.5,
+   "v_row_um_ns": 12.855042808375472,
+   "t_wall_median_s": 86003.63379070364,
+   "group": "cf4_run63_ladder",
+   "water": 1.8,
+   "air": 0.12307692307692308,
+   "o2_ppm": 257.84615384615387,
+   "DT_um_rtcm": 161.3549596041236,
+   "v_magboltz_um_ns": 11.561333020873597,
+   "Dp": 0.00578520939167986
+  }
+ }
+}

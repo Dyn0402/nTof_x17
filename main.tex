@@ -1,4 +1,4 @@
-% MX17 Paper II -- reconstruction. First prose draft 2026-11-18 (was outline stage). (Paper II split 2026-11-13: the bias law and survey are III,
+% MX17 Paper II -- reconstruction. Second prose draft 2026-12-21 (first: 2026-11-18). (Paper II split 2026-11-13: the bias law and survey are III,
 % papers/tpc_mixing_review/; papers/paper_split_decision/DECISIONS_2026-11-13.md.)
 % Journal: NIM A (decided 2026-11-01, papers/JOURNAL_STRATEGY.md); switch to elsarticle.
 % Author list undecided (PAPER_PLAN C4): plain article for now.
@@ -21,24 +21,31 @@
 
 \title{Reconstructing micro-TPC tracks on resistive strips with a waveform forward model}
 \author{\tbw{author list -- undecided (C4)}}
-\date{First draft, \today}
+\date{Second draft, \today}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In the micro-TPC mode of a Micromegas the angle of a track segment is usually taken from a line through per-strip hit
-times, which is biased because every strip collects charge from several drift depths. We describe a reconstruction
-that fits a forward model of the sampled strip waveforms instead: a straight track, a free charge profile along the
-drift, and three lateral terms (transverse diffusion, the prompt footprint, and the spreading of the charge along the
-resistive strips), with no fitted coupling between strips. Every constant is measured on the chamber's own data, per
-chamber and per run condition. On five resistive-strip chambers with a 30\,mm drift gap, tested with cosmic muons against
-an external tracker, the angle resolution is 0.9 to 1.1\textdegree{} on the two uniform chambers, where the hit line
-gives 2.0 to 2.6\textdegree{} with its scale calibrated on the reference; at a known angle of 25.4\textdegree{} in the
-SPS H4 beam the fit reads $0.98\pm0.03$ of the stage tangent. The same model fitted to hit lists (one time and one
-amplitude per strip) reaches 1.2 to 1.3\textdegree{} on the bench and 1.5 to 2.0\textdegree{} in the beam. The
-resolution is three times the limit set by diffusion; the difference is characterised but not explained. Why single
-hit times fail, and what a hit-based readout must record, are the subject of a companion paper.
+In the micro-TPC mode of a Micromegas, the angle of a track segment is usually taken from a line through the hit times of the
+strips. This line is biased, because every strip collects charge from several drift depths. We describe a reconstruction that
+fits a forward model of the sampled strip waveforms instead. The model contains a straight track, a free charge profile along
+the drift, and three lateral spreads, which are the transverse diffusion, the prompt footprint, and the spreading of the
+charge along the resistive strips. It contains no fitted coupling between strips. We measure its constants on the
+chamber's own data and on its reference tracks, for each chamber and each run condition.
+
+We tested five resistive-strip chambers with cosmic muons against an external tracker. Their drift gap is 30\,mm by design and 28
+to 31\,mm as measured. The main chamber has an angular resolution of 0.76\textdegree{} in X and 0.69\textdegree{} in Y,
+when we use a map of the drift direction for each mounting of the chamber. With a simpler correction it is
+0.99\textdegree{} and 0.90\textdegree. On the same events of the two uniform chambers, a line through the hit times gives 2.0 to
+2.3\textdegree, even when its angle scale is calibrated on the reference. In the SPS H4 beam, at a known angle of
+25.4\textdegree, the reconstructed tangent is 0.98 times the tangent of the stage, which agrees with the known angle within the
+uncertainty of the angle scale of about 6\,\%. The same model fitted to hit lists, with one time and one amplitude per strip, reaches 1.2 to
+1.3\textdegree{} on the bench and 1.5 to 2.0\textdegree{} in the beam.
+
+The resolution is about two times the limit set by the diffusion. Part of the difference comes from the pillars of the amplification
+gap, which are not in the model. We characterize the rest, but we have not found its origin. A companion paper explains why single hit
+times fail and what a hit-based readout must record.
 \end{abstract}
 
 \ifdraftnotes

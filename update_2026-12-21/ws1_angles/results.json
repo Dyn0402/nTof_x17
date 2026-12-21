@@ -1,0 +1,1403 @@
+{
+ "date": "2026-12-21",
+ "workstream": "WS1, bench angles on both footings (PLAN_2026-12-21.md)",
+ "footings": {
+  "map": "per-mounting map of the drift direction (map1, 2026-11-24), cross-validated in five time blocks: Paper I v5 angle",
+  "bow": "pass-1 angle with the quadratic bow correction alone (Paper II draft of 11-18)",
+  "no_map": "tan = (1e3 w - w0)/(kw v): no bow and no map (tiers table, event display)"
+ },
+ "numbers": {
+  "fleet_A_x_map": {
+   "value": 0.76,
+   "unc": 0.005,
+   "unit": "deg",
+   "n": 25422,
+   "row": "Runs 1+2 (two-track re-pass)",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_A_x_bow_same_tracks": {
+   "value": 0.99,
+   "unc": 0.006,
+   "unit": "deg",
+   "n": 25422,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_A_y_map": {
+   "value": 0.69,
+   "unc": 0.005,
+   "unit": "deg",
+   "n": 25359,
+   "row": "Runs 1+2 (two-track re-pass)",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_A_y_bow_same_tracks": {
+   "value": 0.9,
+   "unc": 0.005,
+   "unit": "deg",
+   "n": 25359,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_B_x_map": {
+   "value": 0.8,
+   "unc": 0.007,
+   "unit": "deg",
+   "n": 16746,
+   "row": "c26__mx17_det2_det3_overnight_6-22-26__long_run__mx17_2",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_B_x_bow_same_tracks": {
+   "value": 1.04,
+   "unc": 0.008,
+   "unit": "deg",
+   "n": 16746,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_B_y_map": {
+   "value": 0.9,
+   "unc": 0.009,
+   "unit": "deg",
+   "n": 16675,
+   "row": "c26__mx17_det2_det3_overnight_6-22-26__long_run__mx17_2",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_B_y_bow_same_tracks": {
+   "value": 1.13,
+   "unc": 0.011,
+   "unit": "deg",
+   "n": 16675,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_C_x_map": {
+   "value": 1.08,
+   "unc": 0.015,
+   "unit": "deg",
+   "n": 6565,
+   "row": "g_det6_long",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_C_x_bow_same_tracks": {
+   "value": 1.26,
+   "unc": 0.02,
+   "unit": "deg",
+   "n": 6565,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_C_y_map": {
+   "value": 1.35,
+   "unc": 0.018,
+   "unit": "deg",
+   "n": 6596,
+   "row": "g_det6_long",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_C_y_bow_same_tracks": {
+   "value": 1.51,
+   "unc": 0.021,
+   "unit": "deg",
+   "n": 6596,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_x_map": {
+   "value": 1.03,
+   "unc": 0.027,
+   "unit": "deg",
+   "n": 2689,
+   "row": "g_det7_long",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_x_bow_same_tracks": {
+   "value": 1.18,
+   "unc": 0.03,
+   "unit": "deg",
+   "n": 2689,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_x_bow_all_tracks": {
+   "value": 1.23,
+   "unc": 0.026,
+   "unit": "deg",
+   "n": 2855,
+   "note": "railed tracks included: the footing of the 11-18 tab:fleet",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_x_frac_railed_left_out": {
+   "value": 0.058,
+   "unc": null,
+   "unit": "fraction",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_y_map": {
+   "value": 1.15,
+   "unc": 0.03,
+   "unit": "deg",
+   "n": 2311,
+   "row": "g_det7_long",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_y_bow_same_tracks": {
+   "value": 1.36,
+   "unc": 0.033,
+   "unit": "deg",
+   "n": 2311,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_y_bow_all_tracks": {
+   "value": 1.46,
+   "unc": 0.034,
+   "unit": "deg",
+   "n": 2799,
+   "note": "railed tracks included: the footing of the 11-18 tab:fleet",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_D_y_frac_railed_left_out": {
+   "value": 0.174,
+   "unc": null,
+   "unit": "fraction",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_x_map": {
+   "value": 2.33,
+   "unc": 0.056,
+   "unit": "deg",
+   "n": 5130,
+   "row": "g_det4",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_x_bow_same_tracks": {
+   "value": 2.33,
+   "unc": 0.056,
+   "unit": "deg",
+   "n": 5130,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_x_bow_all_tracks": {
+   "value": 2.41,
+   "unc": 0.05,
+   "unit": "deg",
+   "n": 5579,
+   "note": "railed tracks included: the footing of the 11-18 tab:fleet",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_x_frac_railed_left_out": {
+   "value": 0.08,
+   "unc": null,
+   "unit": "fraction",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_y_map": {
+   "value": 2.02,
+   "unc": 0.063,
+   "unit": "deg",
+   "n": 5546,
+   "row": "g_det4",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_y_bow_same_tracks": {
+   "value": 2.02,
+   "unc": 0.063,
+   "unit": "deg",
+   "n": 5546,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_y_bow_all_tracks": {
+   "value": 2.08,
+   "unc": 0.053,
+   "unit": "deg",
+   "n": 6093,
+   "note": "railed tracks included: the footing of the 11-18 tab:fleet",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_E_y_frac_railed_left_out": {
+   "value": 0.09,
+   "unc": null,
+   "unit": "fraction",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "fleet_paper1_agrees": {
+   "value": true,
+   "unc": null,
+   "unit": "bool",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "sections/09_fleet_outlook.tex:15-27 (tab:fleet), :4-6; main.tex:36; 10_conclusions.tex:6-8; 05_physics_floor.tex:12"
+  },
+  "ratio_A_map_to_floor": {
+   "value": [
+    2.2,
+    2.0
+   ],
+   "unc": null,
+   "unit": "",
+   "note": "A map s68 X, Y over the 0.34-0.36 deg simulated floor (05_physics_floor.tex:6); WS2 owns the floor and the remainder",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/confirm_fleet.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2.json; per_event.npz ($WORK_DATA/claude-jobs/twotrack, d006ab29/p1res) joined to map1 ($WORK_DATA/claude-jobs/d006ab29/map1)",
+   "paper2": "main.tex:40; 05_physics_floor.tex:12-13; 10_conclusions.tex:15"
+  },
+  "fleetfig_H0_range": {
+   "value": [
+    2.03,
+    2.57
+   ],
+   "unc": null,
+   "unit": "deg",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_H0_range_AB": {
+   "value": [
+    2.03,
+    2.27
+   ],
+   "unc": null,
+   "unit": "deg",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "main.tex:37 (hit line on the uniform chambers)"
+  },
+  "fleetfig_W_map_range": {
+   "value": [
+    0.65,
+    1.53
+   ],
+   "unc": null,
+   "unit": "deg",
+   "note": "FD convention (slope + 40 mm tilt removed, |d|<=5), calibration rows",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_W_vt_same_events_range": {
+   "value": [
+    0.73,
+    1.51
+   ],
+   "unc": null,
+   "unit": "deg",
+   "note": "the 10-31 arm on the same events (railed D/E out)",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_pos_H0_um": {
+   "value": [
+    497.0,
+    804.0
+   ],
+   "unc": null,
+   "unit": "um",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_pos_W_um": {
+   "value": [
+    428.0,
+    619.0
+   ],
+   "unc": null,
+   "unit": "um",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_B_eff_W_minus_H0_points": {
+   "value": -0.3,
+   "unc": null,
+   "unit": "points",
+   "W": 92.2,
+   "H0": 92.5,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_B_x": {
+   "value": {
+    "H0": 2.03,
+    "W_map": 0.76,
+    "W_map_plain_noclip": 0.76
+   },
+   "unc": {
+    "H0": 0.043,
+    "W_map": 0.016
+   },
+   "unit": "deg",
+   "n": 3164,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_B_y": {
+   "value": {
+    "H0": 2.22,
+    "W_map": 0.86,
+    "W_map_plain_noclip": 0.88
+   },
+   "unc": {
+    "H0": 0.045,
+    "W_map": 0.016
+   },
+   "unit": "deg",
+   "n": 3177,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_A_eff_W_minus_H0_points": {
+   "value": 0.1,
+   "unc": null,
+   "unit": "points",
+   "W": 93.8,
+   "H0": 93.7,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_A_x": {
+   "value": {
+    "H0": 2.12,
+    "W_map": 0.72,
+    "W_map_plain_noclip": 0.75
+   },
+   "unc": {
+    "H0": 0.026,
+    "W_map": 0.011
+   },
+   "unit": "deg",
+   "n": 6159,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_A_y": {
+   "value": {
+    "H0": 2.27,
+    "W_map": 0.65,
+    "W_map_plain_noclip": 0.68
+   },
+   "unc": {
+    "H0": 0.034,
+    "W_map": 0.009
+   },
+   "unit": "deg",
+   "n": 6165,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_E_eff_W_minus_H0_points": {
+   "value": 4.6,
+   "unc": null,
+   "unit": "points",
+   "W": 44.1,
+   "H0": 39.5,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_E_x": {
+   "value": {
+    "H0": 2.55,
+    "W_map": 1.53,
+    "W_map_plain_noclip": 2.11
+   },
+   "unc": {
+    "H0": 0.042,
+    "W_map": 0.028
+   },
+   "unit": "deg",
+   "n": 4612,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_E_y": {
+   "value": {
+    "H0": 2.45,
+    "W_map": 1.14,
+    "W_map_plain_noclip": 1.71
+   },
+   "unc": {
+    "H0": 0.046,
+    "W_map": 0.022
+   },
+   "unit": "deg",
+   "n": 5049,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_C_eff_W_minus_H0_points": {
+   "value": 1.8,
+   "unc": null,
+   "unit": "points",
+   "W": 76.7,
+   "H0": 74.9,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_C_x": {
+   "value": {
+    "H0": 2.11,
+    "W_map": 1.04,
+    "W_map_plain_noclip": 1.08
+   },
+   "unc": {
+    "H0": 0.03,
+    "W_map": 0.016
+   },
+   "unit": "deg",
+   "n": 6358,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_C_y": {
+   "value": {
+    "H0": 2.52,
+    "W_map": 1.27,
+    "W_map_plain_noclip": 1.34
+   },
+   "unc": {
+    "H0": 0.038,
+    "W_map": 0.017
+   },
+   "unit": "deg",
+   "n": 6406,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_D_eff_W_minus_H0_points": {
+   "value": 4.0,
+   "unc": null,
+   "unit": "points",
+   "W": 70.6,
+   "H0": 66.6,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_D_x": {
+   "value": {
+    "H0": 2.28,
+    "W_map": 0.99,
+    "W_map_plain_noclip": 1.03
+   },
+   "unc": {
+    "H0": 0.05,
+    "W_map": 0.025
+   },
+   "unit": "deg",
+   "n": 2562,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "fleetfig_D_y": {
+   "value": {
+    "H0": 2.57,
+    "W_map": 1.06,
+    "W_map_plain_noclip": 1.14
+   },
+   "unc": {
+    "H0": 0.057,
+    "W_map": 0.023
+   },
+   "unit": "deg",
+   "n": 2227,
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/fleet_map1.py",
+   "input": "$WORK_DATA/paper2_update/ws1/{hits,rays,frames} (fetch_inputs.py, EOS Analysis_rr1, paper1_eff/budget, paper1_floor/frames) + map1 tables",
+   "paper2": "sections/09_fleet_outlook.tex:31-37, fig:fleet (figures/fleet.pdf)"
+  },
+  "tiers_A_run1_x_W": {
+   "value": {
+    "s68": 1.04,
+    "in5": 97.0,
+    "steep": -0.01
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6191,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_x_W_map": {
+   "value": {
+    "s68": 0.71,
+    "in5": 97.0,
+    "steep": 0.02
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6191,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_x_W_bow_block": {
+   "value": {
+    "s68": 0.93,
+    "in5": 97.0,
+    "steep": 0.01
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6191,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_x_H0": {
+   "value": {
+    "s68": 2.06,
+    "in5": 77.0,
+    "steep": 0.35
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6191,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_x_H0_plus_map_corr": {
+   "value": {
+    "s68": 1.98,
+    "in5": 77.0,
+    "steep": 0.34
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6191,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_x_H2c": {
+   "value": {
+    "s68": 1.2,
+    "in5": 86.0,
+    "steep": -0.05
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6191,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_x_H2c_plus_map_corr": {
+   "value": {
+    "s68": 0.87,
+    "in5": 86.0,
+    "steep": -0.12
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6191,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_y_W": {
+   "value": {
+    "s68": 1.01,
+    "in5": 97.0,
+    "steep": 0.03
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6175,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_y_W_map": {
+   "value": {
+    "s68": 0.64,
+    "in5": 97.0,
+    "steep": 0.01
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6175,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_y_W_bow_block": {
+   "value": {
+    "s68": 0.85,
+    "in5": 97.0,
+    "steep": 0.04
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6175,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_y_H0": {
+   "value": {
+    "s68": 2.68,
+    "in5": 65.0,
+    "steep": 0.34
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6175,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_y_H0_plus_map_corr": {
+   "value": {
+    "s68": 2.65,
+    "in5": 66.0,
+    "steep": 0.26
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6175,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_y_H2c": {
+   "value": {
+    "s68": 1.28,
+    "in5": 84.0,
+    "steep": 0.19
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6175,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run1_y_H2c_plus_map_corr": {
+   "value": {
+    "s68": 0.99,
+    "in5": 85.0,
+    "steep": 0.05
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 6175,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_x_W": {
+   "value": {
+    "s68": 1.04,
+    "in5": 96.0,
+    "steep": 0.06
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19202,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_x_W_map": {
+   "value": {
+    "s68": 0.73,
+    "in5": 97.0,
+    "steep": 0.04
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19202,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_x_W_bow_block": {
+   "value": {
+    "s68": 0.94,
+    "in5": 96.0,
+    "steep": 0.08
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19202,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_x_H0": {
+   "value": {
+    "s68": 2.11,
+    "in5": 76.0,
+    "steep": 0.41
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19202,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_x_H0_plus_map_corr": {
+   "value": {
+    "s68": 2.07,
+    "in5": 77.0,
+    "steep": 0.31
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19202,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_x_H2c": {
+   "value": {
+    "s68": 1.2,
+    "in5": 86.0,
+    "steep": 0.11
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19202,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_x_H2c_plus_map_corr": {
+   "value": {
+    "s68": 0.91,
+    "in5": 86.0,
+    "steep": -0.02
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19202,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_y_W": {
+   "value": {
+    "s68": 1.01,
+    "in5": 96.0,
+    "steep": 0.04
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19162,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_y_W_map": {
+   "value": {
+    "s68": 0.66,
+    "in5": 96.0,
+    "steep": 0.02
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19162,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_y_W_bow_block": {
+   "value": {
+    "s68": 0.85,
+    "in5": 96.0,
+    "steep": 0.05
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19162,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_y_H0": {
+   "value": {
+    "s68": 2.61,
+    "in5": 65.0,
+    "steep": 0.27
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19160,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_y_H0_plus_map_corr": {
+   "value": {
+    "s68": 2.59,
+    "in5": 66.0,
+    "steep": 0.16
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19160,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_y_H2c": {
+   "value": {
+    "s68": 1.29,
+    "in5": 84.0,
+    "steep": 0.25
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19162,
+   "indicative": false,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "tiers_A_run2_y_H2c_plus_map_corr": {
+   "value": {
+    "s68": 1.0,
+    "in5": 84.0,
+    "steep": 0.11
+   },
+   "unc": null,
+   "unit": "deg / % / deg",
+   "n": 19162,
+   "indicative": true,
+   "script": "papers/paper2/hits_daq/tiers_map1.py -> make_tiers_table.py",
+   "input": "$WORK_DATA/paper2_hits/eos_tables/tiers_*_det3, $WORK_DATA/paper2_update/ws1/h2c/, map1 tables",
+   "paper2": "tables/tiers.tex (new block), sections/06_hits_vs_waveforms.tex:13-17, caption :46-56"
+  },
+  "event6693_x": {
+   "value": {
+    "reference": 8.99,
+    "hits": 10.36,
+    "fit_no_map_figure": 8.73,
+    "fit_bow_block": 8.87,
+    "fit_map_prod": 8.4,
+    "fit_map_cv": 8.36
+   },
+   "unc": null,
+   "unit": "deg",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/event_display_map1.py",
+   "input": "papers/paper2/figs/out/event_waveforms.json; map1 sat_det3 table",
+   "paper2": "sections/03_hits_fail.tex:10-14, caption :26-28"
+  },
+  "event6693_y": {
+   "value": {
+    "reference": 8.33,
+    "hits": 10.44,
+    "fit_no_map_figure": 8.09,
+    "fit_bow_block": 8.38,
+    "fit_map_prod": 7.96,
+    "fit_map_cv": 7.92
+   },
+   "unc": null,
+   "unit": "deg",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/event_display_map1.py",
+   "input": "papers/paper2/figs/out/event_waveforms.json; map1 sat_det3 table",
+   "paper2": "sections/03_hits_fail.tex:10-14, caption :26-28"
+  },
+  "event_rule_on_map_footing": {
+   "value": {
+    "no_map": {
+     "run": "Run 1",
+     "event_id": 6693,
+     "score": 0.3793222567526676,
+     "rank_of_6693": 1
+    },
+    "map_cv": {
+     "run": "Run 2",
+     "event_id": 49971,
+     "score": 0.38072602633240504,
+     "rank_of_6693": 189
+    }
+   },
+   "unc": null,
+   "unit": "",
+   "note": "the rule of make_event_waveforms.py with d = tan_map(cv) - tan_ref",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/event_display_map1.py",
+   "input": "papers/paper2/figs/out/event_waveforms.json; map1 sat_det3 table",
+   "paper2": "sections/03_hits_fail.tex:10-14, caption :26-28"
+  },
+  "toy_floor_measured_map": {
+   "value": {
+    "x": [
+     0.68,
+     1.01
+    ],
+    "y": [
+     0.66,
+     0.93
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "source": "papers/paper1_v2/figs/out/angle_resolution_v2.json",
+   "sha256": "e2e4adcc90615e434d038c4560bd99d77648a52ba3c12517b0de67c0e14f90ba",
+   "script": "papers/paper2/figs/make_toy_floor.py (--refresh)",
+   "input": "papers/paper2/figs/inputs/toy_floor_measured.json",
+   "paper2": "sections/05_physics_floor.tex:37-44 (fig:toy_floor)"
+  },
+  "toy_floor_measured_bow": {
+   "value": {
+    "x": [
+     0.91,
+     1.07
+    ],
+    "y": [
+     0.85,
+     1.06
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "source": "papers/paper1_v2/figs/out/angle_resolution_v2_pass1.json",
+   "sha256": "6508465f25feb515b3b87ecaf7ecced1d7458afe2577b09ca6be1900aa01aa8e",
+   "script": "papers/paper2/figs/make_toy_floor.py (--refresh)",
+   "input": "papers/paper2/figs/inputs/toy_floor_measured.json",
+   "paper2": "sections/05_physics_floor.tex:37-44 (fig:toy_floor)"
+  },
+  "angle_dep_A_map_within16": {
+   "value": {
+    "x": [
+     0.66,
+     0.84
+    ],
+    "y": [
+     0.65,
+     0.79
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "angle_dep_A_map_outer4": {
+   "value": {
+    "x": [
+     0.81,
+     1.07
+    ],
+    "y": [
+     0.9,
+     0.96
+    ]
+   },
+   "n": {
+    "x": [
+     130,
+     337,
+     322,
+     134
+    ],
+    "y": [
+     53,
+     107,
+     144,
+     60
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "angle_dep_B_map_within16": {
+   "value": {
+    "x": [
+     0.68,
+     0.97
+    ],
+    "y": [
+     0.83,
+     1.01
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "angle_dep_B_map_outer4": {
+   "value": {
+    "x": [
+     0.9,
+     1.08
+    ],
+    "y": [
+     0.84,
+     0.84
+    ]
+   },
+   "n": {
+    "x": [
+     81,
+     184,
+     176,
+     79
+    ],
+    "y": [
+     51
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "angle_dep_A_bow_within16": {
+   "value": {
+    "x": [
+     0.9,
+     1.08
+    ],
+    "y": [
+     0.84,
+     0.98
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "angle_dep_A_bow_outer4": {
+   "value": {
+    "x": [
+     1.0,
+     1.04
+    ],
+    "y": [
+     0.82,
+     1.18
+    ]
+   },
+   "n": {
+    "x": [
+     130,
+     337,
+     322,
+     134
+    ],
+    "y": [
+     53,
+     107,
+     144,
+     60
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "angle_dep_B_bow_within16": {
+   "value": {
+    "x": [
+     0.98,
+     1.09
+    ],
+    "y": [
+     1.01,
+     1.2
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "angle_dep_B_bow_outer4": {
+   "value": {
+    "x": [
+     1.0,
+     1.18
+    ],
+    "y": [
+     1.18,
+     1.18
+    ]
+   },
+   "n": {
+    "x": [
+     81,
+     184,
+     176,
+     79
+    ],
+    "y": [
+     51
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:7-8",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "field_scan_A_map": {
+   "value": {
+    "x": [
+     0.68,
+     0.78
+    ],
+    "y": [
+     0.66,
+     0.8
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "fields_gapA_Vcm": [
+    177.0,
+    390.0
+   ],
+   "fields_design_Vcm": [
+    167.0,
+    367.0
+   ],
+   "n_per_point": [
+    640,
+    681,
+    654,
+    6198,
+    654
+   ],
+   "note": "drift HV 500-1100 V at 490 V, incl. the Run 1 operating point (1000 V)",
+   "paper2": "sections/09_fleet_outlook.tex:10",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "field_scan_A_bow": {
+   "value": {
+    "x": [
+     0.92,
+     0.98
+    ],
+    "y": [
+     0.87,
+     1.0
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "fields_gapA_Vcm": [
+    177.0,
+    390.0
+   ],
+   "fields_design_Vcm": [
+    167.0,
+    367.0
+   ],
+   "n_per_point": [
+    640,
+    681,
+    654,
+    6198,
+    654
+   ],
+   "note": "drift HV 500-1100 V at 490 V, incl. the Run 1 operating point (1000 V)",
+   "paper2": "sections/09_fleet_outlook.tex:10",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "field_scan_A_300V": {
+   "value": {
+    "x": 1.96,
+    "y": 2.04
+   },
+   "unc": null,
+   "unit": "deg",
+   "field_gapA_Vcm": 106,
+   "note": "column outside the window; map not used",
+   "paper2": "(TR T4: 2.0 deg at 100 V/cm on 30 mm)",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "gain_scan_A_map_425_505": {
+   "value": {
+    "x": [
+     0.68,
+     0.81
+    ],
+    "y": [
+     0.62,
+     0.74
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:8-9",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "gain_scan_A_map_510_525": {
+   "value": {
+    "x": [
+     0.86,
+     1.09
+    ],
+    "y": [
+     0.85,
+     1.08
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:8-9",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "gain_scan_A_bow_425_505": {
+   "value": {
+    "x": [
+     0.91,
+     1.03
+    ],
+    "y": [
+     0.8,
+     0.96
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:8-9",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "gain_scan_A_bow_510_525": {
+   "value": {
+    "x": [
+     1.04,
+     1.3
+    ],
+    "y": [
+     1.01,
+     1.31
+    ]
+   },
+   "unc": null,
+   "unit": "deg",
+   "paper2": "sections/09_fleet_outlook.tex:8-9",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  },
+  "gain_scan_A_scale_map": {
+   "value": {
+    "x": [
+     0.995,
+     1.004
+    ],
+    "y": [
+     0.997,
+     1.005
+    ]
+   },
+   "unc": null,
+   "unit": "",
+   "paper2": "sections/09_fleet_outlook.tex:8-9",
+   "script": "papers/paper2/update_2026-12-21/ws1_angles/sec7_map.py",
+   "input": "papers/paper1_v2/figs/out/angle_resolution_v2{,_pass1}.json; per_event.npz of the drift- and gain-scan rows ($WORK_DATA/claude-jobs/d006ab29/p1res) + map1 tables"
+  }
+ }
+}

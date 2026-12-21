@@ -1,0 +1,28 @@
+{
+ "format": "claude-hub-review/1",
+ "title": "Paper III, bibliography: the titles of Papers I and II (2026-12-21)",
+ "target": "../../../tpc_mixing_review/refs.bib",
+ "intro": "Paper III cites Papers I and II by their titles from before the split. Both titles changed. These two suggestions take the titles from the two papers' title pages.",
+ "hunks": [
+  {
+   "id": "1",
+   "title": "Paper I title",
+   "note": "Title of Paper I v5 (papers/paper1_v5/main.tex \\title; the same string as paperI in papers/paper1_v2/refs.bib). Audit crosspaper 1e, 'P3 refs.bib'.",
+   "old": "title  = {Resistive-strip Micromegas micro-TPCs for the X17 search at n\\_TOF: detector and performance},",
+   "new": "  title  = {Resistive {Micromegas} {TPCs} for an {X17} search: design, production and performance},",
+   "oldDisplay": "title = Resistive-strip Micromegas micro-TPCs for the X17 search at n_TOF: detector and performance,",
+   "newDisplay": "title = Resistive Micromegas TPCs for an X17 search: design, production and performance,",
+   "status": "pending"
+  },
+  {
+   "id": "2",
+   "title": "Paper II title (pre-split title)",
+   "note": "'Why hit times fail' was the title before the split of 2026-11-13; that part is now Paper III itself. Title from papers/paper2/main.tex \\title (and paperII in papers/paper1_v2/refs.bib). Audit crosspaper 1e.",
+   "old": "title  = {Reconstructing micro-TPC tracks on resistive strips: why hit times fail, and a waveform forward model},",
+   "new": "  title  = {Reconstructing micro-{TPC} tracks on resistive strips with a waveform forward model},",
+   "oldDisplay": "title = Reconstructing micro-TPC tracks on resistive strips: why hit times fail, and a waveform forward model,",
+   "newDisplay": "title = Reconstructing micro-TPC tracks on resistive strips with a waveform forward model,",
+   "status": "pending"
+  }
+ ]
+}

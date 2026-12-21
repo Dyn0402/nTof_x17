@@ -1,0 +1,2315 @@
+{
+ "about": "ratio_conventions.py -- WS3 step 2: the known-angle ratio of chamber E in each convention, CF4 and run 60 apart.",
+ "script": "papers/paper2/update_2026-12-21/ws3_known_angle/ratio_conventions.py",
+ "inputs": {
+  "known_angle": "rerun/paper1_spsfigs/results/known_angle.json",
+  "t_estimators": "papers/paper2/update_2026-12-21/ws3_known_angle/results_t_estimators.json",
+  "kw_y": 0.9608639429304104,
+  "v_bundle": 33.0,
+  "T_input_ns": 923.6363636363637,
+  "g_sps_col": 28.8,
+  "g_geom": 28.6,
+  "g_err": 0.5,
+  "T_bench_xwidth_ns": 932.1150878616139,
+  "T_bench_xwidth_err": 12.870155837823146,
+  "ws4": "papers/paper2/update_2026-12-21/ws4_cf4_dp/results/results.json"
+ },
+ "estimator_factors": {
+  "xwidth": {
+   "per_row": {
+    "run62_rot25_ladder__d600": 0.9884,
+    "run62_rot25_ladder__d700": 1.0143,
+    "run63_rot25__d575": 0.9733,
+    "run63_rot25__d625": 1.0091,
+    "run63_rot25__d675": 0.9884
+   },
+   "mean": 0.9947,
+   "rms": 0.0168
+  },
+  "box_beamstack": {
+   "per_row": {
+    "run62_rot25_ladder__d600": 1.07,
+    "run62_rot25_ladder__d700": 1.0598,
+    "run63_rot25__d575": 1.0645,
+    "run63_rot25__d625": 1.0642,
+    "run63_rot25__d675": 1.0638
+   },
+   "mean": 1.0645,
+   "rms": 0.0036
+  },
+  "box_aligned": {
+   "per_row": {
+    "run62_rot25_ladder__d600": 1.108,
+    "run62_rot25_ladder__d700": 1.1124,
+    "run63_rot25__d575": 1.1025,
+    "run63_rot25__d625": 1.1263,
+    "run63_rot25__d675": 1.0934
+   },
+   "mean": 1.1085,
+   "rms": 0.0122
+  },
+  "flat_aligned": {
+   "per_row": {
+    "run62_rot25_ladder__d600": 0.986,
+    "run62_rot25_ladder__d700": 1.0239,
+    "run63_rot25__d575": 0.9753,
+    "run63_rot25__d625": 1.015,
+    "run63_rot25__d675": 0.9932
+   },
+   "mean": 0.9987,
+   "rms": 0.0202
+  }
+ },
+ "conventions": {
+  "c_as_now": {
+   "how": "R_c: tan_known.py as published (28.8 mm, bench k_w,Y)",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 1.0062,
+    "rms": 0.0115,
+    "err_mean": 0.0051,
+    "corr_terms": {},
+    "err_total": 0.0051,
+    "rows": [
+     0.9988,
+     1.0013,
+     1.0171,
+     0.994,
+     1.0198
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9755,
+    "rms": 0.0358,
+    "err_mean": 0.0126,
+    "corr_terms": {},
+    "err_total": 0.0126,
+    "rows": [
+     1.0577,
+     0.9514,
+     0.9676,
+     0.9793,
+     0.9377,
+     0.9691,
+     0.9728,
+     0.968
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.9873,
+    "rms": 0.0321,
+    "err_mean": 0.0089,
+    "corr_terms": {},
+    "err_total": 0.0089,
+    "rows": [
+     1.0577,
+     0.9514,
+     0.9676,
+     0.9793,
+     0.9377,
+     0.9691,
+     0.9728,
+     0.968,
+     0.9988,
+     1.0013,
+     1.0171,
+     0.994,
+     1.0198
+    ]
+   }
+  },
+  "c_as_now_g28.6": {
+   "how": "as now with v_col on 28.6 mm (README); still carries 1/k_w",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 1.0133,
+    "rms": 0.0116,
+    "err_mean": 0.0052,
+    "corr_terms": {
+     "gap": 0.0177
+    },
+    "err_total": 0.0185,
+    "rows": [
+     1.0058,
+     1.0083,
+     1.0242,
+     1.001,
+     1.027
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9823,
+    "rms": 0.036,
+    "err_mean": 0.0127,
+    "corr_terms": {
+     "gap": 0.0172
+    },
+    "err_total": 0.0214,
+    "rows": [
+     1.0651,
+     0.958,
+     0.9743,
+     0.9861,
+     0.9443,
+     0.9759,
+     0.9796,
+     0.9747
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.9942,
+    "rms": 0.0324,
+    "err_mean": 0.009,
+    "corr_terms": {
+     "gap": 0.0174
+    },
+    "err_total": 0.0196,
+    "rows": [
+     1.0651,
+     0.958,
+     0.9743,
+     0.9861,
+     0.9443,
+     0.9759,
+     0.9796,
+     0.9747,
+     1.0058,
+     1.0083,
+     1.0242,
+     1.001,
+     1.027
+    ]
+   }
+  },
+  "b_no_bench_factor": {
+   "how": "tan = 1e3 w T_prod / 28.6 mm; T_prod = vbox (mean X,Y box)",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 0.9736,
+    "rms": 0.0111,
+    "err_mean": 0.005,
+    "corr_terms": {
+     "gap": 0.017
+    },
+    "err_total": 0.0177,
+    "rows": [
+     0.9665,
+     0.9689,
+     0.9841,
+     0.9618,
+     0.9868
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9438,
+    "rms": 0.0346,
+    "err_mean": 0.0122,
+    "corr_terms": {
+     "gap": 0.0165
+    },
+    "err_total": 0.0205,
+    "rows": [
+     1.0235,
+     0.9205,
+     0.9362,
+     0.9475,
+     0.9073,
+     0.9377,
+     0.9413,
+     0.9366
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.9553,
+    "rms": 0.0311,
+    "err_mean": 0.0086,
+    "corr_terms": {
+     "gap": 0.0167
+    },
+    "err_total": 0.0188,
+    "rows": [
+     1.0235,
+     0.9205,
+     0.9362,
+     0.9475,
+     0.9073,
+     0.9377,
+     0.9413,
+     0.9366,
+     0.9665,
+     0.9689,
+     0.9841,
+     0.9618,
+     0.9868
+    ]
+   }
+  },
+  "a_audit_Tinput": {
+   "how": "beam T = vbox (box, mean X,Y), bench T = 923.6 ns (input; x_width estimator)",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 0.9508,
+    "rms": 0.0109,
+    "err_mean": 0.0049,
+    "corr_terms": {
+     "gap transfer": 0.0166
+    },
+    "err_total": 0.0173,
+    "rows": [
+     0.9438,
+     0.9462,
+     0.961,
+     0.9393,
+     0.9636
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9217,
+    "rms": 0.0338,
+    "err_mean": 0.0119,
+    "corr_terms": {
+     "gap transfer": 0.0161
+    },
+    "err_total": 0.0201,
+    "rows": [
+     0.9994,
+     0.8989,
+     0.9142,
+     0.9253,
+     0.8861,
+     0.9157,
+     0.9192,
+     0.9146
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.9329,
+    "rms": 0.0304,
+    "err_mean": 0.0084,
+    "corr_terms": {
+     "gap transfer": 0.0163
+    },
+    "err_total": 0.0184,
+    "rows": [
+     0.9994,
+     0.8989,
+     0.9142,
+     0.9253,
+     0.8861,
+     0.9157,
+     0.9192,
+     0.9146,
+     0.9438,
+     0.9462,
+     0.961,
+     0.9393,
+     0.9636
+    ]
+   }
+  },
+  "a_mixed_Txw": {
+   "how": "beam T = vbox (box, mean X,Y), bench T = x_width 932.1 ns (Paper I v x T): mixed estimators",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 0.9421,
+    "rms": 0.0108,
+    "err_mean": 0.0048,
+    "corr_terms": {
+     "gap transfer": 0.0165,
+     "T_bench": 0.013
+    },
+    "err_total": 0.0215,
+    "rows": [
+     0.9352,
+     0.9375,
+     0.9523,
+     0.9307,
+     0.9548
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9133,
+    "rms": 0.0335,
+    "err_mean": 0.0118,
+    "corr_terms": {
+     "gap transfer": 0.016,
+     "T_bench": 0.0126
+    },
+    "err_total": 0.0235,
+    "rows": [
+     0.9904,
+     0.8908,
+     0.9059,
+     0.9169,
+     0.878,
+     0.9074,
+     0.9108,
+     0.9063
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.9244,
+    "rms": 0.0301,
+    "err_mean": 0.0083,
+    "corr_terms": {
+     "gap transfer": 0.0162,
+     "T_bench": 0.0128
+    },
+    "err_total": 0.0222,
+    "rows": [
+     0.9904,
+     0.8908,
+     0.9059,
+     0.9169,
+     0.878,
+     0.9074,
+     0.9108,
+     0.9063,
+     0.9352,
+     0.9375,
+     0.9523,
+     0.9307,
+     0.9548
+    ]
+   }
+  },
+  "a_same_estimator_xwidth": {
+   "how": "beam T and bench T both by xwidth on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 0.937,
+    "rms": 0.0113,
+    "err_mean": 0.005,
+    "corr_terms": {
+     "gap transfer": 0.0164,
+     "T_bench": 0.0129
+    },
+    "err_total": 0.0215,
+    "rows": [
+     0.9243,
+     0.951,
+     0.9269,
+     0.9392,
+     0.9438
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9085,
+    "rms": 0.0333,
+    "err_mean": 0.0118,
+    "corr_terms": {
+     "gap transfer": 0.0159,
+     "T_bench": 0.0125,
+     "estimator factor (run 60 takes the CF4 mean)": 0.0153
+    },
+    "err_total": 0.028,
+    "rows": [
+     0.9851,
+     0.886,
+     0.9011,
+     0.912,
+     0.8733,
+     0.9026,
+     0.906,
+     0.9015
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.9195,
+    "rms": 0.03,
+    "err_mean": 0.0083,
+    "corr_terms": {
+     "gap transfer": 0.0161,
+     "T_bench": 0.0127,
+     "estimator factor (run 60 takes the CF4 mean)": 0.0155
+    },
+    "err_total": 0.027,
+    "rows": [
+     0.9851,
+     0.886,
+     0.9011,
+     0.912,
+     0.8733,
+     0.9026,
+     0.906,
+     0.9015,
+     0.9243,
+     0.951,
+     0.9269,
+     0.9392,
+     0.9438
+    ]
+   }
+  },
+  "b_beam_estimator_xwidth": {
+   "how": "(b) with the beam T from xwidth on the in-time head-on X sample",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 0.9683,
+    "rms": 0.0117,
+    "err_mean": 0.0052,
+    "corr_terms": {
+     "gap": 0.0169
+    },
+    "err_total": 0.0177,
+    "rows": [
+     0.9552,
+     0.9827,
+     0.9579,
+     0.9706,
+     0.9753
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9388,
+    "rms": 0.0344,
+    "err_mean": 0.0122,
+    "corr_terms": {
+     "gap": 0.0164
+    },
+    "err_total": 0.0204,
+    "rows": [
+     1.018,
+     0.9157,
+     0.9313,
+     0.9425,
+     0.9025,
+     0.9328,
+     0.9363,
+     0.9316
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.9502,
+    "rms": 0.031,
+    "err_mean": 0.0086,
+    "corr_terms": {
+     "gap": 0.0166
+    },
+    "err_total": 0.0187,
+    "rows": [
+     1.018,
+     0.9157,
+     0.9313,
+     0.9425,
+     0.9025,
+     0.9328,
+     0.9363,
+     0.9316,
+     0.9552,
+     0.9827,
+     0.9579,
+     0.9706,
+     0.9753
+    ]
+   }
+  },
+  "a_same_estimator_box_beamstack": {
+   "how": "beam T and bench T both by box_beamstack on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 1.0329,
+    "rms": 0.0118,
+    "err_mean": 0.0053,
+    "corr_terms": {
+     "gap transfer": 0.0181,
+     "T_bench": 0.0195
+    },
+    "err_total": 0.0271,
+    "rows": [
+     1.0306,
+     1.0234,
+     1.0441,
+     1.0202,
+     1.0462
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 1.0013,
+    "rms": 0.0367,
+    "err_mean": 0.013,
+    "corr_terms": {
+     "gap transfer": 0.0175,
+     "T_bench": 0.0189,
+     "estimator factor (run 60 takes the CF4 mean)": 0.0034
+    },
+    "err_total": 0.029,
+    "rows": [
+     1.0858,
+     0.9766,
+     0.9932,
+     1.0052,
+     0.9626,
+     0.9948,
+     0.9986,
+     0.9936
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 1.0135,
+    "rms": 0.033,
+    "err_mean": 0.0092,
+    "corr_terms": {
+     "gap transfer": 0.0177,
+     "T_bench": 0.0191,
+     "estimator factor (run 60 takes the CF4 mean)": 0.0035
+    },
+    "err_total": 0.0278,
+    "rows": [
+     1.0858,
+     0.9766,
+     0.9932,
+     1.0052,
+     0.9626,
+     0.9948,
+     0.9986,
+     0.9936,
+     1.0306,
+     1.0234,
+     1.0441,
+     1.0202,
+     1.0462
+    ]
+   }
+  },
+  "b_beam_estimator_box_beamstack": {
+   "how": "(b) with the beam T from box_beamstack on the in-time head-on X sample",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 1.0364,
+    "rms": 0.0119,
+    "err_mean": 0.0053,
+    "corr_terms": {
+     "gap": 0.0181
+    },
+    "err_total": 0.0189,
+    "rows": [
+     1.0341,
+     1.0268,
+     1.0476,
+     1.0236,
+     1.0497
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 1.0047,
+    "rms": 0.0368,
+    "err_mean": 0.013,
+    "corr_terms": {
+     "gap": 0.0176
+    },
+    "err_total": 0.0219,
+    "rows": [
+     1.0894,
+     0.9799,
+     0.9966,
+     1.0086,
+     0.9658,
+     0.9982,
+     1.002,
+     0.997
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 1.0169,
+    "rms": 0.0331,
+    "err_mean": 0.0092,
+    "corr_terms": {
+     "gap": 0.0178
+    },
+    "err_total": 0.02,
+    "rows": [
+     1.0894,
+     0.9799,
+     0.9966,
+     1.0086,
+     0.9658,
+     0.9982,
+     1.002,
+     0.997,
+     1.0341,
+     1.0268,
+     1.0476,
+     1.0236,
+     1.0497
+    ]
+   }
+  },
+  "a_same_estimator_box_aligned": {
+   "how": "beam T and bench T both by box_aligned on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 1.0192,
+    "rms": 0.0052,
+    "err_mean": 0.0023,
+    "corr_terms": {
+     "gap transfer": 0.0178,
+     "T_bench": 0.0149
+    },
+    "err_total": 0.0234,
+    "rows": [
+     1.0114,
+     1.018,
+     1.0247,
+     1.0232,
+     1.019
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9882,
+    "rms": 0.0362,
+    "err_mean": 0.0128,
+    "corr_terms": {
+     "gap transfer": 0.0173,
+     "T_bench": 0.0145,
+     "estimator factor (run 60 takes the CF4 mean)": 0.0109
+    },
+    "err_total": 0.0281,
+    "rows": [
+     1.0715,
+     0.9638,
+     0.9802,
+     0.992,
+     0.95,
+     0.9818,
+     0.9855,
+     0.9806
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 1.0001,
+    "rms": 0.032,
+    "err_mean": 0.0089,
+    "corr_terms": {
+     "gap transfer": 0.0175,
+     "T_bench": 0.0146,
+     "estimator factor (run 60 takes the CF4 mean)": 0.011
+    },
+    "err_total": 0.0268,
+    "rows": [
+     1.0715,
+     0.9638,
+     0.9802,
+     0.992,
+     0.95,
+     0.9818,
+     0.9855,
+     0.9806,
+     1.0114,
+     1.018,
+     1.0247,
+     1.0232,
+     1.019
+    ]
+   }
+  },
+  "b_beam_estimator_box_aligned": {
+   "how": "(b) with the beam T from box_aligned on the in-time head-on X sample",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 1.0792,
+    "rms": 0.0055,
+    "err_mean": 0.0025,
+    "corr_terms": {
+     "gap": 0.0189
+    },
+    "err_total": 0.019,
+    "rows": [
+     1.0708,
+     1.0778,
+     1.0849,
+     1.0833,
+     1.0789
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 1.0463,
+    "rms": 0.0384,
+    "err_mean": 0.0136,
+    "corr_terms": {
+     "gap": 0.0183
+    },
+    "err_total": 0.0228,
+    "rows": [
+     1.1345,
+     1.0204,
+     1.0378,
+     1.0504,
+     1.0058,
+     1.0395,
+     1.0434,
+     1.0382
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 1.0589,
+    "rms": 0.0339,
+    "err_mean": 0.0094,
+    "corr_terms": {
+     "gap": 0.0185
+    },
+    "err_total": 0.0208,
+    "rows": [
+     1.1345,
+     1.0204,
+     1.0378,
+     1.0504,
+     1.0058,
+     1.0395,
+     1.0434,
+     1.0382,
+     1.0708,
+     1.0778,
+     1.0849,
+     1.0833,
+     1.0789
+    ]
+   }
+  },
+  "a_same_estimator_flat_aligned": {
+   "how": "beam T and bench T both by flat_aligned on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 0.9182,
+    "rms": 0.0149,
+    "err_mean": 0.0067,
+    "corr_terms": {
+     "gap transfer": 0.0161,
+     "T_bench": 0.014
+    },
+    "err_total": 0.0224,
+    "rows": [
+     0.9,
+     0.937,
+     0.9065,
+     0.922,
+     0.9256
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.8902,
+    "rms": 0.0326,
+    "err_mean": 0.0115,
+    "corr_terms": {
+     "gap transfer": 0.0156,
+     "T_bench": 0.0136,
+     "estimator factor (run 60 takes the CF4 mean)": 0.018
+    },
+    "err_total": 0.0298,
+    "rows": [
+     0.9653,
+     0.8683,
+     0.8831,
+     0.8937,
+     0.8558,
+     0.8845,
+     0.8878,
+     0.8834
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.901,
+    "rms": 0.0299,
+    "err_mean": 0.0083,
+    "corr_terms": {
+     "gap transfer": 0.0158,
+     "T_bench": 0.0138,
+     "estimator factor (run 60 takes the CF4 mean)": 0.0183
+    },
+    "err_total": 0.029,
+    "rows": [
+     0.9653,
+     0.8683,
+     0.8831,
+     0.8937,
+     0.8558,
+     0.8845,
+     0.8878,
+     0.8834,
+     0.9,
+     0.937,
+     0.9065,
+     0.922,
+     0.9256
+    ]
+   }
+  },
+  "b_beam_estimator_flat_aligned": {
+   "how": "(b) with the beam T from flat_aligned on the in-time head-on X sample",
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "n": 5,
+    "mean": 0.9722,
+    "rms": 0.0158,
+    "err_mean": 0.0071,
+    "corr_terms": {
+     "gap": 0.017
+    },
+    "err_total": 0.0184,
+    "rows": [
+     0.9529,
+     0.9921,
+     0.9598,
+     0.9762,
+     0.98
+    ]
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "n": 8,
+    "mean": 0.9426,
+    "rms": 0.0346,
+    "err_mean": 0.0122,
+    "corr_terms": {
+     "gap": 0.0165
+    },
+    "err_total": 0.0205,
+    "rows": [
+     1.0221,
+     0.9193,
+     0.935,
+     0.9463,
+     0.9061,
+     0.9365,
+     0.94,
+     0.9354
+    ]
+   },
+   "all 13": {
+    "n": 13,
+    "mean": 0.954,
+    "rms": 0.0317,
+    "err_mean": 0.0088,
+    "corr_terms": {
+     "gap": 0.0167
+    },
+    "err_total": 0.0189,
+    "rows": [
+     1.0221,
+     0.9193,
+     0.935,
+     0.9463,
+     0.9061,
+     0.9365,
+     0.94,
+     0.9354,
+     0.9529,
+     0.9921,
+     0.9598,
+     0.9762,
+     0.98
+    ]
+   }
+  }
+ },
+ "row_keys": {
+  "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": [
+   "run62_rot25_ladder__d600",
+   "run62_rot25_ladder__d700",
+   "run63_rot25__d575",
+   "run63_rot25__d625",
+   "run63_rot25__d675"
+  ],
+  "run 60 (8 settings, CO2 -> CF4 change)": [
+   "run60_flush__ov01",
+   "run60_flush__ov07",
+   "run60_flush__ov08",
+   "run60_flush__ov09",
+   "run60_flush__ov11",
+   "run60_flush__ov12",
+   "run60_flush__ov13",
+   "run60_flush__ov14"
+  ],
+  "all 13": [
+   "run60_flush__ov01",
+   "run60_flush__ov07",
+   "run60_flush__ov08",
+   "run60_flush__ov09",
+   "run60_flush__ov11",
+   "run60_flush__ov12",
+   "run60_flush__ov13",
+   "run60_flush__ov14",
+   "run62_rot25_ladder__d600",
+   "run62_rot25_ladder__d700",
+   "run63_rot25__d575",
+   "run63_rot25__d625",
+   "run63_rot25__d675"
+  ]
+ },
+ "estimator_envelope": {
+  "a": {
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "per_estimator": {
+     "xwidth": 0.937,
+     "box_beamstack": 1.0329,
+     "box_aligned": 1.0192,
+     "flat_aligned": 0.9182
+    },
+    "lo": 0.9182,
+    "hi": 1.0329,
+    "mid": 0.976,
+    "half_range": 0.057
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "per_estimator": {
+     "xwidth": 0.9085,
+     "box_beamstack": 1.0013,
+     "box_aligned": 0.9882,
+     "flat_aligned": 0.8902
+    },
+    "lo": 0.8902,
+    "hi": 1.0013,
+    "mid": 0.946,
+    "half_range": 0.056
+   },
+   "all 13": {
+    "per_estimator": {
+     "xwidth": 0.9195,
+     "box_beamstack": 1.0135,
+     "box_aligned": 1.0001,
+     "flat_aligned": 0.901
+    },
+    "lo": 0.901,
+    "hi": 1.0135,
+    "mid": 0.957,
+    "half_range": 0.056
+   }
+  },
+  "b": {
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "per_estimator": {
+     "xwidth": 0.9683,
+     "box_beamstack": 1.0364,
+     "box_aligned": 1.0792,
+     "flat_aligned": 0.9722
+    },
+    "lo": 0.9683,
+    "hi": 1.0792,
+    "mid": 1.024,
+    "half_range": 0.055
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "per_estimator": {
+     "xwidth": 0.9388,
+     "box_beamstack": 1.0047,
+     "box_aligned": 1.0463,
+     "flat_aligned": 0.9426
+    },
+    "lo": 0.9388,
+    "hi": 1.0463,
+    "mid": 0.993,
+    "half_range": 0.054
+   },
+   "all 13": {
+    "per_estimator": {
+     "xwidth": 0.9502,
+     "box_beamstack": 1.0169,
+     "box_aligned": 1.0589,
+     "flat_aligned": 0.954
+    },
+    "lo": 0.9502,
+    "hi": 1.0589,
+    "mid": 1.005,
+    "half_range": 0.054
+   }
+  }
+ },
+ "bench_reading_b": {
+  "xwidth": {
+   "T_bench_ns": 932.1,
+   "value": 1.0334,
+   "err": 0.023
+  },
+  "box_beamstack": {
+   "T_bench_ns": 905.0,
+   "value": 1.0034,
+   "err": 0.0258
+  },
+  "box_aligned": {
+   "T_bench_ns": 955.0,
+   "value": 1.0588,
+   "err": 0.0241
+  },
+  "flat_aligned": {
+   "T_bench_ns": 955.0,
+   "value": 1.0588,
+   "err": 0.0246
+  }
+ },
+ "summary": {
+  "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+   "c_as_now": {
+    "value": 1.0062,
+    "uncertainty": 0.0051,
+    "rms": 0.0115,
+    "err_mean": 0.0051
+   },
+   "c_as_now_g28.6": {
+    "value": 1.0133,
+    "uncertainty": 0.0185,
+    "rms": 0.0116,
+    "err_mean": 0.0052
+   },
+   "b_no_bench_factor": {
+    "value": 0.9736,
+    "uncertainty": 0.0177,
+    "rms": 0.0111,
+    "err_mean": 0.005
+   },
+   "a_audit_Tinput": {
+    "value": 0.9508,
+    "uncertainty": 0.0173,
+    "rms": 0.0109,
+    "err_mean": 0.0049
+   },
+   "a_same_estimator_xwidth": {
+    "value": 0.937,
+    "uncertainty": 0.0215,
+    "rms": 0.0113,
+    "err_mean": 0.005
+   },
+   "a_with_estimator_envelope": {
+    "value": 0.976,
+    "uncertainty": 0.061,
+    "range": [
+     0.9182,
+     1.0329
+    ]
+   },
+   "b_with_estimator_envelope": {
+    "value": 1.024,
+    "uncertainty": 0.058,
+    "range": [
+     0.9683,
+     1.0792
+    ]
+   }
+  },
+  "run 60 (8 settings, CO2 -> CF4 change)": {
+   "c_as_now": {
+    "value": 0.9755,
+    "uncertainty": 0.0126,
+    "rms": 0.0358,
+    "err_mean": 0.0126
+   },
+   "c_as_now_g28.6": {
+    "value": 0.9823,
+    "uncertainty": 0.0214,
+    "rms": 0.036,
+    "err_mean": 0.0127
+   },
+   "b_no_bench_factor": {
+    "value": 0.9438,
+    "uncertainty": 0.0205,
+    "rms": 0.0346,
+    "err_mean": 0.0122
+   },
+   "a_audit_Tinput": {
+    "value": 0.9217,
+    "uncertainty": 0.0201,
+    "rms": 0.0338,
+    "err_mean": 0.0119
+   },
+   "a_same_estimator_xwidth": {
+    "value": 0.9085,
+    "uncertainty": 0.028,
+    "rms": 0.0333,
+    "err_mean": 0.0118
+   },
+   "a_with_estimator_envelope": {
+    "value": 0.946,
+    "uncertainty": 0.063,
+    "range": [
+     0.8902,
+     1.0013
+    ]
+   },
+   "b_with_estimator_envelope": {
+    "value": 0.993,
+    "uncertainty": 0.058,
+    "range": [
+     0.9388,
+     1.0463
+    ]
+   }
+  },
+  "all 13": {
+   "c_as_now": {
+    "value": 0.9873,
+    "uncertainty": 0.0089,
+    "rms": 0.0321,
+    "err_mean": 0.0089
+   },
+   "c_as_now_g28.6": {
+    "value": 0.9942,
+    "uncertainty": 0.0196,
+    "rms": 0.0324,
+    "err_mean": 0.009
+   },
+   "b_no_bench_factor": {
+    "value": 0.9553,
+    "uncertainty": 0.0188,
+    "rms": 0.0311,
+    "err_mean": 0.0086
+   },
+   "a_audit_Tinput": {
+    "value": 0.9329,
+    "uncertainty": 0.0184,
+    "rms": 0.0304,
+    "err_mean": 0.0084
+   },
+   "a_same_estimator_xwidth": {
+    "value": 0.9195,
+    "uncertainty": 0.027,
+    "rms": 0.03,
+    "err_mean": 0.0083
+   },
+   "a_with_estimator_envelope": {
+    "value": 0.957,
+    "uncertainty": 0.062,
+    "range": [
+     0.901,
+     1.0135
+    ]
+   },
+   "b_with_estimator_envelope": {
+    "value": 1.005,
+    "uncertainty": 0.057,
+    "range": [
+     0.9502,
+     1.0589
+    ]
+   }
+  }
+ },
+ "toy": "results_t_toy.json (t_toy.py): uniform-charge estimators (x_width, flat) read 1-8 % short for a column that loses 37-70 % of its charge; the gradient box reads 0.5-4 % long",
+ "Dp": "Magboltz D_p of each setting (WS4, papers/paper2/update_2026-12-21/ws4_cf4_dp/results/results.json): every convention times s_y per setting",
+ "s_y": {
+  "run62_rot25_ladder__d600": 1.0041,
+  "run62_rot25_ladder__d700": 1.00733,
+  "run63_rot25__d575": 1.005,
+  "run63_rot25__d625": 1.005,
+  "run63_rot25__d675": 1.00548,
+  "run60_flush__ov01": 1.01472,
+  "run60_flush__ov07": 1.00639,
+  "run60_flush__ov08": 1.00349,
+  "run60_flush__ov09": 0.99828,
+  "run60_flush__ov11": 1.00632,
+  "run60_flush__ov12": 1.00818,
+  "run60_flush__ov13": 1.01058,
+  "run60_flush__ov14": 1.00959
+ },
+ "bench_Dp": {
+  "conventions": {
+   "c_as_now": {
+    "how": "R_c: tan_known.py as published (28.8 mm, bench k_w,Y)",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 1.0008,
+     "rms": 0.0115,
+     "err_mean": 0.0051,
+     "corr_terms": {},
+     "err_total": 0.0051,
+     "rows": [
+      0.9948,
+      0.9941,
+      1.012,
+      0.9891,
+      1.0143
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9684,
+     "rms": 0.0332,
+     "err_mean": 0.0117,
+     "corr_terms": {},
+     "err_total": 0.0117,
+     "rows": [
+      1.0424,
+      0.9453,
+      0.9642,
+      0.981,
+      0.9318,
+      0.9613,
+      0.9626,
+      0.9588
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9809,
+     "rms": 0.0309,
+     "err_mean": 0.0086,
+     "corr_terms": {},
+     "err_total": 0.0086,
+     "rows": [
+      1.0424,
+      0.9453,
+      0.9642,
+      0.981,
+      0.9318,
+      0.9613,
+      0.9626,
+      0.9588,
+      0.9948,
+      0.9941,
+      1.012,
+      0.9891,
+      1.0143
+     ]
+    }
+   },
+   "c_as_now_g28.6": {
+    "how": "as now with v_col on 28.6 mm (README); still carries 1/k_w",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 1.0078,
+     "rms": 0.0115,
+     "err_mean": 0.0052,
+     "corr_terms": {
+      "gap": 0.0176
+     },
+     "err_total": 0.0184,
+     "rows": [
+      1.0017,
+      1.001,
+      1.0191,
+      0.996,
+      1.0214
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9752,
+     "rms": 0.0334,
+     "err_mean": 0.0118,
+     "corr_terms": {
+      "gap": 0.017
+     },
+     "err_total": 0.0207,
+     "rows": [
+      1.0497,
+      0.9519,
+      0.9709,
+      0.9878,
+      0.9384,
+      0.968,
+      0.9694,
+      0.9655
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9878,
+     "rms": 0.0311,
+     "err_mean": 0.0086,
+     "corr_terms": {
+      "gap": 0.0173
+     },
+     "err_total": 0.0193,
+     "rows": [
+      1.0497,
+      0.9519,
+      0.9709,
+      0.9878,
+      0.9384,
+      0.968,
+      0.9694,
+      0.9655,
+      1.0017,
+      1.001,
+      1.0191,
+      0.996,
+      1.0214
+     ]
+    }
+   },
+   "b_no_bench_factor": {
+    "how": "tan = 1e3 w T_prod / 28.6 mm; T_prod = vbox (mean X,Y box)",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 0.9684,
+     "rms": 0.0111,
+     "err_mean": 0.005,
+     "corr_terms": {
+      "gap": 0.0169
+     },
+     "err_total": 0.0176,
+     "rows": [
+      0.9625,
+      0.9618,
+      0.9792,
+      0.957,
+      0.9814
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.937,
+     "rms": 0.0321,
+     "err_mean": 0.0113,
+     "corr_terms": {
+      "gap": 0.0164
+     },
+     "err_total": 0.0199,
+     "rows": [
+      1.0086,
+      0.9147,
+      0.9329,
+      0.9492,
+      0.9016,
+      0.9301,
+      0.9314,
+      0.9277
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9491,
+     "rms": 0.0299,
+     "err_mean": 0.0083,
+     "corr_terms": {
+      "gap": 0.0166
+     },
+     "err_total": 0.0185,
+     "rows": [
+      1.0086,
+      0.9147,
+      0.9329,
+      0.9492,
+      0.9016,
+      0.9301,
+      0.9314,
+      0.9277,
+      0.9625,
+      0.9618,
+      0.9792,
+      0.957,
+      0.9814
+     ]
+    }
+   },
+   "a_audit_Tinput": {
+    "how": "beam T = vbox (box, mean X,Y), bench T = 923.6 ns (input; x_width estimator)",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 0.9457,
+     "rms": 0.0108,
+     "err_mean": 0.0048,
+     "corr_terms": {
+      "gap transfer": 0.0165
+     },
+     "err_total": 0.0172,
+     "rows": [
+      0.9399,
+      0.9393,
+      0.9562,
+      0.9346,
+      0.9584
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9151,
+     "rms": 0.0313,
+     "err_mean": 0.0111,
+     "corr_terms": {
+      "gap transfer": 0.016
+     },
+     "err_total": 0.0195,
+     "rows": [
+      0.9849,
+      0.8932,
+      0.9111,
+      0.9269,
+      0.8805,
+      0.9083,
+      0.9096,
+      0.9059
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9268,
+     "rms": 0.0292,
+     "err_mean": 0.0081,
+     "corr_terms": {
+      "gap transfer": 0.0162
+     },
+     "err_total": 0.0181,
+     "rows": [
+      0.9849,
+      0.8932,
+      0.9111,
+      0.9269,
+      0.8805,
+      0.9083,
+      0.9096,
+      0.9059,
+      0.9399,
+      0.9393,
+      0.9562,
+      0.9346,
+      0.9584
+     ]
+    }
+   },
+   "a_mixed_Txw": {
+    "how": "beam T = vbox (box, mean X,Y), bench T = x_width 932.1 ns (Paper I v x T): mixed estimators",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 0.9371,
+     "rms": 0.0107,
+     "err_mean": 0.0048,
+     "corr_terms": {
+      "gap transfer": 0.0164,
+      "T_bench": 0.0129
+     },
+     "err_total": 0.0214,
+     "rows": [
+      0.9314,
+      0.9307,
+      0.9475,
+      0.9261,
+      0.9496
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9067,
+     "rms": 0.031,
+     "err_mean": 0.011,
+     "corr_terms": {
+      "gap transfer": 0.0159,
+      "T_bench": 0.0125
+     },
+     "err_total": 0.023,
+     "rows": [
+      0.976,
+      0.8851,
+      0.9028,
+      0.9185,
+      0.8725,
+      0.9,
+      0.9013,
+      0.8977
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9184,
+     "rms": 0.0289,
+     "err_mean": 0.008,
+     "corr_terms": {
+      "gap transfer": 0.0161,
+      "T_bench": 0.0127
+     },
+     "err_total": 0.022,
+     "rows": [
+      0.976,
+      0.8851,
+      0.9028,
+      0.9185,
+      0.8725,
+      0.9,
+      0.9013,
+      0.8977,
+      0.9314,
+      0.9307,
+      0.9475,
+      0.9261,
+      0.9496
+     ]
+    }
+   },
+   "a_same_estimator_xwidth": {
+    "how": "beam T and bench T both by xwidth on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 0.932,
+     "rms": 0.0103,
+     "err_mean": 0.0046,
+     "corr_terms": {
+      "gap transfer": 0.0163,
+      "T_bench": 0.0129
+     },
+     "err_total": 0.0213,
+     "rows": [
+      0.9205,
+      0.944,
+      0.9223,
+      0.9345,
+      0.9387
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9019,
+     "rms": 0.0309,
+     "err_mean": 0.0109,
+     "corr_terms": {
+      "gap transfer": 0.0158,
+      "T_bench": 0.0125,
+      "estimator factor (run 60 takes the CF4 mean)": 0.0152
+     },
+     "err_total": 0.0275,
+     "rows": [
+      0.9708,
+      0.8804,
+      0.898,
+      0.9136,
+      0.8679,
+      0.8953,
+      0.8965,
+      0.8929
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9135,
+     "rms": 0.0287,
+     "err_mean": 0.008,
+     "corr_terms": {
+      "gap transfer": 0.016,
+      "T_bench": 0.0126,
+      "estimator factor (run 60 takes the CF4 mean)": 0.0154
+     },
+     "err_total": 0.0267,
+     "rows": [
+      0.9708,
+      0.8804,
+      0.898,
+      0.9136,
+      0.8679,
+      0.8953,
+      0.8965,
+      0.8929,
+      0.9205,
+      0.944,
+      0.9223,
+      0.9345,
+      0.9387
+     ]
+    }
+   },
+   "b_beam_estimator_xwidth": {
+    "how": "(b) with the beam T from xwidth on the in-time head-on X sample",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 0.9632,
+     "rms": 0.0106,
+     "err_mean": 0.0047,
+     "corr_terms": {
+      "gap": 0.0168
+     },
+     "err_total": 0.0175,
+     "rows": [
+      0.9513,
+      0.9756,
+      0.9531,
+      0.9657,
+      0.97
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9321,
+     "rms": 0.0319,
+     "err_mean": 0.0113,
+     "corr_terms": {
+      "gap": 0.0163
+     },
+     "err_total": 0.0198,
+     "rows": [
+      1.0033,
+      0.9099,
+      0.928,
+      0.9441,
+      0.8969,
+      0.9252,
+      0.9265,
+      0.9228
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.944,
+     "rms": 0.0297,
+     "err_mean": 0.0082,
+     "corr_terms": {
+      "gap": 0.0165
+     },
+     "err_total": 0.0184,
+     "rows": [
+      1.0033,
+      0.9099,
+      0.928,
+      0.9441,
+      0.8969,
+      0.9252,
+      0.9265,
+      0.9228,
+      0.9513,
+      0.9756,
+      0.9531,
+      0.9657,
+      0.97
+     ]
+    }
+   },
+   "a_same_estimator_box_beamstack": {
+    "how": "beam T and bench T both by box_beamstack on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 1.0274,
+     "rms": 0.0121,
+     "err_mean": 0.0054,
+     "corr_terms": {
+      "gap transfer": 0.018,
+      "T_bench": 0.0194
+     },
+     "err_total": 0.027,
+     "rows": [
+      1.0264,
+      1.0159,
+      1.0389,
+      1.0151,
+      1.0405
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9941,
+     "rms": 0.034,
+     "err_mean": 0.012,
+     "corr_terms": {
+      "gap transfer": 0.0174,
+      "T_bench": 0.0187,
+      "estimator factor (run 60 takes the CF4 mean)": 0.0034
+     },
+     "err_total": 0.0285,
+     "rows": [
+      1.07,
+      0.9704,
+      0.9898,
+      1.007,
+      0.9565,
+      0.9868,
+      0.9882,
+      0.9842
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 1.0069,
+     "rms": 0.0318,
+     "err_mean": 0.0088,
+     "corr_terms": {
+      "gap transfer": 0.0176,
+      "T_bench": 0.019,
+      "estimator factor (run 60 takes the CF4 mean)": 0.0034
+     },
+     "err_total": 0.0276,
+     "rows": [
+      1.07,
+      0.9704,
+      0.9898,
+      1.007,
+      0.9565,
+      0.9868,
+      0.9882,
+      0.9842,
+      1.0264,
+      1.0159,
+      1.0389,
+      1.0151,
+      1.0405
+     ]
+    }
+   },
+   "b_beam_estimator_box_beamstack": {
+    "how": "(b) with the beam T from box_beamstack on the in-time head-on X sample",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 1.0308,
+     "rms": 0.0121,
+     "err_mean": 0.0054,
+     "corr_terms": {
+      "gap": 0.018
+     },
+     "err_total": 0.0188,
+     "rows": [
+      1.0299,
+      1.0194,
+      1.0424,
+      1.0185,
+      1.044
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9974,
+     "rms": 0.0342,
+     "err_mean": 0.0121,
+     "corr_terms": {
+      "gap": 0.0174
+     },
+     "err_total": 0.0212,
+     "rows": [
+      1.0736,
+      0.9737,
+      0.9931,
+      1.0103,
+      0.9598,
+      0.9901,
+      0.9915,
+      0.9875
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 1.0103,
+     "rms": 0.0319,
+     "err_mean": 0.0088,
+     "corr_terms": {
+      "gap": 0.0177
+     },
+     "err_total": 0.0197,
+     "rows": [
+      1.0736,
+      0.9737,
+      0.9931,
+      1.0103,
+      0.9598,
+      0.9901,
+      0.9915,
+      0.9875,
+      1.0299,
+      1.0194,
+      1.0424,
+      1.0185,
+      1.044
+     ]
+    }
+   },
+   "a_same_estimator_box_aligned": {
+    "how": "beam T and bench T both by box_aligned on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 1.0138,
+     "rms": 0.0051,
+     "err_mean": 0.0023,
+     "corr_terms": {
+      "gap transfer": 0.0177,
+      "T_bench": 0.0148
+     },
+     "err_total": 0.0232,
+     "rows": [
+      1.0072,
+      1.0106,
+      1.0196,
+      1.0181,
+      1.0135
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.981,
+     "rms": 0.0336,
+     "err_mean": 0.0119,
+     "corr_terms": {
+      "gap transfer": 0.0172,
+      "T_bench": 0.0144,
+      "estimator factor (run 60 takes the CF4 mean)": 0.0108
+     },
+     "err_total": 0.0275,
+     "rows": [
+      1.056,
+      0.9577,
+      0.9768,
+      0.9937,
+      0.944,
+      0.9738,
+      0.9752,
+      0.9713
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9936,
+     "rms": 0.0307,
+     "err_mean": 0.0085,
+     "corr_terms": {
+      "gap transfer": 0.0174,
+      "T_bench": 0.0146,
+      "estimator factor (run 60 takes the CF4 mean)": 0.011
+     },
+     "err_total": 0.0266,
+     "rows": [
+      1.056,
+      0.9577,
+      0.9768,
+      0.9937,
+      0.944,
+      0.9738,
+      0.9752,
+      0.9713,
+      1.0072,
+      1.0106,
+      1.0196,
+      1.0181,
+      1.0135
+     ]
+    }
+   },
+   "b_beam_estimator_box_aligned": {
+    "how": "(b) with the beam T from box_aligned on the in-time head-on X sample",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 1.0734,
+     "rms": 0.0054,
+     "err_mean": 0.0024,
+     "corr_terms": {
+      "gap": 0.0188
+     },
+     "err_total": 0.0189,
+     "rows": [
+      1.0665,
+      1.07,
+      1.0795,
+      1.0779,
+      1.073
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 1.0387,
+     "rms": 0.0356,
+     "err_mean": 0.0126,
+     "corr_terms": {
+      "gap": 0.0182
+     },
+     "err_total": 0.0221,
+     "rows": [
+      1.1181,
+      1.014,
+      1.0342,
+      1.0522,
+      0.9995,
+      1.0311,
+      1.0325,
+      1.0284
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 1.0521,
+     "rms": 0.0325,
+     "err_mean": 0.009,
+     "corr_terms": {
+      "gap": 0.0184
+     },
+     "err_total": 0.0205,
+     "rows": [
+      1.1181,
+      1.014,
+      1.0342,
+      1.0522,
+      0.9995,
+      1.0311,
+      1.0325,
+      1.0284,
+      1.0665,
+      1.07,
+      1.0795,
+      1.0779,
+      1.073
+     ]
+    }
+   },
+   "a_same_estimator_flat_aligned": {
+    "how": "beam T and bench T both by flat_aligned on the head-on X view (beam: in-time sample); run-60 rows take the mean CF4 factor",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 0.9133,
+     "rms": 0.0139,
+     "err_mean": 0.0062,
+     "corr_terms": {
+      "gap transfer": 0.016,
+      "T_bench": 0.014
+     },
+     "err_total": 0.0221,
+     "rows": [
+      0.8963,
+      0.9302,
+      0.902,
+      0.9174,
+      0.9206
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.8838,
+     "rms": 0.0303,
+     "err_mean": 0.0107,
+     "corr_terms": {
+      "gap transfer": 0.0155,
+      "T_bench": 0.0135,
+      "estimator factor (run 60 takes the CF4 mean)": 0.0179
+     },
+     "err_total": 0.0293,
+     "rows": [
+      0.9513,
+      0.8628,
+      0.88,
+      0.8953,
+      0.8504,
+      0.8773,
+      0.8785,
+      0.875
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.8952,
+     "rms": 0.0287,
+     "err_mean": 0.0079,
+     "corr_terms": {
+      "gap transfer": 0.0156,
+      "T_bench": 0.0137,
+      "estimator factor (run 60 takes the CF4 mean)": 0.0181
+     },
+     "err_total": 0.0287,
+     "rows": [
+      0.9513,
+      0.8628,
+      0.88,
+      0.8953,
+      0.8504,
+      0.8773,
+      0.8785,
+      0.875,
+      0.8963,
+      0.9302,
+      0.902,
+      0.9174,
+      0.9206
+     ]
+    }
+   },
+   "b_beam_estimator_flat_aligned": {
+    "how": "(b) with the beam T from flat_aligned on the in-time head-on X sample",
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "n": 5,
+     "mean": 0.967,
+     "rms": 0.0147,
+     "err_mean": 0.0066,
+     "corr_terms": {
+      "gap": 0.0169
+     },
+     "err_total": 0.0181,
+     "rows": [
+      0.949,
+      0.9848,
+      0.955,
+      0.9714,
+      0.9747
+     ]
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "n": 8,
+     "mean": 0.9358,
+     "rms": 0.032,
+     "err_mean": 0.0113,
+     "corr_terms": {
+      "gap": 0.0164
+     },
+     "err_total": 0.0199,
+     "rows": [
+      1.0073,
+      0.9135,
+      0.9317,
+      0.9479,
+      0.9004,
+      0.9289,
+      0.9302,
+      0.9265
+     ]
+    },
+    "all 13": {
+     "n": 13,
+     "mean": 0.9478,
+     "rms": 0.0303,
+     "err_mean": 0.0084,
+     "corr_terms": {
+      "gap": 0.0166
+     },
+     "err_total": 0.0186,
+     "rows": [
+      1.0073,
+      0.9135,
+      0.9317,
+      0.9479,
+      0.9004,
+      0.9289,
+      0.9302,
+      0.9265,
+      0.949,
+      0.9848,
+      0.955,
+      0.9714,
+      0.9747
+     ]
+    }
+   }
+  },
+  "estimator_envelope": {
+   "a": {
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "per_estimator": {
+      "xwidth": 0.932,
+      "box_beamstack": 1.0274,
+      "box_aligned": 1.0138,
+      "flat_aligned": 0.9133
+     },
+     "lo": 0.9133,
+     "hi": 1.0274,
+     "mid": 0.97,
+     "half_range": 0.057
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "per_estimator": {
+      "xwidth": 0.9019,
+      "box_beamstack": 0.9941,
+      "box_aligned": 0.981,
+      "flat_aligned": 0.8838
+     },
+     "lo": 0.8838,
+     "hi": 0.9941,
+     "mid": 0.939,
+     "half_range": 0.055
+    },
+    "all 13": {
+     "per_estimator": {
+      "xwidth": 0.9135,
+      "box_beamstack": 1.0069,
+      "box_aligned": 0.9936,
+      "flat_aligned": 0.8952
+     },
+     "lo": 0.8952,
+     "hi": 1.0069,
+     "mid": 0.951,
+     "half_range": 0.056
+    }
+   },
+   "b": {
+    "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+     "per_estimator": {
+      "xwidth": 0.9632,
+      "box_beamstack": 1.0308,
+      "box_aligned": 1.0734,
+      "flat_aligned": 0.967
+     },
+     "lo": 0.9632,
+     "hi": 1.0734,
+     "mid": 1.018,
+     "half_range": 0.055
+    },
+    "run 60 (8 settings, CO2 -> CF4 change)": {
+     "per_estimator": {
+      "xwidth": 0.9321,
+      "box_beamstack": 0.9974,
+      "box_aligned": 1.0387,
+      "flat_aligned": 0.9358
+     },
+     "lo": 0.9321,
+     "hi": 1.0387,
+     "mid": 0.985,
+     "half_range": 0.053
+    },
+    "all 13": {
+     "per_estimator": {
+      "xwidth": 0.944,
+      "box_beamstack": 1.0103,
+      "box_aligned": 1.0521,
+      "flat_aligned": 0.9478
+     },
+     "lo": 0.944,
+     "hi": 1.0521,
+     "mid": 0.998,
+     "half_range": 0.054
+    }
+   }
+  },
+  "summary": {
+   "CF4 (5 settings, Ar/CF4/iC4H10 88/10/2)": {
+    "c_as_now": {
+     "value": 1.0008,
+     "uncertainty": 0.0051,
+     "rms": 0.0115,
+     "err_mean": 0.0051
+    },
+    "c_as_now_g28.6": {
+     "value": 1.0078,
+     "uncertainty": 0.0184,
+     "rms": 0.0115,
+     "err_mean": 0.0052
+    },
+    "b_no_bench_factor": {
+     "value": 0.9684,
+     "uncertainty": 0.0176,
+     "rms": 0.0111,
+     "err_mean": 0.005
+    },
+    "a_audit_Tinput": {
+     "value": 0.9457,
+     "uncertainty": 0.0172,
+     "rms": 0.0108,
+     "err_mean": 0.0048
+    },
+    "a_same_estimator_xwidth": {
+     "value": 0.932,
+     "uncertainty": 0.0213,
+     "rms": 0.0103,
+     "err_mean": 0.0046
+    },
+    "a_with_estimator_envelope": {
+     "value": 0.97,
+     "uncertainty": 0.061,
+     "range": [
+      0.9133,
+      1.0274
+     ]
+    },
+    "b_with_estimator_envelope": {
+     "value": 1.018,
+     "uncertainty": 0.058,
+     "range": [
+      0.9632,
+      1.0734
+     ]
+    }
+   },
+   "run 60 (8 settings, CO2 -> CF4 change)": {
+    "c_as_now": {
+     "value": 0.9684,
+     "uncertainty": 0.0117,
+     "rms": 0.0332,
+     "err_mean": 0.0117
+    },
+    "c_as_now_g28.6": {
+     "value": 0.9752,
+     "uncertainty": 0.0207,
+     "rms": 0.0334,
+     "err_mean": 0.0118
+    },
+    "b_no_bench_factor": {
+     "value": 0.937,
+     "uncertainty": 0.0199,
+     "rms": 0.0321,
+     "err_mean": 0.0113
+    },
+    "a_audit_Tinput": {
+     "value": 0.9151,
+     "uncertainty": 0.0195,
+     "rms": 0.0313,
+     "err_mean": 0.0111
+    },
+    "a_same_estimator_xwidth": {
+     "value": 0.9019,
+     "uncertainty": 0.0275,
+     "rms": 0.0309,
+     "err_mean": 0.0109
+    },
+    "a_with_estimator_envelope": {
+     "value": 0.939,
+     "uncertainty": 0.061,
+     "range": [
+      0.8838,
+      0.9941
+     ]
+    },
+    "b_with_estimator_envelope": {
+     "value": 0.985,
+     "uncertainty": 0.057,
+     "range": [
+      0.9321,
+      1.0387
+     ]
+    }
+   },
+   "all 13": {
+    "c_as_now": {
+     "value": 0.9809,
+     "uncertainty": 0.0086,
+     "rms": 0.0309,
+     "err_mean": 0.0086
+    },
+    "c_as_now_g28.6": {
+     "value": 0.9878,
+     "uncertainty": 0.0193,
+     "rms": 0.0311,
+     "err_mean": 0.0086
+    },
+    "b_no_bench_factor": {
+     "value": 0.9491,
+     "uncertainty": 0.0185,
+     "rms": 0.0299,
+     "err_mean": 0.0083
+    },
+    "a_audit_Tinput": {
+     "value": 0.9268,
+     "uncertainty": 0.0181,
+     "rms": 0.0292,
+     "err_mean": 0.0081
+    },
+    "a_same_estimator_xwidth": {
+     "value": 0.9135,
+     "uncertainty": 0.0267,
+     "rms": 0.0287,
+     "err_mean": 0.008
+    },
+    "a_with_estimator_envelope": {
+     "value": 0.951,
+     "uncertainty": 0.062,
+     "range": [
+      0.8952,
+      1.0069
+     ]
+    },
+    "b_with_estimator_envelope": {
+     "value": 0.998,
+     "uncertainty": 0.057,
+     "range": [
+      0.944,
+      1.0521
+     ]
+    }
+   }
+  },
+  "Dp": "the pass: chamber E bench D_p = 0.020 (values before WS4)"
+ }
+}

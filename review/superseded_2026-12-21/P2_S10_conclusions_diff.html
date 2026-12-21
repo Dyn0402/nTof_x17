@@ -1,0 +1,29 @@
+<!doctype html><meta charset='utf-8'><title>Paper II, Conclusions: update of 2026-12-21</title><style>
+body{font:16px/1.55 Georgia,'Times New Roman',serif;color:#222;max-width:860px;margin:2em auto;padding:0 1.2em;background:#fff}
+h1{font-size:1.5em;margin-bottom:.2em} h2{font-size:1.25em;margin-top:2em;border-bottom:1px solid #ccc;padding-bottom:.2em}
+h3{font-size:1.08em;margin-top:1.6em}
+.meta{font:14px/1.5 system-ui,sans-serif;color:#444;background:#f5f5f2;border:1px solid #ddd;border-radius:6px;padding:.7em 1em}
+del{color:#b3261e;background:#fdecea;text-decoration:line-through;text-decoration-thickness:1px}
+ins{color:#17632b;background:#e3f4e6;text-decoration:none}
+p{margin:.7em 0} p.same{color:#8a8a8a}
+p.float{font-size:.9em;border-left:3px solid #bbb;padding-left:.8em;margin-left:.2em}
+p.row{font:13px/1.4 system-ui,sans-serif;margin:.15em 0 .15em 1.2em}
+.note{font:14px/1.45 system-ui,sans-serif;background:#eef3fb;border-left:4px solid #3b6fc4;border-radius:0 6px 6px 0;
+ padding:.5em .9em;margin:1.6em 0 .4em}
+.note b{color:#1f4a94}
+.pil{color:#b3261e;font-weight:bold}
+</style>
+<h1>Paper II, Conclusions: update of 2026-12-21</h1>
+<div class='meta'>Running text: <b>247</b> words now, <b>366</b> proposed (+48 %). <br><del>red, struck through</del>: text that is removed. <ins>green</ins>: text that is new. Black: text that stays. Gray paragraphs do not change. A blue box is a note on the paragraph below it. A red ¶ marks two paragraphs that become one. References are written out as numbers; drafting boxes are not shown.</div>
+<h2>Conclusions</h2>
+<p class='same'>A forward model of the sampled strip signals, with the drift diffusion, the prompt footprint and the spreading along the resistive strips as its only lateral terms and no fitted coupling between strips, reconstructs micro-TPC track</p>
+<div class='note'><b>1. Constants:</b> measured on the chamber and its reference tracks: Audit crosspaper/findings.md 1c; same wording as the abstract hunk 1 and Section 1 hunk 6.</div>
+<p class=''>segments on a resistive-strip Micromegas without the bias of hit times. All of its constants are measured on the chamber&#x27;s own <del>data,</del> <ins>data and its reference tracks,</ins> per chamber and per run condition. <del>On</del></p>
+<div class='note'><b>2. The bench results on both footings; the hit line:</b> D1 and D3. WS1 results.json fleet_{A..E}_{x,y}_map and _bow_same_tracks (A 0.76/0.69 and 0.99/0.90, B 0.80/0.90, C 1.08/1.35, D 1.03/1.15, E 2.33/2.02 without a map), identical to Paper I and to Section 7 hunk 2. Hit line on A and B: fleet_map1.json H0 2.03-2.27 (audit resolution_floor #18). The semicolon becomes a full stop, so &#x27;at&#x27; becomes &#x27;At&#x27;. The known-angle clause and its value 0.98 +- 0.03 are NOT changed: pending D2.</div>
+<p class=''><ins>We tested the method on</ins> five chambers on a cosmic <del>bench it gives</del> <ins>bench. With the map of the drift direction as the last step of the calibration, chamber A has</ins> an angle resolution of <del>0.9 to 1.1° on the two uniform chambers and 1.2 to 2.4° on the three with known defects, where</del> <ins>0.76° in X and 0.69° in Y, and chamber B, the second uniform chamber, 0.80° and 0.90°. With the bow correction alone the resolution of chamber A is 0.99° and 0.90°. The three chambers with known defects reach 1.03 to 1.35° (C and D, with the map) and 2.0 to 2.3° (E, which has no map). On the uniform chambers</ins> the hit line gives 2.0 to <del>2.6°</del> <ins>2.3°,</ins> even with its angle scale calibrated on the <del>reference; at</del> <ins>reference. At</ins> a known angle of 25.4° in the SPS beam it reads 0.98±0.03 of the stage tangent.</p>
+<p class='same'>Fitting the same model to hit lists, one time and one amplitude per strip, removes the bias of the hit line and</p>
+<div class='note'><b>3. Hit lists:</b> both waveform numbers are without the map; the colon: D1: the 1.0 deg of tab:tiers is without the bow correction and without the map (Section 6 hunks 1 and 7; with the map the waveform fit gives 0.7 deg). &#x27;A third&#x27;: tab:tiers SPS H2c in5 66-70 %. The colon and the compressed contrast (&#x27;helps the hits and does not replace&#x27;) are written out.</div>
+<p class=''>halves its spread on the bench (1.2 to 1.3° against 1.0° for the <del>waveforms), but</del> <ins>waveforms, both without the map). However, it</ins> leaves a third of the beam planes more than 5° <del>off: the model helps the hits and</del> <ins>off. The model therefore improves the hit lists, but it</ins> does not replace the samples.</p>
+<div class='note'><b>4. About two times the diffusion limit; the pillars; both views:</b> WS2 paper_numbers: ratio_measured_to_floor 1.8-2.3; floor 0.30-0.35 deg over the five chambers (Section 5; audit resolution_floor #19: &#x27;0.34&#x27; was chamber A only); pillar_share_of_X_remainder2 0.18-0.28; Y remainder 0.3-0.6 deg (remainder_clean_Y). The semicolon is split.</div>
+<p class=''><del>The resolution is three</del></p>
+<p class=''><ins>With the map, the resolution of chambers A and B is about two</ins> times the limit set by transverse diffusion, <del>0.34°.</del> <ins>0.30 to 0.35°.</ins> The reference, the alignment and the known event conditions do not account for the <del>difference; it</del> <ins>difference. The pillars of the amplification gap, which the model does not contain, account for about a quarter of the squared remainder on clean events in the X view. The rest</ins> behaves as a fluctuation of the charge pattern from event to event that is larger in the data than in our <del>simulation, and</del> <ins>simulation. It is present in both views, and it</ins> is the main open point of the method.</p>
