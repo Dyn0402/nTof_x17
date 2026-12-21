@@ -20,8 +20,8 @@ HUNKS = [
          start=r'''\Cref{tab:fleet} gives the angle resolution of each on its long run''',
          end=r'''chamber~E, whose amplification is not uniform, 2.1 to 2.4\textdegree{}~\cite{paperI}.''',
          new=r'''\Cref{tab:fleet} gives the angle resolution of each chamber for tracks in the interior of the active area. It
-gives two values per view, on the same tracks. The first value uses the angle map of the mounting, which is the last
-step of the calibration chain and gives the angles of~\cite{paperI}. The second value uses the correction of the bow
+gives two values per view, on the same tracks. The first value uses the map of the drift direction, which is the last
+step of the calibration chain and gives the angles of~\cite{paperI}. The second value uses the bow correction
 alone. As in~\cite{paperI}, chamber~A is the main chamber of this paper, and the other four support it. With the map,
 chamber~A reaches 0.76\textdegree{} in X and 0.69\textdegree{} in Y. With the bow correction alone it reaches 0.99 and
 0.90\textdegree. Chamber~B, the second uniform chamber, reaches 0.80 and 0.90\textdegree{} with the map. Chambers C
@@ -63,8 +63,8 @@ voltage divided by the measured gap of the chamber, which is 28.19\,mm for chamb
          start=r'''\caption{Angle resolution $s_{68}$ of the waveform fit against the reference, per view, on each chamber's long run''',
          end=r'''(interior of the active area; the widths include the reference's error). Chamber~D: half of the X view.}''',
          new=r'''\caption{Angle resolution $s_{68}$ of the waveform fit against the reference, per view, for tracks in the
-  interior of the active area. \emph{Map}: with the angle map of the mounting, cross-validated in blocks of time, as
-  in~\cite{paperI}. \emph{Bow only}: with the correction of the bow alone, on the same tracks. Chamber~A: Runs 1 and 2
+  interior of the active area. \emph{Map}: with the map of the drift direction, cross-validated in blocks of time, as
+  in~\cite{paperI}. \emph{Bow only}: with the bow correction alone, on the same tracks. Chamber~A: Runs 1 and 2
   of~\cite{paperI}. Chambers B to E: their long runs. On chamber~C, the tracks whose charge column reaches the end of
   the depth grid of the fit are kept with a rescaled angle. On chambers D and E these tracks are left
   out~\cite{paperItr}. Chamber~D: the X view only on the half of the board that its map covers. Chamber~E has no map.
@@ -96,7 +96,7 @@ voltage divided by the measured gap of the chamber, which is 28.19\,mm for chamb
          end=r'''within 5\,mm of the reference is the same within 1 to 5 points.''',
          new=r'''\Cref{fig:fleet} compares the waveform fit with the hit chain that was in production before it, on the same events
 of the five chambers. The angle scale of the hit line is calibrated on the reference per run, and the waveform fit
-uses the angle map of the mounting. In this comparison both have the mean dependence of the residual on angle and
+uses the map of the drift direction. In this comparison both have the mean dependence of the residual on angle and
 position removed, and $s_{68}$ is taken over the residuals within 5\textdegree. The hit line then has a resolution of
 2.0 to 2.6\textdegree, and 2.0 to 2.3\textdegree{} on the uniform chambers A and B. The waveform fit has a resolution
 of 0.65 to 1.53\textdegree. The position at the mesh has a core width of 500 to 805\,\textmu m from the hits and 430
@@ -113,7 +113,7 @@ on chambers A and B. On chambers C, D and E the efficiency of the waveform fit i
   (angle scale calibrated on the reference per run) and of the waveform fit.}''',
          new=r'''\caption{Five chambers, the same events: (a) angle resolution, (b) core width of the position residual at the
   mesh and (c) efficiency within 5\,mm of the reference, for the hit chain (grey, with its angle scale calibrated on
-  the reference per run) and for the waveform fit (blue, with the angle map of the mounting). Dark bars: X view. Light
+  the reference per run) and for the waveform fit (blue, with the map of the drift direction). Dark bars: X view. Light
   bars: Y view. On chambers D and E the tracks whose charge column reaches the end of the depth grid are left out of
   both.}''',
          note="Describes the rebuilt figure panel by panel and colour by colour (figures/fleet.pdf = "
@@ -154,7 +154,7 @@ it raises the detection of the muon from 41 to 54\,\%~\cite{paperI}.''',
 asymmetry is not modelled (\cref{sec:traps}). The model assumes that the charge is collected uniformly over the
 board. However, the pillars that hold the mesh, on a triangular lattice with a spacing of 4.49\,mm, shadow 4 to
 10\,\% of the area and widen the distribution of the angle (\cref{sec:floor}). The model also uses one $D_{RC}$ per
-chamber. With the angle map applied, the resolution of the Y view on clean tracks rises across the board from 0.50 to
+chamber. With the map of the drift direction applied, the resolution of the Y view on clean tracks rises across the board from 0.50 to
 0.68\textdegree{} on chamber~A and from 0.55 to 0.74\textdegree{} on chamber~B. This variation does not follow the
 variation of $D_{RC}$ measured over the board of chamber~A, and we have not identified its cause. The slow part of
 the resistive spreading outlasts the readout window, so its constants are bounds. Finally, the comparison with a
@@ -173,7 +173,7 @@ end.''',
          old=r'''\tbw{Outlook, two or three sentences: calibration in situ at n\_TOF (no reference tracker: what replaces $k_w$),
 chamber~C on its own bundle (C3).}''',
          new=r'''The calibration chain of \cref{sec:calibration} uses the reference tracker for the alignment and for the angle
-constants ($w_0$, $k_w$, the bow and the angle map). Every other constant comes from the chamber's own data. In a
+constants ($w_0$, $k_w$, the bow and the map of the drift direction). Every other constant comes from the chamber's own data. In a
 setup without a reference tracker, the angle constants must therefore be carried over from a bench calibration of
 the same chamber. Two of the limits above can be reduced within the method, on the existing data. A finer grid of
 depth bins removes most of the bias of steep tracks in the simulation (\cref{sec:floor}). On the bench data, where

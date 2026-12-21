@@ -4,8 +4,8 @@
 The five chambers were calibrated independently by the chain of \cref{sec:calibration} and reconstructed with the same
 %%S 2. Fleet resolution: both footings, chamber A first: D1 and D3. Numbers: WS1 results.json fleet_{A..E}_{x,y}_map and _bow_same_tracks, identical to Paper I v5 11_conclusions.tex:26 and 04_angle.tex:49-51,75-76 (recomputed to 1e-9 by confirm_fleet.py). 'On its long run' moves to the caption, since chamber A is Runs 1 and 2. E has no map (TR T7_further_detail.tex:15-17), so its value is the bow-only value on the tracks Paper I keeps.
 code. \Cref{tab:fleet} gives the angle resolution of each chamber for tracks in the interior of the active area. It
-gives two values per view, on the same tracks. The first value uses the angle map of the mounting, which is the last
-step of the calibration chain and gives the angles of~\cite{paperI}. The second value uses the correction of the bow
+gives two values per view, on the same tracks. The first value uses the map of the drift direction, which is the last
+step of the calibration chain and gives the angles of~\cite{paperI}. The second value uses the bow correction
 alone. As in~\cite{paperI}, chamber~A is the main chamber of this paper, and the other four support it. With the map,
 chamber~A reaches 0.76\textdegree{} in X and 0.69\textdegree{} in Y. With the bow correction alone it reaches 0.99 and
 0.90\textdegree. Chamber~B, the second uniform chamber, reaches 0.80 and 0.90\textdegree{} with the map. Chambers C
@@ -30,8 +30,8 @@ voltage divided by the measured gap of the chamber, which is 28.19\,mm for chamb
   \centering
   \small
   \caption{Angle resolution $s_{68}$ of the waveform fit against the reference, per view, for tracks in the
-  interior of the active area. \emph{Map}: with the angle map of the mounting, cross-validated in blocks of time, as
-  in~\cite{paperI}. \emph{Bow only}: with the correction of the bow alone, on the same tracks. Chamber~A: Runs 1 and 2
+  interior of the active area. \emph{Map}: with the map of the drift direction, cross-validated in blocks of time, as
+  in~\cite{paperI}. \emph{Bow only}: with the bow correction alone, on the same tracks. Chamber~A: Runs 1 and 2
   of~\cite{paperI}. Chambers B to E: their long runs. On chamber~C, the tracks whose charge column reaches the end of
   the depth grid of the fit are kept with a rescaled angle. On chambers D and E these tracks are left
   out~\cite{paperItr}. Chamber~D: the X view only on the half of the board that its map covers. Chamber~E has no map.
@@ -57,7 +57,7 @@ voltage divided by the measured gap of the chamber, which is 28.19\,mm for chamb
 %%S 6. Fleet figure: text on the rebuilt figure: WS1 step 2 (fleet_map1.py, results/fleet_map1.json; the figure is already installed as figures/fleet.pdf). H0 2.03-2.57 (A and B 2.03-2.27), W 0.65-1.53, position H0 497-804 um (was '550', audit), W 428-619 um, efficiency W - H0: A +0.1, B -0.3, C +1.8, D +4.0, E +4.6 points. 'Which is why these values are below those of tab:fleet' is dropped (WS1, audit lineage_figs #6). The convention sentence is WS1's proposed wording, split in two.
 \Cref{fig:fleet} compares the waveform fit with the hit chain that was in production before it, on the same events
 of the five chambers. The angle scale of the hit line is calibrated on the reference per run, and the waveform fit
-uses the angle map of the mounting. In this comparison both have the mean dependence of the residual on angle and
+uses the map of the drift direction. In this comparison both have the mean dependence of the residual on angle and
 position removed, and $s_{68}$ is taken over the residuals within 5\textdegree. The hit line then has a resolution of
 2.0 to 2.6\textdegree, and 2.0 to 2.3\textdegree{} on the uniform chambers A and B. The waveform fit has a resolution
 of 0.65 to 1.53\textdegree. The position at the mesh has a core width of 500 to 805\,\textmu m from the hits and 430
@@ -71,7 +71,7 @@ on chambers A and B. On chambers C, D and E the efficiency of the waveform fit i
   \includegraphics[width=\linewidth]{fleet}
   \caption{Five chambers, the same events: (a) angle resolution, (b) core width of the position residual at the
   mesh and (c) efficiency within 5\,mm of the reference, for the hit chain (grey, with its angle scale calibrated on
-  the reference per run) and for the waveform fit (blue, with the angle map of the mounting). Dark bars: X view. Light
+  the reference per run) and for the waveform fit (blue, with the map of the drift direction). Dark bars: X view. Light
   bars: Y view. On chambers D and E the tracks whose charge column reaches the end of the depth grid are left out of
   both.}
   \label{fig:fleet}
@@ -118,7 +118,7 @@ The depth bins of one sample bias tracks steeper than about 30\textdegree{} (\cr
 asymmetry is not modelled (\cref{sec:traps}). The model assumes that the charge is collected uniformly over the
 board. However, the pillars that hold the mesh, on a triangular lattice with a spacing of 4.49\,mm, shadow 4 to
 10\,\% of the area and widen the distribution of the angle (\cref{sec:floor}). The model also uses one $D_{RC}$ per
-chamber. With the angle map applied, the resolution of the Y view on clean tracks rises across the board from 0.50 to
+chamber. With the map of the drift direction applied, the resolution of the Y view on clean tracks rises across the board from 0.50 to
 0.68\textdegree{} on chamber~A and from 0.55 to 0.74\textdegree{} on chamber~B. This variation does not follow the
 variation of $D_{RC}$ measured over the board of chamber~A, and we have not identified its cause. The slow part of
 the resistive spreading outlasts the readout window, so its constants are bounds. Finally, the comparison with a
@@ -126,7 +126,7 @@ hit-based front end in \cref{sec:tiers} is an emulation on the sampled waveforms
 end.
 %%S 11. Outlook: replace the to-be-written box: Outlook kept to the method: the brief forbids n_TOF content (Paper I first), so the in-situ calibration at n_TOF (kappa from the A-C cosmic lines, docs/PARAMETERS.md:156) is NOT written; Dylan may want it later. C3 ('chamber C on its own bundle') is dropped: pass 1 calibrated every chamber from nothing on its own bundle (PASS1_STATUS_2026-10-30.md). Finer grid on bench data: rerun/model_audit/followups/fc_sigma0_trade/REPORT.md:64 (20 ns bins: s68 -1 to -3 % on det2/3/4, neutral on det6/7, i.e. B, A, E improve and C, D do not; not tested on steep tracks). The sentence on carrying the constants over deliberately does not claim that k_w transfers: that is the D2 question.
 The calibration chain of \cref{sec:calibration} uses the reference tracker for the alignment and for the angle
-constants ($w_0$, $k_w$, the bow and the angle map). Every other constant comes from the chamber's own data. In a
+constants ($w_0$, $k_w$, the bow and the map of the drift direction). Every other constant comes from the chamber's own data. In a
 setup without a reference tracker, the angle constants must therefore be carried over from a bench calibration of
 the same chamber. Two of the limits above can be reduced within the method, on the existing data. A finer grid of
 depth bins removes most of the bias of steep tracks in the simulation (\cref{sec:floor}). On the bench data, where

@@ -2,7 +2,7 @@ TARGET = 'paper2/sections/06_hits_vs_waveforms.tex'
 OUT = 'P2_S06_hits_vs_waveforms'
 OUT_DIR = 'paper2/review'
 TITLE = 'Paper II, Section 6 (hits against waveforms): update after the audit of 2026-12-21'
-INTRO = ("These suggestions put chamber A's waveform fit on both footings (1.0 degree without the angle map, as Paper I "
+INTRO = ("These suggestions put chamber A's waveform fit on both footings (1.0 degree without the map of the drift direction, as Paper I "
          "cites it, and 0.7 degree with it, the second block that WS1 added to the tiers table), and fix the small "
          "errors the audit found: the one column where the two runs differ by 0.16 degree, W's steepness that is "
          "close to 0 but not 0, 'two thirds' that is 60 to 65 %, and the circular citation of the known angle. They "
@@ -12,9 +12,9 @@ HUNKS = [
     dict(id='1', title='Chamber A: the waveform fit on both footings, the two runs, the reference error',
          start=r'''spread, to 1.2--1.3\textdegree, with no reference involved; the waveform fit reaches''',
          end=r'''the chamber's own resolution is in \cref{sec:floor}.''',
-         new=r'''spread, to 1.2--1.3\textdegree, with no reference involved. Without the bow correction and without the angle
-map of the mounting, the waveform fit reaches 1.0\textdegree, with 96--97\,\% of the planes within 5\textdegree. The
-angle map is the last step of the calibration chain (\cref{sec:calibration}), and it gives the angles
+         new=r'''spread, to 1.2--1.3\textdegree, with no reference involved. Without the bow correction and without the map of
+the drift direction, the waveform fit reaches 1.0\textdegree, with 96--97\,\% of the planes within 5\textdegree. The
+map of the drift direction is the last step of the calibration chain (\cref{sec:calibration}), and it gives the angles
 of~\cite{paperI}. With the map, the waveform fit reaches 0.7\textdegree{} (0.71--0.73\textdegree{} in X and
 0.64--0.66\textdegree{} in Y), and the fraction of planes within 5\textdegree{} does not change. The two runs agree to
 0.07\textdegree{} in every column, with one exception. The steepness of H2c in X is $-0.05$\textdegree{} in Run~1 and
@@ -25,14 +25,14 @@ discussed in \cref{sec:floor}.''',
               "(a) D1, both footings: Paper I v5 04_angle.tex:83 cites Paper II for '1.0 deg without the map', so "
               "the 1.0 stays and is labelled; map numbers from WS1 results.json tiers_A_run{1,2}_{x,y}_W_map "
               "(0.71/0.64 Run 1, 0.73/0.66 Run 2, in5 96-97 %), the second block of tables/tiers.tex. "
-              "'Angle map of the mounting' is the name in tables/tiers.tex; it must match the name the Section 4 "
-              "text gives the map step. (b) Audit tiers_sps #8: H2c steep X is -0.05 (Run 1) against +0.11 "
+              "'Map of the drift direction' is Paper I's name (paper1_v5 04_angle.tex:44, 05_gas.tex:39,64), used "
+              "for the map step in Section 4 and in every Paper II review file and the tiers table. (b) Audit tiers_sps #8: H2c steep X is -0.05 (Run 1) against +0.11 "
               "(Run 2), 0.16 deg apart; every other column agrees within 0.07 (the map block within 0.02). "
               "(c) Audit resolution_floor #7: Paper I v5 04_angle.tex:53-56 (reference and scattering about "
               "0.05 deg, at most 2 %); the same clause is proposed for Section 7. Two semicolons split."),
     dict(id='2', title='Chamber A: the map applied to the hit tiers (optional)',
          old=r'''H2c gains because it never reads the angle off the slope of the hit ladder.''',
-         new=r'''The hit chain and H2c are shown without the angle map. The map was fitted to the residuals of the waveform
+         new=r'''The hit chain and H2c are shown without the map of the drift direction. The map was fitted to the residuals of the waveform
 fit, so it applies to the other two tiers only approximately. If we add the correction of the map to each plane of
 H2c, its resolution becomes 0.9--1.0\textdegree, and its fraction of planes within 5\textdegree{} stays at
 84--86\,\%, against 96--97\,\% for the waveform fit. The conclusion of this section therefore does not depend on the
@@ -86,8 +86,8 @@ tails of W are tested here. The accuracy of W at a known angle, with an independ
          end=r'''stage angle, so W's steep is 0 by construction.}''',
          subs=[(r'''strip). W: the forward model fitted to the sampled waveforms.''',
                 r'''strip). W: the forward model fitted to the sampled waveforms. In the first block of chamber~A, W is
-  converted with \cref{eq:tan} alone, without the bow correction and without the angle map. The second block gives W
-  with the angle map of the mounting, which is the angle of~\cite{paperI}. The hit chain and H2c have no map, so their
+  converted with \cref{eq:tan} alone, without the bow correction and without the map of the drift direction. The second
+  block gives W with the map of the drift direction, which is the angle of~\cite{paperI}. The hit chain and H2c have no map, so their
   columns are empty there.'''),
                (r'''so W's steep is 0 by construction.}''', r'''so W's steep is close to 0 by construction.}''')],
          note="WS1 step 3 (caption text proposed in its README) and audit tiers_sps #7/#13. The W conversion of "

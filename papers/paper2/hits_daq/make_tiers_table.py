@@ -6,7 +6,7 @@ Reads the scored tables in results/ and writes ../tables/tiers.tex (a LaTeX tabu
   det3 (chamber A), cosmic bench, both Paper I runs, against M3:
       results/ana1106_tiers_{sat,p2}_det3.json   H0 = V0_dream line with (a, k) fitted to M3 on the other half (tiers.py)
       results/ana1106_h2c_{sat,p2}_det3.json     H2c = the forward model fitted to the hit lists (h2c.py)
-      results/tiers_map1_det3.json               W with the per-mounting angle map (map1, cross-validated), same planes
+      results/tiers_map1_det3.json               W with the map of the drift direction (map1, cross-validated), same planes
                                                  (tiers_map1.py, 2026-12-21); the rows above keep W without the map
   SPS chamber E (det4) at the 25.4 deg stage, CO2, inclined view (Y), against the stage angle:
       results/sps_h2crow_score.json              hits line tan = u / v and H2c, both with the row's own v (DAG 4646000)
@@ -56,7 +56,7 @@ def det3_rows():
 
 
 def det3_map_rows():
-    """W on the footing of the per-mounting angle map (Paper I's angle), same planes; hits and H2c are not mapped (--)."""
+    """W on the footing of the map of the drift direction (per mounting; Paper I's angle), same planes; hits and H2c are not mapped (--)."""
     m = load('tiers_map1_det3.json')
     out = []
     for key, label in RUNS:
@@ -92,7 +92,7 @@ def main():
            '& [\\textdegree] & [\\%] & [\\textdegree] \\\\\n\\midrule\n')
     body = ['\\multicolumn{11}{@{}l}{\\emph{Chamber A, cosmic bench, against the M3 reference}} \\\\']
     body += det3_rows()
-    body += ['\\multicolumn{11}{@{}l}{\\emph{Chamber A, W with the angle map of the mounting}} \\\\']
+    body += ['\\multicolumn{11}{@{}l}{\\emph{Chamber A, W with the map of the drift direction}} \\\\']
     body += det3_map_rows()
     body += ['\\midrule',
              '\\multicolumn{11}{@{}l}{\\emph{Chamber E, SPS, CO$_2$, inclined view at the 25.4\\textdegree{} stage, '

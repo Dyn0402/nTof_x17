@@ -13,10 +13,10 @@ chain is calibrated against the M3 reference itself: the slope of the hit ladder
 linear fit trained on the other half of the events. This is more knowledge than any real hit-only measurement has, and
 it still leaves a resolution of 2.1\textdegree{} (X) and 2.6--2.7\textdegree{} (Y), with a quarter (X) to a third (Y) of the
 planes more than 5\textdegree{} from the reference. Fitting the forward model to the same hits roughly halves the
-%%S 1. Chamber A: the waveform fit on both footings, the two runs, the reference error: Three changes in one hunk (they share lines, so the review tool cannot split them). (a) D1, both footings: Paper I v5 04_angle.tex:83 cites Paper II for '1.0 deg without the map', so the 1.0 stays and is labelled; map numbers from WS1 results.json tiers_A_run{1,2}_{x,y}_W_map (0.71/0.64 Run 1, 0.73/0.66 Run 2, in5 96-97 %), the second block of tables/tiers.tex. 'Angle map of the mounting' is the name in tables/tiers.tex; it must match the name the Section 4 text gives the map step. (b) Audit tiers_sps #8: H2c steep X is -0.05 (Run 1) against +0.11 (Run 2), 0.16 deg apart; every other column agrees within 0.07 (the map block within 0.02). (c) Audit resolution_floor #7: Paper I v5 04_angle.tex:53-56 (reference and scattering about 0.05 deg, at most 2 %); the same clause is proposed for Section 7. Two semicolons split.
-spread, to 1.2--1.3\textdegree, with no reference involved. Without the bow correction and without the angle
-map of the mounting, the waveform fit reaches 1.0\textdegree, with 96--97\,\% of the planes within 5\textdegree. The
-angle map is the last step of the calibration chain (\cref{sec:calibration}), and it gives the angles
+%%S 1. Chamber A: the waveform fit on both footings, the two runs, the reference error: Three changes in one hunk (they share lines, so the review tool cannot split them). (a) D1, both footings: Paper I v5 04_angle.tex:83 cites Paper II for '1.0 deg without the map', so the 1.0 stays and is labelled; map numbers from WS1 results.json tiers_A_run{1,2}_{x,y}_W_map (0.71/0.64 Run 1, 0.73/0.66 Run 2, in5 96-97 %), the second block of tables/tiers.tex. 'Map of the drift direction' is Paper I's name (paper1_v5 04_angle.tex:44, 05_gas.tex:39,64), used for the map step in Section 4 and in every Paper II review file and the tiers table. (b) Audit tiers_sps #8: H2c steep X is -0.05 (Run 1) against +0.11 (Run 2), 0.16 deg apart; every other column agrees within 0.07 (the map block within 0.02). (c) Audit resolution_floor #7: Paper I v5 04_angle.tex:53-56 (reference and scattering about 0.05 deg, at most 2 %); the same clause is proposed for Section 7. Two semicolons split.
+spread, to 1.2--1.3\textdegree, with no reference involved. Without the bow correction and without the map of
+the drift direction, the waveform fit reaches 1.0\textdegree, with 96--97\,\% of the planes within 5\textdegree. The
+map of the drift direction is the last step of the calibration chain (\cref{sec:calibration}), and it gives the angles
 of~\cite{paperI}. With the map, the waveform fit reaches 0.7\textdegree{} (0.71--0.73\textdegree{} in X and
 0.64--0.66\textdegree{} in Y), and the fraction of planes within 5\textdegree{} does not change. The two runs agree to
 0.07\textdegree{} in every column, with one exception. The steepness of H2c in X is $-0.05$\textdegree{} in Run~1 and
@@ -25,7 +25,7 @@ $+0.11$\textdegree{} in Run~2. These widths include the error of the M3 referenc
 discussed in \cref{sec:floor}.
 
 %%S 2. Chamber A: the map applied to the hit tiers (optional): WS1 open question 1 (tiers table: map on H0 and H2c too?). WS1 gave no recommendation; I chose to keep the table as WS1 regenerated it (map block for W only) and state the indicative numbers in the text, so the comparison stays fair. Source: WS1 results.json tiers_A_run{1,2}_{x,y}_H2c_plus_map_corr (s68 0.87/0.91 X, 0.99/1.00 Y; in5 84-86 %). Reject this hunk if you prefer the text to stay silent on it.
-The hit chain and H2c are shown without the angle map. The map was fitted to the residuals of the waveform
+The hit chain and H2c are shown without the map of the drift direction. The map was fitted to the residuals of the waveform
 fit, so it applies to the other two tiers only approximately. If we add the correction of the map to each plane of
 H2c, its resolution becomes 0.9--1.0\textdegree, and its fraction of planes within 5\textdegree{} stays at
 84--86\,\%, against 96--97\,\% for the waveform fit. The conclusion of this section therefore does not depend on the
@@ -74,8 +74,8 @@ here than on the bench: a line through the hits within four pitches of the track
   hit line H0, mapped to the reference angle by a linear fit trained on the other half of the events; on chamber~E the
   hit line with the row's drift velocity. H2c: the forward model fitted to the hit lists (one time and amplitude per
   strip). W: the forward model fitted to the sampled waveforms. In the first block of chamber~A, W is
-  converted with \cref{eq:tan} alone, without the bow correction and without the angle map. The second block gives W
-  with the angle map of the mounting, which is the angle of~\cite{paperI}. The hit chain and H2c have no map, so their
+  converted with \cref{eq:tan} alone, without the bow correction and without the map of the drift direction. The second
+  block gives W with the map of the drift direction, which is the angle of~\cite{paperI}. The hit chain and H2c have no map, so their
   columns are empty there. $d$ is the reconstructed minus the reference angle;
   $s_{68}$ is the 68th percentile of $|d-\tilde d|$ over $|d|\le5$\textdegree{} ($\tilde d$ the median), in5 the
   fraction of planes with $|d|\le5$\textdegree, and steep the median of $d\,\mathrm{sign}(\tan\theta_\mathrm{ref})$
