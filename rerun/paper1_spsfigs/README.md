@@ -6,7 +6,11 @@
   The **X** view has no measurement in the 3-zone sense: its zone fits fail (χ²/1 7–88), so "X 209 µm" is a
   model-dependent intercept.
 - **known_angle:** at a known 25.4° stage angle, the inclined view reads **0.981 ± 0.03** of the stage tan once the drift
-  velocity is taken from the column duration. With the registry v it reads 0.927, falling to ~0.5 at 110 V/cm.
+  velocity is taken from the column duration (± is the rms over the 13 rows; the error of the mean is 0.009). With the
+  registry v it reads 0.927, falling to ~0.5 at 110 V/cm. **Under review (2026-12-21, Paper II audit D2):** this
+  number applies chamber E's bench k_w (Y 0.961, measured against a 30.48 mm bench gap) on top of a column v built on
+  28.8 mm, and the beam column duration depends on the estimator by ±5 %. Do not quote it until D2 is decided: see
+  `papers/paper2/update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md`.
 - **kernel_forms:** the head-on sharing kernel is **field-independent** from 96 to 243 V/cm, so it is not diffusion. Its
   Y ±2/±1 is 0.26, not the 0.42–0.47 of the August stacks.
 - **angled_kernel:** the X kernel is unchanged by a 25.4° rotation.
@@ -20,7 +24,7 @@
 | `sps_resolution` | I §8 | `rerun/sps_junk/results/final_rule.json` (telescope tables on the final oscillator rules) | run63 Y: p0 190 ± 10 (χ²/1 0.28), p_mid 217 ± 12 (6.8), centroid 199 ± 10 (11.9). run63 X: p0 314 ± 8 (7.3), p_mid 209 ± 11 (20.3), centroid 280 ± 6 (88.5). run53 Y: p0 262 ± 12 (0.31), hits 176 ± 10 (1.26), centroid 155 ± 7 (2.7), p_mid 292 ± 17 (8.4) |
 | `kernel_forms` | II §2 | `kernel_job.py` on run71 raw700/450/275 (condor 4605384) | ±1/lead X 0.377, Y 0.390; ±2/±1 X 0.19, Y 0.26 (243 V/cm), the same within 0.01 at 156 and 96 V/cm; X ±1 asymmetry −0.07…−0.085 (low side larger), Y ≤ 0.01; n ≈ 2100–2200 per view |
 | `angled_kernel` | II §2 | `kernel_job.py` on run63 flat700, run63_rot25 d425, d325 | X ±1 0.427/0.360 flat vs 0.430/0.353 (d425) vs 0.429/0.336 (d325); Y ±2 0.09–0.10 flat vs 0.12–0.13 at d425 (the geometry) |
-| `known_angle` | II §8 | `tan_known.py` on the pass tables + `vbox.py` (19 new rows) → `results/known_angle.json` | 25.4°: column v 0.981 ± 0.03 (13 rows ≥ 180 V/cm), registry v 0.927 ± 0.04 (6 rows ≥ 190 V/cm); 15.465°: registry v 0.80 (3 rows), no column v |
+| `known_angle` | II §7.1 | `tan_known.py` on the pass tables + `rerun/sps_followup/vbox.py` (19 new rows) → `results/known_angle.json` | 25.4°: column v 0.981 ± 0.03 rms (13 rows ≥ 190 V/cm; 5 Ar/CF₄/iC₄H₁₀ 1.001, 8 run 60 CO₂ → CF₄ change 0.968), registry v 0.927 ± 0.04 (6 rows ≥ 190 V/cm); 15.465°: registry v 0.80 (3 rows), no column v |
 | `attachment` | I §6 | `rerun/sps_gasfit/results/verdict.json` (4127f9ea) + `rerun/paper1_gas/results/summary.json` | SPS CF₄ water 1.68–1.85 %, O₂ 129–258 ppm; CO₂ water 1.56–1.75 %, O₂ 282–403 ppm (gap 27.9 mm; on the 93/5/2 grid since 2026-11-20, was 1.9–2.1 % / 322–443 ppm on a grid for 95/3/2, a wrong mixture label, `docs/GAS_MIXTURES.md`); bench 0.42–1.00 % water, attachment-free at steady state |
 
 `results/figs_summary.json` holds every number above, written by `make_figs.py`.
@@ -51,10 +55,16 @@
 - **Method:** tan = w / v, so a row fitted with a wrong v reads tan × v_fit / v_true.
   - The registry v of the CF₄ rotated ladders (11.5–14 µm/ns) is the retired low-field estimate
     (`rerun/sps_followup/README.md`).
-  - The column-duration v (`vbox.py`: v = 28.8 mm / T of the stacked strip sum, defined where the box and flat-box
-    fits agree to 8 %) needs the column inside the 64-sample window, so roughly ≥ 180 V/cm.
-- **Result:** at those fields, the 13 rows on the 25.4° mount read 0.467–0.496 against tan 25.4° = 0.475. The stage
-  angle is the measured yaw (DET4_URW_MAPPING); the config said 25.64°.
+  - The column-duration v (`rerun/sps_followup/vbox.py`: v = 28.8 mm / T, T the mean over X and Y of the box fit with a
+    charge gradient to the stacked strip sum, defined where the box and flat-box fits agree to 8 %) needs the column
+    inside the 64-sample window, so roughly ≥ 180 V/cm. `tan_known.py` keeps the rows at ≥ 190 V/cm.
+  - The pass tangent is 1e3 w / (k_w v) with chamber E's bench k_w (Y 0.961), so the column-v tangent keeps that
+    factor.
+- **Result:** at those fields, the 13 rows on the 25.4° mount read |tan| 0.442–0.495 (ratio 0.93–1.04) against tan 25.4°
+  = 0.475. Five rows are in Ar/CF₄/iC₄H₁₀ 88/10/2 (run62 d600/d700, run63 d575/d625/d675; ratio 1.001, rms 0.011);
+  eight are run 60 (ov01, ov07–09, ov11–14), taken during the change from the CO₂ mixture to CF₄ (ratio 0.968, rms
+  0.033). The stage angle is the measured yaw (DET4_URW_MAPPING); the config said 25.64°. (Until 2026-12-21 this line
+  read "0.467–0.496", which included run63 d525 at 182 V/cm and is not the range of the 13 rows.)
 - **Gap:** det4's geometric gap is 28.6 ± 0.5 mm (337f7fd1), not 28.8. That lowers every column v by 0.7 % and moves
   the ratio to 0.988.
 - **The 15.465° rows (run61):** 32-sample windows, so no column v, and the stage angle comes from the config, not a
