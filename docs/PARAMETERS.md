@@ -67,7 +67,7 @@ and every increment of charge on a strip is seen through the electronics templat
 
 | parameter | where | value (pass 1) | meaning | source |
 |---|---|---|---|---|
-| `sigma_p0` (σ0) | `hyper` | 0.30 mm, both views, all chambers | prompt footprint: avalanche + induction, a readout constant | FC (`fc_sigma0_trade`), SPS-measured; free bench σ0 is not a measurement |
+| `sigma_p0` (σ0) | `hyper` | 0.30 mm, both views, all chambers (fixed, not fitted) | prompt footprint: the effective width of the charge at the start of the first 60 ns sample. Not the avalanche (~0.025 mm) or the static induction through the 53 µm insulator (0.05 mm). On X it is the image of the resistive strips, each over the border of two pad columns (Gaussian-equivalent 0.26–0.34 mm, `papers/paper2/hits_daq/coupling`); on Y the spread along the resistive strip within the first sample (σ²=2·rc_D_y·60 ns: 0.16–0.29 mm), shared with rc_D_y | fixed input; defined only together with t0: bench at the latency (t0 pinned) A 0.275, B 0.218, C 0.171, D 0.324, E 0.316; beam (E, run_71) at the column start 0.35 ± 0.01 (FC 2026-12-17, `fc_sigma0_trade/REPORT.md` §Resolution; Paper II update WS5 2026-12-21) |
 | `Dp` | `hyper` | det2 0.025, det3 0.023, det4 0.020, det6 0.018, det7 0.0225 mm/√ns | transverse drift diffusion (Dp² = D_T² v) | unsaturated head-on stack; agrees with Magboltz on det3/det4 |
 | `rc_D_y` | `hyper` | det2 5.1e-4, det3 3.8e-4, det6 4.6e-4, det7 6.8e-4 mm²/ns; det4 2.2e-4 (stated, H4) | RC spreading along the resistive strips (Y view) | fitted in the calibration (DRC node, pinned t0, unsaturated planes) |
 | `rc_D_x` | `hyper` | 0 | the same across the strips: none | physics |
@@ -120,7 +120,7 @@ cos φ (`DET4_URW_MAPPING_2026-08-01.md`), so no existing measurement fixes the 
 |---|---|---|
 | `v_drift` (v) | golden row: the chamber's input; own-v rows: their own | drift velocity. Golden rows carry the **input**, the timing v = gap / column duration (`physics_inputs.json`: det2 39.3, det3 35.8, det4 33.0, det6 24.17, det7 36.8 µm/ns). Own-v rows (registry `refit = v`) carry v_golden × the mean of their two measured kw (`set_w0kw --fold-kw`, e.g. det6 6-26 longer_run 24.17 × 0.824 = 19.9). Rows with `refit = none` take their `calib_key`'s |
 | `w0` | row × view | **tilt**: the transverse speed of a perpendicular track (drift field or mount not exactly along z). A pure offset in angle |
-| `kw` | row × view | **scale**: multiplies v, measured on each row against the M3 reference angles. After the fold, an own-v row's kw is the X/Y split around 1 (0.96–1.04); a golden row's kw is unfolded (1.00–1.08) |
+| `kw` | row × view | **scale**: multiplies v, measured on each row against the M3 reference angles. After the fold, an own-v row's kw is the X/Y split around 1 (0.96–1.04); a golden row's kw is unfolded (0.93–1.08, in both directions; X/Y: det3 1.037/1.015, det2 0.980/0.978, det6 1.075/1.080, det7 1.000/1.009, det4 0.933/0.961) |
 
 **Why both v and kw.** For the angle they are degenerate: only kw · v enters. They are kept apart because they do different jobs:
 - **v sets the reconstruction's windows.** The fit itself works in time (w in mm/ns, depth bins in ns), so v only sizes things inside the reconstruction:
@@ -130,7 +130,7 @@ cos φ (`DET4_URW_MAPPING_2026-08-01.md`), so no existing measurement fixes the 
   - the registry's K.
 - **kw is the angle scale measured against M3.** It absorbs two things:
   - the row's real drift velocity relative to the bundle's v: drift field, or gas exchange in a night;
-  - the method's own angle scale. On golden rows, where v was measured, kw is still 1.00–1.08, so the timing v and the angle-implied v disagree by a few %.
+  - on golden rows, mostly the error of the gap in the timing v. The timing v is gap / column duration with the timing-free gap of `physics_inputs.json` (det3 28.08, det2 31.12, det4 30.48, det7 29.44 mm; det6 28 mm adopted, not measured). kw · v is Paper I's angle-scale velocity, so kw ≈ (angle-scale v × T) / gap, the ratio of Paper I's velocity-times-duration gap to the input gap (det3 1.011, det2 1.011, det6 1.051, det7 0.998, det4 0.969; `rerun/paper1_gap/audit/gaps_all/gaps_summary.csv`). The golden kw (0.93–1.08, mean of X/Y det3 1.026, det2 0.979, det6 1.078, det7 1.005, det4 0.947) follows that ratio (correlation 0.93 over the five chambers); a remainder of up to 3 % (det2 −3 %, det6 +3 %) is not traced. The bench angle does not depend on the gap, since kw · v is measured against M3 (Paper II update WS5, 2026-12-21).
 
 **How the pass uses them (vrefit, `make_pass_dag.py vrefit --keep-v`).**
 1. Reconstruct 8000 events with the golden bundle.

@@ -201,7 +201,7 @@ Evidence: `detector_rnd/pillars/report.html`. This section overrides the pillar 
    (683 µm). The June boards measure 486 µm on 780 µm, which is neither. His notebook of 10 June reads "466 µm" (or 486)
    for the strip width, which supports the measurement. Dylan locked 486 on 780 µm.
 6. **Sheet resistance.** Stephan: about 3 MΩ/□ ± 40–50 %. Probe conversion (DERIVED): 4.0 ± 0.7. Charge spread
-   (DERIVED): 3.6 ± 0.7. An analysis README proposes 3.7 ± 0.5 (3.8 before the conversion was redone for 486/780 on 12-17). Dylan has not chosen a value for the papers.
+   (DERIVED): 3.6 ± 0.7. An analysis README proposes 3.7 ± 0.5 (3.8 before the conversion was redone for 486/780 on 12-17). For the papers Dylan decided on 2026-12-18 to quote each chamber's mean of the three charge-spread readings (row "Sheet resistance"; corrected 2026-12-21); no single paste value is decided.
    Dylan's own 14:30 reading (notebook in Ω/□) was overruled at 15:39 by Stephan's answer (direct readings in Ω).
 7. **Board thickness against the CAD.** The board is 0.53 mm (Bertrand). The CAD draws 1.70 mm. **Settled by Dylan
    2026-12-17 afternoon: nothing fills the difference; only the 5 mm Rohacell is glued directly under the board.** In
@@ -228,7 +228,7 @@ Evidence: `detector_rnd/pillars/report.html`. This section overrides the pillar 
 For Dylan:
 
 - ~~Chamber distance~~ and ~~decision 3~~: decided 2026-12-17 afternoon S/edd8bcff (rows above).
-- **Sheet resistance quoted in the papers**: no value chosen.
+- ~~**Sheet resistance quoted in the papers**~~: decided 2026-12-18 (Dylan, S/9d3565a3, commit `e89b480b`): per chamber, the mean of the three charge-spread readings, A 4.0 ± 1.0, B 2.9 ± 0.4, C 2.8 ± 1.0, D 2.3 ± 0.3, E 5.6 ± 0.7 MΩ/□ (row "Sheet resistance" above; restated as Dylan's D6 in `papers/paper2/PLAN_2026-12-21.md`). No single paste value is decided. Line corrected 2026-12-21 (Paper II update WS5).
 
 For Stephan (from records only; no new measurement is possible):
 

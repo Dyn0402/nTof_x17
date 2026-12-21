@@ -6,7 +6,11 @@ boundary.py, fit_kernel.py on the window pickles), so every number in the tables
 
 Detector description changed on 2026-12-14: what this folder still carries
   The text of this script is updated (direct strip-to-strip coupling 0.7-4.7 %, best 2-2.5 %, with the production
-  stack-up of board 3498-A; 0.3-4.5 %, best 1-2 % before). The generated report_coupling/report.html was rebuilt on 2026-12-16
+  stack-up of board 3498-A; 0.3-4.5 %, best 1-2 % before).
+  2026-12-21 (Paper II update WS5): the direct coupling is now READ from the as-built capacitance study,
+  docs/detector_spec/stackup_3498A/capacitance/pulse_coupling_esl486.md, rows "production, straddling resistive strips
+  floating" (486 um strips over the pad-column borders): 1.1-6.9 % over all R_in, C_in, t_p and 2.9-3.2 % at 300 ohm,
+  1000 pF, 230 ns. The 2-2.5 % quoted before was the case of strips centred on the columns, which is not the real board. The generated report_coupling/report.html was rebuilt on 2026-12-16
   (with the resistive strips locked at 486 um on 780 um, which reopens the imaging route). The capacitances are in research_notes/Capacitive coupling in strip
   microTPCs/mechanism_and_scaling.md, and the older copy reports/Capacitive coupling in strip microTPCs.md carries a
   dated banner. Not affected: the fits of kappa, footprint and
@@ -28,6 +32,24 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, '..', 'results')
+#: direct strip-to-strip coupling with the resistive strips as built (pulse_coupling.py on the cap_stack.py runs, 12-17)
+CAP_MD = os.path.join(HERE, '..', '..', '..', '..', 'docs', 'detector_spec', 'stackup_3498A', 'capacitance',
+                      'pulse_coupling_esl486.md')
+
+
+def direct_coupling(path=CAP_MD, case='production, straddling resistive strips floating'):
+    """(all-range lo, hi, nominal lo, hi [%], lead lo, hi [ns], C_is list [pF]) of the as-built rows of the table."""
+    rows = []
+    for ln in open(path):
+        c = [x.strip() for x in ln.strip().strip('|').split('|')]
+        if len(c) >= 10 and c[0].startswith(case):
+            rows.append(dict(cis=float(c[1].split(',')[0]), rin=float(c[2]), cin=float(c[3]), tp=float(c[4]),
+                             mx=float(c[5].rstrip(' %')), lead=float(c[8])))
+    if not rows:
+        raise RuntimeError(f'no "{case}" rows in {path}')
+    nom = [r['mx'] for r in rows if (r['rin'], r['cin'], r['tp']) == (300.0, 1000.0, 230.0)]
+    return (min(r['mx'] for r in rows), max(r['mx'] for r in rows), min(nom), max(nom),
+            min(r['lead'] for r in rows), max(r['lead'] for r in rows), sorted({r['cis'] for r in rows}))
 OUT = os.path.join(HERE, '..', 'report_coupling')
 INK, MUT = '#1f2328', '#6b7280'
 C = {'base': '#2a78d6', 'free': '#eb6834', 's033': '#1baf7a'}
@@ -42,6 +64,7 @@ def f(x, p='.3f'):
 
 
 def main():
+    dc_lo, dc_hi, dc_nlo, dc_nhi, dc_llo, dc_lhi, dc_cis = direct_coupling()
     S = json.load(open(os.path.join(RES, 'coupling_summary.json')))
     B = json.load(open(os.path.join(RES, 'coupling_boundary.json')))
     F = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(os.path.join(RES, 'coupling_fits', '*.json'))}
@@ -221,12 +244,12 @@ def main():
 <li><b>A flat floor is still there</b>: the X far neighbour stays at 0.07–0.09 where a Gaussian falls to 0.04. That caps a same-time nearest-neighbour term at about 7 % on X and 9 % on Y, with a smooth width of about 0.25 mm still needed on X.</li>
 <li><b>Same-time sharing matters for the bias.</b> With σ₀ removed, X compression goes from {f(pts["x"]["point"], ".3f")} (geometry) to {f(pts["x"]["nok"], ".3f")} with diffusion only, {f(pts["x"]["nod"], ".3f")} with coupling only, and {f(pts["x"]["full"], ".3f")} with both (data {f(pts["x"]["data"], ".3f")}): equal shares on X. It is not negligible, and our text must not say so.</li>
 <li><b>The −2 strip is mostly electronics.</b> It reads {f(bd("x")[0]["r2"]*100, ".1f")} % (X) within one chip and {f(bd("x")[3]*100, ".1f")} ± {f(bd("x")[4]*100, ".1f")} % when the strip sits across a chip or connector boundary.</li></ul>
-<b>What the imaging route supplies (computed 2026-12-16, section 4).</b> The resistive strips are 486 µm wide on the 780 µm pad pitch, with the gaps over the pad centres (microscope photos, adopted 2026-12-16). Every resistive strip therefore lies over the boundary between two pad columns. Charge that lands on a strip is shared about equally between these two columns, at the same time and with the same sign. On X this acts as a prompt footprint equivalent to a Gaussian of {f(sig_lo, ".2f")}–{f(sig_hi, ".2f")} mm, against the fitted σ₀ of {f(F["base_x"]["params"]["sigma"], ".2f")} mm. With the strips centred on the pads it would be {f(sig_u0, ".2f")} mm. So the registration of the resistive strips can supply the whole prompt width on X. It does not supply the far-side floor. At the strip edge the far neighbour receives at most {f(max(farimg), ".3f")} of the centre, where the data show {f(dfar[2], ".3f")}. The −2 strip receives nothing ({f(f2img * 100, ".2f")} % or less). Direct strip-to-strip capacitance gives 2–2.5 % and is derivative-shaped. So the floor of about 7 % and the −2 strip still have no calculated origin.</div>''')
+<b>What the imaging route supplies (computed 2026-12-16, section 4).</b> The resistive strips are 486 µm wide on the 780 µm pad pitch, with the gaps over the pad centres (microscope photos, adopted 2026-12-16). Every resistive strip therefore lies over the boundary between two pad columns. Charge that lands on a strip is shared about equally between these two columns, at the same time and with the same sign. On X this acts as a prompt footprint equivalent to a Gaussian of {f(sig_lo, ".2f")}–{f(sig_hi, ".2f")} mm, against the fitted σ₀ of {f(F["base_x"]["params"]["sigma"], ".2f")} mm. With the strips centred on the pads it would be {f(sig_u0, ".2f")} mm. So the registration of the resistive strips can supply the whole prompt width on X. It does not supply the far-side floor. At the strip edge the far neighbour receives at most {f(max(farimg), ".3f")} of the centre, where the data show {f(dfar[2], ".3f")}. The −2 strip receives nothing ({f(f2img * 100, ".2f")} % or less). Direct strip-to-strip capacitance, with the resistive strips as built over the column borders, gives about {f(dc_nlo, ".1f")}–{f(dc_nhi, ".1f")} % of the main peak (range {f(dc_lo, ".1f")}–{f(dc_hi, ".1f")} % over the assumed DREAM input), and this pulse is derivative-shaped and leads the main pulse. So the floor of about 7 % and the −2 strip still have no calculated origin.</div>''')
 
     A(f'''<h2>1. What "capacitive coupling" physically is</h2>
 <p>The phrase covers separate mechanisms. They differ in time structure, in net charge and in what sets their size, and a citation for one does not support another.</p>
 <table><tr><th>Mechanism</th><th>Physics</th><th>Time on the neighbour</th><th>Net charge</th><th>Estimate for MX17</th></tr>
-<tr><td>Direct capacitance between amplifier-fed strips (combs)</td><td>A real charge pulse on strip 0 drives C_is into the neighbour's input. A charge-sensitive amplifier is close to a virtual ground, so the transferred charge flows back: Z<sub>in</sub> ≈ R<sub>in</sub> + 1/(sC<sub>in</sub>), neighbour = k<sub>HF</sub>·transient + k<sub>LF</sub>, k<sub>HF</sub> ≈ C<sub>is</sub>/C<sub>node</sub>, k<sub>LF</sub> ≈ C<sub>is</sub>/(C<sub>in</sub> + C<sub>node</sub>)</td><td>Prompt, derivative-like, leading the main peak by 40–115 ns</td><td>Small</td><td>0.7–4.7 %, best 2–2.5 % (computed with the production stack-up of 2026-12-14; 0.3–4.5 %, best 1–2 % with the board assumed before; DREAM R<sub>in</sub>, C<sub>in</sub> assumed)</td></tr>
+<tr><td>Direct capacitance between amplifier-fed strips (combs)</td><td>A real charge pulse on strip 0 drives C_is into the neighbour's input. A charge-sensitive amplifier is close to a virtual ground, so the transferred charge flows back: Z<sub>in</sub> ≈ R<sub>in</sub> + 1/(sC<sub>in</sub>), neighbour = k<sub>HF</sub>·transient + k<sub>LF</sub>, k<sub>HF</sub> ≈ C<sub>is</sub>/C<sub>node</sub>, k<sub>LF</sub> ≈ C<sub>is</sub>/(C<sub>in</sub> + C<sub>node</sub>)</td><td>Prompt, derivative-like, leading the main peak by {dc_llo:.0f}–{dc_lhi:.0f} ns</td><td>Small</td><td>{f(dc_lo, ".1f")}–{f(dc_hi, ".1f")} %, {f(dc_nlo, ".1f")}–{f(dc_nhi, ".1f")} % at R<sub>in</sub> 300 Ω, C<sub>in</sub> 1000 pF, 230 ns peaking, with the resistive strips as built (486 µm over the pad-column borders: C<sub>is</sub> {dc_cis[0]:.1f}–{dc_cis[-1]:.1f} pF to one neighbour; docs/detector_spec/stackup_3498A/capacitance, 2026-12-17). With the strips centred on the columns, which is not the real board, it would be 0.7–4.7 %, best 2–2.5 %. DREAM R<sub>in</sub>, C<sub>in</sub> assumed</td></tr>
 <tr><td>Charge on a floating electrode imaged onto several strips</td><td>Charge on a resistive strip has no amplifier of its own. It images on the pads below in the ratio of the capacitances. This is the route of the LMU LTspice models (0.25–0.29 q)</td><td>Same time, same shape: a true scaled copy</td><td>Non-zero</td><td>Computed 2026-12-16 for the strips as built (486 µm on the 780 µm pad pitch, gaps over the pad centres; section 4). Charge on a strip images {f(st390["image_on_columns_t0"]["0"], ".3f")} and {f(st390["image_on_columns_t0"]["-1"], ".3f")} on the two columns under it at once, and {f(st390["image_on_columns_200ns"]["0"], ".3f")} on each after 200 ns: 1:1, same sign. Charge over a gap images {f(st390["deposit_on_pad_centre"]["0"], ".3f")} on its own column and {f(st390["deposit_on_pad_centre"]["1"], ".4f")} ({f(st390["deposit_on_pad_centre"]["1"] / st390["deposit_on_pad_centre"]["0"] * 100, ".1f")} %) on each neighbour. The second neighbour gets {f(st390["image_on_columns_200ns"]["1"] / st390["image_on_columns_200ns"]["0"] * 100, ".2f")} %. As a footprint: Gaussian-equivalent {f(sig_lo, ".2f")}–{f(sig_hi, ".2f")} mm on X, and no part that behaves as a fixed coupling (k₁ below {max(k1free, 0.001):.3f})</td></tr>
 <tr><td>Weighting-field induction on non-collecting strips</td><td>Shockley–Ramo: signal while the charge moves, returning to zero unless electrons land there</td><td>Bipolar, ends when charge arrives</td><td>Zero</td><td>≈ 0 after shaping</td></tr>
 <tr><td>RC spreading along resistive strips (Y view)</td><td>Charge moves along the strip with diffusion constant 1/(R□c′)</td><td>Delayed, longer with distance</td><td>Non-zero</td><td>Already in the model (rc_D_y)</td></tr>
