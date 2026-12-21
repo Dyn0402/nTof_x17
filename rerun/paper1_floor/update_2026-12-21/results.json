@@ -1,0 +1,1984 @@
+{
+ "description": "Paper II \u00a75 budget on the map1 angles (2026-12-21). Convention: FD s68 over |d| <= 5 deg, ig sample, map1 five-time-block CV angle where the map is used, run line removed, no 40 mm cells; remainder = sqrt(s68^2 - toy^2 - 0.05^2) on the clean (topo) step. Y toy_all is an upper estimate (X generation fitted as Y), so the Y remainder against it is a lower estimate; remainder_clean_vs_exact_floor is the upper one.",
+ "scripts": {
+  "budget": "rerun/paper1_floor/update_2026-12-21/analyze_map1.py",
+  "measured": "rerun/paper1_floor/update_2026-12-21/measured_terms.py",
+  "pillar_toy": "rerun/paper1_floor/update_2026-12-21/pillar_toy.py",
+  "subpitch_toy": "rerun/paper1_floor/update_2026-12-21/subpitch_toy.py",
+  "summary": "rerun/paper1_floor/update_2026-12-21/summarize.py"
+ },
+ "inputs": {
+  "frames": "EOS cosmic_bench/x17rerun/paper1_floor/frames (copy $WORK_DATA/paper2_update/ws2/frames)",
+  "map1": "$WORK_DATA/claude-jobs/d006ab29/map1 (EOS Analysis_pass1/<row>/wft/map1) via rerun/calib/phimap/map1/angles_cv.py",
+  "toy_X": "rerun/model_audit/followups/fd_floor_realism/results/budget_pass1.json",
+  "toy_Y": "rerun/paper1_floor/results/ytoy.json",
+  "pillars": "detector_rnd/pillars (hex_<CH>.json, dead_<CH>.json in /media/ucla/work/pillars)",
+  "imaging": "papers/paper2/hits_daq/results/coupling_imaging_kernel.json"
+ },
+ "paper_numbers": {
+  "measured_A_X": {
+   "value": [
+    0.694,
+    0.708
+   ],
+   "err": [
+    0.01,
+    0.006
+   ],
+   "unit": "deg",
+   "what": "s68 (|d|<=5), map1 CV angles, ig events inside the map domain; [calibration row, headline row]",
+   "script": "rerun/paper1_floor/update_2026-12-21/analyze_map1.py --arm map",
+   "json": "results/floor_budget_map.json"
+  },
+  "measured_A_Y": {
+   "value": [
+    0.609,
+    0.624
+   ],
+   "err": [
+    0.008,
+    0.005
+   ],
+   "unit": "deg",
+   "what": "s68 (|d|<=5), map1 CV angles, ig events inside the map domain; [calibration row, headline row]",
+   "script": "rerun/paper1_floor/update_2026-12-21/analyze_map1.py --arm map",
+   "json": "results/floor_budget_map.json"
+  },
+  "measured_B_X": {
+   "value": [
+    0.698,
+    0.722
+   ],
+   "err": [
+    0.016,
+    0.006
+   ],
+   "unit": "deg",
+   "what": "s68 (|d|<=5), map1 CV angles, ig events inside the map domain; [calibration row, headline row]",
+   "script": "rerun/paper1_floor/update_2026-12-21/analyze_map1.py --arm map",
+   "json": "results/floor_budget_map.json"
+  },
+  "measured_B_Y": {
+   "value": [
+    0.746,
+    0.775
+   ],
+   "err": [
+    0.016,
+    0.007
+   ],
+   "unit": "deg",
+   "what": "s68 (|d|<=5), map1 CV angles, ig events inside the map domain; [calibration row, headline row]",
+   "script": "rerun/paper1_floor/update_2026-12-21/analyze_map1.py --arm map",
+   "json": "results/floor_budget_map.json"
+  },
+  "floor_exact": {
+   "value": {
+    "A": 0.342,
+    "B": 0.334
+   },
+   "unit": "deg",
+   "what": "toy with its exact model (sigma0 0.238), bench angle weights",
+   "script": "budget_pass1.json floor"
+  },
+  "floor_sigma0_030": {
+   "value": {
+    "A": 0.341,
+    "B": 0.333
+   },
+   "unit": "deg",
+   "what": "pillar toy without pillars, sigma0 0.30 in generation and fit, bench angle mix",
+   "script": "rerun/paper1_floor/update_2026-12-21/pillar_toy.py"
+  },
+  "ratio_measured_to_floor": {
+   "value": {
+    "A_X": [
+     2.027,
+     2.066
+    ],
+    "A_Y": [
+     1.78,
+     1.823
+    ],
+    "B_X": [
+     2.09,
+     2.16
+    ],
+    "B_Y": [
+     2.246,
+     2.332
+    ]
+   },
+   "range": [
+    1.78,
+    2.33
+   ],
+   "what": "measured / exact-model floor",
+   "script": "rerun/paper1_floor/update_2026-12-21/summarize.py"
+  },
+  "remainder_clean_X": {
+   "value": {
+    "A": [
+     0.483,
+     0.531
+    ],
+    "B": [
+     0.528,
+     0.522
+    ]
+   },
+   "err": {
+    "A": [
+     0.014,
+     0.01
+    ],
+    "B": [
+     0.031,
+     0.013
+    ]
+   },
+   "range": [
+    0.48,
+    0.53
+   ],
+   "unit": "deg",
+   "what": "sqrt(s68_clean^2 - toy_all^2 - 0.05^2), clean = ladder step topo",
+   "script": "rerun/paper1_floor/update_2026-12-21/analyze_map1.py --arm map"
+  },
+  "remainder_clean_Y": {
+   "lower": {
+    "A": [
+     0.288,
+     0.321
+    ],
+    "B": [
+     0.454,
+     0.5
+    ]
+   },
+   "upper": {
+    "A": [
+     0.446,
+     0.468
+    ],
+    "B": [
+     0.594,
+     0.63
+    ]
+   },
+   "unit": "deg",
+   "what": "lower: against the Y toy (an upper estimate of the toy); upper: against the exact-model floor",
+   "script": "rerun/paper1_floor/update_2026-12-21/analyze_map1.py --arm map"
+  },
+  "pillar_term_toy": {
+   "value": {
+    "A_d1.25": 0.0518,
+    "B_d1.43": 0.0755
+   },
+   "err": {
+    "A_d1.25": 0.0031,
+    "B_d1.43": 0.0042
+   },
+   "quad_deg": {
+    "A": 0.228,
+    "B": 0.275
+   },
+   "bracket_d1_to_1p5_deg2": [
+    0.023,
+    0.085
+   ],
+   "bracket_d1_to_1p5_quad_deg": [
+    0.15,
+    0.29
+   ],
+   "unit": "deg2",
+   "what": "s68^2(with pillars) - s68^2(without), event-paired, triangular 4.49 mm, sigma0 0.30, X fit",
+   "script": "rerun/paper1_floor/update_2026-12-21/pillar_toy.py"
+  },
+  "pillar_term_measured": {
+   "value": {
+    "A_X": 0.03964416153489148,
+    "A_Y": 0.04422752805527426,
+    "B_X": 0.05696562749877948,
+    "B_Y": 0.10811623259196726
+   },
+   "err": {
+    "A_X": 0.013846669095980674,
+    "A_Y": 0.010601453434941671,
+    "B_X": 0.018623380480175096,
+    "B_Y": 0.018397069555893243
+   },
+   "toy_same_estimator": {
+    "A": 0.0473,
+    "B": 0.0759
+   },
+   "unit": "deg2",
+   "what": "s68^2(all) - s68^2(least-shadowed 30 %) in inclination bins, clean map-arm events",
+   "script": "rerun/paper1_floor/update_2026-12-21/measured_terms.py"
+  },
+  "remainder_clean_X_after_pillars": {
+   "value": {
+    "A": [
+     0.426,
+     0.479
+    ],
+    "B": [
+     0.451,
+     0.443
+    ]
+   },
+   "range": [
+    0.43,
+    0.48
+   ],
+   "unit": "deg",
+   "script": "rerun/paper1_floor/update_2026-12-21/summarize.py"
+  },
+  "pillar_share_of_X_remainder2": {
+   "value": {
+    "A": [
+     0.22,
+     0.18
+    ],
+    "B": [
+     0.27,
+     0.28
+    ]
+   },
+   "script": "rerun/paper1_floor/update_2026-12-21/summarize.py"
+  },
+  "remainder_clean_Y_after_pillars": {
+   "lower": {
+    "A": [
+     0.176,
+     0.227
+    ],
+    "B": [
+     0.361,
+     0.418
+    ]
+   },
+   "upper": {
+    "A": [
+     0.383,
+     0.409
+    ],
+    "B": [
+     0.527,
+     0.567
+    ]
+   },
+   "unit": "deg",
+   "script": "rerun/paper1_floor/update_2026-12-21/summarize.py"
+  },
+  "subpitch_A_X": {
+   "data_chi2": 41.25525983697134,
+   "data_rms_deg2": 0.058,
+   "data_s68": [
+    0.5841152805165346,
+    0.5680991259468905,
+    0.6250693965539248,
+    0.710204124925344,
+    0.6684868041899273,
+    0.6473447107298486
+   ],
+   "toy_rms_deg2": {
+    "gauss": 0.0059,
+    "img390": 0.006,
+    "img300": 0.0,
+    "img200": 0.01,
+    "img390f1": 0.0,
+    "img300f1": 0.0135
+   },
+   "toy_rms_true_phase_deg2": {
+    "gauss": 0.0,
+    "img390": 0.0,
+    "img300": 0.0,
+    "img200": 0.0156,
+    "img390f1": 0.0,
+    "img300f1": 0.0
+   },
+   "toy_chi2": {
+    "gauss": 6.8,
+    "img390": 10.0,
+    "img300": 3.8,
+    "img200": 13.7,
+    "img390f1": 2.0,
+    "img300f1": 16.4
+   },
+   "imaging_cost_deg2": {
+    "gauss": null,
+    "img390": 0.0072,
+    "img300": 0.0157,
+    "img200": 0.0464,
+    "img390f1": 0.0253,
+    "img300f1": 0.0358
+   },
+   "what": "rms over six sub-pitch bins of s68^2, noise removed; data |tan_ref_x|<0.15 clean map-arm events of A",
+   "script": "rerun/paper1_floor/update_2026-12-21/measured_terms.py, subpitch_toy.py"
+  }
+ },
+ "budget": {
+  "A|calib|x": {
+   "chamber": "A",
+   "det": "det3",
+   "role": "calib",
+   "key": "sat_det3",
+   "view": "X",
+   "measured": 0.694,
+   "measured_err": 0.01,
+   "n": 5653,
+   "toy_all": 0.424,
+   "toy_src": "budget_pass1 (X toy)",
+   "floor_exact": 0.342,
+   "U": 0.547,
+   "clean_s68": 0.644,
+   "clean_err": 0.011,
+   "clean_n": 2873,
+   "remainder_clean": 0.483,
+   "remainder_clean_err": 0.014,
+   "remainder_clean_vs_exact_floor": 0.543,
+   "ratio_measured_to_floor": 2.027,
+   "ratio_clean_to_floor": 1.882,
+   "shares_of_U2": {
+    "sat": 0.14,
+    "amp": 0.08,
+    "topo": 0.01,
+    "misfit": 0.33
+   },
+   "chi2_select_share_data": 0.24,
+   "chi2_select_share_toy": 0.15,
+   "fine_rms": 0.043,
+   "nonlin_rms": 0.031,
+   "xy_corr": -0.006,
+   "angle_form_toylike": {
+    "a": 0.4802972586397223,
+    "b": 1.3561454483656412,
+    "b2": 1.8391304771228463,
+    "a2": 0.2306854566568323
+   },
+   "old_same_events": {
+    "measured": 0.799,
+    "clean_s68": 0.756,
+    "remainder_clean": 0.625
+   },
+   "old_10_31": {
+    "measured": 0.807,
+    "remainder_clean": 0.63
+   },
+   "map40_measured": 0.704,
+   "map_all_measured": 0.713,
+   "pillar_toy_delta_deg2": 0.0518,
+   "toy_all_with_pillars": 0.481,
+   "remainder_clean_after_pillars": 0.426,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.493,
+   "pillar_measured_excess_deg2": 0.0396,
+   "pillar_measured_excess_err": 0.0138
+  },
+  "A|calib|y": {
+   "chamber": "A",
+   "det": "det3",
+   "role": "calib",
+   "key": "sat_det3",
+   "view": "Y",
+   "measured": 0.609,
+   "measured_err": 0.008,
+   "n": 5642,
+   "toy_all": 0.482,
+   "toy_src": "ytoy.py (Y toy)",
+   "floor_exact": 0.342,
+   "U": 0.368,
+   "clean_s68": 0.564,
+   "clean_err": 0.01,
+   "clean_n": 2884,
+   "remainder_clean": 0.288,
+   "remainder_clean_err": 0.021,
+   "remainder_clean_vs_exact_floor": 0.446,
+   "ratio_measured_to_floor": 1.78,
+   "ratio_clean_to_floor": 1.649,
+   "shares_of_U2": {
+    "sat": 0.31,
+    "amp": 0.13,
+    "topo": -0.05,
+    "misfit": 0.58
+   },
+   "chi2_select_share_data": 0.25,
+   "chi2_select_share_toy": 0.16,
+   "fine_rms": 0.034,
+   "nonlin_rms": 0.019,
+   "xy_corr": -0.006,
+   "angle_form_toylike": {
+    "a": 0.4535651147729837,
+    "b": 1.0451881904549227,
+    "b2": 1.0924183534664358,
+    "a2": 0.20572131333902988
+   },
+   "old_same_events": {
+    "measured": 0.709,
+    "clean_s68": 0.663,
+    "remainder_clean": 0.452
+   },
+   "old_10_31": {
+    "measured": 0.728,
+    "remainder_clean": 0.478
+   },
+   "map40_measured": 0.618,
+   "map_all_measured": 0.645,
+   "pillar_toy_delta_deg2": 0.0518,
+   "toy_all_with_pillars": 0.533,
+   "remainder_clean_after_pillars": 0.176,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.383,
+   "pillar_measured_excess_deg2": 0.0442,
+   "pillar_measured_excess_err": 0.0106
+  },
+  "A|headline|x": {
+   "chamber": "A",
+   "det": "det3",
+   "role": "headline",
+   "key": "c26__mx17_det3_p2_det1_overnight_6-27-26__long_run_p2_det1_sanity_check__mx17_3",
+   "view": "X",
+   "measured": 0.708,
+   "measured_err": 0.006,
+   "n": 17555,
+   "toy_all": 0.424,
+   "toy_src": "budget_pass1 (X toy)",
+   "floor_exact": 0.342,
+   "U": 0.564,
+   "clean_s68": 0.681,
+   "clean_err": 0.008,
+   "clean_n": 8661,
+   "remainder_clean": 0.531,
+   "remainder_clean_err": 0.01,
+   "remainder_clean_vs_exact_floor": 0.586,
+   "ratio_measured_to_floor": 2.066,
+   "ratio_clean_to_floor": 1.988,
+   "shares_of_U2": {
+    "sat": 0.11,
+    "amp": 0.02,
+    "topo": -0.01,
+    "misfit": 0.36
+   },
+   "chi2_select_share_data": 0.25,
+   "chi2_select_share_toy": 0.15,
+   "fine_rms": 0.028,
+   "nonlin_rms": 0.067,
+   "xy_corr": 0.007,
+   "angle_form_toylike": {
+    "a": 0.5310746074645499,
+    "b": 1.577833929143049,
+    "b2": 2.489559907954992,
+    "a2": 0.28204023869362577
+   },
+   "old_same_events": {
+    "measured": 0.806,
+    "clean_s68": 0.778,
+    "remainder_clean": 0.651
+   },
+   "old_10_31": {
+    "measured": 0.809,
+    "remainder_clean": 0.647
+   },
+   "map40_measured": 0.719,
+   "map_all_measured": 0.726,
+   "pillar_toy_delta_deg2": 0.0518,
+   "toy_all_with_pillars": 0.481,
+   "remainder_clean_after_pillars": 0.479,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.54,
+   "pillar_measured_excess_deg2": 0.0396,
+   "pillar_measured_excess_err": 0.0138
+  },
+  "A|headline|y": {
+   "chamber": "A",
+   "det": "det3",
+   "role": "headline",
+   "key": "c26__mx17_det3_p2_det1_overnight_6-27-26__long_run_p2_det1_sanity_check__mx17_3",
+   "view": "Y",
+   "measured": 0.624,
+   "measured_err": 0.005,
+   "n": 17513,
+   "toy_all": 0.482,
+   "toy_src": "ytoy.py (Y toy)",
+   "floor_exact": 0.342,
+   "U": 0.392,
+   "clean_s68": 0.582,
+   "clean_err": 0.006,
+   "clean_n": 8746,
+   "remainder_clean": 0.321,
+   "remainder_clean_err": 0.011,
+   "remainder_clean_vs_exact_floor": 0.468,
+   "ratio_measured_to_floor": 1.823,
+   "ratio_clean_to_floor": 1.701,
+   "shares_of_U2": {
+    "sat": 0.27,
+    "amp": 0.06,
+    "topo": -0.01,
+    "misfit": 0.7
+   },
+   "chi2_select_share_data": 0.32,
+   "chi2_select_share_toy": 0.16,
+   "fine_rms": 0.0,
+   "nonlin_rms": 0.038,
+   "xy_corr": 0.007,
+   "angle_form_toylike": {
+    "a": 0.4766444257071611,
+    "b": 0.0,
+    "b2": -0.1202869541686442,
+    "a2": 0.2271899085577094
+   },
+   "old_same_events": {
+    "measured": 0.702,
+    "clean_s68": 0.66,
+    "remainder_clean": 0.448
+   },
+   "old_10_31": {
+    "measured": 0.719,
+    "remainder_clean": 0.465
+   },
+   "map40_measured": 0.629,
+   "map_all_measured": 0.658,
+   "pillar_toy_delta_deg2": 0.0518,
+   "toy_all_with_pillars": 0.533,
+   "remainder_clean_after_pillars": 0.227,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.409,
+   "pillar_measured_excess_deg2": 0.0442,
+   "pillar_measured_excess_err": 0.0106
+  },
+  "B|calib|x": {
+   "chamber": "B",
+   "det": "det2",
+   "role": "calib",
+   "key": "o22_long_det2",
+   "view": "X",
+   "measured": 0.698,
+   "measured_err": 0.016,
+   "n": 2907,
+   "toy_all": 0.381,
+   "toy_src": "budget_pass1 (X toy)",
+   "floor_exact": 0.334,
+   "U": 0.583,
+   "clean_s68": 0.653,
+   "clean_err": 0.025,
+   "clean_n": 889,
+   "remainder_clean": 0.528,
+   "remainder_clean_err": 0.031,
+   "remainder_clean_vs_exact_floor": 0.559,
+   "ratio_measured_to_floor": 2.09,
+   "ratio_clean_to_floor": 1.955,
+   "shares_of_U2": {
+    "sat": 0.13,
+    "amp": 0.05,
+    "topo": -0.0,
+    "misfit": 0.08
+   },
+   "chi2_select_share_data": 0.06,
+   "chi2_select_share_toy": 0.19,
+   "fine_rms": 0.025,
+   "nonlin_rms": 0.048,
+   "xy_corr": 0.027,
+   "angle_form_toylike": {
+    "a": null,
+    "b": null
+   },
+   "old_same_events": {
+    "measured": 0.808,
+    "clean_s68": 0.699,
+    "remainder_clean": 0.584
+   },
+   "old_10_31": {
+    "measured": 0.825,
+    "remainder_clean": 0.621
+   },
+   "map40_measured": 0.743,
+   "map_all_measured": 0.731,
+   "pillar_toy_delta_deg2": 0.0755,
+   "toy_all_with_pillars": 0.469,
+   "remainder_clean_after_pillars": 0.451,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.486,
+   "pillar_measured_excess_deg2": 0.057,
+   "pillar_measured_excess_err": 0.0186
+  },
+  "B|calib|y": {
+   "chamber": "B",
+   "det": "det2",
+   "role": "calib",
+   "key": "o22_long_det2",
+   "view": "Y",
+   "measured": 0.746,
+   "measured_err": 0.016,
+   "n": 2899,
+   "toy_all": 0.507,
+   "toy_src": "ytoy.py (Y toy)",
+   "floor_exact": 0.332,
+   "U": 0.545,
+   "clean_s68": 0.682,
+   "clean_err": 0.028,
+   "clean_n": 1056,
+   "remainder_clean": 0.454,
+   "remainder_clean_err": 0.042,
+   "remainder_clean_vs_exact_floor": 0.594,
+   "ratio_measured_to_floor": 2.246,
+   "ratio_clean_to_floor": 2.054,
+   "shares_of_U2": {
+    "sat": 0.22,
+    "amp": 0.13,
+    "topo": -0.04,
+    "misfit": 0.65
+   },
+   "chi2_select_share_data": 0.41,
+   "chi2_select_share_toy": 0.13,
+   "fine_rms": 0.0,
+   "nonlin_rms": 0.032,
+   "xy_corr": 0.027,
+   "angle_form_toylike": {
+    "a": null,
+    "b": null
+   },
+   "old_same_events": {
+    "measured": 0.849,
+    "clean_s68": 0.8,
+    "remainder_clean": 0.617
+   },
+   "old_10_31": {
+    "measured": 0.905,
+    "remainder_clean": 0.694
+   },
+   "map40_measured": 0.799,
+   "map_all_measured": 0.834,
+   "pillar_toy_delta_deg2": 0.0755,
+   "toy_all_with_pillars": 0.577,
+   "remainder_clean_after_pillars": 0.361,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.527,
+   "pillar_measured_excess_deg2": 0.1081,
+   "pillar_measured_excess_err": 0.0184
+  },
+  "B|headline|x": {
+   "chamber": "B",
+   "det": "det2",
+   "role": "headline",
+   "key": "c26__mx17_det2_det3_overnight_6-22-26__long_run__mx17_2",
+   "view": "X",
+   "measured": 0.722,
+   "measured_err": 0.006,
+   "n": 15076,
+   "toy_all": 0.381,
+   "toy_src": "budget_pass1 (X toy)",
+   "floor_exact": 0.334,
+   "U": 0.611,
+   "clean_s68": 0.648,
+   "clean_err": 0.01,
+   "clean_n": 4306,
+   "remainder_clean": 0.522,
+   "remainder_clean_err": 0.013,
+   "remainder_clean_vs_exact_floor": 0.553,
+   "ratio_measured_to_floor": 2.16,
+   "ratio_clean_to_floor": 1.939,
+   "shares_of_U2": {
+    "sat": 0.17,
+    "amp": 0.06,
+    "topo": 0.04,
+    "misfit": 0.1
+   },
+   "chi2_select_share_data": 0.09,
+   "chi2_select_share_toy": 0.19,
+   "fine_rms": 0.045,
+   "nonlin_rms": 0.021,
+   "xy_corr": -0.002,
+   "angle_form_toylike": {
+    "a": 0.5662434559055949,
+    "b": 1.396428283464144,
+    "b2": 1.9500119508586156,
+    "a2": 0.3206316513559114
+   },
+   "old_same_events": {
+    "measured": 0.796,
+    "clean_s68": 0.736,
+    "remainder_clean": 0.627
+   },
+   "old_10_31": {
+    "measured": 0.797,
+    "remainder_clean": 0.632
+   },
+   "map40_measured": 0.726,
+   "map_all_measured": 0.752,
+   "pillar_toy_delta_deg2": 0.0755,
+   "toy_all_with_pillars": 0.469,
+   "remainder_clean_after_pillars": 0.443,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.48,
+   "pillar_measured_excess_deg2": 0.057,
+   "pillar_measured_excess_err": 0.0186
+  },
+  "B|headline|y": {
+   "chamber": "B",
+   "det": "det2",
+   "role": "headline",
+   "key": "c26__mx17_det2_det3_overnight_6-22-26__long_run__mx17_2",
+   "view": "Y",
+   "measured": 0.775,
+   "measured_err": 0.007,
+   "n": 15036,
+   "toy_all": 0.507,
+   "toy_src": "ytoy.py (Y toy)",
+   "floor_exact": 0.332,
+   "U": 0.584,
+   "clean_s68": 0.714,
+   "clean_err": 0.012,
+   "clean_n": 5288,
+   "remainder_clean": 0.5,
+   "remainder_clean_err": 0.017,
+   "remainder_clean_vs_exact_floor": 0.63,
+   "ratio_measured_to_floor": 2.332,
+   "ratio_clean_to_floor": 2.15,
+   "shares_of_U2": {
+    "sat": 0.22,
+    "amp": 0.06,
+    "topo": -0.02,
+    "misfit": 0.6
+   },
+   "chi2_select_share_data": 0.4,
+   "chi2_select_share_toy": 0.13,
+   "fine_rms": 0.029,
+   "nonlin_rms": 0.037,
+   "xy_corr": -0.002,
+   "angle_form_toylike": {
+    "a": 0.5295690860813322,
+    "b": 1.4315075932457308,
+    "b2": 2.049213989520185,
+    "a2": 0.2804434169330175
+   },
+   "old_same_events": {
+    "measured": 0.833,
+    "clean_s68": 0.771,
+    "remainder_clean": 0.579
+   },
+   "old_10_31": {
+    "measured": 0.864,
+    "remainder_clean": 0.619
+   },
+   "map40_measured": 0.778,
+   "map_all_measured": 0.846,
+   "pillar_toy_delta_deg2": 0.0755,
+   "toy_all_with_pillars": 0.577,
+   "remainder_clean_after_pillars": 0.418,
+   "remainder_clean_vs_exact_floor_after_pillars": 0.567,
+   "pillar_measured_excess_deg2": 0.1081,
+   "pillar_measured_excess_err": 0.0184
+  },
+  "C|calib|x": {
+   "chamber": "C",
+   "det": "det6",
+   "role": "calib",
+   "key": "g_det6_long",
+   "view": "X",
+   "measured": 0.998,
+   "measured_err": 0.014,
+   "n": 5946,
+   "toy_all": 0.462,
+   "toy_src": "budget_pass1 (X toy)",
+   "floor_exact": 0.318,
+   "U": 0.883,
+   "clean_s68": 0.991,
+   "clean_err": 0.08,
+   "clean_n": 213,
+   "remainder_clean": 0.876,
+   "remainder_clean_err": 0.091,
+   "remainder_clean_vs_exact_floor": 0.937,
+   "ratio_measured_to_floor": 3.137,
+   "ratio_clean_to_floor": 3.116,
+   "shares_of_U2": {
+    "sat": -0.32,
+    "amp": -0.05,
+    "topo": 0.39,
+    "misfit": 0.33
+   },
+   "chi2_select_share_data": 0.26,
+   "chi2_select_share_toy": -0.0,
+   "fine_rms": 0.006,
+   "nonlin_rms": 0.045,
+   "xy_corr": 0.009,
+   "angle_form_toylike": {
+    "a": null,
+    "b": null
+   },
+   "old_same_events": {
+    "measured": 1.022,
+    "clean_s68": 1.075,
+    "remainder_clean": 0.969
+   },
+   "old_10_31": {
+    "measured": 1.027,
+    "remainder_clean": 0.917
+   },
+   "map40_measured": 1.018,
+   "map_all_measured": 1.011
+  },
+  "C|calib|y": {
+   "chamber": "C",
+   "det": "det6",
+   "role": "calib",
+   "key": "g_det6_long",
+   "view": "Y",
+   "measured": 1.241,
+   "measured_err": 0.02,
+   "n": 5870,
+   "toy_all": 0.584,
+   "toy_src": "ytoy.py (Y toy)",
+   "floor_exact": 0.32,
+   "U": 1.094,
+   "clean_s68": 1.086,
+   "clean_err": 0.058,
+   "clean_n": 274,
+   "remainder_clean": 0.914,
+   "remainder_clean_err": 0.069,
+   "remainder_clean_vs_exact_floor": 1.036,
+   "ratio_measured_to_floor": 3.881,
+   "ratio_clean_to_floor": 3.394,
+   "shares_of_U2": {
+    "sat": 0.03,
+    "amp": 0.15,
+    "topo": 0.12,
+    "misfit": 0.14
+   },
+   "chi2_select_share_data": 0.15,
+   "chi2_select_share_toy": 0.02,
+   "fine_rms": 0.052,
+   "nonlin_rms": 0.058,
+   "xy_corr": 0.009,
+   "angle_form_toylike": {
+    "a": null,
+    "b": null
+   },
+   "old_same_events": {
+    "measured": 1.277,
+    "clean_s68": 1.173,
+    "remainder_clean": 1.016
+   },
+   "old_10_31": {
+    "measured": 1.27,
+    "remainder_clean": 0.948
+   },
+   "map40_measured": 1.291,
+   "map_all_measured": 1.239
+  },
+  "D|calib|x": {
+   "chamber": "D",
+   "det": "det7",
+   "role": "calib",
+   "key": "g_det7_long",
+   "view": "X",
+   "measured": 0.976,
+   "measured_err": 0.025,
+   "n": 2353,
+   "toy_all": 0.451,
+   "toy_src": "budget_pass1 (X toy)",
+   "floor_exact": 0.324,
+   "U": 0.864,
+   "clean_s68": 0.848,
+   "clean_err": 0.13,
+   "clean_n": 65,
+   "remainder_clean": 0.717,
+   "remainder_clean_err": 0.154,
+   "remainder_clean_vs_exact_floor": 0.782,
+   "ratio_measured_to_floor": 3.015,
+   "ratio_clean_to_floor": 2.62,
+   "shares_of_U2": {
+    "sat": 0.35,
+    "amp": -0.12,
+    "topo": 0.08,
+    "misfit": null
+   },
+   "chi2_select_share_data": null,
+   "chi2_select_share_toy": 0.19,
+   "fine_rms": 0.0,
+   "nonlin_rms": 0.119,
+   "xy_corr": 0.032,
+   "angle_form_toylike": {
+    "a": null,
+    "b": null
+   },
+   "old_same_events": {
+    "measured": 1.049,
+    "clean_s68": 0.905,
+    "remainder_clean": 0.783
+   },
+   "old_10_31": {
+    "measured": 1.061,
+    "remainder_clean": 0.562
+   },
+   "map40_measured": 1.009,
+   "map_all_measured": 0.959
+  },
+  "D|calib|y": {
+   "chamber": "D",
+   "det": "det7",
+   "role": "calib",
+   "key": "g_det7_long",
+   "view": "Y",
+   "measured": 1.03,
+   "measured_err": 0.03,
+   "n": 2015,
+   "toy_all": 0.763,
+   "toy_src": "ytoy.py (Y toy)",
+   "floor_exact": 0.325,
+   "U": 0.69,
+   "clean_s68": 0.896,
+   "clean_err": 0.102,
+   "clean_n": 103,
+   "remainder_clean": 0.468,
+   "remainder_clean_err": 0.196,
+   "remainder_clean_vs_exact_floor": 0.834,
+   "ratio_measured_to_floor": 3.167,
+   "ratio_clean_to_floor": 2.757,
+   "shares_of_U2": {
+    "sat": 0.91,
+    "amp": -0.09,
+    "topo": -0.28,
+    "misfit": null
+   },
+   "chi2_select_share_data": null,
+   "chi2_select_share_toy": 0.14,
+   "fine_rms": 0.0,
+   "nonlin_rms": 0.227,
+   "xy_corr": 0.032,
+   "angle_form_toylike": {
+    "a": null,
+    "b": null
+   },
+   "old_same_events": {
+    "measured": 1.145,
+    "clean_s68": 0.93,
+    "remainder_clean": 0.529
+   },
+   "old_10_31": {
+    "measured": 1.176,
+    "remainder_clean": 0.246
+   },
+   "map40_measured": 1.087,
+   "map_all_measured": 1.03
+  }
+ },
+ "measured_terms": {
+  "A": {
+   "x": {
+    "n_clean": 11534,
+    "s68_clean": 0.6714627627902726,
+    "pillar": {
+     "R_eff_mm": 0.6272728729555024,
+     "diam_eff_mm": 1.2545457459110048,
+     "n": 11525,
+     "mean_T": 0.06583475360623649,
+     "excess_deg2": 0.03964416153489148,
+     "excess_err": 0.013846669095980674,
+     "s68_all": 0.6708301426601413,
+     "s68_T_lt_003": 0.6354440227255134,
+     "s68_T_gt_015": 0.7637925261820189,
+     "frac_T_gt_015": 0.08451193058568329
+    },
+    "pillar_tref": {
+     "R_eff_mm": 0.6272728729555024,
+     "diam_eff_mm": 1.2545457459110048,
+     "n": 11525,
+     "mean_T": 0.06767176284143218,
+     "excess_deg2": 0.04266357456761687,
+     "excess_err": 0.014332513623091942,
+     "s68_all": 0.6708301426601413,
+     "s68_T_lt_003": 0.6376903475424972,
+     "s68_T_gt_015": 0.7818686823100424,
+     "frac_T_gt_015": 0.09067245119305857
+    },
+    "subpitch_fit": {
+     "n": 7418,
+     "s68": [
+      0.5841152805165346,
+      0.5680991259468905,
+      0.6250693965539248,
+      0.710204124925344,
+      0.6684868041899273,
+      0.6473447107298486
+     ],
+     "err": [
+      0.018678549072565175,
+      0.019327039999374126,
+      0.020089366060578703,
+      0.01848801099822944,
+      0.015437939258025906,
+      0.017467149895615704
+     ],
+     "n_bin": [
+      1011,
+      1032,
+      1076,
+      1389,
+      1539,
+      1368
+     ],
+     "chi2": 41.25525983697134,
+     "dof": 5,
+     "s68sq_range": 0.18165328215935272,
+     "excess_over_best_third_deg2": 0.07219614596436219,
+     "s68sq_rms_debiased_deg2": 0.058,
+     "rel_rms_debiased": 0.144
+    },
+    "subpitch_ref": {
+     "n": 7418,
+     "s68": [
+      0.6200648142320552,
+      0.6538666929274877,
+      0.6283892657065355,
+      0.6333534257161619,
+      0.6406584860785369,
+      0.6463901169027417
+     ],
+     "err": [
+      0.019024864494861838,
+      0.020034127709312163,
+      0.01869886855785703,
+      0.01641508556471126,
+      0.023209664994164197,
+      0.01806077496711488
+     ],
+     "n_bin": [
+      1226,
+      1238,
+      1274,
+      1189,
+      1249,
+      1239
+     ],
+     "chi2": 2.05452087185002,
+     "dof": 5,
+     "s68sq_range": 0.043061278271296355,
+     "excess_over_best_third_deg2": 0.01637246779877438,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    }
+   },
+   "y": {
+    "n_clean": 11630,
+    "s68_clean": 0.5780123509985285,
+    "pillar": {
+     "R_eff_mm": 0.6272728729555024,
+     "diam_eff_mm": 1.2545457459110048,
+     "n": 11630,
+     "mean_T": 0.0655881414385341,
+     "excess_deg2": 0.04422752805527426,
+     "excess_err": 0.010601453434941671,
+     "s68_all": 0.5780123509985285,
+     "s68_T_lt_003": 0.5443095012743883,
+     "s68_T_gt_015": 0.6783490074707387,
+     "frac_T_gt_015": 0.08503869303525366
+    },
+    "pillar_tref": {
+     "R_eff_mm": 0.6272728729555024,
+     "diam_eff_mm": 1.2545457459110048,
+     "n": 11630,
+     "mean_T": 0.0673379405768348,
+     "excess_deg2": 0.046828570889845024,
+     "excess_err": 0.010241813026379849,
+     "s68_all": 0.5780123509985285,
+     "s68_T_lt_003": 0.5434292822030609,
+     "s68_T_gt_015": 0.6637223659684947,
+     "frac_T_gt_015": 0.09105760963026656
+    },
+    "subpitch_fit": {
+     "n": 9061,
+     "s68": [
+      0.5463152781747183,
+      0.5599795167262829,
+      0.5488265035030321,
+      0.574586457127609,
+      0.5839009997124405,
+      0.5699930560701257
+     ],
+     "err": [
+      0.013286284517592076,
+      0.0163264162544472,
+      0.01484194027949634,
+      0.01540022664422356,
+      0.01675647748372205,
+      0.013041504580030635
+     ],
+     "n_bin": [
+      1657,
+      1490,
+      1365,
+      1445,
+      1476,
+      1625
+     ],
+     "chi2": 4.931386939563224,
+     "dof": 5,
+     "s68sq_range": 0.04247999429806759,
+     "excess_over_best_third_deg2": 0.018369548178640116,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "subpitch_ref": {
+     "n": 9061,
+     "s68": [
+      0.5698088176791262,
+      0.5665483961508282,
+      0.564035152451748,
+      0.5480477138205566,
+      0.5727267836643303,
+      0.5728761415464062
+     ],
+     "err": [
+      0.01592517774531467,
+      0.016257660507465525,
+      0.01474327662833145,
+      0.011903524937453992,
+      0.017564905627638093,
+      0.017302763036498244
+     ],
+     "n_bin": [
+      1530,
+      1549,
+      1480,
+      1527,
+      1520,
+      1452
+     ],
+     "chi2": 2.4450339514765105,
+     "dof": 5,
+     "s68sq_range": 0.027830776929159362,
+     "excess_over_best_third_deg2": 0.01081305275252259,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    }
+   }
+  },
+  "B": {
+   "x": {
+    "n_clean": 5195,
+    "s68_clean": 0.6489828048132741,
+    "pillar": {
+     "R_eff_mm": 0.7168483030452595,
+     "diam_eff_mm": 1.433696606090519,
+     "n": 5188,
+     "mean_T": 0.08412766331622394,
+     "excess_deg2": 0.05696562749877948,
+     "excess_err": 0.018623380480175096,
+     "s68_all": 0.6488618928283123,
+     "s68_T_lt_003": 0.6011172168915301,
+     "s68_T_gt_015": 0.6669057429456889,
+     "frac_T_gt_015": 0.1740555127216654
+    },
+    "pillar_tref": {
+     "R_eff_mm": 0.7168483030452595,
+     "diam_eff_mm": 1.433696606090519,
+     "n": 5188,
+     "mean_T": 0.08706826407819099,
+     "excess_deg2": 0.03253075267232583,
+     "excess_err": 0.02129054569186063,
+     "s68_all": 0.6488618928283123,
+     "s68_T_lt_003": 0.6029962635792974,
+     "s68_T_gt_015": 0.7088807099968165,
+     "frac_T_gt_015": 0.19063222821896686
+    },
+    "subpitch_fit": {
+     "n": 3169,
+     "s68": [
+      0.5875189762959723,
+      0.6195799465758581,
+      0.6213685672182174,
+      0.590808752024892,
+      0.6196091537332007,
+      0.5920475510769839
+     ],
+     "err": [
+      0.025864244989227042,
+      0.025262698694243888,
+      0.03779564530647704,
+      0.031763221547827396,
+      0.019070352983778734,
+      0.022015399462957334
+     ],
+     "n_bin": [
+      627,
+      515,
+      435,
+      444,
+      528,
+      619
+     ],
+     "chi2": 2.104098100159642,
+     "dof": 5,
+     "s68sq_range": 0.04092034881895312,
+     "excess_over_best_third_deg2": 0.01932449244963924,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "subpitch_ref": {
+     "n": 3169,
+     "s68": [
+      0.6264927728402242,
+      0.5998237443754948,
+      0.5842543422758217,
+      0.646551018690249,
+      0.627641946131971,
+      0.6264876211523451
+     ],
+     "err": [
+      0.03623862457122587,
+      0.023938038539769287,
+      0.023162173541084106,
+      0.030718539774236896,
+      0.024645711134455642,
+      0.02229721053349239
+     ],
+     "n_bin": [
+      559,
+      554,
+      498,
+      483,
+      541,
+      533
+     ],
+     "chi2": 3.8474192736884634,
+     "dof": 5,
+     "s68sq_range": 0.07667508330124562,
+     "excess_over_best_third_deg2": 0.03244320743704998,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    }
+   },
+   "y": {
+    "n_clean": 6344,
+    "s68_clean": 0.7092432627673604,
+    "pillar": {
+     "R_eff_mm": 0.7168483030452595,
+     "diam_eff_mm": 1.433696606090519,
+     "n": 6336,
+     "mean_T": 0.08425728454795502,
+     "excess_deg2": 0.10811623259196726,
+     "excess_err": 0.018397069555893243,
+     "s68_all": 0.7085329501331744,
+     "s68_T_lt_003": 0.6466176222962368,
+     "s68_T_gt_015": 0.7765246781332166,
+     "frac_T_gt_015": 0.17518939393939395
+    },
+    "pillar_tref": {
+     "R_eff_mm": 0.7168483030452595,
+     "diam_eff_mm": 1.433696606090519,
+     "n": 6336,
+     "mean_T": 0.08723706347607131,
+     "excess_deg2": 0.11887107886333587,
+     "excess_err": 0.022852312199075783,
+     "s68_all": 0.7085329501331744,
+     "s68_T_lt_003": 0.6303046148383238,
+     "s68_T_gt_015": 0.7849190940714151,
+     "frac_T_gt_015": 0.19586489898989898
+    },
+    "subpitch_fit": {
+     "n": 5223,
+     "s68": [
+      0.684193892030767,
+      0.6697122661434278,
+      0.6959272151869087,
+      0.6583014078768549,
+      0.7583087078978523,
+      0.7005395377688881
+     ],
+     "err": [
+      0.027202287649510062,
+      0.02665750563343239,
+      0.02025310014297282,
+      0.02472972401596826,
+      0.027888969663685138,
+      0.02803912020801136
+     ],
+     "n_bin": [
+      989,
+      825,
+      771,
+      790,
+      852,
+      990
+     ],
+     "chi2": 8.413567550457747,
+     "dof": 5,
+     "s68sq_range": 0.14167135286106108,
+     "excess_over_best_third_deg2": 0.04241219751832376,
+     "s68sq_rms_debiased_deg2": 0.0313,
+     "rel_rms_debiased": 0.065
+    },
+    "subpitch_ref": {
+     "n": 5223,
+     "s68": [
+      0.6900143603550383,
+      0.7018192128097648,
+      0.7180213306640665,
+      0.6774671721672726,
+      0.7112592285401292,
+      0.6687129904304737
+     ],
+     "err": [
+      0.025957619532125442,
+      0.02440841142887484,
+      0.0236865072503121,
+      0.022302268172941998,
+      0.028073341652303206,
+      0.02236184652146596
+     ],
+     "n_bin": [
+      851,
+      852,
+      875,
+      936,
+      862,
+      841
+     ],
+     "chi2": 3.347092684037996,
+     "dof": 5,
+     "s68sq_range": 0.06837756771812986,
+     "excess_over_best_third_deg2": 0.029639446761268562,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    }
+   }
+  }
+ },
+ "pillar_toy": {
+  "A": {
+   "n": 8400,
+   "s0_mm": 0.3,
+   "lattice_mm": 4.49,
+   "floor_no_pillars": 0.34073214004701374,
+   "by_diameter": {
+    "1.00": {
+     "s68": 0.38,
+     "delta_s68sq_deg2": 0.028,
+     "err": 0.0027,
+     "quad_deg": 0.167,
+     "mean_lost": 0.0437,
+     "far5_frac": 0.0101,
+     "control_estimator_deg2": 0.0237,
+     "control_estimator_err": 0.0043
+    },
+    "1.25": {
+     "s68": 0.41,
+     "delta_s68sq_deg2": 0.0518,
+     "err": 0.0031,
+     "quad_deg": 0.228,
+     "mean_lost": 0.0688,
+     "far5_frac": 0.0104,
+     "control_estimator_deg2": 0.0473,
+     "control_estimator_err": 0.0051
+    },
+    "1.43": {
+     "s68": 0.433,
+     "delta_s68sq_deg2": 0.0716,
+     "err": 0.0042,
+     "quad_deg": 0.268,
+     "mean_lost": 0.0908,
+     "far5_frac": 0.0105,
+     "control_estimator_deg2": 0.0635,
+     "control_estimator_err": 0.0056
+    },
+    "1.50": {
+     "s68": 0.446,
+     "delta_s68sq_deg2": 0.083,
+     "err": 0.0038,
+     "quad_deg": 0.288,
+     "mean_lost": 0.0992,
+     "far5_frac": 0.0102,
+     "control_estimator_deg2": 0.0749,
+     "control_estimator_err": 0.0061
+    }
+   }
+  },
+  "B": {
+   "n": 8400,
+   "s0_mm": 0.3,
+   "lattice_mm": 4.49,
+   "floor_no_pillars": 0.33264865632607443,
+   "by_diameter": {
+    "1.00": {
+     "s68": 0.365,
+     "delta_s68sq_deg2": 0.0229,
+     "err": 0.0023,
+     "quad_deg": 0.151,
+     "mean_lost": 0.0453,
+     "far5_frac": 0.0058,
+     "control_estimator_deg2": 0.0246,
+     "control_estimator_err": 0.0044
+    },
+    "1.25": {
+     "s68": 0.398,
+     "delta_s68sq_deg2": 0.0477,
+     "err": 0.0031,
+     "quad_deg": 0.218,
+     "mean_lost": 0.0707,
+     "far5_frac": 0.0058,
+     "control_estimator_deg2": 0.0513,
+     "control_estimator_err": 0.0053
+    },
+    "1.43": {
+     "s68": 0.431,
+     "delta_s68sq_deg2": 0.0755,
+     "err": 0.0042,
+     "quad_deg": 0.275,
+     "mean_lost": 0.0932,
+     "far5_frac": 0.0057,
+     "control_estimator_deg2": 0.0759,
+     "control_estimator_err": 0.0051
+    },
+    "1.50": {
+     "s68": 0.442,
+     "delta_s68sq_deg2": 0.0849,
+     "err": 0.0041,
+     "quad_deg": 0.291,
+     "mean_lost": 0.1019,
+     "far5_frac": 0.0058,
+     "control_estimator_deg2": 0.0875,
+     "control_estimator_err": 0.0057
+    }
+   }
+  }
+ },
+ "pillar_toy_det3_s0238": {
+  "n": 8400,
+  "s0_mm": 0.238,
+  "lattice_mm": 4.49,
+  "floor_no_pillars": 0.35466776501555103,
+  "by_diameter": {
+   "1.00": {
+    "s68": 0.393,
+    "delta_s68sq_deg2": 0.0283,
+    "err": 0.0028,
+    "quad_deg": 0.168,
+    "mean_lost": 0.0437,
+    "far5_frac": 0.009,
+    "control_estimator_deg2": 0.0274,
+    "control_estimator_err": 0.0045
+   },
+   "1.25": {
+    "s68": 0.423,
+    "delta_s68sq_deg2": 0.0533,
+    "err": 0.0033,
+    "quad_deg": 0.231,
+    "mean_lost": 0.0688,
+    "far5_frac": 0.0092,
+    "control_estimator_deg2": 0.0525,
+    "control_estimator_err": 0.0046
+   },
+   "1.43": {
+    "s68": 0.444,
+    "delta_s68sq_deg2": 0.0715,
+    "err": 0.0038,
+    "quad_deg": 0.267,
+    "mean_lost": 0.0908,
+    "far5_frac": 0.0092,
+    "control_estimator_deg2": 0.0663,
+    "control_estimator_err": 0.0052
+   },
+   "1.50": {
+    "s68": 0.457,
+    "delta_s68sq_deg2": 0.0834,
+    "err": 0.0047,
+    "quad_deg": 0.289,
+    "mean_lost": 0.0992,
+    "far5_frac": 0.0094,
+    "control_estimator_deg2": 0.0786,
+    "control_estimator_err": 0.0055
+   }
+  }
+ },
+ "subpitch_toy": {
+  "A": {
+   "gauss": {
+    "n": 6000,
+    "s68": 0.348,
+    "by_true_phase": {
+     "s68": [
+      0.349,
+      0.348,
+      0.347,
+      0.337,
+      0.357,
+      0.348
+     ],
+     "err": [
+      0.011,
+      0.011,
+      0.01,
+      0.012,
+      0.014,
+      0.011
+     ],
+     "chi2": 1.3,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.004,
+     "s68sq_range": 0.0141,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.352,
+      0.35,
+      0.337,
+      0.339,
+      0.337,
+      0.375
+     ],
+     "err": [
+      0.013,
+      0.01,
+      0.01,
+      0.01,
+      0.013,
+      0.014
+     ],
+     "chi2": 6.8,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.008,
+     "s68sq_range": 0.027,
+     "s68sq_rms_debiased_deg2": 0.0059,
+     "rel_rms_debiased": 0.049
+    },
+    "p0_s68_mm": 0.1121
+   },
+   "img390": {
+    "delta_s68sq_vs_gauss_deg2": 0.0072,
+    "delta_err": 0.0023,
+    "n": 6000,
+    "s68": 0.358,
+    "by_true_phase": {
+     "s68": [
+      0.356,
+      0.348,
+      0.36,
+      0.358,
+      0.366,
+      0.359
+     ],
+     "err": [
+      0.011,
+      0.012,
+      0.011,
+      0.011,
+      0.013,
+      0.012
+     ],
+     "chi2": 1.1,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0041,
+     "s68sq_range": 0.0122,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.361,
+      0.361,
+      0.335,
+      0.352,
+      0.38,
+      0.364
+     ],
+     "err": [
+      0.012,
+      0.011,
+      0.008,
+      0.011,
+      0.015,
+      0.011
+     ],
+     "chi2": 10.0,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0109,
+     "s68sq_range": 0.0326,
+     "s68sq_rms_debiased_deg2": 0.006,
+     "rel_rms_debiased": 0.046
+    },
+    "p0_s68_mm": 0.1317
+   },
+   "img300": {
+    "delta_s68sq_vs_gauss_deg2": 0.0157,
+    "delta_err": 0.0027,
+    "n": 6000,
+    "s68": 0.37,
+    "by_true_phase": {
+     "s68": [
+      0.364,
+      0.373,
+      0.384,
+      0.368,
+      0.377,
+      0.36
+     ],
+     "err": [
+      0.012,
+      0.011,
+      0.012,
+      0.013,
+      0.011,
+      0.014
+     ],
+     "chi2": 2.4,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0066,
+     "s68sq_range": 0.0177,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.364,
+      0.364,
+      0.358,
+      0.374,
+      0.361,
+      0.384
+     ],
+     "err": [
+      0.016,
+      0.012,
+      0.011,
+      0.009,
+      0.014,
+      0.011
+     ],
+     "chi2": 3.8,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.006,
+     "s68sq_range": 0.0197,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "p0_s68_mm": 0.1451
+   },
+   "img200": {
+    "delta_s68sq_vs_gauss_deg2": 0.0464,
+    "delta_err": 0.0033,
+    "n": 6000,
+    "s68": 0.41,
+    "by_true_phase": {
+     "s68": [
+      0.378,
+      0.412,
+      0.438,
+      0.388,
+      0.4,
+      0.371
+     ],
+     "err": [
+      0.012,
+      0.015,
+      0.014,
+      0.012,
+      0.012,
+      0.011
+     ],
+     "chi2": 17.8,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0185,
+     "s68sq_range": 0.0541,
+     "s68sq_rms_debiased_deg2": 0.0156,
+     "rel_rms_debiased": 0.098
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.407,
+      0.388,
+      0.386,
+      0.391,
+      0.432,
+      0.414
+     ],
+     "err": [
+      0.014,
+      0.014,
+      0.011,
+      0.014,
+      0.01,
+      0.01
+     ],
+     "chi2": 13.7,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.013,
+     "s68sq_range": 0.0377,
+     "s68sq_rms_debiased_deg2": 0.01,
+     "rel_rms_debiased": 0.062
+    },
+    "p0_s68_mm": 0.1969
+   },
+   "img390f1": {
+    "delta_s68sq_vs_gauss_deg2": 0.0253,
+    "delta_err": 0.0036,
+    "n": 6000,
+    "s68": 0.383,
+    "by_true_phase": {
+     "s68": [
+      0.391,
+      0.375,
+      0.372,
+      0.376,
+      0.387,
+      0.382
+     ],
+     "err": [
+      0.013,
+      0.01,
+      0.01,
+      0.011,
+      0.014,
+      0.013
+     ],
+     "chi2": 2.0,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0053,
+     "s68sq_range": 0.0148,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.39,
+      0.373,
+      0.382,
+      0.392,
+      0.389,
+      0.377
+     ],
+     "err": [
+      0.011,
+      0.012,
+      0.011,
+      0.014,
+      0.014,
+      0.013
+     ],
+     "chi2": 2.0,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0069,
+     "s68sq_range": 0.0145,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "p0_s68_mm": 0.3005
+   },
+   "img300f1": {
+    "delta_s68sq_vs_gauss_deg2": 0.0358,
+    "delta_err": 0.0036,
+    "n": 6000,
+    "s68": 0.396,
+    "by_true_phase": {
+     "s68": [
+      0.407,
+      0.394,
+      0.383,
+      0.388,
+      0.383,
+      0.402
+     ],
+     "err": [
+      0.012,
+      0.015,
+      0.01,
+      0.013,
+      0.013,
+      0.015
+     ],
+     "chi2": 3.2,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0077,
+     "s68sq_range": 0.0193,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.386,
+      0.425,
+      0.386,
+      0.367,
+      0.386,
+      0.421
+     ],
+     "err": [
+      0.015,
+      0.014,
+      0.012,
+      0.012,
+      0.016,
+      0.012
+     ],
+     "chi2": 16.4,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0149,
+     "s68sq_range": 0.0462,
+     "s68sq_rms_debiased_deg2": 0.0135,
+     "rel_rms_debiased": 0.086
+    },
+    "p0_s68_mm": 0.1867
+   }
+  },
+  "B": {
+   "gauss": {
+    "n": 4000,
+    "s68": 0.342,
+    "by_true_phase": {
+     "s68": [
+      0.369,
+      0.33,
+      0.334,
+      0.364,
+      0.312,
+      0.348
+     ],
+     "err": [
+      0.014,
+      0.014,
+      0.011,
+      0.016,
+      0.012,
+      0.014
+     ],
+     "chi2": 12.5,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0148,
+     "s68sq_range": 0.0388,
+     "s68sq_rms_debiased_deg2": 0.0104,
+     "rel_rms_debiased": 0.088
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.328,
+      0.342,
+      0.333,
+      0.337,
+      0.355,
+      0.346
+     ],
+     "err": [
+      0.013,
+      0.012,
+      0.01,
+      0.017,
+      0.017,
+      0.016
+     ],
+     "chi2": 2.3,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0065,
+     "s68sq_range": 0.0185,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "p0_s68_mm": 0.1081
+   },
+   "img390": {
+    "delta_s68sq_vs_gauss_deg2": 0.0077,
+    "delta_err": 0.0023,
+    "n": 4000,
+    "s68": 0.353,
+    "by_true_phase": {
+     "s68": [
+      0.367,
+      0.347,
+      0.343,
+      0.364,
+      0.342,
+      0.364
+     ],
+     "err": [
+      0.016,
+      0.015,
+      0.017,
+      0.017,
+      0.015,
+      0.015
+     ],
+     "chi2": 2.8,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0085,
+     "s68sq_range": 0.0179,
+     "s68sq_rms_debiased_deg2": 0.0,
+     "rel_rms_debiased": 0.0
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.347,
+      0.335,
+      0.349,
+      0.355,
+      0.381,
+      0.365
+     ],
+     "err": [
+      0.017,
+      0.017,
+      0.014,
+      0.016,
+      0.016,
+      0.013
+     ],
+     "chi2": 4.9,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0101,
+     "s68sq_range": 0.0327,
+     "s68sq_rms_debiased_deg2": 0.0025,
+     "rel_rms_debiased": 0.02
+    },
+    "p0_s68_mm": 0.1298
+   },
+   "img300": {
+    "delta_s68sq_vs_gauss_deg2": 0.0157,
+    "delta_err": 0.0029,
+    "n": 4000,
+    "s68": 0.364,
+    "by_true_phase": {
+     "s68": [
+      0.4,
+      0.35,
+      0.361,
+      0.368,
+      0.331,
+      0.366
+     ],
+     "err": [
+      0.017,
+      0.014,
+      0.014,
+      0.023,
+      0.014,
+      0.015
+     ],
+     "chi2": 10.6,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.016,
+     "s68sq_range": 0.0504,
+     "s68sq_rms_debiased_deg2": 0.0105,
+     "rel_rms_debiased": 0.08
+    },
+    "by_fit_phase": {
+     "s68": [
+      0.352,
+      0.334,
+      0.352,
+      0.363,
+      0.368,
+      0.38
+     ],
+     "err": [
+      0.016,
+      0.016,
+      0.014,
+      0.016,
+      0.016,
+      0.014
+     ],
+     "chi2": 5.8,
+     "dof": 5,
+     "excess_over_best_third_deg2": 0.0107,
+     "s68sq_range": 0.0328,
+     "s68sq_rms_debiased_deg2": 0.0027,
+     "rel_rms_debiased": 0.021
+    },
+    "p0_s68_mm": 0.1446
+   }
+  }
+ }
+}
