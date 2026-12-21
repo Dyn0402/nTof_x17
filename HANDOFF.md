@@ -22,7 +22,8 @@ possible for now ... then run any new analysis that is straightforward ... after
 - WS7 (`papers/paper2/update_2026-12-21/ws7_followup/README.md`): far-hit split with script; CO2 settings at the gas D_p; a true Y view of the
   floor simulation (Y remainder A 0.43-0.46, B 0.58-0.62 deg); CPU cost.
 
-**Waiting on Dylan:**
+**Waiting on Dylan:** he answers on the decision page <https://claude.ai/artifact/39z7pcvRAXYD7bQLFUZobc>, which explains each point from the
+beginning. How to read his answers back: `papers/paper2/decisions_2026-12-21/README.md`. The list in short:
 1. D2, the known-angle convention. The text keeps 0.98 (first-draft convention) with "scale uncertainty about 6 %". Recommended: (a).
    Then Paper I §4/App. A3 and Paper III §5 follow together.
 2. `tab:tiers` SPS rows: keep them at the bench D_p (text gives the change) or move them to the gas D_p (needs H2c again, ~17 CPU h).
@@ -31,7 +32,7 @@ possible for now ... then run any new analysis that is straightforward ... after
    gain-invariance statement left out; no n_TOF calibration in the outlook; map not applied to the hit tiers in the table.
 5. Cross-paper hunks still pending in `papers/paper2/review/crosspaper/` (Paper I §2/§3/§4/refs, TR T7, Paper III §5/refs). The P1_S02 hunk
    collides with his accepted S02 hunk 3, and Paper I is under the publication block. Its Y-remainder numbers, if any, predate WS7.
-6. Author list (C4).
+6. Author list of Papers II and III (Paper I has its list since 12-16).
 
 **Gotchas:**
 - §5 numbers for Y come from WS7, not from `rerun/paper1_floor/update_2026-12-21/results.json` (its Y toy was X-like in the generation).

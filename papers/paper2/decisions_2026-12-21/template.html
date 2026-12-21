@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper II decisions</title>
+<meta name="claude:search" content="A decision page for a detector-physics paper on track reconstruction. It explains twelve open questions from the beginning, with diagrams and a recommendation for each. The reader picks an option, adds a note, and the answers are saved. Also known as a decision log or review form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11161b);--ink:light-dark(#14202b,#e6ebef);--mut:light-dark(#55636f,#9dabb6);
+--line:light-dark(#d5dce2,#2e3942);--panel:light-dark(#f1f4f6,#1a2229);--head:light-dark(#0a5a8c,#0b3f61);--blue:light-dark(#0a6bb0,#5bb0ea);
+--cop:light-dark(#c2540a,#f08a45);--copbg:light-dark(#fbe6d8,#40230f);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);
+--del:light-dark(#fbdada,#4d2224);--ins:light-dark(#d3efdc,#1b4229);--ok:light-dark(#17703a,#6ccb8d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;padding:clamp(28px,4vw,52px) max(4vw,16px)}
+header>div,.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 16px;font-weight:700}
+header p{max-width:62ch;margin:0 0 10px}
+h2{font-size:27px;line-height:1.2;margin:64px 0 8px}h3{font-size:23px;line-height:1.25;margin:0 0 6px}h4{font-size:17px;margin:22px 0 4px}
+p,ul,ol{margin:0 0 12px;max-width:68ch}li{margin-bottom:7px}a{color:var(--blue)}
+.bar{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:15px}
+#save{color:var(--mut);flex:1}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:6px;padding:0 14px;min-height:40px;cursor:pointer}
+button:hover{background:var(--panel)}:focus-visible{outline:3px solid var(--cop);outline-offset:2px}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:52px;padding:0 max(4vw,16px)}
+nav{padding-top:40px;font-size:15px}nav>div{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+nav b{display:block;margin:16px 0 4px;font-size:14px;color:var(--mut);font-weight:500}nav b:first-child{margin-top:0}
+nav a{display:flex;gap:9px;padding:5px 6px;color:var(--ink);text-decoration:none;border-radius:5px;line-height:1.35}nav a:hover{background:var(--panel)}
+nav a i{flex:none;width:15px;height:15px;margin-top:2px;border:2px solid var(--mut);border-radius:50%}
+nav a.done i{background:var(--ok);border-color:var(--ok)}
+nav a.ask i{background:var(--cop);border-color:var(--cop)}
+main{padding-bottom:90px}
+article{border-top:3px solid var(--ink);padding-top:18px;margin:34px 0 56px}
+.short{font-size:18px;color:var(--mut)}
+figure{margin:20px 0 22px}figcaption{font-size:15px;color:var(--mut);max-width:70ch;margin-top:6px}
+.scroll{overflow-x:auto}.scroll svg{display:block;width:100%;min-width:600px;height:auto}
+svg text{font:14px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}svg .m{fill:var(--mut)}svg .b{font-weight:600}
+table{border-collapse:collapse;width:100%;max-width:760px;margin:8px 0 16px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid var(--line)}
+.diff{background:var(--panel);border-radius:6px;padding:12px 16px;margin:0 0 14px;font-size:16px;max-width:760px;overflow-wrap:anywhere}
+.diff del{background:var(--del);text-decoration:line-through;text-decoration-thickness:1px}.diff ins{background:var(--ins);text-decoration:none}
+.diff b{display:block;font-size:14px;color:var(--mut);font-weight:500;margin-bottom:4px}
+details{margin:6px 0 14px}summary{cursor:pointer;color:var(--blue);min-height:36px}
+.ans{background:var(--panel);border-radius:8px;padding:18px 20px 16px;margin-top:22px}
+.ans h4{margin-top:0}.rec{max-width:68ch}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin:8px 0 6px}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:11px 14px;margin-bottom:7px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer}
+.opt:hover{border-color:var(--mut)}.opt:has(:checked){border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt input{width:19px;height:19px;margin:3px 0 0;accent-color:var(--ok)}.opt strong{font-weight:600}
+.opt small{display:block;font-size:15px;color:var(--mut);line-height:1.5}
+.tag{display:inline-block;font-size:13px;background:var(--copbg);color:var(--cop);border-radius:4px;padding:0 7px;margin-left:8px;font-weight:600}
+textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:6px;padding:9px 12px;margin-top:4px;resize:vertical}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--mut)}
+#banner{background:var(--copbg);padding:12px max(4vw,16px)}#banner[hidden]{display:none}
+@media(max-width:960px){.cols{display:block}nav>div{position:static;max-height:none}nav{padding-top:26px}}
+@media(max-width:600px){body{font-size:16px}.ans{padding:14px 12px}.stack thead{display:none}.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:1px 0}.stack td:first-child{font-weight:600}.stack td:first-child::before{content:"Chamber "}}
+@media print{nav,.bar{display:none}.cols{display:block}}
+sub{line-height:0}header>div{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}h1{grid-column:1/-1}@media(max-width:820px){header>div{display:block}}
+</style></head><body>
+<header><div><h1>Paper II decisions</h1>
+<section><p>The draft of Paper II is complete, but {{NQ}} choices need your judgment. This page explains each one from the beginning. You do not need to
+remember earlier sessions.</p>
+<p>Three of them change what the papers say. The others are quick.</p></section><section><p>Each has a recommendation, and you can always answer
+“not clear yet” and write a question. Your answers are saved as you go, and nothing in the papers changes until you tell me in the session
+that you are done.</p>
+<p>These are unpublished results, and Paper I and the technical report are blocked from publication. Please do not share this page.</p></section></div></header>
+<div class="bar"><div class="wrap"><span><b id="count">0</b> of {{NQ}} answered</span><span id="save" role="status">loading saved answers…</span><button id="copy" type="button">Copy my answers</button></div></div>
+<div id="banner" hidden></div>
+<noscript><p style="padding:12px 16px;margin:0;max-width:none;background:var(--copbg)">Scripts are off in this preview, so answers are not saved here. Please open the page at {{URL}}.</p></noscript>
+<div class="cols"><nav aria-label="Decisions"><div><b>Start here</b><a href="#basics">What you need to know</a>{{NAV}}</div></nav>
+<main>
+<section id="basics"><h2 style="margin-top:36px">What you need to know first</h2>
+<h4>The four texts</h4>
+<table class="stack4"><tbody>
+<tr><td><b>Paper I</b></td><td>The chambers and their performance.</td></tr>
+<tr><td><b>Paper II</b></td><td>How we reconstruct a track from the waveforms. This is the paper that these decisions are about.</td></tr>
+<tr><td><b>Paper III</b></td><td>Why the usual method, with one time per strip, gives biased angles.</td></tr>
+<tr><td><b>Technical report</b></td><td>The details that do not fit in the papers.</td></tr>
+</tbody></table>
+<h4>How a chamber measures an angle</h4>
+<p>A particle crosses the drift gap, which is about 30 mm deep, and leaves electrons along its path. The electrons drift to the mesh. Those
+created near the mesh arrive first, and those created near the cathode arrive last. If the track is inclined, the late electrons also arrive
+at another place. The charge therefore moves across the strips with time.</p>
+{{fig:basics}}
+<p>The fit measures how fast the charge moves across the strips, which we call <b>w</b>. The whole column of charge takes a time <b>T</b> to arrive.
+During this time the charge moves by w × T. The drift gap is <b>g</b>, so the tangent of the angle is <b>w × T / g</b>. This is the only formula you need on this page.</p>
+<h4>Three ways to get the angle</h4>
+<ul><li>The <b>hit line</b> is the usual method. It takes one time per strip and draws a line through them. Its angles are too steep.</li>
+<li>The <b>waveform fit</b> is our method. It compares the full waveforms of all strips with a model.</li>
+<li>The <b>hit-list fit</b> is in between. It uses our model, but it only sees one time and one amplitude per strip.</li></ul>
+<h4>How we quote a resolution</h4>
+<p>We compare the measured angle with the true angle for many tracks. The number s<sub>68</sub> is the range around the median that contains
+68 % of the tracks. A smaller number is better. We also give the fraction of the tracks that are within 5° of the true angle, which tells us how often the
+method fails badly.</p>
+<h4>The chambers</h4>
+<p>A and B are the two good chambers. C and D discharge, and E has a non-uniform gain. Chambers A to D went to n_TOF, and chamber E went to the SPS beam. All five
+were first measured with cosmic muons on the bench.</p>
+</section>
+{{CARDS}}
+</main></div>
+<script>{
+const Q={{QJSON}},KEY="paper2-decisions-2026-12-21",$=i=>document.getElementById(i);
+const st={},dirty=new Set(),pend={},busy=new Set(),timers={};let db=null,loaded=false;
+const say=t=>{$("save").textContent=t};
+const warn=t=>{$("banner").hidden=!t;$("banner").textContent=t||""};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,pend,dirty:[...dirty]}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(st,o.st||{});Object.assign(pend,o.pend||{});(o.dirty||[]).forEach(i=>dirty.add(i))}catch(e){}
+const lab=(q,v)=>(q.opts.find(o=>o[0]===v)||["",""])[1];
+function draw(){let n=0;for(const q of Q){const s=st[q.id]||{},note=(s.note||"").trim();
+  document.getElementsByName(q.id).forEach(r=>{r.checked=r.value===s.choice});
+  const t=$("note-"+q.id);if(document.activeElement!==t&&!timers[q.id]&&t.value!==(s.note||""))t.value=s.note||"";
+  const done=q.opts.length?!!s.choice&&s.choice!=="unclear":!!note;if(done&&q.opts.length)n++;
+  $("nav-"+q.id).className=done?"done":(s.choice==="unclear"||note)?"ask":"";
+  const c=$("clr-"+q.id);if(c)c.hidden=!s.choice;
+  const d=s.at&&new Date(s.at);$("at-"+q.id).textContent=d?"Last change "+d.toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):""}
+  $("count").textContent=n}
+async function push(id){if(!db||!loaded||busy.has(id))return;busy.add(id);
+  try{while(dirty.has(id)){dirty.delete(id);const q=Q.find(x=>x.id===id),s={...st[id]};say("saving…");
+    try{const sent=pend[id];await db.doc("decisions/"+id).set({question:q.title,choice:s.choice||"",choiceLabel:lab(q,s.choice),note:s.note||"",at:s.at});if(pend[id]===sent)delete pend[id]}
+    catch(e){dirty.add(id);throw e}}
+    keep();if(!dirty.size){say("all answers saved");warn("")}}
+  catch(e){keep();say("not saved");warn("The last change could not be saved ("+(e&&e.code||"error")+"). It is kept in this browser. Change the answer again to retry, or press Copy my answers and paste them in the session.")}
+  finally{busy.delete(id)}}
+function set(id,p){const t=$("note-"+id);if(timers[id]){clearTimeout(timers[id]);timers[id]=0;p={note:t.value,...p}}
+  pend[id]={...pend[id],...p};st[id]={choice:"",note:"",...st[id],...p,at:new Date().toISOString()};dirty.add(id);keep();draw();if(loaded&&!db)say("kept in this browser only");push(id)}
+for(const q of Q){document.getElementsByName(q.id).forEach(r=>r.addEventListener("change",()=>set(q.id,{choice:r.value})));
+  const t=$("note-"+q.id),go=()=>{clearTimeout(timers[q.id]);timers[q.id]=0;if((st[q.id]?.note||"")!==t.value)set(q.id,{note:t.value})};
+  t.addEventListener("input",()=>{clearTimeout(timers[q.id]);timers[q.id]=setTimeout(go,800)});t.addEventListener("blur",go);
+  $("clr-"+q.id)?.addEventListener("click",()=>set(q.id,{choice:""}))}
+$("copy").addEventListener("click",async()=>{const t=Q.map(q=>{const s=st[q.id]||{};return "- "+q.id+": "+(s.choice?lab(q,s.choice)+" ["+s.choice+"]":q.opts.length?"(no answer)":"")+((s.note||"").trim()?"\n  Note: "+s.note.trim():"")}).join("\n");
+  try{await navigator.clipboard.writeText("Paper II decisions\n"+t);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy was refused"}setTimeout(()=>{$("copy").textContent="Copy my answers"},2500)});
+draw();
+(async()=>{const slow=setTimeout(()=>{if(!loaded)say("saved answers have not loaded yet")},10000);
+  try{db=await window.claude?.use?.("db")||null}catch(e){db=null}
+  if(!db){clearTimeout(slow);loaded=true;say("kept in this browser only");warn("This copy keeps your answers in this browser only, and Claude cannot read them. Use the page on claude.ai, or press Copy my answers and paste them in the session.");return}
+  db.collection("decisions").onSnapshot(s=>{
+    for(const d of s.docs){const v=d.data()||{};const w={choice:v.choice||"",note:v.note||"",at:v.at||""};
+      if(!dirty.has(d.id)&&!busy.has(d.id))st[d.id]=w;else if(!loaded)st[d.id]={...w,...pend[d.id],at:st[d.id].at}}
+    if(!s.metadata.fromCache&&!loaded){clearTimeout(slow);loaded=true;say(s.docs.length?"saved answers loaded":"no answers yet");[...dirty].forEach(push)}
+    draw()},()=>{clearTimeout(slow);db=null;loaded=true;say("kept in this browser only");warn("The connection to the saved answers was lost. Your answers are kept in this browser. Reload the page, or press Copy my answers and paste them in the session.")})})();
+}</script></body></html>
