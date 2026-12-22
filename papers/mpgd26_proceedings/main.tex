@@ -1,47 +1,57 @@
 \documentclass[a4paper,11pt]{article}
 \pdfoutput=1
-
-\usepackage{jinstpub} % for details on the use of the package, please see the JINST-author-manual
+% Second draft, 2026-12-22, from Dylan's hub note "MPGD26_Proceedings_Notes": a summary of Paper I with the figures of
+% the talk. The performance numbers are those of the talk (3 September 2026), on purpose, not the later ones of Paper I.
+% Sources of every number and figure, and what changed against the first draft: README.md.
+\usepackage{jinstpub}
 \usepackage{lineno}
 \linenumbers
 \usepackage{siunitx}
 \sisetup{range-phrase=--, range-units=single, separate-uncertainty=true}
 
-% Draft notes for Dylan: remove (or \renewcommand to empty) before submission.
+% Draft notes for Dylan: remove before submission.
 \usepackage{xcolor}
 \newcommand{\askDylan}[1]{\textcolor{cyan!60!black}{[\textbf{Dylan:} #1]}}
 
-\title{\boldmath Searching for X17 at n\_TOF with large-area Micromegas detectors in $\mu$TPC mode}
+\title{\boldmath Large-area $\mu$TPC Micromegas for the X17 search at n\_TOF}
 
-\author[a,1]{D.~Neff\note{Corresponding author.}}
-\affiliation[a]{AFFILIATION,\\ADDRESS, COUNTRY} % TODO Dylan
-\emailAdd{name@example.org} % TODO Dylan
+\author[a,1]{D.~Neff\note{Corresponding author.}} % TODO Dylan: alone, or with the Paper I authors (Aune, Mandjavidze, Dannely-Lamborion, Papaevangelou)?
+\affiliation[a]{INFN, Laboratori Nazionali di Legnaro,\\Viale dell'Universit\`a 2, I-35020 Legnaro (PD), Italy} % as in Paper I; TODO Dylan: right on 17 January?
+\emailAdd{dylan.neff@cern.ch}
 
-\collaboration{on behalf of the n\_TOF Collaboration} % TODO Dylan: confirm wording and co-author list
+\collaboration{on behalf of the n\_TOF Collaboration} % TODO Dylan: confirm
 
 \abstract{%
-The ATOMKI anomaly in the angular correlation of $e^+e^-$ pairs from nuclear transitions has been
-interpreted as a new boson of mass $\approx\SI{17}{MeV}$, X17. An independent search in the
-$^3$He$(n,e^+e^-)^4$He channel was carried out at the n\_TOF EAR2 facility at CERN in July and August 2026,
-using four large-area ($40\times\SI{40}{cm^2}$) resistive-strip bulk Micromegas operated as
-micro-TPCs to measure the opening angle of the pair. We describe the detectors and a waveform
-forward-model reconstruction that accounts for the delayed charge sharing between resistive strips,
-which biases per-strip hit times. On a cosmic-ray bench the best chamber reconstructs 93\% of
-reference muons within \SI{5}{mm}, with a per-plane angular resolution of about \ang{1.2}, and a
-spatial resolution of \SI{176}{\micro m} was measured in a beam. At n\_TOF the $\gamma$ flash
-saturates the DREAM front end for milliseconds while the chambers themselves recover within
-microseconds; the recorded data therefore cover the thermal-neutron window. The campaign recorded
-\num{41.8e6} events, and first reconstructed tracks from opposing chambers point back to the
-$^3$He target.}
+Several nuclear transitions show an excess of $e^+e^-$ pairs at large opening angles, which could come from a new boson
+with a mass of about \SI{17}{MeV}, called X17. In the summer of 2026 we searched for these pairs in neutron capture on
+$^3$He at the n\_TOF facility at CERN. The opening angle of each pair is measured by four resistive-strip Micromegas
+detectors with an active area of $40\times\SI{36}{cm^2}$ and a \SI{30}{mm} drift gap, operated as micro time projection
+chambers ($\mu$TPCs). We describe the detectors and a track reconstruction that fits the waveforms of all strips
+together. With cosmic muons, the best chamber has an efficiency of 93\% and an angular resolution of \ang{1.2} in each
+view. At n\_TOF, the $\gamma$ flash saturates the readout electronics for milliseconds, while the chamber itself
+recovers in about \SI{2}{\micro s}. We therefore recorded data with thermal neutrons. The first reconstructed tracks
+point back to the $^3$He target.}
 
 \keywords{Micropattern gaseous detectors (MSGC, GEM, THGEM, RETHGEM, MHSP, MICROPIC, MICROMEGAS, InGrid, etc.);
-Time projection Chambers (TPC); Front-end electronics for detector readout}
+Time projection chambers (TPC); Particle tracking detectors (Gaseous detectors)}
 
-\proceeding{9$^{\text{th}}$ International Conference on Micro Pattern Gaseous Detectors (MPGD2026)\\
+\proceeding{9$^{\text{th}}$ International Conference on\\ Micro Pattern Gaseous Detectors (MPGD2026)\\
   30 August -- 4 September 2026\\
   Prague, Czech Republic}
 
 \notoc
+
+% Figures close to their text on figure-heavy pages
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\graphicspath{{figures/}}
 
 \begin{document}
 \maketitle
@@ -51,213 +61,219 @@ Time projection Chambers (TPC); Front-end electronics for detector readout}
 \section{Introduction}
 \label{sec:intro}
 
-The ATOMKI group reported an excess of $e^+e^-$ pairs at large opening angles in the decay of
-excited states of $^8$Be~\cite{Krasznahorkay2016}, $^4$He~\cite{Krasznahorkay2021} and
-$^{12}$C~\cite{Krasznahorkay2022}, consistent with the emission of a neutral boson of mass
-$\approx\SI{16.8}{MeV}$ decaying to $e^+e^-$ (X17). The $^4$He case can be reached independently with
-neutrons: capture on $^3$He forms $^4$He$^*$ \SI{20.58}{MeV} above the ground state, which
-de-excites by $\gamma$ emission, by internal pair creation (IPC) or, possibly, by X17
-emission~\cite{Viviani2022}. A massive X17 is produced nearly at rest, so its decay pair is emitted
-almost back to back (opening angle above \ang{109} for any decay orientation), whereas the IPC
-pairs peak at small angles. The observable is therefore the opening-angle spectrum of $e^+e^-$
-pairs from a $^3$He target, which must be measured before the leptons scatter in any material.
-
-This contribution describes the large-area Micromegas $\mu$TPCs built for that measurement, their
-reconstruction and performance, and the 2026 campaign at the n\_TOF EAR2 facility, with emphasis on
-the experience of operating MPGDs in its $\gamma$ flash.
+In 2016 the ATOMKI group reported an excess of $e^+e^-$ pairs at large opening angles in the decay of an excited state
+of $^8$Be~\cite{Krasznahorkay2016}, and later in $^4$He~\cite{Krasznahorkay2021} and $^{12}$C~\cite{Krasznahorkay2022}.
+All three excesses are consistent with a new boson with a mass of about \SI{17}{MeV} that decays to $e^+e^-$, now called
+X17~\cite{Feng2016}. Independent searches have not settled the question~\cite{MEGII2024,PADME2025}. An experiment at the
+n\_TOF facility at CERN~\cite{nTOFX17} produces the excited state of $^4$He in a different way, with neutrons on a $^3$He
+target. We describe the Micromegas detectors of this experiment, their performance, and their operation in the summer of 2026.
 
 %% ------------------------------------------------------------------------------------------
-\section{The MX17 Micromegas $\mu$TPC}
+\section{The X17 search at n\_TOF}
+\label{sec:experiment}
+
+Neutron capture on $^3$He forms $^4$He \SI{20.6}{MeV} above its ground state. This state can decay by emitting a photon,
+by internal pair creation (IPC) or, possibly, by emitting an X17~\cite{Viviani2022}. Both IPC and the X17 produce an
+$e^+e^-$ pair, and the opening angle of the pair separates them. The X17 would be heavy and therefore slow, so its
+decay pair has an opening angle of at least \ang{109}. The number of IPC pairs instead decreases smoothly with the
+opening angle. The signal is therefore an excess of pairs above \ang{109}, and the experiment must measure the
+directions of both leptons.
+
+The leptons have energies of a few MeV up to about \SI{16}{MeV}, and at these energies they scatter in any material. Their
+directions must therefore be measured close to the target and before they cross other detectors. This is the role of the
+four Micromegas $\mu$TPCs, each of which measures a segment of the track in a \SI{30}{mm} gas gap.
+Figure~\ref{fig:setup}(a) shows the setup from above. The chambers form a box around the
+target, with their entrance windows about \SI{20}{cm} from the beam axis.
+Behind each chamber, a wall of thin scintillator bars read out by SiPMs and \SI{2}{cm} thick plastic
+scintillators provide the trigger. Liquid scintillators behind them complete the energy measurement.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{setup}
+\caption{\label{fig:setup} (a) The setup at n\_TOF seen from above, to scale, with a simulated $e^+e^-$ pair. The neutron
+beam comes out of the page. The letters name the four Micromegas chambers. (b) Cross-section of the $^3$He capsule.}
+\end{figure}
+
+The experiment is installed in the second experimental area of n\_TOF (EAR2)~\cite{Weiss2015}. Protons of
+20\,GeV/$c$ hit a lead target, and the neutrons that leave it upward reach EAR2 after a flight path of about
+\SI{20}{m}. The energy of a neutron follows from its time of flight. The $^3$He target (figure~\ref{fig:setup}(b)) must
+contain as much gas as possible behind walls that are as thin as possible. It is a capsule with an inner diameter of
+\SI{20}{mm}, filled to \SI{500}{bar}. The wall is \SI{0.6}{mm} of aluminum, and a \SI{0.9}{mm} carbon-fiber
+overwrap supports it. The capsule held its pressure well. It was mounted at \SI{505}{bar} on 14 July and removed at
+\SI{494}{bar} on 10 August.
+
+%% ------------------------------------------------------------------------------------------
+\section{The Micromegas $\mu$TPCs}
 \label{sec:detector}
 
-The MX17 chambers (figure~\ref{fig:detector}, left) were designed and built at CEA Saclay. Each is a
-resistive-strip bulk Micromegas~\cite{Giomataris1996,Alexopoulos2011} with a \SI{30}{mm} drift gap
-and a \SI{150}{\micro m} amplification gap, read out over an active area of about
-$40\times\SI{36}{cm^2}$. The resistive strips (\SI{486}{\micro m} wide on a \SI{0.78}{mm} pitch) are capacitively coupled to a
-$512\times512$ matrix of square pads (\SI{0.68}{mm} on a \SI{0.78}{mm} pitch), each pad routed to an
-$x$ or a $y$ strip on lower layers, giving two orthogonal views of 512 channels each. Every chamber
-is read out by two DREAM front-end units~\cite{DREAM} (1024 channels), which sample each strip's
-shaped signal every \SI{20}{ns}.
+\subsection{Design and operation}
+\label{sec:design}
 
-In $\mu$TPC mode the arrival time of the ionisation at the mesh gives its drift depth. For a
-track inclined by $\theta$ in one view, the transverse position $x$ and depth $z$ of each strip's
-charge give $\tan\theta = \mathrm{d}x/\mathrm{d}z$. On a resistive anode, however, a fraction of the
-charge reaches the neighbouring strips through the resistive layer, \emph{delayed and dispersed} by
-its RC time constant~\cite{Dixit2004,Galan2012}. The resulting signal on each strip is the
-superposition of its own charge and late copies of its neighbours'. Measured with cosmic muons, the
-first neighbour receives about 5\% of the charge in the view whose strips run across the resistive
-strips and about 15\% in the view along them (figure~\ref{fig:detector}, right). Any per-strip time
-estimator (threshold crossing, constant fraction or matched filter) is pulled late on the edges of
-the cluster: the reconstructed drift-time ladder is compressed by 20--30\% and the angle reads
-about \ang{4} too steep.
+Five chambers, A to E, were built at CEA Saclay. Figure~\ref{fig:chamber}(a) shows the layers of one chamber. It is a
+bulk Micromegas~\cite{Giomataris1996,Giomataris2006} with a \SI{30}{mm} drift gap, a \SI{150}{\micro m} amplification gap
+and an active area of $40\times\SI{36}{cm^2}$. A layer of resistive strips on the anode protects the chamber against
+discharges~\cite{Alexopoulos2011}. The strips are \SI{486}{\micro m} wide on a \SI{780}{\micro m} pitch. Below them,
+the signals are collected by a plane of square copper pads with the same pitch. The pads are connected alternately to
+X strips and to Y strips in the layers below, so the two views see the same avalanches and collect equal charge. Each view has
+512 strips. The strips are read out by the DREAM electronics~\cite{Flouzat2014,Acker2020}, which record the full waveform
+of every strip with one sample every \SI{60}{ns}.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=0.44\textwidth]{figures/chamber_exploded.png}
-\hfill
-\includegraphics[width=0.50\textwidth]{figures/share_kernels.png}
-\caption{\label{fig:detector} Left: one MX17 chamber, exploded along the drift axis (a
-$44\times\SI{34}{mm^2}$ window at the real pitch). Right: measured response of a strip to charge
-arriving on it (blue) and on its first and second neighbours (orange, purple), in the two views.
-\askDylan{the rendered labels on these figures are small at this size: re-render larger for print?}}
+\includegraphics{chamber}
+\caption{\label{fig:chamber} (a) The layers of a chamber, separated along the drift direction (thicknesses not to scale),
+with an inclined track and the drift of its ionization electrons. (b) Simulated track in the drift gap. The color of the
+electrons gives their drift time to the mesh. (c) Simulated waveforms of the X strips for this track, one trace per strip,
+shifted vertically by the strip position.}
 \end{figure}
 
-We therefore do not reconstruct from hit times. Following the T2K ND280 resistive-Micromegas
-analysis~\cite{Attie2023}, a forward model predicts the waveform of every strip in the cluster
-simultaneously: the track is parametrised by its arrival position and time at the mesh and its
-transverse speed $w$; the charge in each drift-depth slice is solved by non-negative least squares;
-each slice is folded through the strip geometry, the measured neighbour-sharing kernel and the
-measured single-strip impulse response; and the track parameters minimise the $\chi^2$ against the
-recorded waveforms (figure~\ref{fig:performance}, left). The drift velocity enters only at the end,
-$\tan\theta = w/v_\text{drift}$. In contrast to charge-dispersion methods that use the neighbours to
-refine a centroid, the fit returns the drift-depth charge profile, i.e.\ a $\mu$TPC segment free of
-the neighbour-induced time bias.
+Figure~\ref{fig:chamber}(b) and (c) show how a chamber measures an angle. The electrons released near the mesh arrive
+first, and the electrons released near the cathode arrive last, about \SI{800}{ns} later. If the track is inclined, the
+signal therefore moves across the strips with time. The speed of this movement along the strip plane, $w$, and the
+drift velocity $v_\mathrm{d}$ give the angle $\theta$ of the track in each view,
+\begin{equation}
+\tan\theta = w/v_\mathrm{d}\,.
+\label{eq:angle}
+\end{equation}
 
-%% ------------------------------------------------------------------------------------------
-\section{Performance on cosmic rays and in a beam}
+\subsection{Track reconstruction}
+\label{sec:reco}
+
+The usual $\mu$TPC method extracts one time from the waveform of each strip and fits a line to these times. In our
+chambers this method gives a biased angle. Each strip collects charge from several drift depths, because of the diffusion
+of the electrons and the size of the avalanches. In the Y view, the charge also spreads along the resistive strips and
+reaches neighboring readout strips late. The time of each strip is therefore an average over several depths. As a
+result, the measured times are compressed by 20--30\% and the reconstructed tracks are too steep.
+
+For this reason we fit the waveforms themselves with a forward model, which predicts the
+waveform of every strip for a given track. The method was inspired by the analysis of the resistive Micromegas of the T2K
+near detector~\cite{Attie2023}. We assume a straight track, and we divide the drift time into slices of \SI{60}{ns}. The
+charge of each slice is spread over the strips by the diffusion, by the avalanche and by the resistive layer, and it is
+then folded with the measured pulse shape of the electronics. For each trial track, the charges of the slices that best
+describe the data are calculated directly. The fit therefore searches for only three numbers in each view: the position
+and the time at which the track reaches the mesh, and the speed $w$. The drift velocity enters only at the end, through
+equation~(\ref{eq:angle}). Figure~\ref{fig:fit} shows the result for one cosmic muon. The model reproduces the image of
+the track, including the uneven charge along it.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{forward_fit}
+\caption{\label{fig:fit} One cosmic muon in one view of chamber~A. Left: the measured amplitude, in ADC counts, as a
+function of time and strip position. Center: the fitted forward model. Right: the difference, on a smaller color scale.}
+\end{figure}
+
+\subsection{Performance with cosmic muons}
 \label{sec:performance}
 
-The chambers were characterised in June 2026 on the Saclay cosmic bench, in
-Ar/iC$_4$H$_{10}$ (95/5) at a drift field of \SI{333}{V/cm}. Two chambers under test are
-interleaved with four $50\times\SI{50}{cm^2}$ reference Micromegas, which provide a track with a
-pointing resolution of about \SI{0.4}{mm} at the chamber; a coincidence of two
-$60\times\SI{60}{cm^2}$ scintillators triggers the readout.
+We measured the performance of the chambers on a cosmic-ray bench at CEA Saclay, in Ar/iC$_4$H$_{10}$ (95/5). Two
+scintillators trigger on a muon, and four Micromegas reference detectors, above and below the chambers under test,
+measure its track. We define the efficiency as the fraction of reference tracks for which the
+chamber reconstructs a point within \SI{5}{mm} of the reference track.
 
-On the best chamber, 93.1\% of the \num{21953} reference muons are reconstructed within
-\SI{5}{mm} of the reference track. Of the rest, 4.2\% are detected more than \SI{5}{mm} away (a
-near-miss tail, mostly at large angles and close to the edges), 2.6\% coincide with a discharge in
-the chamber and 0.2\% give a signal without a valid $x$--$y$ point; only 3 muons (0.01\%) produce no
-signal at all. The efficiency is uniform over the active area. The other chambers range from 92\%
-down to 42\%, the latter limited by regions of the amplification stage that never reach full gain.
+The best chamber, chamber~A, has an efficiency of 93.1\%, measured with \num{21953} reference tracks.
+Figure~\ref{fig:performance}(a) shows that the efficiency is uniform over the active area, except for a few small
+regions at the edges. In 4.2\% of the events the
+reconstructed point is more than \SI{5}{mm} from the reference track, and in 2.6\% a discharge occurs in the chamber. Only
+3 muons (0.01\%) leave no signal at all. Chamber~B has an efficiency of 92\%. Chambers C and D reach only 75\% and 57\%,
+because they had many discharges at the voltage used on the bench. Chamber~E reaches 42\%, because its gain is too low in a
+large part of its area.
 
-The per-plane angular resolution, compared with the reference track and with the reference never
-used in the fit, is $\sigma_{68} = \ang{1.19}$ ($x$) and \ang{1.23} ($y$) with a bias below
-\ang{0.1} (figure~\ref{fig:performance}, right). Above $\sim\ang{5}$ it reaches $\approx\ang{1}$,
-the limit set by diffusion and the granularity of the primary ionisation, so the per-event fit
-extracts essentially all of the information the drift gap holds. Plane-to-plane timing is
-\SI{33}{ns}, \SI{1.1}{mm} of drift. Since the bench resolution in position is dominated by the
-reference tracks and multiple scattering, the spatial resolution was measured on one chamber in the
-SPS H4 beam: \SI{176 \pm 35}{\micro m} at normal incidence, on the
-chamber with the lowest gain of the set.
-
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=0.46\textwidth]{figures/share_decompose.png}
-\hfill
-\includegraphics[width=0.50\textwidth]{figures/angle_resolution.png}
-\caption{\label{fig:performance} Left: four consecutive strips of one cosmic muon (circles), with
-the forward-model prediction decomposed into each strip's own charge and the charge shared from its
-$\pm1$ and $\pm2$ neighbours. Right: per-plane angular resolution ($\sigma_{68}$ of reconstructed
-minus reference angle) versus the angle of the reference track; the shaded band marks the
-$\approx\ang{1}$ limit from diffusion and ionisation granularity.}
+\includegraphics{performance}
+\caption{\label{fig:performance} Performance of chamber~A with cosmic muons. (a) Efficiency as a function of the position
+of the reference track, averaged with a Gaussian weight of $\sigma=\SI{3}{mm}$. (b) Angular resolution in the two views as
+a function of the angle of the reference track. The resolution $\sigma_{68}$ is the half-width that contains 68\% of the
+differences between the reconstructed angle and the reference angle.}
 \end{figure}
 
+Figure~\ref{fig:performance}(b) shows the angular resolution of chamber~A, measured from the difference between the
+reconstructed angle and the angle of the reference track. The resolution is \ang{1.19} in the X view and \ang{1.23} in
+the Y view, and the average bias is below \ang{0.1}. For tracks inclined by more than \ang{4}, the resolution is between
+1.0 and \ang{1.2}. It is worse for tracks perpendicular to the chamber, whose charge arrives on only a few strips. This resolution is
+sufficient for the search, since the air between the target and the chamber alone deflects an electron of
+\SI{8}{MeV} by \ang{1.7}. These are the results presented at the conference. The calibration has since been improved, and the final results will be published~\cite{paperI}.
+
 %% ------------------------------------------------------------------------------------------
-\section{The n\_TOF EAR2 measurement}
+\section{Operation at n\_TOF}
 \label{sec:ntof}
 
-At n\_TOF, \SI{20}{GeV/c} protons from the PS strike a lead spallation target; EAR2 sits about
-\SI{20}{m} above it, at the end of a vertical flight path~\cite{Weiss2015}. The target is
-\SI{500}{bar} of $^3$He in a capsule with a \SI{20}{mm} bore and \SI{40}{mm} of gas, with walls of
-\SI{0.6}{mm} aluminium and a \SI{0.9}{mm} carbon-fibre overwrap. Four MX17 chambers face it in a
-pinwheel, \SI{\approx 20}{cm} from the beam axis (figure~\ref{fig:setup}). Behind each chamber a wall
-of thin scintillator bars read out by SiPMs and a \SI{2}{cm} plastic scintillator provide the
-trigger (a coincidence within \SI{20}{ns}), followed by \SI{2}{cm} of liquid scintillator for
-calorimetry. The opening angle is measured by the Micromegas before the pair reaches anything
-else. The chambers were operated in Ar/iC$_4$H$_{10}$ (90/10) at a drift field of
-\SI{233}{V/cm}.
+Chambers A to D were operated at EAR2 from 28 June to 10 August 2026, in Ar/iC$_4$H$_{10}$ (90/10). We recorded
+\num{35.9} million events with beam and \num{5.8} million cosmic-ray events.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.50\textwidth]{figures/setup3d_9_full.png}
-\qquad
-\includegraphics[width=0.33\textwidth]{figures/photo_station_topdown.jpg}
-\caption{\label{fig:setup} Left: the measuring station (Geant4 geometry): the $^3$He capsule on the
-vertical beam axis, surrounded by four Micromegas, the SiPM trigger walls and the plastic and liquid
-scintillators. Right: the station in EAR2, viewed from above.}
+Most of the X17 yield is expected from neutrons between 0.1 and \SI{10}{MeV}. These neutrons
+reach the target only 0.5 to \SI{4.5}{\micro s} after the $\gamma$ flash, an intense burst of photons and fast particles
+that is produced each time the proton beam hits the lead target. The flash deposits a charge of the order of \SI{100}{nC}
+in each chamber, or about \SI{100}{pC} per strip, while a DREAM channel can measure at most \SI{0.6}{pC}.
+All channels saturate and stay insensitive for milliseconds.
+
+\begin{figure}[tbp]
+\begin{minipage}[c]{0.62\textwidth}
+\includegraphics{flash_recovery}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}
+\caption{\label{fig:flash} Time after the $\gamma$ flash at which a chamber can be used again, as a function of the
+voltage of the resistive strips. Points: read out with DREAM. The large open symbols mark the voltages used for the data
+taking. Star: chamber~A read out by a digitizer without a charge amplifier. The bands show when
+neutrons of 0.1 to \SI{10}{MeV} and thermal neutrons arrive. Chamber~D is not shown, since it needed more than
+\SI{13}{ms} at all voltages in this scan.}
+\end{minipage}
 \end{figure}
 
-The physics run lasted from 28 June to 10 August 2026: \num{436373} proton pulses over 44 days,
-with beam on target 78.6\% of the time. The DAQ recorded \num{41.8e6} events (\num{35.9e6} with beam,
-\num{5.8e6} beam-off cosmic reference events), \SI{17.9}{TB} in total.
+Figure~\ref{fig:flash} shows that the limitation comes from the electronics and not from the Micromegas. When a strip of
+chamber~A is connected directly to a digitizer, its signal returns below threshold \SI{2}{\micro s} after the flash. With
+DREAM, the same chamber at the same voltage can be used again only after \SI{5}{ms}. We could therefore not
+measure with MeV neutrons, and we recorded data between 1 and \SI{30}{ms} after the flash. This window contains the
+thermal neutrons, whose rate is highest at about \SI{5}{ms}, but the expected X17 yield is much smaller than at MeV
+energies.
 
-\paragraph{The $\gamma$ flash.} Each proton pulse produces an intense burst of photons and
-relativistic particles, the $\gamma$ flash, which arrives before the neutrons. For neutron energies
-in the MeV range, where the p-wave resonance enhances the X17 production~\cite{Viviani2022}, the
-neutrons arrive between \SI{0.45}{\micro s} (\SI{10}{MeV}) and \SI{4.5}{\micro s} (\SI{0.1}{MeV})
-after it. The flash deposits of order \SI{100}{nC} per chamber per pulse, estimated from the
-mesh high-voltage current, and up to several hundred pC on a single strip, far beyond the
-\SIrange{50}{600}{fC} full scale of the DREAM charge-sensitive amplifier. When the same chamber at
-the same voltage (\SI{540}{V}) is digitised directly by the n\_TOF DAQ, without a charge amplifier,
-its strip signal is back under threshold \SI{2.0}{\micro s} after the flash peak: the chamber
-itself recovers within microseconds. Through DREAM, the front-end noise reappears only
-\SI{5.0}{ms} after the flash, a factor $2.4\times10^3$ later (figure~\ref{fig:flash}). In the
-first prototype test this saturation hid itself: the ADC rails, then settles onto a flat baseline
-within \SI{\sim 3}{\micro s}, while the preamplifier is still pinned. The tell-tale sign is the
-missing noise.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.62\textwidth]{figures/status_two_readouts_op.png}
-\caption{\label{fig:flash} Time after the $\gamma$ flash at which the same chamber (detector A,
-\SI{540}{V}) becomes usable again, digitised directly at \SI{1}{GS/s} without a charge amplifier
-(top) and through the DREAM front end (bottom). Red: blind; colour: usable. The band marks the
-arrival of thermal neutrons.}
-\end{figure}
-
-The front-end recovery time grows with the collected flash charge, and therefore with the
-amplification voltage, while the detection efficiency falls as the voltage is lowered. The
-operating point (\SI{540}{V}) was chosen from this trade-off, below the efficiency plateau of the
-bench. With the MeV window out of reach, the trigger was opened from \SIrange{1}{30}{ms} after the
-flash, which covers the thermal-neutron peak at \SI{5.3}{ms}. Below a few eV only the s-wave
-capture channels remain open, so the IPC and any X17 contribution in these data have to be
-interpreted with the thermal-capture physics, which differs from the MeV case.
-\askDylan{Is this level of physics framing OK for the proceedings, or keep it purely to detector
-operation? No absolute yields quoted on purpose (rate tables under review).}
-
-\paragraph{First reconstructed tracks.} The bench reconstruction transfers to the beam data,
-with the per-chamber calibration (drift velocity, angle scale) redone in situ. For a source on the
-beam axis, a track crossing the strip plane at a distance $u$ from the beam-axis perpendicular must
-arrive with $\tan\theta = u/L$, where $L\approx\SI{235}{mm}$ is the distance to the plane; the
-reconstructed angles of tracks confirmed by the scintillators follow this relation. Projected back
-to the target plane, tracks from two opposing chambers converge on the capsule
-(figure~\ref{fig:pointing}). Both chambers independently place it \SI{\approx 9}{mm} off the nominal
-beam axis, within its \SI{10}{mm} bore radius; the agreement between the two is at the level of
-\SI{1}{mm}. These results are preliminary.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.80\textwidth]{figures/run145_overhead_AC.png}
-\caption{\label{fig:pointing} Left: reconstructed tracks of two opposing chambers (A and C), seen
-along the beam axis and extended from their strip planes to the beam axis. Right: back-projected
-position at the target plane, for the two chambers fitted independently. Preliminary.}
-\end{figure}
+A lower voltage gives a lower gain, less charge from the flash and therefore a faster recovery, but it also makes the
+signals of the leptons smaller. We chose voltages between 520 and \SI{540}{V}, as a compromise. At \SI{540}{V}, the gain of
+chamber~A is roughly one third of the optimal gain.
 
 %% ------------------------------------------------------------------------------------------
-\section{Summary and outlook}
+\section{First tracks from the target}
+\label{sec:imaging}
+
+We first test whether the tracks point back to the target. For a small source on the
+beam axis, the position $u$ at which a track crosses the strip plane determines its angle, $\tan\theta=u/L$, where
+$L\approx\SI{235}{mm}$ is the distance between the beam axis and the strip plane used in this analysis.
+Figure~\ref{fig:imaging}(a) shows the reconstructed angle as a function of the position for tracks in chamber~A that are
+confirmed by the scintillators. The tracks follow the expected line.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{imaging}
+\caption{\label{fig:imaging} First tracks at n\_TOF, preliminary. (a) Reconstructed angle as a function of the position
+on the strip plane, for chamber~A. Bins with a single track are not shown. The dashed line is the expectation for a point
+source on the beam axis. (b) Tracks of
+the opposing chambers A and C seen from above, extended from the strip planes toward the target. The circle shows the
+nominal position and the inner diameter of the $^3$He capsule. (c) Position of the same tracks at the target. The band
+shows the nominal position of the $^3$He gas.}
+\end{figure}
+
+Figure~\ref{fig:imaging}(b) shows about \num{16000} tracks of the two opposing chambers A and C, extended back toward the
+target. The two groups of tracks meet at the capsule. Figure~\ref{fig:imaging}(c) shows the position of the tracks at
+the target. The medians of the two distributions are \num{-9.6} and \SI{-8.9}{mm}. The two chambers are
+analyzed independently and agree to about \SI{1}{mm}. Both place the source about \SI{1}{cm} from the nominal beam axis.
+
+%% ------------------------------------------------------------------------------------------
+\section{Summary}
 \label{sec:summary}
 
-Four $40\times\SI{40}{cm^2}$ resistive-strip Micromegas $\mu$TPCs were built and characterised for an
-X17 search at n\_TOF. Because charge sharing on the resistive strips delays and disperses the
-neighbouring signals, hit times are not a valid basis for $\mu$TPC reconstruction on these
-detectors; a waveform forward model that includes the sharing reaches an angular resolution of
-$\approx\ang{1.2}$, close to the physical limit of the drift gap, and 93\% efficiency on the best
-chamber. The 2026 campaign at EAR2 is complete, with \num{41.8e6} events recorded. Its main
-operational lesson concerns the electronics rather than the chambers: the $\gamma$ flash saturates
-the charge-sensitive front end for milliseconds while the Micromegas recover within microseconds,
-so a front end that tolerates the flash would open the MeV-neutron window. Tracks reconstructed in
-the beam data point back to the target; the analysis now proceeds to two-track events and the
-opening-angle spectrum.
+We built large-area resistive Micromegas $\mu$TPCs for a search for the X17 at n\_TOF. With a fit of the waveforms of all
+strips, the best chamber reaches an efficiency of 93\% and an angular resolution of \ang{1.2} per view. The chamber recovers from the $\gamma$ flash in about \SI{2}{\micro s}, but the DREAM electronics need
+milliseconds. A measurement with MeV neutrons will therefore need electronics that tolerate the flash. In the thermal-neutron
+data, the first tracks point back to the $^3$He target. The next step is to measure the opening angle of pairs of tracks.
 
 %% ------------------------------------------------------------------------------------------
 \acknowledgments
 
-We thank the n\_TOF Collaboration, and especially the local team, for making the measurement
-possible; S.~Aune and the CEA Saclay detector and electronics groups for building the detectors and
-supplying the DAQ; the CERN EP-DT Gas Detector Development group and the CERN MPT workshop (bulk
-production) for their support; and the MPGD2026 organisers. This work received funding from
-EUROLABS. \askDylan{grant numbers (EUROLABS: Horizon Europe grant agreement No.~101057511?),
-your own funding agency, and any names to add}
+We thank the n\_TOF Collaboration, which funded the chambers, and especially the local team. The
+chambers were designed by S.~Aune and built in the bulk Micromegas laboratory of CEA Saclay, on readout boards designed
+and produced at the MPT workshop of CERN. The DREAM electronics were lent by CEA Saclay. We thank the GDD laboratory of
+CERN for its support. D.~Neff was supported at CERN by the European Union's Horizon Europe Research and Innovation
+programme, EURO-LABS project, under Grant Agreement No 101057511. \askDylan{shortened from Paper I; names to add?}
 
 \begin{thebibliography}{99}
 
@@ -273,33 +289,49 @@ hypothetical X17 particle}, \emph{Phys. Rev. C} \textbf{104} (2021) 044003.
 A.J.~Krasznahorkay et al., \emph{New anomaly observed in $^{12}$C supports the existence and the
 vector character of the hypothetical X17 boson}, \emph{Phys. Rev. C} \textbf{106} (2022) L061601.
 
+\bibitem{Feng2016}
+J.L.~Feng et al., \emph{Protophobic fifth-force interpretation of the observed anomaly in $^8$Be nuclear transitions},
+\emph{Phys. Rev. Lett.} \textbf{117} (2016) 071803.
+
+\bibitem{MEGII2024}
+MEG II collaboration, \emph{Search for the X17 particle in $^7$Li$(p,e^+e^-)^8$Be processes with the MEG II detector},
+\href{https://arxiv.org/abs/2411.07994}{\texttt{arXiv:2411.07994}}.
+
+\bibitem{PADME2025}
+PADME collaboration, \emph{Search for a new 17 MeV resonance via $e^+e^-$ annihilation with the PADME experiment},
+\href{https://arxiv.org/abs/2505.24797}{\texttt{arXiv:2505.24797}}.
+
+\bibitem{nTOFX17}
+C.~Gustavino et al., \emph{Searching for the X17 particle using the novel n+$^3$He reaction}, CERN-INTC-2025-001,
+INTC-P-727 (2025).
+
 \bibitem{Viviani2022}
 M.~Viviani et al., \emph{X17 boson and the $^3$H$(p,e^+e^-)^4$He and $^3$He$(n,e^+e^-)^4$He
 processes: a theoretical analysis}, \emph{Phys. Rev. C} \textbf{105} (2022) 014001.
+
+\bibitem{Weiss2015}
+C.~Wei\ss{} et al., \emph{The new vertical neutron beam line at the CERN n\_TOF facility design and
+outlook on the performance}, \emph{Nucl. Instrum. Meth. A} \textbf{799} (2015) 90.
 
 \bibitem{Giomataris1996}
 Y.~Giomataris, Ph.~Rebourgeard, J.P.~Robert and G.~Charpak, \emph{MICROMEGAS: a high-granularity
 position-sensitive gaseous detector for high particle-flux environments}, \emph{Nucl. Instrum.
 Meth. A} \textbf{376} (1996) 29.
 
+\bibitem{Giomataris2006}
+I.~Giomataris et al., \emph{Micromegas in a bulk}, \emph{Nucl. Instrum. Meth. A} \textbf{560} (2006) 405.
+
 \bibitem{Alexopoulos2011}
 T.~Alexopoulos et al., \emph{A spark-resistant bulk-micromegas chamber for high-rate applications},
 \emph{Nucl. Instrum. Meth. A} \textbf{640} (2011) 110.
 
-\bibitem{DREAM}
-\askDylan{DREAM ASIC reference, e.g.\ C.~Flouzat et al., \emph{Dream: a 64-channel front-end chip
-with analogue trigger latency buffer for the Micromegas tracker of the CLAS12 experiment}, TWEPP
-2014; or A.~Acker et al., \emph{The CLAS12 Micromegas Vertex Tracker}, Nucl. Instrum. Meth. A
-\textbf{957} (2020) 163423 -- check}
+\bibitem{Flouzat2014}
+C.~Flouzat et al., \emph{Dream: a 64-channel front-end chip with analogue trigger latency buffer for the Micromegas
+tracker of the CLAS12 experiment}, in proceedings of \emph{Topical Workshop on Electronics for Particle Physics}
+(TWEPP 2014).
 
-\bibitem{Dixit2004}
-M.S.~Dixit, J.~Dubeau, J.-P.~Martin and K.~Sachs, \emph{Position sensing from charge dispersion in
-micro-pattern gas detectors with a resistive anode}, \emph{Nucl. Instrum. Meth. A} \textbf{518}
-(2004) 721 [\href{https://arxiv.org/abs/physics/0307152}{\texttt{physics/0307152}}].
-
-\bibitem{Galan2012}
-J.~Galan et al., \emph{Signal propagation and spark mitigation in resistive strip read-outs},
-\emph{2012 JINST} \textbf{7} C04009 [\href{https://arxiv.org/abs/1110.6640}{\texttt{arXiv:1110.6640}}].
+\bibitem{Acker2020}
+A.~Acker et al., \emph{The CLAS12 Micromegas Vertex Tracker}, \emph{Nucl. Instrum. Meth. A} \textbf{957} (2020) 163423.
 
 \bibitem{Attie2023}
 D.~Atti\'e et al., \emph{Characterization of charge spreading and gain of encapsulated resistive
@@ -307,9 +339,8 @@ Micromegas detectors for the upgrade of the T2K Near Detector Time Projection Ch
 \emph{Nucl. Instrum. Meth. A} \textbf{1056} (2023) 168534
 [\href{https://arxiv.org/abs/2303.04481}{\texttt{arXiv:2303.04481}}].
 
-\bibitem{Weiss2015}
-C.~Wei\ss{} et al., \emph{The new vertical neutron beam line at the CERN n\_TOF facility design and
-outlook on the performance}, \emph{Nucl. Instrum. Meth. A} \textbf{799} (2015) 90.
+\bibitem{paperI}
+D.~Neff et al., \emph{Resistive Micromegas TPCs for an X17 search: design, production and performance}, in preparation.
 
 \end{thebibliography}
 
