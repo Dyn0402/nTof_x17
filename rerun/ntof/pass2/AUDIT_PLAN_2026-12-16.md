@@ -80,6 +80,8 @@ board. The board thickness therefore does not enter, and the case for 239.6 / 23
 - **D2. Disk.** **Done 2026-12-20 (Dylan):** the four views named here are deleted, with `stage3_r2_train` and `stage3_r3_vtmap`; ucla has 421 GB free. We suggested deleting `stage3_vtmap`, `stage3_vt_nomap`, `stage3_r2_vtmap` and `stage3_r2_final` in
   `$WORK_DATA/ntof_pass1` (132 GB). They can be rebuilt from stage 2. `stage3_vt` (the current analysis view),
   `stage3_r2_vt` and `stage3_r3_final` (the reference) stay. Scripts of the November studies still name the first four.
+  **2026-12-22:** `stage3_r2` and `stage3_r2_vt` moved to EOS `july_beam/Analysis_pass1/retired_views_2026-12-22/` (checksums verified); fetch them back
+  before `run_r3_chain.sh` or `gate_step3.py`.
 - **D3. New Geant4 library.** **Decided 2026-12-17 (Dylan):** 5 × 10⁹ neutrons, the measured drift gap of each chamber,
   the best estimate of the gas pressure, Ar/iso 90/10. **Not started now (Paper I first).**
 
