@@ -82,6 +82,11 @@ position, and write that fact next to the constant. Frame, conventions and the e
   Update it in the same commit when a parameter changes.
 - Bench data: `/media/dylan/data/x17/cosmic_bench` (mirror at
   `~/x17/cosmic_bench`); waveforms in `<run>/<subrun>/decoded_root`.
+- Desktop data, 2026-12-22: `cosmic_bench` stays local for Papers I and II, and all of it is on EOS (the files that were
+  only on the desktop: `cosmic_bench/desktop_only_2026-12-22/`, with README and checksums). **Deleted locally, on EOS:**
+  `sps_run53_det4_check/staging` (EOS `p2_sps_july/sps_run53_det4_check/staging`; `mx_june_wft`, `rerun/model_audit` and
+  `rerun/pogo_check` read it) and `beam_july/runs/run_{79,145,149}` (EOS `july_beam/runs`). Fetch a run back before using
+  them; commands in the `*.MOVED.txt` files beside the old paths.
 - venv is `.venv` (`../../.venv/bin/python` from a subdirectory).
 - **On condor, run the lock venv through `/afs/cern.ch/user/d/dneff/bin/lockpy`**, never
   `/eos/user/d/dneff/venvs/ntof-lock-cvmfs/bin/python` or its `activate`: importing the venv off EOS FUSE is what the
