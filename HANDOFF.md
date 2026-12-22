@@ -3303,43 +3303,35 @@ scintillator trigger, could give pairs. Answer with existing data + Geant4.
 - `ntof_b4c_target/lxplus/` — condor job + reduction scripts (cluster outputs under `full_sim/b4c_july/`)
 - lxplus build: `/afs/cern.ch/work/d/dneff/git/MX17_Full_Geant_b4c` (worktree, branch b4c-slab)
 
-## MPGD2026 proceedings (JINST) — updated 2026-10-20 (dylan-Yoga)
+## MPGD2026 proceedings (JINST) — updated 2026-12-22 (dylan-MS-7C84)
 
-**Resume:** first draft is on Overleaf; Dylan says it "looks good to start". Next: fill the cyan `\askDylan` items, then polish.
+**Resume:** second draft is ready and on Overleaf; Dylan reads it in the hub's Writing page, then we iterate on his notes.
 
-**Goal:** 5-page JINST proceedings for the MPGD2026 oral talk ("Searching for X17 at n_TOF with large-area Micromegas
-detectors in µTPC mode", 3 Sept 2026). **Deadline 17 Jan 2027**, submitted on jinst.sissa.it → "submit a proceedings contribution".
-Limit is 5 pages, excluding authors/affiliations, acknowledgements and references.
+**Goal:** 5-page JINST proceedings of the MPGD2026 talk, submitted on jinst.sissa.it by **17 January 2027**.
 
 **Done:**
-- `papers/mpgd26_proceedings/main.tex`: full draft on the official JINST template (jinstpub.sty, line numbers, `\notoc`).
-  It follows the talk: motivation → MX17 chamber + resistive-strip sharing → waveform forward fit → bench performance
-  (93.1 % on 21,953 muons, σ68 1.19°/1.23°, 33 ns, SPS 176 ± 35 µm) → n_TOF setup and campaign (41.8 M events, 17.9 TB,
-  436,373 pulses, 78.6 %) → γ flash (chamber usable again after 2.0 µs vs DREAM 5.0 ms, ×2.4e3) → thermal window →
-  preliminary capsule pointing (A and C converge ~9 mm off axis). 5 figures from `mpgd26/slides/assets/img/`, 11 refs.
-  Body is pages 2–6.
-- Linked to Overleaf: https://www.overleaf.com/project/6ad72207b122b98dea142d04 (remote `overleaf-mpgd26_proceedings`).
-- Overleaf git token is now on all three machines: laptop and Ubuntu desktop `~/.git-credentials`; Windows
-  `C:\Users\Dylan\.git-credentials` with a store helper scoped to git.overleaf.com (Credential Manager stays the default).
+- Rewritten from Dylan's hub note `MPGD26_Proceedings_Notes`: a summary of Paper I with the figures of the talk. The body is
+  exactly 5 pages after the title page. All figures re-typeset at print size (`figs/make_figures.py`).
+- Dylan's decisions: state of the talk throughout (1.19°/1.23°, L = 235 mm, no improved numbers); author list of the
+  conference listing; two affiliations for Dylan; no "on behalf of the n_TOF Collaboration"; Irakli and Timoté thanked.
 
 **Next steps:**
-1. Dylan: affiliation and email, co-authors and collaboration wording, EUROLABS/other grant numbers, DREAM reference (two options in the bib).
-2. Decide the physics framing (see the `\askDylan` in §4). No absolute X17/IPC yields are quoted on purpose: the rate tables may be ~100× high (`sept26_prelim_analysis/IPC_MISSING.md`).
-3. Re-render `chamber_exploded.png` with larger labels for print; the other figures are slide-style plots and read fine.
-4. Check page count on Overleaf (real newtx fonts), and fix the one 7.5 pt overfull line in §2's forward-model paragraph.
-5. Before submission: remove all `\askDylan`/`% TODO Dylan`, then submit.
+1. Work through Dylan's notes: `node ~/workspace/packages/host/bin/writing.mjs -u dylan list mpgd2026-proceedings`.
+2. Dylan: confirm what Irakli and Timoté are thanked for (the `\askDylan` in the acknowledgements; Irakli's part is a guess),
+   and the affiliations (both, or Manchester with "Now at INFN LNL").
+3. Send the draft to the co-authors for approval (Elizabeth has left the field, contact early), remove the line numbers and
+   the last `\askDylan`, submit.
 
 **Gotchas / decisions:**
-- The laptop now has a user-local TeX Live 2026 (`~/texlive/2026`, on PATH via ~/.bashrc), so it compiles all three papers as Overleaf does.
-  jinstpub.sty for `\RequirePackage{mathptmx}` (same Times metrics). Never commit that swap; Overleaf compiles the real one.
-- `\askDylan{}` inside `\emailAdd`/`\affiliation` overflows TeX's input stack (mailto link), so those placeholders are plain text.
-- The capsule offset quoted (~9 mm) is the September per-run imaging (−9.3 ± 0.3 mm), which matches the talk's "~1 cm".
-- `figures/efficiency_breakdown.png` is copied but unused (spare, in case a figure is swapped).
-- Windows desktop ssh from the laptop: `ssh -o HostKeyAlias=desktop-win-lan dylan@192.168.0.89` (shared IP with Ubuntu).
+- There is no spare line: any added sentence needs a cut (the body must end on page 6 of the PDF).
+- Slide 21.6 is replaced on purpose (its thermal X17 rate is wrong). Pillars are not mentioned (`papers/PUBLICATION_BLOCK.md`).
+- The efficiency map and the imaging panels are read back from the slide pictures; the August tables were not found.
+- `figures/share_kernels.png` and `share_decompose.png` are unused here but read by `papers/paper2/collect_figures.py`.
+- If the tree has somebody else's uncommitted files, `overleaf.sh pull` refuses: run it in a temporary worktree **on a named
+  branch** (a detached HEAD breaks its join commit), then push `HEAD:main`.
 
-**Key files & commands:**
-- `papers/mpgd26_proceedings/main.tex`, `README.md` (workflow), `figures/`
-- `papers/overleaf.sh pull mpgd26_proceedings` / `push mpgd26_proceedings`
+**Key files & commands:** `papers/mpgd26_proceedings/` (`README.md` has the provenance of each figure); build with
+`pdflatex main.tex` three times; `papers/overleaf.sh pull|push mpgd26_proceedings`.
 
 ## MX17 papers on Overleaf — updated 2026-10-19 (dylan-MS-7C84)
 
