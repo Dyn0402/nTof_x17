@@ -43,7 +43,8 @@ What differs from the slides or the first draft, and why:
 - DREAM samples every 60 ns; the first draft said 20 ns.
 - L = 235 mm in the imaging figure is the distance of the talk; pass 2 uses 239.6 / 239.1 mm.
 - Decided by Dylan, 2026-12-22: keep the state of the talk throughout (L = 235 mm, resolution 1.19°/1.23°, no improved
-  numbers), and the author list of the conference listing.
+  numbers), and the author list of the conference listing. Dylan has two affiliations, Manchester and INFN LNL (to be
+  confirmed). No "on behalf of the n_TOF Collaboration", as in the talk.
 - The pillars are not mentioned (`papers/PUBLICATION_BLOCK.md`).
 
 Overleaf project (Dylan's copy of the JINST template): https://www.overleaf.com/project/6ad72207b122b98dea142d04 ,
