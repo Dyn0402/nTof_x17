@@ -76,7 +76,7 @@ is far above one only when the second track may come from early times. Errors ar
 <p>The published 144, 82, 196 and 210 used real pairs at all times. The table uses only real pairs after 12 ms, so its first row for each chamber is not the published number.</p>
 <h2>The old excess by time after the flash</h2>
 <p>With the old background, the excess is concentrated after 12 ms, where the real tracks differ most from the early tracks in the
-background. Chamber A shows no excess before 12 ms. Chamber C shows a small one between 5 and 12 ms, where its tracks already point at the capsule more often than the average track.</p>
+background. Chamber A shows no excess before 12 ms. Chamber C shows a small one between 5 and 12 ms, which we have not studied.</p>
 <table><thead><tr><th>chamber</th><th>time [ms]</th><th>observed</th><th>expected</th><th>excess</th></tr></thead><tbody>{trows}</tbody></table>
 <h2>What this does not rule out</h2><ul>
 <li>The first three backgrounds need the time of the second track, which the pair table does not keep. We recovered it by matching positions, and
