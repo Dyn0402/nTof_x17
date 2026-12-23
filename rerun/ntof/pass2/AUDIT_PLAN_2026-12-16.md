@@ -118,5 +118,6 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
 - **Step 8 reference made (12-23 evening).** The old library `ear2_L19p5` is digitised with the pass-2 recipe: 9,837 (A) and 9,965 (C) events in
   `$WORK_DATA/ntof_pass2/g4_sim/`. Closure on these electrons: A 0.9987 / 0.9970, C 1.0011 / 0.9988 (x / y, ± 0.001). Response
   (`pair_response/`): P(≥ 1 track | 1 lepton) = 0.910 (A), 0.862 (C); P(≥ 2 | 2) = 0.66 ± 0.05 (A, 83 events), 0.51 ± 0.06 (C, 67 events);
-  P(≥ 2 | 1) = 7.0 % (A), 0.5 % (C). A's false second tracks are nearly all > 80 mm from the real one. Their origin is not studied, and no
-  quality flag is applied here. It is a candidate for A's pair deficit, not tested.
+  P(≥ 2 | 1) = 7.0 % (A), 0.5 % (C), of which within 40 mm (splits) 0.13 % (7) and 0.07 % (4). The far ones are most likely tracks of the overlaid
+  data trigger, as in pass 1 (`PASS1_DOWNSTREAM.md`): A events without a lepton have a track 14 % of the time, C events 5 %. Pass 1 had P(≥ 1 | 1) =
+  0.875 / 0.799 and P(≥ 2 | 2) = 0.476 / 0.425, but on the `nose` library, so this is not a like-for-like comparison.
