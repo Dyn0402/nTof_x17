@@ -121,3 +121,5 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
   P(≥ 2 | 1) = 7.0 % (A), 0.5 % (C), of which within 40 mm (splits) 0.13 % (7) and 0.07 % (4). The far ones are most likely tracks of the overlaid
   data trigger, as in pass 1 (`PASS1_DOWNSTREAM.md`): A events without a lepton have a track 14 % of the time, C events 5 %. Pass 1 had P(≥ 1 | 1) =
   0.875 / 0.799 and P(≥ 2 | 2) = 0.476 / 0.425, but on the `nose` library, so this is not a like-for-like comparison.
+- **Drift gaps re-measured 2026-12-23** (`gaps/report.html`): the earlier in-situ gaps had a wrong-sign box correction. Same recipe on bench and n_TOF: A 28.7 → 28.0, C 28.6 → 28.6,
+  D 29.6 → 26.1 mm (slanted along x, cause open), B not measured at n_TOF. Proposed for the library: D 26.1, B 31.4, A 28.0, C 28.6 (order of `--drift-gaps`). **Dylan's choice, open.**

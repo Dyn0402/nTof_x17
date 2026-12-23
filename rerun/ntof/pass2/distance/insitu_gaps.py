@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""insitu_gaps.py -- the drift gap of A, C, D at n_TOF for both chamber distances, against the last bench mounting.
+"""SUPERSEDED 2026-12-23 by ../gaps/ (f_box = 1.029 has the wrong sign; the box fit reads 2-4 % short in simulation).
+insitu_gaps.py -- the drift gap of A, C, D at n_TOF for both chamber distances, against the last bench mounting.
 
     g = v_ang x T_headon,   v_ang = kw x kappa x v_t,   v_t = GAP / T_box     (GAP = vt_table.GAP: 28.08 / 28.0 / 29.44 mm)
     =>  g = kappa x kw x GAP x (T_headon / T_all) / (T_box / T_stack)
