@@ -219,7 +219,7 @@ difference is about one standard deviation, and all chambers use the same cosmic
 therefore no real preference for 234.6 mm. A 1 % change in a resolution would also be far too small to locate the chambers to 5 mm.</p>
 
 <h2>4. The drift gaps</h2>
-<p><b>Superseded on 2026-12-23.</b> The n_TOF gaps in this section used a correction with the wrong sign and are too small. The corrected gaps are A 28.0, C 28.6 and D 26.1 mm, so A and C agree with the bench within about 1 mm and only D is clearly smaller. See <a href="../gaps/report.html">gaps/report.html</a>.</p>
+<p><b>Superseded on 2026-12-23.</b> The n_TOF gaps in this section used a correction with the wrong sign and are too small. The corrected gaps are A 27.7, C 29.1 and D 26.7 mm, so A and C agree with the bench within about 1 mm and only D is clearly smaller. See <a href="../gaps/report.html">gaps/report.html</a>.</p>
 <p>The drift gap at n_TOF follows from κ, the bundle's kw, the gap used by the v(t) table, the head-on column duration and the v(t) box fit
 (<code>insitu_gaps.py</code>). Only κ depends on the distance. The table below compares the gap with the last mounting on the cosmic bench.</p>
 {tab(gt, gfmt)}

@@ -245,4 +245,4 @@ from the control-room browser with no file-system access.
   (+ `stage3_calib/`: κ, angle maps, lines); `pass1_tracks` reads `$WORK_DATA/ntof_pass2/` (`X17_PASS=ntof_pass1` for the old pass;
   the module and the chain label `pass1` keep their names). Analysis view = stage 3 + v(t) + r3 spline map + censored window + flags
   r28 and B box. Downstream: `rerun/ntof/pass2/DOWNSTREAM.sh`; before/after `rerun/ntof/pass2/before_after.html`; the tracks cannot
-  measure the distance, and the n_TOF drift gaps are A 28.0, C 28.6 (bench-like) and D 26.1 mm (3.6 below its bench, cause open): `rerun/ntof/pass2/gaps/report.html`.
+  measure the distance, and the n_TOF drift gaps are A 27.7, C 29.1 and D 26.7 mm (n_TOF − bench −1.1, +0.2, −2.9; D's cathode foil most likely closer to the mesh, inferred): `rerun/ntof/pass2/gaps/report.html`.
