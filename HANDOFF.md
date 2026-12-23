@@ -1708,7 +1708,13 @@ distance and delete the other"). Next: steps 6–9 (simulation bundle and muon c
   (the first pass-2 downstream run forgot the distance; that is how the guard came about).
 - Before/after on the same code: `rerun/ntof/pass2/before_after.html`. Pass 2 has 5–13 % more late tracks, near-normal resolution 14–31 %
   better in x, capsule position within 0.2 mm, focus/pointing/wall match unchanged; the distance alone moves only the scint-stack λ (+5 %).
-  **Open:** A's correlated same-chamber excess in the opening-angle fit 144 → 82 (± ~20) while its vertexed ratio is unchanged.
+  A's same-chamber excess 144 → 82 is **closed (12-23)**: an artefact of the mixed-pair null, `rerun/ntof/pass2/pair_excess/report.html`.
+- **12-23, steps 6–7 (Dylan paused Paper I and asked to push on):** the digitiser runs the pass-2 recipe (`ntof_cosmics/g4_digi/run_pass2.sh`)
+  and the muon closure passes (800 per chamber: A 0.995/1.000, C 0.999/0.999, ± 0.002). MX17_Full_Geant `6040c32` has `--drift-gaps D,B,A,C`
+  and `--gas-pressure-torr`; job files in MX17_Geant `scripts/condor/ntof_library/` (`d0ef404`: `test_1223.sub`, then `make_prod.py`).
+  **Next:** renew the lxplus ticket, build and freeze `mx17_full_sim_6040c32_he055e49` there, set up `~/condor/ntof/G4LIB1223`, run the
+  10-job test, size it, submit 500 jobs. The old library is digitised to `$WORK_DATA/ntof_pass2/g4_sim/` as the reference for step 8.
+  **Ask Dylan first:** bench gaps (his 12-17 choice, in the job files) or the 2–4 mm smaller in-situ gaps.
 - Pass-1 baseline on today's code: `$WORK_DATA/ntof_pass1/ana_base` (`rerun/ntof/pass2/BASELINE_PASS1.sh`, q600 + B box, 234.6 mm).
 - Open from the distance study: drift gaps 2 (A, C) and 4 (D) mm below the last bench mounting, unexplained.
 

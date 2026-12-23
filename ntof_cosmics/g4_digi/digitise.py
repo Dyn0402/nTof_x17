@@ -57,6 +57,7 @@ W_MESH = float(os.environ.get('X17_G4_W_MESH', 30.1))   # mm, sim local w of the
 #: plane before digitising ($X17_G4_W_MESH=35.1 for ear2_L19p5; an environment variable so that every worker process
 #: has it), or shift the steps.
 W_MESH_TOL = 0.3         # mm
+GAP_MM = 30.0            # drift gap of the synthetic muons (straight_steps); the Geant4 libraries bring their own
 W_ION = 26.0             # eV per ion pair, Ar/iC4H10 90/10
 POLYA_K = 1.5            # avalanche gain shape (Gamma)
 T_BIN = 5.0              # ns, arrival-time grid of the response
@@ -420,7 +421,10 @@ def reco_event(eid: int, W: dict, ftst: dict):
             us.append(s)
         if ws:
             wins[p], used[p] = ws, us
-    if not wins:
+        elif not cl and WB.HEADON_RESCUE_BEAM and not seeds[eid].get('spark'):
+            # as ntof_tracking.wft_beam._windows_for_tag: the whole-plane window of the head-on rescue (pass-2 recipe)
+            wins[f'_rescue_{p}'] = dict(W=W[p], noise=_ST['noise'][p], pos=_ST['pos_maps'][p])
+    if not any(k in wins for k in 'xy'):
         return None
     r = wreco._worker_fit((eid, wins, used, seeds[eid]['n_hits'], seeds[eid].get('spark', False), ftst))
     # the selected tracks (track_id >= 0), compact: what a pair study needs from an event with two tracks, e.g. the
@@ -454,9 +458,9 @@ def straight_steps(rng, u0: float, v0: float, tan_u: float, tan_v: float,
                    clusters_per_mm: float = 2.7) -> pd.DataFrame:
     """A straight minimum-ionising track through the gap: Poisson clusters,
     1/n^2 cluster sizes (n <= 50).  u0/v0 at the mesh."""
-    L = W_MESH - 0.1
+    L = GAP_MM
     n = rng.poisson(clusters_per_mm * L * np.sqrt(1 + tan_u ** 2 + tan_v ** 2))
-    w = rng.uniform(0.1, W_MESH, n)
+    w = rng.uniform(W_MESH - L, W_MESH, n)
     nn = np.arange(1, 51)
     p = 1.0 / nn ** 2
     sz = rng.choice(nn, n, p=p / p.sum())

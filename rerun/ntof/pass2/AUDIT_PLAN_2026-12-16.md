@@ -103,3 +103,15 @@ Steps 6 and 7 do not wait for stage 3. The critical path is D1 → 1 → 3 → 4
 
 **Limitations to state, not to fix:** roadmap 4.8 is not in the pass-2 code (no stage-3 position or angle uses it); B stays on
 pass 1 and has no angle; the chamber distance is from the survey and the CAD, not measured on the mesh.
+
+## Status 2026-12-23
+
+Dylan paused Paper I for the CNRS application and asked to push on with this analysis, using lxplus ("Go ahead with what you think is most
+useful next, feel free to use our empty lxplus queue"). We take this as lifting the hold for steps 6 to 8.
+
+- **Step 6 done.** Median reconstructed over true tangent, 800 simulated muons per chamber: A x 0.9953 ± 0.0024, A y 0.9995 ± 0.0024,
+  C x 0.9990 ± 0.0016, C y 0.9987 ± 0.0014. All are inside 1.00 ± 0.005; A x is only just inside, and falls from 1.006 to 0.990 with
+  angle. C x loses 6 % of the muons, near-normal ones at u = 10–30 mm, probably on its dead strips 208–261 (not proven).
+- **Step 7 prepared, not submitted.** Options for drift gap per chamber and gas pressure are in MX17_Full_Geant `6040c32`. With the options off, the
+  same seed gives the identical HitTree. With them on, no overlaps, mesh at 239.61 / 239.11 mm. The local build has the current header; lxplus needs a build.
+  The header still has the old pillar grid. The digitiser reads only the drift gas, so we expect no effect on the digitised tracks.

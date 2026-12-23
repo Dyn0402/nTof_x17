@@ -8,6 +8,8 @@ lines meet on the beam axis are ~2x more common than event mixing allows (A
 x2.14, C x1.67).  This module asks what that excess is, with the three things
 the data can say without a pair energy or a charge sign:
 
+All of it uses tracks >= 12 ms after the flash (``pairs_file``): with an all-time null the excess is an artefact.
+
 1.  WHERE the vertices are along the beam (:func:`vertex_y`): the per-bin
     excess of real vertexed pairs over the event-mixed expectation, against
     the measured capsule extent (`capsule_y`: in true y ~4 mm below the CAD/Geant4
@@ -96,9 +98,21 @@ Y_BINS = np.arange(-150.0, 151.0, 25.0)
 # --------------------------------------------------------------------------- #
 # data
 # --------------------------------------------------------------------------- #
+def pairs_file(chain: str, arm: str) -> Path:
+    """The pairs the excess is measured on: tracks >= 12 ms after the flash (``same_chamber_late``), never all times.
+
+    The mixed-pair null draws its two tracks from any two triggers of a sub-run.  With all times in the pool, most null
+    pairs of a late track have an early flash fake as second leg, which does not point at the capsule, so the expected
+    chance rate is 2-4 times too low and an excess appears (A 144 / 82 and C 196 / 210 pairs on n_TOF passes 1 / 2, all
+    artefact; rerun/ntof/pass2/pair_excess, 2026-12-23; the same trap as the is2_v2 vertex excess of 2026-10-13).
+    """
+    d = src_dir(chain)
+    return d.with_name('same_chamber_late') / f'{chain}_{arm}' / 'pairs.parquet'
+
+
 def _pairs(chain: str, arm: str) -> pd.DataFrame:
     import pyarrow.parquet as pq
-    f = src_dir(chain) / f'{chain}_{arm}' / 'pairs.parquet'
+    f = pairs_file(chain, arm)
     if 'y_up' not in pq.read_schema(f).names:
         raise ValueError(f'{f} predates the 2026-10-13 y fix (vy_mm mirrored); rebuild it '
                          'with det_a_intra on the regenerated stage 3 (Y_FLIP_AUDIT.md)')

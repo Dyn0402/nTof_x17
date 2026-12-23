@@ -41,7 +41,8 @@ OUT = Path(os.environ.get('G4DIGI_OUT', '/media/dylan/data/x17/ntof_cosmics/g4_d
 BUNDLES = Path(os.environ.get('G4DIGI_BUNDLES', Path.home() / 'scratch' / 'ntof_insitu' / 'bundles'))
 IS2_TRACKS = Path(os.environ.get('G4DIGI_IS2_TRACKS', Path.home() / 'scratch/ntof_insitu/beamseed/is2/run_145/stat090_0000/tracks/tracks.parquet'))
 REDUCED = Path(os.environ.get('G4DIGI_REDUCED', '/media/dylan/data/x17/ntof_cosmics/g4_angle/neutrons_nose'))
-D_PERP = 234.6
+from ntof_tracking.reco import geometry as _GEO  # noqa: E402
+D_PERP = _GEO.STRIP_DIST['A']        # the one chamber-distance constant ($X17_W_STRIP)
 FOOT = {'A': 16.35, 'C': 17.3}
 # beam conditions (is2 on run_145 stat090_0000, coincident gated tracks):
 # median x q_sum and y/x q_sum per arm
@@ -108,6 +109,9 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument('--t0-tracks', default=None,
                     help='pass-1 stage-3 table (e.g. stage3_vt/tracks_run_145_stat090_0000.parquet): with a pinned '
                          'bundle, draw t0 as the overlay trigger\'s pin + a residual from this table')
+    ap.add_argument('--recipe', default='pass1', choices=('pass1', 'pass2'),
+                    help='n_TOF pass whose reconstruction switches are applied (rerun/ntof/ntof_recipe.py). The ringing '
+                         'correction is never applied: the overlay is quiet late triggers and the signal carries none')
     ap.add_argument('--jobs', type=int, default=14)
     ap.add_argument('--label', default=None)
     ap.add_argument('--seed', type=int, default=1)
@@ -128,6 +132,10 @@ def setup(a):
     (jobs, bundle path, sim bundle path or None, overlay state).  Shared with
     mirror_chi2.py, which re-digitises the same events."""
     from wft.calib import CalibrationBundle
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'rerun' / 'ntof'))
+    import ntof_recipe as NR
+    rec = NR.install(a.arm, a.recipe)          # before the pool forks: the workers inherit it
+    print(f'recipe {rec["name"]}: {rec["wft"]}, head-on rescue {rec["headon_rescue"]}, ringing not applied')
     bpath = Path(a.bundle) if Path(a.bundle).is_dir() else BUNDLES / a.bundle
     cal = CalibrationBundle.load(str(bpath))
     spath = None
@@ -194,7 +202,7 @@ def setup(a):
             red.append(r[r.arm == a.g4_arm])
         red = pd.concat(red)
         full = red.w_hi - red.w_lo > 20
-        wall = full & red.wall_same_track.astype(object).fillna(False).astype(bool)
+        wall = full & (red.wall_same_track == True)  # noqa: E712
         adc = a.adc_per_e
         if adc is None:
             # ADC per electron puts this library's median wall-reaching full-gap

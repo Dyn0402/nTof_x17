@@ -21,7 +21,7 @@ WHY = {
     'capsule pose, data side|C late x crossing [mm]': '0.20 mm; C has 10 % more tracks and new positions (pass-2 reconstruction). Same direction as the per-run imaging',
     'capsule pose, data side|C mid x crossing [mm]': '0.18 mm; as above',
     'same-chamber pairs|A all ToF pairs': 'early fake tracks removed in A (A loses 38 % of its tracks before 20 ms, early_loss.py); pairs grow with the square of the fakes',
-    'same-chamber pairs|A correlated excess (physics fit)': 'OPEN. The vertexed real/mixed ratio does not move (0.90 ± 0.06 → 0.85 ± 0.05), but the opening-angle excess falls in the 15–25° bins (40 → 4 pairs, each bin ± 8–11). Not explained. The study is not final and waits for the Geant4 library',
+    'same-chamber pairs|A >= 12 ms vertex excess, summed over angle bins': 'no excess in either pass; the same small deficit as the ratio. The 144 → 82 pairs shown here until 12-23 were an artefact of the mixed-pair null (pair_excess/report.html)',
     'scintillator stack|A lambda': 'the 5 mm chamber move (+5 %, w30 → pass 2): λ is the slope the wall edges want, and the chamber-to-wall lever shrinks. λ moves towards 1',
     'scintillator stack|C lambda': 'as A',
     'scintillator stack|D lambda': 'as A',
@@ -41,7 +41,7 @@ WHY = {
     'same-chamber pairs|A >= 12 ms ratio (all)': 'within its error (0.90 ± 0.06 → 0.85 ± 0.05)',
     'same-chamber pairs|A >= 12 ms excess_sigma (all)': 'the same ratio in units of its error; the larger sample makes the same deficit more significant',
     'same-chamber pairs|C >= 12 ms excess_sigma (all)': 'as above (ratio 1.05 → 1.09, ± 0.08)',
-    'same-chamber pairs|C correlated excess (physics fit)': '1.0 error',
+    'same-chamber pairs|C >= 12 ms vertex excess, summed over angle bins': 'no excess in either pass, within 1.1 errors',
     'scintillator stack|C alpha': 'a free nuisance parameter of the edge fit, 0.01',
     'scintillator stack|C plastic offset [mm]': 'free offset of C\'s plastic, 0.7 mm',
     'pair-vertex image|A-D x (A) band excess': 'more A-D pairs on target (pairs +13 %)',
@@ -89,8 +89,9 @@ pair and coincidence counts grow with them. Near-normal tracks are better resolv
 match of every chamber stay the same within about 1 %.</p>
 <p><b>The chamber distance itself changes one number:</b> the scintillator-stack slope λ, by about 5 %, towards 1. Everything else is the same with the
 234.6 mm geometry (column "w30").</p>
-<p><b>One number is not explained:</b> chamber A's correlated same-chamber excess in the opening-angle fit falls from 144 to 82 pairs (± about 20 each), while
-its vertexed real/mixed ratio stays the same. This study is not final and waits for the new Geant4 library.</p>
+<p><b>The one open number is closed (2026-12-23).</b> Chamber A's correlated same-chamber excess (144 pairs in pass 1, 82 in pass 2) was an artefact
+of its background, and so was chamber C's (196 and 210). With the background made of tracks after 12 ms only, neither chamber has an excess in either
+pass. See <a href="pair_excess/report.html">pair_excess/report.html</a>.</p>
 </div>
 <h2>How the comparison is made</h2>
 <p>All three columns come from the same code (<code>rerun/ntof/PASS1_DOWNSTREAM.sh</code>, 2026-12-21), so a code fix made after the original pass-1 run
@@ -108,9 +109,9 @@ pairs grow with the sample and are not explained one by one.</p>
 <table><thead><tr><th>quantity</th><th>pass 1</th><th>w30</th><th>pass 2</th><th>error</th><th>change</th><th>why</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 <h2>Moved and not explained</h2>
-<p>{'None besides the open item above.' if unexplained.empty else ', '.join(html.escape(f'{s}: {q}') for s, q in zip(unexplained.study, unexplained.quantity))}</p>
+<p>{'None.' if unexplained.empty else ', '.join(html.escape(f'{s}: {q}') for s, q in zip(unexplained.study, unexplained.quantity))}</p>
 <h2>What this does not rule out</h2>
-<ul><li>The Geant4 comparisons (pose fits, same-chamber data/Geant4) still use the pass-1 digitisation of the old chamber description. They are redone with the new library after Paper I.</li>
+<ul><li>The Geant4 comparisons (pose fits, same-chamber data/Geant4) still use the pass-1 digitisation of the old chamber description. They are redone with the new library (step 8 of the audit plan).</li>
 <li>The reference capsule position (x −10.9, z −4.5 mm, <code>SOURCE_XZ_MM</code>) is kept from pass 1. Pass 2 puts it 0.0–0.2 mm away.</li>
 <li>The single-track resolution comes from one cosmic run (run_149). On the same r3 map, pass 2 improves near-normal tracks (|tan| &lt; 0.04) by 14–31 % in x and keeps 73 % more of them. Steeper tracks are 2–4 % wider, about the 2.1 % change of angle units between the two distances.</li></ul>
 </body></html>"""

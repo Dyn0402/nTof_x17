@@ -79,9 +79,13 @@ def rows_same(d, _):
             for c in t.columns:
                 if any(k in c for k in ('ratio', 'excess')) and t[c].dtype != object:
                     yield 'same-chamber pairs', f'{arm} >= 12 ms {c} ({" ".join(str(r[k]) for k in t.columns if t[k].dtype == object)})', r[c], None
+    if not (d / 'same_chamber_late/pass1_A/pairs.parquet').exists():      # w30 has no late pairs; its all-time excess is an artefact
+        return
     t = pd.read_csv(d / 'same_chamber/physics_compare.csv')
     for _, r in t[(t.chain == 'pass1') & (t.model == 'independent')].iterrows():
-        yield 'same-chamber pairs', f'{r.arm} correlated excess (physics fit)', r.excess, math.sqrt(max(r.excess, 1))
+        x = pd.read_csv(d / 'same_chamber/physics_excess_spectrum.csv')
+        e = x[(x.chain == 'pass1') & (x.arm == r.arm)].err
+        yield 'same-chamber pairs', f'{r.arm} >= 12 ms vertex excess, summed over angle bins', r.excess, math.sqrt((e ** 2).sum())
 
 
 def rows_scint(d, _):
@@ -162,6 +166,9 @@ def main():
     for c in ('base', 'w30', 'pass2', 'err'):
         if c not in T:
             T[c] = float('nan')
+    if Path(a.out).exists():       # ana_w30 was a one-off run, since deleted: keep its stored numbers
+        old = pd.read_csv(a.out).set_index(['study', 'quantity']).w30
+        T['w30'] = T.w30.fillna(pd.Series([old.get(k, float('nan')) for k in zip(T.study, T.quantity)], T.index))
     T['change'] = T.pass2 - T.base
     T['rel'] = T.change / T.base.abs()
     T['n_err'] = T.change.abs() / T.err

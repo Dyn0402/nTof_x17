@@ -163,6 +163,11 @@ tension with the in-beam muons stays **open**: every angle is also shown at the 
   A ×1.00 ± 0.11, C ×1.38 ± 0.16 (muon k: 1.19 / 1.23). Geant4 says why the vertex test is
   weak: wall scattering leaves real e⁺e⁻ passing it only 1.4–5 % of the time, chance 2–3 %.
 
+- **The same artefact came back in passes 1 and 2, fixed 2026-12-23.** `same_chamber_physics.py` still used mixed pairs at
+  all times, which gave "correlated excesses" of 144 → 82 (A) and 196 → 210 (C) pairs. It now reads the ≥ 12 ms pairs only
+  (`same_chamber_late/`): A −30 ± 18 → −55 ± 17, C +8 ± 13 → +18 ± 17 (pass 1 → pass 2). A's ~3 σ deficit is unexplained.
+  `rerun/ntof/pass2/pair_excess/report.html`.
+
 ## Physics: data vs Geant4 (2026-10-13, overnight)
 
 **Records:** `same_chamber_g4.py` (Geant4 truth → reconstruction response),
