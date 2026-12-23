@@ -43,7 +43,7 @@ th,td{padding:.25rem .6rem;border-bottom:1px solid #e6e9ee;text-align:right;vert
 <div class="verdict"><p><b>Only chamber D has a clearly smaller drift gap at n_TOF.</b> It is {d.ntof:.1f} mm, against {d.bench:.1f} mm on the bench. The difference is {d['diff']:.1f} ± {d.diff_err:.1f} mm (statistical), with a systematic uncertainty of about 0.6 to 1 mm. It is largest at x &gt; 0 ({h['diff']:.1f} mm).
 Chamber A is {-F.loc[('A', 'all'), 'diff']:.1f} mm smaller and chamber C is unchanged.</p>
 <p><b>The best explanation is that D's cathode foil sits closer to the mesh than it did on the bench.</b> Every other cause we could test is refuted or fits badly. We have no direct record of the foil, so this is an inference.</p>
-<p><b>Proposed gaps for the new library:</b> A {F.loc[('A', 'all'), 'ntof']:.1f}, B 31.4, C {F.loc[('C', 'all'), 'ntof']:.1f} and D {d.ntof:.1f} mm. B is the bench value, since its gap cannot be measured at n_TOF.</p></div>
+<p><b>Gaps used in the new library (decided 2026-12-23):</b> A {F.loc[('A', 'all'), 'ntof']:.1f}, B 31.4, C {F.loc[('C', 'all'), 'ntof']:.1f} and D {d.ntof:.1f} mm. B is the bench value, since its gap cannot be measured at n_TOF.</p></div>
 <h2>The comparison</h2>
 <p>The gap is the drift velocity times the duration of the charge column. The velocity is the speed at which the charge moves across the strips, divided by the true slope of the track. The true slope comes from muons that cross two opposite chambers at n_TOF, and from the
 reference telescope on the bench. The final recipe is the same on both sides. It compares the same areas of the chamber, allows for a smooth offset of the angle across the chamber, and is calibrated with simulated muons on beam-off noise.</p>
@@ -69,7 +69,7 @@ We varied the definition of the column ends and the angle range. The n_TOF value
 <p>In the CAD the foil does not lie on the 30 mm frame. It touches the underside of the window flange on a 3 mm lip just outside the active area. The data show D still short at 22 to 30 mm from the top and bottom edges. A tightly stretched foil pushed in by gas pressure would return to its full height
 near the edge, so that case is refuted. A slack foil needs only about 0.1 % of extra length and a few pascals. A foil that came loose from the lip would also fit. We cannot tell these two apart. The logbook has no entry on D's window or cathode between the bench and n_TOF.</p>
 <h2>What the choice changes in the simulation</h2>
-<p>We simulated 10<sup>8</sup> neutrons with each of two gap sets: the published bench gaps (A 28.4, C 29.4, D 29.4 mm) and the earlier n_TOF gaps (A 26.6, C 27.7, D 25.8 mm). The number of tracks does not change within the statistical precision of 2 to 5 %. The energy left in the gap scales with the gap. The proposed set lies between the two.</p>
+<p>We simulated 10<sup>8</sup> neutrons with each of two gap sets: the published bench gaps (A 28.4, C 29.4, D 29.4 mm) and the earlier n_TOF gaps (A 26.6, C 27.7, D 25.8 mm). The number of tracks does not change within the statistical precision of 2 to 5 %. The energy left in the gap scales with the gap. The chosen set lies between the two.</p>
 <table><tr><th>quantity</th><th>chamber</th><th>bench gaps</th><th>earlier n_TOF gaps</th><th>ratio</th></tr>{test}</table>
 <h2>What this does not settle</h2><ul>
 <li>We infer the position of the foil. The data measure only the length of the collected charge column.</li>

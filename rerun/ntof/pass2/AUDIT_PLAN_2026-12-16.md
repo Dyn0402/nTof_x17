@@ -123,6 +123,7 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
   0.875 / 0.799 and P(≥ 2 | 2) = 0.476 / 0.425, but on the `nose` library, so this is not a like-for-like comparison.
 - **Drift gaps re-measured 2026-12-23** (`gaps/report.html`, five-agent study in `gaps/team/`): the earlier in-situ gaps had a wrong-sign box correction. Final n_TOF gaps
   A 27.7, C 29.1, D 26.7 mm (n_TOF - bench -1.1, +0.2, -2.9; syst 0.6-1 mm); B not measurable at n_TOF (31.4 bench). D's cathode foil most likely sits closer to the mesh (inferred).
-  Proposed for the library, order of `--drift-gaps`: `26.7,31.4,27.7,29.1`. **Dylan's choice, open.**
+  **Decided (Dylan, 2026-12-23): the library uses these gaps**, order of `--drift-gaps` `26.7,31.4,27.7,29.1`.
 - **Library test 4887233 done** (20 x 1e7, no failures, 56 min median, 0.9 GB): track counts agree between the gap sets within 2-5 %, energy in the gap scales with the gap. The lxplus copy of
-  `reduce_gap_wall.py` had W_MESH = 30.1; set to 35.1 for this library (the test reduction used 30.1, which only affects u_mesh / v_mesh). Production (500 jobs) not submitted.
+  `reduce_gap_wall.py` had W_MESH = 30.1; set to 35.1 for this library (the test reduction used 30.1, which only affects u_mesh / v_mesh). **Production submitted 2026-12-23, cluster 4887327** (500 jobs, at most 250 at once, ~500 core-hours),
+  output EOS `full_sim/neutrons_thermal_ear2_he055e49/`. Then `condor_submit stage2_prod.sub` in lxplus `~/condor/ntof/G4LIB1223/prod/` and the digitisation with the pass-2 recipe.
