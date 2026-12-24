@@ -126,11 +126,15 @@ def main():
     a = ap.parse_args()
     R = pd.read_parquet(a.digi)
     R = R[R.get('kind', 'g4') == 'g4'] if 'kind' in R else R
-    S = pd.concat([pd.read_parquet(f) for f in a.steps], ignore_index=True)
-    S = S[S.armID == G4_ARM[a.arm]]
-    keys = set(zip(R.file, R.eventID))
-    S = S[[k in keys for k in zip(S.file, S.eventID)]]
-    L = lepton_lines(S)
+    from ntof_cosmics.g4_digi.run_digi import _read_steps
+    keys, L = {}, []
+    for f, e in zip(R.file, R.eventID):
+        keys.setdefault(f, set()).add((f, e))
+    for f in a.steps:                          # file by file: the he055e49 library is 2e8 steps
+        k = keys.get('neutron_bg_job' + Path(f).stem[1:])
+        if k:
+            L.append(lepton_lines(_read_steps(f, G4_ARM[a.arm], k)))
+    L = pd.concat(L, ignore_index=True)
     summ, sep, P = analyse(R, L, a.arm)
     os.makedirs(a.out, exist_ok=True)
     stem = Path(a.digi).stem
