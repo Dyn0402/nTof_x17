@@ -72,9 +72,9 @@ beginning. How to read his answers back: `papers/paper2/decisions_2026-12-21/REA
 **Key files & commands:**
 - `detector_rnd/pillars/README.md`: list of scripts. `make_report.py` rebuilds the report.
 
-## Paper I trim: suggestions for every section, to review in the hub — updated 2026-12-19 (dylan-MS-7C84)
+## Paper I trim: suggestions for every section, to review on the Writing page — updated 2026-12-24 (dylan-MS-7C84)
 
-**Resume:** Dylan reviews `papers/paper1_trim/S*.review.json` in the hub; then read his decisions, build, commit, push v5 to Overleaf.
+**Resume:** Dylan decides 67 cards on the Writing page (Paper I); then read them, build, commit, push v5 to Overleaf.
 
 **Goal:** cut the word count of Paper I v5. The body keeps what tells the story (all figures stay); everything else goes to
 the technical report (TR) or an appendix. Claude proposes, Dylan accepts, edits or rejects, and Claude migrates what is
@@ -90,15 +90,22 @@ removed. The trim removes statements (repetitions, announcements, details with a
 - TR keeps what is removed: `paper1_techreport/sections/T8_removed_from_paper1.tex` (generated), the subsection "From muons
   to electrons" in T7, and two sentences in T2 and T2c.
 
+- 2026-12-24: the suggestions moved from the `*.review.json` files to note cards on the hub's Writing page (Dylan did not see
+  them in the folded Changes list). The four that Dylan had accepted (Section 2: opening, choices 1 and 2, caption of Fig. 3) are
+  applied in Dylan's wording. Three suggestions from the Paper II update were added as cards. On `main` and Overleaf v5.
+- Paper III title brought up to date in `paper1_v2/refs.bib` and the v5 and TR copies; both pushed to Overleaf.
+
 **In progress / where it stopped:**
-- **No paper text has changed.** Every review file has all hunks `pending`.
+- 67 cards wait for Dylan: abstract 1, S1 2, S2 11, S3 8, S4 7, S5 8, S6 7, S7 4, S8 5, S9 4, S10 6, S11 4. Accepting a card writes
+  the `.tex` at once, but nothing is committed or pushed by the page.
 - The pass gives 18 %, not the planned 40 % (7,200 words). The plan lists seven whole blocks that could leave the body
   (about 8,900 words if all move). None is proposed: each is Dylan's decision.
 
 **Next steps:**
-1. After Dylan applies a section in the hub: read `status`, `final`, `comment` in its review file, then
-   `overleaf.sh status paper1_v5` and `pull`, build v5 (pdflatex, then the clean build), `standalone.py`, commit, push
-   `origin main` and `overleaf.sh push paper1_v5`. Remove drafting boxes that the accepted text makes moot.
+1. After Dylan decides cards: `node ~/workspace/packages/host/bin/writing.mjs list paper-i` (open notes to answer), `git diff
+   papers/paper1_v5`, then `overleaf.sh status paper1_v5` (`pull` if Overleaf moved), `writing.mjs build paper-i`, `standalone.py`,
+   commit, push `origin main`, `overleaf.sh push paper1_v5`. Remove drafting boxes that the accepted text makes moot, and check
+   that T8 has what Dylan's own wording removed beyond the suggestion.
 2. Ask Dylan which of the seven blocks to move, if he wants more than 18 %.
 3. Section 11: draft the literature-comparison paragraph (`\tbw` at its end). Check the numbers in the ATLAS NSW, T2K
    and charge-dispersion papers first.
@@ -109,20 +116,17 @@ removed. The trim removes statements (repetitions, announcements, details with a
 **Gotchas / decisions:**
 - Dylan's decisions (12-18): 7,200 words "ok for now, see how it looks"; say the results early in fewer words; appendices
   later; `\TR` pointer accepted; removed details are migrated by Claude; one cross-reference per topic.
-- `build_review.py` refuses to rebuild a review file that has applied hunks, and keeps decisions on unchanged hunks.
-  Never rebuild a section Dylan has started to apply.
-- Section 2 (`S02_chambers.review.json`) was made by hand and has no spec. Its notes are in `S02_chambers.md`.
-- The hub's Review view was tested in a test page, not inside the live hub. Dylan had to press Update. If it misbehaves,
-  the code is `~/workspace/packages/web/src/ReviewView.tsx` and `review.ts`.
-- A hunk goes stale if its section is edited on Overleaf first. Ask Dylan not to edit a section on Overleaf while its
-  review is open.
-- T8 is generated: change a spec and run `--tr`, do not edit it.
+- The cards are the only live list. `papers/paper1_trim/moved_to_writing_page/` is a record: do not apply or rebuild it, and do
+  not run `build_review.py` (also `--tr`) for a section with accepted cards, since the old text is gone from the `.tex`.
+- Section 4, "What it is compared with": one card with two alternatives for one passage. Accept one, reject the other.
+- A card that deletes a whole passage cannot be undone from the card. The Changes tab puts the text back.
+- An edit on Overleaf can make a card stale. Ask Dylan not to edit there while cards are open.
+- The Overleaf project shared with Stephan (`paper1`, mirrors `paper1_v2`) was not pushed: it is about 70 files behind and has
+  the old Paper III title. Push only when Dylan asks.
 
 **Key files & commands:**
-- `papers/paper1_trim/S<nn>_<name>.review.json`, `..._diff.html`, `..._proposed.tex`: one set per section
+- `papers/paper1_trim/S<nn>_<name>_diff.html`, `..._proposed.tex`: each section with every suggestion applied (from 12-19)
 - `papers/paper1_trim/specs/s<nn>.py`: the suggestions as source
-- `.venv/bin/python papers/paper1_trim/build_review.py papers/paper1_trim/specs/s05.py`: rebuild one section
-- `.venv/bin/python papers/paper1_trim/build_review.py --tr papers/paper1_trim/specs/s0[3-9].py papers/paper1_trim/specs/s11.py`: rebuild T8
 - `.venv/bin/python papers/paper1_trim/make_diff.py OLD.tex NEW.tex OUT.html`: word diff of any two versions
 
 ## Paper I v5 Fig. 5(c) to the report, Fig. 7 relaid out — updated 2026-12-18 (dylan-MS-7C84)
