@@ -127,3 +127,9 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
 - **Library test 4887233 done** (20 x 1e7, no failures, 56 min median, 0.9 GB): track counts agree between the gap sets within 2-5 %, energy in the gap scales with the gap. The lxplus copy of
   `reduce_gap_wall.py` had W_MESH = 30.1; set to 35.1 for this library (the test reduction used 30.1, which only affects u_mesh / v_mesh). **Production submitted 2026-12-23, cluster 4887327** (500 jobs, at most 250 at once, ~500 core-hours),
   output EOS `full_sim/neutrons_thermal_ear2_he055e49/`. Then `condor_submit stage2_prod.sub` in lxplus `~/condor/ntof/G4LIB1223/prod/` and the digitisation with the pass-2 recipe.
+- **Steps 7 and 8, 2026-12-24.** Production 4887327: 500/500 jobs, 731 GB; reduction 4887463 (25/25), pair truth 4887480 (25/25), all clean. The step tables carry `in.root` in their `file` column; `run_digi._read_steps`
+  takes the job name from the parquet name (use it for any reader of `steps_ear2_he055e49`). Digitised 30,000 of ~64,000 usable events per chamber (`g4_sim/g4_{A,C}_ear2_he055e49_pass2.parquet`).
+  - Closure, reconstructed / true tangent: A 0.9989 / 0.9962, C 1.0009 / 0.9982 (x / y, ± 0.0005). All inside 1.00 ± 0.005.
+  - Response: P(>= 1 | 1) = 0.888 (A), 0.849 (C); P(>= 2 | 2) = 0.55 ± 0.03 (A, 271 events), 0.46 ± 0.03 (C, 250); 0-7 % below 24 mm separation, 50-80 % above 40 mm.
+  - Same-chamber correlated fraction, data / Geant4 = **0.20 ± 0.02 (A), 0.21 ± 0.02 (C)** (`pair_excess/pair_fold.py`; the angle cut on the Geant4 side was 0.6 until now, the data's is 0.5). The factor of about 5 is unexplained.
+  - **Left of step 8:** the pose fits on the new library.

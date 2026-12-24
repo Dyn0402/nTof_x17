@@ -50,6 +50,8 @@ def main():
                     f'<td>{x.excess:+.0f} ± {x.err:.0f}</td></tr>' for x in T[T.chain.isin(PASS)].itertuples() if x.hi - x.lo < 65 and (x.lo, x.hi) != (0, 12))
     unm = 100 * N.unmatched
     a2, a2e = r('A', 'p2', late), r('A', 'p2', late, 'ratio_err')
+    F = pd.read_csv(HERE / 'results/pair_fold.csv').query("sample == 'triggered'")
+    frows = ''.join(f'<tr><td>{x.arm}</td><td>{100 * x.predicted:.2f} ± {100 * x.pred_err:.2f} %</td><td>{100 * x.data:.2f} %</td><td>{x.data_over_g4:.2f} ± {x.ratio_err:.2f}</td></tr>' for x in F.itertuples())
     css = """body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#1b2430;line-height:1.5}
 table{border-collapse:collapse;margin:.6rem 0 1.2rem;font-size:.9rem}th,td{padding:.25rem .6rem;border-bottom:1px solid #e6e9ee;text-align:right}
 td:first-child,th:first-child{text-align:left}.verdict{background:#f4eef5;border-left:4px solid #8a3f8f;padding:.8rem 1rem}
@@ -78,6 +80,12 @@ is far above one only when the second track may come from early times. Errors ar
 <p>With the old background, the excess is concentrated after 12 ms, where the real tracks differ most from the early tracks in the
 background. Chamber A shows no excess before 12 ms. Chamber C shows a small one between 5 and 12 ms, which we have not studied.</p>
 <table><thead><tr><th>chamber</th><th>time [ms]</th><th>observed</th><th>expected</th><th>excess</th></tr></thead><tbody>{trows}</tbody></table>
+<h2>The number of correlated pairs against Geant4 (new library, 2026-12-24)</h2>
+<p>This is a different question from the vertex excess above. In the data, a small fraction of the events with a track contain a second track that is correlated with the first. Geant4 predicts this fraction as well. The new library has
+5 × 10<sup>9</sup> neutrons, the drift gaps measured at n_TOF and the same angle cut as the data (|tan| &lt; 0.5). We digitised 30,000 of its events per chamber and passed them through the pass-2 reconstruction. The probability to find both tracks is
+applied as a function of their true separation.</p>
+<table><thead><tr><th>chamber</th><th>predicted fraction</th><th>data</th><th>data / Geant4</th></tr></thead><tbody>{frows}</tbody></table>
+<p><b>The data contain about five times fewer correlated pairs than Geant4 predicts.</b> The value with the older library was 0.20 (A) and 0.19 (C), so the new chamber description, beam and gaps do not explain the difference. We do not have an explanation. The errors are statistical.</p>
 <h2>What this does not rule out</h2><ul>
 <li>The first three backgrounds need the time of the second track, which the pair table does not keep. We recovered it by matching positions, and
 {unm.min():.0f}–{unm.max():.0f} % of the second tracks have no match. The conclusion rests on the separate run with late tracks only, which does not need the matching.</li>

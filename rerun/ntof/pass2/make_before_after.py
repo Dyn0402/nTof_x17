@@ -111,7 +111,7 @@ pairs grow with the sample and are not explained one by one.</p>
 <h2>Moved and not explained</h2>
 <p>{'None.' if unexplained.empty else ', '.join(html.escape(f'{s}: {q}') for s, q in zip(unexplained.study, unexplained.quantity))}</p>
 <h2>What this does not rule out</h2>
-<ul><li>The Geant4 comparisons (pose fits, same-chamber data/Geant4) still use the pass-1 digitisation of the old chamber description. They are redone with the new library (step 8 of the audit plan).</li>
+<ul><li>The pose fits still use the pass-1 digitisation of the old chamber description. The same-chamber data/Geant4 ratio was redone with the new library on 2026-12-24: 0.20 ± 0.02 (A) and 0.21 ± 0.02 (C), see <a href="pair_excess/report.html">pair_excess/report.html</a>.</li>
 <li>The reference capsule position (x −10.9, z −4.5 mm, <code>SOURCE_XZ_MM</code>) is kept from pass 1. Pass 2 puts it 0.0–0.2 mm away.</li>
 <li>The single-track resolution comes from one cosmic run (run_149). On the same r3 map, pass 2 improves near-normal tracks (|tan| &lt; 0.04) by 14–31 % in x and keeps 73 % more of them. Steeper tracks are 2–4 % wider, about the 2.1 % change of angle units between the two distances.</li></ul>
 </body></html>"""
