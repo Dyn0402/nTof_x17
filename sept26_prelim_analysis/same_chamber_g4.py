@@ -18,7 +18,7 @@ What it does, per arm (A = sim arm 2, C = 3):
     electrons of different gammas, ...
 3.  The detector response, on the TRUE gap-entry positions and directions --
     so the multiple scattering between the vertex and the gap is in it:
-    the measured tan resolution (cosmic A-C truth), |tan| < 0.6, the measured
+    the measured tan resolution (cosmic A-C truth), |tan| < TAN_MAX, the measured
     per-view two-track efficiency, and det_a_intra's vertex test (lines within
     30 mm, midpoint within 20 mm of the beam axis).
 4.  Normalised PER TRIGGER (legacy leg in any arm, as the DAQ's global trigger),
@@ -46,7 +46,7 @@ from sept26_prelim_analysis import same_chamber_physics as SP
 SIM_ARM = {'A': 2, 'C': 3}
 TRACK_W_MM = 20.0
 WALL_HALF_MIP_EV = 0.5 * 0.4751e6
-TAN_MAX = 0.6
+TAN_MAX = 0.5          # true |tan| acceptance of the data (0.5 on pass 1 and 2, 0.6 on is2; --tan-max).  Was fixed at 0.6 until 2026-12-24
 VERTEX_R_MM, VERTEX_DCA_MM = 20.0, 30.0
 OPEN_BINS = np.arange(0.0, 90.1, 10.0)
 N_SMEAR = 20           # smearing replicas per pair
@@ -123,7 +123,7 @@ def singles(L: pd.DataFrame, arm: int, R) -> pd.DataFrame:
     return T
 
 
-def response(P: pd.DataFrame, arm_letter: str, R, t, rng) -> pd.DataFrame:
+def response(P: pd.DataFrame, arm_letter: str, R, t, rng, w_mid: float = 15.0) -> pd.DataFrame:
     """Smeared reconstruction of each pair, N_SMEAR replicas: acceptance, the
     two-track weight, reco opening angle and the vertex test."""
     res = SP._resolution(arm_letter)
@@ -148,8 +148,8 @@ def response(P: pd.DataFrame, arm_letter: str, R, t, rng) -> pd.DataFrame:
         def at(n, w):
             tu, tv, p, _ = q[n]
             return p[:, 0] + tu * (w - p[:, 2]), p[:, 1] + tv * (w - p[:, 2])
-        u1, v1 = at(1, 15.0)
-        u2, v2 = at(2, 15.0)
+        u1, v1 = at(1, w_mid)
+        u2, v2 = at(2, w_mid)
         wsep = np.nan_to_num(sep(u1 - u2, v1 - v2))
         p1, r1 = q[1][2], q[1][3]
         p2, r2 = q[2][2], q[2][3]
@@ -181,7 +181,9 @@ def main() -> int:
     ap.add_argument('--data', default=str(Path.home() / 'x17_local' / 'same_chamber'))
     ap.add_argument('--out', default=str(paths.out('same_chamber')))
     ap.add_argument('--seed', type=int, default=3)
+    ap.add_argument('--tan-max', type=float, default=TAN_MAX)
     a = ap.parse_args()
+    globals()['TAN_MAX'] = a.tan_max
     rng = np.random.default_rng(a.seed)
     L, C = load(Path(a.parts))
     od = Path(a.out)
@@ -190,15 +192,17 @@ def main() -> int:
     summary, allP, allS = {}, [], []
     for letter, arm in SIM_ARM.items():
         R, t, resid = frame(L, arm)
+        g = L[(L.arm == arm) & ((L.w_max - L.w_min) >= TRACK_W_MM)]
+        w_mid = 0.5 * float(g.w_min.quantile(.01) + g.w_max.quantile(.99))      # mid-gap of this library (15 mm before December 2026)
         P = pairs(L, arm, R, t)
         S = singles(L, arm, R)
-        # singles: per trigger, track-like, |tan| < 0.6 with smearing (one replica)
+        # singles: per trigger, track-like, |tan| < TAN_MAX with smearing (one replica)
         res = SP._resolution(letter)
         tu = SP._smear(S.tu.to_numpy(float), 'x', res, rng)
         tv = SP._smear(S.tv.to_numpy(float), 'y', res, rng)
         S['acc'] = (np.abs(tu) < TAN_MAX) & (np.abs(tv) < TAN_MAX)
         n_single_trig = int((S.trig & S.acc).sum())
-        Rsp = response(P, letter, R, t, rng) if len(P) else pd.DataFrame()
+        Rsp = response(P, letter, R, t, rng, w_mid) if len(P) else pd.DataFrame()
         P = P.join(Rsp)
         P['arm'] = letter
         S['armL'] = letter
@@ -209,7 +213,7 @@ def main() -> int:
         by = tp.groupby('cls').agg(n=('cls', 'size'), acc=('p_acc', 'sum'), vtx=('p_vtx', 'sum'),
                                    open_true_med=('open_true', 'median'),
                                    open_reco_med=('open_reco', 'median'))
-        summary[letter] = dict(frame_resid_mm=resid, n_trig=n_trig,
+        summary[letter] = dict(frame_resid_mm=resid, w_mid=w_mid, tan_max=TAN_MAX, n_trig=n_trig,
                                singles_trig_acc=n_single_trig,
                                singles_per_trig=n_single_trig / n_trig,
                                pairs_trig=by.reset_index().to_dict('records'),

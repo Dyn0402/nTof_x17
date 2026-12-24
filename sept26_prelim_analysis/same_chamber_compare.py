@@ -50,7 +50,7 @@ import pandas as pd
 from sept26_prelim_analysis import paths
 
 LOCAL = Path.home() / 'x17_local'
-G4 = LOCAL / 'g4_same_arm' / 'out'
+G4 = Path(os.environ.get('X17_G4_PAIRS', LOCAL / 'g4_same_arm' / 'out'))      # same_chamber_g4.py output
 CF_STAGE3 = LOCAL / 'stage3_is2_v2_cf' / 'tracks_campaign.parquet'
 #: the chain the data side reads.  'pass1' (default since 2026-11-20): n_TOF pass 1, v(t) angles, acceptance
 #: true |tan| < 0.5 (pass1_tracks.py), products under $WORK_DATA/ntof_pass1/ana/.  'cf' / 'is2': the retired
@@ -112,6 +112,9 @@ def digi(arm: str, chain: str) -> dict:
     if chain not in LEGACY:
         from sept26_prelim_analysis import pass1_tracks as P1
         f = Path(DIGI_PASS1.format(base=P1.base(), arm=arm))
+        if os.environ.get('X17_G4_RESPONSE'):          # e.g. .../g4_sim/pair_response/g4_{arm}_ear2_he055e49_pass2_response.json
+            f = Path(os.environ['X17_G4_RESPONSE'].format(arm=arm))
+            assert f.exists(), f
         if f.exists():
             j = json.load(open(f))
             # only CLOSE fakes (a split single lepton, < 40 mm): far second tracks are the overlay trigger's own
@@ -240,7 +243,7 @@ def expectation(T: pd.DataFrame, F: pd.DataFrame, n_trig: int, DH_all: dict,
         f = F[F.arm == arm].iloc[0]
         v = late_vtx[late_vtx.arm == arm]
         # the direct route: Geant4 events per tracked event with >= 2 leptons in
-        # the gap (|tan| < 0.6), times the reconstruction's measured pair/single
+        # the gap (|tan| < same_chamber_g4.TAN_MAX), times the reconstruction's measured pair/single
         # response -- no efficiency bracket
         Sg = pd.read_parquet(G4 / 'g4_singles.parquet')
         sa = Sg[(Sg.arm == arm) & Sg.trig & Sg.acc].groupby(['file', 'event']).size()
