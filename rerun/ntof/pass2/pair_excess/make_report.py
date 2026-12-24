@@ -85,7 +85,7 @@ background. Chamber A shows no excess before 12 ms. Chamber C shows a small one 
 5 × 10<sup>9</sup> neutrons, the drift gaps measured at n_TOF and the same angle cut as the data (|tan| &lt; 0.5). We digitised 30,000 of its events per chamber and passed them through the pass-2 reconstruction. The probability to find both tracks is
 applied as a function of their true separation.</p>
 <table><thead><tr><th>chamber</th><th>predicted fraction</th><th>data</th><th>data / Geant4</th></tr></thead><tbody>{frows}</tbody></table>
-<p><b>The data contain about five times fewer correlated pairs than Geant4 predicts.</b> The value with the older library was 0.20 (A) and 0.19 (C), so the new chamber description, beam and gaps do not explain the difference. We do not have an explanation. The errors are statistical.</p>
+<p><b>The data contain about five times fewer correlated pairs than Geant4 predicts.</b> The value with the older library was 0.20 (A) and 0.19 (C), so the new chamber description, beam and gaps do not explain the difference. The errors are statistical. <b>Explained later the same day:</b> the data at these times are mostly ¹²B decays and not captures, see <a href="../pair_deficit/report.html">pair_deficit/report.html</a>.</p>
 <h2>What this does not rule out</h2><ul>
 <li>The first three backgrounds need the time of the second track, which the pair table does not keep. We recovered it by matching positions, and
 {unm.min():.0f}–{unm.max():.0f} % of the second tracks have no match. The conclusion rests on the separate run with late tracks only, which does not need the matching.</li>

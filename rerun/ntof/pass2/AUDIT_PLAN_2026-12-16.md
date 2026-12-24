@@ -131,5 +131,8 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
   takes the job name from the parquet name (use it for any reader of `steps_ear2_he055e49`). Digitised 30,000 of ~64,000 usable events per chamber (`g4_sim/g4_{A,C}_ear2_he055e49_pass2.parquet`).
   - Closure, reconstructed / true tangent: A 0.9989 / 0.9962, C 1.0009 / 0.9982 (x / y, ± 0.0005). All inside 1.00 ± 0.005.
   - Response: P(>= 1 | 1) = 0.888 (A), 0.849 (C); P(>= 2 | 2) = 0.55 ± 0.03 (A, 271 events), 0.46 ± 0.03 (C, 250); 0-7 % below 24 mm separation, 50-80 % above 40 mm.
-  - Same-chamber correlated fraction, data / Geant4 = **0.20 ± 0.02 (A), 0.21 ± 0.02 (C)** (`pair_excess/pair_fold.py`; the angle cut on the Geant4 side was 0.6 until now, the data's is 0.5). The factor of about 5 is unexplained.
-  - **Left of step 8:** the pose fits on the new library.
+  - Same-chamber correlated fraction, data / Geant4 = **0.20 ± 0.02 (A), 0.21 ± 0.02 (C)** (`pair_excess/pair_fold.py`; the angle cut on the Geant4 side was 0.6 until now, the data's is 0.5). Explained below.
+  - **The factor of 5 is explained (2026-12-24, five agents + lead checks, `pair_deficit/report.html`).** The late data are ¹²B decays, not captures. On the capture part alone data / Geant4 = 1.0 ± 0.3, consistency only.
+    Geant4's Al cascade is also wrong (7.72 MeV gamma in 66 % of captures, evaluated 21-27 %).
+  - **Left of step 8:** the pose fits. They need a ¹²B source next to the captures first (`pair_deficit/AFFECTED.md`).
+  - **Proposed, not decided:** a new library with the evaluated Al gammas and the aluminium mechanics, and a ¹²B sample from the CFRP.

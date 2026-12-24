@@ -908,6 +908,8 @@ the bench's 40–65 %. Building shielding would raise the implied efficiency som
 - Note: Geant4 DOES include RadioactiveDecay (²⁸Al shows up), but every analysis cuts t < 100 ms.
 
 **The late-trigger clock** (`ntof_cosmics/late_trigger_clock.py`).
+- ⚠ **SUPERSEDED 2026-12-24.** This fit did not correct for the dead time. With the correction the lifetime is 29-30 ms (± 1), which is ¹²B (29.14 ms). The late triggers are ¹²B decays from the
+  capsule's CFRP, not ambient hall neutrons. Evidence: `rerun/ntof/pass2/pair_deficit/report.html`. The lines below are kept as history.
 - At ≥ 30 ms the trigger rate is a single exponential, T½ = 23.5 ± 0.8 ms (C, χ² 65/50) and
   24.1 ± 1.3 ms (A).
 - Direct beam captures in a thin 1/v absorber would fall ~t⁻⁴, a local T½ of 7–12 ms. The evaluated
@@ -1000,7 +1002,7 @@ reconstruction and not the beam environment (§10e).
    - X17 electrons are ~8–10 MeV, so expect a few-% compression.
 3. **Same-chamber pairs:** the combined split-ab (seeder min 3 + T1 `xy_pairing`), then T1's F on the
    in-situ bundles; then the campaign re-pass (OCTOBER_2026 O4).
-4. **The late population.** Triggers after ~30 ms follow one 23.5 ms exponential (A 24.1, C 23.5):
+4. **The late population.** (⚠ Superseded 2026-12-24: it is ¹²B, see `rerun/ntof/pass2/pair_deficit/report.html`.) Triggers after ~30 ms follow one 23.5 ms exponential (A 24.1, C 23.5):
    ambient thermal neutrons in the hall, not beam captures.
    - Add an ambient-neutron mode to MX17_Full_Geant: capture vertices in the arms' Al frames, PCB and
      plastics, time ∝ exp(−t/34 ms).

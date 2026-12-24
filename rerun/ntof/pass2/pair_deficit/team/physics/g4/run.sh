@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# run.sh <tag> <n> <seed> <lines>  : local Geant4 11.4.3, one gamma per event from the library's Al capture points
+source ~/Software/geant4-11.4.3/bin/geant4.sh; R=~/CLionProjects/MX17_Full_Geant
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(grep ROOT_DIR $R/build-r6404-g4114/CMakeCache.txt | head -1 | cut -d= -f2 | sed 's#/cmake##'):~/Software/geant4-11.4.3/lib
+cd "$(dirname "$0")"; nice $R/build-r6404-g4114/mx17_full_sim -t 1 -n $2 -o ./$1 -s $3 -g ArIso --gamma-lines "$4" --pair-vertex-lib caplib.csv --pair-vertex-vol He3Cap_Al > $1.log 2>&1
