@@ -11,11 +11,8 @@ the stack figure; the production details moved to \TR{T-app:construction}.}
 Five chambers were built to the same design. We call them A--E. Chambers A--D were installed at n\_TOF, and chamber~E was
 tested in the SPS H4 beam (\cref{sec:setups}). The chambers were designed at CEA Saclay in early 2025. The
 readout boards were designed by Bertrand Mehl at the CERN MPT workshop and produced there. The resistive layer and the
-bulk Micromegas were made in the bulk laboratory at CEA Saclay. The time from the design to the physics run was about one year, so
-every design choice had to be made quickly and from techniques that were already known. Some choices were made for us
-by this schedule rather than by the physics. The clearest case is the resistive layer, where we used resistive strips
-because there was no time to make a uniform resistive layer work (choice 3 below). The readout electronics are
-another, since we used the DREAM electronics that were available at Saclay (\cref{sec:layout}).
+bulk Micromegas were made in the bulk laboratory at CEA Saclay. The time from the design to the physics run was about
+one year, so many design choices were constrained by this timeline.
 \sectionstate{partial}{2026-12-16 (Dylan, after the meeting with Stephan on 12-15): say explicitly that the schedule
 made some of the choices (resistive strips, DREAM); passivation explained (choice 4); the modular board and the
 multiplexing cards; window and back foil; strips 486 on 780\,\textmu m; material as pie charts (\cref{sec:material}),
@@ -24,24 +21,15 @@ the full stack to the technical report.}
 \subsection{Design choices}\label{sec:design_choices}
 Four choices set these chambers apart from a standard bulk Micromegas~\cite{Giomataris2006bulk}.
 
-\textbf{(1) One readout plane of pads for an equal X/Y charge share.} A chamber has a single readout plane, so this
-plane must give both coordinates from the same avalanche. We call the two strip orientations of a chamber its
-\emph{views}. The X view reads the $x$ position from its strips, and the Y view reads the $y$ position from the strips
-perpendicular to them. Each view gives one coordinate and one angle, $\tan\theta_x$ or $\tan\theta_y$. The usual way to do this is to read two layers of copper
-strips, one for each view, and in that layout the two views see the charge differently. We chose instead a plane of
-square copper pads, each joined by its own via to an X strip or a Y strip in the layers below, as in the CAST
-Micromegas~\cite{Abbon2007CAST}. The pads alternate between the two views in a checkerboard
-(\crefp{fig:chamber}{c}). Both views then collect charge from the same pads, so they see the same charge. The cost of
-this choice is one via per pad \TR{T-app:pattern}. We measure the charge seen by the two views in
-\cref{sec:balance}, and we use its equality to pair the views in \cref{sec:pairing}.
+\textbf{(1) One readout plane of pads for an equal X/Y charge share.} The chamber has a single readout plane, so this
+plane must measure both coordinates (X and Y) from the same avalanche. We call the two strip orientations of a chamber its
+\emph{views}. We use a plane of square copper pads on the top layer, each joined by its own via to an X strip or a
+Y strip in the layers below, as in the CAST Micromegas~\cite{Abbon2007CAST}. The pads alternate between the two views
+in a checkerboard (\crefp{fig:chamber}{c}). This results in both views sharing charge equally, a property we exploit to match X and Y segments into tracks in \cref{sec:pairing}.
 
 \textbf{(2) A resistive Micromegas in TPC mode.} The resistive layer protects the chamber against discharges, which a
-pulsed, high-intensity facility makes likely. On the bench a discharge costs no measurable dead time
-\TR{T-app:discharges}. The resistive layer also spreads the charge of each avalanche along the resistive strips. In a
-TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the
-footprint of the avalanche already cause. It therefore adds to the bias of per-strip hit times~\cite{paperIIb}. Once
-the waveforms are fitted with a forward model that includes the charge spreading (\cref{sec:reco}), this costs little.
-The view read along the resistive strips is not systematically worse than the other (\cref{sec:angle}).
+pulsed, high-intensity facility makes likely. The resistive layer also spreads the charge of each avalanche along the
+resistive strips, so the reconstruction must account for this spreading (\cref{sec:reco}). 
 
 \begin{figure}[tbp]
   \centering
@@ -51,19 +39,13 @@ The view read along the resistive strips is not systematically worse than the ot
   (the chamber is 440\,mm wide): window, gas gap, drift cathode, the drift gap with an inclined muon whose ionization
   electrons drift to the mesh, the readout board, Rohacell, back foil and the aluminum plate. (b) The readout board
   from above, from the production Gerber files: $512\times512$ pads, the Y strips running along $y$ to two connectors on
-  the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge; the resistive strips run along $y$ (faint
+  the $+y$ edge and the X strips along $x$ to two connectors on the $+x$ edge. The resistive strips run along $y$ (faint
   lines, one in 25 drawn) and are passivated at their ends (hatched). (c) Four by four pads at the center of the board,
-  from the mesh down to L7, drawn in 3D from the same Gerber files with $z$ stretched 4 times against $x$ and $y$:
-  mesh, amplification gap (33\,kV/cm at 490\,V), resistive strips, polyimide and prepreg, pads, and the Y and X strips. Each layer
-  above the pads starts one pad row further back, and the glass-epoxy between the copper layers is not drawn. Every pad has one
-  plated via, drilled from the pad layer to L7, with a copper land on each layer it crosses; a land joins a strip, by a
-  short stub, only on that strip's own layer. Pads alternate between the two views in a checkerboard, so every strip
-  collects every second pad along its length; pad, via and joined land take the color of their strip, and the lands
-  without a stub are drawn light. L4, L5 and L6 are the copper layers of the board that carry the pads, the Y strips
-  and the X strips; under the active area L7 carries only the lands at the foot of the vias. The mesh is to
-  scale, except that the flattening of its wires is schematic.
-  The resistive strips are drawn 486\,\textmu m wide on a 780\,\textmu m pitch, with the gaps over the pad centers, as
-  seen in microscope photographs of two boards. The edge of the drawing cuts the two outer strips. Material: \cref{fig:pies}.}
+  from the mesh down to the lowest copper layer, drawn in 3D from the same Gerber files with $z$ stretched 4 times.
+  Each layer above the pads starts one pad row further back, and the glass-epoxy between the copper layers is not
+  drawn. Every pad has one plated via, which joins a strip only on that strip's own layer. Pads alternate between the
+  two views in a checkerboard. The resistive strips are 486\,\textmu m wide on a 780\,\textmu m pitch, with the gaps
+  over the pad centers.}
   \label{fig:chamber}
 \end{figure}
 
