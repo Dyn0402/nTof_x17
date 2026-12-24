@@ -127,6 +127,21 @@ def parser() -> argparse.ArgumentParser:
     return ap
 
 
+def _read_steps(f, g4_arm, good=None) -> pd.DataFrame:
+    """One step table. The he055e49 library was extracted from a stage-in copy called in.root, so its ``file`` column is the
+    same in all 500 tables; take the job name from the parquet name there (sNNN -> neutron_bg_jobNNN), or events of
+    different jobs with the same eventID would be merged.  Only ``g4_arm`` and, if given, the (file, eventID) set ``good`` are kept:
+    500 full tables are 2e8 rows."""
+    d = pd.read_parquet(f)
+    d = d[d.armID == g4_arm]
+    if (d.file == 'in.root').any():
+        d = d.assign(file='neutron_bg_job' + Path(f).stem[1:])
+    if good is not None:
+        d = d[d.eventID.isin([e for g, e in good if g == d.file.iat[0]])] if d.file.nunique() == 1 else \
+            d[[k in good for k in zip(d.file, d.eventID)]]
+    return d
+
+
 def setup(a):
     """Overlay, bundles and the per-event job list for parsed args ``a``:
     (jobs, bundle path, sim bundle path or None, overlay state).  Shared with
@@ -188,10 +203,6 @@ def setup(a):
                              adc_per_e=adc, xy_split=XY_SPLIT, v_true=v_true, seed=int(rng.integers(1 << 31)),
                              truth=dict(arm=a.arm, i=i, tan_u=tu, tan_v=tv, u_mesh=u0, v_mesh=v0, kind='mu')))
     else:
-        S = pd.concat([pd.read_parquet(f) for f in a.steps], ignore_index=True)
-        S = S[S.armID == a.g4_arm]
-        T = pd.read_parquet(OUT / 'g4_truth.parquet') if (OUT / 'g4_truth.parquet').exists() else None
-        keys = list(S.groupby(['file', 'eventID']).groups)
         # the reduced tables (g4_angle/reduce_gap_wall) say which (event, arm)
         # had a full-gap track whose own track reaches the wall: the sim
         # analogue of the data's pointing coincidence
@@ -212,11 +223,19 @@ def setup(a):
             n_med = float(red.edep_gap[wall].median()) / DG.W_ION
             adc = Q_X_MEDIAN[a.arm] / (n_med * XY_SPLIT)
             print(f'median wall-reaching full-gap track: {n_med:.1f} e- -> adc/e {adc:.2f}')
+        good = None
         if a.select != 'none':
             ok = wall if a.select == 'wall' else full
             good = set(zip(red.file[ok], red.eventID[ok]))
-            keys = [k for k in keys if k in good]
-            print(f'selection {a.select}: {len(keys)} (event, arm) groups')
+        by = {}
+        for g, e in good or ():
+            by.setdefault(g, set()).add((g, e))
+        S = []
+        for f in a.steps:
+            S.append(_read_steps(f, a.g4_arm, None if good is None else by.get('neutron_bg_job' + Path(f).stem[1:], good)))
+        S = pd.concat(S, ignore_index=True)
+        keys = list(S.groupby(['file', 'eventID']).groups)
+        print(f'selection {a.select}: {len(keys)} (event, arm) groups')
         rng.shuffle(keys)
         keys = keys[:a.n]
         G = S.set_index(['file', 'eventID']).sort_index()
