@@ -135,4 +135,10 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
   - **The factor of 5 is explained (2026-12-24, five agents + lead checks, `pair_deficit/report.html`).** The late data are ¹²B decays, not captures. On the capture part alone data / Geant4 = 1.0 ± 0.3, consistency only.
     Geant4's Al cascade is also wrong (7.72 MeV gamma in 66 % of captures, evaluated 21-27 %).
   - **Left of step 8:** the pose fits. They need a ¹²B source next to the captures first (`pair_deficit/AFFECTED.md`).
-  - **Proposed, not decided:** a new library with the evaluated Al gammas and the aluminium mechanics, and a ¹²B sample from the CFRP.
+  - **New library: prepared and tested 2026-12-24 (Dylan approved the preparation and the test); the production is NOT submitted, it needs his go-ahead.** Files:
+    `MX17_Geant/scripts/condor/ntof_library2/`, lxplus `~/condor/ntof/G4LIB1224/` (`prod.sub`: 500 × 1e7 neutrons, 765 core-hours, ~800 GB, binary `3163d6b_he055e49`).
+    It has the measured Al cascade (`--al-cascade`), the Al mechanics (`--mechanics`) and a separate ¹²B sample (`--ion 5:12`, 1e7 decays, EOS `b12_cfrp_ear2_g3163d6b_m2`).
+    Triggers per 1e7 neutrons (1e8 each, trigger 0.5 MIP): old 211; cascade only 158 ± 4; mechanics only 147 ± 4; both 95 ± 3. The mechanics act through the full 2 mm Al plate
+    behind each SiPM wall (−17 % on ¹²B triggers, more on softer capture electrons). These tests had the plates at 1.7 mm (D 1.4); the table is corrected to 2 mm for the ¹²B sample and the production.
+    Captures at 12–25 ms, data / simulation (`pair_deficit/lead/abs_newlib.py`): triggers 1.4 → 3.0; events with a track A 0.4 → 1.1, C 0.6 → 1.6
+    (±5 % on the ¹²B subtraction moves the data by 50 % / 28 %). The excess early triggers have no track and are not explained (captures elsewhere in the hall are not simulated).
