@@ -3313,9 +3313,9 @@ scintillator trigger, could give pairs. Answer with existing data + Geant4.
 - `ntof_b4c_target/lxplus/` — condor job + reduction scripts (cluster outputs under `full_sim/b4c_july/`)
 - lxplus build: `/afs/cern.ch/work/d/dneff/git/MX17_Full_Geant_b4c` (worktree, branch b4c-slab)
 
-## MPGD2026 proceedings (JINST) — updated 2026-12-22 (dylan-MS-7C84)
+## MPGD2026 proceedings (JINST) — updated 2026-12-24 (dylan-MS-7C84)
 
-**Resume:** second draft is ready and on Overleaf; Dylan reads it in the hub's Writing page, then we iterate on his notes.
+**Resume:** Dylan decides 22 cards on the Writing page (MPGD2026 proceedings); then check the length, build, commit, push to Overleaf.
 
 **Goal:** 5-page JINST proceedings of the MPGD2026 talk, submitted on jinst.sissa.it by **17 January 2027**.
 
@@ -3324,16 +3324,26 @@ scintillator trigger, could give pairs. Answer with existing data + Geant4.
   exactly 5 pages after the title page. All figures re-typeset at print size (`figs/make_figures.py`).
 - Dylan's decisions: state of the talk throughout (1.19°/1.23°, L = 235 mm, no improved numbers); author list of the
   conference listing; two affiliations for Dylan; no "on behalf of the n_TOF Collaboration"; Irakli and Timoté thanked.
+- 2026-12-24: four critics compared the draft with the slides and Paper I. The focus is right; what was missing or overstated
+  is now 22 cards with an edit and one remark. `main.tex` is unchanged until Dylan accepts them.
+- Dylan, 2026-12-24: stay with what was presented; change only what is clearly wrong now. Position resolution of the talk
+  (180 µm), called preliminary. The capsule pressure history goes. Nothing about the new late-trigger study: it is too early.
 
 **Next steps:**
-1. Work through Dylan's notes: `node ~/workspace/packages/host/bin/writing.mjs -u dylan list mpgd2026-proceedings`.
+1. When Dylan has decided the cards: `git diff papers/mpgd26_proceedings`, answer open notes
+   (`node ~/workspace/packages/host/bin/writing.mjs -u dylan list mpgd2026-proceedings`), `writing.mjs build
+   mpgd2026-proceedings`, check that the summary still ends on PDF page 6, bring the README there up to date, commit, push
+   `origin main`, `overleaf.sh push mpgd26_proceedings`.
 2. Dylan: confirm what Irakli and Timoté are thanked for (the `\askDylan` in the acknowledgements; Irakli's part is a guess),
    and the affiliations (both, or Manchester with "Now at INFN LNL").
 3. Send the draft to the co-authors for approval (Elizabeth has left the field, contact early), remove the line numbers and
    the last `\askDylan`, submit.
 
 **Gotchas / decisions:**
-- There is no spare line: any added sentence needs a cut (the body must end on page 6 of the PDF).
+- There is no spare line: any added sentence needs a cut (the body must end on page 6 of the PDF). With all 22 cards accepted
+  it ends exactly at the bottom of page 6 (tested in a copy); a rejected "trim" or "cut" card probably needs another cut.
+- Slide 22's "trigger from 1 – 30 ms" is wrong: the production gate was about 1–76 ms.
+- The card on the 2 µs says that lepton detection at that time was not tested; Dylan is to confirm it.
 - Slide 21.6 is replaced on purpose (its thermal X17 rate is wrong). Pillars are not mentioned (`papers/PUBLICATION_BLOCK.md`).
 - The efficiency map and the imaging panels are read back from the slide pictures; the August tables were not found.
 - `figures/share_kernels.png` and `share_decompose.png` are unused here but read by `papers/paper2/collect_figures.py`.
