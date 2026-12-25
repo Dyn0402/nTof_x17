@@ -1,0 +1,12 @@
+"""props.py -- other properties of the A-C events at 109-150 deg: distance of the vertex from the capsule axis, height, charge of the silent-arm track, plastic amplitude of the firing arm, runs; against the random mixing and the off-time silent tracks. -> props.csv"""
+import numpy as np,pandas as pd; pd.set_option('display.width',220)
+J=pd.read_parquet('ac.parquet'); one=pd.read_parquet('one.parquet'); M=pd.concat([pd.read_parquet(f'rnd_mix_{w}.parquet') for w in('8-12','12-25','25-76')]); M=M[(M.vax<20)&M.open.between(109,150)]; s=J[J.cls=='sig109-150']; o=one[one.cls=='sig109-150'].copy()
+f=lambda x,w,b:(np.histogram(x,b,weights=w)[0]/w.sum()).round(2)
+for v,b in (('vax',[0,5,11.5,15,20]),('doca',[0,5,10,15,20]),('open',[109,120,130,140,150])): print(v,b,'data',np.histogram(s[v],b)[0],'random share',f(M[v],M.w,b),'expected',(f(M[v],M.w,b)*len(s)).round(1))
+print('height vy',np.histogram(s.vy,[-80,-60,-45,-30,-15,10])[0],(f(M.vy,M.w,[-80,-60,-45,-30,-15,10])*len(s)).round(1))
+o['q']=np.where(o.K=='C',o.q_total2,o.q_total1); R=pd.concat([pd.read_parquet('../pairs/r2/own_rand.parquet'),pd.read_parquet('../pairs/r2/rand_tracks.parquet')]); R['arm']=R.arm.astype(str)
+for k in 'AC': z=o[o.K==k]; r=R[R.arm==k]; print('silent arm',k,len(z),'charge median data',z.q.median(),'off-time',r[r.tb>240].q_total.median().round(0),'| charge < 1500:',(z.q<1500).mean().round(2),(r[r.tb>240].q_total<1500).mean().round(2),' prompt silent',r[r.tb.abs()<80].q_total.median().round(0))
+print('runs',s.run.value_counts().head(6).to_dict(),'bunches unique',s[['run','fbunch']].drop_duplicates().shape[0]); print('halves of the runs',s.run.isin(sorted(J.run.unique(),key=lambda r:int(r[4:]))[::2]).groupby(s.win,observed=True).agg(['sum','size']))
+x=np.where(s.WA&~s.WC,s.pmv_A/112,np.where(~s.WA,s.pmv_C/151,np.nan)); y=J[J.sig&(J.WA!=J.WC)&(J.open>160)]; print('plastic of firing arm / edge, quantiles',np.nanquantile(x,[.1,.5,.9]).round(2))
+b=s[s.both][['ms','open','T','wmv_A','wmv_C','pmv_A','pmv_C','vax','vy','q_total1','q_total2']]; print(b.round(2).to_string())
+K=pd.read_parquet('sel_cosmic.parquet'); K=K[K.pair=='AC']; e=[109,120,130,140,150,160,170,180.1]; a,c=np.histogram(K.open[K.sig],e)[0],np.histogram(K.open[K.sb],e)[0]; print('beam-off sig',a,'sideband',c,'sb scaled',(c*a.sum()/c.sum()).round(1))

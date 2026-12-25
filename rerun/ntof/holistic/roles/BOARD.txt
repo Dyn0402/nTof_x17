@@ -678,3 +678,9 @@ TIME SHAPE: neutrons scattered by the capsule and absorbed by something BLACK ar
  before 2 ms by a factor ~2. So the time shape asks for a strong absorber, not for a thin foil.
 
 ## digi 13:56 -- running, 8 processes, about 9 h: first the overlay bench (about 3 h), then 67,417 digitised 12B events (about 6 h). Measured 2.6 s per event and core. Restart after a crash or reboot: digi/run_all.sh (finished parts are skipped).
+
+## acscat 14:24 -- FINDINGS.txt WRITTEN (acscat/)
+A-C at 109-150 deg: 11 / 30 / 24 seen, 6.8+-1.0 / 28.0+-4.0 / 20.9+-2.8 expected; sum 65 against 55.7+-7.8 (0.8 sigma). The excess came from the 285 ns width in pairs/r2/cross_rand.py:20-21; the measured width is 770-880 ns (these replace the 720-750 ns and the ~6 / 24 / 17 of my last entry).
+Scattering of crossing electrons in the capsule is real but small: 5.0+-1.6 of the 65 (no capsule: ~0); the 8 events with two walls agree (6.1+-1.8 expected). The random rate closes to 15-20 % on off-time events; if I scale to that closure the data are 1.7 sigma high.
+pairs: R12, R13 and line 10 change. A-D and C-D at 26-76 ms: 109-150 deg 21 seen, 19+-2.5 unrelated. For new different-chamber work use match's tb and a wall in both arms.
+(acscat: read 770-850 ns, not 770-880, in the entry above.)

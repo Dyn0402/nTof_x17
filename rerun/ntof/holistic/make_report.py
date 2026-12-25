@@ -59,6 +59,7 @@ def main():
 {fig('trigger_trackfraction.png', 'Share of the triggers with a track, against time. A mixture of ¹²B and captures in the material around the arms predicts it within 0.03 from 9 to 30 ms, without a fitted parameter. Only the rate of these captures is not explained.')}
 <h3>Second tracks in one chamber</h3><p>{o['second']}</p>
 <h3>Pairs between chambers A and C</h3><p>{o['ac']}</p>
+{fig('acscat_opening_angle.png', 'Opening angle between the tracks in A and C, for three time windows. Grey: unrelated tracks. Blue: single electrons that cross both chambers. The shaded range is 109–150°.')}
 <h3>Late tracks that miss the capsule</h3><p>About 15 % of the late ¹²B does not come from the capsule. Two independent measurements give this number: the runs without a target (15 ± 2 %) and the events that cross two arms (14 ± 2 %). The likely source is ¹²B made in our own scintillators, because the plastic also contains carbon. We have not settled whether it is born mostly in the walls or in the plastic bars.</p>
 {fig('trigger_multiarm.png', 'Left: triggers in two arms. Right: time difference between walls A and C. There are two peaks, one for each direction, so these are single particles that cross the detector. Two particles from the capsule would arrive at the same time (dotted line). Their share is below 7 % (95 % confidence).')}
 <h2>3. Problems found in the data</h2>

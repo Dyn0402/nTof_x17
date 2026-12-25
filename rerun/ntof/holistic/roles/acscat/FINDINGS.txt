@@ -1,0 +1,62 @@
+ACSCAT -- A-C two-track events at an opening angle of 109-150 deg.   n_TOF pass 2, 2026-12-25
+Cuts: those of pairs/c2.py, unchanged (|dt| < 150 ns, lines closer than 20 mm, vertex < 20 mm from the capsule axis and < 45 mm in height). Side band: vertex 30-60 mm from the axis. Beam runs from run_84.
+"Silent arm": an arm without a wall pulse. tb: match's arrival time of a track. T = t(wall A) - t(wall C) - 14.25 ns.
+
+(1) ANSWER IN TEN LINES
+ 1. The excess was mainly a counting error in the background, not a new process. Unrelated tracks were underestimated by a factor 2.5.
+ 2. pairs/r2/cross_rand.py multiplied the random-track rate by 285 ns, the nominal width of |dt| < 150 ns. The old track time in this cut is compressed for late tracks. Tracks that arrive 240-560 ns off pass it in 72-93 % of the cases, and the effective width is ~770-850 ns.
+ 3. Corrected expectation at 109-150 deg: 6.8+-1.0 / 28.0+-4.0 / 20.9+-2.8 at 8-12 / 12-25 / 25-76 ms. Data: 11 / 30 / 24. Sum 65 against 55.7+-7.8, which is 0.8 sigma (p = 0.20).
+ 4. The leading hypothesis is refuted as the main cause. A counter-born electron that crosses both arms fires both walls, and only 8 of the 65 events have a wall pulse in both arms. All 41 events before 25 ms have a silent arm.
+ 5. The hypothesis is right for a small part. Geant4 gives 5.0+-1.6 scattered crossing electrons among the 65 events. With the capsule removed from the simulation this part is about zero.
+ 6. The 8 two-wall events agree with that: 6.1+-1.8 expected. One of the 8 lies at |T| < 1 ns, where two simultaneous particles would be.
+ 7. In the 57 single-wall events the silent-arm track arrives at any time between -240 and 620 ns. 20 of the 53 with a time come at >= 240 ns, where only an unrelated track is possible. 24 (nominal) are predicted.
+ 8. The published excess was 3.3 sigma for the three windows together with its background error. After 18 looks it was 2.4 sigma. The Poisson error alone gives 4e-6, which must not be quoted.
+ 9. A-D and C-D at 26-76 ms have the same error. With it corrected, 109-150 deg has 21 events against 19+-2.5 unrelated tracks alone.
+10. Nothing in this class asks for a new source, and it carries no statement about the X17. The class is ~90 % unrelated tracks.
+
+(2) FINDINGS
+ what | size | status | consequence
+ A1 width of |dt| < 150 ns for unrelated tracks (rnd.py, rnd.out) | measured acceptance 0.72-0.93 per 80 ns bin over tb 240-640 ns; effective width 770-850 ns, not 285 | established | R12 and R13 of pairs change
+ A2 unrelated tracks at 109-150 deg (rnd.csv) | 6.5 / 26.5 / 17.7 (+-15 %); were 3.2 / 9.3 / 8.1 | established | explains the excess
+ A3 closure on off-time events (tb >= 240, one silent arm) | 109-150 deg: 20 seen, 25.8 predicted, 24.3 after the 6 % of tracks without a time. All signal cuts: 38 seen, 45.9 predicted. Side band: 102 seen, 79 predicted, plus ~15 from the prompt time tail (rough) | established within 15-20 % | this is where the 15 % error comes from
+ A4 crossing time of ALL two-arm A-C triggers (cal2.py, 47,945 triggers) | two peaks at +-2.22 ns, sigma 1.05 ns, centre 14.25 ns, stable to 0.2 ns in 7 run blocks; Geant4 separation +-2.33 ns | established | valid time test
+ A5 two walls fired, signal cuts (t65.py) | 109-150 deg 8/65, 150-160 deg 11/36, 160-180 deg 80/123, side band 608/1012 | established | the angle region is a different population from the crossing electrons
+ A6 scattering in the capsule, events with both walls, per side-band event (g4ana.py, bw.py) | 109-150 deg: Geant4 1.0+-0.3 % (no capsule 0.1+-0.1), data 1.3+-0.5 %.  150-160 deg: Geant4 2.0+-0.4 % (no capsule 0), data 1.8+-0.5 % | likely | the capsule scatters crossing electrons as simulated
+ A7 crossing electrons at 109-150 deg | 0.3+-0.2 / 1.5+-0.5 / 3.2+-0.9 | likely | the 8-12 ms value rests on an assumed spectrum (see 6)
+ A8 total under the signal cuts | data 34 / 88 / 102, expected 26+-3 / 88+-8 / 94+-7 | established | agrees
+ A9 other properties (props.py, props.out) | distance from the axis, line distance, height and opening angle follow the mixed unrelated tracks. The firing plastic has a median of 1.6 x the edge. Median charge of the silent-arm track 3427 / 3324 (A / C), off-time tracks 4181 / 4002, prompt 4058 / 3552. 65 different bunches, no run with more than 7 | established | no cluster in space, run or bunch; the charge is ~20 % low (not tested further)
+ A10 vertex and capsule walls | 22 of 65 vertices inside the capsule radius (11.5 mm), 26.6 expected for unrelated tracks | established | no concentration in the capsule
+ A11 A-D and C-D, 26-76 ms (cross_ad.py) | signal cuts: A-D 93 against 66+-12, C-D 80 against 42+-8 unrelated. 109-150 deg: 13 against 9.4+-1.8, and 8 against 9.7+-1.7 | likely | the 2.6 and 3.1 per 1e5 of pairs fall to ~1.3+-0.7 and ~2.0+-0.6 per 1e5 (Geant4 12B: 2.4+-0.8, 2.1+-0.8)
+ A12 beam-off runs, 52.9 h | 4 events at 109-150 deg of 114 under the signal cuts, 1.0 expected from the scaled side band (p ~ 0.02) | open | in the live time of the beam this is < 0.5 event. The beam-off files have no flags3, so no wall test
+ STATISTICS: 18 looks = 3 time windows x 3 chamber pairs x 2 angle ranges.
+   published background with its error: 3.3 sigma, after looks 2.4. Corrected: 1.3 / 0.3 / 0.5 sigma per window, 0.8 sigma together.
+   If the unrelated tracks are scaled to the closure of all signal cuts (0.83+-0.13), the expectation is 47+-7 and the data are 1.7 sigma high (p = 0.04, before looks). So a remainder of up to ~20 events is not excluded.
+ PREDICTIONS THAT FAILED: I expected ~45 events with two walls and a share at 109-150 deg 2-4 times that of the side band because of scattering. Two walls: 8. I also guessed 500-650 ns for the width; it is larger.
+ Not blind: the width was questioned after I had seen the flat arrival times. It was then measured on tracks of other events (silent arms), and tested on the off-time events.
+
+(3) FIGURES
+ fig_opening_angle.png  Opening angle of the A-C events in three time windows: data (points), unrelated tracks (grey) + crossing electrons (blue), hatched band = uncertainty.
+                        The expectation describes 109-150 deg (shaded). The largest differences are 9 against 3.9 at 140-150 deg (8-12 ms) and 38 against 25 at 160-170 deg (25-76 ms).
+ fig_times.png          Left: crossing time of the events with two walls; the side band shows both crossing directions. Right: arrival time of the silent-arm track.
+                        The 109-150 deg events are spread in time, whereas the side band has a prompt peak. The grey line is the predicted unrelated rate.
+ Tables: final.csv (all numbers of line 3), open_*.csv, rnd.csv, bw.csv, g4.csv, cross_ad.csv, drate.csv.
+
+(4) WHAT DOES NOT AGREE, RANKED, AND THE TEST
+ 1. Late events at 160-170 deg: 38 seen, 25+-3 expected; 170-180 deg: 24 against 31+-3. The late crossing electrons are more spread than simulated. dedx finds late tracks 22-38 % wider than simulated. Test: the angle distribution of the side band alone, data against Geant4.
+ 2. The 8 two-wall events are all after 25 ms, where 3.1+-1.0 are expected (p = 0.03). Over all windows 6.1+-1.8 are expected, so I read it as a fluctuation.
+ 3. 8-12 ms at 140-150 deg: 9 against 3.9. All of them have a silent arm. Test: the same table with tb in place of dt.
+ 4. The random rate closes only to 15-20 %.
+
+(5) FIXES (nothing outside my folder was changed)
+ pairs/r2/cross_rand.py:20 and :21  replace 285 by the measured width (rnd.py), and nn (all tracked events) by the events whose own arm triggered (own_n.csv).
+ pairs/FINDINGS.txt  R12 and R13, and line 10: the A-C randoms, the A-D and C-D excess, and "INFERRED cause: scattering in the capsule".
+ Selection of future different-chamber pairs: use match's tb, not (x_t0+y_t0)/2, and ask for a wall in both arms. That removes 57 of the 65 events here. This is advice for a new, separately frozen analysis; I did not apply it to this one.
+
+(6) NOT DONE, AND LIMITS
+ - Geant4: 340,000 wall and 320,000 plastic electrons with the 12B spectrum above 4 MeV, aimed at a 260 mm square around the capsule (weights for isotropic birth), measured capsule pose. Angles are smeared by 25 mrad; no digitisation. Only 12 events at 109-150 deg.
+ - The early spectrum (captures) is an assumption, flat from 4 to 7.7 MeV, by reweighting; its statistics are poor (0.2+-0.2 % per side-band event). With the 12B value the 8-12 ms window gains 0.6 events. The non-12B shares 0.85 / 0.45 / 0.06 are rounded estimates, not fitted.
+ - Electrons born between a chamber and its wall are not simulated. They would cross with a silent entry arm. They are in the side band, but their stronger scattering is not in the expectation.
+ - The liquid-born sample has 60,000 electrons and gives no result. The energy sum was looked at only for the firing plastic.
+ - D has no arrival time: its unrelated share (0.58+-0.15) is taken from A and C. D before 26 ms was not used.
+ - During two minutes my reduction used ~15 GB, above the 5 GB limit. I stopped it and rewrote it (red2.py). The private Geant4 source is g4/, the build is /tmp/acscat_g4_build.
+SCRIPTS (repo venv, from this folder): sel.py, cal.py, cal2.py, t65.py, tb65.py, rnd.py, props.py, drate.py, cross_ad.py; run2.sh + red2.py, g4ana.py, bw.py; final.py, figt.py.
