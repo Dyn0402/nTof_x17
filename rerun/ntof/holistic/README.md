@@ -1,5 +1,7 @@
 # Wide check of the n_TOF X17 data (2026-12-25)
 
+**What comes next, with Dylan's decisions of 2026-12-26: `PLAN_NEXT.md`.**
+
 Several agents went through the pass-2 data by subject, and tested each other's results. Start with `report.html` (made by `make_report.py`).
 
 - `roles/<role>/FINDINGS.txt`: what each one found, with errors, status and the script that made each number. `roles/BOARD.txt` is their common log. A claim there can be retracted further down, so quote the FINDINGS and the report, not the log.

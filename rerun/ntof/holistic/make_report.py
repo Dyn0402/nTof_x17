@@ -80,7 +80,7 @@ def main():
  ('The coincidence flag of arm A misses real triggers', '17 % of the late A tracks', 'Arm A is 13–23 ns early and the window is ± 25 ns. New times exist. The flag itself is not changed.'),
  ('Triggers without any Micromegas hit are lost before stage 1', f'291,328; 3.7–4.1 % after 30 ms', 'Add them to every denominator after 20 ms (<code>zero.parquet</code>).'),
  ('Trigger thresholds were too low and equal for all arms', f'A1 {edge("A1")}; B1 {edge("B1")}', 'Use <code>tables/edges_final.csv</code>.'),
- ('Chamber D makes false tracks before 26 ms', 'groups of channels oscillate with a period of about 300 ns', 'To decide: drop D before 26 ms.'),
+ ('Chamber D makes false tracks before 26 ms', 'groups of channels oscillate with a period of about 300 ns', 'Not used before 26 ms until it is repaired.'),
  ('Chamber B: the drift field is only refreshed every ~20 minutes', 'track fraction falls from 0.29 to 0.08 in each cycle', 'Known now as a function of time. B can be used shortly after a recharge.'),
  ('One bad acquisition of chamber A', '<code>260810_04H59_010</code> (run 162), track fraction 0.20 instead of 0.71', 'To decide: remove it.'),
  ('Wall D group 4 lost a contact', 'threshold up by about 30 % in runs 135 and 141', 'Exclude or correct in these runs.'),
@@ -104,7 +104,7 @@ def main():
 <li>In C, 1.4 times more second tracks than expected could still be a real effect or a wrong normalisation.</li>
 <li>We found no new kind of track in A and C. Rare short tracks from heavy ions could still be hidden.</li>
 <li>The yields per proton rise by 4 to 7 % over the campaign. A gain change explains 1 to 2 %. We do not know the rest.</li></ul>
-<h2>6. Decisions for Dylan</h2><ol>{''.join(f'<li>{x}</li>' for x in o['decisions'])}</ol>
+<h2>6. What we do next</h2><p>Dylan decided these points on 2026-12-26. The plan is in <code>PLAN_NEXT.md</code>.</p><ol>{''.join(f'<li>{x}</li>' for x in o['decisions'])}</ol>
 </body></html>'''
     (HERE / 'report.html').write_text(h)
 

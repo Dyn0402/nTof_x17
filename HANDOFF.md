@@ -12,8 +12,8 @@
 
 ## Wide check of the n_TOF data — updated 2026-12-26 (dylan-MS-7C84)
 
-**Resume:** explain why the data have 3.3 times more hydrogen-capture singles than Geant4 while the ²⁸Al activity agrees with it. Read
-`rerun/ntof/holistic/report.html`, then `roles/early/FINDINGS.txt` and `roles/simroom/FINDINGS.txt` (section 7).
+**Resume:** start with part A of `rerun/ntof/holistic/PLAN_NEXT.md` (track tables), then part B (chamber D before 26 ms). Read
+`rerun/ntof/holistic/report.html` first. **No room modelling until Dylan has brought the pictures** (part D).
 
 **Goal (Dylan, 12-25):** look at all aspects of the data for inconsistencies and compare physics quantities with expectation.
 
@@ -21,14 +21,15 @@
 without them, post hoc), C 1.37 ± 0.12 open. The A–C excess at 109–150° was a wrong random window (65 seen, 56 ± 8 expected). X17 out of reach (~4e-4 events).
 Code fixes in `b7cd5814` (complete slim export, C bars, wall D ends, B4C runs). This replaces the ratios 1.4 / 1.7 / 2.4 of the next section.
 
-**Next steps:**
-1. One Geant4 run with a hydrogen-rich layer around the chambers and neutrons up to 100 keV, that must give the plastic singles, the ²⁸Al activity and
-   the triggers together. Local, small. Ask Dylan first what stood around the detectors.
-2. Chamber C: overlay of real tracks on a second run (waveforms on EOS); why C finds fewer X-ray points than predicted (26 ± 2 against 40 ± 8).
-3. Redo what `rerun/ntof/pass2/pair_deficit/AFFECTED.md` lists, starting with `ntof_calorimetry` `wp` and the scint stack.
+**Next steps** (details, code places and tests in `PLAN_NEXT.md`; Dylan decided all of these on 12-26, none is applied):
+1. A: exclude chamber A where its drift voltage was off (trip 08-10 05:52:38, tag `260810_04H59_010`), rebuild arm A's flag, add gas gain, arrival time,
+   X-ray flag and the missing triggers to the tables. Then redo `rerun/ntof/pass2/pair_deficit/AFFECTED.md`.
+2. B: repair chamber D before 26 ms by subtracting its oscillation per event. Masking the channels was tried and rejected (`osc`). First check that the lost
+   tracks are in the waveforms.
+3. C: PIXE option in Geant4, then a new ¹²B sample.
+4. D: hall, holders and B4C disc, only after the pictures.
 
-**Waiting for Dylan:** drop D before 26 ms and A tag `260810_04H59_010` from `gated`; rebuild arm A's coincidence flag; add gas gain, better arrival time and an
-X-ray flag to stage 3; PIXE on in Geant4 (7 times slower). None of these is applied.
+**Open:** 3.3 times more hydrogen-capture singles than Geant4 while ²⁸Al agrees; chamber C second tracks 1.37 ± 0.12.
 
 **Gotchas:**
 - `roles/BOARD.txt` contains claims that were retracted later. Quote FINDINGS and the report.
@@ -39,7 +40,7 @@ X-ray flag to stage 3; PIXE on in Geant4 (7 times slower). None of these is appl
 
 ## n_TOF tracks: simulation against data, extra second tracks — updated 2026-12-25 (dylan-MS-7C84)
 
-**Resume:** find out what the extra second tracks in the data are, starting with ¹²B (≥ 25 ms), on the desktop with existing data.
+**Resume:** superseded by the section above (wide check, 12-26); kept for the samples, file places and gotchas.
 
 **Goal:** model and reconstruct the n_TOF data faithfully. Dylan, 12-25: this matters more than explaining the data/prediction difference
 quickly, and he wants a thorough investigation in a new session.
