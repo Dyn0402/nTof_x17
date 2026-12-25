@@ -1,0 +1,13 @@
+# Wide check of the n_TOF X17 data (2026-12-25)
+
+Several agents went through the pass-2 data by subject, and tested each other's results. Start with `report.html` (made by `make_report.py`).
+
+- `roles/<role>/FINDINGS.txt`: what each one found, with errors, status and the script that made each number. `roles/BOARD.txt` is their common log. A claim there can be retracted further down, so quote the FINDINGS and the report, not the log.
+- `roles/<role>/*.py`: the scripts as they were run. They read and write `$WORK_DATA/ntof_pass2/holistic/<role>/` (paths are hardcoded; large products stay there and can be made again).
+- `tables/`: the calibrations worth reusing.
+  - `edges_final.csv`: trigger edges per bar and wall group, in mV and MeV.
+  - `livetime.csv`: live fraction of DREAM against time after the flash.
+  - `b12_response.csv`: energy response of the plastics from the ¹²B spectrum.
+  - `gainmap_{A,C}.csv`, `gain_flash.csv`: gas gain of the chambers (used by `roles/dedx/gain_apply.py`, with `gain_env.csv` on the data disk).
+  - `bookkeeping.csv`: every recorded trigger, per sub-run.
+- Do not use: `roles/pairs` first-round ratios (1.6 and 2.0), its opening-angle figures, and the A–C background in `pairs/r2/cross_rand.py` (its time window for random tracks is 2.5 times too narrow).

@@ -1,0 +1,13 @@
+arm,sample,kind,N,one,two
+A,12B,lone,4000,3627,2
+A,12B,pair,2123,1251,594
+A,12B,near,1500,510,44
+C,12B,lone,4000,3433,0
+C,12B,pair,2123,1185,550
+C,12B,near,1500,465,37
+A,capture,lone,742,669,0
+A,capture,near,5,4,0
+A,capture,pair,9,7,3
+C,capture,lone,1114,964,0
+C,capture,near,11,7,0
+C,capture,pair,18,12,6

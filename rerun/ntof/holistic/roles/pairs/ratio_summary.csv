@@ -1,0 +1,9 @@
+sample,ratio,err
+"same chamber A, late",1.58,0.25
+"same chamber C, late",2.0,0.25
+"wall groups, arm A (calo)",1.44,0.1
+"wall groups, arm B (calo)",1.47,0.1
+"wall groups, arm C (calo)",1.35,0.1
+"wall groups, arm D (calo)",1.3,0.1
+"captures, chamber A",1.44,0.33
+"captures, chamber C",1.11,0.21

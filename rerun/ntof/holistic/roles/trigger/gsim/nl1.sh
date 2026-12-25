@@ -1,0 +1,1 @@
+cd /media/ucla/work/ntof_pass2/holistic/trigger; for i in 1 2 3; do T=nt_1$i; bash gsim/runn.sh $T 250000 $((9000+1*100+i)) 3e-8; /home/dylan/PycharmProjects/nTof_x17/.venv/bin/python gred.py $T && rm -f gsim/${T}_t0.root; done

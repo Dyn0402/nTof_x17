@@ -1,0 +1,82 @@
+ROLE match -- matching between the DREAM DAQ and the n_TOF DAQ, whole production campaign (293 sub-runs, 36 runs, 277,345 beam bunches)
+All numbers are MEASURED unless marked INFERRED. The script that made each number is in brackets. Errors are statistical unless stated.
+
+(1) THE ANSWER IN TEN LINES
+ 1. No bunch is matched to a wrong n_TOF bunch. The lowest bunch still matches 46 % of its triggers, and a wrong bunch would match about 0.06 %. Late tracks that point to the capsule have scintillators in their own arm in 98.3 % (A) and 99.0 % (C) of the cases, against 24.8 % with the next bunch.
+ 2. The slim match finds 95.16 % of the triggers. The missing 4.8 % are real triggers. They are lost because the stored flash time of each scintillator channel jitters by 2-13 ns from bunch to bunch.
+ 3. With the jitter removed, 98.79 % of the triggers have wall and plastic in one arm within 6 ns, with 0.060 % accidentals. Match efficiency is flat with position in the sub-run (98.8 % in each fifth).
+ 4. The flag coinc_A is wrong for 17 % of the late A tracks. 88 % of the A tracks with coinc_A = False do have their own wall and plastic. A sample selected with coinc_A = False is therefore mostly genuine A triggers.
+ 5. The bookkeeping closes exactly: 25,567,702 recorded triggers, no duplicates, every one with a reason (table below).
+ 6. 293,086 triggers have no Micromegas hit at all and vanish before stage 1. They are 0 before 20 ms and 3.7-4.1 % of the recorded triggers after 30 ms. Late tracks per trigger made from stage 1 are therefore about 4 % too high.
+ 7. The time since flash is correct in every joined bunch at the level of nanoseconds. Four bursts were mis-tagged by up to 4.4 ms, and the slims already correct them.
+ 8. The joined bunches hold 1.799e18 protons. Only 272 beam bunches (0.09 % of the protons) have no DREAM burst.
+ 9. The start of the charge column gives an arrival time per track with a resolution of 38 ns (A) and 59 ns (C). The present estimator gives 116 and 169 ns.
+10. With this time the late second tracks split into a prompt part, 0.272 +- 0.005 % (A) and 0.274 +- 0.006 % (C), constant in time, and a random part, 0.095 and 0.048 %, which falls with time. Random tracks do not explain the second-track excess.
+
+BOOKKEEPING (bookkeeping.csv per sub-run; book1.py, book2.py, gaps.csv from index.py)
+  recorded in decoded_root                              25,567,702
+    flash triggers                                         277,341
+    physics, matched by the slim                        23,654,210
+    physics, not matched by the slim                     1,203,657   (after re-timing 299,956 of all physics triggers stay unmatched)
+    no Micromegas hit, in a joined bunch                   291,328   lost in combined_hits
+    burst without an n_TOF bunch                           125,658   (+1,758 with no hit); 1,402 bursts, 1,191 of them look like beam pulses (111,024 triggers)
+    empty pulses and small groups                           13,748
+    sum                                                 25,567,702
+  stage 1 rows 25,273,398 (5 duplicates). Slim rows 25,135,221.
+  stage 2 events with a row: A 8,204,099  B 12,678,568  C 8,672,969  D 20,493,765
+  stage 3 rows 40,122,549 (no duplicates), 8,875,902 gated. Events with a gated track: A 2,746,824  B 1,798,161  C 2,435,515  D 1,735,274
+  stage 3 rows without a time: 266,494 (0.66 %), 61,611 gated. Reasons (null.csv): burst without a bunch 204,083; event not in stage 1 49,881; time table of run_104/stat090_0016 missing 12,530.
+  lost before decoding: about 30,260 event ids, in run_81/0001, run_124/0006, run_124/0010, run_130/0000 (empty or missing file tags).
+  file tags do not overlap.
+
+(2) FINDINGS
+ what | size | status | consequence
+ a. Wrong-bunch matches | none in 277,341 fitted bunches; 4 bunches (44 triggers) unfitted | established | none
+ b. Flash-time jitter per channel | sigma 2-8 ns dedicated, 4-13 ns parasitic (measured in detail on run_104/0003); trigger residual 6.15 -> 3.87 +- 0.03 ns, wall-plastic 4.2 -> 0.8-1.5 ns | established | use flags3/ instead of the slim flags; matching efficiency differs between dedicated (97.65 %) and parasitic (90.95 %) pulses in the slims and biases any intensity comparison
+ c. coinc_A inefficient | 0.837 parasitic, 0.856 dedicated (flags1.py, 24 sub-runs); 0.830 for late tracks (trk2.py, whole campaign); C 0.999 | established | redo analyses that use coinc_A, or a veto on it
+ d. Triggers with no Micromegas hit | 1.8 % at 25-30 ms, 3.7-4.1 % at 30-75 ms | established | multiply late trigger counts from stage 1 by 1.04. The effect on a lifetime is estimated below 0.2 %
+ e. Still unmatched, 299,956 (1.21 %) | 86 % have both legs but more than 6 ns apart, 3 % have one leg at 0.60-0.85 of the edge, 7 % have only a plastic, 2 % only a wall, 1.3 % nothing (unmatched.csv) | established | almost no trigger lacks a scintillator pulse: PSA losses are at most about 0.15 % on the wall and 0.05 % on the plastic
+ f. Low bunches | 293 of 277,338 bunches below 90 %. Six belong to the tiny segment run_110/0003, where my calibration has too few triggers. In the three others examined (run_132 b818, run_158 b833, run_139 b209) a plastic leg is missing for 22-36 % of the triggers for the whole bunch | established; the cause, one channel with a wrong flash time, is INFERRED | negligible
+ g. Second arm with wall and plastic | 0.28 / 0.32 / 0.37 % at 25-35 / 35-50 / 50-76 ms, accidentals below 0.01 % (arms2.py) | established | use arms/, not flags3/, to compare two arms
+ h. Time of flight between arms | B-D and D-B show two peaks about 4-5 ns apart | likely: the two crossing directions | constants between arms are good to about 3 ns only, so the direction is not absolute yet
+ i. Better arrival time | see line 9; at 90 % efficiency it rejects tracks off by 150-300 ns in 99 % (A) and 95 % (C), against 58 and 38 % (est.py, weights from even events, tested on odd events) | established for single tracks | see (5)
+ j. Purity of late pairs | |dt| < 160 ns with the new time keeps 88 % (A) and 85 % (C) of the prompt pairs at a purity of 90 and 95 %. The present |dt| < 300 ns keeps 91 and 83 % at an estimated purity of 78-84 and 87-91 % (purity.csv; the range is because its acceptance for random pairs below 300 ns is not measured) | likely | modest gain; the excess stays
+ k. Random second tracks | constant in time rejected: chi2 32/4 (A), 14/4 (C). a exp(-t/29.14 ms) + c fits: chi2 4.0/3 and 0.5/3, c = 0.058 +- 0.008 (A), 0.023 +- 0.008 % (C) | likely | c is an upper limit for 28Al and noise together
+ l. RETRACTED: my first pair fit gave random shares of 48 and 29 %. It used single tracks as the prompt shape. Second tracks have worse times, in beam-off cosmics too. With cosmic pairs as the prompt shape the shares are 26 and 15 % and the fits are good (chi2 19.5/13 and 9.2/13).
+
+(3) FIGURES (figs.py)
+ fig_match_time.png -- Matched triggers against time since flash, slim match and re-timed match, by pulse type.
+   Expected: 100 %. The re-timed match reaches 99.8 % (dedicated) and 98.9 % (parasitic) late; early losses come from the choice of the largest pulse at high rate.
+ fig_wrong_bunch.png -- Late pointing tracks with scintillators in the same arm, own bunch and next bunch, per run.
+   Expected for a wrong bunch: the open points. No run moves towards them.
+ fig_zero_hit.png -- Share of recorded triggers without any Micromegas hit.
+   It is zero early, when the disturbed baseline gives noise hits in every event (INFERRED), and flat after 30 ms.
+ fig_time_estimator.png -- Arrival time of tracks known to be in time, present and new estimator.
+   Expected: a peak at zero. The new peak is about three times narrower.
+ fig_pair_dt.png -- Time difference of the two tracks at 25-75 ms, with the prompt shape from cosmic pairs and a flat random part.
+   The sum describes both chambers.
+ fig_pair_rates.png -- Prompt and random second tracks per tracked trigger against time since flash.
+   Lines: a constant for the prompt part, and an exponential with the 12B lifetime plus a constant for the random part.
+
+(4) WHAT DOES NOT AGREE, RANKED, AND WHAT WOULD DECIDE IT
+ 1. The prompt second-track rate (0.27 % per tracked trigger, no separation cut, no efficiency correction) is constant in time, so it follows the main late source. Apply the new time to `pairs`' selection and compare with the 12B simulation passed through the same cuts.
+ 2. The random part is twice as large in A as in C. Compare the rate of tracks off time by 300-600 ns, with no wall pulse in that arm, between A and C and with the beam-off runs. That separates noise tracks from particles that stop before the wall.
+ 3. The arm-to-arm time constants are uncertain by about 3 ns. Beam-off cosmics that cross A-C and B-D downwards would fix them, because their direction is known.
+ 4. Early (1-10 ms) the re-timed match is 95-98 %, not 99.8 %. Choosing the wall-plastic pair with the smallest time difference, instead of the largest pulses, would show whether this is only my pairing.
+
+(5) FIXES (not applied; the repo is unchanged)
+ 1. sept26_prelim_analysis/candidate_filter.py:87 and :135. The window |dt_ns| <= 25 ns is the same for all arms, while the arm latencies are about A -16, B +9, C +1, D 0 ns. Centre it per arm and remove the bunch offset, or read flags3/.
+ 2. ntof_dream_merge/ntof_io.py:314 (used by ntof_processing/slim_pipeline/slim.py:434 with repair_tflash=False). Time since flash is tof - tflash of each channel. Use one flash reference per bunch, common to all channels, plus one constant per channel. This does not apply to beam-off runs, where tflash is random (`calo`).
+ 3. ntof_dream_merge/bunch_join.py:74-91 (dream_events). It reads combined_hits only, so triggers without a hit are lost. Take the trigger list from decoded_root (alltrig/).
+ 4. run_104/stat090_0016: build the missing time table and attach it again (12,530 rows, 3,129 gated).
+ 5. sept26_prelim_analysis/slim_export.py:108 and det_a_scint.py:366. The default, paths.out('slim'), resolves to /media/dylan/data/x17/sept26_prelim/slim (checked). That folder holds only the first n_TOF run for 77 sub-runs and misses 14.2 % of the triggers. Use ntof_pass1/context_r2/slim.
+ 6. Stage 3: add the arrival time from the 5 % quantile of q_profile. Weights and medians are in est_A.npz and est_C.npz; the code is pf.py, est.py, pairs1.py.
+ Tables for the other roles: flags3/<run>_<sub>.parquet (matching arm only), arms/<run>_<sub>.parquet (two arms), alltrig/<run>_<sub>.parquet (all recorded triggers), pairs_t.parquet, bookkeeping.csv.
+
+(6) WHAT I DID NOT DO
+ - The new arrival time was not made for B and D. It was not checked in simulation. The in-time sample needs a wall and a plastic in the same arm.
+ - The random part assumes a flat arrival density within 600 ns. The off-time wall tags look flat from 0 to 700 ns, but they are fewer at negative times.
+ - The time cuts of (2)j were tried at five values on the same pairs. They are not confirmed on an independent half.
+ - The intensities were checked against the n_TOF index tree and the trigger count per bunch (no bunch above 1.6 times the mean, one below half, which is one of the four unfitted). I did not compare them with an independent beam monitor.
+ - The channel jitter was decomposed in detail in one sub-run only. The gain in resolution is measured on all of them.
+ - The 1,402 bursts without an n_TOF bunch were classified by their first trigger time and size only.

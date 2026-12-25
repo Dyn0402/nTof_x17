@@ -1,0 +1,99 @@
+FINDINGS of role 'scint': the scintillators as detectors, n_TOF pass 2 production, 2026-12-25
+All paths are relative to /media/ucla/work/ntof_pass2/holistic/scint/ unless a full path is given.
+
+1. ANSWER IN TEN LINES
+ 1. The hardware trigger edges are sharp, and they are higher than the edges used so far: 6/4/6/5 % on the plastics (A/B/C/D) and up to 17 % on wall groups (wall C group 4: 44 mV, not 38; wall D group 3: 43.5, not 37).
+ 2. The plastic edges are constant: within +-1.5 % from 1.2 to 74 ms after the flash, and from run_79 to run_162. No undershoot moves the plastic edge early.
+ 3. In energy the bars are very different: A 3.17/2.93, B 1.75/2.41, C 2.10/2.41, D 2.81/2.20 MeV (bars 1/2, errors 5-8 %). One common edge for all arms is wrong.
+ 4. Chamber B's plastic scale had been assumed to be 50 mV/MeV. The 12B spectrum gives about 76-81 (bar 1) and 58 (bar 2).
+ 5. One wall group was not stable: the edge of wall D group 4 rose from 38 to 49-53 mV in runs 135 and 141 because channel 8 lost up to half of its weight in the hardware sum. It never lost amplitude in the digitiser.
+ 6. Even in good runs wall D group 4 triggers only above 0.48 MeV, which is about one MIP. The other groups trigger above 0.28-0.35 MeV.
+ 7. The gain sags after the flash by 5-7 % on all walls (1.2-3 ms) and by 13 % on plastic B1. It is gone after 8 ms within about 2-3 %. Over the campaign the gains are stable to 2 %, except wall C group 1 (-3.5 %).
+ 8. Tracks of pass 2 point to the counters that fired: 92-98 % for the wall group, 98-99.4 % for the bar, in all 34 runs. No channel is swapped between groups or bars, but the top and bottom ends of wall D are exchanged.
+ 9. Late triggers with a capsule track look like the 12B simulation in the counters. The full trigger sample does not: it has 1.5 times more events with two wall groups and 2.2 times more large wall signals.
+10. The liquids carry almost no usable information: they see 0-4 % of the late electrons where the simulation has 20-25 % entering them, and the pulse shape does not separate particles.
+
+2. TABLE OF FINDINGS
+Common sample for F1-F5: the full n_TOF pulse trees of 36 sub-runs in 28 runs (79-162), about 160 bunches each (5632 bunches). Every wall x plastic candidate is asked whether DREAM triggered, while DREAM was free (> 215 us after the last and > 1200 us after the fourth-last trigger). 853,108 live candidates.
+T is the sharp threshold that would pass the same number of candidates (teq.py). Main values use t > 12 ms.
+
+F1 ESTABLISHED  Trigger edges in mV (edges_final.csv, teq.py, fig_turnon.png). Statistical errors.
+   plastic  A 119.0+-0.2 120.0+-0.2 | B 142.1+-0.3 140.8+-0.2 | C 160.4+-0.3 158.4+-0.3 | D 135.4+-0.2 137.5+-0.3
+   wall g1-4  A 27.7 28.4 27.2 30.2 (+-0.4) | B 36.8 36.3 37.0 36.6 (+-0.3) | C 38.7 39.6 37.3 44.2 (+-0.4) | D 39.6 41.5 43.5 (+-0.3) 38.4+-0.1 (group 4 without runs 135-143)
+   Check: odd and even bunches agree, chi2 21.7 for 24 (edges_half.csv). Independent check by role 'trigger': 99.8 % of candidates above 1.15 x these edges are recorded.
+   Consequence: replace the old edges (0.5 % quantiles), which let too many simulated events through.
+F2 LIKELY       Plastic edges in MeV (edges_final.csv): A 3.17+-0.17 2.93+-0.15 | B 1.75+-0.13 2.41+-0.12 | C 2.10+-0.16 2.41+-0.12 | D 2.81+-0.15 2.20+-0.17.
+   Middle and half range of five determinations: 12B shape fit linear, with compression (two smearing seeds), with 14 % plastic-born 12B, and muons (not for B). At least 5 %.
+   The 12B fits use 40-74 ms, minus cosmics from 16,047 beam-off bunches of run_149 (escale.py, sat.py, sat_mix.py). chi2 18-53 for 42 bins. The four 12B values share one simulation file, so B rests on the simulation alone.
+   Consequence: the pair prediction changes by a factor 2 for +-15 %, so this 5-8 % leaves roughly +-30-45 % on it (inferred by scaling, not computed).
+F3 LIKELY       Wall edges in MeV, from the 12B wall spectrum (+-5 %): A 0.33 0.31 0.31 0.35 | B 0.32 0.29 0.28 0.29 | C 0.34 0.32 0.32 0.33 | D 0.31 0.33 0.32 0.48. The wall fits have chi2 32-91 for 38, so some are poor.
+F4 ESTABLISHED  Wall D group 4 edge by run: 38.3+-0.2 mV up to run_132, 49.2+-0.8 (135), 52.8+-0.6 (141), 41.5+-0.5 (143), 42.0+-0.5 (145), 40.1+-0.6 (160), 37.2+-0.8 (162) (dstep.py).
+   A fit with a free weight per end gives channel 8 a weight of 0.96+-0.02 before, 0.64+-0.05 in 135 and 0.53+-0.03 in 141; channel 7 stays at 1.0; the digitised medians do not move (d4end.py). In 135 and 141 this group misses 21 % and 40 % of its candidates (9 % otherwise).
+   INFERRED: a bad contact in the trigger branch of channel 8. Not looked at: runs 134, 136-140, 142 and 146-159. The change is between 132 and 135 at the start and gradual at the end.
+F5 ESTABLISHED  Stability of the plastic edges: +-1.5 % in time (1.2-74 ms) and by run (fig_edge_stability.png). B1 may be 2+-1 % HIGHER before 12 ms, not lower.
+   Wall edges are known early to 3-5 % per group only. A4 and C4 looked 1-2 mV lower early; I did not follow this up, and with 24 channels looked at it is not significant.
+F6 LIKELY       Gain sag: dedicated against parasitic pulses at the same time after the flash, extrapolated to zero rate (sag.py, fig_gain_sag.png). Errors from 8 disjoint bunch sets; control after 20 ms: chi2 16.6/16 and 3.3/8.
+   Walls -5 to -7 % (1.2-3 ms), -3 to -6 % (3-5 ms), 0 to -2 % (5-8 ms). Plastic B1 -13+-1, -5+-1, -4.4+-0.5 %; D1 -6+-1, -4+-1, -1.5+-0.6 %; D2 -4 % before 3 ms; the others within +-4 %, partly positive.
+   Limit: the method needs the same particle mix in both intensities. Pile-up in dedicated pulses can hide part of the sag. The fall of the C plastic medians by 5-8 % at 12-15 ms is therefore a change of particle mix, not of gain.
+F7 LIKELY       Gain over the campaign, runs 145-162 against 84-104, late tracked events, corrected for the fixed-window effect (stab_sens.py, stab_corrected.csv, fig_stability.png): all within +-2 %, wall C group 1 -3.5+-0.5 %. In run_162 alone D2 is +6 % and A1 +4 %.
+   Channel C2 lost 6 % and channel D7 lost 5 % between the same periods (stab_summary.csv, before that correction, so these are lower limits). This agrees with the known ageing of these channels.
+F8 ESTABLISHED  Pointing with pass 2 (point.py; 1.10 M single tracks, >= 25 ms, own trigger; arms A, C, D): right wall group 97-98 % (group 1: 96/93/92 %) more than 30 mm from a boundary, right bar 98-99.4 %; every run between 95.7 and 99.3 %.
+   Compared with pass 1 the track-to-counter offsets shrink (wall 1.4/3.0/6.7 to 1.3/2.9/5.8 mm, plastic 6.1/10.4/10.9 to 6.1/8.9/7.5 mm) and the good fraction rises from 0.90/0.93/0.52 to 0.97/0.98/0.75 (A/C/D). The scint_stack tables on disk are already pass 2.
+F9 ESTABLISHED  Odd detn is the BOTTOM end on wall D and the TOP end on A, B and C (sign of the amplitude ratio and of the time difference against track height, all groups; B from pointB.py with few tracks, sign only).
+   End-to-end time offsets: D group 3 -7.4 ns, A group 2 +6.0 ns, the rest within 4 ns. In 6-10 % of the group 3 events the second end is found 30-50 ns later, so a 30 ns window splits them.
+   The offsets do NOT shift the edge (dend.py). My earlier inference that they broaden the D group 3 turn-on is not supported.
+F10 ESTABLISHED Bar mapping: data bar 1 is Geant4 'L' (u < 0) on ALL arms, including C. ntof_calorimetry/wall_plastic.py mirrors C. With the right mapping and 12B instead of captures, 'C1 reads 15 % high' becomes C1 +6 %, C2 -7 %.
+F11 ESTABLISHED Two-particle signature without chambers (ge2.py, 40-74 ms, same MeV cuts, fig_second_particle.png): >= 2 wall groups 1.44+-0.10 / 1.49+-0.12 / 1.38+-0.11 / 1.05+-0.10 % against 0.87 / 0.90 / 0.91 / 0.80 (+-0.07-0.08) % simulated (ratio 1.53+-0.09).
+   Wall above 2.4 MIP: 4.4-5.6 % against 2.3-2.4 %. The ratio is the same at thresholds 0.20 and 0.40 MeV, so it is not cross-talk.
+   With a track to the capsule (ge2trk.py): 1.01+-0.01 / 1.07+-0.02 % (A/C) against 0.87 / 0.89+-0.07 %, and the wall tail agrees. With exactly one track an excess of 0.2 % of the triggers remains (0.90/0.96 against 0.69/0.74+-0.07 %, about 3 sigma each).
+   LIKELY: the rest comes from a late source outside the capsule. 'calo' finds 14+-3 % of 12B born in the plastic, which explains the wall tail and half of the two-group excess.
+F12 ESTABLISHED Cross-talk between neighbouring wall groups is 5-10 % of the pulse (6-9 mV), far below the edges; it appears next to 11-33 % of the large pulses on wall A and 5-25 % on the others (xtalk.py). No electronic cross-talk between arms; the 1-2 % coincidences are real particles.
+   Afterpulses are rare on wall (< 0.06 per pulse) and plastic. The liquids ring: 3-4 extra pulses within 60 ns.
+   Wall A has a short effective attenuation length, 510-590 mm against 760-1300 mm on C and D. INFERRED: this is part of why wall A is the weakest.
+F13 LIKELY      The plastic response bends on B1 (6 % per MeV at worst), D1 and D2 (3-4 % per MeV). A linear scale reads their tails 15-20 % too low at 8 MeV. The size on B1 depends on the fit (0.040-0.064 per MeV).
+F14 ESTABLISHED Liquids (liq2.py, liq_summary.csv; 4 runs, 25-79 ms, 12B-like triggers, cosmics removed): a liquid pulse in 4.0+-0.3 / 4.3+-0.3 / 0.0+-0.1 / 1.7+-0.2 % (A/B/C/D). The simulation has 25 / 21 / 22 / 24 % above 0.1 MeV and about 5 % above 3 MeV, so the effective threshold of A and B is roughly 3-4 MeV.
+   Accidentals are below 0.03 % late. A liquid hit is therefore a clean but very inefficient tag, and 35-100 % of the late liquid hits are cosmics. Pulse shape: electrons in coincidence and free pulses have the same shape within the spread (KS distance 0.06-0.17). There is no n/gamma tag.
+REFUTED: an undershoot that moves the plastic edge early; a common 3.2 MeV plastic edge; 50 mV/MeV for B; my own first statement that the sag is below 1-2 % after 5 ms on every channel.
+LOOKS: 24 channels x 6 time slices, x 28 runs, x 6 epochs were inspected. Only the D group 4 step (18 sigma) was picked from them; it repeats in the independent emulation of 'trigger' (1.2 and 1.7 % missing in runs 135 and 141, below 0.2 % elsewhere).
+
+3. FIGURES, EXPECTATION AGAINST DATA
+fig_turnon.png           Fraction of live candidates that triggered DREAM against amplitude, per bar and wall group. Dashed: new edge; dotted grey: the edge used so far.
+                         The turn-ons are sharp and lie above the old edges; the plateau is 0.91-0.98 because zero-hit triggers were missing from the trigger list.
+fig_edge_stability.png   Plastic edges against time since the flash and against run, and three wall groups against run. The grey band is +-1.5 %.
+                         The expectation is a constant edge. Only wall D group 4 in runs 135-145 departs from it.
+fig_plastic_12B.png      Plastic spectra at 40-74 ms with cosmics subtracted, against the 12B simulation with a fitted scale, bending and resolution.
+                         The shape is reproduced over 2-3 decades in all eight bars. The normalisation is free, and the scale and the shape are not independent tests.
+fig_gain_sag.png         Gain in dedicated pulses relative to zero rate against time since the flash. The expectation without sag is 1.
+                         The walls sag by 5-7 % before 3 ms and recover by 5-8 ms; of the plastics only B1 and D1/D2 sag.
+fig_stability.png        Gain against run, relative to runs 84-104, corrected for the fixed amplitude window. The grey band is +-3 %.
+                         Everything is stable except wall C group 1. Wall D group 4 is left out because its edge lies at its MIP peak.
+fig_second_particle.png  Share of late triggers with two wall groups and with a large wall signal, against the 12B simulation.
+                         Events with a capsule track agree or nearly agree; the full sample and the tracks that miss the capsule do not.
+
+4. WHAT DOES NOT AGREE, RANKED, AND THE TEST ON EXISTING DATA OR SIMULATION THAT WOULD DECIDE
+ 1. Rate per arm. At the same 3.3 MeV cut, data/simulation is 1.17/1.17 (A), 0.80/0.92 (B), 0.92/0.83 (C), 1.17/1.29 (D) (rate_test.csv; common factor free, +-0.02 statistical). The simulation already has the measured capsule position. The values move with the scale chosen
+    (a second fit gives A 1.08, C 0.88), but A stays 20-40 % above C. Test: the same ratio with tracked, capsule-pointing 12B only, per arm, and the 12B simulation repeated with the capsule position varied within its errors.
+ 2. The remaining 0.2 % excess of two-group events with one track. It has the size of the second-track excess of 'pairs'. Test: more 12B simulation (now 1e6 decays, +-8 % on this share) and the same share for cosmic muons in run_149 against their simulation.
+ 3. Plastic-born 12B and the plastic shape. 'calo' needs 14+-3 %. My fits have chi2 107 / 124 / 156 for a share of 0 / 14 / 28 % on A and C (168 dof). 14 % is in mild tension. Test: a larger plastic-born sample for all four arms, then a joint fit of shape, two-arm rate and wall tail.
+ 4. B1 is 30 % more sensitive than B2 and bends most. No muon calibration exists for B. Test: select vertical cosmics in the beam-off runs with the B wall and liquid and compare with the muon simulation.
+ 5. Muon and 12B scales differ by up to 8 % per bar, with opposite signs in the two bars of an arm (A1 +3, A2 -4, C1 +6, C2 -7, D1 +1, D2 +8 %). Test: light collection against height, with the tracks, applied to both samples.
+ 6. The wall spectra fit poorly in some groups (chi2 up to 91/38). Test: add the height dependence (attenuation length above) to the simulation before fitting.
+
+5. CONCRETE FIXES (repository /home/dylan/PycharmProjects/nTof_x17, nothing was changed by me)
+ ntof_scint_stack/extract.py:98-99   WALL_THR / PLAS_THR: use the per-group and per-bar edges of edges_final.csv; give wall D group 4 its own value in runs 135-145.
+ ntof_calorimetry/wall_plastic.py:82 G4_BAR_IS_L: ('C',1) must be True and ('C',2) False. The same script should compare late data with 12B, not with captures.
+ rerun/ntof/pass2/pair_deficit/team/trigger/compare_all.py:3 and vs_time.py:3   K[(1,1)] = 50 and K[(1,2)] = 50: use about 78 and 58; W: use the per-group scales of escale_40_74.csv, D group 4 is 0.64 x the arm value.
+ Pair and trigger simulations: apply the edge per bar and per group in MeV from edges_final.csv, not one value per arm.
+ Any clustering of the two wall ends: use 50 ns, or correct the end offsets of point_v.csv first (D group 3: -7.4 ns).
+ mx_july_beam_qa/README.md:226-227   'odd detn = top' is right for A, B and C and wrong for D.
+ ntof_scint_stack/README.md          Still describes pass 1; the tables are pass 2.
+
+6. WHAT I DID NOT DO
+ - I did not recompute the pair prediction with the new edges; that belongs to 'pairs'.
+ - I read about 160 bunches per sub-run in 36 of the 293 production sub-runs, not all pulses. Runs 134, 136-140, 142 and 146-159 have no edge measurement.
+ - Time walk, pile-up flags and digitiser saturation were not studied separately. The bending of B1, D1 and D2 is the only statement on saturation.
+ - The edge below 1.2 ms after the flash was not measured. Wall edges early are known only to 3-5 % per group.
+ - The liquid threshold was not calibrated in MeV; I only compared hit shares with the simulation. The liquid pulse-shape test used coincident electrons and free pulses, not a known neutron sample.
+ - Pointing on B was checked only for the orientation of the ends, because B has few tracks.
+ - Position statements use pass-2 tracks. No position, angle or depth was taken from hit times.
+Scripts, in order: eosmap.py, cand2.py (uses ../trigger/pulses), teq.py, dstep.py, d4end.py, dend.py, pull_off.py/offl.py, escale.py, escale2.py, sat.py, sat_mix.py, rate_test.py, sag.py, stab.py, stab_sens.py, point.py, pointB.py, xtalk.py, liq.py, liq2.py, ge2.py, ge2trk.py, figs.py.

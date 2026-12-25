@@ -1,0 +1,93 @@
+FINDINGS of role `tracks` -- survey of the pass-2 TPC tracks.  2026-12-25.
+Sample unless stated otherwise: gated tracks of the analysis view, runs >= 84 (259,344 beam bunches, 52.86 h beam-off).  "Late" = 25 ms or 26 ms to 74-76 ms after the flash.
+"Far" = the horizontal line misses the capsule axis by more than 60 mm.  "Points" = misses it by less than 30 mm (40 mm where stated).  Errors are statistical (1 sigma) unless stated.
+Run a script with:  . ./env.sh; $PY script.py   (disp.py also needs MAPCSV=<repo>/mx17_m1_map.csv)
+
+(1) ANSWER IN TEN LINES
+ 1. The late tracks of A, C and D are stable in time.  Their track fraction (0.72, 0.60, 0.46) varies between acquisitions by no more than counting statistics.  One acquisition is bad: A in 260810_04H59_010 (run_162) has 0.20.
+ 2. About 5.5-6.5 % of the late tracks do not point to the capsule after subtraction of cosmics.  The digitised 12B simulation gives 0.7-0.9 %.  The images show a smooth background and no line from a window, a collimator or the pipe.
+ 3. A part of them crosses A and C in one straight line.  Their rate is 1.43+-0.01 % of the pointing A tracks, about 500 times what Geant4 gives for 12B in the capsule, and it follows the pointing tracks in time to 4 % per 25 ms.
+ 4. In those with one silent plastic, the particle enters through the silent arm and leaves through the arm that triggers.  This fits 12B electrons born in the scintillators of the entry arm, mostly in its wall.  It is an inference, not a proof.
+ 5. D is not usable before 26 ms.  Groups of its channels oscillate together with a period of about 300 ns and make false tracks, and D loses real tracks at the same time.
+ 6. A and C are nearly fully efficient again from about 12 ms.  The missing tracks per trigger at 10-20 ms are therefore a property of the triggers and not of the chambers.
+ 7. B is a saw-tooth: a recharge of the drift channel every ~20 min, then a decay of the field.  Its track fraction falls from 0.29 to 0.08 and its drift velocity from 23 to 8 um/ns.
+ 8. The pillar lattice (triangular, 4.49 mm) is seen in the n_TOF tracks of A, C and D, in rate and charge, in both halves of the runs.
+ 9. The largest data-simulation difference is chi2 (C above all).  It grows with charge and vanishes at low charge, so it is a relative error of the pulse model.  It does not widen the pointing.
+10. The unsupervised search found no new population in A and C.  The strange tracks that we displayed are electrons with a delta ray or a dense blob, or two crossing tracks.  We cannot exclude rare heavy-ion stubs.
+
+(2) FINDINGS
+id | what | size | status | consequence
+T1 | Far share of late tracks, cosmics subtracted (far2.py) | A 0.0542+-0.0005, C 0.0639+-0.0006 (50-74 ms), D 0.0542 (>= 25 ms); digitised lone 12B 0.0086 (A), 0.0067 (C) | established (size) | non-capsule background in every single-track quantity
+T2 | Far share against time (far2.py) | A 0.173 / 0.079 / 0.063 / 0.057 / 0.054 at 12-16 / 20-25 / 25-35 / 35-50 / 50-74 ms; C 0.226 / 0.099 / 0.076 / 0.066 / 0.064 | established | a second, faster non-capsule component before ~25 ms
+T3 | A-C through-going lines, per pointing A track (last.py) | 0.0143+-0.0001 at 50 ms; per pointing C track 0.0181+-0.0002; slope of the ratio -0.043+-0.016 per 25 ms (chi2 2.8/8) | established | same lifetime as the pointing tracks within ~5 %, dead time cancels
+T4 | The same in Geant4 12B(capsule wrap) (thru_sim.py) | 5 in 356,238 triggered tracked arms (1.4e-5); data about 0.7-0.8 % | established | not back-scattered capsule electrons
+T5 | Direction of the through-goers with one plastic fired (thru6.py) | t(wall A) - t(wall C) = +1.22+-0.07 ns if only plastic A fired, -0.71+-0.07 if only C; difference 1.94+-0.10 ns | likely (the muon control has the right sign but only ~2 sigma) | the silent arm is the ENTRY arm
+T6 | Source of the through-goers (thru9.py with calo's 12B born in the counters) | Geant4: 0.27 opposite-arm crossers per own-track trigger for 12B in the wall, 0.074 in the plastic, 0.0004 in the capsule.  Second plastic > 0.65 MeV: wall 0.00, plastic 0.21+-0.04; data 0.38 after cosmics | likely (counters); open (which counter) | see D1 below
+T7 | Run dependence of the through-goers (thru8.py) | 1.61 % of the pointing A tracks (cosmics included), chi2 17 for 25 runs | established | constant source, no beam-position or set-up change
+T8 | Single far tracks, inward or outward (dt2.py, wall-plastic time) | inward share about 5+-5 % (A), 25+-5 (C), 15+-5 (D), rough | open | most single far tracks go outward
+T9 | A and C efficiency against time, tag and probe with the other chamber (tagprobe2.py, match flags3) | relative to late: C 0.70+-0.02 at 10-12 ms, 0.81 at 12-14, 0.87 at 14-16, 0.95 at 20-25; A 0.77, 0.87, 0.90, 0.99.  NOT corrected for accidental probes (I estimate 20-30 % before 14 ms) | established as lower limits; "near 1 after 12 ms" is likely | `trigger` finds the same with > 8 MeV triggers
+T10 | Pointing tracks per own-arm trigger (ratio.py) | at 12-13 ms 0.37 (A) and 0.31 (C) of the plateau | established | more than half of these triggers have no track to find
+T11 | D before 26 ms (ratio.py, repeat.py, dburst.py, fig_disp_D.png) | pointing D/A track ratio 0.656 from 26 ms, but 0.54 / 0.22 / 0.10 / 0.03 at 23 / 20 / 16-18 / 12-14 ms; false tracks repeat in the same place in 35.7+-0.4 % of trigger pairs < 0.3 ms apart (8-15 ms; mixed 1.0 %) | established | explains the 4-5 % two-track events of D at 16-25 ms (question of `pairs`)
+T12 | Repeats in A and C (repeat.py) | none above ~0.03 % after 15 ms; A 0.10+-0.04 % at 8-15 ms (2.6 sigma, one of 84 looks); B 0.26+-0.05 % at 8-15 ms, < 0.3 ms | established | no sparks or bursts in A and C that matter
+T13 | B after a recharge of its drift channel (b_spark2.py) | 426 recharges, median 20 min apart; track fraction 0.289+-0.004 (first 15 s), 0.206 (4-5 min), 0.128 (15-20), 0.079+-0.001 (60-90); drift velocity 23.0 to 7.8 um/ns; sigma(tan)/tan 0.12 in the first 2 min (A 0.066) | established | B has a usable angle only just after a recharge
+T14 | A in 260810_04H59_010 (trend.py) | 0.201 against 0.72 (30 sigma) | established | exclude it from A rates and A pairs
+T15 | Chamber dips common to A, C, D (trend.py) | correlation r ~ 0.4 from run to run, -3 to -4 % at the highest intensity | open | common cause is in the trigger or the read-out
+T16 | Pillar lattice (pillar2.py) | modulation at 3.89 mm period, directions 0/60/120 deg.  C rate 5.5/4.2/3.0 % and charge 2.4/2.2/2.4 %; A charge 1.6/1.3/1.3 %; D rate 4.1/1.8/2.1 %; other directions 0.3-1 % (noise 0.4 %).  D also has a line at 90 deg (dead strips) | established (odd half agrees) | direction 0 coincides with 5 strip pitches, so only 60 and 120 are clean
+T17 | Position non-linearity at the strip pitch (pillar.py) | rate modulation 25-28 % at 0.784 mm (A, C), i.e. a position error of about 0.03 mm | established | negligible
+T18 | chi2 per dof (t1.py, chi3.py) | late, y view of C: 3.19 against 0.83 in simulation; by charge 1.2 (< 800 ADC) to 26 (4000-7000) against 0.70 to 1.5.  A y: 0.89 to 7.9 against 0.88 to 1.9 | established | pulse model or pulse saturation, not the noise.  The simulation is digitised and fitted with the same pulse, so it cannot show it
+T19 | Other data-simulation differences (t1_rank.csv) | column end C 90 % quantile 779 against 858 ns (y); x-y charge ratio width 0.125 against 0.06 (C); A x-y time offset 24.6 against 1.1 ns.  Strip counts agree (KS <= 0.06).  The column difference of C is only 1.5 times the largest run-to-run one | established (size); cause open | n_dropped and n_candidates of A differ because the simulation re-uses overlay events with extra hits; do not use them
+T20 | Capture library against 12-16 ms pointing tracks (chi3.py) | charge 3176 against 3002 (A), 3328 against 3233 (C); KS 0.07, 0.09; the chi2 difference is the same as late | established | no sign of a new ionisation class
+T21 | High-gain regions (spots.py) | D (-85,-49) mm: 15 % of the D tracks, median charge 16.7k against 4-5k; D (106,-13) 25k; C spots x 2-2.5; stable over all runs | established | charge cuts in D must be position dependent
+T22 | False-track corners | A (197,178): 2,396 tracks, wall fired in 21 %; B (-100,168) 23 %, B (-53/-43,-174) 41-48 % | established | mask
+T23 | Unsupervised search (anom.py) | the 1.00 % most isolated tracks of the even half are 1.11 % (A) and 1.05 % (C) of the odd half; 2.3 / 2.0 % at 12-25 ms, 11.5 / 8.8 % beam-off; 40-64 % of the A classes point away from the capsule | established | no new class.  Class 0 of A (long, edge) doubles between the halves (0.065 to 0.122 %); 25 % of it is run_162; not followed up
+T24 | Fits pinned at slope 0 in beam-off A tracks (spike.py, fig_disp_spike.png) | ~2.5 % of A cosmics, not seen in beam.  Displays: one dense blob dominates and hides the inclined track | likely | small bias of cosmic angle calibrations at tan = 0
+
+REFUTED on the way: (a) the through-going electrons are born in the plastic of the arm that fires; (b) far tracks are capsule electrons scattered in the chamber; (c) an A-C time-dependent efficiency explains the trackless triggers at 12-20 ms; (d) tau = 33.2 ms of the through-goers (board, 14:20) is a dead-time effect: pointing tracks give 34.9 ms with the same uncorrected code.
+LOOKS: 2 x ~30 track quantities; 84 time/arm cells for repeats; 18 directions x 3 chambers for the lattice; 16 anomaly classes.  Independent halves were used for T16 and T23, and all runs separately for T7.  T1-T6 have no blind half; they were checked with the second chamber.
+
+(3) FIGURES
+ fig_origin_time.png   Rate of pointing, far and A-C through-going tracks against time, with beam-off levels and a 29.14 ms line (not corrected for dead time).
+                       The three classes run parallel after ~30 ms.  D is swamped by false tracks before 26 ms.
+ fig_chi2_charge.png   chi2 per dof against the charge of the view, data (points, band) and digitised 12B (line).
+                       They agree at low charge and separate as the charge grows, most in C y.
+ fig_rank.png          Distance between data and digitised 12B for each track quantity; ticks are the largest run-to-run distance, line the statistical limit.
+                       chi2 leads in C.  Bookkeeping quantities lead in A.
+ fig_pillars.png       Modulation amplitude at 3.89 mm period against direction, two halves of the runs, dotted line = statistics.
+                       Peaks at 60 and 120 degrees are the pillar lattice.
+ fig_B_since_spark.png B track fraction and velocity against the time since the last recharge.     fig_B_hv.png, fig_B_run116.png: the HV monitor and one run.
+                       Both fall steadily for more than an hour.
+ fig_D_junk.png        D tracks against time with and without the wall, and the positions of the false ones.
+                       They sit in fixed channel groups at x -190 and -110 mm.
+ fig_disp_A/C/D.png    Waveforms (x above, y below) of the most isolated tracks of A and C, and of D (gain islands, false tracks, normal).   fig_disp_spike.png: beam-off slope-0 fits.
+                       Delta rays, blobs and crossing tracks in A and C; common oscillation in D.  The y tan printed has the "y up" sign.
+ fig_xtan.png          Position against tan, beam and cosmic.  A smooth background surrounds the capsule band.
+ fig_thru_planes.png   Where the A-C lines cross the walls.  Beam lines are smooth and more central than beam-off lines.
+ fig_maps_late.png, fig_maps_mid.png, fig_eff_time.png   Maps per chamber (>= 25 ms and 12-25 ms) and the track fraction per acquisition.
+
+(4) WHAT DOES NOT AGREE, RANKED, AND THE DECIDING TEST ON EXISTING MATERIAL
+ D1. The second 12B source.  Both plastics fire in 0.38 of the through-goers (cosmics subtracted); 12B in the wall gives 0.00 and in the plastic 0.21+-0.04.
+     Test: more statistics of calo's counter-born 12B (now 146 + 109 + 7 crossers), with the birth arm kept, then fit wall + plastic + liquid to three data numbers: both-plastic share, time difference by class, energy of the exit plastic.
+     The absolute rate then predicts how many single far tracks and trackless late triggers have this origin.  With 12B in the wall and plastic only, I estimate 5-20 % of the late tracks (rough).
+ D2. The far tracks that are not through-goers (most of T1).  The simulation of the counters must give their rate, their outward share (T8) and their smooth image.  The same files decide this.
+ D3. The pulse model of C (T18).  Test: average the fit residual of C y at high charge against sample and strip distance from decoded_root, then compare with A.  A residual that scales with charge at fixed shape means a wrong pulse; one that starts at a charge means saturation.
+ D4. The x-y charge ratio of C is twice as wide as simulated, and A has a 25 ns x-y offset that the simulation lacks.  Test: map both against position; a gain or registration pattern would be fixed in space.
+ D5. The common dips of A, C, D at high intensity (T15).  Test: `trigger`'s dead-time model on the same days.
+ D6. Class 0 of A in run_162 (T23).  Test: its positions and times against the acquisition that failed (T14), and a few displays.
+
+(5) CONCRETE FIXES (nothing was changed) AND MEASURED GAINS
+ F1. sept26_prelim_analysis/pass1_tracks.py:190 (where `gated` is built).  Add for D: time since flash >= 26 ms.  Gain: removes a sample in which 60-78 % of the tracks at 8-20 ms are false.
+ F2. Same place: drop A for tag 260810_04H59_010.  Gain: removes a 30 sigma point; the loss is one acquisition.
+ F3. Same place: mask A (197,178), B (-100,168) and B (-53..-43,-174).  Gain: 2,396 false A tracks, 0.08 % of A; useful only for edge and pair studies.
+ F4. Require the own wall for late single tracks.  Far share (cosmics included) A 0.0616 to 0.0555, C 0.0724 to 0.0679, D 0.0619 to 0.0554.  Pointing tracks kept: 94.4, 99.7, 99.3 %.  For A use `match`'s flags3, since the stage-1 flags of A lose ~15 % of the triggers.
+ F5. Cut on chi2 relative to its median at the same charge (ln excess < 1.5 in both views, chi3.py).  Far share A 0.0637 to 0.0579, C 0.0743 to 0.0684; pointing tracks (< 40 mm) kept 98.4 and 95.2 %.
+     Never cut on plain chi2: it is a cut on charge (T18).  The cut does not improve the pointing width (A 16.1 mm in the best seven eighths, 17.8 in the worst).
+ F6. B: attach the time since the last recharge (cache/b_time.parquet) to every B track.  22 % of the B triggers lie within 8 min and have a track fraction of 0.219 against 0.133 overall.  An angle needs a velocity as a function of this time.
+ F7. A false-track veto for D at 12-25 ms needs the waveforms (common 300 ns oscillation).  It cannot be made from the tables.  I have not tested whether it would bring back the lost tracks.
+
+(6) WHAT I DID NOT DO
+ - No fit of the counter-born 12B to the data (D1); calo owns those files and their statistics are small.
+ - No accidental correction of T9 beyond an estimate, no dead-time correction of absolute rates.
+ - No systematic search for protons, alphas and tritons by waveform.  About 30 events in three acquisitions were displayed.  No statement on rates of kinks, vertices in the gas, or tracks that stop.
+ - The unsupervised search used A and C only, not B and D, and not whole-event features.  scikit-learn is absent, so miniml.py is my own isolation forest.
+ - No image of the far tracks in height against the simulation, and no separate numbers for floor, collimator and windows.  The statement is only that no line is visible.
+ - B-D through-going lines were not studied.  Overlay-specific quantities of the simulation were not repaired.

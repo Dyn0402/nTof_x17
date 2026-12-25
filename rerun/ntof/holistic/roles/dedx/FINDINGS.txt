@@ -1,0 +1,125 @@
+FINDINGS, role dedx, 2026-12-25.  Folder: /media/ucla/work/ntof_pass2/holistic/dedx/
+Errors are statistical (68 %) unless stated.  "Late" means >= 25 ms after the flash, own-arm trigger, one gated track, low_charge and b_box removed.  "MIP" means the median late track.
+MEASURED = from data.  SIMULATED = Geant4 or Heed.  INFERRED = our reading.
+
+=====================================================================================================
+1. ANSWER IN TEN LINES
+=====================================================================================================
+ 1. The bend of a track in the gas gives no energy for our triggered electrons. The error of the fitted bend is 0.25-0.4 mm, and the true bend is 0.1 mm at 5 MeV. A bend becomes visible only below about 1 MeV (simulated; the spread for triggered electrons agrees with data in A).
+ 2. The direction against the line to the capsule does change with energy, in data as in simulation. It separates 1 from 5 MeV with AUC 0.85 (ideal), but 5 from 10 MeV with only 0.59. It is no energy estimator for triggered tracks. It is useful for averages.
+ 3. The late data are 22 % (A) and 38 % (C) wider in this direction than the simulated capsule 12B. A tail of 8-12 % of tracks that do not come from the capsule explains about half of it. The rest is open.
+ 4. The chamber line against the wall group widens as 1/(beta p), as expected. The groups are 100 mm wide, so it gives nothing per track.
+ 5. Pass-2 charges with an 8 mm gain map come close to the physical limit: the 68 % half-width of ln(charge/path) is 0.36 (A) and 0.375 (C); Heed gives 0.33-0.35 without any detector.
+ 6. The 1-against-2-MIP flag is better than the old 40 % at 10 % mistag. With simulated overlaps through the real reconstruction it is 72+-7 % (A) and 83+-3 % (C). With 0.4 % of true pairs its purity is only ~3 %, so it cannot select pairs. It can measure an average fraction.
+ 7. Late tracks ionise as 5-11 MeV electrons do: the rise of the charge with plastic energy agrees with Heed within about 1 %, with no free shape parameter.
+ 8. Early after the flash, 1.1-1.3 % of the tracks have > 5 MIP, against 0.17-0.23 % late. Unrelated soft electrons are enough to explain most of this. We find no need for protons, alphas or tritons. The excess follows the capture flux because the soft electrons do.
+ 9. The gas gain follows pressure (-0.5 %/hPa) and temperature (+0.3 to +0.45 %/K), and it recovers by about 3-4 % between 8 and 70 ms after the flash. The correction is ready to use (gain_apply.py).
+10. RECOMMENDATION. Build in: the gain map + gain per acquisition + flash correction (removes 0.17 (A) and 0.28 (C) of spread in quadrature). Keep as statistical tools: charge flag and capsule line. Do not build: bend fit, wall-group lever arm, energy from dE/dx.
+
+=====================================================================================================
+2. TABLE OF FINDINGS
+=====================================================================================================
+Q1 BEND IN THE GAS
+ F1  SIMULATED. True middle-to-end displacement per view (68 %): 0.87 mm at 0.4 MeV, 0.41 at 1.0, 0.25 at 2.1, 0.09 at 5.6, 0.05 at 9.8 MeV.            established (Geant4)   bend_res.csv, fig_bend.png
+     (scat_truth.csv has an independent sample with a different weighting; it is 1.3-1.6 times larger. The conclusion is the same.)
+ F2  SIMULATED. Error of the fitted bend: x 0.30-0.43 mm, y 0.25-0.38 mm above 1 MeV; 0.4-0.6 mm below. The bend equals its error at 1-2 MeV at best.          established (A)        1000 electrons, 100 per bin
+     AUC of the bend: 1 vs 2 MeV 0.58, 1 vs 5 0.69, 2 vs 5 0.59, 5 vs 10 0.53 (+-0.04). At 10 % loss of 5 MeV electrons it finds 32+-5 % at 1 MeV, 56+-5 % at 0.4 MeV.                                          bend_auc.csv
+ F3  MEASURED. Bend spread of real late triggered tracks, run_145: A x 0.353+-0.025, y 0.282+-0.016 mm (434 tracks); simulation 4.6-13 MeV: 0.373+-0.031, 0.277+-0.020.  established for A     benddata.csv
+     Cosmics (run_149, noisy period): A 0.34+-0.02 / 0.31+-0.02, C 0.40+-0.04 / 0.46+-0.04.  C 12B: x 0.39+-0.03, y 0.50+-0.05 mm. We have no simulated C sample, so the wide C y view is open.
+ CONSEQUENCE: do not build a curved fit into the reconstruction. Triggered electrons have > 4.4 MeV at the gas (simulated trigger), so only untriggered second tracks could ever show a bend.
+
+Q2 LONGER LEVER ARMS
+ F4  SIMULATED. Horizontal direction minus line to the capsule, 68 % half-width: 0.36 at 0.8 MeV, 0.18 at 2, 0.10 at 4, 0.066 at 6.9, 0.051 at 10.7 MeV.           established (Geant4)   lever_sim.csv
+     AUC with both views and 0.03 resolution: 1 vs 2 MeV 0.69, 1 vs 5 0.85, 2 vs 5 0.71, 4.5 vs 8 0.59, 5 vs 10 0.59.
+     Within triggered electrons the rank correlation with energy is -0.08; the plastic energy has 0.37.
+ F5  MEASURED. The width falls from 76.7+-0.3 (A) / 84.1 (C) mrad at 3.1 MeV of plastic to 59.2 / 60.8 at 7.25 MeV (1.06 M + 0.85 M tracks). The simulation falls by a similar factor (67.6 to 55.3 with 14 mrad resolution).   trend established   fig_lever.png
+ F6  MEASURED against the FULL simulation (digitised, reconstructed, triggered): overall width A 69.8+-0.1 against 57.4+-1.2, C 78.2+-0.1 against 56.5+-0.9 mrad.   excess established, cause open   lever_core.csv
+     Share beyond 0.15: data 8.4 % (A), 11.2 % (C); simulation 2.9+-0.3 %. Core (rms inside 0.12): data 53.7 / 55.6, simulation 50.4+-0.5 / 50.1+-0.6 mrad.
+     INFERRED: a flat 8 % (A) / 12 % (C) of non-capsule tracks explains the tail and 40-45 % of the extra width. It is of the size of the 14-15 % non-capsule 12B of `calo` and `yields`.    likely
+     (My first board entry D1 said data and simulation agree. That was wrong: I had added 35 mrad by hand. Corrected on the board.)
+ F7  MEASURED. Width of the edge between two wall groups (lever 92.4 mm): A 15.4+-0.2 to 11.6+-0.2 mm, C 17.1+-0.3 to 11.1+-0.3 mm from 3.1 to ~8 MeV of plastic: ratio 1.33 (A), 1.54 (C); 1/(beta p) gives 1.51.   established as a trend   fig_outer.png
+     The plastic bars are wider still. We did not test them separately. No per-track use.
+
+Q3 dE/dx AND TWO PARTICLES IN ONE CLUSTER
+ F8  MEASURED. 68 % half-width of ln(charge/path), late 12B: A 0.398 -> 0.359, C 0.470 -> 0.375 with the 8 x 8 mm map (map from half the events, tested on the other half). FWHM/peak 0.70 / 0.75.   established   dedx_res.csv, fig_charge.png
+     Heed: electrons 4 MeV 0.345, 8 MeV 0.328, muons 3 GeV 0.321 (FWHM/peak 0.57-0.61). Cosmic lines: A 0.437, C 0.449 with the 12B map. The cosmic setting has a gain ~0.80 of the beam one, and it needs its own map.
+ F9  SIMULATED overlap, two electrons 0-3 mm apart, digitised and reconstructed as one track, 13 % gain spread added. Efficiency at 10 / 5 / 1 % mistag:         likely (simulation only)   pair_boot.csv
+        A total charge    55+-7 / 36+-5 /  5+-5 %      C 72+-7 / 49+-14 /  9+-6 %
+        A truncated mean  72+-7 / 43+-6 / 14+-7 %      C 83+-3 / 72+-4  / 54+-8 %     (mean of the lowest 80 % (A, 4 of 5) or 75 % (C, 6 of 8) of the depth slices)
+        A chi2/dof        65+-5 / 46+-6 / 16+-11 %     C 82+-3 / 74+-8  / 29+-11 %    (NOT usable yet: data chi2 differs from the simulation, A 1.37 against 1.16)
+     Looks: 4 truncation variants in A (57-72 %). I fixed the best one before the test on C. In C the four variants give 79-83 %.
+     So a truncated mean IS better than the total charge. With two added independent tracks instead of real overlaps the total charge gives 75 % (A) and 74 % (C). The old study had 40 % at 10 % (HANDOFF.md:4151).
+     The two-track finder separates only 6 % (A) and 1 % (C) of the pairs closer than 1.5 mm. In A 6 % of single electrons also get a second track, because the re-used noise events contain one.
+ F10 MEASURED. Pointing tracks with a large wall signal (1.6-2.4 x its median) contain a second gas particle in only 0.55+-0.20 % (A) / 0.75+-0.20 % (C) late, 2.0+-0.9 / 2.5+-0.8 % at 8-12 ms.   likely   wallgas.csv
+     CONSEQUENCE: the wall tail of tracked events is made after the gas, not by unresolved e+e- pairs.
+ F11 SIMULATED. The reconstructed charge is linear up to 1.5 MIP. It is 0.72 of the true deposit at 2-3 MIP, 0.60 at 3-5, 0.43 at 5-8, 0.35 at 8-12, 0.20 at 12-25 MIP (A; C within 0.06).   likely   heavy3.py
+     Part of this is charge away from the fitted track. A heavy track cannot be calibrated from its charge.
+
+Q4 CHARGE SPECTRA AND HEAVY TRACKS
+ F12 MEASURED against PREDICTED. The median charge of pointing late tracks changes by -1.1 -> +2.9 % (A) and -1.7 -> +3.7 % (C) between 3.1 and 9.5 MeV of plastic. Heed folded with the simulated energies: -1.5 -> +3.6 %.   established   fig_rise.png
+ F13 MEASURED. Tracks > 5 MIP, own trigger: 1.1+-0.1 % (A), 1.3+-0.1 % (C) at 5-6 ms; 0.17 % (A), 0.23 % (C) after 25 ms. > 10 MIP: 0.21+-0.03 % and 0.01 % (A), 0.37+-0.03 % and 0.03 % (C).   established   fig_heavy_time.png, gain_flash.csv
+     Tracks in a chamber whose arm did not trigger: 4-5 % are > 5 MIP at 3-10 ms, 0.9 % late.
+ F14 SIMULATED. Triggered 12B and capture electrons have the same tail (> 3 MIP 3.5 %, > 5 MIP 1.4-1.5 %), and no particle heavier than an electron is in it. Untriggered capture electrons have more (5.3 % and 2.9 %).   established (Geant4)   heavy_sim.csv
+     (True deposits. They are not directly comparable with F13 because of F11.)
+ F15 MEASURED. Tracks that are present although the arm did not trigger, relative to own-triggered tracks: 21 % (A) and 18 % (C) at 5-6 ms, 2 % at 13-17 ms, < 0.8 % after 25 ms.   established as an upper limit on unrelated tracks   unrel.csv
+     Late it also contains particles that cross two arms (`pairs` finds 0.12 / 0.08 % really random).
+     INFERRED: these tracks give ~1.1 of the ~1.4 % heavy tracks at 5 ms. No proton, alpha or triton population is needed. We cannot exclude one below ~0.3 % of the early tracks.
+ F16 MEASURED. Pointing share (|horizontal residual| < 0.15): A 0.90 late, 0.83 at 13-17 ms, 0.51 at 5-6 ms; C 0.88, 0.76, 0.45. Library captures: 0.87.   established
+     INFERRED: after removing F15, about 35 % of the related tracks at 5 ms come from captures away from the capsule; the library has 8 %. This supports the extra capture source of `yields` and `trigger`.   likely
+ F17 MEASURED. Late tracks that do not point (|residual| > 0.3) carry more charge at the same angle: +10 to +25 % (A), 0 to +12 % (C).   established, cause open   farq.py
+
+Q5 GAS GAIN
+ F18 MEASURED. Scatter per acquisition 3.65 / 3.34 / 3.54 % (A / C / D). Pressure -0.46 / -0.50 / -0.46 %/hPa, outdoor temperature +0.45 / +0.36 / +0.32 %/K.   established   gain_env.csv, fig_gain.png
+     The rest is 2.85 / 2.66 / 3.06 %, and counting statistics alone give 2.64 / 2.66 / 2.96 %. A and C move together (correlation 0.61).
+ F19 MEASURED. Gain against 45 ms: A -3.0+-0.4 % at 8.5 ms, -1.7 % at 15.5, -0.9 % at 27.5, +1.1 % at 67; C -2.8+-0.3, -1.35, -0.6, +0.6 %.   established from 25 ms; likely from 8 ms, where the particle mix also changes   gain_flash.csv
+     D cannot be measured early because of its hot strips. B has no map.
+
+=====================================================================================================
+3. FIGURES
+=====================================================================================================
+ fig_bend.png        True bend of simulated electrons (line) and the error of the fitted bend (points), chamber A.
+                     The error is larger than the bend above 1-2 MeV, and the grey band shows where electrons can trigger.
+ fig_lever.png       Horizontal direction minus the line to the capsule against plastic energy; data points, Geant4 lines (14 mrad resolution added).
+                     The trend agrees. The data are wider at every energy, and more so in C.
+ fig_outer.png       Width of the edge between two wall groups against the simulated 1/(beta p) of the same plastic-energy bin.
+                     C follows the proportional line; A rises less steeply.
+ fig_charge.png      Charge per path of late tracks with the gain map, Heed without detector effects, and the sum of two tracks.
+                     One- and two-particle shapes overlap strongly between 1.2 and 2.5 MIP.
+ fig_rise.png        Median charge per path against plastic energy; the line is Heed folded with the simulated energies, normalised at 4 MeV.
+                     The relativistic rise is seen with the predicted size.
+ fig_heavy_time.png  Fraction of tracks above 5 MIP (top) and share of unrelated tracks (bottom) against time since the flash.
+                     Both peak at 5-6 ms and fall together.
+ fig_gain.png        Gas gain against pressure (top) and against time since the flash (bottom).
+                     The three chambers follow the pressure together; the gain still recovers at 70 ms.
+
+=====================================================================================================
+4. WHAT DOES NOT AGREE, RANKED, AND THE TEST ON EXISTING DATA OR SIMULATION THAT DECIDES
+=====================================================================================================
+ D-1  The late direction residual is too wide (F6), in the core by 7 % (A) and 11 % (C). Candidates: non-capsule 12B, more material than modelled, a source more extended than the drawn capsule.
+      TEST: add `calo`'s simulated plastic-born 12B at its 14-15 % share, use the measured capsule pose, digitise, and compare tail and core. If the core stays wide, scale the scattering material in front of the gas and compare the energy dependence.
+ D-2  A third of the related tracks at 5 ms do not come from the capsule (F16), four times the library. TEST: run the same pointing cut on the `simroom` samples. A correct source must give 0.57 pointing at 5 ms as well as the trigger rate.
+ D-3  Non-pointing late tracks carry 10-25 % more charge in A and less in C (F17). Slower electrons, two particles, or bad angles could do this.
+      TEST: the same plot for `calo`'s plastic-born 12B, and for data with the opposite chamber required.
+ D-4  The overlap flag (F9) rests on simulation. The chi2 of single tracks differs between data and simulation, and A performs worse than C. TEST: overlay two real late tracks of run_145 at the waveform level, reconstruct them as one, and repeat.
+ D-5  The bend spread of the C y view is 0.50+-0.05 mm, against 0.28 in A. TEST: `bend_sim.py C`, not run.
+ D-6  The wall-group edge in A widens less at low energy than 1/(beta p) (F7). A constant term of the A alignment would do this. TEST: digitised 12B through outer.py.
+
+=====================================================================================================
+5. CONCRETE FIXES (I changed nothing in the repo)
+=====================================================================================================
+ - sept26_prelim_analysis/pass1_tracks.py:142 (read): offer a column q_rel, the charge per path in units of the late median. The code is gain_apply.py:rel_charge, tables gain_env.csv, gainmap_A.csv, gainmap_C.csv, gain_flash.csv.
+   Check done: medians are flat within 0.4 % from 8 to 76 ms, widths 0.359 / 0.374, 0.25 % of the tracks have no gain value. It covers A and C in beam sub-runs only.
+ - HANDOFF.md:4151, sept26_prelim_analysis/make_status_oct15_deck.py:513, ntof_calorimetry/PLAN.md:490: "40 % at 10 % mistag" was for uncorrected charges. Add: pass 2 gives 72 / 83 % (A / C) in simulated overlaps, still useless for selecting 0.4 % pairs.
+ - Any cut on "heavy" tracks before ~15 ms must treat unrelated tracks as background (unrel.csv).
+ - No Condor job is needed for these conclusions.
+
+=====================================================================================================
+6. WHAT I DID NOT DO
+=====================================================================================================
+ - No simulation of protons, alphas or tritons in the gas. Therefore I give no efficiency for them. A threshold at 10 MIP is passed by 0.01-0.03 % of the late tracks and 0.2-0.4 % of those at 5-6 ms, but F11 shows that their charge would be strongly underestimated.
+ - No digitised muons for the bend. Cosmic data are the only straight-track control, and they come from the noisy period.
+ - The bend and overlap samples are small (A 1000 and 1000, C none and 600). The digitiser uses the response that the fit also uses, so all simulated resolutions are optimistic.
+ - No gain table for D before 25 ms and none for B. No separate calibration of the gain against the mesh voltage; the gain per acquisition absorbs it.
+ - The plastic bars were not used as an outer lever arm.
+ - The capture library has too few triggered electrons above 6 MeV of plastic to compare there.
+ - Plastic energies use the older MIP-anchored calibration (calib_plastic_e.json), not the new edges and scales of `scint`.

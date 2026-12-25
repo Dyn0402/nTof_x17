@@ -1,0 +1,94 @@
+ROLE yields -- PHYSICS YIELDS AGAINST TIME, ABSOLUTE, DATA AGAINST EXPECTATION          2026-12-25
+Folder: /media/ucla/work/ntof_pass2/holistic/yields/   Rates are "per pulse" = per nominal pulse of 7e12 protons, sum of the four arms, 1-79 ms, unless stated.
+Triggers are EMULATED from the full n_TOF pulse trees (wall group AND plastic bar at scint's equal-rate edges 29/37/40/40 and 120/142/160/137 mV). They have no DREAM dead time. Sample: 41 production runs, ~7800 bunches,
+~7300 nominal pulses (own reduction plus calo's trg3; both give the same rates to 1 %), 14 beam-off runs (3247 s of live time) for cosmics, about 30 early runs, and 1876 windows without protons.
+
+1. THE ANSWER IN TEN LINES
+ 1. After 25 ms we understand what we measure. The triggers are 12B plus cosmics. 12B gives 93 +-5 triggers per pulse. 15 +-2 % of it does not come from the capsule, so the capsule gives 79 +-5 against 76 predicted (+-35 %, cross section and flux).
+ 2. Before 20 ms we do not understand the rate. Captures give ~270 triggers per pulse. Geant4 gives 26 (capsule aluminium 19, chambers and frames 7). Data over prediction is 6 to 13 in every time bin from 1 to 7 ms.
+ 3. The missing source needs the capsule. With no target the capture rate falls to 0.13 +-0.01, with B4C to 0.25 +-0.02 of production. The beam dump as the main source, which I proposed at 12:16, is refuted.
+ 4. Its time shape is that of the neutron flux without a 1/v cross section. Neutrons scattered by the capsule and captured nearby have this shape. This is an inference. The capturing material is not identified.
+ 5. Everything is proportional to protons: dedicated / parasitic = 0.985 to 1.005 (+-0.003 to 0.006) in six time windows from 1 to 79 ms. No narrow structure above ~1 % is seen between 2 eV and 3 meV.
+ 6. The 12B lifetime is 29.7 +-0.2 (stat) +-0.5 (capture tail) ms against 29.14. Arms, runs, energies and pulse classes agree. The tail of the cold-neutron flux below 2 meV sets the error.
+ 7. 12B follows the carbon. For B4C we expect 0.33 (no-target value plus carbon mass) and measure 0.31 +-0.03.
+ 8. 2 cm of lead halves the captures (0.41 and 0.48) and leaves 0.72 and 0.88 of the 12B. So the 29 ms part comes from fast neutrons and the early part from slow ones.
+ 9. 28Al activation is seen in the singles: 7.5 +-0.1 Hz of wall singles per pulse, with a second, ~10 s component (16N is the best candidate, 6-7 sigma). 8Li is a 3.3 sigma hint in the triggers. 12N, 13B, 9C and 9Li are not seen.
+10. Yields per proton rise by 5-7 % (captures) and ~4 % (12B, tracks) from 22 July to 10 August. A gain change explains 1-2 %. The rest is common to all arms and not explained.
+
+2. TABLE OF FINDINGS
+ what                                              size +- error                                   status        consequence
+ cosmic trigger rate (beam off)                    23.46+-0.15 Hz (4 runs, 1087 s, used in all fits); all 14 runs 23.59+-0.09; A 5.89 B 5.90 C 5.97 D 5.70   established   1.9 triggers per 80 ms window; scale with windows, not with protons
+ 12B triggers per pulse                            89.2+-0.4 (fit 1-79 ms), 97+-0.6 (fit >=35 ms)  established   93+-5, the spread is the capture-tail model
+   per arm A/B/C/D (fit 1-79 ms)                   22.3 / 22.2 / 21.9 / 22.8 (+-0.12)              established   prediction 16.7 / 21.1 / 20.5 / 17.8: A and D are 30 % above, B and C 5 %; A's edge is the highest and the most sensitive
+ share of 12B not from the capsule                 0.154+-0.014 stat, +-0.02 gain matching         likely        agrees with calo's 14.3+-2.2 % (two-arm events), an independent method
+ capsule 12B, data / prediction                    1.04 +-0.06 (data) +-0.35 (prediction)          established   the prediction (860 atoms per pulse) needs a better 12C(n,p) cross section
+ 1/v captures per pulse                            26+-2 (fit), 17 to 52 for other capture models  likely        Geant4: 19.6+-1.1 capsule + 7.4+-0.7 other; the agreement depends on the model of the flux-shaped part
+ flux-shaped captures per pulse                    243+-3, extra path 12 % (0.10-0.14) = 2.3 m     established   as a rate. Not in any Geant4 sample. The path assumes the Ph4 flux peak position
+ no target / production (A, C)                     captures 0.132+-0.012, 29 ms part 0.154+-0.014  established   the early source needs the capsule; run 224345-353, 1087 pulses
+ B4C / production                                  0.252+-0.017, 0.314+-0.034                      established   5 runs, 2373 pulses
+ "Marex" / production                              0.77+-0.05, 0.45+-0.12                          likely        poor spectrum match (chi2 up to 1640/57): a different source mix; the sample is unknown
+ 3He + lead filter / production                    a 0.41+-0.03, 0.72+-0.07; b 0.475+-0.007, 0.875+-0.03  likely the plastic HV changed between a (224470) and b (224473/474); same-period 3He without lead is 0.86 and 0.90
+ dedicated / parasitic per proton                  1.002 0.997 1.001 1.005 0.985 0.997             established   windows 1-2, 2-4, 4-8, 8-12, 12-25, 25-79 ms
+ residual of the four-component fit                smooth, +-5 % around the thermal peak           open          the measured peak is a little narrower than flux x model; no narrow line at the Al edges (3.7, 5.0 meV)
+ 12B lifetime                                      29.96+-0.19 (tail predicted), 29.27+-0.18 (no tail) established from 35 ms; calo's unbinned fit gives 29.0+-0.2
+ slow part above cosmics inside the beam window    3 to 12 +-3 Hz per pulse                        open          compatible with 8Li, but the size follows the tail model
+ 28Al in wall singles (>=15 mV)                    7.46+-0.11 Hz per pulse, chi2/dof 1.00           established   2.97 without it; 1450 counts per pulse. It tests the thermal flux at the counters
+ second activity in the singles                    26+-4 Hz per pulse at tau = 10.3 s              likely        dchi2 = -59 for one parameter; best lifetime 7-20 s. 16N; 20F (16 s) and 11Be (20 s) are not excluded
+ triggers without protons, 1.2 s after a pulse     33.9+-3.0 Hz against 23.5                       likely        8Li: 17.5+-5.3 Hz per pulse = 21+-6 triggers per pulse; my rough expectation is ~4
+ rise of the yields over the campaign              captures 157 -> 172, 12B 97 -> 101              established   cause open
+ dump as the main early source                     --                                             refuted       rate goes down, not up, without the capsule. simroom: the dump is borated
+
+ LIFETIMES (extra.csv, expect.csv, zero2.log). "triggers per pulse"; limits are 95 %. The expected values use integral cross sections I estimated, good to a factor ~3 except 12B.
+  nuclide  lifetime (mean)  expected  measured
+  12B      29.1 ms          75        93+-5
+  12N      15.9 ms          < 0.2     above 8.5 MeV, parasitic pulses: < 0.14.  Dedicated pulses give 0.14+-0.04, which calo shows is pile-up (it goes with the square of the intensity)
+  13B      25.0 ms          0.7       < 7 (cannot be separated from 12B)
+  9C       183 ms           < 0.2     < 5.0
+  9Li      257 ms           0.3       < 6.0
+  8B       1.11 s           < 0.2     not separable from 8Li
+  8Li      1.21 s           4 (3He), 27 (B4C)   21+-6 in windows without protons; < 22 from the tail inside the window
+  6He      1.16 s           --        beta end point 3.5 MeV, below or at our edges: no triggers. Not separable from 8Li in the singles
+  16N      10.3 s           ~2        triggers -4+-5 (-0.41+-0.47 Hz); seen in singles
+  11Be     19.9 s           4 (B4C)   triggers 3+-4 (3He runs)
+  28Al     194.5 s          none      triggers 0.01+-0.02 Hz per pulse; seen in singles
+
+3. FIGURES
+ fig_time_spectrum.png    Triggers per ms against time since the flash, 1-79 ms, with the absolute prediction (band, no free parameter) and the four-component fit.
+                          The prediction is 25 % low after 30 ms and a factor 6 to 13 low before 7 ms.
+ fig_configurations.png   Capture part and 29 ms part for each target, relative to 3He production, at matched plastic gain.
+                          12B follows the carbon mass, and the captures need the capsule. Lead halves the captures and removes little 12B.
+ fig_linearity.png        Dedicated over parasitic triggers per proton against time.
+                          The ratio is 1 within 1 % at all times, after subtraction of the accidentals. Without that subtraction calo sees 5 % more in dedicated pulses before 12 ms.
+ fig_run_yields.png       Captures, 12B, DREAM triggers and gated tracks per proton against run number.
+                          All four rise slowly together; the access (27 July) and the lead removal (4 August) make no sharp step.
+ fig_afterpulse.png       Left: wall singles against the 28Al activity index. Right: triggers in windows without protons against the time since the last pulse.
+                          28Al is clear. The excess of triggers at 1.2 s is the 8Li hint.
+ TABLES: runs.csv (all runs), run_yields.csv, model_fit.csv, cfgsplit.csv, gainmatch.csv, tau.csv, extra.csv, expect.csv, zero_table.csv, al28.csv, drift.csv, pbfilter.csv, absg4.csv, trkrun.csv
+
+4. WHAT DOES NOT AGREE, RANKED, AND THE TEST THAT DECIDES
+ (1) The early capture rate, data 270 against 26 per pulse. Any model must give 269 / 35+-4 / 67+-5 triggers with 3He, no target and 2.5 mm B4C, the flux shape, the 28Al singles (7.5 Hz per pulse) and trigger's observables (outward, wall > 1.6 MIP 0.40, crossed cells 3 %).
+     My estimate of the far hall is only 20-40 and simroom's is 10-25. A strong absorber near the counters (simroom: chlorine in PVC tape or cable) or neutrons slowed down in the counters is the next hypothesis. Test: simroom's Geant4, first the wrapping variant, then neutrons above 2 eV.
+ (2) Prediction of the 12B yield. The error is 35 %. Test: fold evaluated 12C(n,p) cross sections with the Ph4 flux above 14 MeV. The capsule yield of 79+-5 is then a measurement of the average cross section.
+ (3) 12B in A and D is 30 % above the prediction, in B and C 5 %. Test: scan the per-bar edges inside scint's errors, and add the plastic-born 12B per arm to the simulation.
+ (4) 8Li at 21+-6 against ~4 expected. Test: 36 more runs have windows without protons (zerolist.txt; lx_zero2.py is ready, ~3 min per run on lxplus). The error would fall to ~2. The B4C runs should show ~7 times more 8Li from 11B(n,alpha).
+ (5) The 5-7 % rise per proton. Test: compare with the proton-independent flash amplitude (flash_pull tables) to separate the proton count from the detector.
+ (6) The +-5 % residual at the thermal peak. Test: vary the moderator temperature of the flux model, or use the 3He-gas or PPAC beam monitor shape if it is on disk.
+
+5. FIXES TO CODE AND TABLES
+ - ntof_b4c_target/README.md:25 and ntof_b4c_target/make_b4c_deck.py:205 say that runs 224451-224455 cover the B4C night. The B4C runs are 224450-224454. 224456 already has the 3He rate, and 224455 started after the access (12:02 on 15 July) and has no wall x plastic pairs.
+ - Beam-off runs 224622, 224627, 224651, 224658 and 224706 contain windows that caught a real beam flash at a random phase (16 of 382 windows in 224622, 4 of 2615 in 224706). Remove windows with more than 12 triggers before using them as cosmics.
+ - Run 224529 has walls or plastics off (0.2 Hz of triggers against 23.5 of cosmics), and 224528 has empty scintillator trees. Leave both out.
+ - Late 'tracks per trigger' and trigger rates must include match's zero-hit triggers. With trigger's corrected livetime_sub.csv the 4-6 % steps between runs vanish (trkrun.csv).
+ - yields/g4_cap_arms.parquet (lib.g4cap) misses ~45 % of the simulated triggers because it asks for a particle in the gas. Use calo/sim/lib (absg4.py) for absolute rates.
+ - In the simulation the thermal scattering law is off by default (simroom, "--no-ts"). It matters for scattering in the CFRP.
+
+6. WHAT WAS NOT DONE, AND LIMITS
+ - The early configurations have 20 ms windows and other plastic gains. The gain matching assumes the same shape of the plastic spectrum. The 3He runs of 15-21 July come back at 0.86-0.90 instead of 1, so these ratios have a systematic error of 10-15 %.
+ - In the no-target runs only A and C had usable plastics.
+ - The hall estimate (20-40 triggers) is a solid-angle estimate by hand, good to a factor 3. It is not a simulation.
+ - Resonances of Cd, Bi, W, Ag and Co lie above 2 eV (before 1 ms), inside the flash-recovery time. We cannot test them with these data.
+ - The slow activity of a run was looked at only for 5 production runs. The decay after the beam stops was not followed in a dedicated beam-off run.
+ - Lifetimes per run and for the B4C runs are not possible: the window of the B4C runs is 20 ms.
+ - Tracks per proton use trigger's live time as given. Chamber B was not analysed (drift supply).
+ - Condor was not used, and nothing outside this folder was changed on the desktop. The reductions remain on lxplus in /tmp/dneff_yields (copy: coinc/, z2/); no process of mine is running there.
+SCRIPTS: lx_reduce.py, lx_zero2.py (lxplus); trigcache.py, combo.py, runs.py, model.py, tau.py, const.py, extra.py, gainmatch.py, cfgsplit.py, pbf.py, b4c.py, zero2.py, al28.py, tauX.py, runplot.py, drift.py, trkrun.py, absg4.py, hall.py, expect.py

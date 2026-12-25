@@ -1,0 +1,2 @@
+import numpy as np,pandas as pd
+M=pd.read_parquet('cache/thru.parquet'); M=M[M.col&~M.cosmic&(M.ms>=25)]; t=pd.read_parquet('cache/far_A.parquet',columns=['run','ms','s','cosmic']); n=t[~t.cosmic&(t.ms>=25)&(t.s.abs()<30)].groupby('run').size(); r=M.groupby('runA').size(); q=pd.DataFrame(dict(n=n,r=r)).dropna(); q=q[q.n>8000]; p=q.r.sum()/q.n.sum(); q['f']=q.r/q.n; print((q.f*100).round(2).to_dict()); print('mean %.3f %%'%(100*p),'chi2',((q.r-q.n*p)**2/(q.n*p)).sum(),len(q))

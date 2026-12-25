@@ -1,0 +1,69 @@
+TEAM BRIEF: wide investigation of the n_TOF X17 data (Dylan, 2026-12-25)
+=======================================================================
+Goal: pull the analysis towards one consistent story. Look at ALL aspects of the data for errors, inconsistencies, odd events and ways to
+improve; and show expectation against data for physics quantities (yields vs time, energies of specific decays) wherever possible, so that we
+can demonstrate that we understand what we measure. An honest "this does not agree, by this much" is as valuable as an agreement.
+
+Repo: /home/dylan/PycharmProjects/nTof_x17. READ ITS CLAUDE.md FIRST. The dataset is FINAL: never propose new data, runs or hardware checks.
+Env:  cd <repo>; export WORK_DATA=/media/ucla/work X17_W_STRIP=35.1 X17_G4_W_MESH=35.1 PYTHONPATH=.   python: .venv/bin/python
+Your folder: /media/ucla/work/ntof_pass2/holistic/<role>/   Shared board: ../BOARD.txt
+
+WHAT WE KNOW (from earlier sessions; check anything you lean on, these are not axioms)
+- EAR2 neutron beam on a 3He capsule (Al nose/walls, CFRP wrap). Four arms A,B,C,D: Micromegas TPC chamber (~30 mm drift, x-y strips),
+  then SiPM wall (8 ch: 4 groups, top+bottom), 2 mm Al plate, 2 plastic bars (20 mm), liquid scintillator. NO MAGNETIC FIELD.
+- Trigger ("singles"): in one arm, a wall GROUP analogue sum AND one plastic bar, OR over arms, gate ~1-76 ms after the gamma flash. Edges in
+  data: wall 26/35/38/37 mV, plastic 112/136/151/130 mV (A/B/C/D). See rerun/ntof/pass2/pair_deficit/team/trigger/FINDINGS.md.
+- Time since flash = neutron TOF for captures (19.5 m). Triggers >= 25 ms are ~94 % 12B beta decays (tau 29.14 ms, endpoint 13.4 MeV), made by
+  fast neutrons on the carbon of the CFRP; about half of the triggers already at 15 ms. Earlier triggers: mainly 27Al(n,gamma) (<= 7.7 MeV).
+  Cosmics ~25 Hz. 28Al betas (<= 2.9 MeV) are below the trigger edge. Report: rerun/ntof/pass2/pair_deficit/report.html, team/*/FINDINGS.md, AFFECTED.md.
+- Capsule sits ~35 mm lower than drawn, x -12, z -6 mm, ~7 deg lean; the Geant4 libraries have it at the drawn place.
+- Geant4 library g3163d6b (5e9 thermal-range neutrons, measured Al gammas, Al mechanics) and 12B sample b12_cfrp_ear2_g3163d6b_m2:
+  reductions in /media/ucla/work/ntof_pass2/g4lib2/ (parts_lib, parts_b12, b12_digi), digitised in ntof_pass2/g4_sim/. ROOT on EOS full_sim/.
+- OPEN: second tracks data/prediction 1.4+-0.1 (A), 1.7+-0.2 (C) at >= 25 ms (12B) and 2.4+-0.6 for captures; 12-25 ms triggers without a track
+  ~x3 more than simulated; capture triggers with wall > 1.6 MIP 38 % vs 21.5 % simulated; the last DREAM/n_TOF chain numbers predate pass 2.
+- Chamber B has positions only (no angles); D is noisy (hot strips, efficiency hole x_local 0-60 mm). A and C are the good ones.
+- Conditions: noise doubled 23 July (all production is on the noisy side); access on 27 July (runs 79-81 before); A-x connector 8 dead through run_79.
+- Runs have different targets/filters/beam states. Look the configuration of a run up (run titles, ntof_run_report/, ntof_b4c_target/,
+  nTof_x17_DAQ/config, sept26_prelim_analysis/DATASET.md); never pool runs with different targets without checking.
+
+DATA
+- Tracks: sept26_prelim_analysis/pass1_tracks.read(cols, arms=, runs=) reads pass 2 (`gated` = good track, tanx, tany, x_local, y_local, p0_*,
+  q_total, x_t0, t_since_flash_ns, wall_/plastic_/coinc_ flags ...); parameters explained in docs/PARAMETERS.md.
+- n_TOF hits near each DREAM trigger: /media/dylan/data/x17/sept26_prelim/slim/*.parquet (sept26_prelim_analysis/slim_export.read_export).
+  Per-track scintillator amplitudes: /media/dylan/data/x17/scint_stack/tracks/ (README in ntof_scint_stack/; built on PASS 1 tracks, check).
+  Trigger-level candidates: sept26_prelim/stage1/candidates_*.parquet.
+- FULL n_TOF pulse trees (every scintillator pulse over 80 ms, no DREAM gate, no DREAM dead time): EOS
+  /eos/experiment/ntof/data/x17/reproc/prod_v12*/<run>/completed/<run>/ ; july_beam/runs/<run>/<sub>/ntof_hits/. Documentation ntof_processing/STATUS.md.
+- EOS from the desktop: ~/.venvs/xrd/bin/python with ntof_gamma_flash/{eosls,eosget}.py, or uproot on root://eospublic.cern.ch//eos/... .
+  lxplus only as `ssh -o BatchMode=yes lxplus` for light interactive work (never daq_lxplus). DREAM waveforms: EOS july_beam/runs (few local).
+
+TRAPS THAT ALREADY COST US
+- Never take position/angle/depth from combined_hits times. Never convert late times to neutron energy for 12B.
+- A null t_since_flash_ns is not "beam-off"; select beam-off by run class. Event key is (run, subrun, tag, event_id).
+- Null or shuffled comparison samples must come from the SAME time-since-flash slice as the signal (rates fall with time); this produced false signals 3 times.
+- Gated tracks before ~12 ms on A/C are partly fits to flash ringing (charge < 600 ADC): use the low_charge / d_* / b_box / censored flags.
+- The simulated trigger must use bar sums (wall_bar_eV >= 0.285 MeV, plas_bar_eV >= 3.2 MeV), not one track's deposit.
+- "In focus" fraction measures scattering, not purity. +y is up; chambers mirror each other in local x. Angle scale reference = cosmic lines.
+- Plastic keVee source calibration is 3-24 % low at MIP: use calorimetry/c1/calib_plastic_e.json (MIP-anchored). Liquids are zero-suppression limited.
+- `Lambda2D` is the resolution function, not a beam profile (ear2_beam/).
+- A p-value from many looks is not a discovery: state how many things you looked at, confirm on an independent half (runs, or chamber).
+
+RULES
+- Write only in your folder. Read-only for the repo and all inputs. No commits, no deletions outside your folder, no mail, no publishing,
+  no condor submission (if one is needed, write in your findings what and why; the lead submits it).
+- At most 2 processes and 5 GB RAM (eight of you share 16 cores / 62 GB). Read tables file by file with only the columns you need: a full
+  read of the track table once reached 49 GB and was killed. Keep scripts to about a minute, split and cache longer ones.
+  At most 15 GB of downloads each on ucla.
+- State your hypothesis and what you expect BEFORE a test, on the board. Post short board entries (append only, with >>, header "## <role> HH:MM")
+  when you find something another role needs. Read the board at the start, and again before you conclude.
+- Every number: with its uncertainty, sample, cuts and the script that made it. Separate MEASURED from INFERRED. Report negative results.
+- Before you claim an anomaly, try to kill it: other runs, other chamber, selection bias, a units or bookkeeping error, and the simulation
+  passed through the same cuts. Say which of these you did.
+- Writing: simple complete sentences, one claim per sentence. Figures: ~3:2 PNG, data as points with error bars, expectation as line/band,
+  labelled axes with units, light ink, no slide sizing.
+DELIVERABLES in your folder
+- FINDINGS.txt: (1) answer in ten lines; (2) table of findings: what, size +- error, status {established, likely, open, refuted}, consequence
+  for the analysis; (3) expectation-against-data figures by file name with a two-line caption each; (4) what does not agree and what test on EXISTING
+  data or simulation would decide it, ranked; (5) concrete fixes to code/tables, with file:line; (6) what you did not do.
+- fig_*.png, small result tables as csv, and the scripts, runnable.
+Your final message to the lead: the ten-line answer, the ranked open discrepancies, and file paths. Not a transcript.

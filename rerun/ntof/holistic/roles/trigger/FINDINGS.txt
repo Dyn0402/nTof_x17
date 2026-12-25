@@ -1,0 +1,90 @@
+FINDINGS, role `trigger`                                                       25 Dec 2026
+All rates are dead-time corrected. "Early rest" = own-arm triggers at 8-14 ms after subtraction of 12B and cosmics (45-74 ms sample x exp(-t/29.14 ms)).
+Runs >= run_84 unless stated. Edges: `scint`'s measured mV and MeV edges per bar and group. The simulation passes the same edges (smeared) in every comparison.
+
+1. ANSWER IN TEN LINES
+ 1. The DREAM trigger is understood. The n_TOF pulse trees, a wall x plastic emulation and a busy model, given only the flash, predict 87.3 recorded triggers per bunch. DREAM recorded 88.4 (5632 bunches, 28 runs; rms difference per bunch 1.8).
+ 2. When DREAM is free, it records 99.7-99.8 % of the emulated triggers after 12 ms. Before 8 ms about 5 % are missing. The extra triggers (3-6 %) are pulses just below our hard edges. No other trigger source exists.
+ 3. DREAM is dead for 205 us per trigger and reads at most 4 events per 1172 us. It has two buffers in run_79/81 and one from run_84. Live fraction, dedicated / parasitic: 0.08 / 0.16 at 6-7 ms, 0.32 / 0.52 at 12-13, 0.73 / 0.84 at 25-28, 0.93 / 0.96 at 70-74.
+ 4. 291,328 real triggers without any Micromegas hit are absent from our tables, 99.7 % of them after 20 ms. Late rates and the late denominators of "tracks per trigger" were 4.5 % too low.
+ 5. The trackless triggers at 5-25 ms are not accidentals (linear in intensity), not lost tracks of A and C after 9 ms, and not captures in the capsule. They look like captures in the material of and around the arms: gammas whose electron starts in or near the wall.
+ 6. 12B plus such captures predicts the track fraction of A and C from 9 to 30 ms within 0.03 (absolute) without a parameter fitted to it. Only the RATE of these captures is not explained: it is ~8 times the Geant4 rate.
+ 7. Gammas from the beam dump are refuted by direction: 44 % of them would cross the counters inward. The early trackless triggers go outward.
+ 8. The 12B part of the own-arm triggers has a gated track in 0.709 (A), 0.587 (C), 0.457 (D), 0.127 (B, positions). Geant4 allows 0.92. The implied chamber yield is 0.77-0.85 (A), 0.64-0.70 (C), 0.49-0.55 (D), ~0.14 (B).
+ 9. Opposite-arm triggers are 90+-2 per 1e5 triggers late, against 2+-2 simulated for capsule 12B (`calo`). In A-C they are single particles that cross the set-up: the share of simultaneous particles is < 7 % (95 %).
+10. Nothing in the two-arm triggers points to a pair signal. The two-arm trigger alone cannot show one: the crossing particles outnumber any 3He pair by orders of magnitude.
+
+2. TABLE OF FINDINGS
+ #   what                                                   size +- error                                             status        consequence
+ T1  free-running prediction / recorded, per bunch           0.987 (0.98-1.004 in every run), rms 1.8, corr 0.994; 0.990 in 4 runs added after the model was fixed       established   the emulation can replace DREAM for rates (freepred.py)
+ T2  recorded | emulated and free (>= 1.15 x edges)          99.3 % 12-16 ms, 99.73 % 16-25, 99.8 % after 25 ms         established   no loss of late triggers (emu2.py)
+ T3  the same, early                                        94-95 % at 1-2 and 4-8 ms, 97 % 2-4 and 8-12 ms            established   a quarter of the misses follow another trigger within 1 us; the rest is open (left.py)
+ T4  run_135, run_141 late misses                            1.2 / 1.8 %, mostly arm D group 4                         likely        the edge of D group 4 is higher there; harmless for A and C
+ T5  zero-hit triggers are genuine                           295 of 295 (run_135) match an emulated trigger < 30 ns     established   add them to every denominator after 20 ms (zero.parquet); arm shares A 0.18 B 0.42 C 0.22 D 0.18
+ T6  late (>= 28 ms) rate per proton, run to run             rms 2.6 % -> 1.7 % after adding them                      established   the 4-6 % steps of the runs 122-160 were these triggers, not physics
+ T7  true rate, dedicated / parasitic per proton              1.00-1.01 at 8-20 ms (12-13 ms: 1.110 / 1.115 kHz)         established   no visible random wall x plastic coincidences (`yields` finds the same)
+ T8  old 24 Dec clock (TD = 0.3 ms)                          20 % low at 12-14 ms, x4 low at 3-6 ms                    established   use livetime.csv
+ T9  track fraction, early rest, A / C (raw)                  0.100 / 0.116; after chamber yield 0.13 / 0.18            established   Geant4: capsule captures 0.49+-0.01, other parts 0.125+-0.015
+ T10 crossed wall group and bar                              3.0-3.4 % all arms; late tracked 0.1 %                    established   Geant4: capsule 1.0+-0.3, other parts 1.9+-0.6, dump 1.0+-0.7 %
+ T11 wall > 1.6 MIP, early trackless                          0.40-0.43                                                established   Geant4: capsule 0.146+-0.010, other parts 0.29+-0.02, dump 0.61+-0.03
+ T12 t(plastic) - t(wall), early trackless - late tracked     A +0.07 B -0.01 C +0.04 D -0.09 ns, +-0.05 syst           established   Geant4: other parts -0.01+-0.02, dump -0.33+-0.04. Particles that cross two arms calibrate it: inward = -0.2 (A), -0.4 to -0.55 ns (B, C, D)
+ T13 early trackless triggers = captures in / near the arms   shape of T9 and T12 agrees; T11 is 4 sigma off            likely        `simroom` should require T9-T12 of any new source, not only the rate
+ T14 dump gammas as main early source                         -                                                        refuted       by T12, and by `yields`' runs without a target
+ T15 all early captures in the capsule                        predicts 0.50 / 0.39 (A / C) at 12-13 ms, seen 0.335 / 0.254  refuted
+ T16 chamber health early (tracks with plastic > 8 MeV)       A 0.98+-0.05 at 12-13, 1.0+-0.1 at 9-12, 0.72+-0.08 at 6-7, 0.47+-0.05 at 4-5, 0.20+-0.03 at 2-4 ms; C 0.91+-0.12 at 12-13, 0.6-1.0 at 7-12
+                                                                                                                      established   A and C are healthy after ~9 ms (`tracks`' tag and probe agrees). Below 7 ms they lose tracks
+ T17 D early (same test)                                      0.17+-0.07 at 12-13, 0.62+-0.08 at 16-18, 0.86+-0.10 at 20-22 ms  established   do not use D tracks before ~26 ms
+ T18 late track fraction depends on the cell                  same side 0.55-0.82 (A), crossed 0.12-0.17 (A)             established   crossed cells are not capsule electrons; a cut on them removes 0.4 % late, 3 % early
+ T19 opposite arms, 40-74 ms                                 90+-2 per 1e5 (A-C 37+-1, B-D 53+-1); full trees 72+-11     established   accidentals and cosmics subtracted
+ T20 adjacent arms, 40-74 ms                                 46+-2 per 1e5 (four pairs); full trees 42+-11              established   capsule 12B gives 4+-2 (`calo`); 12B born in the counters is the candidate
+ T21 two arms early, 3-12 ms                                 opposite 12-22 per 1e5, adjacent 7-16, errors 3-5           established   accidentals are 50-80 % of the raw coincidences there
+ T22 two arms at 1-3 ms                                      2.6+-0.3 Hz per 1e12 p, 12B extrapolation 0.6              likely        a real prompt early component (cascade gammas or fast neutrons); one look, not confirmed on a second half
+ T23 A-C: simultaneous particles                             best fit 0 % (25-40 ms, < 3 %) and 4.5 +1.5 -2.5 % (40-74 ms, < 7 %)  established   95 % limits; the B-D fit is unstable (offset moves with the run) and gives no result
+
+ Q1, summary. Live fraction per run, sub-run and intensity class: livetime_sub.csv (k_all / (k_live / live_ms x ms_total)). Campaign: livetime.csv.
+ Q3, positions. Late track fraction by wall group (rows 1-4) and bar (1, 2): A .55 .12 / .80 .33 / .68 .82 / .17 .67;  C .36 .11 / .75 .28 / .44 .62 / .13 .67;  D .50 .08 / .70 .30 / .12 .30 / .06 .51;  B .05-.16.
+ Q3, energy. Late track fraction falls with the plastic signal: A 0.77 at 3-5 MeV, 0.67 at 6-7, 0.45 at 8-10, 0.13 above 10 (cosmics take over). MeV here is the muon scale, linear.
+ Q3, meaning. The lower number of the yield range assumes that all late 12B is born in the capsule. The upper one assumes 14 % born in the counters (`calo`, `yields`) and removes the 5-6 % of tracks that miss the capsule (`tracks`). This correction is INFERRED.
+ Q4, expectation. 3He(n,g) gives 0.025 captures per nominal pulse (`calo`/he3.py). With ~3e-3 pairs per capture (assumed, order of magnitude) this is ~7e-5 pairs per pulse, ~20 in the campaign before any acceptance.
+     Opposite-arm triggers are 0.008-0.02 per pulse in each time window of fig_multiarm.png. So a pair or X17 search needs tracks and vertex, and the crossing time cut below.
+
+3. FIGURES
+ fig_livetime.png       Left: live fraction of DREAM against time for both intensities. Right: recorded and dead-time-free rates per proton.
+                        The corrected rates of the two intensities lie on each other, which tests the correction and shows that the triggers are linear in the intensity.
+ fig_prediction.png     Left: recorded against predicted triggers for each bunch. Right: emulated coincidences, the busy-model prediction (line) and the recorded triggers (points) against time.
+                        The model accepts by itself. It knows only the flash and the scintillator pulses.
+ fig_trackfraction.png  Left: own-arm triggers with a track, against 12B + captures near the station (line) and against captures in the capsule only (dotted). Right: all four chambers.
+                        The 12B part, its track fraction and the total rate come from the data. The capture mix is from `yields`, the capture track fractions from Geant4. Below 9 ms A loses tracks (T16).
+ fig_source.png         Direction, crossed cells and wall tail of the early trackless triggers (squares) against simulated sources (circles).
+                        Captures in the other parts of the set-up fit the direction. The data have a larger wall tail and more crossed cells.
+ fig_multiarm.png       Left: two-arm triggers against time, opposite and adjacent arms. The grey line is the capsule 12B simulation. Right: wall-wall time difference of A-C triggers.
+                        The two peaks are particles that cross from A to C or from C to A. Two particles from the capsule would sit at the dotted line.
+
+4. WHAT DOES NOT AGREE, RANKED, AND WHAT DECIDES IT (existing data or simulation only)
+ D1. RATE of the early trackless triggers: ~240 per nominal pulse against ~7 in Geant4 outside the capsule. Test: `simroom`'s room and wrapping variants (hydrogen-bound scattering, neutrons above 2 eV, chlorine or other absorbers at the counters).
+     A variant is right only if it also gives T9-T12. The wall tail (0.41) and the crossed cells (3 %) ask for captures or conversions closer to the counters than the frames.
+ D2. Wall tail 0.41 against 0.29+-0.02 (other parts). Test: the same table for captures placed in the wall container, the 2 mm Al plate, the plastic wrapping and the PMT bases; the local Geant4 needs minutes.
+ D3. Two-arm triggers late, x20 above capsule 12B. Test: `pairs`' / `calo`'s 12B decays placed in the plastic, liquid and walls of all four arms, through q4b.py: rate, opposite / adjacent ratio (2.0) and A-C time peaks at once.
+ D4. A track fraction 0.02-0.03 below the prediction at 9-18 ms, C on the prediction. Test: `yields`' capture mix fitted per arm; the A chamber yield for plastic 3-5 MeV against time.
+ D5. The two-arm excess at 1-3 ms (T22). Test: all other sub-runs in the full trees (I used 32 selections), and the sum energy.
+ D6. The ~5 % early loss (T3). Test: the busy model with a spread of the read-out time. It changes rates before 8 ms by at most 5 %.
+ D7. Opposite arms, campaign tables against full trees at 16-40 ms: 66 against 47+-7 and 88 against 64+-10 per 1e5. Test: the same edges per group in match/arms (I used one edge per arm there).
+
+5. CONCRETE FIXES (I changed nothing in the repo)
+ F1. rerun/ntof/pass2/pair_deficit/team/data/clock.py:25 (constant TD): replace by livetime.py, or read livetime.csv. Users of TD = 0.3: team/trigger/{_u2.py:5,_um.py:7,unmix.py:7,unmix_tracks.py:5}. All capture shares before ~20 ms change.
+ F2. Any "tracks per trigger" after 20 ms made from combined_hits, stage 1 or the slims: add zero.parquet to the denominator (relative -4 to -5 %). combined_hits should keep the events with no hit.
+ F3. rerun/ntof/pass2/pair_deficit/team/trigger/{compare_all.py:3,vs_time.py:3}: B bars at 50 mV/MeV. `scint` and `calo` measure 75-79 (B1) and 57-58 (B2).
+ F4. Hard edges: use `scint`'s per bar and per group (edges_final.csv for MeV), not 112/136/151/130 and 26/35/38/37 mV. My extra and missing counts halve or better with them.
+ F5. Two-arm accidentals must not come from a window before the trigger (`calo`) nor from the full +-25 ns control of match/arms: the trigger is the earlier arm, so that control counts twice (q4b.py halves it). match/arms holds only events with activity in a second arm, so it is no denominator.
+ F6. For a two-arm pair search in A-C: cut |t(wall A) - t(wall C) - 1.03 ns| < 1 ns (flags3 times). It removes most of the crossing particles.
+
+6. NOT DONE
+ - The emulation covers 36 selections (1-3 per DREAM run, only 143, 145, 160, 162 after run_141), not every bunch. The two-arm table q4b.csv uses the first 32. Several n_TOF files are not in the EOS "done" directory (224666, 224701, 224704, 224714).  Live fractions cover all 293 sub-runs.
+ - I subtracted afterpulses nowhere. `scint`/afterpulse.csv exists; the linearity (T7) and the 99.8 % match make them unimportant after 12 ms. Before 8 ms I did not test them.
+ - Position of the early triggers along the bars (top against bottom) was not studied.
+ - My neutron gun from the capsule was too slow (19 triggers) and is not used. The floor-plug gammas were not run; `calo` has gammas from top, bottom and sides.
+ - T9-T12 have no systematic error for the subtraction of 12B beyond 1-2 % of the 12B rate. The error of T12 (0.05 ns) is the size of the drifts between time bins, not a full study.
+ - The late 8Li / cosmic constant was fitted per arm, not fixed. This moves T-numbers of the 12B part by < 1 %.
+
+SCRIPTS (run with the repo venv, from this folder): fetch_pulses.py -> cand.py -> emu2.py, freepred.py, left.py;  zero.py -> livetime.py;  master.py -> un1.py -> un2.py, un3.py, q3.py;  tofdir.py, tofcal.py;  g4red.py (lxplus), gred.py, gsim/run.sh -> cells.py;  q4.py, q4b.py, q4c.py;  figs1.py, figs2.py.
+TABLES: livetime.csv, livetime_sub.csv, zero.parquet, freepred.csv, emu2.csv, q3_time.csv, q3_12b.csv, pred_trackfraction.csv, cells.csv, tofdir.csv, q4b.csv, q4c.csv. The private Geant4 source is g4src/ (gun changed: TRIGSRC); the builds in /tmp are deleted.
