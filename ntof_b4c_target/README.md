@@ -22,7 +22,7 @@ publish with `dylan-cern-site/scripts/add-note.py <OUT>/b4c-target-pairs.html --
 - Trigger: N1081B mode 3, Singles OR Doubles, PS-gated 30 ms; 32 × 60 ns, latency 35.
   Wall thresholds were re-tuned through run_39; the plastics (−15 mV) were only rebalanced at 09:04.
 - Beam: 2635 pulses, 2.175×10¹⁶ protons (8.25×10¹² per pulse) — `beam_class_2026-07-15.csv`.
-- n_TOF DAQ runs 224451–224455 recorded walls, plastics and liquids over the same window.
+- n_TOF DAQ runs 224450–224454 (corrected 2026-12-25: 224455 started after the access, 224456 has the ³He rate) recorded walls, plastics and liquids over the same window.
 
 ## What the data hold (hits census, `lxplus/data_activity_census.py`)
 

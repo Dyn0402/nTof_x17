@@ -160,6 +160,23 @@ def figures(stage: str) -> Path:
 _SLIM_RE = re.compile(r'^ntof_hits_(run_\d+)_(.+)_(\d+)\.root$')
 
 
+def slim_dir() -> Path:
+    """The directory of exported n_TOF hit tables to READ (``ntof_hits_<run>_<subrun>.parquet``).
+
+    ``<out>/slim`` was exported before 2026-11-22 and holds only the FIRST n_TOF run of the 77 sub-runs that span
+    two (14.2 % of all production triggers have no scintillator hit there).  The complete export is
+    ``$WORK_DATA/ntof_pass1/context_r2/slim``.  ``$X17_SLIM`` overrides; ``<out>/slim`` is the fallback, with a warning.
+    """
+    env = os.environ.get('X17_SLIM')
+    if env:
+        return Path(env).expanduser()
+    p = Path(os.environ.get('WORK_DATA', '/media/ucla/work')) / 'ntof_pass1' / 'context_r2' / 'slim'
+    if p.is_dir():
+        return p
+    print(f'paths.slim_dir: {p} not found, reading the old export (77 sub-runs incomplete)', file=sys.stderr)
+    return spell('out', 'slim')
+
+
 def slim_ntof_run(path) -> int:
     """The n_TOF run number of one slim file, from its name."""
     m = _SLIM_RE.match(Path(path).name)

@@ -105,7 +105,7 @@ def read_export(run: str, subruns, slim_dir: Path | None = None) -> pd.DataFrame
     read whichever sub-runs happen to be staged locally and quietly analyse a
     different sample than the one asked for.
     """
-    d = Path(slim_dir) if slim_dir else paths.out('slim')
+    d = Path(slim_dir) if slim_dir else paths.slim_dir()
     out = []
     missing = []
     for sub in subruns:

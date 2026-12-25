@@ -88,7 +88,7 @@ def _event_maxima(f: str) -> pd.DataFrame:
 
 def trigger(jobs: int = 8) -> tuple:
     runs = pd.read_csv(paths.spell('scint') / 'extract_runs.csv').run
-    slim = paths.out('slim')
+    slim = paths.slim_dir()
     fs = []
     for r in runs:
         g = sorted(glob.glob(str(slim / f'ntof_hits_{r}_stat*_[0-9][0-9][0-9][0-9].parquet')))

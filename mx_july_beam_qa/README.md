@@ -223,8 +223,8 @@ scripts 25/25b (HV scan), 26/26b (ZS sim). Parallel tracking analysis:
 - **[ ] SiPM wall outage, run 224404**: all 32 WAL channels dead for bunches ~643-2212
   (46% of beam-on bunches; WALD ch5 only partial). Present in raw data (EOS reprocess
   checked identical). Ask DAQ/shift crew; check other runs. Analyses mask to bunch>2212.
-- **[ ] Top/bottom SiPM assignment ASSUMED**: odd detn (first DAQ card slot) = top.
-  Confirm from cabling sheet.
+- **[x] Top/bottom SiPM assignment, MEASURED 2026-12-25** from the tracks (sign of ln(odd/even) against the track's y at the
+  wall, +y up): odd detn = top on A and C, odd detn = BOTTOM on D. For B, odd = top is assumed as on A and C (`scint` study, no angles in B).
 - **[ ] Which 4 of 20 wall bars are unread** (assumed 2 per edge) + physical positions
   of arms A-D + per-arm stack order (standard vs back-first) — needed to settle the A/D
   question.

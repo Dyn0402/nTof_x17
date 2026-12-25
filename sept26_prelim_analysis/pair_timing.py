@@ -197,7 +197,7 @@ def analyse_run(run: str, subruns, dca_max: float = 30.0) -> dict:
                pss=np.zeros((2, HIST_EDGES.size - 1)))
     for sub in subruns:
         h = read_export(run, [sub])
-        meta = paths.out('slim') / f'ntof_hits_{run}_{sub}.meta.json'
+        meta = paths.slim_dir() / f'ntof_hits_{run}_{sub}.meta.json'
         out['n_triggers'] += json.load(open(meta))['n_events']
         G = wall_groups(h)
         R = event_reference(G)

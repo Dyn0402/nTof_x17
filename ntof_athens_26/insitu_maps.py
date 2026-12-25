@@ -222,7 +222,7 @@ def trigger_sets(run: str, subruns, slim_dir: Path | None,
     applies.  Read once per run for all four arms at once, because the whole
     method turns on comparing one arm's tag with the other three.
     """
-    d = Path(slim_dir) if slim_dir else paths.out('slim')
+    d = Path(slim_dir) if slim_dir else paths.slim_dir()
     lo, hi = window
     cols = ['eventId', 'det', 'dt_ns', 'is_control', 'subrun']
     out, missing = [], []

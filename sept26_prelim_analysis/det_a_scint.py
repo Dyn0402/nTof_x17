@@ -363,7 +363,7 @@ def read_arm_slim(run: str, subruns, arm: str, slim_dir: Path | None
     lands, and never holds the whole run.  Identical rows out, so no result
     depends on the difference.
     """
-    d = Path(slim_dir) if slim_dir else paths.out('slim')
+    d = Path(slim_dir) if slim_dir else paths.slim_dir()
     code = WAL_CODE[arm]
     keep = {code, code + 4, code + 8}
     lo = min(min(w[1], w[2]) for w in WINDOWS.values())

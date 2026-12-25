@@ -77,9 +77,10 @@ EP_FIT = (3.0, 8.0)
 LATE_PLATEAU_MS = 40.0
 #: which Geant4 bar (BackScintL) is data bar 1, per arm.  Pinned on A by the
 #: bar-1 / bar-2 ratio of the electron spectra (data 1.063 at every quantile,
-#: Geant4 L/R 1.06-1.07); C faces A, so its left and right mirror (Geant4's L
-#: is C's softer bar, as data bar 2 is).
-G4_BAR_IS_L = {('A', 1): True, ('A', 2): False, ('C', 1): False, ('C', 2): True}       # the plastic gain recovers from the flash-rate sag by ~40 ms          # MeV: above every bar's trigger after smearing
+#: Geant4 L/R 1.06-1.07).  Data bar 1 is Geant4's L (u < 0) on EVERY arm: tracks that point to the capsule and fire
+#: bar 1 sit at u = 199.4 - x_p0 < 0 on A, C and D (2026-12-25).  Until then C was mirrored here, which made most of the
+#: old "C1 reads 15 % high".  The outputs in <calo>/wp were made with the old mapping.
+G4_BAR_IS_L = {('A', 1): True, ('A', 2): False, ('C', 1): True, ('C', 2): False}       # the plastic gain recovers from the flash-rate sag by ~40 ms          # MeV: above every bar's trigger after smearing
 EW_FIT = (0.2, 1.6)
 
 

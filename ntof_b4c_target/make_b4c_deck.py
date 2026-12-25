@@ -202,7 +202,7 @@ deck.slide('timeline', sd.title('Only runs 39 and 40 put the scintillator trigge
     'because the target field was only corrected at 05:08. Nothing ran 01:09–05:05.</p>'
     '<p>run_39: 10 × 24 min, 05:06–09:03, all chambers 560 → 530 V, drift 800 V, 32 × 60 ns. run_40: 2 sub-runs on EOS at '
     '545 V, 09:13–09:59 (the logbook says it ran to midday; three sub-runs are missing). Beam: 2635 pulses, 2.175×10¹⁶ '
-    'protons (8.25×10¹² per pulse). n_TOF DAQ runs 224451–224455 recorded the walls, plastics and liquids over the window.</p>'
+    'protons (8.25×10¹² per pulse). n_TOF DAQ runs 224450–224454 recorded the walls, plastics and liquids over the window.</p>'
     '<p>The Marex period has more scintillator-triggered data (runs 32/33/36/37), but with the mesh-injection circuits on, '
     'half the trigger on liquid scintillators, and an unknown target that may have missed the beam.</p>'))
 
