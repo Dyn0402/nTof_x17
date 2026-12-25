@@ -10,6 +10,33 @@
 >
 > **Lifted 2026-12-23/25 (Dylan):** Paper I is paused for the CNRS application; the n_TOF library and comparisons go on.
 
+## Wide check of the n_TOF data — updated 2026-12-26 (dylan-MS-7C84)
+
+**Resume:** explain why the data have 3.3 times more hydrogen-capture singles than Geant4 while the ²⁸Al activity agrees with it. Read
+`rerun/ntof/holistic/report.html`, then `roles/early/FINDINGS.txt` and `roles/simroom/FINDINGS.txt` (section 7).
+
+**Goal (Dylan, 12-25):** look at all aspects of the data for inconsistencies and compare physics quantities with expectation.
+
+**Done:** 13 agents. The lead re-checked the ³He yield, arm A latency, wall D ends, C bars, slim gaps, A–C random window, second-track ratio and the argon line; the rest rests on the FINDINGS. After 25 ms: ¹²B plus cosmics, all agree. Second tracks: A explained (X-rays, 1.01 ± 0.08
+without them, post hoc), C 1.37 ± 0.12 open. The A–C excess at 109–150° was a wrong random window (65 seen, 56 ± 8 expected). X17 out of reach (~4e-4 events).
+Code fixes in `b7cd5814` (complete slim export, C bars, wall D ends, B4C runs). This replaces the ratios 1.4 / 1.7 / 2.4 of the next section.
+
+**Next steps:**
+1. One Geant4 run with a hydrogen-rich layer around the chambers and neutrons up to 100 keV, that must give the plastic singles, the ²⁸Al activity and
+   the triggers together. Local, small. Ask Dylan first what stood around the detectors.
+2. Chamber C: overlay of real tracks on a second run (waveforms on EOS); why C finds fewer X-ray points than predicted (26 ± 2 against 40 ± 8).
+3. Redo what `rerun/ntof/pass2/pair_deficit/AFFECTED.md` lists, starting with `ntof_calorimetry` `wp` and the scint stack.
+
+**Waiting for Dylan:** drop D before 26 ms and A tag `260810_04H59_010` from `gated`; rebuild arm A's coincidence flag; add gas gain, better arrival time and an
+X-ray flag to stage 3; PIXE on in Geant4 (7 times slower). None of these is applied.
+
+**Gotchas:**
+- `roles/BOARD.txt` contains claims that were retracted later. Quote FINDINGS and the report.
+- The plastic energy scale differs by 14–23 % between gammas and electrons: the edges in `tables/edges_final.csv` are for electrons.
+- Proposed code fixes, file by file: section 5 of each FINDINGS.
+- Work files (~25 GB) are in `$WORK_DATA/ntof_pass2/holistic/`; they are not on EOS, and can be made again from the scripts. EOS has
+  `full_sim/holistic_1225/test` (253 MB, room samples).
+
 ## n_TOF tracks: simulation against data, extra second tracks — updated 2026-12-25 (dylan-MS-7C84)
 
 **Resume:** find out what the extra second tracks in the data are, starting with ¹²B (≥ 25 ms), on the desktop with existing data.

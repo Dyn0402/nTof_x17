@@ -36,6 +36,7 @@ def main():
 <h1>Why the data have five times fewer same-chamber pairs than Geant4</h1>
 <div class="verdict"><p><b>We compared two different sources.</b> The data number was measured from 25 ms after the flash. About 94 % of the triggers at that time come from the beta decay of ¹²B, and not from neutron captures. Our Geant4 library contains only neutron captures.
 A ¹²B decay emits one electron, so it rarely gives a second track. The factor of five is therefore explained. A larger ¹²B simulation (10 million decays) now predicts 60 to 70 % of the second tracks that we measure at late times. The rest, 0.13 to 0.16 % of the events, is not explained yet.</p></div>
+<p><b>Replaced on 2026-12-26.</b> The ratios of data to prediction on this page are out of date. The unrelated tracks were not subtracted correctly, and most of the extra pairs in chamber A are X-rays. The present values are in <a href="../../holistic/report.html">the wide check of the n_TOF data</a>.</p>
 <h2>What was compared</h2>
 <p>We take the events with a track in one chamber and count how many have a second, correlated track in the same chamber. The data gave 0.44 % (A) and 0.41 % (C). Geant4 predicted 2.24 % and 1.91 %.</p>
 <img src="figures/clock_pairs.png" alt="Trigger rate and second-track fraction against time after the flash">

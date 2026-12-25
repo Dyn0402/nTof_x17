@@ -1,0 +1,69 @@
+FINDINGS of role `early`: what makes the capture triggers at 1-20 ms?                              2026-12-26
+Rates are per nominal pulse (7e12 p). "Data" is the scintillator trees (own-arm pairs and plastic singles), 21 runs. 12B is removed with the late events. Geant4 is a private copy of simroom's version, 1 meV-2 eV, bound hydrogen, no hall.
+Errors are statistical unless stated. M = measured in data or simulation, I = inferred.
+
+(1) ANSWER IN TEN LINES
+ 1. The source of the ~240 missing triggers is NOT identified. What it does is now much better constrained.
+ 2. 3He, B4C and 3He behind lead give the same kind of event (M). Plastic spectrum, crossed cells, two-group share and time difference agree. The wall tail of B4C is a little harder (0.43 against 0.38). No target and Marex carry in addition events from outside: crossed cells 0.06 and 0.055 against 0.025.
+ 3. The missing triggers are only a part of a larger lack. Geant4 also has 3.3 times too few plastic singles at 1.0-1.75 MeV (captures on hydrogen) and 5.7 +- 0.4 times too few at 3-7 MeV (hard gammas), for 3He. Triggers: ~8-10.
+ 4. For every target and from 10 eV to 10 meV the triggers follow the measured slow-neutron field in the counters to within a factor ~2. At 2-10 ms the field is 0.25-0.30 (B4C), 0.10-0.13 (none) and 0.50-0.53 (Pb) of 3He.
+ 5. The ratio of hard singles to hydrogen captures is constant (0.25-0.26) from 1 to 8 ms in 3He. The hard gammas and the hydrogen captures therefore come from the same neutrons, and most of these were slowed down before their capture (I).
+ 6. No simple curve describes the ratios to 3He. Black absorption, transmission behind the disc, elastic reflection by B4C and a thin 1/v absorber are refuted as the only source. A flat ratio (a constant cross section) is closest, but B4C and Pb still move by 20-30 %.
+ 7. All reactions that need the target nucleus are rejected by factors > 100: 3He(n,g), t and p secondaries, 10B(n,g), bremsstrahlung, 478 keV pile-up.
+ 8. The hard gammas do not come from one place (I). The capsule alone, the wrapping of the plastics alone and the outer plates alone are excluded. The best description is a spread source, about one third within 15 cm of the capsule and two thirds near the wall fronts, but it does not fit well.
+ 9. simroom's B4C argument is void. It used a field of 0.074 of 3He; the measured one is 0.25-0.30. The disc seems to absorb only about a quarter of the beam (I), so the B4C run is not a black target.
+10. A Cd or Gd sheet seen by the direct neutrons is refuted: no drop above 0.2-0.5 eV. Hydrogen-rich material with captures in heavier nuclei around the set-up, which is absent from Geant4, fits lines 3-5 best. Its nature is not established, and 28Al (simroom) does not support a field that is 3 times larger.
+
+(2) TABLE OF FINDINGS
+ what | size +- error | status | consequence
+ plastic singles 1.0-1.75 MeV, data / Geant4, 3He, 1-20 ms | 3375 / 1017 +- 25 = 3.3 | established (energy scale +-10 %: see below) | the lack is in the neutron captures, not in the trigger
+ plastic singles 3-7 MeV, data / Geant4, 3He | 865 / 152 +- 9 = 5.7 +- 0.4; 8.2 with the muon scale | established | same
+ same two numbers, no target | 382 / 158 = 2.4; 143 / 22 = 6.4 +- 1.3 | established | the lack exists without the capsule too
+ time shape of the lack, hydrogen window | 8.4, 6.0, 3.9 (1-2.9 ms), then 2.7-3.3 (3-16 ms) | established; first bins biased | Geant4 stops at 2 eV = 1.0 ms, so slowed-down faster neutrons are missing in the first ~0.5 ms
+ hard / hydrogen singles 1-8 ms | 3He 0.25-0.26, B4C 0.28-0.30, none 0.36-0.38 | established | one population of neutrons
+ trigger ratio to 3He at 2 / 5 / 10 ms, arms A + C, plastic > 3.6 MeV | B4C 0.35 / 0.29 / 0.28; none 0.23 / 0.18 / 0.18; Pb b 0.54 / 0.51 / 0.50 (+-0.01-0.02) | established | with own gain match; yields has none 0.13 +- 0.01 at the hardware edge
+ P(own wall | plastic 3.6-4.4, 4.4-5.2, 5.2-6.4 MeV) | 3He 0.173, 0.146, 0.103; B4C 0.165, 0.138, 0.097 (+-0.001 stat, ~8 % syst) | established | needs no flux and no rate
+   same for 7.63 MeV gammas | capsule 0.246 0.236 0.124; 6-15 cm 0.195 0.186 0.142; boards 0.173 0.159 0.081; wall front 0.141 0.120 0.052; plastics 0.109 0.068 0.014; plates 0.093 0.060 0.020 | simulation +-3-8 % | data lie at the boards or are a mixture
+ wall > 1.6 MIP at plastic > 3.6 MeV | data 0.385 (B4C 0.438); capsule 0.13, boards 0.21, front 0.32, plastics 0.43 | open | depends on the wall scale; with 20 % more mV per MeV the simulated values rise by 0.10-0.14
+ crossed cells | data 0.025 +- 0.001; capsule 0.002, front 0.020, plates 0.032 | established | the capsule alone is excluded, independent of any energy scale
+ best mixture | near 0.33 + front 0.67 of the hard singles, chi2 41 for 5 numbers (17 with the wall scale x 1.2) | open | no mixture of eight places fits
+ height on the wall, B4C against 3He | group means differ by -27 to +28 mm, mean 0 +- ~15 mm (uncalibrated) | likely | same height
+ plastic energy scale | 0.311 and 1.99 MeV Compton steps give 1.14-1.23 times more mV per MeV than muons and 12B | established as a disagreement | trigger edges ~2.0-2.6 MeV instead of 3.2; Geant4 triggers 28 -> ~33, not 270
+ 478 keV Compton step, B4C | ~0.4 of Geant4, whose 10B gives the line in 56 % instead of 94 % of the captures | likely | disc covers ~1/4 of the beam
+ linearity | dedicated / parasitic singles per proton agree within ~2 % for 0.05-25 ms (plastics) | established | singles usable up to ~600 eV; triggers used from 0.5 ms (10 eV), accidentals 1-2 %
+
+ CANDIDATES THAT NEED THE TARGET, triggers per pulse (needed ~240; calc.py, order of magnitude)
+  3He(n,g) 2.5e-4 | t + 3He < 0.02 | p + 27Al(p,g) 1e-7 | 10B(a,p g) 8e-5 | 11B(a,n) 2e-4 | 10B(n,g) 0.8 | bremsstrahlung 0, no electrons above 0.77 MeV | 478 keV pile-up 4e-33 | elastic scattering on 3He 1e4 neutrons, 2 % of those from the CFRP
+ CORRECTION to the task text: the 3He is black up to ~2 keV (17 absorption lengths at 10 eV), so "3He transmits less than B4C" holds at all energies used here.
+
+(3) FIGURES
+ fig_ratio_energy.png  Rate relative to 3He against neutron energy: triggers (left), hydrogen step and hard singles (right), with the simple curves.
+                       The curves were computed before the data were plotted. The data are flat within 20-30 %, and no curve except a constant follows them. The constant and the 1/v line have a free height.
+ fig_singles.png       Plastic singles against Geant4 for 3He and no target (left), and data / Geant4 against time (right). Energies on the Compton-step scale.
+                       The lack is there at all energies above 0.35 MeV and at all times. It is larger for hard gammas and before 3 ms.
+ fig_place.png         Probability of a wall signal in the same arm, given the plastic energy, for data and for 7.63 MeV gammas from five places.
+                       The data lie between the front of the walls and the region around the capsule. Bands are the simulation statistics.
+
+(4) WHAT DOES NOT AGREE, RANKED, AND THE TEST ON EXISTING MATERIAL
+ 1. 28Al against the singles. simroom finds the Al captures at 0.75-0.97 of Geant4; I find 3.3 times too many hydrogen gammas. Test: predict 28Al and the 2.2 MeV step in one simulation with a hydrogen-rich layer (cables, plastic holders, boards) around the chambers, and ask whether one layer meets both.
+ 2. The amount. If the extra gammas come from 6-15 cm around the capsule, they need 3e5 hydrogen and ~1e5 hard captures per pulse; from the wall front 2e5 and ~0.7e5. The capsule scatters only 6e5 neutrons out. This is so large that the simulated scattering or the flux must be questioned too. Test: Geant4 with neutrons up to 100 keV, scored on the plastic singles instead of the triggers.
+ 3. Wall tail against P(wall | plastic). The first wants a source at the counters, the second one nearer the capsule. Test: the wall scale from the 2.2 MeV step or the 478 keV step in the wall spectra (d/e_*.npz, H_WAL*).
+ 4. Energy scale of the plastics, 14-23 % between gammas and muons / 12B. Test: the same smearing and light-yield (Birks) model for both in scint's fit.
+ 5. No target and Marex have crossed cells and hence a component from outside. Test: arrival-time and height maps of their triggers.
+
+(5) FIXES (nothing outside my folder was changed)
+ - Do not use Geant4's early singles or capture triggers as a background model: scale factors depend on energy (3.3 to 5.7) and on time.
+ - B4C geometry: do not treat the disc as covering the beam (ntof_b4c_target/README.md:84 already says that size and holder are not recorded).
+ - Geant4's 10B(n,a) emits the 478 keV line in 56 % of the captures; the real value is 94 %. Weight it when B4C is compared.
+ - Trigger edges in MeV for gammas: use the Compton-step scale, not scint's edges_final.csv.
+
+(6) NOT DONE, LIMITS
+ - The 3.6 MeV cut, the 8 % systematic error of P and the 0.03 / 0.004 errors of tail and crossed cells in mix.py are my choices. chi2 values are a ranking, not probabilities.
+ - Mixtures were chosen after I had seen the single-place results. I tried 8 places, all pairs and triples, 3 wall scales and 3 plastic scales (plastic scales only for P(wall | E)).
+ - The gamma sources emit one 7.63 MeV line. Real cascades have several gammas; with PVC, steel or Cd at the wall front the tail rises by ~0.05 (gana.csv, lower plastic cut).
+ - My expectations failed twice: I expected the hydrogen singles right within 1.5, and the hard gammas either at the capsule or at the counters.
+ - The template fit for H, Al, Fe, Cu, Cl and Cd that I announced on the board was NOT done. The element that captures is therefore not measured. The hard end is at 7.3 +- 0.2 MeV on the Compton-step scale, which allows Fe, Al and Cu.
+ - Arms B and D cannot be used for no target and Marex (gain match at its limit). Height was not calibrated in mm. Accidentals (1-2 %) are not subtracted in ratios.py. The hall, neutrons above 2 eV and PIXE are not in my simulation.
+ - Not blind: the lead's numbers 270, 35 and 67 were known.
+
+ Scripts: lx_early.py, drv.sh (lxplus reduction to d/), times.py, flux.py, topo.py, topo12b.py, ratios.py, mcdata.py, tcomp.py, pcoin.py, pfig.py, mix.py, gana.py, low.py, endp.py, calc.py, figs.py; simrun.sh, srcrun.sh, gsrc.sh (Geant4). Tables: the csv files of the same names. Run python scripts with the repo's .venv.

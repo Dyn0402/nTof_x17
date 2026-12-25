@@ -10,4 +10,6 @@ Several agents went through the pass-2 data by subject, and tested each other's 
   - `b12_response.csv`: energy response of the plastics from the ¹²B spectrum.
   - `gainmap_{A,C}.csv`, `gain_flash.csv`: gas gain of the chambers (used by `roles/dedx/gain_apply.py`, with `gain_env.csv` on the data disk).
   - `bookkeeping.csv`: every recorded trigger, per sub-run.
+- `edges_final.csv` is on the electron scale; for gammas the edges are 14–23 % lower in MeV (`roles/early`).
+- Superseded ratios: use `roles/digi` and `roles/close` for second tracks, `roles/acscat` for A–C pairs, `roles/early` and `roles/simroom` for the early captures.
 - Do not use: `roles/pairs` first-round ratios (1.6 and 2.0), its opening-angle figures, and the A–C background in `pairs/r2/cross_rand.py` (its time window for random tracks is 2.5 times too narrow).

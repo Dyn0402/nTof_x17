@@ -1,0 +1,4 @@
+#!/bin/bash
+# srcrun.sh <tag> <vertex volume> <n> <seed> [options]: 1e-5 eV neutrons started in a sheet at the counters (simroom/srcrun2.sh), all plastic and wall singles written
+cd /media/ucla/work/ntof_pass2/holistic/early/sim; source ~/Software/geant4/install/bin/geant4.sh; export LD_LIBRARY_PATH=$HOME/Software/root_6_40/lib:$LD_LIBRARY_PATH; S=../g4/MX17_Full_Geant; T=c_$1; V=$2; N=$3; SD=$4; shift 4
+nice /tmp/early_build/mx17_full_sim -t 1 -n $N -o ./$T -s $SD -g ArIso9010 --neutron $S/data/Final_evaluated_flux_Phase4_EAR2.root $S/data/ear2_profile_july2021_L19.3.root --al-cascade --tkill-ms 1000 --capsule-pose -12.2,-35,-5.7,-0.082,0.097 --pair-vertex-lib ../vtx2.csv --n-source $V --ts-h --mechanics $S/data/geometry/ntof_mechanics_g4.csv --drift-gaps 26.7,31.4,27.7,29.1 --gas-pressure-torr 720.8 --compact "$@" > $T.log 2>&1; rm -f ${T}_t0.root; echo $T done >> src.log

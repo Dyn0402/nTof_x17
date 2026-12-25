@@ -30,10 +30,12 @@ STORY = [
     ('¹²B with the B₄C target, relative to the capsule', '0.31 ± 0.03', '0.33, from the mass of carbon', 'ok', 'yields'),
     ('Energy spectrum of the late triggers', 'all 8 plastic bars', '¹²B simulation, χ² per degree of freedom 0.5 to 1.1', 'ok', 'calo'),
     ('Rate per proton, intense against weak pulses', '0.985 to 1.005', '1', 'ok', 'yields'),
-    ('²⁸Al activity in the wall counts', '7.5 ± 0.1 Hz per pulse', 'the ²⁸Al lifetime fits (χ² per degree of freedom 1.0)', 'ok', 'yields'),
+    ('²⁸Al activity in the wall counts', '7.2 ± 0.4 Hz per pulse', '9.6 Hz ± 20 % (Geant4)', 'mid', 'simroom'),
     ('Gas charge against the electron energy', 'rises by 3–4 % from 4 to 9.5 MeV', 'the Heed simulation, within about 1 %', 'ok', 'dedx'),
     ('Triggers above 13.4 MeV, 1.5–20 ms', '0.0025 ± 0.0022 per pulse', 'only cosmic muons', 'ok', 'calo'),
+    ('Late second tracks in one chamber, without X-rays', '1.01 ± 0.08 (A), 1.37 ± 0.12 (C)', '1 (¹²B simulation)', 'mid', 'digi, close'),
     ('Late tracks that do not point at the capsule', '5.4 to 6.4 %', '0.7 to 0.9 % for ¹²B in the capsule', 'mid', 'tracks'),
+    ('Signals from hydrogen captures in the plastics, 1–20 ms', '3.3 times Geant4', '1', 'no', 'early'),
     ('Capture triggers per nominal pulse', 'about 270', '28 ± 2 (Geant4 with the hall)', 'no', 'yields'),
 ]
 
@@ -41,7 +43,7 @@ STORY = [
 def main():
     o = O
     h = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A wide check of the n_TOF data</title><style>{CSS}</style></head><body>
-<h1>A wide check of the n_TOF data: what we understand and what we do not</h1><p>2026-12-25. Production runs 79 to 162, pass 2.</p>
+<h1>A wide check of the n_TOF data: what we understand and what we do not</h1><p>2026-12-25 and 26. Production runs 79 to 162, pass 2.</p>
 <div class="verdict"><p><b>After 25 ms we understand what we measure.</b> The triggers are electrons from ¹²B decay and cosmic muons. Their rate, lifetime, energy spectrum and dependence on the target agree with what we expect.</p>
 <p><b>Before 20 ms we do not understand the rate.</b> We record about ten times more neutron-capture triggers than Geant4 predicts. {o['source_verdict']}</p>
 <p><b>The X17 is out of reach with this data set.</b> While the DAQ was live, the ³He made about 4 internal pairs (e⁺e⁻ from ordinary decays) and about 0.05 X17. After the acceptance of the detector, about 0.05 internal pairs and 0.0004 X17 remain. We see no signal, and we expect none.</p>
@@ -55,7 +57,10 @@ def main():
 {fig('trigger_prediction.png', 'Triggers predicted from the scintillator pulses against the triggers that DREAM recorded, for 5632 bunches. The prediction uses only the flash time and the dead time of the DAQ.')}
 <h2>2. What does not agree yet</h2>
 <h3>The early captures</h3><p>{o['source']}</p>
-{fig('simroom_configs.png', 'Capture triggers per pulse for three targets. Black: data. Blue: Geant4 with the hall. Orange: with an unknown absorber near the counters, scaled to agree for ³He.')}
+{fig('simroom_configs.png', 'Capture triggers per pulse for three targets. Black: data. Blue: Geant4 with the hall. Orange: with an unknown absorber near the counters, scaled to agree for ³He. The B₄C disc probably covered only a part of the beam, so its prediction is not reliable.')}
+{fig('early_singles.png', 'All signals in the plastic bars at 1–20 ms, against Geant4. The step just below 2 MeV comes from captures on hydrogen. Right: the ratio against time. The first points are too high because this simulation stops at 2 eV.')}
+{fig('simroom_al28.png', 'Signals from the decay of ²⁸Al, which slow neutrons make in the aluminium. The data are at or below the prediction.')}
+{fig('early_ratio_energy.png', 'Early rates relative to ³He, against the neutron energy, with simple curves. None of the curves describes the data alone.')}
 {fig('trigger_source.png', 'Three properties of the early triggers without a track (squares), against simulated sources (circles). Left: the time between wall and plastic, which tells if the particle goes outward. Middle: the share where wall group and plastic bar do not lie on one line. Right: the share with a large wall signal.')}
 {fig('trigger_trackfraction.png', 'Share of the triggers with a track, against time. A mixture of ¹²B and captures in the material around the arms predicts it within 0.03 from 9 to 30 ms, without a fitted parameter. Only the rate of these captures is not explained.')}
 <h3>Second tracks in one chamber</h3><p>{o['second']}</p>

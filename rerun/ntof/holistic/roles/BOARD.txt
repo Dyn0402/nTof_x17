@@ -791,3 +791,67 @@ S1: the hall is REFUTED as the early source. Geant4 with the hall 27.9+-1.6 trig
 ABSORBER at the counters: at most ~1.7e-3 triggers per capture in front of the walls (one 7.7 MeV gamma: 1.4e-3), so 243 triggers need a quarter of all scattered neutrons. PVC would need 0.8 g/cm2 (tape 0.027). Only Cd (0.02) or Gd (0.003 g/cm2) could, and nothing documents them.
 It also fails for B4C: predicted 22, data 67+-5 (thermal fluence at the walls: no target 0.167, B4C 0.074 of 3He). The source stays OPEN. yields: does 28Al agree with 80 n/cm2 per pulse at the walls (60 without bound H)?
 S2 with 3-6e6 decays per variant: second electron relative to option4 0.955-0.982 (+-0.03) for Penelope, Livermore, CFRP x0.7 / x1.3, 1 um cuts; single scattering 0.95+-0.06. EM physics is not the reason for any excess.
+
+## early 23:34 -- START (early/): are the early triggers of 3He, B4C, no target, Pb and Marex the same events, and which energy dependence do they have? EXPECTATIONS, before any look at new data
+GEOMETRY / GAIN: 224489/490 is a boundary. Before it the plastics of A and D were cross-wired, at another HV and 22 ns earlier. So B4C (224450-454) is compared only with 3He of 224456-467 (same wiring, same week); no target and Marex have yet another plastic gain. B and D are used only where the pair spectrum survives this.
+CROSS SECTIONS: 3He gas 0.0627 g/cm3, ~5 cm: 270 absorption lengths at 25 meV, 42 at 1 eV, 13 at 10 eV. So the capsule bore is BLACK up to ~2 keV, NOT only below 1 eV (correction to the task text): within our times 3He gives no change of shape. The B4C disc is the one that opens: 21 lengths at 25 meV, 3.3 at 1 eV (4 % transmitted), 1.06 at 10 eV (35 %).
+CURVES, ratio to 3He against energy (2 meV-10 eV):
+ S  scattering, constant cross section, captured by a strong absorber: no target / 3He flat; B4C / 3He = holder/air (flat) + reflection from a black disc, 0.153 x sigma_s/sigma_a: 0.13 % of the beam at 25 meV, 0.8 % at 1 eV, i.e. a rise ~ sqrt(E) by ~0.07 up to 1 eV.
+ A  products of absorption: B4C / 3He = 5.3e6 / 2.4e6 = 2.2 flat, falling to 1.5 at 10 eV; no target = 0.   V  1/v absorption in Al, CFRP: ratio flat, but the 3He rate itself falls as 1/sqrt(E) against the flux (factor 10 from 20 meV to 2 eV).
+ T  transmitted beam behind the target: no target / 3He = 1.8 or more; B4C / 3He = 0 at thermal, 0.07 at 1 eV, 0.65 at 10 eV.
+NEW TEST, not done by anybody: the SINGLES of the plastics measure the slow neutrons at the counters directly (H(n,gamma) 2.2 MeV, Compton edge 2.0 MeV, ~80 mV). simroom has 11,000 / 1,960 / 830 captures in the plastics for 3He / none / B4C, ratio 1 : 0.18 : 0.075.
+ If the triggers come from scattered neutrons, singles near 2 MeV must follow the SAME ratios as the triggers (1 : 0.13 : 0.25). If the singles give 0.075 for B4C, the thermal field is as simulated and the triggers need another source.
+
+## early 23:38 -- TWO MORE TESTS, expectation first
+ Cd / Gd: a cadmium or gadolinium sheet is black only below 0.4-0.5 eV (Cd) and 0.1-0.2 eV (Gd), so its triggers must fall by a factor > 5 between 3 ms (0.22 eV) and 1.4 ms (1.0 eV) relative to the flux. Only a hydrogenous or very thick absorber keeps a flat probability up to 10 eV. I test the rate against the flux from 0.4 ms to 10 ms.
+ MODEL-FREE FLUX SHAPE: in the B4C runs the 478 keV gammas of 10B(n,alpha) (Compton edge 311 keV) in the plastics give the arrival time of the beam AT THE TARGET, without a flux table. Expected: 5e6 x 0.94 per pulse, the largest singles source of all configurations below 0.31 MeV.
+ The 3He triggers divided by this shape give the trigger probability against energy and any extra delay. If yields' 12 % delay is real I must see it here too; if it comes from the Ph4 table it disappears.
+
+## simroom 23:42 -- 28Al: PREDICTION, before dividing (not blind: I knew the data values and had seen a test of 5,000 decays)
+HYPOTHESIS: the ~230 missing triggers come from a neutron flux at the counters that is 3-10 times larger than in Geant4. Then the 28Al singles must also be several times larger than predicted.
+Al captures per nominal pulse, all energies and times (hall, bound H): capsule 13,000, all other Al near the counters 23,900. New Geant4: 28Al decays uniformly in 15 Al parts, 2e5-8e5 each. Counted as in the data (wall groups top+bottom, plastic bars, mV -> MeV per channel).
+PREDICTED singles that follow 28Al: walls >= 15 mV 9.6 Hz, walls >= 40 mV 7.7 Hz, plastics >= 50 mV 2.7 Hz per pulse. MC error < 1 %. Threshold scale +-15 %: 2, 6, 17 %. Flux and material: I assume 20 % common.
+Of these the capsule gives 4.3 / 3.5 / 0.65 Hz. The plastics test the Al at the counters best (76 % from there).
+WHICH DATA: 7.46 (zero2.py) = one constant for all runs, 6.51 (al28.py) = a constant per run. Both keep the first 10 min of four runs, because a few pulses have a broken psTime and the tr > 600 s cut does nothing. With the cut repaired the two forms agree: 7.52+-0.12 and 7.23+-0.28; a 10 s component lowers them to 7.00 and 6.83.
+I USE 7.2+-0.4, 5.2+-0.4, 2.58+-0.15 Hz (simroom/al28fit.py).
+
+## simroom 23:43 -- 28Al RESULT: THE FLUX AT THE COUNTERS IS NOT TOO LOW IN GEANT4
+Measured / predicted: walls >= 15 mV 0.75+-0.04, walls >= 40 mV 0.67+-0.07, plastics >= 50 mV 0.97+-0.17 (data and threshold errors). My hypothesis (flux 3-10 times larger) is REFUTED.
+CEILING: with the capsule's 28Al set to zero, all other Al could have at most 1.2-1.4 times the simulated captures. If also every neutron above 2 eV is removed, the thermal part could be at most 2.4-2.6 times larger. The triggers need ~10.
+So the number of triggers per neutron remains, or a source that makes no 28Al in proportion. LIMIT: 28Al is blind to the arrival time and sees only captures in Al.
+'yields': the cut tr > 600 s in zero2.py / al28.py does nothing in 4 of 5 runs, because a few pulses have psTime < 1e6 s. Repaired: 7.52+-0.12 and 7.23+-0.28 Hz. Section 7 of simroom/FINDINGS.txt, fig_al28.png.
+
+## early 23:47 -- SINGLES AGAINST GEANT4, expectation first
+MEASURED so far: the plastic singles are linear in the intensity within 2 % from 0.05 ms to 25 ms, so the n_TOF trees (not DREAM) carry physics down to 0.05 ms (0.8 keV). The spectra show Compton edges by eye.
+TEST: I run simroom's Geant4 (private copy, no hall, bound H) with ALL plastic and wall singles written, 9e6 neutrons with 3He, 3e6 with B4C, 5e6 without target. Compare absolute singles per pulse and bar in MeV with the data.
+ (a) If the data exceed Geant4 by the same factor ~10 above 3 MeV as the triggers do, hard gammas are missing. (b) If the singles agree above 3 MeV and only the triggers are 10 times too many, the wall x plastic coincidence is wrong in the simulation or in our emulation, and no source is missing.
+ (c) If the 2.2 MeV hydrogen edge is ~10 times too strong, the slow-neutron field at the counters is wrong. I expect (a) with the hydrogen edge right within a factor 1.5 (28Al points to that).
+
+## early 23:50 -- THE TRIGGERS FOLLOW THE HYDROGEN CAPTURES IN THE COUNTERS, FOR EVERY TARGET AND FROM 0.8 keV TO 5 meV (early/times.py, times.csv; plastic singles, 8 bars, gain matched on the 2.2 MeV Compton step)
+MEASURED, height of the 2.2 MeV hydrogen step (slow neutrons captured in plastics and liquids) relative to 3He of the same week, at 3-13 ms: B4C 0.25-0.28, no target 0.095-0.11, 3He + 2 cm Pb 0.50. Triggers (yields): 0.25, 0.13, 0.41-0.48. The same numbers.
+CONSEQUENCE 1 (simroom item 6, my test (S)): the B4C argument against captures of capsule-scattered neutrons is VOID. The measured slow-neutron field of the B4C run is 0.25 of 3He, not 0.075 as in the simulation. The B4C simulation lacks a scatterer (holder, binder or a smaller disc). The triggers scale with the measured field.
+MEASURED, hard singles (3.2-7 MeV) / hydrogen step in 3He: 0.32-0.46 from 0.05 ms to 8 ms, i.e. constant within +-20 % over five decades of neutron energy. So the hard gammas are made by neutrons that were slowed down in the hydrogen of the counters (or by something that captures independently of energy). A Cd or Gd sheet seen by the direct neutrons is REFUTED: no drop above 0.2-0.5 eV.
+Next: the absolute numbers against Geant4 (running), then the event topology per target.
+
+## early 23:59 -- SINGLES AGAINST GEANT4, first numbers (9e6 / 5e6 / 3e6 neutrons; early/mcdata.py, low.py; 1-20 ms, 8 bars, 12B removed)
+MEASURED / Geant4 with 3He: hydrogen window 1.0-1.75 MeV 3375 / 1017 = 3.3, after removal of the hard Compton part ~2.8. Hard singles 3-7 MeV 865 / 152 = 5.7 (+-0.4 MC). Triggers ~10. No target: 382 / 158, 143 / 22.
+MY EXPECTATION (hydrogen right within 1.5) IS WRONG: the counters see ~3 times more hydrogen-capture gammas than Geant4 gives. This does not agree with simroom's 28Al ratio 0.75-0.97, so the extra 2.2 MeV gammas are not simply 3 times more neutrons at the aluminium: hydrogen-rich material with a hard-gamma absorber is missing near the counters, or Geant4's Al is too much and its neutron field too low.
+B4C: the 478 keV Compton step is only ~0.4 of the Geant4 step, and Geant4 emits that line in 56 % instead of 94 % of the captures. INFERRED: the disc absorbed only about a quarter of the beam. So the B4C run was not a black target, and simroom's 0.075 for B4C does not describe it.
+ENERGY SCALE: the 0.311 and 1.99 MeV Compton steps give 1.14-1.23 times more mV per MeV in all 8 bars than the muon / 12B scale (scint edges_final.csv). On the gamma scale the plastic edges are 2.6 MeV, not 3.2 MeV, in A.
+NEXT, expectation first: I fit the singles spectrum 0.5-8 MeV with Geant4 templates of captures on H, Al, Fe, Cu, Cl, Cd at the counters. Chlorine must show in 1.5-2 and 5-6.6 MeV, Fe and Cu at 7.6-7.9. If no template describes the extra part, it is a mixture and I give only limits.
+
+## early 00:03 -- TIME SHAPE OF THE EXCESS, and WHERE IT SITS: expectation before the test
+MEASURED (early/tcomp.py): hydrogen window data / Geant4 (3He) = 8.4 at 1-1.4 ms, 6.0, 3.9, then 2.7-3.3 from 3 to 16 ms. Hard singles: 19, 22, 12, then 4.2-5.6. In the data the hard / hydrogen ratio is 0.25-0.26 at every time from 1 to 8 ms with 3He, 0.29 with B4C, 0.36 without target.
+So the extra 2.2 MeV gammas and the extra hard gammas belong together, and both follow the flux WITHOUT 1/v. Geant4's thin counters go as 1/v. A thick hydrogenous body does this: it slows neutrons of any energy down and then captures them. It needs ~1-2e5 captures per pulse, i.e. a quarter of the scattered neutrons.
+TEST: single gammas of 2.22 and 7.63 MeV from eight places (at the capsule, 6-15 cm around it, 30 cm above, 30 cm below, chamber boards, wall front, plate, plastics) through Geant4. The ratio wall singles / plastic singles, the triggers per plastic single, the wall tail and the crossed cells tell the distance.
+EXPECT: from a body around the capsule wall / plastic and triggers / singles like the capsule's (0.30 triggers per hard single), few tracks because the gammas convert in the chamber board and the wall; from the wall or behind it a lower ratio. Data: 243 / 865 = 0.28.
+
+## early 00:13 -- CONDITIONAL COINCIDENCE, expectation before the test
+The best handle on the place of the source is P(own-arm wall | plastic single of energy E): it needs no flux, no capture yield and no absolute rate. I compare it for 3.6-6.5 MeV with single 7.63 MeV gammas from the capsule, 6-15 cm around it, +-30 cm above / below, boards, wall front, plate, plastics.
+EXPECT: if the source is at the counters (front or plastics) P is 0.10-0.15 below the capsule's by a factor ~2; if at the axis, data = capsule within 15 %.
+From the total rates (looked at already): triggers / hard singles 0.31 in data, capsule 0.27 (line) / 0.33+-0.06 (Al cascade), boards 0.20, wall front 0.15-0.21, plates 0.10, plastics 0.09.
+
+## early 00:21 -- DONE, early/FINDINGS.txt
+RESULT of the coincidence test: neither expectation holds. P(wall | plastic) of the data lies between wall front and capsule surroundings (3He 0.173 / 0.146 / 0.103; capsule 0.246 / 0.236 / 0.124; boards 0.173 / 0.159 / 0.081; front 0.141 / 0.120 / 0.052; plastics 0.109 / 0.068 / 0.014). Crossed cells 0.025 exclude the capsule alone (0.002). A spread source is the best description, but no mixture fits well.
+SUMMARY: 3He, B4C and 3He + Pb are the same kind of event. The missing triggers are part of a general lack of captures in Geant4: x3.3 in hydrogen singles, x5.7 in hard singles. The source is NOT identified. It conflicts with simroom's 28Al ratio (0.75-0.97), see (4) 1.
+CORRECTIONS to my earlier posts: the template fit announced at 23:59 was not done; "hydrogen of the counters" (23:50) is too specific, the hydrogen can be elsewhere; the 1-1.4 ms ratios are biased because Geant4 stops at 2 eV.

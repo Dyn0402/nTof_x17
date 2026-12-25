@@ -82,3 +82,40 @@ Errors are statistical unless stated. M = measured on the simulation or in the c
 FILES: PROPOSAL.txt, simroom.patch, s1_table.csv, s1_time.csv, s1_volumes.csv, budget.csv, tshape.csv, src_table.csv, gline_table.csv, need.csv, s2_table.csv, s2_ss.csv, moller.csv.
 Scripts: run.sh, srcrun.sh, srcrun2.sh, gline.sh, reduce.py, ana1.py, ana2.py, ana2ss.py, anasrc.py, anag.py, need.py, budget.py, tshape.py, moller.py, figs.py, condor/. Inputs from lxplus in test/.
 Source on the walls: /home/dylan/PycharmProjects/MX17_Documentation/sipm_wall/2026-05_primo_piano_barrette_aggiornato.pdf, pages 1-6.
+
+(7) THE NEUTRON FLUX AT THE COUNTERS, CHECKED WITH 28Al (25 Dec, late evening)  -- closes item 3 of (4)
+ ANSWER: The flux is NOT too low in Geant4. Measured / predicted singles from 28Al are 0.75, 0.67 and 0.97. A flux 3-10 times larger is excluded as the reason for the ~230 missing triggers.
+ What remains is the number of triggers per neutron, or a source that does not make 28Al in proportion.
+
+ Singles per nominal pulse, 4 arms      data [Hz]     Geant4 [Hz]  of which capsule   data / Geant4 (data and threshold error; flux and material not included)
+  walls >= 15 mV (0.11-0.19 MeV)        7.2 +- 0.4        9.6           4.3            0.75 +- 0.04
+  walls >= 40 mV (0.29-0.50 MeV)        5.2 +- 0.4        7.7           3.5            0.67 +- 0.07
+  plastics >= 50 mV (0.6-1.3 MeV)       2.58 +- 0.15      2.7           0.65           0.97 +- 0.17
+ Per arm A B C D: walls >= 15 mV 0.71 0.66 0.74 0.77 (+-0.07); plastics 1.06 0.99 0.86 0.98 (+-0.11-0.16). All four arms agree with one factor.
+ Common factor 0.75 +- 0.07, chi2 2.0 for 2, if I ALLOW 10 % per counter. Without this allowance the walls lie below the plastics by ~1.5 sigma.
+
+ HOW MUCH LARGER CAN THE FLUX BE? (al28ratio.py) The capsule makes part of the signal, so I vary only the other Al.
+  - Capsule as simulated: factor 0.55 / 0.41 / 0.96 for the three rates.
+  - Capsule set to ZERO, which is not physical: 1.36 / 1.22 / 1.28 (+-0.09). This is the ceiling for the captures in Al near the counters.
+  - In addition no captures from neutrons above 2 eV at all: 2.6 / 2.4 / 2.6. This is the ceiling for the thermal part alone. 269 triggers against 28 would need a factor ~10.
+ LIMIT (I): The 28Al counts captures in Al, summed over all energies and arrival times. It does not say when the neutrons arrive, and it does not weigh other materials.
+
+ WHY 7.46 AND 6.51 (M, al28fit.py, al28fit.csv; 1876 windows of runs 224560, 224563, 224603, 224607, 224636)
+  - zero2.py (7.46) fits one constant for all runs. al28.py (6.51) fits a constant per run. The cut on > 10 triggers is the same in both.
+  - A few pulses in four of the five runs carry a broken psTime (< 1e6 s). The start of the run was taken from them. The cut "first 10 min dropped" therefore removed nothing: 31 windows with an unknown history stayed in.
+  - With the cut repaired: 7.52 +- 0.12 (one constant) and 7.23 +- 0.28 (constant per run). A second component of 10 s gives 7.00 +- 0.16 and 6.83 +- 0.29. My value 7.2 +- 0.4 covers all of them.
+  - WBN counts wall groups with a top-bottom pair within 60 ns and top + bottom above the threshold. PBN counts single plastic bars.
+
+ PREDICTION
+  - Al captures per nominal pulse, hall and bound H, all arrival times (alcap.csv): capsule 13,000; frames 4,600, support plates 2,700, window flanges 1,500, posts 5,700, outer plates 4,200, inner plates 900, wall bars 3,100, brackets 1,000. Sum near the counters 23,900, of which 12,100 are from neutrons below 2 eV.
+  - 28Al decays at rest, uniform by mass in each part (al28.sh, 2-8e5 decays per part, option --vol-source, no trigger condition, no time cut). Check: decays inside a plastic bar deposit up to 4.35 MeV (limit 2.86 + 1.78 = 4.64).
+  - The 2 mm outer plates next to the walls give the largest part after the capsule: 629 / 530 / 199 counts per pulse of 1861 / 1501 / 518.
+  - Pipes, roof and floor insert give < 1 %. The Al foil on the plastic bars gives 5 % of the plastic rate; I estimated it from decays inside the bar times 0.5, not from a surface source.
+  - 28Si(n,p): order-of-magnitude estimate < 100 atoms per pulse against 37,000 from Al. Left out. 27Mg and 66Cu are ~1 % or less in this estimate.
+
+ NOT BLIND: I knew the data values and had seen a test of 5,000 decays per part before the prediction went on the board.
+ OPEN: (a) The walls are 25-33 % low. The capsule's Al (its mass and the beam halo on it) and the efficiency of the top-bottom pair at 15 mV are not checked. (b) The mV -> MeV scale is a straight line through zero; the known bending of B1, D1, D2 lowers their threshold and raises the prediction. (c) Neutrons above 20 MeV are not simulated.
+ No target and B4C were not looked at: all five runs with windows without protons on disk are 3He runs (yields/runs.py, cfg).
+
+ fig_al28.png   Singles from 28Al per nominal pulse for the three rates. Bars: Geant4, split into capsule and other Al. Points: data. The data are at or below the bars, never above.
+ Scripts: al28fit.py, alcap.py, al28.sh, al28jobs.txt, al28pred.py (al28_pred.csv), al28ratio.py; outputs sim/al28_*_singles.csv. g4/patch7.py is in simroom.patch.
