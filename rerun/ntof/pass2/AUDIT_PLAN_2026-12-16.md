@@ -139,6 +139,7 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
     Capture pairs, data / prediction 1.1 ± 0.2 at 0.5 MIP and **2.4 ± 0.6 at the measured edges** (A and C). ¹²B pairs, data / prediction 1.4 ± 0.1 (A), 1.7 ± 0.2 (C). So the earlier "1.0 ± 0.3" for captures no longer holds.
   - **Pose fits done with a ¹²B source (2026-12-25):** capsule ~35 mm lower than drawn (¹²B 30–32, captures 38–40), x −12, z −6 mm, ~7° lean. Step 8 is complete.
     All Geant4 samples have the capsule centred at the drawn height, so acceptances and pair predictions still carry the wrong position.
+    Test at the measured position (`capsule_pose/README.md`): the predicted pair fraction does not change for ¹²B (0.98 ± 0.02) and does not rise for captures (0.89 ± 0.2), so the position does not explain the extra pairs.
     Old library he055e49 and the thin-plate tests were deleted from EOS on 2026-12-25 (Dylan); the extracted tables remain.
   - **New library: tested, approved by Dylan and submitted 2026-12-24, cluster 4887860** (at most 250 jobs at once; output EOS `full_sim/neutrons_thermal_ear2_g3163d6b`). Next: steps, reduction and pair truth, then digitise and redo step 8. Files:
     `MX17_Geant/scripts/condor/ntof_library2/`, lxplus `~/condor/ntof/G4LIB1224/` (`prod.sub`: 500 × 1e7 neutrons, 765 core-hours, ~800 GB, binary `3163d6b_he055e49`).
