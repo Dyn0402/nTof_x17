@@ -134,6 +134,9 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
   - Same-chamber correlated fraction, data / Geant4 = **0.20 ± 0.02 (A), 0.21 ± 0.02 (C)** (`pair_excess/pair_fold.py`; the angle cut on the Geant4 side was 0.6 until now, the data's is 0.5). Explained below.
   - **The factor of 5 is explained (2026-12-24, five agents + lead checks, `pair_deficit/report.html`).** The late data are ¹²B decays, not captures. On the capture part alone data / Geant4 = 1.0 ± 0.3, consistency only.
     Geant4's Al cascade is also wrong (7.72 MeV gamma in 66 % of captures, evaluated 21-27 %).
+  - **Library g3163d6b complete (2026-12-25):** 500/500 jobs, 797 GB; extraction, pair truth and digitisation (30,000 per chamber, `g4_sim/g4_{A,C}_ear2_g3163d6b_pass2.parquet`) done.
+    Closure A 0.9998 / 0.9977, C 1.0010 / 0.9987 (x / y, ± 0.0005). True pair fraction 2.78 ± 0.14 % at 0.5 MIP (old 3.74), 1.50 ± 0.16 % at the measured edges (old: no dependence).
+    Capture pairs, data / prediction 1.1 ± 0.2 at 0.5 MIP and **2.4 ± 0.6 at the measured edges** (A and C). ¹²B pairs, data / prediction 1.4 ± 0.1 (A), 1.7 ± 0.2 (C). So the earlier "1.0 ± 0.3" for captures no longer holds.
   - **Left of step 8:** the pose fits. They need a ¹²B source next to the captures first (`pair_deficit/AFFECTED.md`).
   - **New library: tested, approved by Dylan and submitted 2026-12-24, cluster 4887860** (at most 250 jobs at once; output EOS `full_sim/neutrons_thermal_ear2_g3163d6b`). Next: steps, reduction and pair truth, then digitise and redo step 8. Files:
     `MX17_Geant/scripts/condor/ntof_library2/`, lxplus `~/condor/ntof/G4LIB1224/` (`prod.sub`: 500 × 1e7 neutrons, 765 core-hours, ~800 GB, binary `3163d6b_he055e49`).
