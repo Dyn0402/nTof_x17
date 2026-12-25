@@ -71,3 +71,10 @@ Simulate neutrons up to at least 100 keV and compare the plastic signals first: 
 ### E. Still open without a decision
 - Chamber C has 1.37 ± 0.12 times the simulated second tracks. Next test: overlay of real tracks on a second run.
 - The plastic energy scale differs by 14–23 % between gammas and electrons.
+
+### F. Wishes from Dylan's daily note of 2026-12-25
+- **¹²B lifetime as a proper measurement**, and similar physics measurements. We have 29.7 ± 0.2 ± 0.5 ms (`roles/yields`), and the ²⁸Al decay is seen
+  too. To do: a full list of uncertainties and one figure for the paper.
+- **Chamber B against the time since a recharge** (`roles/tracks`, T13): the angle needs a drift velocity as a function of this time.
+- **Tracks that miss the capsule** (5–6 %): cosmic muons are counted separately in `roles/tracks`; the room background is not simulated for them (part D).
+- **Uncertainty accounting and consistency checks** once the tables of part A are final.
