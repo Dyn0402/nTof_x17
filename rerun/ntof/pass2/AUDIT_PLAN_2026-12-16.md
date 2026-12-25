@@ -137,7 +137,9 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
   - **Library g3163d6b complete (2026-12-25):** 500/500 jobs, 797 GB; extraction, pair truth and digitisation (30,000 per chamber, `g4_sim/g4_{A,C}_ear2_g3163d6b_pass2.parquet`) done.
     Closure A 0.9998 / 0.9977, C 1.0010 / 0.9987 (x / y, ± 0.0005). True pair fraction 2.78 ± 0.14 % at 0.5 MIP (old 3.74), 1.50 ± 0.16 % at the measured edges (old: no dependence).
     Capture pairs, data / prediction 1.1 ± 0.2 at 0.5 MIP and **2.4 ± 0.6 at the measured edges** (A and C). ¹²B pairs, data / prediction 1.4 ± 0.1 (A), 1.7 ± 0.2 (C). So the earlier "1.0 ± 0.3" for captures no longer holds.
-  - **Left of step 8:** the pose fits. They need a ¹²B source next to the captures first (`pair_deficit/AFFECTED.md`).
+  - **Pose fits done with a ¹²B source (2026-12-25):** capsule ~35 mm lower than drawn (¹²B 30–32, captures 38–40), x −12, z −6 mm, ~7° lean. Step 8 is complete.
+    All Geant4 samples have the capsule centred at the drawn height, so acceptances and pair predictions still carry the wrong position.
+    Old library he055e49 and the thin-plate tests were deleted from EOS on 2026-12-25 (Dylan); the extracted tables remain.
   - **New library: tested, approved by Dylan and submitted 2026-12-24, cluster 4887860** (at most 250 jobs at once; output EOS `full_sim/neutrons_thermal_ear2_g3163d6b`). Next: steps, reduction and pair truth, then digitise and redo step 8. Files:
     `MX17_Geant/scripts/condor/ntof_library2/`, lxplus `~/condor/ntof/G4LIB1224/` (`prod.sub`: 500 × 1e7 neutrons, 765 core-hours, ~800 GB, binary `3163d6b_he055e49`).
     It has the measured Al cascade (`--al-cascade`), the Al mechanics (`--mechanics`) and a separate ¹²B sample (`--ion 5:12`, 1e7 decays, EOS `b12_cfrp_ear2_g3163d6b_m2`).

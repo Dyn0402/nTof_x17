@@ -18,6 +18,8 @@ Evidence: <https://dylan-neff.web.cern.ch/notes/y-orientation.html> (`ntof_cosmi
 - Origin: the nominal capsule position and the chamber-frame centre (the surveyed station centre). The capture
   source images at x ≈ −10, z ≈ −4 mm in this frame (`capsule_pose.py`). Whether that is the beam being off the frame
   or the capsule being off a centred beam is NOT settled; see `<out>/capsule_pose/report.html`.
+  **2026-12-25:** the capsule itself sits ~35 mm (30–40) below this origin, at x ≈ −12, z ≈ −6 mm, leaning ~7° (`<out>/capsule_b12/report.html`).
+  The y orientation does not rest on the source height: the cosmic and PMT tests below fix it.
 - Each chamber has a local frame (u, v, w).
   - u is the x-view strip coordinate, v the y-view strip coordinate, w the drift depth.
   - `ntof_tracking/reco/geometry.py`: `U_HAT`, `W_HAT`, `DetTransform`.

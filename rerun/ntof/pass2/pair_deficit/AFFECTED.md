@@ -1,6 +1,6 @@
 # Which analyses use late tracks as neutron captures?
 
-Since 2026-12-24 we know that most tracks later than ~20 ms after the flash are electrons from ¹²B decay (`report.html`). None of the items below has been redone. The list comes from reading the time cuts in the code, not from re-running the analyses.
+Since 2026-12-24 we know that most tracks later than ~20 ms after the flash are electrons from ¹²B decay (`report.html`). Redone on 2026-12-25: the capsule position (`capsule_b12_fit.py`; the capsule is ~35 mm lower than drawn). The other items have not been redone. The list comes from reading the time cuts in the code, not from re-running the analyses.
 
 | Analysis | Time range | Why it must be checked |
 |---|---|---|

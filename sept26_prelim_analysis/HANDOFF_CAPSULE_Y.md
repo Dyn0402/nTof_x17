@@ -3,6 +3,13 @@
 **Written 2026-09-14.** Everything below is measured on run_145's condor full
 pass unless it says otherwise.
 
+> ## ⚠ CORRECTION 2026-12-25 — the capsule is ~35 mm LOWER than drawn
+>
+> The late tracks are ¹²B electrons from the capsule's whole carbon wrap, not captures in the nose. The unfolded source is as long as the
+> capsule and lies 30–32 mm below the drawing (A, C, D); the captures at 4–20 ms give 38–40 mm (A, C). "The drawn height is right to
+> ~5 mm" and "8–12 mm lower" are void. Best pose: x −12, z −6 mm, top leaning ~7° toward −x and +z (x and lean partly degenerate).
+> Code: `capsule_b12*.py`, `capsule_profile.py`, `capsule_yzero.py`; report `<out>/capsule_b12/report.html`.
+
 > ## ⚠ CORRECTION 2026-10-13 — the height below is the stage-3 y MIRROR (`COORDINATES.md`, `Y_FLIP_AUDIT.md` #1)
 >
 > Stored y was mirrored from 2026-09-07 to 2026-10-13. In true y the band crossings are **A −31.1, C −35.6,

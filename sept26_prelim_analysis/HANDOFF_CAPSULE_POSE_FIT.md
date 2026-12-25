@@ -3,6 +3,13 @@
 **Written 2026-10-13** at Dylan's request. This is an exploratory study: it may not converge to anything useful.
 That is an acceptable result, as long as the report says which parameters the data constrain and which they do not.
 
+> ## ⚠ CORRECTION 2026-12-25 — the capsule is ~35 mm LOWER than drawn
+>
+> The late tracks are ¹²B electrons from the capsule's whole carbon wrap, not captures in the nose. The unfolded source is as long as the
+> capsule and lies 30–32 mm below the drawing (A, C, D); the captures at 4–20 ms give 38–40 mm (A, C). "The drawn height is right to
+> ~5 mm" and "8–12 mm lower" are void. Best pose: x −12, z −6 mm, top leaning ~7° toward −x and +z (x and lean partly degenerate).
+> Code: `capsule_b12*.py`, `capsule_profile.py`, `capsule_yzero.py`; report `<out>/capsule_b12/report.html`.
+
 ## Detector description changed on 2026-12-14: what this folder still carries
 
 - The pose fits compare data with Geant4 track libraries (`g4_digi`, the real-gun reruns of 2026-10-14, condor 4454431 and 4454432). These are made with the 1.70 mm CAD board and the placeholder mesh. The date is inferred from the cluster numbers.
