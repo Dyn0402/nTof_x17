@@ -19,7 +19,7 @@ from sept26_prelim_analysis import capsule_pose as P, capsule_tof as CT, same_ch
 W = Path('/media/ucla/work/ntof_pass2/g4lib2'); OUT = paths.out('capsule_b12'); LIB = OUT / 'b12_tracks.parquet'
 ARMS = 'DBAC'; WM = 35.1; TM = .5; EDGE = (.285e6, 3.2e6); WIN = {'40-75': (40, 75), '25-40': (25, 40), '12-20': (12, 20)}
 SU = {'A': 1., 'C': -1., 'D': 1., 'B': -1.}
-VTX = Path.home() / 'CLionProjects/MX17_Full_Geant_ntof'
+VTX = Path.home() / 'CLionProjects/MX17_Full_Geant'
 
 
 def _one(fp):

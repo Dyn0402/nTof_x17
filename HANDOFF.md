@@ -7,6 +7,54 @@
 > **Changed 2026-12-20 (Dylan: "let's go ahead and lift the hold and continue"):** the hold is lifted for the n_TOF track
 > reconstruction, i.e. stage 3 of pass 2, κ, the angle map, and the test of the two chamber distances. The n_TOF Geant4 library and
 > the physics comparisons still wait for Paper I.
+>
+> **Lifted 2026-12-23/25 (Dylan):** Paper I is paused for the CNRS application; the n_TOF library and comparisons go on.
+
+## n_TOF tracks: simulation against data, extra second tracks — updated 2026-12-25 (dylan-MS-7C84)
+
+**Resume:** find out what the extra second tracks in the data are, starting with ¹²B (≥ 25 ms), on the desktop with existing data.
+
+**Goal:** model and reconstruct the n_TOF data faithfully. Dylan, 12-25: this matters more than explaining the data/prediction difference
+quickly, and he wants a thorough investigation in a new session.
+
+**Done (plan steps 6–8 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md` are complete):**
+- Tracks ≥ 25 ms are ~94 % ¹²B electrons, not captures (`rerun/ntof/pass2/pair_deficit/report.html`; analyses to recheck: `AFFECTED.md` there).
+- New library `neutrons_thermal_ear2_g3163d6b` (measured Al gammas, 2 mm Al plates; 5e9 neutrons) and ¹²B sample `b12_cfrp_ear2_g3163d6b_m2`
+  on EOS `full_sim/`; digitised, closure within 0.25 %.
+- Second tracks, data / prediction at the measured trigger edges: ¹²B 1.4 ± 0.1 (A), 1.7 ± 0.2 (C); captures 2.4 ± 0.6 (A and C).
+- The ³He capsule is ~35 mm (30–40) lower than drawn, x −12, z −6 mm, ~7° lean (`sept26_prelim_analysis/capsule_b12*.py`,
+  `/media/dylan/data/x17/sept26_prelim/capsule_b12/report.html`).
+- Geant4 with the capsule there: the predicted pair fractions do not change (`rerun/ntof/pass2/capsule_pose/README.md`), so the position
+  does not explain the excess.
+- Deleted from EOS with Dylan's OK: library he055e49 and the thin-plate tests (their extracted tables remain).
+
+**Next steps:**
+1. ¹²B second tracks in the data, against digitised ¹²B: do they point to the capsule (use the measured pose), at what time and
+   distance from the first track, and with what charge? This separates real pairs, unrelated tracks and split tracks.
+   Start from `pair_deficit/b12_sample/{second_tracks,predict}.py`.
+2. Then the captures (12–25 ms). Their prediction depends strongly on the trigger edges (±15 % on the edges gives a ratio of 1.7–3.5) and the
+   capture share of the data depends on how often a capture gives a track. Pin the edges first.
+3. The other items of `AFFECTED.md` (calorimetry ≥ 40 ms, track_passport, scint stack).
+4. Later: a library at the measured pose for acceptance and ³He numbers. `--bias-capsule 20` makes it ~16 times more efficient per neutron.
+
+**Open, not understood:**
+- The two capsule heights differ by ~7 mm (¹²B 30–32, captures 38–40); x and lean are partly degenerate.
+- More early triggers without a track than simulated (12–25 ms; triggers ×1.4–3.0, tracks ×0.4–1.6 from the small test sample;
+  `pair_deficit/lead/abs_newlib.py` has not been rerun on the full library).
+- Rejected already: noise at fixed places (late tracks), capsule position, wrong Al gammas alone, missing Al plates alone.
+
+**Gotchas:**
+- The simulated trigger must use the bar sums (`wall_bar_eV` ≥ 0.285 MeV, `plas_bar_eV` ≥ 3.2 MeV), never the track's own deposit.
+- A track moved in a toy must get the plastic bars' acceptance again after the move (`capsule_b12.inside`).
+- Enhanced (`--bias-*`) runs carry a `weight` column; compare inside "capsule Al" where weights are equal.
+- Environment: `WORK_DATA=/media/ucla/work X17_W_STRIP=35.1 PYTHONPATH=.`; ROOT files made on the desktop (11.4.3) can't be read by uproot's
+  string branches, use lxplus files.
+
+**Key files & commands:**
+- Samples: `$WORK_DATA/ntof_pass2/g4lib2/` (`parts_*` truth, `b12_digi/`), digitised library `ntof_pass2/g4_sim/g4_{A,C}_ear2_g3163d6b_pass2.parquet`.
+- `rerun/ntof/pass2/fetch_g4lib.py`: fetch reductions from EOS. `rerun/ntof/pass2/capsule_pose/compare.py`: pairs, drawn vs measured pose.
+- Geant4 jobs: MX17_Geant `scripts/condor/{ntof_library2,ntof_pose}`; code MX17_Full_Geant `main` (`--capsule-pose`, `--al-cascade`, `--mechanics`).
+- lxplus `~/condor/ntof/G4POSE1225` (test 4889816; outputs EOS `full_sim/pose1225_*`, ~250 GB, only needed if the moved samples are digitised).
 
 ## Paper II rewritten, WS7 analyses done — updated 2026-12-21 (dylan-MS-7C84)
 
@@ -1702,7 +1750,7 @@ redeployed (dylan-cern-site 91d4386). Inputs on the desktop: $WORK_DATA/claude-j
 - Deck: `WORK_DATA=~/work_data .venv/bin/python papers/paper1/make_figures_deck.py --out <html>` then
   `dylan-cern-site/scripts/add-note.py <html> --slug mx17-paper1-figures --force --deploy`.
 
-## n_TOF tracking: the analysis is on pass 2 — updated 2026-12-21 (dylan-MS-7C84)
+## (earlier) n_TOF tracking: the analysis is on pass 2 — updated 2026-12-21 (dylan-MS-7C84)
 
 **Resume:** step 5 of `rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md` is done. Dylan chose 239.6 / 239.1 mm (12-20: "go with your preferred
 distance and delete the other"). Next: steps 6–9 (simulation bundle and muon closure; the new Geant4 library waits for Paper I).
