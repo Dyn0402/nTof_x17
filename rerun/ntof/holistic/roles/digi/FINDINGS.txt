@@ -1,0 +1,67 @@
+FINDINGS of role `digi`: is the late excess of prompt second tracks in one chamber real?        2026-12-25
+Data: late (25-76 ms) own-arm events with a gated track, runs >= 84, 1.28 M (A) and 1.09 M (C), numbers of pairs/r2. Simulation: 67,417 newly digitised 12B events. Response: run_145 tag 14H06_000.
+M = measured, I = inferred. "Pre-registered" = written on the board before the ratio was looked at.
+
+(1) ANSWER IN TEN LINES
+ 1. An excess is NOT established. Data / simulation is 1.11 +- 0.10 (A, 1.0 sigma) and 1.29 +- 0.13 (C, 2.3 sigma). A and C together, with their common errors, give 1.16 +- 0.10.
+ 2. This replaces 1.32 +- 0.17 and 1.62 +- 0.21. The prediction rose from 0.265 to 0.289 +- 0.013 % (A) and from 0.255 to 0.303 +- 0.015 % (C). The final trigger edges give about 8 % of C's rise and 1 % of A's; the rest is within the old statistical error.
+ 3. The response to a second track is confirmed: real / digitised 1.03 +- 0.04 (A) and 0.86 +- 0.04 (C). At half charge it is 1.09 +- 0.08 and 0.89 +- 0.08.
+ 4. With the efficiency for the second track itself, as a separately labelled result, the ratio is 1.13 +- 0.11 (A) and 1.33 +- 0.14 (C). This term is 0.976 and 0.974. My first values 0.90 / 0.78 were wrong.
+ 5. That loss belongs to the track and not to the event. Lost triggers without hits reconstruct an added electron as often as quiet triggers (+0.01 +- 0.03 A, 0.00 +- 0.03 C).
+ 6. The agreement of the TOTAL in A hides a wrong SHAPE. Below 100 mm separation the data are 1.3 to 3 times above the simulation (except below 12 mm), and above 100 mm they are below it.
+ 7. Too many close pairs are also out of time. With |dt| > 240 ns and less than 80 mm apart there are 55 (A) and 38 (C) per 1e5, against about 12 and 8 for true randoms. Beam-off muons do not show it at this size. The cause is open.
+ 8. Inside |dt| < 120 ns the ratio is 1.00 +- 0.08 (A) and 1.23 +- 0.11 (C). This was done after line 1 was known (post hoc).
+ 9. The largest error is now the random subtraction (6 %), then the simulation statistics (5 %) and the response (4-5 %). More digitised events would not decide the question.
+10. So C may still have an excess of 20-30 %, A has none in the total. There is no need for missing physics in Geant4 at the factor 1.4-2 that was discussed.
+
+(2) TABLE OF FINDINGS
+what | size +- error | status | consequence | script
+D1 simulated fraction, frozen count | A 0.289+-0.013, C 0.303+-0.015 % | established | replaces 0.265 / 0.255 | ana.py
+   check: plain count on overlay triggers without any candidate | A 0.317+-0.020, C 0.304+-0.015 % | agrees (A +1.4 sigma, samples overlap) | would lower A to 1.01 | ana.py
+D2 lone electrons | ordinary lone: 4 (A) and 5 (C) of 20,000, i.e. 7 and 9 % of the prediction; lone with a short second electron: 5 of 3,777 and 13 of 4,583, about 1 % | established | two events no longer dominate the error | ana.py
+D3 true second electron at the final edges | A 0.602, C 0.644 %; common edges 0.597; +-1 sigma on all edges +-0.006 / +-0.008 | established | C's prediction +8 % | truth.py
+D4 overlay response, real / digitised, folded with the separation of the simulated pairs | A 1.025+-0.038, C 0.861+-0.041 | established for C (3.4 sigma from 1) | replaces 0.96 / 0.84 | bench.py, bench_ana.py
+D5 donors with one common or two own arrival times | 1.00+-0.04 (A), 0.97+-0.04 (C) | my suspicion of a bias in the old bench is refuted | | bench_ana.py
+D6 cause of C's loss | 7.2 % of the real C legs need the head-on rescue (digitised 1.2 %), and only 8 % of these survive a second track | established; about 40 % of the loss (I); the rest is open | code, see (5) | bench_who.py
+D7 time distortion by the overlay | 1.1 % (A) and 4.6 % (C) of the pairs move by more than 120 ns; 240-480 ns: 0.0 and 0.4 % | established | the reconstruction does not make the 6 % tail of the beam-off pairs | bench_ana.py
+D8 single-track efficiency, late through-goers, predicted |tan| < 0.3, any good track | A 0.904+-0.005, C 0.834+-0.005; digitised 0.918, 0.826 | established | a 70 mm match cut gave 0.77 / 0.72: wrong as an efficiency | probe_ana.py
+D9 the same folded with the simulated second electrons (slope, position, local gain) | A 0.964-0.985, C 0.952-1.011; used 0.976+-0.020, 0.974+-0.040 | likely | upper limit of the correction, because probes that miss count as lost | probe_ana.py
+D10 per track or per event | see line 5; neighbours in a bunch correlated by 0.004+-0.002 (A), 0.005+-0.002 (C); noise equal within the triggers of run_145 | established for the electronics | a drop of the gas gain in one event is not tested by the added electrons | evtest.py, noise.py, lostcand.py
+D11 what is lost, through-goers | A 9.6 %: 5.9 % candidates in both views, 3.2 % in one view, 0.5 % nothing near. C 16.6 %: 6.4, 8.8, 1.5 %. Both-view losses: slope above 0.5 in 68 / 73 %, implausible fit 53 / 67 % | established | the gate loses them | probe_ana.py
+D12 late own-arm triggers without any candidate | A 10.7, C 13.4 %; in run_145 98 % (C) and 64 % (A) of them have <= 4 hits, the same as quiet triggers | likely (I): no electron crossed the gas | `trigger`'s chamber yields are not efficiencies | lostcand.py
+D13 track fraction between 60 sub-runs | chi2 490 / 414 for 59, i.e. ~1.5 % absolute scatter | established, cause open | negligible here | lostcand.py
+D14 close off-time pairs | lines 6, 7 | established in size, cause OPEN, found post hoc | part of the "random" and "prompt" fractions is neither | sepcheck.py, offtime.py
+
+OVERLAY TRIGGERS. All quiet triggers of the tag at >= 20 ms: 2,445 (A), 2,600 (C). Those that already hold a track passing the cuts (0.33 / 0.38 %) are removed. The others stay, because 37 % of A's have some unpaired noise candidate and removing them would make the noise too clean.
+Each is used ~13 times. At most 4-5 of the ~900-1,000 counted second tracks come from one trigger. Noise tracks do not count, because both views must lie within 8 mm of a true electron. Counting them too changes A by +0.013 and C by +0.035 %.
+
+ERROR BUDGET (relative) | A | C
+ simulation statistics 4.6 % | 4.9 %      response (donors, bootstrap) 3.7 | 4.8      random subtraction (pairs, 0.02 %) 5.9 | 5.8
+ data statistics 2.1 | 2.3                 trigger edges 1.2 | 1.7                     12B born in the plastic 2.9 | 2.9            total 9.3 | 9.8
+ The plastic-born 12B raises the prediction by 3+-3 % (calo's 14 %, pairs R7). I had not said on the board that I would shift the main number for it. Without the shift the ratios are 1.14 and 1.33.
+
+(3) FIGURE
+ fig_second_tracks.png  Left, middle: second tracks against the distance between the two tracks, data (randoms from silent arms subtracted) and 12B simulation times the measured response, absolute. Right: the ratios.
+                        The totals nearly agree, the shapes do not: the data have too many pairs below 100 mm. The bands hold the simulation statistics, the response and the plastic share; the 6 % of the randoms is not drawn.
+ Tables: final, sim_fraction, bench_eff, bench_ratio, bench_loss, bench_charge, local_factor, lost_categories, separation, offtime, window (.csv)
+
+(4) OPEN, RANKED
+ 1. What the close pairs are (below 80 mm and out of time). Muons show 10-12 per 1e5 on the same scale, so they are not simply a single-track effect. Test on existing data: displays of ~50 such events of run_145 and their rate against the charge of the first track; then overlay a real track with real afterglow of heavy hits.
+ 2. Whether C has an excess. The random subtraction limits it. Randoms are found less often beside another track (overlay ~0.8-0.87), which would raise the data by ~0.02 %, and part of the off-time pairs is not random, which would lower it. Test: put silent-arm random tracks onto tracked events with their true times.
+ 3. The other ~60 % of C's response loss. The pulse-model error of C (chi2, `tracks` T18) is a candidate, not tested.
+ 4. The overlay uses one file of one run. A second run needs its waveforms from EOS.
+
+(5) FIXES
+ ntof_tracking/wft_beam.py (_windows_for_tag) and ntof_cosmics/g4_digi/digitise.py (reco_event): the head-on rescue runs only if a view has no cluster at all. Run it also when the other view has an unpaired cluster.
+ rerun/ntof/pass2/pair_deficit/b12_sample/select_steps.py: use the final edges per chamber; digitise.py: more than 400 overlay triggers (n_max), drop those with a good track, keep q_profile and ftst (dgc.py, overlay.py, digi.py do this).
+ rerun/ntof/pass2/pair_deficit/b12_sample/predict.py: REAL = 1.025+-0.038 (A), 0.861+-0.041 (C).
+ holistic/tracks/tagprobe2.py: hits within 70 mm are not an efficiency.
+
+(6) WHAT I DID NOT DO, AND MISTAKES
+ - I overwrote pairs/cache/trk.parquet at 13:28 by starting pairs/build.py by accident. It was rebuilt by the same script from unchanged inputs: same 12,812,822 rows, 47,544 legs identical in 8 columns. There was no checksum of the old file. It was unreadable until ~13:31.
+ - I posted single-track factors 0.90 / 0.78 and corrected them the same hour.
+ - For about 5 minutes I ran 9 processes instead of 8.
+ - I did not re-derive the data fractions or the 0.02 % error on the randoms; they are from pairs/r2. I confirmed in the code that both use match's time and that the old time is not cut on.
+ - No own Geant4. The library has the capsule at the drawn place (a8fd7495 / f485302c: predicted fractions unchanged).
+ - The charge dependence of the single-track efficiency is tested only through the local gain, because the charge of a lost track is not known.
+ - Lines 6-8 were seen after the ratio. They are not independent evidence.

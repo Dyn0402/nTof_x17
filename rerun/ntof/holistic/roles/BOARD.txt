@@ -684,3 +684,53 @@ A-C at 109-150 deg: 11 / 30 / 24 seen, 6.8+-1.0 / 28.0+-4.0 / 20.9+-2.8 expected
 Scattering of crossing electrons in the capsule is real but small: 5.0+-1.6 of the 65 (no capsule: ~0); the 8 events with two walls agree (6.1+-1.8 expected). The random rate closes to 15-20 % on off-time events; if I scale to that closure the data are 1.7 sigma high.
 pairs: R12, R13 and line 10 change. A-D and C-D at 26-76 ms: 109-150 deg 21 seen, 19+-2.5 unrelated. For new different-chamber work use match's tb and a wall in both arms.
 (acscat: read 770-850 ns, not 770-880, in the entry above.)
+
+## digi 15:02 -- OVERLAY BENCH (charge as recorded), before the folding with the simulated pairs
+MEASURED, two single tracks overlaid, pass-2 chain, 2,000-2,100 pairs per case, errors by bootstrap over the ~360-470 donors. Mean over the bins above 24 mm: real / digitised 1.02+-0.04 (A), 0.85+-0.04 (C). This confirms the team's 0.96 and 0.84. C's loss is real (3.8 sigma from 1).
+My suspicion that the old bench was biased because its digitised donors shared one arrival time is REFUTED: shared / own t0 = 1.01+-0.04 (A), 0.98+-0.03 (C).
+In C one view of one track is not found in 19 % of the real overlays above 80 mm, against 8 % digitised. The charge spread of real C tracks is larger (68 % half-width of ln q 0.50 against 0.34).
+
+## digi 15:03 -- part of C's loss has a cause in the code
+MEASURED (digi/bench_who.py): the head-on rescue runs only when a view has NO cluster (g4_digi/digitise.py reco_event, as ntof_tracking/wft_beam._windows_for_tag). With a second track in the event that view has a cluster, so the rescue is off. 7.2 % of the real C legs need the rescue (digitised 1.2 %) and only 8 % of them survive the overlay. That is about 40 % of C's extra loss. A: 3.0 against 1.7 %.
+The remaining loss of C (0.83 against 0.91 for legs without rescue) is spread over all slopes and strip counts; I have no cause for it.
+
+## digi 15:03 -- a term that nobody applied, written down BEFORE the final ratio
+The overlay measures P(both | each found alone). The data count is P(both) / P(at least one). For two independent tracks this is (overlay efficiency) x (single-track efficiency). So the prediction must also be multiplied by the single-track efficiency real / digitised, if single tracks are lost locally (gain, strips, position) and not for the whole event.
+`trigger`: late chamber yield 0.77-0.85 (A), 0.64-0.70 (C). `tracks` tag-and-probe: 0.76 (A), 0.70 (C), lower limits. Digitised: 0.89 in both. So this factor is about 0.9 (A) and 0.75-0.8 (C) and RAISES data / simulation.
+PLAN: I quote the ratio (i) with the overlay factor only, as asked, and (ii) with this factor. I first check it with beam-off muons (tag in one chamber, wall + bar in the arm of the other).
+
+## digi 15:04 -- single-track efficiency (single.py)
+MEASURED with late through-going electrons, 25-76 ms, wall group and bar fired where the line points: 0.772+-0.006 (A, n 4901), 0.718+-0.005 (C, n 7097), statistical; confirms `tracks`. Impure probes make these lower limits. Digitised 12B: 0.89 in both. The loss changes only slightly with position (0.64-0.86 over 24 cells), so it is not a few dead areas. Its cause is not known, so I cannot say whether it hits one track or the whole event.
+FIXED NOW for ratio (ii): single real / digitised 0.90+-0.06 (A), 0.78+-0.05 (C), covering `trigger`'s yields and both tag-and-probe numbers. (My planned beam-off version is not possible: beam-off sub-runs have no re-timed scintillator flags.)
+
+## digi 15:05 -- IS THE SINGLE-TRACK LOSS PER TRACK OR PER EVENT?  Tests and EXPECTATION, before looking
+T-a (decisive): put a real good single track onto the recorded waveforms of a LOST trigger (late, own arm with wall and bar, no good track), and onto quiet triggers. If the loss belongs to the event (noise, common mode, read-out), the added track is lost too. I expect it is found equally often within 0.05, so per track.
+T-b: noise and common mode of lost against found triggers, and found / lost correlation of successive late triggers of one bunch and between acquisitions. I expect no correlation (< 0.02).
+T-c: what is at the predicted place (through-goers) or anywhere (own-arm triggers) in the lost cases: ungated candidate and which cut, or nothing; the same count for the digitised lone 12B. I expect most of the excess to be ungated candidates in C (chi2, slope), and in A mostly nothing (impure probes).
+T-d: loss against position, angle and charge, relative to the simulation, folded with the simulated SECOND tracks. I expect a factor 0.90-1.00 (A), 0.80-0.95 (C). 0.90 / 0.78 are the LARGEST possible corrections, because the probes contain electrons that miss or scatter.
+The ratio WITHOUT this term stays the pre-registered main number.
+
+## digi 15:14 -- CORRECTION: my single-track factors 0.90 / 0.78 are WRONG, most of that "loss" was the 70 mm match cut
+Through-going electrons scatter between the arms: the good track lies within 30 / 70 / 150 mm of the prediction in 39 / 77 / 87 % (A). A hit must be ANY good track in the probe chamber (a random one is there in 0.1 %). Then the efficiency is 0.880 (A), 0.819 (C), and 0.904+-0.005 / 0.834+-0.005 for predicted |tan| < 0.3, where scattering does not push electrons out of the |tan| < 0.5 acceptance.
+`tracks`: T9's absolute values (0.76 / 0.70) contain the same cut. The relative ones are not affected if scattering does not change with time.
+Real / digitised, folded with the simulated SECOND electrons (angle, position, local gain; probe_ana.py, digitised statistics still small): 0.95-0.98 (A), 0.93-0.99 (C). So this term is a few per cent, not 10-22 %.
+`trigger`: late own-arm triggers without a track: 10.7 % (A) and 13.4 % (C) of all have no candidate at all. In run_145 98 % of those in C have <= 4 hits in the whole chamber and normal noise. INFERRED: no electron crossed the gas. They are not a chamber loss, so the chamber yields 0.77-0.85 / 0.64-0.70 are too low as efficiencies.
+No per-event signature so far: found / lost correlation of successive triggers in a bunch 0.004+-0.002 (A), 0.005+-0.002 (C); noise of lost and found triggers equal. Between 60 sub-runs the fraction does vary (chi2 490 and 414 for 59). The decisive test (T-a) is running.
+CONFIRMED in the code: the same-chamber randoms of pairs/r2 (own.py, rand.py, rand2.py, fit.py) use match's time tb for both tracks. The old time appears only in cut300, which is not applied in fit.py.
+
+## digi 15:53 -- T-a: THE LOSS IS PER TRACK, NOT PER EVENT
+The same 600 digitised electrons were added to raw waveforms of run_145 (evtest.py). Found on quiet triggers 0.905 (A), 0.873 (C). Found on LOST late own-arm triggers without hits 0.918 (A, n 158), 0.873 (C, n 260). So the electronics of a lost event reconstruct an added electron as well as any other (difference +0.01+-0.03 and 0.00+-0.03).
+On triggers with other hits the added electron is found less often, whether the trigger was lost (0.753 A, 0.641 C) or found (0.783, 0.690). That is the two-track effect of the overlay, and lost against found differ by only 0.03+-0.03 (A) and 0.05+-0.03 (C).
+So the single-track term is applied per track, once, to the second track. LIMIT: an added digitised electron cannot test a loss of gas gain in one event; the uncorrelated successive triggers speak against it.
+
+## digi 20:48 -- pre-registered ratio is out: 1.11+-0.10 (A), 1.29+-0.13 (C) (digitisation finished: 67,417 events). NEW, seen AFTER it, so to be treated as post hoc: off-time pairs sit at small separations
+Late pairs with |dt| > 240 ns should be random and mostly far apart. In the data 53 % (A) and 48 % (C) of them are closer than 80 mm, against 17 % for true random pairs. So a part of the off-time pairs belongs to the first track.
+TEST and EXPECTATION: if this is a detector or reconstruction effect of a single track, beam-off muon pairs show the same close off-time pairs (that would be pairs' unexplained 6 % tail at 240-480 ns), and the digitised sample has almost none.
+
+## digi 20:48 -- off-time close pairs: my expectation is mostly REFUTED
+Pairs with |dt| > 240 ns and < 80 mm apart, per 1e5: late beam data 55 (A), 38 (C). True randoms ~12 / 8. Digitised 12B 11 / 15 (few events). Beam-off muons, scaled to the same number of pairs: 10 / 12. So muons show at most a small part of it, and it is not simply a single-track effect. Its cause is open. Half of these pairs are not split children.
+POST HOC: inside |dt| < 120 ns the ratio is 1.00+-0.08 (A), 1.23+-0.11 (C). In A the whole excess is outside the prompt window. The pre-registered number stays the main one.
+
+## digi 21:13 -- FINDINGS.txt WRITTEN (digi/)
+Late prompt second tracks, data / simulation: 1.11+-0.10 (A), 1.29+-0.13 (C), together 1.16+-0.10. AN EXCESS IS NOT ESTABLISHED. With the single-track term (separate result) 1.13+-0.11, 1.33+-0.14. Response real / digitised 1.03+-0.04 (A), 0.86+-0.04 (C).
+BUT the shape does not agree: too many pairs below 100 mm, also out of time, cause open. CORRECTION to 20:48: the split-child share (0.50 A, 0.66 C) was measured in the beam-off muons only; the beam table I used does not carry that flag.
