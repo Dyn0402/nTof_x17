@@ -1,0 +1,84 @@
+FINDINGS of role simroom: the hall (S1) and the second electrons of 12B (S2)                2026-12-25
+Rates are capture triggers per nominal pulse (7e12 p), four arms, 1-79 ms, at scint's final edges. Data numbers are from yields, trigger, digi and close. Simulation: private copy of MX17_Full_Geant (simroom.patch), Geant4 11.2 on lxplus, 11.3 on the desktop.
+Errors are statistical unless stated. M = measured on the simulation or in the code, I = inferred.
+
+(1) ANSWER IN TEN LINES
+ 1. The hall does NOT explain the missing early triggers. Geant4 with floor, walls, roof, pipes, plug and beam dump gives 27.9 +- 1.6 triggers per pulse, without the hall 26.1 +- 2.0. The data have 269. I predicted 10-25 for the hall itself; captures in it give 2.9 +- 0.5.
+ 2. Neutrons of 2 eV-100 keV add 4.3 +- 1.4, those of 0.1-20 MeV 8.5 +- 6.0 (2 events). The sum is ~41 +- 6. About 230 triggers per pulse stay unexplained.
+ 3. The time shape does not need distant material. Neutrons scattered by the capsule and absorbed by something strong arrive with the shape that yields fitted (mean 6.2 ms against 6.3 ms). A thin 1/v absorber at the counters gives half of the rate before 1.4 ms and 7.0 ms.
+ 4. No sheet at the counters gives more than ~1.7e-3 triggers per capture (PVC, Cd in front of the wall). A single 7.7 MeV gamma gives 1.4e-3, so this ceiling does not depend on Geant4's cascades. 243 triggers need >= 1.5e5 captures, i.e. a quarter of all neutrons that the capsule scatters.
+ 5. PVC in front of the walls would have to be 0.8 g/cm2 (6 mm). A 0.2 mm tape gives ~12 triggers. Steel, Cu and Al cannot do it with any realistic mass. Only a strong absorber could: ~0.02 g/cm2 Cd or ~0.003 g/cm2 Gd over all four walls. No document mentions one.
+ 6. The absorber picture also fails for B4C. It predicts 22 triggers, the data have 67 +- 5. For no target it predicts 47, the data have 35 +- 4. So "thermal neutrons scattered by the capsule, captured near the counters" is not established as the source.
+ 7. Thermal scattering was OFF in the 3He libraries (M, code). With bound hydrogen the capsule scatters 17 % more neutrons out, and captures in the counters rise by ~30 %. The capture triggers of the library stay the same within 10 %.
+ 8. The walls are wrapped in a 3M reflective film, with two small black PVC spacers each (INFN note). The simulated wall is bare bars. The spacers cannot matter (< 10 triggers). The tape on the plastics is not documented.
+ 9. S2: no EM model, CFRP thickness or production cut changes the true second-electron fraction by more than 5 % (errors 2.5-3 %). Single scattering gives 0.95 +- 0.06. The Moller cross section in Geant4 is exact to < 0.1 %.
+10. So the simulation of the second electrons is sound at the 5 % level. This agrees with digi and close, who found that the data excess shrinks to 1.16 +- 0.10, and that X-rays (missing in Geant4 without PIXE) explain chamber A.
+
+(2) TABLE OF FINDINGS
+ what | size +- error | status | consequence
+ hall as the source of the early triggers | 2.9 +- 0.5 of 243 | refuted | floor at -150 cm 25.8 +- 4.8, hall 1.3 x wider 27.6 +- 5.0, half the water 24.9 +- 4.7 in total: no assumed dimension matters
+ captures in capsule / chambers and frames (hall run) | 14.8 +- 1.1 / 8.8 +- 0.9 | established | agrees with yields' 18.7 +- 0.9 / 7.1 +- 0.5 within ~3 sigma in the first; the library has the capsule Al cascade and other edges
+ neutrons scattered out of the capsule, 1 meV-2 eV | 6.13e5 with, 5.28e5 without bound H (+16-17 %) | established | --ts alone changes nothing: CFRP hydrogen has the plain element name
+ thermal fluence, 1/v-equivalent | walls 80, plastics 66 n/cm2 per pulse (60 and 50 without bound H) | established | testable with yields' 28Al count
+ hydrogen in the modelled CFRP | 2.07 % by weight, 1.55 g/cm3 | established | equals ~30 % epoxy; plausible, not measured
+ hall effect on the counters' captures | +6 % | established | the hall can be left out of the libraries
+ time shape of a strong absorber | mean 6.21 ms; fit of the data 6.27 | likely | the 2.3 m extra path is not a distance
+ time shape of a thin absorber at the counters | mean 6.7-7.0 ms, 0.03 of the captures in 1-1.4 ms, data 0.07 | established | thin Cl, Fe, Cu, Al disfavoured as the ONLY source
+ PVC wrapping of the plastics, 0.2 mm, full simulation | +15.1 +- 2.1 triggers | established | the per-capture method predicts 17.6; 84 % go inward, data <= 15 %
+ absorber at the counters, B4C / no target | 22 / 47 predicted, 67 +- 5 / 35 +- 4 measured | open | B4C has more slow-neutron scattering than a bare 2.5 mm disc, or the source is something else
+ second electron per tracked trigger, option4 | 0.638 +- 0.011 % (6e6 decays, arm edges) | established | ratio: Penelope 0.975 +- 0.025, Livermore 0.982 +- 0.028, CFRP x0.7 0.955 +- 0.024, x1.3 0.981 +- 0.025, 1 um cuts 0.962 +- 0.031
+ >= 2 wall groups, tracked | 1.014 +- 0.014 % | established | ratios 0.96-1.03: the wall excess (x1.2-1.3) is not EM physics
+ Geant4 / Moller, 3-10 MeV, cut 0.05-1.4 MeV | 1.0000 | established | CFRP, Kapton, Al, air. 6 MeV electron: 0.9 % knock-ons > 1 MeV in 0.9 mm CFRP, 0.05 % in 50 um Kapton
+
+ TRIGGERS PER CAPTURE and the mass needed for 243 per pulse (src_table.csv, need.csv). "none" = more captures needed than neutrons cross the walls (3.1e5, solid angle 0.50, I).
+  sheet            per 1000 captures   captures needed   g/cm2 needed      realistic?                      wall > 1.6 MIP   track   inward
+  PVC, front       1.66 +- 0.18        1.5e5             0.77              no (tape 0.027: 12 triggers)    0.47             0.03    0.05
+  PVC, back        1.42 +- 0.17        1.7e5             0.97              no (tape: 10 triggers)          0.42             0.05    0.11
+  PVC, board       1.41 +- 0.17        1.7e5             1.06              no (tape: 9 triggers)           0.21             0.04    0.05
+  PVC, plastics    2.75 +- 0.22        0.9e5             0.44              no (tape: 18 triggers)          0.42             0.14    0.82
+  Cd, front        1.64 +- 0.13        1.5e5             0.019 (22 um)     mass yes, presence unknown      0.49             0.05    0.06
+  Gd, front        1.00 +- 0.10        2.4e5             0.003 (4 um)      mass yes, presence unknown      0.47             0.04    0.06
+  steel, front     0.99 +- 0.13        2.5e5             19                no                              0.46             0.09    0.07
+  Cu, front        0.52 +- 0.08        4.7e5             none              no                              0.16             0.03    0.14
+  Al, outer plate  0.61 +- 0.10        4.0e5             none              no (2 mm is in the model)       0.38             0.08    0.10
+  data (trackless part, or all)                                                                            0.37-0.41        0.13-0.18   <= 0.15
+ Crossed cells: 2-8 % for these sheets, too few events to separate them (data 3.0-3.4 %). A sheet at the wall front has a harder wall tail and fewer tracks than the data.
+
+ NEUTRON BUDGET per pulse, 1 meV-2 eV, 5.33e6 neutrons, hall and bound H: 3He 2.44e6; scattered out of the capsule 6.13e5; capsule Al 11,700, CFRP 3,800; plastics 11,000; liquid 12,800; frames and mechanics 12,100; walls 3,400.
+ Fluence at the walls relative to 3He: no target 0.167, B4C 0.074 (budget.csv).
+
+ ASSUMED DIMENSIONS of the hall (from ntof_gamma_flash/hall_g4): floor at y = -110 cm (you wrote ~1.3 m; -150 tested), roof +440 cm, walls ~2.2-4.3 m from the axis with unknown azimuth against our arms, concrete 1 % hydrogen by weight,
+ lithiated polyethylene plug below, Al pipe up to -50 cm, second pipe from +50 cm, dump with borated polyethylene.
+
+(3) FIGURES
+ fig_configs.png      Capture triggers for three targets. Black: data; blue: Geant4 with the hall; orange: with an added absorber scaled to 243.
+                      Geant4 misses a factor ~10 in 3He, and the scaled absorber is a factor 3 low for B4C.
+ fig_time.png         Arrival times of captures: fit of the data, a strong absorber of the scattered neutrons, a thin absorber at the counters.
+                      The strong absorber follows the data. The thin one has half of the early rate.
+ fig_material.png     Triggers per 1000 captures for sheets at the counters. Right of the dashed line a material could reach 243 at all.
+                      The line assumes that every neutron crossing the four walls is captured. Metals stay left of it or close to it.
+ fig_secondaries.png  Second-electron fraction for other physics and geometry, relative to option4, with digi's data / simulation as band.
+                      All variants are at 0.95-0.98. (*) single scattering: no trigger required, because the region beyond 280 mm is cut away.
+
+(4) WHAT DOES NOT AGREE, ranked, with a test on existing data or simulation
+ 1. ~230 early triggers per pulse have no source. The five tests of the board plus the B4C ratio exclude everything I tried. Next test: the same topology tests (track fraction, wall tail, t(plastic) - t(wall), height) on the B4C runs. If they equal those of 3He, one source serves both, and it cannot scale with thermal scattering.
+ 2. B4C / 3He = 0.25 in the data against 0.074 in the thermal fluence. The disc size and the holder are not recorded (ntof_b4c_target/README.md:84). Test: a holder or a smaller disc in Geant4, constrained by the 12B yield (0.31), which weighs the carbon.
+ 3. The thermal fluence itself. 28Al (1450 wall singles per pulse, yields) against the 80 n/cm2 here. If the data need several times more, the flux or the capsule scattering is wrong, not the absorber. I rank this as the cheapest decisive test.
+ 4. Trigger efficiency for captures. The capture triggers rest on Geant4's cascades. The hard-gamma ceiling (1.4e-3) limits this to a factor ~2, which is not enough.
+ 5. The S2 excess in chamber C (digi, close) is not in my reach: no variant moves it.
+
+(5) FIXES (proposed, nothing changed in the repo)
+ - MX17_Full_Geant/mx17_full_sim.cc:318-319: thermal scattering is off by default for the 3He capsule. Turn it on, and name the hydrogen of CFRP, FR4, plastics and LAB so that G4ThermalNeutrons finds it (simroom.patch, option --ts-h).
+ - MX17_Full_Geant wall: bare bars. Add the reflective film, the black sheet, the SiPM clamps and boards when their masses are known. README.md:143-146 describes a taped wall that the code does not build.
+ - CORRECTIONS to my board entries: "5e-3 triggers per capture for PVC" (13:39) was a fluctuation, already corrected at 13:48. "0.95-1.04, errors 9 %" for S2 is replaced by the table above.
+
+(6) WHAT I DID NOT DO
+ - Heights of the simulated trackless triggers (your fifth test) are not computed. Sheets at the walls see the capsule's height by construction (I).
+ - The hanging Al tube is an option (--al-tube) but was not run, because your height test excludes it.
+ - The tape on the plastics, the SiPM boards and the cables have no documented material. ~/PycharmProjects/x17_construction does not exist; /media/ucla/work/x17_construction has only renders and microscope pictures. The INFN Pandora page was not opened (it needs credentials).
+ - 0.1-20 MeV has only 2 triggers. Boron and lithium were not tested as sources, because they give no hard gammas.
+ - Al, Cu, Fe cascades of Geant4 were not compared with measured intensities line by line.
+
+FILES: PROPOSAL.txt, simroom.patch, s1_table.csv, s1_time.csv, s1_volumes.csv, budget.csv, tshape.csv, src_table.csv, gline_table.csv, need.csv, s2_table.csv, s2_ss.csv, moller.csv.
+Scripts: run.sh, srcrun.sh, srcrun2.sh, gline.sh, reduce.py, ana1.py, ana2.py, ana2ss.py, anasrc.py, anag.py, need.py, budget.py, tshape.py, moller.py, figs.py, condor/. Inputs from lxplus in test/.
+Source on the walls: /home/dylan/PycharmProjects/MX17_Documentation/sipm_wall/2026-05_primo_piano_barrette_aggiornato.pdf, pages 1-6.

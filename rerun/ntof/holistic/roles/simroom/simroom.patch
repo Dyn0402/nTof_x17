@@ -1,0 +1,587 @@
+diff -ruN g4/orig/include/DetectorConstruction.hh g4/MX17_Full_Geant/include/DetectorConstruction.hh
+--- g4/orig/include/DetectorConstruction.hh	2026-12-25 12:37:46.368405200 +0100
++++ g4/MX17_Full_Geant/include/DetectorConstruction.hh	2026-12-25 12:38:47.811919500 +0100
+@@ -42,6 +42,7 @@
+     G4Material* GetMat(const std::string& name) const;
+     // Low-pressure ³He cell (--target cell; HANDOFF_SIM.md §5b).
+     void BuildCell(G4LogicalVolume* worldLV);
++    G4VPhysicalVolume* BuildRoom(G4LogicalVolume* boxLV, G4double hXZ, G4double hY);   // --room
+     void BuildSlab(G4LogicalVolume* worldLV);   // --slab (V1 check)
+     void BuildLiTarget(G4LogicalVolume* worldLV);  // --target li (LNL)
+     struct MechBox { std::string name, kind; double fill, c[3], h[3]; };
+diff -ruN g4/orig/include/EventData.hh g4/MX17_Full_Geant/include/EventData.hh
+--- g4/orig/include/EventData.hh	2026-12-25 12:37:46.368769800 +0100
++++ g4/MX17_Full_Geant/include/EventData.hh	2026-12-25 12:39:04.782274200 +0100
+@@ -71,6 +71,7 @@
+     std::string capture_proc;
+     double      al_primary_MeV = 0.0;               // --al-cascade: energy of the primary gamma of an Al capture (0 = other)
+     double      cap_x = 0.0, cap_y = 0.0, cap_z = 0.0;   // position [mm]
++    double      cap_t = 0.0;                        // its time since the start of the event [ns]
+     double      weight = 1.0;                       // track weight at terminal
+                                                     // interaction (1/factor if
+                                                     // biased; 1.0 analog)
+@@ -92,6 +93,7 @@
+         capture_proc.clear();
+         al_primary_MeV = 0.0;
+         cap_x = cap_y = cap_z = 0.0;
++        cap_t = 0.0;
+         weight = 1.0;
+     }
+ };
+diff -ruN g4/orig/include/PhysicsList.hh g4/MX17_Full_Geant/include/PhysicsList.hh
+--- g4/orig/include/PhysicsList.hh	2026-12-25 12:37:46.369488500 +0100
++++ g4/MX17_Full_Geant/include/PhysicsList.hh	2026-12-25 12:38:47.807080300 +0100
+@@ -6,6 +6,7 @@
+ // + G4RadioactiveDecay + G4StepLimiterPhysics
+ 
+ #include "G4VModularPhysicsList.hh"
++#include <string>
+ 
+ class PhysicsList : public G4VModularPhysicsList {
+ public:
+@@ -15,12 +16,14 @@
+     // gammaCut_um overrides the gamma production-cut set in SetCuts (default 100 um).
+     // thermalScattering registers G4ThermalNeutrons (S(α,β) for solids).
+     explicit PhysicsList(double biasNCaptureFactor = 1.0, double gammaCut_um = 100.0,
+-                         bool thermalScattering = false, bool alCascade = false);
++                         bool thermalScattering = false, bool alCascade = false,
++                         const std::string& em = "option4", double eCut_um = 10.0);
+     ~PhysicsList() override = default;
+     void ConstructProcess() override;   // + PAI in the gas region
+     void SetCuts() override;
+ 
+ private:
+     double fGammaCut_um;
++    double fECut_um;
+     bool   fAlCascade;                  // measured 27Al(n,gamma) cascade (AlCaptureCascade.hh)
+ };
+diff -ruN g4/orig/include/RunAction.hh g4/MX17_Full_Geant/include/RunAction.hh
+--- g4/orig/include/RunAction.hh	2026-12-25 12:37:46.369663800 +0100
++++ g4/MX17_Full_Geant/include/RunAction.hh	2026-12-25 12:39:04.785090600 +0100
+@@ -10,6 +10,7 @@
+ #include "EventData.hh"
+ #include <memory>
+ #include <string>
++#include <map>
+ #include <fstream>   // hitFile / evtFile are std::ofstream members
+ 
+ class G4Run;
+@@ -31,6 +32,7 @@
+     struct Impl;
+     std::unique_ptr<Impl> fImpl;
+ 
++    std::map<std::string, long> fTally;   // --compact
+     long fTotalEvents = 0;
+     long fTotalHits   = 0;
+ };
+diff -ruN g4/orig/include/SimConfig.hh g4/MX17_Full_Geant/include/SimConfig.hh
+--- g4/orig/include/SimConfig.hh	2026-12-25 12:37:46.370045200 +0100
++++ g4/MX17_Full_Geant/include/SimConfig.hh	2026-12-25 13:36:51.389176600 +0100
+@@ -204,6 +204,20 @@
+     // --al-cascade: energy-conserving 27Al(n,gamma) cascade from the measured primaries (AlCaptureCascade.hh)
+     // instead of G4NeutronHP's, which emits the 7.72 MeV gamma 2.5 times too often.  Default off.
+     bool alCascade = false;
++    // ---- simroom study 2026-12-25 (all off by default) ----
++    std::string emPhysics = "option4";   // --em option3|option4|livermore|penelope|gs|wvi|ss
++    double eCut_um        = 10.0;        // --e-cut-um: e-/e+ production cut everywhere (gas region included)
++    double cfrpDensity    = 1.0;         // --cfrp-scale: density factor of the capsule's CFRP wrap (same geometry and vertices)
++    bool   tsHydrogen     = false;       // --ts-h: bound hydrogen S(a,b) in CFRP, FR4, plastics, LAB, concrete (needs --ts)
++    bool   compact        = false;       // --compact: write only events with a loose trigger; capture tally in <out>_tally.csv
++    double tkill_ms       = 0.0;         // --tkill-ms: stop every track later than this
++    bool   pvcWrap        = false;       // --pvc-wrap: the 0.2 mm wrapping of the plastic bars is PVC (chlorine), not mylar
++    double killXZ_mm      = 0.0;         // --kill-mm: stop tracks beyond max(|x|,|z|); events with an electron in a gap are kept
++    std::string layer;                   // --layer front|back:NIST_MATERIAL:mm : 50x50 cm test sheet 4 mm behind the front (or 4 mm before the back) of each SiPM container ("TestLayer")
++    std::string wrapMat;                 // --wrap-mat NIST_MATERIAL : material of the 0.2 mm wrapping of the plastic bars
++    std::string nSource;                 // --n-source VOL : neutrons of 1e-5 eV, isotropic, from the VOL vertices of --pair-vertex-lib (triggers per capture)
++    std::string room;                    // --room: hall around the set-up, "default" or key=value list (see BuildRoom)
++    double alTube_mm      = 0.0;         // --al-tube <OD>: hanging tube above the valve, 1 mm wall
+     // --ion Z:A: the primary is an ion at rest at a --pair-vertex-lib point, decayed by G4RadioactiveDecay (event_type 5).
+     // n_TOF: --ion 5:12 with CFRP vertices = the 12B of the flash (12C(n,p)), which makes the late triggers.
+     int ionZ = 0, ionA = 0;
+diff -ruN g4/orig/mx17_full_sim.cc g4/MX17_Full_Geant/mx17_full_sim.cc
+--- g4/orig/mx17_full_sim.cc	2026-12-25 12:37:46.370961700 +0100
++++ g4/MX17_Full_Geant/mx17_full_sim.cc	2026-12-25 13:36:51.390063600 +0100
+@@ -8,6 +8,10 @@
+ #include "Randomize.hh"
+ #include "G4SystemOfUnits.hh"
+ #include "G4Version.hh"
++#include "G4EmCalculator.hh"
++#include "G4Electron.hh"
++#include "G4Material.hh"
++#include <fstream>
+ 
+ #include "DetectorConstruction.hh"
+ #include "PhysicsList.hh"
+@@ -131,7 +135,7 @@
+ int main(int argc, char** argv) {
+     SimConfig config;
+     config.seed = static_cast<long>(std::time(nullptr));
+-    std::string macroFile;
++    std::string macroFile, xsDump;
+ 
+     for (int i = 1; i < argc; ++i) {
+         std::string a = argv[i];
+@@ -307,6 +311,21 @@
+         else if (a == "--spot-sigma"  && i+1<argc) config.liSpotSigma_mm = std::stod(argv[++i]);
+         else if (a == "--gamma-lines" && i+1<argc) config.gammaLines = argv[++i];
+         else if (a == "--al-cascade") config.alCascade = true;
++        else if (a == "--em"         && i+1<argc) config.emPhysics   = argv[++i];
++        else if (a == "--e-cut-um"   && i+1<argc) config.eCut_um     = std::stod(argv[++i]);
++        else if (a == "--cfrp-scale" && i+1<argc) config.cfrpDensity = std::stod(argv[++i]);
++        else if (a == "--ts-h")    { config.tsHydrogen = true; config.thermalScattering = 1; }
++        else if (a == "--pvc-wrap")  config.pvcWrap = true;
++        else if (a == "--kill-mm" && i+1<argc) config.killXZ_mm = std::stod(argv[++i]);
++        else if (a == "--layer" && i+1<argc) config.layer = argv[++i];
++        else if (a == "--wrap-mat" && i+1<argc) config.wrapMat = argv[++i];
++        else if (a == "--tape-um" && i+1<argc) config.backscint_tape_um = std::stod(argv[++i]);
++        else if (a == "--n-source" && i+1<argc) { config.nSource = argv[++i]; config.pairVertexVol = config.nSource; }
++        else if (a == "--compact")   config.compact = true;
++        else if (a == "--tkill-ms"   && i+1<argc) config.tkill_ms    = std::stod(argv[++i]);
++        else if (a == "--room"       && i+1<argc) config.room        = argv[++i];
++        else if (a == "--al-tube"    && i+1<argc) config.alTube_mm   = std::stod(argv[++i]);
++        else if (a == "--xs-dump"    && i+1<argc) xsDump             = argv[++i];
+         else if (a == "--ion" && i+1<argc) {
+             const std::string s = argv[++i]; const auto c = s.find(':');
+             config.ionZ = std::stoi(s.substr(0, c)); config.ionA = std::stoi(s.substr(c + 1));
+@@ -404,7 +423,8 @@
+         std::max({config.biasNCaptureFactor, config.biasWallFactor, config.biasAirFactor,
+                   config.biasThickFactor, config.biasCapsuleFactor, config.biasSlabFactor}),
+         config.gammaCut_um,
+-                                                      config.thermalScattering == 1, config.alCascade));
++                                                      config.thermalScattering == 1, config.alCascade,
++                                                      config.emPhysics, config.eCut_um));
+     runManager->SetUserInitialization(new ActionInitialization(config, detCon));
+     runManager->Initialize();
+ 
+@@ -414,6 +434,17 @@
+     else
+         UI->ApplyCommand("/control/execute " + macroFile);
+ 
++    if (!xsDump.empty()) {     // e- ionisation cross section above a cut and dE/dx, for the Moller check
++        std::ofstream o(xsDump); G4EmCalculator calc; auto* e = G4Electron::Electron();
++        o << "material,rho_gcm3,electrons_per_cm3,T_MeV,cut_MeV,sigma_per_cm,dEdx_MeVcm\n";
++        for (const char* n : {"CFRP_cap", "G4_KAPTON", "G4_Al", "G4_AIR"}) {
++            auto* m = G4Material::GetMaterial(n, false); if (!m) continue;
++            for (double T : {3., 6., 10.}) for (double c : {0.05, 0.1, 0.2, 0.3, 0.5, 1.0, 1.4})
++                o << n << ',' << m->GetDensity()/(g/cm3) << ',' << m->GetElectronDensity()*cm3 << ',' << T << ',' << c << ','
++                  << calc.ComputeCrossSectionPerVolume(T*MeV, e, "eIoni", m, c*MeV)*cm << ','
++                  << calc.ComputeDEDX(T*MeV, e, "eIoni", m, c*MeV)/(MeV/cm) << "\n";
++        }
++    }
+     delete runManager;
+     if (config.cosmic)
+         std::cout << "Cosmic live time: " << config.nEvents * 60.0 /
+diff -ruN g4/orig/src/DetectorConstruction.cc g4/MX17_Full_Geant/src/DetectorConstruction.cc
+--- g4/orig/src/DetectorConstruction.cc	2026-12-25 12:37:46.394103000 +0100
++++ g4/MX17_Full_Geant/src/DetectorConstruction.cc	2026-12-25 13:47:11.774560600 +0100
+@@ -33,6 +33,7 @@
+ #include "G4Isotope.hh"
+ #include "G4Box.hh"
+ #include "G4Tubs.hh"
++#include "G4SubtractionSolid.hh"
+ #include "G4Trd.hh"
+ #include "G4Ellipsoid.hh"
+ #include "G4Polycone.hh"
+@@ -65,7 +66,14 @@
+ void DetectorConstruction::DefineMaterials() {
+     G4NistManager* nist = G4NistManager::Instance();
+ 
+-    G4Element* elH  = nist->FindOrBuildElement("H");
++    // --ts-h: Geant4 selects S(a,b) by element name; hydrogen bound in polymers behaves like that of polyethylene
++    G4Element* elH  = fConfig.tsHydrogen ? new G4Element("TS_H_of_Polyethylene", "H", 1., 1.00794*g/mole)
++                                         : nist->FindOrBuildElement("H");
++    if (fConfig.tsHydrogen) {
++        auto* pvt = new G4Material("PVT_tsH", 1.032*g/cm3, 2);
++        pvt->AddElement(elH, 0.085); pvt->AddElement(nist->FindOrBuildElement("C"), 0.915);
++        fMats["PVT_tsH"] = pvt;
++    }
+     G4Element* elC  = nist->FindOrBuildElement("C");
+     G4Element* elN  = nist->FindOrBuildElement("N");
+     G4Element* elO  = nist->FindOrBuildElement("O");
+@@ -116,6 +124,9 @@
+         auto* m = new G4Material("CFRP", 1.55*g/cm3, 3);
+         m->AddElement(elC, 0.8968); m->AddElement(elH, 0.0207); m->AddElement(elO, 0.0826);
+         fMats["CFRP"] = m;
++        auto* mc = new G4Material("CFRP_cap", 1.55*fConfig.cfrpDensity*g/cm3, 3);   // the capsule's wrap
++        mc->AddElement(elC, 0.8968); mc->AddElement(elH, 0.0207); mc->AddElement(elO, 0.0826);
++        fMats["CFRP_cap"] = mc;
+     }
+     {
+         auto* m = new G4Material("ResistivePaste", 1.4*g/cm3, 3);
+@@ -142,7 +153,7 @@
+     // Black mylar tape: used for trigger scint wall wrapping and back scint wrapping.
+     // PET (polyethylene terephthalate), density 1.38 g/cm3.
+     // Black dye negligible for radiation; treated as pure PET.
+-    fMats["BlackMylar"] = nist->FindOrBuildMaterial("G4_MYLAR");
++    fMats["BlackMylar"] = nist->FindOrBuildMaterial(!fConfig.wrapMat.empty() ? fConfig.wrapMat : std::string(fConfig.pvcWrap ? "G4_POLYVINYL_CHLORIDE" : "G4_MYLAR"));
+ }
+ 
+ G4Material* DetectorConstruction::GetMat(const std::string& name) const {
+@@ -164,7 +175,7 @@
+     G4Material* matCu     = nist->FindOrBuildMaterial("G4_Cu");
+     G4Material* matSteel  = nist->FindOrBuildMaterial("G4_STAINLESS-STEEL");
+     G4Material* matGas    = GetMat(fConfig.gas);
+-    G4Material* matPlScint= nist->FindOrBuildMaterial("G4_PLASTIC_SC_VINYLTOLUENE");
++    G4Material* matPlScint= fConfig.tsHydrogen ? GetMat("PVT_tsH") : nist->FindOrBuildMaterial("G4_PLASTIC_SC_VINYLTOLUENE");
+     G4Material* matBlkMylar = GetMat("BlackMylar");
+ 
+     fMats["_Gas"] = matGas;
+@@ -373,8 +384,9 @@
+     auto* worldLV  = new G4LogicalVolume(worldBox, matAir, "World");
+     fWorldLV = worldLV;
+     worldLV->SetVisAttributes(G4VisAttributes::GetInvisible());
+-    auto* worldPV  = new G4PVPlacement(nullptr, G4ThreeVector(), worldLV,
+-                                        "World", nullptr, false, 0, true);
++    // with --room the box becomes a daughter of the hall air (BuildRoom)
++    G4VPhysicalVolume* worldPV = !fConfig.room.empty() ? nullptr :
++        new G4PVPlacement(nullptr, G4ThreeVector(), worldLV, "World", nullptr, false, 0, true);
+ 
+     // ── He-3 pressurised capsule at origin ───────────────────
+     // Source geometry: STEP file "MASTINU X17 HPRV 00 01 (Cylinder D20 L40 mm)"
+@@ -488,7 +500,7 @@
+     };
+ 
+     auto* cfrpSolid = new G4Polycone("He3Cap_CFRP", 0, 360.*deg, nAl, zVessel, riCFRP, roCFRP);
+-    auto* cfrpLV    = new G4LogicalVolume(cfrpSolid, GetMat("CFRP"), "He3Cap_CFRP");
++    auto* cfrpLV    = new G4LogicalVolume(cfrpSolid, GetMat("CFRP_cap"), "He3Cap_CFRP");
+     cfrpLV->SetVisAttributes(new G4VisAttributes(G4Color(0.15, 0.15, 0.15, 0.9)));
+ 
+     // Place: CFRP in world, Al inside CFRP, gas inside Al
+@@ -799,6 +811,21 @@
+                   "PlasticScint_bar" + std::to_string(i));
+         }
+ 
++        if (!fConfig.layer.empty()) {
++            const auto c1 = fConfig.layer.find(':'), c2 = fConfig.layer.rfind(':');
++            const G4double t = std::stod(fConfig.layer.substr(c2 + 1)) * mm;
++            static G4LogicalVolume* lay = nullptr;
++            if (!arm) lay = MakeLV("TestLayer", 25.*cm, 24.*cm, t / 2, G4NistManager::Instance()->FindOrBuildMaterial(fConfig.layer.substr(c1 + 1, c2 - c1 - 1)), G4Color(1,0,0,0.5));
++            const bool fr = fConfig.layer.substr(0, c1) == "front";
++            if (fConfig.layer.substr(0, c1) == "board") {     // 34x34 cm sheet behind the readout board, in the aperture of the support plate
++                static G4LogicalVolume* lb = nullptr;
++                if (!arm) lb = MakeLV("TestLayer", 17.*cm, 17.*cm, t / 2, G4NistManager::Instance()->FindOrBuildMaterial(fConfig.layer.substr(c1 + 1, c2 - c1 - 1)), G4Color(1,0,0,0.5));
++                place(lb, armFront, 0.0, 47.*mm, "TestLayer");
++            } else
++            place(lay, structFront, 0.0, fr ? sipmFront + 4.*mm : sipmFront + sipmContD - 8.*mm, "TestLayer");
++            G4cout << "  TEST LAYER " << fConfig.layer << " w = " << (fr ? sipmFront + 4.*mm : sipmFront + sipmContD - 8.*mm) / mm << " mm" << G4endl;
++        }
++        G4cout << "  PLASTIC centre depth arm " << arm << " " << plasticWA[arm] / mm << " mm" << G4endl;
+         // 3) Plastics — two wrapped bars side-by-side, centred on the MM;
+         //    per-arm front distance (measured 2026-07-17).
+         if (bigPl) {
+@@ -859,6 +886,14 @@
+             for (auto* lv : lvs) if (lv) region->AddRootLogicalVolume(lv);
+     }
+     if (!mech.empty()) BuildMechanics(worldLV, mech);
++    if (fConfig.alTube_mm > 0) {     // the thin tube the capsule hangs from: from above the valve to the top of the box
++        const double* q = fConfig.capsulePose; const G4double y0 = (q[1] + 56.)*mm, y1 = worldHalfY - 1.*mm, r = fConfig.alTube_mm*mm/2;
++        auto* rx = new G4RotationMatrix(); rx->rotateX(90.*deg);
++        auto* lv = new G4LogicalVolume(new G4Tubs("HangTube", r - 1.*mm, r, (y1-y0)/2, 0, twopi), matAl, "HangTube");
++        new G4PVPlacement(rx, G4ThreeVector((q[0]+q[3]*51.)*mm, (y0+y1)/2, (q[2]+q[4]*51.)*mm), lv, "HangTube", worldLV, false, 0, true);
++        G4cout << "  Hanging tube : Al OD " << fConfig.alTube_mm << " mm, 1 mm wall" << G4endl;
++    }
++    if (!fConfig.room.empty()) return BuildRoom(worldLV, worldHalfXZ, worldHalfY);
+     return worldPV;
+ }
+ 
+@@ -1387,3 +1422,83 @@
+     G4cout << "DetectorConstruction: --mechanics: placed " << placed << " parts (" << mass << " kg of Al), left out "
+            << skipped << " that overlap (" << fConfig.mechanicsFile << ")" << G4endl;
+ }
++
++// ── The hall around the set-up (--room; simroom 2026-12-25) ─────────────────
++// Dimensions from nTof_x17 ntof_gamma_flash/hall_g4/hall_g4.cc, i.e. from n_TOF's own FLUKA input of EAR2.  Height above the
++// spallation target Z [cm] = 1950 + y/cm; hall x -252..428, other side -219.4..364.7, floor 1840, roof 2390; the azimuth of the hall
++// against our arms is NOT known (axes taken parallel).  Keys: floor (y of the floor [cm], -110), wide (factor on the wall distances),
++// hyd (hydrogen mass fraction of the concrete, 0.01), pipe (0/1), low / up (ends of the pipes [cm], -50 / 50), plug (0/1), insert (0/1).
++G4VPhysicalVolume* DetectorConstruction::BuildRoom(G4LogicalVolume* boxLV, G4double hXZ, G4double hY)
++{
++    std::map<std::string, double> k = {{"floor",-110.},{"wide",1.},{"hyd",0.01},{"pipe",1.},{"low",-50.},{"up",50.},{"plug",1.},{"insert",1.},{"conc",1.}};
++    std::stringstream ss(fConfig.room); std::string it;
++    while (std::getline(ss, it, ',')) {
++        const auto e = it.find('='); if (e == std::string::npos) continue;     // "default"
++        if (!k.count(it.substr(0, e))) throw std::runtime_error("--room: unknown key " + it);
++        k[it.substr(0, e)] = std::stod(it.substr(e + 1));
++    }
++    auto* nist = G4NistManager::Instance(); auto el = [&](const char* s) { return nist->FindOrBuildElement(s); };
++    auto mix = [&](const char* n, double rho, std::vector<std::pair<G4Element*, double>> f) {
++        double s = 0; for (auto& p : f) s += p.second;
++        auto* m = new G4Material(n, rho*g/cm3, (int)f.size()); for (auto& p : f) m->AddElement(p.first, p.second/s); return m; };
++    G4Element* hW = fConfig.tsHydrogen ? new G4Element("TS_H_of_Water", "H", 1., 1.00794*g/mole) : el("H");
++    G4Element* hP = fConfig.tsHydrogen ? G4Element::GetElement("TS_H_of_Polyethylene") : el("H");
++    auto* conc = mix("ROOM_CONCRETE", 2.35, {{el("O"),.529},{el("Si"),.337},{hW,k["hyd"]},{el("Na"),.016},{el("Mg"),.002},{el("Al"),.034},
++                                             {el("C"),.001},{el("K"),.013},{el("Ca"),.044},{el("Fe"),.014}});
++    auto* pbor = mix("ROOM_POLYBOR", 1.0, {{hP,.1351},{el("C"),.8049},{el("B"),.06}});
++    auto* lpol = mix("ROOM_LIPOLY", 1.06, {{hP,.132142},{el("Li"),.075},{el("C"),.792857}});
++    auto* stb  = mix("ROOM_STEEL", 8.0, {{el("Fe"),.69},{el("Cr"),.19},{el("Ni"),.11},{el("Mn"),.01}});
++    auto* air = nist->FindOrBuildMaterial("G4_AIR"); auto* al = nist->FindOrBuildMaterial("G4_Al");
++    auto* pb  = nist->FindOrBuildMaterial("G4_Pb");  auto* vac = nist->FindOrBuildMaterial("G4_Galactic");
++    const double f = k["wide"], x0 = -252*f, x1 = 428*f, z0 = -219.4*f, z1 = 364.7*f, yf = k["floor"], yr = 440., W = 50., F = 40., R = 78.;
++    auto* outS = new G4Box("RoomWorld", (std::max(-x0, x1) + W + 5)*cm, 640*cm, (std::max(-z0, z1) + W + 5)*cm);
++    auto* out  = new G4LogicalVolume(outS, air, "RoomWorld");
++    auto* pv   = new G4PVPlacement(nullptr, G4ThreeVector(), out, "RoomWorld", nullptr, false, 0, true);
++    new G4PVPlacement(nullptr, G4ThreeVector(), boxLV, "World", out, false, 0, true);
++    auto box = [&](const char* n, double a0, double a1, double b0, double b1, double c0, double c1) {
++        auto* lv = new G4LogicalVolume(new G4Box(n, (a1-a0)/2*cm, (b1-b0)/2*cm, (c1-c0)/2*cm), k["conc"] > 0 ? conc : air, n);
++        new G4PVPlacement(nullptr, G4ThreeVector((a0+a1)/2*cm, (b0+b1)/2*cm, (c0+c1)/2*cm), lv, n, out, false, 0, true); };
++    box("Room_Wall", x0-W, x0, yf, yr, z0-W, z1+W); box("Room_Wall", x1, x1+W, yf, yr, z0-W, z1+W);
++    box("Room_Wall", x0, x1, yf, yr, z0-W, z0);     box("Room_Wall", x0, x1, yf, yr, z1, z1+W);
++    // floor and roof with a round hole for the plug (r 50) and the dump inlet (r 16.5)
++    auto* rx = new G4RotationMatrix(); rx->rotateX(90.*deg);
++    auto slab = [&](const char* n, double y0, double y1, double rh) {
++        auto* b = new G4Box(n, (x1-x0+2*W)/2*cm, (z1-z0+2*W)/2*cm, (y1-y0)/2*cm);
++        auto* t = new G4Tubs(n, 0, rh*cm, (y1-y0)*cm, 0, twopi);
++        auto* s = new G4SubtractionSolid(n, b, t, nullptr, G4ThreeVector(-(x0+x1)/2*cm, (z0+z1)/2*cm, 0));   // local y = -world z
++        auto* lv = new G4LogicalVolume(s, k["conc"] > 0 ? conc : air, n);
++        new G4PVPlacement(rx, G4ThreeVector((x0+x1)/2*cm, (y0+y1)/2*cm, (z0+z1)/2*cm), lv, n, out, false, 0, true); };
++    slab("Room_Floor", yf-F, yf, 50.); slab("Room_Roof", yr, yr+R, 16.5);
++    // coaxial pieces; the part inside the set-up box goes into the box
++    auto piece = [&](const char* n, G4Material* m, double y0, double y1, double ri, double ro) {
++        const double h = hY/cm + 1e-4, cut[4] = {-1e9, -h, h, 1e9};
++        for (int s = 0; s < 3; ++s) {
++            const double a = std::max(y0, cut[s] + (s == 1 ? 2e-4 : 0)), b = std::min(y1, cut[s+1] - (s == 1 ? 2e-4 : 0));
++            if (b - a < 1e-3) continue;
++            auto* lv = new G4LogicalVolume(new G4Tubs(n, ri*cm, ro*cm, (b-a)/2*cm, 0, twopi), m, n);
++            new G4PVPlacement(rx, G4ThreeVector(0, (a+b)/2*cm, 0), lv, n, s == 1 ? boxLV : out, false, 0, true);
++        } };
++    if (k["plug"] > 0) {            // Z 1800-1846.27
++        piece("Room_PlugBor",  pbor, -150., -131.73, 1.09, 30.); piece("Room_PlugSteel", stb, -150., -131.73, 30., 40.);
++        piece("Room_PlugBor",  pbor, -131.73, -126.73, 1.13, 17.6); piece("Room_PlugLead", pb, -130.73, -126.73, 17.6, 38.5);
++        piece("Room_PlugAl",   al,   -126.23, -103.73, 5., 6.);  piece("Room_PlugLi", lpol, -126.23, -103.73, 6., 49.);
++    }
++    if (k["pipe"] > 0) {
++        const double lo = k["low"], up = k["up"], tw = 0.01;
++        piece("Room_PipeLow", al, -101.23, lo, 9.2, 9.7); piece("Room_Vac", vac, -101.23, lo - tw, 0, k["insert"] > 0 ? 1.4 : 9.2);
++        if (k["insert"] > 0) { piece("Room_Insert", pb, -100.13, lo - 5., 1.4, 8.0); piece("Room_Vac", vac, lo - 5., lo - tw, 1.4, 9.2); }
++        piece("Room_PipeWin", al, lo - tw, lo, 0, 9.2);
++        piece("Room_PipeWin", al, up, up + tw, 0, 9.2); piece("Room_Vac", vac, up + tw, 262.5, 0, 9.2);
++        piece("Room_PipeUp", al, up, 262., 9.2, 9.7);   piece("Room_PipeUp", al, 262., 262.5, 9.2, 16.5);
++        piece("Room_Vac", vac, 262.5, 440., 0, 15.85);  piece("Room_PipeUp", al, 262.5, 440., 15.85, 16.5);
++    }
++    // roof inlet: r 7.5 opening, borated polyethylene ring; the beam ends in borated polyethylene and iron above the roof
++    piece("Room_RoofBor", pbor, 440., 518., 7.5, 15.85); piece("Room_RoofAl", al, 440., 518., 15.85, 16.45);
++    piece("Room_DumpBor", pbor, 531., 536., 0, 15.85);   piece("Room_DumpIron", stb, 558., 598., 0, 80.);
++    // regions
++    auto* rr = new G4Region("RoomRegion");
++    for (size_t i = 0; i < out->GetNoDaughters(); ++i) { auto* lv = out->GetDaughter(i)->GetLogicalVolume(); if (lv != boxLV && lv->GetRegion() != rr) rr->AddRootLogicalVolume(lv); }
++    auto* sr = new G4Region("SetupRegion"); sr->AddRootLogicalVolume(boxLV);
++    G4cout << "  ROOM:"; for (auto& p : k) G4cout << ' ' << p.first << '=' << p.second; G4cout << "; set-up box half sizes " << hXZ/cm << " x " << hY/cm << " cm" << G4endl;
++    return pv;
++}
+diff -ruN g4/orig/src/PhysicsList.cc g4/MX17_Full_Geant/src/PhysicsList.cc
+--- g4/orig/src/PhysicsList.cc	2026-12-25 12:37:46.394712900 +0100
++++ g4/MX17_Full_Geant/src/PhysicsList.cc	2026-12-25 12:38:47.808087700 +0100
+@@ -13,6 +13,12 @@
+ // Modular physics components
+ #include "FTFP_BERT.hh"
+ #include "G4EmStandardPhysics_option4.hh"
++#include "G4EmStandardPhysics_option3.hh"
++#include "G4EmLivermorePhysics.hh"
++#include "G4EmPenelopePhysics.hh"
++#include "G4EmStandardPhysicsGS.hh"
++#include "G4EmStandardPhysicsWVI.hh"
++#include "G4EmStandardPhysicsSS.hh"
+ #include "G4EmExtraPhysics.hh"
+ #include "G4StepLimiterPhysics.hh"
+ #include "G4RadioactiveDecayPhysics.hh"
+@@ -33,13 +39,22 @@
+ #include "DetectorConstruction.hh"   // kGasRegionName
+ 
+ PhysicsList::PhysicsList(double biasNCaptureFactor, double gammaCut_um,
+-                         bool thermalScattering, bool alCascade)
+-    : G4VModularPhysicsList(), fGammaCut_um(gammaCut_um), fAlCascade(alCascade) {
++                         bool thermalScattering, bool alCascade,
++                         const std::string& em, double eCut_um)
++    : G4VModularPhysicsList(), fGammaCut_um(gammaCut_um), fECut_um(eCut_um), fAlCascade(alCascade) {
+     SetVerboseLevel(0);
+ 
+     // EM physics: option4 uses Livermore models below 100 keV for e-/gamma
+     // This gives accurate photoelectric + Auger + ionization in low-Z gas
+-    RegisterPhysics(new G4EmStandardPhysics_option4(0));
++    if      (em == "option4")   RegisterPhysics(new G4EmStandardPhysics_option4(0));
++    else if (em == "option3")   RegisterPhysics(new G4EmStandardPhysics_option3(0));
++    else if (em == "livermore") RegisterPhysics(new G4EmLivermorePhysics(0));
++    else if (em == "penelope")  RegisterPhysics(new G4EmPenelopePhysics(0));
++    else if (em == "gs")        RegisterPhysics(new G4EmStandardPhysicsGS(0));
++    else if (em == "wvi")       RegisterPhysics(new G4EmStandardPhysicsWVI(0));
++    else if (em == "ss")        RegisterPhysics(new G4EmStandardPhysicsSS(0));
++    else G4Exception("PhysicsList", "em", FatalException, "unknown --em");
++    G4cout << "PhysicsList: --em " << em << ", e- cut " << eCut_um << " um" << G4endl;
+ 
+     // EM extras: synchrotron, GDR etc (harmless to include)
+     RegisterPhysics(new G4EmExtraPhysics(0));
+@@ -133,8 +148,8 @@
+     // - Electrons: short range cut to capture delta rays in gas
+     // - Photons  : default is fine
+     SetCutValue(1.0 * mm,  "proton");
+-    SetCutValue(10.0 * um, "e-");       // short cut for electrons -- capture delta rays
+-    SetCutValue(10.0 * um, "e+");
++    SetCutValue(fECut_um * um, "e-");       // short cut for electrons -- capture delta rays
++    SetCutValue(fECut_um * um, "e+");
+     SetCutValue(fGammaCut_um * um, "gamma");  // default 100 um photon production threshold
+ 
+     // The gas region (PAI, see ConstructProcess) needs its OWN cuts object,
+@@ -144,10 +159,18 @@
+     // the world; sub-keV electrons in solids then stall (~10x slower runs).
+     if (auto* reg = G4RegionStore::GetInstance()->GetRegion(kGasRegionName, false)) {
+         auto* cuts = new G4ProductionCuts();
+-        cuts->SetProductionCut(10.0 * um, "e-");
+-        cuts->SetProductionCut(10.0 * um, "e+");
++        cuts->SetProductionCut(fECut_um * um, "e-");
++        cuts->SetProductionCut(fECut_um * um, "e+");
+         cuts->SetProductionCut(fGammaCut_um * um, "gamma");
+         cuts->SetProductionCut(1.0  * mm, "proton");
+         reg->SetProductionCuts(cuts);
+     }
++    // --room: 1 mm cuts in the hall, the usual ones inside the set-up box
++    if (auto* reg = G4RegionStore::GetInstance()->GetRegion("RoomRegion", false)) {
++        auto* c = new G4ProductionCuts(); c->SetProductionCut(1.0 * mm); reg->SetProductionCuts(c);
++        auto* d = new G4ProductionCuts();
++        d->SetProductionCut(fECut_um * um, "e-"); d->SetProductionCut(fECut_um * um, "e+");
++        d->SetProductionCut(fGammaCut_um * um, "gamma"); d->SetProductionCut(1.0 * mm, "proton");
++        G4RegionStore::GetInstance()->GetRegion("SetupRegion")->SetProductionCuts(d);
++    }
+ }
+diff -ruN g4/orig/src/RunAction.cc g4/MX17_Full_Geant/src/RunAction.cc
+--- g4/orig/src/RunAction.cc	2026-12-25 12:37:46.394873500 +0100
++++ g4/MX17_Full_Geant/src/RunAction.cc	2026-12-25 12:47:00.514585900 +0100
+@@ -13,6 +13,10 @@
+ #include <iomanip>
+ #include <sstream>
+ #include <cstdio>
++#include <cmath>
++#include <cstring>
++#include <algorithm>
++#include <fstream>
+ 
+ #ifdef USE_ROOT
+ #include "TFile.h"
+@@ -53,6 +57,7 @@
+     Char_t   e_capture_vol[32];             // volume of terminal interaction ("" = escaped)
+     Char_t   e_capture_proc[32];            // "nCapture" | "neutronInelastic" | ...
+     Double_t e_cap_x, e_cap_y, e_cap_z;     // interaction position [mm]
++    Double_t e_cap_t;                        // its time since the gun [ns]
+     Double_t e_weight;                       // track weight at interaction (bias)
+     Long64_t e_n_thrown;                     // generator attempts (ILL beam acceptance)
+     Char_t   e_first_vol[32];                // primary's first interaction: volume
+@@ -158,6 +163,7 @@
+     fImpl->evtTree->Branch("cap_x",        &fImpl->e_cap_x);     // mm
+     fImpl->evtTree->Branch("cap_y",        &fImpl->e_cap_y);
+     fImpl->evtTree->Branch("cap_z",        &fImpl->e_cap_z);
++    fImpl->evtTree->Branch("cap_t",        &fImpl->e_cap_t);     // ns
+     fImpl->evtTree->Branch("weight",       &fImpl->e_weight);    // bias weight
+     fImpl->evtTree->Branch("n_thrown",     &fImpl->e_n_thrown);  // ILL: rays thrown per event
+     fImpl->evtTree->Branch("first_vol",    fImpl->e_first_vol,  "first_vol[32]/C");
+@@ -211,6 +217,11 @@
+ 
+ // ─────────────────────────────────────────────────────────────────────────────
+ void RunAction::EndOfRunAction(const G4Run* run) {
++    if (!fIsMaster && fConfig.compact) {
++        std::ofstream o(fConfig.outFile + "_tally.csv"); o << "vol,proc,first_vol,log10E,log2t,n\n";
++        for (const auto& [k, n] : fTally) o << k << ',' << n << "\n";
++        std::ofstream c(fConfig.outFile + "_n.txt"); c << fTotalEvents << "\n";
++    }
+     if (!fIsMaster) {
+ #ifdef USE_ROOT
+         if (fImpl->rootFile) {
+@@ -250,6 +261,29 @@
+     ++fTotalEvents;
+     fTotalHits += static_cast<long>(data.hits.size());
+ 
++    if (fConfig.compact) {
++        // where every neutron ends: volume, process, first-scatter volume, log10 E bins of 0.25, log2 arrival-time bins [ms]
++        if (fConfig.neutronMode) {
++            const double tof = 19.5 / 13831.6 / std::sqrt(std::max(data.neutron_E_eV, 1e-12)) * 1e3;    // ms, v = 13831.6 m/s sqrt(E/eV)
++            const double t = tof + data.cap_t * 1e-6;
++            std::ostringstream k;
++            k << (data.capture_vol.empty() ? "none" : data.capture_vol) << ',' << (data.capture_proc.empty() ? "escaped" : data.capture_proc) << ','
++              << (data.first_vol.empty() ? "none" : data.first_vol) << ','
++              << std::floor(4. * std::log10(std::max(data.neutron_E_eV, 1e-6))) / 4. << ',' << std::floor(2. * std::log2(std::max(t, 1e-3))) / 2.;
++            ++fTally[k.str()];
++        }
++        double g[4][4] = {}, p[4][2] = {}; bool keep = false;
++        for (const auto& h : data.hits) {
++            if (h.time > 1e8 || !std::strcmp(h.particle, "neutron")) continue;
++            if (fConfig.killXZ_mm > 0 && !std::strcmp(h.detType, "DriftGas")) keep = true;
++            if (!std::strcmp(h.detType, "PlasticScint")) { const int c = (int)std::floor((h.u + 250.) / 25.); if (c >= 1 && c <= 16) g[h.armID][(c - 1) / 4] += h.edep; }
++            else if (!std::strcmp(h.detType, "BackScintL")) p[h.armID][0] += h.edep;
++            else if (!std::strcmp(h.detType, "BackScintR")) p[h.armID][1] += h.edep;
++        }
++        for (int a = 0; a < 4; ++a) if (*std::max_element(g[a], g[a] + 4) >= 1e5 && std::max(p[a][0], p[a][1]) >= 1e6) keep = true;
++        if (!keep) return;
++    }
++
+ #ifdef USE_ROOT
+     if (!fImpl->evtTree) return;
+ 
+@@ -274,7 +308,7 @@
+     fImpl->e_cap_x = data.cap_x;
+     fImpl->e_cap_y = data.cap_y;
+     fImpl->e_cap_z = data.cap_z;
+-    fImpl->e_weight = data.weight;
++    fImpl->e_weight = data.weight; fImpl->e_cap_t = data.cap_t;
+     fImpl->e_n_thrown = data.n_thrown;
+     std::strncpy(fImpl->e_first_vol, data.first_vol.c_str(), 31);
+     fImpl->e_first_vol[31] = '\0';
+diff -ruN g4/orig/src/SteppingAction.cc g4/MX17_Full_Geant/src/SteppingAction.cc
+--- g4/orig/src/SteppingAction.cc	2026-12-25 12:37:46.395185500 +0100
++++ g4/MX17_Full_Geant/src/SteppingAction.cc	2026-12-25 12:47:00.514253300 +0100
+@@ -49,6 +49,13 @@
+       fEventAction(eventAction), fArmAxes(armAxes) {}
+ 
+ void SteppingAction::UserSteppingAction(const G4Step* step) {
++    if (fConfig.tkill_ms > 0 && step->GetPreStepPoint()->GetGlobalTime() > fConfig.tkill_ms * ms) {
++        step->GetTrack()->SetTrackStatus(fStopAndKill); return;
++    }
++    if (fConfig.killXZ_mm > 0) {
++        const auto& p = step->GetPostStepPoint()->GetPosition();
++        if (std::max(std::abs(p.x()), std::abs(p.z())) > fConfig.killXZ_mm * mm) step->GetTrack()->SetTrackStatus(fStopAndKill);
++    }
+     // ── Trajectory dump for event displays (--trajdump) ──────────────────
+     if (fConfig.trajDump) DumpTrajectoryStep(step);
+ 
+@@ -100,6 +107,7 @@
+                 ed.capture_proc = procName;
+                 ed.al_primary_MeV = AlCaptureCascade::TakeLastPrimary();
+                 G4ThreeVector cp = post->GetPosition();
++                ed.cap_t = post->GetGlobalTime() / ns;
+                 ed.cap_x = cp.x() / mm;
+                 ed.cap_y = cp.y() / mm;
+                 ed.cap_z = cp.z() / mm;
+@@ -154,6 +162,12 @@
+ 
+     G4ThreeVector momDir = pre->GetMomentumDirection();
+ 
++    if (fConfig.compact && !fEventAction->GetEventData().hits.empty()) {   // add to the track's last hit when it is in the same cell
++        HitData& b = fEventAction->GetEventData().hits.back();
++        if (b.trackID == track->GetTrackID() && b.armID == armID && volName == b.detType &&
++            (volName == "DriftGas" ? std::abs(b.w - w) < 0.3 && std::abs(b.u - u) < 0.3 && std::abs(b.v - v) < 0.3
++                                   : std::floor(b.u / 25.) == std::floor(u / 25.) && pre->GetGlobalTime() / ns - b.time < 10.)) { b.edep += edep / eV; return; }
++    }
+     HitData h;
+     h.eventID  = fEventAction->GetEventData().eventID;
+     h.trackID  = track->GetTrackID();
+diff -ruN g4/orig/src/X17PrimaryGenerator.cc g4/MX17_Full_Geant/src/X17PrimaryGenerator.cc
+--- g4/orig/src/X17PrimaryGenerator.cc	2026-12-25 12:37:46.395370300 +0100
++++ g4/MX17_Full_Geant/src/X17PrimaryGenerator.cc	2026-12-25 13:37:15.502600200 +0100
+@@ -52,6 +52,9 @@
+ #include "TString.h"
+ #endif
+ 
++static G4ThreeVector SampleHe3Vertex(const SimConfig& cfg);
++static G4ThreeVector IsotropicDirection();
++
+ X17PrimaryGenerator::X17PrimaryGenerator(const SimConfig& cfg)
+     : G4VUserPrimaryGeneratorAction(),
+       fConfig(cfg), fGun(std::make_unique<G4ParticleGun>(1))
+@@ -77,6 +80,10 @@
+     } else if (fConfig.illBeam) {
+         info->event_type   = 2;
+         info->neutron_E_eV = GenerateIllNeutron(event, info->n_thrown);
++    } else if (fConfig.neutronMode && !fConfig.nSource.empty()) {
++        info->event_type = 2; info->neutron_E_eV = 1e-5;
++        fGun->SetParticleDefinition(fNeutron); fGun->SetParticlePosition(SampleHe3Vertex(fConfig));
++        fGun->SetParticleMomentumDirection(IsotropicDirection()); fGun->SetParticleEnergy(1e-5 * eV); fGun->GeneratePrimaryVertex(event);
+     } else if (fConfig.neutronMode) {
+         info->event_type   = 2;
+         info->neutron_E_eV = GenerateNeutron(event);

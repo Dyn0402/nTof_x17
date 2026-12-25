@@ -34,7 +34,7 @@ STORY = [
     ('Gas charge against the electron energy', 'rises by 3–4 % from 4 to 9.5 MeV', 'the Heed simulation, within about 1 %', 'ok', 'dedx'),
     ('Triggers above 13.4 MeV, 1.5–20 ms', '0.0025 ± 0.0022 per pulse', 'only cosmic muons', 'ok', 'calo'),
     ('Late tracks that do not point at the capsule', '5.4 to 6.4 %', '0.7 to 0.9 % for ¹²B in the capsule', 'mid', 'tracks'),
-    ('Capture triggers per nominal pulse', 'about 270', '26 (Geant4)', 'no', 'yields'),
+    ('Capture triggers per nominal pulse', 'about 270', '28 ± 2 (Geant4 with the hall)', 'no', 'yields'),
 ]
 
 
@@ -55,6 +55,7 @@ def main():
 {fig('trigger_prediction.png', 'Triggers predicted from the scintillator pulses against the triggers that DREAM recorded, for 5632 bunches. The prediction uses only the flash time and the dead time of the DAQ.')}
 <h2>2. What does not agree yet</h2>
 <h3>The early captures</h3><p>{o['source']}</p>
+{fig('simroom_configs.png', 'Capture triggers per pulse for three targets. Black: data. Blue: Geant4 with the hall. Orange: with an unknown absorber near the counters, scaled to agree for ³He.')}
 {fig('trigger_source.png', 'Three properties of the early triggers without a track (squares), against simulated sources (circles). Left: the time between wall and plastic, which tells if the particle goes outward. Middle: the share where wall group and plastic bar do not lie on one line. Right: the share with a large wall signal.')}
 {fig('trigger_trackfraction.png', 'Share of the triggers with a track, against time. A mixture of ¹²B and captures in the material around the arms predicts it within 0.03 from 9 to 30 ms, without a fitted parameter. Only the rate of these captures is not explained.')}
 <h3>Second tracks in one chamber</h3><p>{o['second']}</p>

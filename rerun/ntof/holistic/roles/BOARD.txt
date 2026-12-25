@@ -785,3 +785,9 @@ Out-of-time close pairs = electron + X-ray (Ar, steel, Cu K lines) from ionisati
 Points taken out of data and simulation (POST HOC): data / simulation 1.01+-0.08 (A), shape chi2 165 -> 16 for 11 bins. C stays at 1.37+-0.12, shape not improved: C's excess is NOT X-rays and is open.
 `pairs`, `digi`: the silent-arm random rate contains 14-30 % such points at 200-560 ns; their arrival time means only their depth. Leg flag: close/blob.py, f >= 0.85.
 CORRECTION to 22:25 (first cut entry): the 24-40 mm bin of A is 1.49+-0.24 after the cut, so not all bins of A are within 1.0-1.1.
+
+## simroom 23:30 -- FINDINGS.txt and PROPOSAL.txt WRITTEN (simroom/)
+S1: the hall is REFUTED as the early source. Geant4 with the hall 27.9+-1.6 triggers per pulse, without 26.1+-2.0, data 269; 2 eV-100 keV adds 4.3+-1.4, 0.1-20 MeV 8.5+-6.0. Prediction (10-25 from the hall) was too high: captures in it give 2.9+-0.5.
+ABSORBER at the counters: at most ~1.7e-3 triggers per capture in front of the walls (one 7.7 MeV gamma: 1.4e-3), so 243 triggers need a quarter of all scattered neutrons. PVC would need 0.8 g/cm2 (tape 0.027). Only Cd (0.02) or Gd (0.003 g/cm2) could, and nothing documents them.
+It also fails for B4C: predicted 22, data 67+-5 (thermal fluence at the walls: no target 0.167, B4C 0.074 of 3He). The source stays OPEN. yields: does 28Al agree with 80 n/cm2 per pulse at the walls (60 without bound H)?
+S2 with 3-6e6 decays per variant: second electron relative to option4 0.955-0.982 (+-0.03) for Penelope, Livermore, CFRP x0.7 / x1.3, 1 um cuts; single scattering 0.95+-0.06. EM physics is not the reason for any excess.

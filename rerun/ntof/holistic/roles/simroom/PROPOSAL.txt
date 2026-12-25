@@ -1,0 +1,20 @@
+PROPOSAL of role simroom: production on lxplus                                     2026-12-25
+RECOMMENDATION: no production. Both questions are answered by the test cluster and the local runs. I have submitted nothing beyond the test.
+
+TEST CLUSTER 4890871 (run ntof/SIMROOM1225, 49 jobs, 1 core each). 48 jobs ended with return value 0. One job was held and removed (job 48, 5.8 GB): my reduce.py kept all hits in memory. It now works in blocks,
+ the output is identical on a test file, and the sample was run on the desktop. CPU efficiency 99 %, peak memory of the 48 jobs 946 MB, wall time median 5.2 h, max 10.4 h, 218 core-hours in total.
+ condor_budget verdict: OK, 1 core, 1300 MB, "tomorrow". No override of the shim was used. Output: /eos/experiment/ntof/data/x17/full_sim/holistic_1225/test (253 MB).
+
+ sample                             primaries per job   wall/job   triggers per primary   triggers per pulse (error from the test)
+ 3He + hall, 1 meV-2 eV             6e6                 6.0 h      5.2e-6                 27.9 +- 1.6
+ 3He, no hall                       12e6                2.1 h      4.9e-6                 26.1 +- 2.0
+ 3He + hall, 2 eV-100 keV           5e6                 9.7 h      4.5e-7                 4.3 +- 1.4
+ 3He + hall, 0.1-20 MeV             2e6                 7.3 h      5e-7 (2 triggers)      8.5 +- 6.0
+ no target + hall                   6e6                 3.5 h      1.2e-6                 6.2 +- 1.7
+ B4C + hall                         6e6                 1.5 h      8e-7                   4.4 +- 1.4
+ 12B, any variant                   2e6 decays          2.2 h      0.089                  --
+ 12B, single scattering             5e4 decays          6.0 h      --                     --
+
+OPTIONS, only if you want them (all below the 50-job limit, 1 core, 1300 MB):
+ (a) 0.1-20 MeV with the hall, 40 jobs x 2e6: ~290 core-hours, error 6.0 -> 1.3 per pulse. It would close the last neutron range. It cannot supply 240 triggers.
+ (b) A named absorber, once somebody identifies one: 10 jobs x 6e6, ~60 core-hours, 6 % on the total per pulse. The sheets are already options (--layer, --wrap-mat).
