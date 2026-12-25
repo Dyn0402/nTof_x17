@@ -1,0 +1,7 @@
+"""tbench.py -- arrival time of a track beside another one (digi's overlay of two single tracks, truth = each donor alone): shift of |dt| against separation -> tbench.csv"""
+import sys; sys.path[:0]=['/media/ucla/work/ntof_pass2/holistic/digi']; from bench_ana import *; Q='/media/ucla/work/ntof_pass2/holistic/close/'; R=[]
+for a in 'AC':
+    for s in ('real','digi'):
+        r=getb(a,s); d=pd.read_parquet(O+f'bench_{a}_{s}_donors.parquet'); T0=tb(d.cand,d.e,[0]*len(d),a).set_index('event_id').tb; r['i']=range(len(r)); q=r[r.n==2]; t=tb(q.cand,q.i,q.ftst,a).sort_values('event_id'); m=t.groupby('event_id').agg(n=('tb','size'),t1=('tb','first'),t2=('tb','last'),xa=('p0x','first'),ya=('p0y','first'),xb=('p0x','last'),yb=('p0y','last')); m=m[m.n==2].join(r.set_index('i')[['a','b_','x0_a','y0_a','x0_b','y0_b','sep']]); sw=(abs(m.xa-m.x0_b)+abs(m.ya-m.y0_b))<(abs(m.xa-m.x0_a)+abs(m.ya-m.y0_a)); D=np.where(sw,m.t2-m.t1,m.t1-m.t2); d0=T0.reindex(m.a).to_numpy()-T0.reindex(m.b_).to_numpy(); sh=abs(D-d0)
+        for lo,hi in ((12,24),(24,40),(40,80),(80,120),(120,400)): k=m.sep.between(lo,hi).to_numpy()&np.isfinite(sh); R.append(dict(arm=a,src=s,lo=lo,hi=hi,n=k.sum(),shift68=np.percentile(sh[k],68) if k.sum()>5 else np.nan,over120=(sh[k]>120).mean(),dt_over240=(abs(D[k])>240).mean(),dt_over240_alone=(abs(d0[k])>240).mean()))
+R=pd.DataFrame(R); print(R.round(3).to_string()); R.to_csv(Q+'tbench.csv',index=False)

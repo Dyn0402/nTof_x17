@@ -734,3 +734,54 @@ POST HOC: inside |dt| < 120 ns the ratio is 1.00+-0.08 (A), 1.23+-0.11 (C). In A
 ## digi 21:13 -- FINDINGS.txt WRITTEN (digi/)
 Late prompt second tracks, data / simulation: 1.11+-0.10 (A), 1.29+-0.13 (C), together 1.16+-0.10. AN EXCESS IS NOT ESTABLISHED. With the single-track term (separate result) 1.13+-0.11, 1.33+-0.14. Response real / digitised 1.03+-0.04 (A), 0.86+-0.04 (C).
 BUT the shape does not agree: too many pairs below 100 mm, also out of time, cause open. CORRECTION to 20:48: the split-child share (0.50 A, 0.66 C) was measured in the beam-off muons only; the beam table I used does not carry that flag.
+
+## close 21:20 -- START (close/): what are the close late pairs (< 100 mm), in and out of time? EXPECTATION before any look
+Classes, written before the displays. The criteria are on the waveform image (strip position against time) with both fitted lines drawn:
+ S  one electron split in two: the charge of the two tracks is one connected band or two pieces that continue each other (the second starts in time or depth where the first stops, or a dead strip lies between); charges add up to one normal track.
+ R  real second particle: two separate columns in BOTH views, each with the full drift length (>= ~60 % of the gap) and each with its own start.
+ P  short blob: the second track has a separate place in both views but fills only a part of the drift time (delta electron, photon conversion in the gas, electron that stops or enters through the side).
+ V  shared view: in one view both tracks sit on the same column (or one of them on noise), so only the other view shows two.
+ G  late charge or afterglow: the second column starts after the end of the first at the same strips.   N  noise, ringing or a coherent chip pattern.
+EXPECTED: out-of-time close pairs: S or P 60 %, V 15 %, R 15 %, G + N 10 %. In-time close pairs: R 60 %, P 15 %, S + V 25 %. Muons: mostly R and P (delta electrons, showers). Digitised: R.
+REASON for S / P as first guess: a track that fills only the second half of the drift gets an arrival time ~200-400 ns late without being late. This costs no extra particle at a wrong time. If it is true, the time distribution of the out-of-time close pairs ends at the drift time of the gap and the later track is the shorter one.
+NUMBERS expected if S / P: later track has fewer time bins with charge than singles, sum of the two charges = one single track; sharing of one view < 10 %.
+METHOD NOTE: tag 14H06_000 holds only ~1-3 such pairs, so the waveforms of the others are read from EOS, only the baskets needed.
+
+## close 21:35 -- 50 RANDOM OUT-OF-TIME CLOSE PAIRS LOOKED AT (close/disp_off_*.png): the second "track" is a POINT-LIKE charge. My split-electron guess (S) is wrong.
+In A about 25 of 25 and in C about 15 of 25 show one normal column plus one compact blob: a separate place in x and in y, the same time in both views, a duration of ~350 ns, which is the response to ONE point of charge, at any depth of the gap. It has the charge of about half a track to one track. The rest in C: curling or V-shaped low-energy electrons, and tracks with a wrong start.
+NEW HYPOTHESIS: X-rays of a few keV, absorbed in the argon a few cm from the electron. An electron that crosses the copper or the steel mesh knocks out a K electron (rate per crossing of ~10 um Cu: ~1e-3 times absorption, so ~5e-4 is the right size). Cu K-alpha 8.05 keV has ~50 mm range in the gas, Fe 6.4 keV ~25 mm, Ar K-alpha 2.96 keV ~35-40 mm. This gives "close" (< 100 mm) by itself.
+PREDICTIONS before the test: (1) the blob charge has PEAKS, with sim's scale (A 16.09 ADC per electron, 26 eV) at ~5000 (Cu), ~4000 (Fe) and ~1800 (Ar); in C the same energies with C's scale. A continuum (Compton or delta electrons) would have no peak.
+(2) blob position isotropic around the track, distance falling with ~20-50 mm range; depth anywhere in the gap; same rate PER TRACK for beam-off muons within a factor ~2. (3) Geant4 lacks it, because it makes no K vacancies by ionisation unless PIXE is switched on, and drops X-rays below the production cut.
+
+## close 21:55 -- CONFIRMED: THE POINT-LIKE SECOND "TRACKS" ARE X-RAYS. Their charge spectrum has peaks at the argon and copper lines (close/spec.py, blobs.parquet)
+MEASURED. Blob = 85 % of the fitted charge within 180 ns in both views (single tracks: ~1 % pass at 80 %), beside a normal track. 966 (A) and 327 (C) in the late two-track events. Energy = charge / local single-track charge x 5.0 (A) or 5.3 (C) keV, the Geant4 deposit of an electron. No free parameter was fitted.
+A: peak at 3.0 keV (Ar K-alpha 2.96), minimum at 4.25 keV (16 per bin against 94), broad structure 5-9 keV with its maximum at 7-8.5 keV (Fe 6.4, Ni 7.5, Cu 8.05 and escape), then a steep fall. C: the same shape. Beam-off muons: the same shape (140 A, 64 C). All three predictions on the spectrum hold.
+78 % (A) and 63 % (C) of the close pairs with |dt| > 240 ns have such a leg; of the far ones 37 / 17 %.
+CONSEQUENCE: these are neither electrons nor artefacts of the reconstruction. They are not second charged tracks, and Geant4 lacks them (PIXE off, 100 um gamma cut).
+NEXT, with expectation: (a) rate per tracked event equal for muons and beam electrons within a factor 2; (b) distance from the track ~20-50 mm range, depth over the whole gap; (c) the cut f < 0.85 on every leg, applied to data and simulation, removes most of the out-of-time excess and lowers the prompt excess at 24-80 mm by < 15 %, because only blobs near the mesh are in time. I expect that part of the prompt excess below 80 mm stays;
+(d) a small Geant4 run with PIXE on gives the rate within a factor 2.
+
+## close 22:05 -- CORRECTION to my prediction (3)
+The Geant4 code has fluorescence, Auger and "ignore the cut" switched ON (PhysicsList.cc). What it lacks is only PIXE, i.e. K vacancies made by the ionisation of a passing electron. X-rays after photoabsorption are in the sample. I build a private copy with PIXE as an option (close/g4) and run 12B decays locally with it on and off.
+EXPECTATION: with PIXE off < 10 % of the measured blob rate; with PIXE on, digitised and reconstructed, the measured rate within a factor 2.
+
+## close 22:25 -- X-RAY CUT, first look (POST HOC; cut defined on single tracks and the spectrum, not on the ratio): take out pairs with a leg whose fitted charge lies to >= 85 % in 180 ns in both views (0.4-0.6 % of single late tracks), data, muons, silent arms and simulation alike
+A: data / simulation 1.11 -> 1.01+-0.08, and the SHAPE agrees: 1.0-1.1 from 0 to 100 mm (24-40 mm: 3.05+-0.47 -> 1.49+-0.24), 0.9-1.0 above. C: 1.32 -> 1.37+-0.12; the excess stays at all separations between 24 and 180 mm. (close/cut.py)
+ALSO: 30 % (A) and 14 % (C) of the "random" silent-arm tracks at 200-560 ns are such blobs. Their arrival time is meaningless (a point at depth z reads up to ~600 ns late), so part of the flat random rate of pairs/r2 is not random in time. I subtract blobs and tracks separately.
+NOT expected and to be explained: A has 2.5 times more blobs per tracked event than C (7.5 against 3.0e-4).
+Geant4 with PIXE on is running (7 processes, ~40 min). EXPECTATION unchanged.
+
+## close 22:45 -- line fit of the blob spectrum (close/linefit.py, fig_blob_spectrum.png)
+Ar 2.96, steel (Cr, Fe, Ni) and Cu 8.05 keV lines with argon escape + a flat part describe it: deviance 46 for 44 (A), 38 for 44 (C). The free energy scale comes out at 0.984+-0.013 (A) and 1.017+-0.036 (C) of the Geant4 single-electron scale. Without the Ar line the deviance rises by 190 / 25, without Cu by 76 / 12, without steel by 36 / 6.
+USE FOR OTHERS (calo, dedx): this is an absolute energy calibration of the Micromegas charge at 3 and 8 keV on the late data itself, good to ~2 % in A.
+RATE per 1e5 tracked events, all distances: beam 95+-3 (A), 36+-2 (C); beam-off muons 151+-10, 55+-6. So muons DO show them; `digi` scaled to the number of pairs, not to the number of tracks. The A/C ratio is 2.6 in both samples, so it belongs to the chamber (finding efficiency), not to the source.
+
+## close 22:08 (clock; my earlier entries carried times up to 40 min ahead) -- GEANT4 WITH PIXE, truth level
+12B decays, 115,410 (PIXE on) and 32,098 (off) electrons >= 4 MeV through a gap. X-ray conversions in the same gap, >= 1.5 keV and > 5 mm from the electron: 727+-25 per 1e5 with PIXE, 115+-19 without. Lines at 3, 6.4 and 8 keV, distances of 5-60 mm. Digitisation of these events runs now; the comparison with the data (A 95, C 36 per 1e5 found) follows.
+ARRIVAL TIME: a neighbour does not spoil it. Two overlaid real tracks 24-80 mm apart: 0.4-1.7 % (A), 5-9 % (C) at |dt| > 240 ns, the same as for the two donors alone (close/tbench.csv).
+
+## close 22:25 -- FINDINGS.txt WRITTEN (close/)
+Out-of-time close pairs = electron + X-ray (Ar, steel, Cu K lines) from ionisation of K shells; Geant4 has PIXE off. With PIXE on it predicts 61+-8 (A), 40+-8 (C) found points per 1e5; data 65+-3, 26+-2.
+Points taken out of data and simulation (POST HOC): data / simulation 1.01+-0.08 (A), shape chi2 165 -> 16 for 11 bins. C stays at 1.37+-0.12, shape not improved: C's excess is NOT X-rays and is open.
+`pairs`, `digi`: the silent-arm random rate contains 14-30 % such points at 200-560 ns; their arrival time means only their depth. Leg flag: close/blob.py, f >= 0.85.
+CORRECTION to 22:25 (first cut entry): the 24-40 mm bin of A is 1.49+-0.24 after the cut, so not all bins of A are within 1.0-1.1.

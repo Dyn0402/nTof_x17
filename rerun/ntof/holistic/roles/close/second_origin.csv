@@ -1,0 +1,15 @@
+o,"(0, 24]","(24, 80]","(80, 120]","(120, 400]"
+BulkPillar,7,3,0,0
+DriftGas,391,307,20,9
+FieldCagePCB,40,60,10,2
+FieldCageRing,11,11,0,0
+GasFrame_Al,2,1,1,1
+Micromesh,333,185,12,12
+SupportPlate_Al,9,11,0,0
+WindowFlange_Al,11,10,1,0
+WindowGapGas,48,29,1,0
+World,49,350,215,344
+board,772,424,30,6
+capsule,33,316,427,1693
+cathode,1316,577,51,23
+window,349,228,23,12

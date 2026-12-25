@@ -1,0 +1,5 @@
+"""classes.py -- my classification by eye of the displayed pairs (criteria on the board, 21:20; B = point-like charge was added after the first page) -> eye.csv.  Numbers are the indices printed on disp_*.png"""
+import pandas as pd
+D={'off A':dict(R=[12,20]),'off C':dict(K=[25,30,35,46],R=[28,36,38,39,42,44]),'in A':dict(B=[12,13],K=[1,5,8,10],R=[0,2,3,4,6,7,9,11,14]),'in C':dict(B=[27],K=[16,17,21,25],N=[23],R=[15,18,19,20,22,24,26,28,29]),'muon in':dict(K=[3,6],R=[0,1,2,4,5,7,8,9]),'muon off':dict(B=[10,11,12,14,16,17,18],K=[13,19],R=[15]),'digitised':dict(B=[3,13],K=[17,18],R=[0,1,2,4,5,6,7,8,9,10,11,12,14,15,16,19])}
+D['off A']['B']=[i for i in range(25) if i not in (12,20)]; D['off C']['B']=[i for i in range(25,50) if i not in D['off C']['K']+D['off C']['R']]
+T=pd.DataFrame({k:{c:len(v.get(c,[])) for c in 'BRKSVGN'} for k,v in D.items()}).T; T.columns=['B point-like','R two columns','K curling or V-shaped','S split electron','V shared view','G afterglow','N noisy strip']; print(T.to_string()); T.to_csv('eye.csv')

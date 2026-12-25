@@ -1,0 +1,8 @@
+,B point-like,R two columns,K curling or V-shaped,S split electron,V shared view,G afterglow,N noisy strip
+off A,23,2,0,0,0,0,0
+off C,15,6,4,0,0,0,0
+in A,2,9,4,0,0,0,0
+in C,1,9,4,0,0,0,1
+muon in,0,8,2,0,0,0,0
+muon off,7,1,2,0,0,0,0
+digitised,2,16,2,0,0,0,0

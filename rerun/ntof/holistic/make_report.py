@@ -59,6 +59,9 @@ def main():
 {fig('trigger_trackfraction.png', 'Share of the triggers with a track, against time. A mixture of ¹²B and captures in the material around the arms predicts it within 0.03 from 9 to 30 ms, without a fitted parameter. Only the rate of these captures is not explained.')}
 <h3>Second tracks in one chamber</h3><p>{o['second']}</p>
 {fig('digi_second_tracks.png', 'Distance between the two tracks of late events, for the data and for the ¹²B simulation. The unrelated tracks (dashed) are subtracted from the data. Right: the ratio of the totals, before and now.')}
+{fig('close_display_sheet.png', 'Events with two tracks. Each event has an x and a y view, and the darkness is the charge. The first row shows an electron with an X-ray, which is a short column of charge without a slope. The lines are the fitted tracks.')}
+{fig('close_blob_spectrum.png', 'Energy of the point-like second tracks. The energy scale comes from single tracks and was not adjusted before the fit.')}
+{fig('close_separation_classes.png', 'The distance between the two tracks again, with all pairs (open) and without the point-like ones (full). In A the data then follow the simulation. In C they stay above it.')}
 <h3>Pairs between chambers A and C</h3><p>{o['ac']}</p>
 {fig('acscat_opening_angle.png', 'Opening angle between the tracks in A and C, for three time windows. Grey: unrelated tracks. Blue: single electrons that cross both chambers. The shaded range is 109–150°.')}
 <h3>Late tracks that miss the capsule</h3><p>About 15 % of the late ¹²B does not come from the capsule. Two independent measurements give this number: the runs without a target (15 ± 2 %) and the events that cross two arms (14 ± 2 %). The likely source is ¹²B made in our own scintillators, because the plastic also contains carbon. We have not settled whether it is born mostly in the walls or in the plastic bars.</p>
@@ -84,6 +87,7 @@ def main():
 <li><b>Gas gain.</b> A map and a correction for pressure, temperature and the flash bring the width of the charge distribution to 0.36 (A) and 0.375 (C). Pure ionisation gives 0.33 to 0.35.</li>
 <li><b>One or two particles from the charge.</b> With this correction, the charge finds 72 % (A) and 83 % (C) of simulated overlapping pairs at 10 % mistag. We had 40 %. Real pairs are so rare that only 3 % of the events selected in this way would be pairs. It is therefore good for averages and not for selecting events.</li>
 <li><b>Curvature in the gas.</b> This does not work for our electrons. At 5 MeV the track bends by 0.1 mm, and we measure the bend to 0.25–0.4 mm. The energy becomes visible only below about 1 MeV, and these electrons do not trigger.</li>
+<li><b>X-ray points.</b> They can be flagged from the shape of their charge in time. They must not count as tracks. Their known energies can also calibrate the gas gain in the late data itself.</li>
 <li><b>Liquid scintillators.</b> They see 0–4 % of the late electrons, where the simulation has 20–25 % entering them. We cannot use them.</li></ul>
 {fig('match_time_estimator.png', 'Arrival time of tracks that are known to be in time, with the present method and with the start of the charge column.')}
 {fig('dedx_bend.png', 'True bend of an electron track in the gas (line) and the error of the measured bend (points).')}
@@ -91,6 +95,7 @@ def main():
 <li>The absolute ¹²B rate is predicted to only 35 %, so its agreement is not a precise test.</li>
 <li>The expected number of X17 uses published ratios for thermal neutrons. A new process with a much larger rate is limited only by our data, and we have not turned this into a limit.</li>
 <li>{o['not_ruled_out']}</li>
+<li>In C, 1.4 times more second tracks than expected could still be a real effect or a wrong normalisation.</li>
 <li>We found no new kind of track in A and C. Rare short tracks from heavy ions could still be hidden.</li>
 <li>The yields per proton rise by 4 to 7 % over the campaign. A gain change explains 1 to 2 %. We do not know the rest.</li></ul>
 <h2>6. Decisions for Dylan</h2><ol>{''.join(f'<li>{x}</li>' for x in o['decisions'])}</ol>

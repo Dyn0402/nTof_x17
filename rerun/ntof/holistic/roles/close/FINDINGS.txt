@@ -1,0 +1,68 @@
+FINDINGS of role `close`: what are the close second tracks of the late events?                    2026-12-25
+Data: late (25-76 ms) own-arm events with two gated tracks, runs >= 84: 6,289 (A) and 4,935 (C) pairs of 1.28 M / 1.09 M tracked events. Beam-off muon pairs 3,698 / 2,869. digi's digitised 12B pairs 885 / 1,022.
+M = measured, I = inferred. All numbers "per 1e5" are per 1e5 tracked events. EVERYTHING THAT USES THE CUT IS POST HOC.
+
+(1) ANSWER IN TEN LINES
+ 1. The out-of-time close pairs are mostly one electron and one X-ray. The X-ray is absorbed at one point of the gas, a few cm from the electron, and the reconstruction makes a second "track" of it.
+ 2. By eye, 23 of 25 (A) and 15 of 25 (C) random out-of-time close pairs have such a point-like charge. None is an electron split in two, a shared view or afterglow.
+ 3. The charge spectrum of these points shows the K lines of argon (3.0 keV), steel (5.4-7.5 keV) and copper (8 keV). The fitted energy scale is 0.984 +- 0.013 (A) and 1.017 +- 0.036 (C) of the scale expected from single electrons.
+ 4. Geant4 lacks most of them because PIXE is off, i.e. an electron that ionises an atom leaves no K vacancy. With PIXE on it predicts 61 +- 8 (A) and 40 +- 8 (C) found points per 1e5. The data have 65 +- 3 and 26 +- 2, after subtracting points that are there without an electron.
+ 5. The arrival time does not fail because of the neighbour track. It fails for a point, because the estimator assumes a full column. Its "time" is only its depth in the gap.
+ 6. Without the points (cut: 85 % of the charge within 180 ns in both views), data / simulation is 1.01 +- 0.08 (A) and 1.37 +- 0.12 (C). With them, in the same calculation, it is 1.11 +- 0.10 and 1.32 +- 0.13.
+ 7. In A this also repairs the shape. chi2 of the separation falls from 165 to 16 for 11 bins. The excess in A is explained.
+ 8. In C it does not. The excess stays, 1.3-2.0 from 24 to 180 mm, and the shape is as poor as before (36 for 10 with free normalisation, before 34). The C excess is about 3 sigma and its cause is OPEN. X-rays are not the reason.
+ 9. Beam-off muons have the points too: 151 +- 10 (A) and 55 +- 6 (C) per 1e5, against 95 +- 3 and 36 +- 2 in the beam, all distances. digi saw "far fewer" because it scaled to the number of pairs and not of tracks.
+10. The remaining close pairs look like the digitised ones: two separate electrons, and some V-shaped or curling low-energy electrons that Geant4 also makes.
+
+(2) TABLE OF FINDINGS
+what | size +- error | status | consequence | script
+K1 classes by eye, 100 displays + 20 digitised (one person, not blind; the class "point" was added after the first page) | see eye.csv; off-time A 23 point, 2 late track; off-time C 15 point, 6 late track, 4 curling; in time (A+C, 30) 3 point, 18 two electrons, 8 curling or V, 1 noisy strip; muons off-time 7 of 10 point; digitised 2 of 20 point | likely | the first guess on the board (split electron) was wrong | disp.py, classes.py
+K2 share of pairs with a point | |dt| > 240 ns and < 80 mm: 78 / 63 % (f >= 0.8); > 120 mm: 37 / 17 %. Single late tracks at f >= 0.85: 0.44 / 0.32 % | established | f separates them | blob.py, figs.py
+K3 lines in the spectrum | deviance 46/44 (A), 38/44 (C); without Ar +190 / +25, without Cu +76 / +12, without steel +36 / +6 | established for A and for Ar; Cu and steel overlap in C | they are X-rays | spec.py, linefit.py
+K4 distance and direction | most within 60 mm of the track, tail to ~150 mm; mean |dx| 49, |dy| 50 mm (A), 44 / 47 (C); depths over the whole gap | established | no preferred view | spec.py
+K5 rate in the beam and for muons | line 9. A/C = 2.6 and 2.7 in the two samples | established | the A/C ratio belongs to the chamber. Geant4 + digitiser gives only 1.5 +- 0.4 | spec.py
+K6 points without an electron (silent arms) | 30.5 (A), 10.4 (C) per 1e5, 14-30 % of the silent-arm tracks at 200-560 ns; broad spectrum, weaker Ar line | established; origin not studied | part of the "random" rate of pairs/r2 is points whose time means nothing | randleg.py
+K7 Geant4, 12B, electrons >= 4 MeV | conversions >= 1.5 keV and > 5 mm away: 727 +- 25 with PIXE (115,410 electrons), 115 +- 19 without (32,098) | established | about one in ten is found as a second track | xsel.py
+K8 the same, digitised, found with f >= 0.85 | PIXE on 61 +- 8 / 40 +- 8, off 20 +- 9 / 12 +- 9 (7 and 2 events) | A agrees; C is predicted 1.7 sigma too high | no other source of points is needed | xdig.py
+K9 points that escape the cut | 26 % (A), 29 % (C) of the found ones have f < 0.85, i.e. ~17 and ~8 per 1e5 left in the data | likely | would lower the ratios by a few per cent (A ~0.96, C ~1.35); NOT applied | xdig.py
+K10 ratio against the cut value | f < 0.90 / 0.85 / 0.80: A 1.04, 1.01, 1.00; C 1.36, 1.37, 1.36 | established | does not depend on the choice | cut.py
+K11 neighbour and arrival time (digi's overlay, truth = each donor alone) | real tracks 24-80 mm apart with |dt| > 240 ns: 0.4-1.7 % (A), 5-9 % (C), the same as for the donors alone within 1.3 % | established | not the cause | tbench.py
+K12 out-of-time close pairs after the cut | 14.6 +- 1.1 (A), 16.4 +- 1.2 (C) per 1e5; before 54.7, 37.9; true randoms ~9 and ~7 | likely | a rest of ~6-9 remains: points below the cut, curling electrons | figs.py
+K13 shared cluster | pairs at 24-80 mm with < 10 mm in one view: A x 8 %, y 9 %, digitised 8, 11; C 13, 7, digitised 9, 8. Split children 36 / 40 %, digitised 38 / 40 | established | no false pairs from one shared view | inline, not saved
+K14 time and run | the points are 18-21 % (A) and 7-9 % (C) of the late pairs in the four time slices, and 16-24 / 6-10 % per run | established | not a condition of single runs | inline, not saved
+
+THE CUT. f = share of the fitted charge in the best three neighbouring 60 ns bins, the smaller of the two views. A pair is removed if either track has f >= 0.85. It is applied to data, muons, silent-arm tracks and simulation. It was chosen on the single tracks and on the spectrum, but after the displays had been seen.
+The simulated count falls by 10 %. That is mostly one or a few lone events of large weight, so the simulation error becomes smaller too.
+
+WHAT PHYSICS GEANT4 LACKS OR HAS
+ PIXE: missing. In the code, fluorescence, Auger and "ignore the production cut" are on, so X-rays after photoabsorption are present. My first statement on the board (X-rays dropped by the cut) was wrong.
+ Electrons from window, cathode, field cage, mesh, board: present, 10 um electron cut. simroom found no change with 1 um. Among my second electrons 24-80 mm from the first, cathode 577, board 424, window 228, mesh 185, capsule 316, air 350, gas 307 (second_origin.csv, >= 20 mm of gap, no trigger).
+
+(3) FIGURES
+ fig_separation_classes.png  Second tracks against separation, with and without the X-ray points, and the simulation. Right: the ratios.
+                             A agrees after the points are taken out. C stays above the simulation at almost all separations.
+ fig_blob_spectrum.png       Energy of the points, with the argon, steel and copper lines.
+                             The energy scale is the single-electron scale and was not adjusted before the fit.
+ fig_display_sheet.png       Sixteen events, x and y view: X-rays (beam and muons), two electrons, curling and V-shaped electrons, late tracks, digitised.
+                             Lines: red = stronger, cyan = weaker track. Thick part = 5-95 % of the charge. All displays: disp_{off,in,far,muon,digi}_*.png
+ Tables: cut_ratio, cut_separation, linefit, eye, tbench, offtime_after, second_origin, xsel_*, xfound_* (.csv), blobs, pairb_* (.parquet)
+
+(4) OPEN, RANKED
+ 1. The excess in C, 1.37 +- 0.12. It is nearly flat in separation above 24 mm, so a normalisation error of C is possible (response to a second track 0.86, trigger edges, one overlay file). Test on existing data: digi's overlay with a second run, and C's late triggers split by run and by wall group.
+ 2. Why C finds 2.6 times fewer points than A, when 1.5 +- 0.4 is predicted. The same weakness would lose short or weak real second tracks and would RAISE C's excess. Test: overlay recorded points of A, scaled to C's gain, on C.
+ 3. Points without an electron (K6).
+
+(5) FIXES (not applied)
+ MX17_Full_Geant/src/PhysicsList.cc, after emp->SetDeexcitationIgnoreCut(true): add emp->SetPixe(true) as an option. It costs a factor ~7 in time (65 against 9 s for 4,000 decays without the counters). Without a new library, use xfound_*_p1.csv.
+ Stage 3: store f per view as a column and flag f >= 0.85 as "point-like" (blob.py, uses q_profile). Such a leg must not enter pair counts, arrival times or angles.
+ pairs/r2/fit.py and rand2.py: take the points out before the random rate is measured. The fitted prompt and random parts of pairs/r2 contain them.
+ calo, dedx: the points calibrate the charge of the chambers at 3 and 8 keV on the late data itself.
+
+(6) WHAT I DID NOT DO, AND LIMITS
+ - The displayed pairs come from all runs, not from run_145: that run has 6 such pairs and none in the local file. The waveforms were read from EOS.
+ - I did not repeat pairs' time fit without the points. The randoms are subtracted with the silent-arm rate, as in digi.
+ - The cut was not tested on an independent half of the runs. The dependence on dead strips and on the charge or angle of the first track was not studied.
+ - The Geant4 run does not simulate the counters or the trigger; electrons >= 4 MeV replace it. The capsule is at the drawn place. PIXE prediction errors are statistical only.
+ - The energy scale rests on the Geant4 deposit of a single electron (5.0 and 5.3 keV); its own uncertainty is not in the +-0.013.
+ - The first entries on the board carry times that are up to 40 min ahead of the clock.
+ - sim/*.root can be deleted; run.sh and jobs.txt make them again in about 40 min with 7 processes. The build is in /tmp/close_build (source: g4/).
