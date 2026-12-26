@@ -76,7 +76,7 @@ Errors are for the position. "Assumed" sizes are marked in the `note` of each pa
 | Blue patch frame | 528 × 1640 | x = 1810, z −1308 to −780 | 60 | `0701_094514086` | good |
 | DREAM rack | 451 × 658 | x −1146 to −695, z −492 to 166, top y = −483 | 40 | `0707_073318604` | good |
 | Stand, black pillars | 480 × 400, 1405 high | from 14 July at (−945, −632) | 100 | `0714_142714149` | medium |
-| Spill trays | about 560 × 335 | 365 to 700 from the beam, top y = −620 | 60–100 | `0810_073843910` | A and D measured, B and C by symmetry |
+| Spill trays | about 560 × 335 | 365 to 700 from the beam, top y = −620 | 60–100 | `0810_073843910` | **Corrected 27 Dec:** 600 × 400 × 155 mm, three trays (A, C, D), none under B: `review_2026-12-26/bins.md` |
 | White pump, pump cart | assumed | (1770, −690) and (930, −2050) | 100 | `0810_072340927` | medium |
 | Cylinder under yellow mats | Ø about 400, length unknown | x ≈ 1850, z from 2300 east | 200 | `0810_073843910` | position only |
 | White drums, sector plate | guessed | NE corner; east wall | 400–500 | `0810_091300525` | guess |
@@ -99,7 +99,7 @@ Errors are for the position. "Assumed" sizes are marked in the `note` of each pa
 | 7 July | Same room. Rack, stand and pumps not moved. |
 | 7–10 July | Leak detector cart and Al box under the gas panel. Still no spill trays in the photos of 10 July. |
 | 14 July | Spill trays under the arms. The stand is now next to the rack, close to arms B and C, with the NIM/HV crates. Scope and supplies on the rack. |
-| 17 July | Four spill trays. Small step ladder on the north side. |
+| 17 July | Three spill trays (A, C, D; corrected 27 Dec, B had none). Small step ladder on the north side. |
 | 22–23 July | Stand unchanged. Perforated sector plates at the east wall. We do not know since when. |
 | 4 August | The photos show the pile only. No change of the room can be read from them. |
 | 10 August, 09:20–09:40 | Same as July. Large Al ladder at arm A. Target gas panel hangs next to the upper pipe and is being taken down. |

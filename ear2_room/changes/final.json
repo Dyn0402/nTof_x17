@@ -1,0 +1,494 @@
+{
+ "why": "Closing step: things that hung without a support, and the hoist that cut the duct. The supports are not seen in the photos.",
+ "drop": [],
+ "set": {
+  "room_crane_hoist": {
+   "size": [
+    260.0,
+    470.0,
+    800.0
+   ],
+   "pos": [
+    1845.0,
+    3068.0,
+    3550.0
+   ],
+   "density": 1.9,
+   "note": "Black box with a label of arrows, its lower edge at y = 2650 to 3000 if it hangs under the beam. Now 2833, just above the duct. Size and mass (about 186 kg) assumed. It can move along the beam."
+  }
+ },
+ "add": [
+  {
+   "id": "fin_rack_shelf_dream0",
+   "name": "DREAM rack, shelf rail below the dream unit",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    496,
+    3,
+    62
+   ],
+   "pos": [
+    -968.2,
+    -871.0,
+    -461.3
+   ],
+   "rot": [
+    0,
+    -4.0,
+    0
+   ],
+   "material": "Al",
+   "size_err_mm": 20,
+   "pos_err_mm": 50,
+   "note": "Not seen: the unit must rest on something. Al rail, 3 mm, assumed.",
+   "date_to": "2026-08-10",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_rack_shelf_dream1",
+   "name": "DREAM rack, shelf rail below the dream unit",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    496,
+    3,
+    62
+   ],
+   "pos": [
+    -1000.5,
+    -871.0,
+    -0.4
+   ],
+   "rot": [
+    0,
+    -4.0,
+    0
+   ],
+   "material": "Al",
+   "size_err_mm": 20,
+   "pos_err_mm": 50,
+   "note": "Not seen: the unit must rest on something. Al rail, 3 mm, assumed.",
+   "date_to": "2026-08-10",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_rack_shelf_nim0",
+   "name": "DREAM rack, shelf rail below the nim unit",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    496,
+    3,
+    62
+   ],
+   "pos": [
+    -968.2,
+    -1175.5,
+    -461.3
+   ],
+   "rot": [
+    0,
+    -4.0,
+    0
+   ],
+   "material": "Al",
+   "size_err_mm": 20,
+   "pos_err_mm": 50,
+   "note": "Not seen: the unit must rest on something. Al rail, 3 mm, assumed.",
+   "date_to": "2026-08-10",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_rack_shelf_nim1",
+   "name": "DREAM rack, shelf rail below the nim unit",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    496,
+    3,
+    62
+   ],
+   "pos": [
+    -1000.5,
+    -1175.5,
+    -0.4
+   ],
+   "rot": [
+    0,
+    -4.0,
+    0
+   ],
+   "material": "Al",
+   "size_err_mm": 20,
+   "pos_err_mm": 50,
+   "note": "Not seen: the unit must rest on something. Al rail, 3 mm, assumed.",
+   "date_to": "2026-08-10",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_rack_shelf_psu0",
+   "name": "DREAM rack, shelf rail below the psu unit",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    496,
+    3,
+    62
+   ],
+   "pos": [
+    -968.2,
+    -1364.0,
+    -461.3
+   ],
+   "rot": [
+    0,
+    -4.0,
+    0
+   ],
+   "material": "Al",
+   "size_err_mm": 20,
+   "pos_err_mm": 50,
+   "note": "Not seen: the unit must rest on something. Al rail, 3 mm, assumed.",
+   "date_to": "2026-08-10",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_rack_shelf_psu1",
+   "name": "DREAM rack, shelf rail below the psu unit",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    496,
+    3,
+    62
+   ],
+   "pos": [
+    -1000.5,
+    -1364.0,
+    -0.4
+   ],
+   "rot": [
+    0,
+    -4.0,
+    0
+   ],
+   "material": "Al",
+   "size_err_mm": 20,
+   "pos_err_mm": 50,
+   "note": "Not seen: the unit must rest on something. Al rail, 3 mm, assumed.",
+   "date_to": "2026-08-10",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_A_0",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    12,
+    14,
+    21.0
+   ],
+   "pos": [
+    -57.0,
+    376,
+    342.5
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-07-09",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_A_1",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    12,
+    14,
+    21.0
+   ],
+   "pos": [
+    243.0,
+    376,
+    342.5
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-07-09",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_B_0",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    21.0,
+    14,
+    12
+   ],
+   "pos": [
+    -342.5,
+    376,
+    -83.0
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_B_1",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    21.0,
+    14,
+    12
+   ],
+   "pos": [
+    -342.5,
+    376,
+    217.0
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_C_0",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    12,
+    14,
+    21.0
+   ],
+   "pos": [
+    -237.0,
+    376,
+    -342.5
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-07-09",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_C_1",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    12,
+    14,
+    21.0
+   ],
+   "pos": [
+    63.0,
+    376,
+    -342.5
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-07-09",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_D_0",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    21.0,
+    14,
+    12
+   ],
+   "pos": [
+    342.5,
+    376,
+    -233.0
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-07-09",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_infn_plate_top_D_1",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    21.0,
+    14,
+    12
+   ],
+   "pos": [
+    342.5,
+    376,
+    67.0
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-07-09",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_vs_early_infn_plate_top_A_0",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    12,
+    14,
+    21.0
+   ],
+   "pos": [
+    -147.0,
+    376,
+    342.5
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-06-30",
+   "date_to": "2026-07-08",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_spacer_vs_early_infn_plate_top_A_1",
+   "name": "Spacer between the frame and the Al plate of the SiPM boards",
+   "group": "readout",
+   "shape": "box",
+   "size": [
+    12,
+    14,
+    21.0
+   ],
+   "pos": [
+    153.0,
+    376,
+    342.5
+   ],
+   "material": "Al",
+   "size_err_mm": 15,
+   "pos_err_mm": 100,
+   "note": "Not seen. The plate stands 21 mm off the frame bar, so something must hold it there.",
+   "date_from": "2026-06-30",
+   "date_to": "2026-07-08",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_crane_bracket0",
+   "name": "Wall bracket of the crane beam",
+   "group": "services",
+   "shape": "box",
+   "size": [
+    199,
+    250,
+    120
+   ],
+   "pos": [
+    2094.5,
+    3448,
+    -1500
+   ],
+   "material": "Fe",
+   "density": 1.5,
+   "size_err_mm": 100,
+   "pos_err_mm": 800,
+   "note": "The beam sits on brackets on the north wall. Number, size and place are assumed.",
+   "color": "#2d5fa8",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_crane_bracket1",
+   "name": "Wall bracket of the crane beam",
+   "group": "services",
+   "shape": "box",
+   "size": [
+    199,
+    250,
+    120
+   ],
+   "pos": [
+    2094.5,
+    3448,
+    1180
+   ],
+   "material": "Fe",
+   "density": 1.5,
+   "size_err_mm": 100,
+   "pos_err_mm": 800,
+   "note": "The beam sits on brackets on the north wall. Number, size and place are assumed.",
+   "color": "#2d5fa8",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  },
+  {
+   "id": "fin_crane_bracket2",
+   "name": "Wall bracket of the crane beam",
+   "group": "services",
+   "shape": "box",
+   "size": [
+    199,
+    250,
+    120
+   ],
+   "pos": [
+    2094.5,
+    3448,
+    3900
+   ],
+   "material": "Fe",
+   "density": 1.5,
+   "size_err_mm": 100,
+   "pos_err_mm": 800,
+   "note": "The beam sits on brackets on the north wall. Number, size and place are assumed.",
+   "color": "#2d5fa8",
+   "confidence": "guess",
+   "source": "closing step of the review of 26 Dec 2026"
+  }
+ ]
+}

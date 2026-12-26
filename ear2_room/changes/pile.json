@@ -1,0 +1,3710 @@
+{
+ "drop": [
+  "pf_bpe_sw1",
+  "pf_bpe_w1",
+  "pf_bpe_w2",
+  "pf_bpe_n4",
+  "pf_brown_w_aug",
+  "pf_pink_sw4",
+  "pf_pink_nw2",
+  "pf_lipe_disc",
+  "pf_hose2",
+  "pf_hose3",
+  "pf_hose4",
+  "pf_hose5",
+  "pf_hose1"
+ ],
+ "set": {
+  "pf_pipe_foot": {
+   "pos": [
+    0,
+    -1390.0,
+    0
+   ],
+   "note": "Hidden under the pile. Smooth tube with the FLUKA radii in place of the bellows and valve of the drawing. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "h": 240.0
+  },
+  "pf_pipe_low_flange": {
+   "pos": [
+    0,
+    -1260.0,
+    0
+   ],
+   "note": "Hidden. Height = visible joint at -887 minus 406 mm on the drawing. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "r_in": 50
+  },
+  "pf_lipe_ring": {
+   "pos": [
+    0.0,
+    -1200.0,
+    0.0
+   ],
+   "note": "Only the front of the white piece is visible, top edge -1147. The size (diameter 315, height 100) comes from the talks. The talks give -1275 to -1175 for it, 25 mm lower. Extra white pieces around it cannot be separated. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6)."
+  },
+  "pf_pipe_low": {
+   "pos": [
+    0,
+    -1075.5,
+    0
+   ],
+   "note": "Outer radius 105 +-2 (drawing 100.5, FLUKA 97). Wall 4 mm assumed. Steel inferred from the look; FLUKA has Al. Hidden below -1150. A step in the surface is visible at -1066 and -1113. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "h": 349
+  },
+  "pf_joint_low": {
+   "pos": [
+    0.0,
+    -886.5,
+    0.0
+   ],
+   "note": " Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6)."
+  },
+  "pf_chamber": {
+   "pos": [
+    0.0,
+    -724.5,
+    0.0
+   ],
+   "note": "Outer diameter 219 from the drawing, falls on the photos. Wall 3 mm assumed. Port holes not cut out. The monitor inside is not known. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "material": "Al",
+   "density": 2.7,
+   "color": "#c9cdd0"
+  },
+  "pf_chamber_port_n": {
+   "pos": [
+    144.8,
+    -722.0,
+    10.7
+   ],
+   "note": "Radius from the drawing. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "material": "Al",
+   "density": 2.7,
+   "color": "#c9cdd0"
+  },
+  "pf_chamber_blank_n": {
+   "pos": [
+    175.3,
+    -722.0,
+    10.7
+   ],
+   "note": "Face at x = 174 to 182. Thickness 12 mm assumed. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "material": "Al",
+   "density": 2.7,
+   "color": "#c9cdd0"
+  },
+  "pf_chamber_port_w": {
+   "pos": [
+    -0.7,
+    -718.0,
+    -146.8
+   ],
+   "note": " Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "material": "Al",
+   "density": 2.7,
+   "color": "#c9cdd0"
+  },
+  "pf_chamber_port_s": {
+   "pos": [
+    -147.2,
+    -735.0,
+    -0.3
+   ],
+   "note": " Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "material": "Al",
+   "density": 2.7,
+   "color": "#c9cdd0"
+  },
+  "pf_chamber_port_e": {
+   "pos": [
+    -13.7,
+    -719.0,
+    135.2
+   ],
+   "note": "Drawn solid. The inside is not visible. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6)."
+  },
+  "pf_joint_top": {
+   "pos": [
+    0.0,
+    -561.5,
+    0.0
+   ],
+   "note": "This is the top flange of the pipe: 963 mm above the hall floor, 345 mm below the aperture of the chambers. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "material": "Al",
+   "density": 2.7,
+   "color": "#c9cdd0"
+  },
+  "pf_window_flange": {
+   "pos": [
+    0.0,
+    -527.0,
+    0.0
+   ],
+   "note": "Radius of the hole 33 mm from the photo of 10 July. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "material": "Al",
+   "density": 2.7,
+   "color": "#c9cdd0"
+  },
+  "pf_window": {
+   "pos": [
+    0.0,
+    -523,
+    0.0
+   ],
+   "note": "A window has to be there, and its material and thickness are not readable. 0.1 mm assumed. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6)."
+  },
+  "pf_cap_green": {
+   "pos": [
+    0,
+    -482,
+    0
+   ],
+   "note": "Lid, 6 mm thick (guess); the skirt is pile_cap_green_skirt. In the photos of 29 June and 1 July; off on 2 July. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "date_to": "2026-07-01",
+   "h": 6,
+   "r_out": 45,
+   "density": 1.0
+  },
+  "pf_window_neck": {
+   "pos": [
+    0.0,
+    -496.5,
+    0.0
+   ],
+   "note": "Absent on 10 July, present on 22 July and 10 August. First day unknown (after the target of 14 July). Height assumed. A small square object is visible inside and is not identified. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "r_out": 42
+  },
+  "pf_pb_stack": {
+   "pos": [
+    0,
+    -1025,
+    0
+   ],
+   "note": "NOT SEEN in any photo: the pipe is closed. Weiss 2015 calls lead discs in the chambers after the collimator the default, with a length \"adjusted to the needs\" (0.57 m). The ADD-2 drawing shows 450 mm, n_TOF tables of 2026 say 50 cm. The seven loose rings on the pile have the same size (163 mm, bore 44) as such blocks, so some may have been taken out. If absent, 96 kg of lead less. Axis put on (0, 0) as the lead asked. The photos do not fix it: four top views of the top flange give (-12, +4) +- 3 (scatter), the floor photos gave (1, -16) +- 7. The capsule is at (-12, -6).",
+   "name": "ASSUMED: lead blocks inside the lower pipe (never seen)",
+   "confidence": "guess",
+   "color": "#8c5fa8"
+  },
+  "pf_c3": {
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ]
+  },
+  "pf_ring_2": {
+   "pos": [
+    422,
+    -1321.0,
+    512
+   ]
+  },
+  "pf_ring_3": {
+   "pos": [
+    585,
+    -1321.0,
+    512
+   ]
+  },
+  "pf_bpe_se2": {
+   "poly": [
+    [
+     -440,
+     -72
+    ],
+    [
+     -62,
+     -72
+    ],
+    [
+     -62,
+     528
+    ],
+    [
+     -440,
+     528
+    ]
+   ]
+  },
+  "pf_bpe_n1": {
+   "poly": [
+    [
+     165,
+     -285
+    ],
+    [
+     565,
+     -285
+    ],
+    [
+     565,
+     115
+    ],
+    [
+     165,
+     115
+    ]
+   ]
+  },
+  "pf_bpe_n3": {
+   "date_to": "2026-08-03"
+  },
+  "pf_brown_t_july": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "poly": [
+    [
+     646,
+     183
+    ],
+    [
+     680,
+     -223
+    ],
+    [
+     414,
+     -250
+    ],
+    [
+     373,
+     86
+    ]
+   ]
+  },
+  "pf_brown_m_july": {
+   "pos": [
+    0,
+    -1283.0,
+    0
+   ],
+   "poly": [
+    [
+     507,
+     430
+    ],
+    [
+     368,
+     428
+    ],
+    [
+     200,
+     405
+    ],
+    [
+     200,
+     175
+    ],
+    [
+     371,
+     157
+    ],
+    [
+     371,
+     190
+    ],
+    [
+     511,
+     192
+    ]
+   ]
+  },
+  "pf_pb_a": {
+   "pos": [
+    0,
+    -1283.0,
+    0
+   ],
+   "poly": [
+    [
+     -20,
+     172
+    ],
+    [
+     190,
+     172
+    ],
+    [
+     190,
+     409
+    ],
+    [
+     150,
+     412
+    ],
+    [
+     150,
+     545
+    ],
+    [
+     -20,
+     545
+    ]
+   ]
+  },
+  "pf_pb_b": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "poly": [
+    [
+     195,
+     -255
+    ],
+    [
+     369,
+     -255
+    ],
+    [
+     369,
+     113
+    ],
+    [
+     195,
+     113
+    ]
+   ]
+  },
+  "pf_pb_c": {
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ]
+  },
+  "pf_ring_n_july": {
+   "pos": [
+    310,
+    -1229.0,
+    177
+   ]
+  },
+  "pf_pb_d": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "poly": [
+    [
+     -505,
+     20
+    ],
+    [
+     -205,
+     -113
+    ],
+    [
+     -146,
+     20
+    ],
+    [
+     -420,
+     146
+    ]
+   ],
+   "source": "0629_154854544",
+   "confidence": "photo",
+   "size_err_mm": 40,
+   "pos_err_mm": 30
+  },
+  "pf_brown_se_july": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ]
+  },
+  "pf_brown_s_june": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ]
+  },
+  "pf_brown_sw_june": {
+   "pos": [
+    0,
+    -1395.0,
+    0
+   ],
+   "poly": [
+    [
+     -635,
+     -305
+    ],
+    [
+     -513,
+     -22
+    ],
+    [
+     -441,
+     -76
+    ],
+    [
+     -215,
+     -150
+    ],
+    [
+     -275,
+     -310
+    ],
+    [
+     -369,
+     -400
+    ],
+    [
+     -404,
+     -400
+    ],
+    [
+     -406,
+     -343
+    ],
+    [
+     -560,
+     -343
+    ]
+   ],
+   "source": "0629_154854544",
+   "confidence": "photo",
+   "size_err_mm": 30,
+   "pos_err_mm": 30
+  },
+  "pf_ring_s_june": {
+   "pos": [
+    -424,
+    -1231.0,
+    -34
+   ]
+  },
+  "pf_ring_sw_june": {
+   "pos": [
+    -489,
+    -1371.0,
+    -427
+   ]
+  },
+  "pf_ring_w_june": {
+   "pos": [
+    -278,
+    -1341.0,
+    -405
+   ]
+  },
+  "pf_brown_t_aug": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "h": 45,
+   "poly": [
+    [
+     210,
+     -115
+    ],
+    [
+     573,
+     -115
+    ],
+    [
+     560,
+     170
+    ],
+    [
+     210,
+     170
+    ]
+   ],
+   "source": "0804_070913644, 0804_070906233",
+   "confidence": "photo",
+   "size_err_mm": 10,
+   "pos_err_mm": 30
+  },
+  "pf_ring_pin_aug": {
+   "pos": [
+    66,
+    -1259.0,
+    418
+   ]
+  },
+  "pf_brown_m_aug": {
+   "pos": [
+    0,
+    -1283.0,
+    0
+   ],
+   "poly": [
+    [
+     202,
+     494
+    ],
+    [
+     462,
+     445
+    ],
+    [
+     440,
+     258
+    ],
+    [
+     190,
+     215
+    ]
+   ]
+  },
+  "pf_ring_n_aug": {
+   "pos": [
+    316,
+    -1226.0,
+    -5
+   ]
+  },
+  "pf_brown_se1_aug": {
+   "poly": [
+    [
+     -367,
+     414
+    ],
+    [
+     -270,
+     384
+    ],
+    [
+     -245,
+     365
+    ],
+    [
+     -170,
+     344
+    ],
+    [
+     -250,
+     100
+    ],
+    [
+     -450,
+     155
+    ]
+   ]
+  },
+  "pf_brown_se2_aug": {
+   "pos": [
+    0,
+    -1262.0,
+    0
+   ]
+  },
+  "pf_ring_w_aug": {
+   "pos": [
+    -110,
+    -1209.0,
+    -385
+   ],
+   "source": "0804_070921122",
+   "confidence": "photo",
+   "size_err_mm": 2,
+   "pos_err_mm": 20
+  },
+  "pf_ring_sw_aug": {
+   "pos": [
+    -248,
+    -1271.0,
+    -585
+   ],
+   "source": "0804_070921122",
+   "confidence": "photo",
+   "size_err_mm": 2,
+   "pos_err_mm": 20
+  },
+  "pf_pink_sw_lump_aug": {
+   "pos": [
+    0,
+    -1200.0,
+    0
+   ],
+   "poly": [
+    [
+     -250,
+     -375
+    ],
+    [
+     -350,
+     -450
+    ],
+    [
+     -470,
+     -290
+    ],
+    [
+     -370,
+     -215
+    ]
+   ],
+   "source": "0804_070921122, 0804_070913644",
+   "confidence": "photo",
+   "size_err_mm": 30,
+   "pos_err_mm": 40
+  },
+  "pf_pink_s_stand_aug": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "h": 100,
+   "poly": [
+    [
+     -75,
+     -190
+    ],
+    [
+     -190,
+     -215
+    ],
+    [
+     -185,
+     -290
+    ],
+    [
+     -75,
+     -275
+    ]
+   ],
+   "source": "0804_070921122 (1050-1240, 390-530)",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 30
+  },
+  "pf_pink_nwcube_aug": {
+   "pos": [
+    0,
+    -1245.0,
+    0
+   ],
+   "h": 95,
+   "poly": [
+    [
+     449,
+     -215
+    ],
+    [
+     463,
+     -314
+    ],
+    [
+     364,
+     -330
+    ],
+    [
+     360,
+     -215
+    ]
+   ],
+   "source": "0804_070921122, 0804_070913644",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 20
+  },
+  "pf_green_box_aug": {
+   "pos": [
+    0,
+    -1245.0,
+    0
+   ],
+   "poly": [
+    [
+     395,
+     -347
+    ],
+    [
+     455,
+     -347
+    ],
+    [
+     470,
+     -600
+    ],
+    [
+     405,
+     -600
+    ]
+   ],
+   "source": "0804_070921122, 0804_070913644",
+   "confidence": "photo",
+   "name": "Dark green painted long block",
+   "size_err_mm": 30,
+   "pos_err_mm": 25,
+   "color": "#1c4a34"
+  },
+  "pf_green_brick_aug": {
+   "pos": [
+    0,
+    -1245.0,
+    0
+   ],
+   "poly": [
+    [
+     335,
+     -125
+    ],
+    [
+     470,
+     -118
+    ],
+    [
+     478,
+     -190
+    ],
+    [
+     365,
+     -195
+    ]
+   ],
+   "source": "0804_070913644",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 25
+  },
+  "pf_pink_e1": {
+   "pos": [
+    0,
+    -1239.0,
+    0
+   ],
+   "poly": [
+    [
+     32,
+     160
+    ],
+    [
+     67,
+     357
+    ],
+    [
+     -32,
+     374
+    ],
+    [
+     -67,
+     177
+    ]
+   ],
+   "date_to": "2026-08-03"
+  },
+  "pf_pink_e2": {
+   "pos": [
+    0,
+    -1239.0,
+    0
+   ],
+   "poly": [
+    [
+     157,
+     145
+    ],
+    [
+     192,
+     342
+    ],
+    [
+     93,
+     359
+    ],
+    [
+     58,
+     162
+    ]
+   ],
+   "date_to": "2026-08-03"
+  },
+  "pf_pink_e3": {
+   "pos": [
+    0,
+    -1189.0,
+    0
+   ],
+   "poly": [
+    [
+     -35,
+     163
+    ],
+    [
+     164,
+     181
+    ],
+    [
+     155,
+     281
+    ],
+    [
+     -44,
+     263
+    ]
+   ],
+   "date_to": "2026-08-03"
+  },
+  "pf_pink_n2_aug": {
+   "pos": [
+    0,
+    -1250.0,
+    0
+   ],
+   "poly": [
+    [
+     218,
+     270
+    ],
+    [
+     288,
+     292
+    ],
+    [
+     363,
+     125
+    ],
+    [
+     290,
+     92
+    ]
+   ],
+   "source": "0804_070906233, 0804_070913644",
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 20
+  },
+  "pf_grey_bar3": {
+   "pos": [
+    0,
+    -1150.0,
+    0
+   ],
+   "h": 33,
+   "poly": [
+    [
+     -60,
+     110
+    ],
+    [
+     270,
+     110
+    ],
+    [
+     270,
+     165
+    ],
+    [
+     -60,
+     165
+    ]
+   ],
+   "source": "0804_070906233 (820-1080, 410-475), 0804_070913644 (700-820, 540-660)",
+   "confidence": "photo",
+   "name": "Grey wrapped bar on the Li-PE ring",
+   "size_err_mm": 20,
+   "pos_err_mm": 25
+  },
+  "pf_pink_stand_aug": {
+   "pos": [
+    0,
+    -1179.0,
+    0
+   ],
+   "h": 150,
+   "poly": [
+    [
+     -105,
+     190
+    ],
+    [
+     -175,
+     187
+    ],
+    [
+     -172,
+     240
+    ],
+    [
+     -105,
+     245
+    ]
+   ],
+   "source": "0804_070906233 (680-800, 260-500), 0804_070921122",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 30
+  },
+  "pf_white_brick_aug": {
+   "pos": [
+    0,
+    -1150.0,
+    0
+   ],
+   "poly": [
+    [
+     180,
+     -29
+    ],
+    [
+     55,
+     -160
+    ],
+    [
+     138,
+     -227
+    ],
+    [
+     270,
+     -94
+    ]
+   ],
+   "source": "0804_070921122, 0804_070913644",
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 20
+  },
+  "pf_pink_n3_aug": {
+   "pos": [
+    0,
+    -1245.0,
+    0
+   ],
+   "poly": [
+    [
+     185,
+     -185
+    ],
+    [
+     255,
+     -150
+    ],
+    [
+     335,
+     -205
+    ],
+    [
+     290,
+     -235
+    ]
+   ]
+  },
+  "pf_pink_se_july": {
+   "pos": [
+    0,
+    -1265.0,
+    0
+   ]
+  },
+  "pf_pink_n1": {
+   "pos": [
+    0,
+    -1255.0,
+    0
+   ],
+   "poly": [
+    [
+     150,
+     -60
+    ],
+    [
+     305,
+     -150
+    ],
+    [
+     345,
+     -62
+    ],
+    [
+     190,
+     28
+    ]
+   ]
+  },
+  "pf_pink_nw1": {
+   "pos": [
+    0,
+    -1255.0,
+    0
+   ],
+   "h": 95,
+   "poly": [
+    [
+     104,
+     -225
+    ],
+    [
+     151,
+     -278
+    ],
+    [
+     270,
+     -189
+    ],
+    [
+     233,
+     -162
+    ]
+   ],
+   "source": "0707_162848536",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 40
+  },
+  "pf_pink_w1": {
+   "pos": [
+    0,
+    -1301.0,
+    0
+   ],
+   "poly": [
+    [
+     -3,
+     -444
+    ],
+    [
+     88,
+     -503
+    ],
+    [
+     153,
+     -405
+    ],
+    [
+     62,
+     -346
+    ]
+   ],
+   "source": "0707_162848536",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 40
+  },
+  "pf_pink_nw4": {
+   "pos": [
+    0,
+    -1255.0,
+    0
+   ],
+   "poly": [
+    [
+     229,
+     -298
+    ],
+    [
+     183,
+     -439
+    ],
+    [
+     290,
+     -454
+    ],
+    [
+     342,
+     -300
+    ]
+   ],
+   "source": "0707_162848536",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 40
+  },
+  "pf_pink_nw3": {
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "poly": [
+    [
+     112,
+     -507
+    ],
+    [
+     123,
+     -575
+    ],
+    [
+     200,
+     -580
+    ],
+    [
+     235,
+     -470
+    ],
+    [
+     180,
+     -468
+    ]
+   ],
+   "source": "0707_162848536",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 40
+  },
+  "pf_white_brick_july": {
+   "pos": [
+    0,
+    -1205.0,
+    0
+   ],
+   "poly": [
+    [
+     354,
+     -50
+    ],
+    [
+     250,
+     -221
+    ],
+    [
+     328,
+     -272
+    ],
+    [
+     424,
+     -109
+    ]
+   ],
+   "source": "0707_162848536",
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 30
+  },
+  "pf_green_brick_july": {
+   "pos": [
+    0,
+    -1150.0,
+    0
+   ],
+   "poly": [
+    [
+     165,
+     -20
+    ],
+    [
+     225,
+     -75
+    ],
+    [
+     115,
+     -215
+    ],
+    [
+     55,
+     -160
+    ]
+   ],
+   "source": "0707_162848536, 0707_164447075",
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 30
+  },
+  "pf_pink_sw1": {
+   "pos": [
+    0,
+    -1301,
+    0
+   ],
+   "poly": [
+    [
+     -284,
+     -197
+    ],
+    [
+     -203,
+     -425
+    ],
+    [
+     -105,
+     -384
+    ],
+    [
+     -172,
+     -177
+    ]
+   ],
+   "source": "0629_154854544",
+   "confidence": "photo",
+   "name": "Pink-wrapped brick with the radiation label",
+   "size_err_mm": 15,
+   "pos_err_mm": 30
+  },
+  "pf_pink_sw2": {
+   "pos": [
+    0,
+    -1301.0,
+    0
+   ],
+   "poly": [
+    [
+     -200,
+     -432
+    ],
+    [
+     -45,
+     -485
+    ],
+    [
+     -28,
+     -437
+    ],
+    [
+     -100,
+     -395
+    ]
+   ],
+   "source": "0629_154854544",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 30
+  },
+  "pf_pink_sw3": {
+   "pos": [
+    0,
+    -1345,
+    0
+   ],
+   "poly": [
+    [
+     -337,
+     -503
+    ],
+    [
+     -281,
+     -540
+    ],
+    [
+     -217,
+     -576
+    ],
+    [
+     -124,
+     -566
+    ],
+    [
+     -126,
+     -480
+    ],
+    [
+     -205,
+     -470
+    ]
+   ],
+   "source": "0629_154854544",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 40
+  },
+  "pf_pink_s1": {
+   "pos": [
+    0,
+    -1255.0,
+    0
+   ],
+   "poly": [
+    [
+     -302,
+     8
+    ],
+    [
+     -232,
+     -193
+    ],
+    [
+     -188,
+     -178
+    ],
+    [
+     -255,
+     20
+    ]
+   ],
+   "source": "0629_154854544",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 30
+  },
+  "pf_pink_s2": {
+   "pos": [
+    0,
+    -1255.0,
+    0
+   ],
+   "poly": [
+    [
+     -306,
+     80
+    ],
+    [
+     -257,
+     24
+    ],
+    [
+     -172,
+     130
+    ],
+    [
+     -192,
+     179
+    ]
+   ],
+   "source": "0629_154854544",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 30
+  },
+  "pf_target_disc": {
+   "pos": [
+    -23,
+    -262,
+    22
+   ],
+   "r": 46.5,
+   "h": 2.5,
+   "density": 2.52,
+   "name": "B4C disc",
+   "size_err_mm": 8,
+   "pos_err_mm": 20,
+   "source": "0714_180724002, 0714_180725138, 0714_180726382, 0714_180727866, 0714_180728884; ntof_b4c_target/README.md (2.5 mm)",
+   "date_to": "2026-07-15",
+   "note": "It stands on a rod, NOT on the flange: 284 +- 20 mm above it, from a fit of the flange bolts and the target in five photos together with their mirror images in the chamber foils. Diameter 93 +- 8 mm. Held by orange film on a dark board. Out on 15 July about 12:00."
+  },
+  "pf_target_plate": {
+   "pos": [
+    -37.7,
+    -265,
+    25.7
+   ],
+   "poly": [
+    [
+     -7,
+     -77
+    ],
+    [
+     89,
+     -22
+    ],
+    [
+     36,
+     70
+    ],
+    [
+     -59,
+     15
+    ]
+   ],
+   "size_err_mm": 8,
+   "pos_err_mm": 20,
+   "source": "0714_180724002, 0714_180725138, 0714_180726382, 0714_180727866, 0714_180728884; ntof_b4c_target/README.md (2.5 mm)",
+   "date_to": "2026-07-15",
+   "note": "Dark board under the disc. It stands on a rod, NOT on the flange: 284 +- 20 mm above it, from a fit of the flange bolts and the target in five photos together with their mirror images in the chamber foils."
+  },
+  "pf_gasmon_base": {
+   "date_from": "2026-08-04",
+   "pos": [
+    0,
+    -1253,
+    0
+   ]
+  },
+  "pf_gasmon_post": {
+   "date_from": "2026-08-04",
+   "pos": [
+    390,
+    -1098,
+    375
+   ]
+  },
+  "pf_gasmon_head": {
+   "date_from": "2026-08-04",
+   "pos": [
+    442.5,
+    -1016.5,
+    402.5
+   ]
+  },
+  "pf_sheet": {
+   "pos": [
+    0,
+    -1295,
+    0
+   ],
+   "h": 425
+  }
+ },
+ "add": [
+  {
+   "id": "pile_c3b",
+   "name": "White block next to C3",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ],
+   "h": 62,
+   "poly": [
+    [
+     -3,
+     345
+    ],
+    [
+     250,
+     345
+    ],
+    [
+     250,
+     453
+    ],
+    [
+     -3,
+     453
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 60,
+   "pos_err_mm": 30,
+   "source": "0804_070906233 (905-965, 930-967), 0810_073846167 (460-510, 1290-1330)",
+   "note": "Same height as C3. Only the west end is seen; the length (250) and the width are a guess. White like C3, so taken as the same borated PE (inference from the colour).",
+   "color": "#e9e6dc"
+  },
+  {
+   "id": "pile_bpe_sw_july",
+   "name": "Green slab, SW, under the ring",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1445.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     -756,
+     -291
+    ],
+    [
+     -496,
+     -627
+    ],
+    [
+     -259,
+     -444
+    ],
+    [
+     -519,
+     -108
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 60,
+   "pos_err_mm": 30,
+   "source": "0629_154854544",
+   "note": "Two corners seen (425 mm edge). The other side is under the brown plate: 300 mm is a guess, it cannot reach further because of the slab pf_bpe_se1.",
+   "color": "#0f9a78",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_bpe_w1_july",
+   "name": "Green slab, W, lowest",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1445.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     84,
+     -731
+    ],
+    [
+     -140,
+     -399
+    ],
+    [
+     20,
+     -290
+    ],
+    [
+     244,
+     -622
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 80,
+   "pos_err_mm": 40,
+   "source": "0629_154854544",
+   "note": "One corner and two edges seen; size 400 x 195 is a guess, limited by the north stack.",
+   "color": "#0f9a78",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_bpe_w2_july",
+   "name": "Green slab, W, second",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1395.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     -130,
+     -572
+    ],
+    [
+     160,
+     -575
+    ],
+    [
+     160,
+     -175
+    ],
+    [
+     -130,
+     -172
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 80,
+   "pos_err_mm": 40,
+   "source": "0629_154854544",
+   "note": "Outer edge and one corner seen.",
+   "color": "#0f9a78",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_brown_w_july",
+   "name": "Brown-wrapped lead plate W (June to 3 Aug)",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "h": 40,
+   "poly": [
+    [
+     595,
+     -480
+    ],
+    [
+     560,
+     -258
+    ],
+    [
+     300,
+     -258
+    ],
+    [
+     328,
+     -500
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 40,
+   "source": "0707_162848536, 0707_073318604",
+   "note": "Two photos agree to 60 mm. On 4 August the west plate is in another place and turned.",
+   "color": "#7a6647",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_white_box",
+   "name": "White plastic crate under the overhang of plate N",
+   "group": "furniture",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1445.0,
+    0
+   ],
+   "h": 110,
+   "poly": [
+    [
+     582,
+     150
+    ],
+    [
+     612,
+     -195
+    ],
+    [
+     700,
+     -185
+    ],
+    [
+     662,
+     155
+    ]
+   ],
+   "material": "plastic",
+   "density": 0.3,
+   "confidence": "photo",
+   "size_err_mm": 40,
+   "pos_err_mm": 40,
+   "source": "0707_162848536 (840-1190, 1410-1520)",
+   "note": "Stands on the rim of the Li-PE disc (feet partly over the edge). Light plastic with cut-outs; the mean density 0.3 is a guess. Gone or hidden on 4 August.",
+   "color": "#eceae2",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_bpe_n3_aug",
+   "name": "Green slab under brown plate N",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     165,
+     -153
+    ],
+    [
+     549,
+     -153
+    ],
+    [
+     549,
+     250
+    ],
+    [
+     165,
+     190
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 30,
+   "pos_err_mm": 20,
+   "source": "0804_070913644, 0804_070906233",
+   "note": "North and west edges measured. Size to the south is hidden.",
+   "color": "#0f9a78",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bpe_w1_aug",
+   "name": "Green slab, W, lowest",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1445.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     129,
+     -531
+    ],
+    [
+     -271,
+     -529
+    ],
+    [
+     -271,
+     -131
+    ],
+    [
+     133,
+     -131
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 80,
+   "pos_err_mm": 20,
+   "source": "0804_070921122",
+   "note": "North-west corner and front edge measured, lies on the disc. It goes under the SW slab, so the length to the south and the depth are a guess.",
+   "color": "#0f9a78",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bpe_n1b_aug",
+   "name": "Green slab, NW, lowest",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1445.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     145,
+     -510
+    ],
+    [
+     400,
+     -545
+    ],
+    [
+     410,
+     -290
+    ],
+    [
+     145,
+     -290
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 80,
+   "pos_err_mm": 25,
+   "source": "0804_070921122",
+   "note": "Only the west edge is seen.",
+   "color": "#0f9a78",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bpe_w3_aug",
+   "name": "Green slab, NW, third layer, turned",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     60,
+     -497
+    ],
+    [
+     520,
+     -728
+    ],
+    [
+     640,
+     -490
+    ],
+    [
+     180,
+     -259
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 80,
+   "pos_err_mm": 30,
+   "source": "0804_070921122, 0804_070913644",
+   "note": "West edge measured over 300 mm, the rest is hidden or outside the photo.",
+   "color": "#0f9a78",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bpe_w4_aug",
+   "name": "Green slab under brown plate W",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     20,
+     -553
+    ],
+    [
+     540,
+     -463
+    ],
+    [
+     481,
+     -118
+    ],
+    [
+     -40,
+     -208
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 30,
+   "pos_err_mm": 25,
+   "source": "0804_070921122, 0804_070913644",
+   "note": "West and north edges measured in two photos.",
+   "color": "#0f9a78",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bpe_sw2_aug",
+   "name": "Green slab, SW, second layer (hidden)",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1395.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     -450,
+     -550
+    ],
+    [
+     -40,
+     -550
+    ],
+    [
+     -40,
+     -150
+    ],
+    [
+     -450,
+     -150
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "guess",
+   "size_err_mm": 150,
+   "pos_err_mm": 100,
+   "source": "0804_070921122",
+   "note": "NOT SEEN. The SW slab above has its top at -1295 +- 25 by the ring on it, so something 50 mm high must lie between it and the lowest slab.",
+   "color": "#0f9a78",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bpe_sw_aug",
+   "name": "Green slab, SW, under the ring",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     11,
+     -151
+    ],
+    [
+     -55,
+     -741
+    ],
+    [
+     -452,
+     -697
+    ],
+    [
+     -386,
+     -107
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 60,
+   "pos_err_mm": 30,
+   "source": "0804_070921122",
+   "note": "Inner edge measured over 330 mm. Drawn 594 x 400, the usual size of these slabs; the far side is hidden by cables.",
+   "color": "#0f9a78",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_brown_w_aug",
+   "name": "Brown-wrapped lead plate W (4 Aug on)",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1245.0,
+    0
+   ],
+   "h": 45,
+   "poly": [
+    [
+     27,
+     -560
+    ],
+    [
+     385,
+     -487
+    ],
+    [
+     330,
+     -222
+    ],
+    [
+     -27,
+     -295
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 20,
+   "source": "0804_070921122, 0804_070913644",
+   "note": "Four corners seen, top triangulated at -1205 +- 10. Two long paper tapes on it. Thickness includes the wrapping.",
+   "color": "#7a6647",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_ring_s_aug",
+   "name": "Lead ring (loose), S",
+   "group": "shielding_floor",
+   "shape": "tube",
+   "pos": [
+    -318,
+    -1205.0,
+    -40
+   ],
+   "r_out": 81.5,
+   "r_in": 21.8,
+   "h": 48,
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 2,
+   "pos_err_mm": 25,
+   "source": "0804_070921122 (1345, 450), 0804_070906233 (405-640, 455-495)",
+   "note": "Seventh ring. Its top is triangulated at -1233 +- 20; the plate under it is taken as flat.",
+   "color": "#4a4d54",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_white_w1",
+   "name": "White block under the W ring",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "h": 62,
+   "poly": [
+    [
+     -24,
+     -315
+    ],
+    [
+     -24,
+     -425
+    ],
+    [
+     -192,
+     -425
+    ],
+    [
+     -192,
+     -315
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 40,
+   "pos_err_mm": 25,
+   "source": "0804_070921122 (945-1260, 700-800)",
+   "note": "Height 60-65 mm, as C3. Taken as borated PE by its colour.",
+   "color": "#e9e6dc",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_white_w2",
+   "name": "White block under brown plate SW",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "h": 62,
+   "poly": [
+    [
+     -200,
+     -460
+    ],
+    [
+     -330,
+     -485
+    ],
+    [
+     -350,
+     -385
+    ],
+    [
+     -220,
+     -360
+    ]
+   ],
+   "material": "PE_B5",
+   "confidence": "photo",
+   "size_err_mm": 40,
+   "pos_err_mm": 25,
+   "source": "0804_070921122 (1300-1480, 870-900)",
+   "note": "Only the front face is seen.",
+   "color": "#e9e6dc",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_brown_sw_aug",
+   "name": "Brown-wrapped lead plate SW",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1233.0,
+    0
+   ],
+   "h": 33,
+   "poly": [
+    [
+     -200,
+     -520
+    ],
+    [
+     -365,
+     -535
+    ],
+    [
+     -445,
+     -290
+    ],
+    [
+     -196,
+     -255
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 60,
+   "pos_err_mm": 40,
+   "source": "0804_070921122",
+   "note": "Seen from the west only. The far side is under the wrapped lump.",
+   "color": "#7a6647",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_wrap_sw_aug",
+   "name": "Brown and pink wrapped brick on the SW slab",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1295.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     -66,
+     -460
+    ],
+    [
+     -172,
+     -500
+    ],
+    [
+     -150,
+     -594
+    ],
+    [
+     -64,
+     -566
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 20,
+   "source": "0804_070921122 (990-1290, 800-1090)",
+   "note": "Lead is an inference from the wrapping.",
+   "color": "#8a7350",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_wrap_w_aug",
+   "name": "Wrapped cube on brown plate W",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1200.0,
+    0
+   ],
+   "h": 75,
+   "poly": [
+    [
+     119,
+     -331
+    ],
+    [
+     30,
+     -408
+    ],
+    [
+     -25,
+     -325
+    ],
+    [
+     25,
+     -225
+    ],
+    [
+     75,
+     -240
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 20,
+   "source": "0804_070921122 (690-1030, 370-645)",
+   "note": "Lead is an inference from the wrapping.",
+   "color": "#8a7350",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_pink_e1_aug",
+   "name": "Wrapped brick E 1",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     -36,
+     75
+    ],
+    [
+     73,
+     75
+    ],
+    [
+     73,
+     222
+    ],
+    [
+     -34,
+     262
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 25,
+   "source": "0804_070906233",
+   "note": "Lead is an inference from the wrapping (brown tape and pink film).",
+   "color": "#c98f98",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_pink_e2_aug",
+   "name": "Wrapped brick E 2",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1345.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     162,
+     262
+    ],
+    [
+     78,
+     258
+    ],
+    [
+     78,
+     75
+    ],
+    [
+     162,
+     75
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 20,
+   "source": "0804_070906233",
+   "note": "Lower front edge seen on the green slab. Lead is an inference from the wrapping (brown tape and pink film).",
+   "color": "#c98f98",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_pink_e3_aug",
+   "name": "Wrapped brick E 3, on brick N and the Li-PE ring",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1200,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     93,
+     190
+    ],
+    [
+     214,
+     145
+    ],
+    [
+     272,
+     199
+    ],
+    [
+     177,
+     241
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 20,
+   "source": "0804_070906233",
+   "note": "Leans on brick pf_pink_n2_aug and on the Li-PE ring. Lead is an inference from the wrapping (brown tape and pink film).",
+   "color": "#c98f98",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_pink_se1_aug",
+   "name": "Wrapped brick SE on brown plate",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1229.0,
+    0
+   ],
+   "h": 50,
+   "poly": [
+    [
+     -180,
+     165
+    ],
+    [
+     -95,
+     160
+    ],
+    [
+     -72,
+     330
+    ],
+    [
+     -150,
+     350
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 20,
+   "pos_err_mm": 30,
+   "source": "0804_070906233 (660-800, 515-690)",
+   "note": "Lead is an inference from the wrapping (brown tape and pink film).",
+   "color": "#c98f98",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bar_nw_aug",
+   "name": "Grey wrapped bar NW, under the white brick",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1195.0,
+    0
+   ],
+   "h": 33,
+   "poly": [
+    [
+     280,
+     -95
+    ],
+    [
+     296,
+     -140
+    ],
+    [
+     125,
+     -262
+    ],
+    [
+     96,
+     -226
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 25,
+   "pos_err_mm": 50,
+   "source": "0804_070921122, 0804_070913644",
+   "note": "One of four such bars. Slopes in reality; drawn flat.",
+   "color": "#8b9196",
+   "date_from": "2026-08-04"
+  },
+  {
+   "id": "pile_bar_s1_july",
+   "name": "Grey wrapped bar S 1 (June to 3 Aug)",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1150.0,
+    0
+   ],
+   "h": 33,
+   "poly": [
+    [
+     -185,
+     -150
+    ],
+    [
+     -125,
+     -150
+    ],
+    [
+     -125,
+     180
+    ],
+    [
+     -185,
+     180
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 60,
+   "pos_err_mm": 80,
+   "source": "0629_154854544 (660-930, 1130-1350), 0707_164447075 (640-720, 900-1000)",
+   "note": "Seen only at one end. Section 60 x 33 and length 330 are taken from the August photos of the same bars. They lie tilted; drawn flat, beside the pipe.",
+   "color": "#8b9196",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_bar_s2_july",
+   "name": "Grey wrapped bar S 2 (June to 3 Aug)",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1205.0,
+    0
+   ],
+   "h": 33,
+   "poly": [
+    [
+     -250,
+     -120
+    ],
+    [
+     -190,
+     -120
+    ],
+    [
+     -190,
+     210
+    ],
+    [
+     -250,
+     210
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 60,
+   "pos_err_mm": 80,
+   "source": "0629_154854544 (660-930, 1130-1350), 0707_164447075 (640-720, 900-1000)",
+   "note": "Seen only at one end. Section 60 x 33 and length 330 are taken from the August photos of the same bars. They lie tilted; drawn flat, beside the pipe.",
+   "color": "#8b9196",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_bar_s3_july",
+   "name": "Grey wrapped bar S 3 (June to 3 Aug)",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1117.0,
+    0
+   ],
+   "h": 33,
+   "poly": [
+    [
+     -235,
+     -180
+    ],
+    [
+     45,
+     -180
+    ],
+    [
+     45,
+     -122
+    ],
+    [
+     -235,
+     -122
+    ]
+   ],
+   "material": "Pb",
+   "confidence": "photo",
+   "size_err_mm": 60,
+   "pos_err_mm": 80,
+   "source": "0629_154854544 (660-930, 1130-1350), 0707_164447075 (640-720, 900-1000)",
+   "note": "Seen only at one end. Section 60 x 33 and length 330 are taken from the August photos of the same bars. They lie tilted; drawn flat, beside the pipe.",
+   "color": "#8b9196",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_lipe_disc_up",
+   "name": "Li-PE disc in the floor, upper half",
+   "group": "shielding_floor",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1555.0,
+    0
+   ],
+   "h": 110,
+   "poly": [
+    [
+     604.6,
+     -135.3
+    ],
+    [
+     579.3,
+     -209.6
+    ],
+    [
+     544.6,
+     -280.0
+    ],
+    [
+     501.0,
+     -345.3
+    ],
+    [
+     449.3,
+     -404.3
+    ],
+    [
+     390.3,
+     -456.0
+    ],
+    [
+     325.0,
+     -499.6
+    ],
+    [
+     254.6,
+     -534.3
+    ],
+    [
+     180.3,
+     -559.6
+    ],
+    [
+     103.3,
+     -574.9
+    ],
+    [
+     25.0,
+     -580.0
+    ],
+    [
+     -53.3,
+     -574.9
+    ],
+    [
+     -130.3,
+     -559.6
+    ],
+    [
+     -204.6,
+     -534.3
+    ],
+    [
+     -275.0,
+     -499.6
+    ],
+    [
+     -340.3,
+     -456.0
+    ],
+    [
+     -399.3,
+     -404.3
+    ],
+    [
+     -451.0,
+     -345.3
+    ],
+    [
+     -494.6,
+     -280.0
+    ],
+    [
+     -529.3,
+     -209.6
+    ],
+    [
+     -554.6,
+     -135.3
+    ],
+    [
+     -569.9,
+     -58.3
+    ],
+    [
+     -575.0,
+     20.0
+    ],
+    [
+     -569.9,
+     98.3
+    ],
+    [
+     -554.6,
+     175.3
+    ],
+    [
+     -529.3,
+     249.6
+    ],
+    [
+     -494.6,
+     320.0
+    ],
+    [
+     -451.0,
+     385.3
+    ],
+    [
+     -399.3,
+     444.3
+    ],
+    [
+     -340.3,
+     496.0
+    ],
+    [
+     -275.0,
+     539.6
+    ],
+    [
+     -204.6,
+     574.3
+    ],
+    [
+     -130.3,
+     599.6
+    ],
+    [
+     -53.3,
+     614.9
+    ],
+    [
+     25.0,
+     620.0
+    ],
+    [
+     103.3,
+     614.9
+    ],
+    [
+     180.3,
+     599.6
+    ],
+    [
+     254.6,
+     574.3
+    ],
+    [
+     325.0,
+     539.6
+    ],
+    [
+     390.3,
+     496.0
+    ],
+    [
+     449.3,
+     444.3
+    ],
+    [
+     501.0,
+     385.3
+    ],
+    [
+     544.6,
+     320.0
+    ],
+    [
+     579.3,
+     249.6
+    ],
+    [
+     593.9,
+     206.7
+    ],
+    [
+     80.3,
+     59.4
+    ],
+    [
+     77.3,
+     63.4
+    ],
+    [
+     70.7,
+     70.7
+    ],
+    [
+     63.4,
+     77.3
+    ],
+    [
+     55.6,
+     83.1
+    ],
+    [
+     47.1,
+     88.2
+    ],
+    [
+     38.3,
+     92.4
+    ],
+    [
+     29.0,
+     95.7
+    ],
+    [
+     19.5,
+     98.1
+    ],
+    [
+     9.8,
+     99.5
+    ],
+    [
+     0.0,
+     100.0
+    ],
+    [
+     -9.8,
+     99.5
+    ],
+    [
+     -19.5,
+     98.1
+    ],
+    [
+     -29.0,
+     95.7
+    ],
+    [
+     -38.3,
+     92.4
+    ],
+    [
+     -47.1,
+     88.2
+    ],
+    [
+     -55.6,
+     83.1
+    ],
+    [
+     -63.4,
+     77.3
+    ],
+    [
+     -70.7,
+     70.7
+    ],
+    [
+     -77.3,
+     63.4
+    ],
+    [
+     -83.1,
+     55.6
+    ],
+    [
+     -88.2,
+     47.1
+    ],
+    [
+     -92.4,
+     38.3
+    ],
+    [
+     -95.7,
+     29.0
+    ],
+    [
+     -98.1,
+     19.5
+    ],
+    [
+     -99.5,
+     9.8
+    ],
+    [
+     -100.0,
+     0.0
+    ],
+    [
+     -99.5,
+     -9.8
+    ],
+    [
+     -98.1,
+     -19.5
+    ],
+    [
+     -95.7,
+     -29.0
+    ],
+    [
+     -92.4,
+     -38.3
+    ],
+    [
+     -88.2,
+     -47.1
+    ],
+    [
+     -83.1,
+     -55.6
+    ],
+    [
+     -77.3,
+     -63.4
+    ],
+    [
+     -70.7,
+     -70.7
+    ],
+    [
+     -63.4,
+     -77.3
+    ],
+    [
+     -55.6,
+     -83.1
+    ],
+    [
+     -47.1,
+     -88.2
+    ],
+    [
+     -38.3,
+     -92.4
+    ],
+    [
+     -29.0,
+     -95.7
+    ],
+    [
+     -19.5,
+     -98.1
+    ],
+    [
+     -9.8,
+     -99.5
+    ],
+    [
+     0.0,
+     -100.0
+    ],
+    [
+     9.8,
+     -99.5
+    ],
+    [
+     19.5,
+     -98.1
+    ],
+    [
+     29.0,
+     -95.7
+    ],
+    [
+     38.3,
+     -92.4
+    ],
+    [
+     47.1,
+     -88.2
+    ],
+    [
+     55.6,
+     -83.1
+    ],
+    [
+     63.4,
+     -77.3
+    ],
+    [
+     70.7,
+     -70.7
+    ],
+    [
+     77.3,
+     -63.4
+    ],
+    [
+     83.1,
+     -55.6
+    ],
+    [
+     88.2,
+     -47.1
+    ],
+    [
+     92.4,
+     -38.3
+    ],
+    [
+     95.7,
+     -29.0
+    ],
+    [
+     98.1,
+     -19.5
+    ],
+    [
+     99.5,
+     -9.8
+    ],
+    [
+     99.6,
+     -7.8
+    ],
+    [
+     611.8,
+     139.0
+    ],
+    [
+     619.9,
+     98.3
+    ],
+    [
+     625.0,
+     20.0
+    ],
+    [
+     619.9,
+     -58.3
+    ]
+   ],
+   "density": 1.06,
+   "color": "#d9d6c8",
+   "material": "PE_Li",
+   "confidence": "drawing",
+   "size_err_mm": 10,
+   "pos_err_mm": 15,
+   "source": "0804_070906233, 0810_073846167, 0804_070921122; Athens 2026 p. 11, Sept 2026 FLUKA; Weiss 2015",
+   "note": "Radius 600 and top (65 mm above the floor) are measured in the photos. The bottom is NOT seen: 22 cm (n_TOF table and FLUKA of 2026, 20-23 cm in two other sources) against 10-11 cm (Weiss 2015, the ADD-2 drawing, one label of March 2026). 22 cm is drawn because only then does the disc rest on the plate above the collimator (y -1677) instead of hanging over 122 mm of air. Seams divide it into four sectors. The radial slot (70 mm wide) for the lower pumping hose follows a FLUKA paper of 2025; its place is where the hose leaves the pile."
+  },
+  {
+   "id": "pile_lipe_disc_low",
+   "name": "Li-PE disc in the floor, lower half (not seen)",
+   "group": "shielding_floor",
+   "shape": "tube",
+   "pos": [
+    25,
+    -1610.0,
+    20
+   ],
+   "r_in": 125,
+   "r_out": 600,
+   "h": 110,
+   "density": 1.06,
+   "color": "#d9d6c8",
+   "material": "PE_Li",
+   "confidence": "drawing",
+   "size_err_mm": 110,
+   "pos_err_mm": 15,
+   "source": "as pile_lipe_disc_up",
+   "note": "Radius 600 and top (65 mm above the floor) are measured in the photos. The bottom is NOT seen: 22 cm (n_TOF table and FLUKA of 2026, 20-23 cm in two other sources) against 10-11 cm (Weiss 2015, the ADD-2 drawing, one label of March 2026). 22 cm is drawn because only then does the disc rest on the plate above the collimator (y -1677) instead of hanging over 122 mm of air. Seams divide it into four sectors."
+  },
+  {
+   "id": "pile_window_neck_july",
+   "name": "Neck on the window flange (to 8 July)",
+   "group": "beamline",
+   "shape": "tube",
+   "pos": [
+    0,
+    -496.5,
+    0
+   ],
+   "r_in": 28,
+   "r_out": 42,
+   "h": 23,
+   "date_to": "2026-07-08",
+   "material": "Al",
+   "confidence": "photo",
+   "size_err_mm": 3,
+   "pos_err_mm": 15,
+   "source": "0702_WA0003, 0707_073313731",
+   "note": "Same ring as from 22 July on. It is not there in the photos of 9, 10 and 14 July."
+  },
+  {
+   "id": "pile_square_july",
+   "name": "Square object in the neck, IN THE BEAM (not identified)",
+   "group": "beamline",
+   "shape": "prism",
+   "pos": [
+    0,
+    -490,
+    0
+   ],
+   "h": 3,
+   "poly": [
+    [
+     -16.5,
+     -16.5
+    ],
+    [
+     16.5,
+     -16.5
+    ],
+    [
+     16.5,
+     16.5
+    ],
+    [
+     -16.5,
+     16.5
+    ]
+   ],
+   "holes": [
+    [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      0,
+      -2
+     ]
+    ]
+   ],
+   "density": 1.2,
+   "color": "#efe9d2",
+   "date_to": "2026-07-08",
+   "material": "plastic",
+   "confidence": "photo",
+   "size_err_mm": 3,
+   "pos_err_mm": 15,
+   "source": "0702_WA0003, 0707_073313731, 0722_081100684, 0722_081059546, 0810_072340927, 0810_072343175",
+   "note": "Pale square, 33 +- 3 mm, rounded corners, a central hole of about 4 mm and four small marks around it, a shiny rim. It lies at the level of the rim of the neck (y -496 +- 15 from three photos). Thickness 3 mm and the material are a guess. It is centred on the axis, so the beam crosses it. Not a reflection: it keeps its orientation to the neck in all six photos."
+  },
+  {
+   "id": "pile_square_late",
+   "name": "Square object in the neck, IN THE BEAM (not identified)",
+   "group": "beamline",
+   "shape": "prism",
+   "pos": [
+    0,
+    -490,
+    0
+   ],
+   "h": 3,
+   "poly": [
+    [
+     -16.5,
+     -16.5
+    ],
+    [
+     16.5,
+     -16.5
+    ],
+    [
+     16.5,
+     16.5
+    ],
+    [
+     -16.5,
+     16.5
+    ]
+   ],
+   "holes": [
+    [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      0,
+      -2
+     ]
+    ]
+   ],
+   "density": 1.2,
+   "color": "#efe9d2",
+   "date_from": "2026-07-15",
+   "material": "plastic",
+   "confidence": "photo",
+   "size_err_mm": 3,
+   "pos_err_mm": 15,
+   "source": "0702_WA0003, 0707_073313731, 0722_081100684, 0722_081059546, 0810_072340927, 0810_072343175",
+   "note": "Pale square, 33 +- 3 mm, rounded corners, a central hole of about 4 mm and four small marks around it, a shiny rim. It lies at the level of the rim of the neck (y -496 +- 15 from three photos). Thickness 3 mm and the material are a guess. It is centred on the axis, so the beam crosses it. Not a reflection: it keeps its orientation to the neck in all six photos."
+  },
+  {
+   "id": "pile_cap_white",
+   "name": "White plastic cap on the window flange, IN THE BEAM",
+   "group": "beamline",
+   "shape": "cyl",
+   "pos": [
+    0,
+    -503,
+    0
+   ],
+   "r": 62,
+   "h": 10,
+   "density": 0.95,
+   "color": "#f2efe6",
+   "date_from": "2026-07-09",
+   "date_to": "2026-07-15",
+   "material": "plastic",
+   "confidence": "photo",
+   "size_err_mm": 4,
+   "pos_err_mm": 20,
+   "source": "0709_141823383, 0714_180726382",
+   "note": "Diameters scaled on the flange (288 mm). The heights (10 + 10 mm) and the material are a guess. Also there during the B4C runs of the night of 14 July."
+  },
+  {
+   "id": "pile_cap_white_boss",
+   "name": "Raised centre of the white cap",
+   "group": "beamline",
+   "shape": "cyl",
+   "pos": [
+    0,
+    -493,
+    0
+   ],
+   "r": 34.5,
+   "h": 10,
+   "density": 0.95,
+   "color": "#f2efe6",
+   "date_from": "2026-07-09",
+   "date_to": "2026-07-15",
+   "material": "plastic",
+   "confidence": "photo",
+   "size_err_mm": 4,
+   "pos_err_mm": 20,
+   "source": "0709_141823383, 0714_180726382",
+   "note": "Diameters scaled on the flange (288 mm). The heights (10 + 10 mm) and the material are a guess. Also there during the B4C runs of the night of 14 July."
+  },
+  {
+   "id": "pile_target_rod",
+   "name": "Rod of the B4C target",
+   "group": "beamline",
+   "shape": "path",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "pts": [
+    [
+     33,
+     -508,
+     65
+    ],
+    [
+     48,
+     -268,
+     107
+    ]
+   ],
+   "r": 4,
+   "date_from": "2026-07-14",
+   "date_to": "2026-07-15",
+   "material": "steel",
+   "confidence": "photo",
+   "size_err_mm": 2,
+   "pos_err_mm": 20,
+   "source": "0714_180724002, 0714_180725138, 0714_180726382, 0714_180727866, 0714_180728884; ntof_b4c_target/README.md (2.5 mm)",
+   "note": "Stands on the window flange; foot 73 mm from the axis."
+  },
+  {
+   "id": "pile_target_arm",
+   "name": "Aluminium arm of the B4C target",
+   "group": "beamline",
+   "shape": "prism",
+   "pos": [
+    0,
+    -268,
+    0
+   ],
+   "poly": [
+    [
+     62,
+     108
+    ],
+    [
+     44,
+     124
+    ],
+    [
+     -15,
+     82
+    ],
+    [
+     -2,
+     66
+    ]
+   ],
+   "h": 3,
+   "date_from": "2026-07-14",
+   "date_to": "2026-07-15",
+   "material": "Al",
+   "confidence": "photo",
+   "size_err_mm": 8,
+   "pos_err_mm": 20,
+   "source": "0714_180724002, 0714_180725138, 0714_180726382, 0714_180727866, 0714_180728884; ntof_b4c_target/README.md (2.5 mm)",
+   "note": "Clamped to the rod with a nut and to the board with a washer."
+  },
+  {
+   "id": "pile_gasmon_base_july",
+   "name": "Isobutane monitor SGDGA-01649: Al base plate",
+   "group": "services",
+   "shape": "prism",
+   "poly": [
+    [
+     293,
+     324
+    ],
+    [
+     362,
+     492
+    ],
+    [
+     478,
+     414
+    ],
+    [
+     409,
+     246
+    ]
+   ],
+   "h": 4,
+   "pos": [
+    -6,
+    -1253,
+    -32
+   ],
+   "material": "Al",
+   "density": null,
+   "confidence": "photo",
+   "size_err_mm": 6,
+   "pos_err_mm": 35,
+   "source": "0707_162848536, 0707_164447075",
+   "date_to": "2026-08-03",
+   "note": " July position from two photos that differ by 60 mm; a place between them is used, clear of ring n."
+  },
+  {
+   "id": "pile_gasmon_post_july",
+   "name": "Isobutane monitor: galvanised post",
+   "group": "services",
+   "shape": "box",
+   "size": [
+    45,
+    300,
+    5
+   ],
+   "pos": [
+    384,
+    -1098,
+    343
+   ],
+   "material": "Fe",
+   "density": null,
+   "confidence": "photo",
+   "size_err_mm": 10,
+   "pos_err_mm": 35,
+   "source": "0707_162848536, 0707_164447075",
+   "note": "Angle profile drawn as a flat bar, 5 mm thick (assumed). July position from two photos that differ by 60 mm; a place between them is used, clear of ring n.",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_gasmon_head_july",
+   "name": "Isobutane monitor: head",
+   "group": "services",
+   "shape": "tube",
+   "r_in": 0,
+   "r_out": 55,
+   "h": 91.5,
+   "rot": [
+    120.96,
+    0,
+    -55.02
+   ],
+   "pos": [
+    436.5,
+    -1016.5,
+    370.5
+   ],
+   "material": "mixed",
+   "density": 1.8,
+   "confidence": "photo",
+   "size_err_mm": 15,
+   "pos_err_mm": 35,
+   "source": "0707_162848536, 0707_164447075",
+   "note": "Density assumed. July position from two photos that differ by 60 mm; a place between them is used, clear of ring n.",
+   "date_to": "2026-08-03"
+  },
+  {
+   "id": "pile_hose_up_july",
+   "name": "Steel bellows hose of the pumping line",
+   "group": "beamline",
+   "shape": "path",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "pts": [
+    [
+     455,
+     -1072,
+     165
+    ],
+    [
+     462,
+     -1130,
+     140
+    ],
+    [
+     470,
+     -1205,
+     112
+    ],
+    [
+     561,
+     -1229,
+     89
+    ],
+    [
+     657,
+     -1229,
+     67
+    ],
+    [
+     705,
+     -1330,
+     19
+    ],
+    [
+     785,
+     -1484,
+     -10
+    ],
+    [
+     960,
+     -1484,
+     -78
+    ],
+    [
+     1150,
+     -1484,
+     -120
+    ]
+   ],
+   "date_to": "2026-08-03",
+   "r": 25.2,
+   "r_in": 24,
+   "density": 0.75,
+   "material": "SS",
+   "confidence": "photo",
+   "size_err_mm": 3,
+   "pos_err_mm": 40,
+   "source": "0707_162848536",
+   "note": "Drawn as a smooth pipe with a 1.2 mm wall; the scans treat a path as solid, so the density is that of the empty hose averaged. Course from one photo with assumed heights (it lies on the brown plate and goes to the floor)."
+  },
+  {
+   "id": "pile_hose_up_aug",
+   "name": "Steel bellows hose of the pumping line (from 4 August)",
+   "group": "beamline",
+   "shape": "path",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "pts": [
+    [
+     455,
+     -1072,
+     165
+    ],
+    [
+     440,
+     -1110,
+     195
+    ],
+    [
+     445,
+     -1165,
+     214
+    ],
+    [
+     478,
+     -1222,
+     209
+    ],
+    [
+     535,
+     -1224,
+     172
+    ],
+    [
+     605,
+     -1224,
+     119
+    ],
+    [
+     690,
+     -1340,
+     65
+    ],
+    [
+     785,
+     -1484,
+     0
+    ],
+    [
+     960,
+     -1484,
+     -78
+    ],
+    [
+     1150,
+     -1484,
+     -120
+    ]
+   ],
+   "date_from": "2026-08-04",
+   "r": 25.2,
+   "r_in": 24,
+   "density": 0.75,
+   "material": "SS",
+   "confidence": "photo",
+   "size_err_mm": 3,
+   "pos_err_mm": 40,
+   "source": "0804_070913644",
+   "note": "As pile_hose_up_july; course from the north photo."
+  },
+  {
+   "id": "pile_hose_low",
+   "name": "Lower steel bellows hose, from under the pile",
+   "group": "beamline",
+   "shape": "path",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "pts": [
+    [
+     62,
+     -1484,
+     18
+    ],
+    [
+     585,
+     -1484,
+     167
+    ],
+    [
+     727,
+     -1484,
+     205
+    ],
+    [
+     1000,
+     -1484,
+     278
+    ]
+   ],
+   "r": 25.2,
+   "r_in": 24,
+   "density": 0.75,
+   "material": "SS",
+   "confidence": "photo",
+   "size_err_mm": 3,
+   "pos_err_mm": 40,
+   "source": "0707_162848536 (760-830, 1480-1650)",
+   "note": "Comes out from under the pile at its north edge and goes north on the floor. The part under the pile is NOT seen: it is drawn in the radial slot of the Li-PE disc to the pipe foot, as a FLUKA paper of 2025 describes the slot."
+  },
+  {
+   "id": "pile_sheet_low",
+   "name": "Second bent aluminium sheet, foot of the large one",
+   "group": "structure",
+   "shape": "prism",
+   "pos": [
+    0,
+    -1295,
+    0
+   ],
+   "poly": [
+    [
+     -77,
+     170
+    ],
+    [
+     -59,
+     330
+    ],
+    [
+     -57,
+     330
+    ],
+    [
+     -75,
+     170
+    ]
+   ],
+   "h": 145,
+   "material": "Al",
+   "confidence": "photo",
+   "size_err_mm": 40,
+   "pos_err_mm": 30,
+   "source": "0804_070906233 (800-880, 500-900), 0707_164447075 (745-815, 1000-1180)",
+   "note": "A curved strip riveted to the foot of the large sheet. Height and length are read off one view. Drawn flat against the large sheet; in the photo its far end bends 30-40 mm to the north."
+  },
+  {
+   "id": "pile_simon_foil",
+   "name": "SiMon2 converter foil: LiF on Mylar, IN THE BEAM",
+   "group": "beamline",
+   "shape": "cyl",
+   "pos": [
+    0,
+    -720,
+    0
+   ],
+   "r": 35,
+   "h": 0.0015,
+   "material": "mylar",
+   "confidence": "drawing",
+   "size_err_mm": 15,
+   "pos_err_mm": 60,
+   "source": "arXiv:1506.02305",
+   "note": "Mylar 1.5 um with 6LiF evaporated on it. The paper gives converters of 10 to 400 ug/cm2 and does not say which one was in; the LiF is NOT in the thickness drawn. Radius 35 mm and the height in the chamber are a guess. The four silicon pads (30 x 30 x 0.3 mm, out of the beam) are not drawn."
+  },
+  {
+   "id": "pile_cap_green_skirt",
+   "name": "Green cap, skirt round the neck",
+   "group": "beamline",
+   "shape": "tube",
+   "pos": [
+    0,
+    -496.5,
+    0
+   ],
+   "r_in": 42.5,
+   "r_out": 45,
+   "h": 23,
+   "density": 1.0,
+   "color": "#3fae5a",
+   "date_to": "2026-07-01",
+   "material": "plastic",
+   "confidence": "photo",
+   "size_err_mm": 8,
+   "pos_err_mm": 10,
+   "source": "0701 photos and 0629_154854544",
+   "note": "Wall 2.5 mm is a guess."
+  }
+ ],
+ "why": {
+  "pf_pipe_foot": "On the common axis; ends under the raised flange.",
+  "pf_pipe_low_flange": "On the common axis, and raised 33 mm so that it carries the Li-PE ring (which had nothing under it). Not seen in any photo; height error +-30 mm. Bore 50 mm so that it lies on the foot.",
+  "pf_lipe_ring": "All beam-line parts on one axis (0, 0), before (0.7, -15.7).",
+  "pf_pipe_low": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Now stands on its low flange (its end was 33 mm inside it).",
+  "pf_joint_low": "All beam-line parts on one axis (0, 0), before (0.7, -15.7).",
+  "pf_chamber": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Aluminium: arXiv:1506.02305 calls the SiMon2 chamber an aluminium vacuum chamber.",
+  "pf_chamber_port_n": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Aluminium: arXiv:1506.02305 calls the SiMon2 chamber an aluminium vacuum chamber.",
+  "pf_chamber_blank_n": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Aluminium: arXiv:1506.02305 calls the SiMon2 chamber an aluminium vacuum chamber.",
+  "pf_chamber_port_w": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Aluminium: arXiv:1506.02305 calls the SiMon2 chamber an aluminium vacuum chamber.",
+  "pf_chamber_port_s": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Aluminium: arXiv:1506.02305 calls the SiMon2 chamber an aluminium vacuum chamber.",
+  "pf_chamber_port_e": "All beam-line parts on one axis (0, 0), before (0.7, -15.7).",
+  "pf_joint_top": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Aluminium: arXiv:1506.02305 calls the SiMon2 chamber an aluminium vacuum chamber.",
+  "pf_window_flange": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Aluminium: arXiv:1506.02305 calls the SiMon2 chamber an aluminium vacuum chamber.",
+  "pf_window": "All beam-line parts on one axis (0, 0), before (0.7, -15.7).",
+  "pf_cap_green": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Last seen on 1 July; the photo of 2 July shows the neck open. Drawn as a lid and a skirt over the neck, not as a solid block inside it.",
+  "pf_window_neck": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Outer diameter 84 mm measured on 3 top views.",
+  "pf_pb_stack": "All beam-line parts on one axis (0, 0), before (0.7, -15.7). Marked as an assumption. Raised 21 mm so that it stands on the low flange.",
+  "pf_c3": "Now lies on pf_bpe_e2 (y -1345); before it was at -1346.",
+  "pile_c3b": "Missing in the model.",
+  "pf_ring_2": "Now lies on pf_bpe_e2 (y -1345); before it was at -1340.",
+  "pf_ring_3": "Now lies on pf_bpe_e2 (y -1345); before it was at -1338.",
+  "pf_bpe_se2": "Cut back 22 mm at the pipe foot (r 60), which it crossed.",
+  "pf_bpe_n1": "Shortened to 400 mm: the slabs of the west stack lie at z < -285 at this height.",
+  "pf_bpe_n3": "Now lies on pf_bpe_n2 (y -1345); before it was at -1345.",
+  "pile_bpe_sw_july": "Replaces pf_bpe_sw1, which ran through the SE slab.",
+  "pf_bpe_sw1": "replaced by pile_bpe_sw_july (June to 3 Aug) and pile_bpe_sw_aug",
+  "pile_bpe_w1_july": "Missing in the model.",
+  "pf_bpe_w1": "replaced by pile_bpe_w1_july and pile_bpe_w1_aug",
+  "pile_bpe_w2_july": "Missing in the model.",
+  "pf_bpe_w2": "replaced by pile_bpe_w2_july and the August slabs",
+  "pile_brown_w_july": "Missing in the model.",
+  "pf_brown_t_july": "Now lies on pf_bpe_n3 (y -1295); before it was at -1280.",
+  "pf_brown_m_july": "Trimmed at the lead ring and at the plate T; lies on the slabs.",
+  "pf_pb_a": "Now lies on pile_c3b (y -1283); before it was at -1284.",
+  "pf_pb_b": "Now lies on pf_bpe_n3 (y -1295); before it was at -1240.",
+  "pf_pb_c": "Now lies on pile_bpe_w2_july (y -1345); before it was at -1284.",
+  "pf_ring_n_july": "Now lies on pf_brown_m_july (y -1253); before it was at -1236.",
+  "pf_pb_d": "Moved: in the June photo the film-wrapped slab lies between the brown plates SE and SW, under the ring S.",
+  "pf_brown_se_july": "Now lies on pf_bpe_se3 (y -1295); before it was at -1275. Position confirmed by 0707_162848536 and 0707_073318604 (20 mm). The June photo gives it 75 mm further west: moved in between, or the error of that pose.",
+  "pf_brown_s_june": "Now lies on pf_bpe_se3 (y -1295); before it was at -1292.",
+  "pf_brown_sw_june": "Corners measured with the new pose of the June photo; its height follows from the ring W on it (base measured at -1313 +- 15). One corner is cut where the ring SW stands.",
+  "pf_ring_s_june": "Now lies on pf_pb_d (y -1255); before it was at -1246.",
+  "pf_ring_sw_june": "Now lies on pile_bpe_sw_july (y -1395); before it was at -1393.",
+  "pf_ring_w_june": "Now lies on pf_brown_sw_june (y -1365); before it was at -1293.",
+  "pile_white_box": "Missing in the model.",
+  "pile_bpe_n3_aug": "Missing in the model.",
+  "pf_bpe_n4": "No fourth layer under brown plate N in August: the ring on the plate has its top at y = -1201 (two photos), so the plate lies on the third layer.",
+  "pile_bpe_w1_aug": "Missing in the model.",
+  "pile_bpe_n1b_aug": "Missing in the model.",
+  "pile_bpe_w3_aug": "Missing in the model.",
+  "pile_bpe_w4_aug": "Missing in the model.",
+  "pile_bpe_sw2_aug": "Missing in the model.",
+  "pile_bpe_sw_aug": "Missing in the model.",
+  "pf_brown_t_aug": "45 mm thick and lies on the third green layer; the ring on it is measured at -1201 (top).",
+  "pf_ring_pin_aug": "Now lies on pile_c3b (y -1283); before it was at -1284.",
+  "pf_brown_m_aug": "Trimmed at the plate N; rests on C3.",
+  "pile_brown_w_aug": "Missing in the model.",
+  "pf_brown_w_aug": "replaced by pile_brown_w_aug (August) and pile_brown_w_july",
+  "pf_ring_n_aug": "Now lies on pf_brown_t_aug (y -1250); before it was at -1243.",
+  "pf_brown_se1_aug": "Now lies on pf_bpe_se3 (y -1295); before it was at -1295.",
+  "pf_brown_se2_aug": "Now lies on pf_brown_se1_aug (y -1262); before it was at -1261.",
+  "pile_ring_s_aug": "Missing in the model.",
+  "pile_white_w1": "Missing in the model.",
+  "pile_white_w2": "Missing in the model.",
+  "pf_ring_w_aug": "Moved 190 mm: the new pose of the west photo gives the top at -1172..-1198 and the axis at (-110, -385).",
+  "pf_ring_sw_aug": "Moved 280 mm with the new pose of the west photo.",
+  "pile_brown_sw_aug": "Missing in the model.",
+  "pf_pink_sw_lump_aug": "Moved onto the brown plate SW.",
+  "pile_wrap_sw_aug": "Missing in the model.",
+  "pf_pink_s_stand_aug": "Behind the ring W in the west photo; its top is above the ring.",
+  "pf_pink_nwcube_aug": "Base corners measured in the north photo.",
+  "pf_green_box_aug": "It lies on the green slab along the north edge of plate W, not where it was drawn.",
+  "pile_wrap_w_aug": "Missing in the model.",
+  "pf_green_brick_aug": "Corners measured; the brick (marked ISR) leans on the wrapped cube, drawn flat.",
+  "pf_pink_e1": "Moved 50 mm away from the pipe: it ran through the Li-PE ring. Until 3 August only; in August the bricks lie 100 mm lower (slab A gone).",
+  "pf_pink_e2": "As pf_pink_e1.",
+  "pf_pink_e3": "Moved 22 mm out of the Li-PE ring; until 3 August.",
+  "pile_pink_e1_aug": "Missing in the model.",
+  "pile_pink_e2_aug": "Missing in the model.",
+  "pf_pink_n2_aug": "Corners measured in the east and north photos; carries the label CR-131783.",
+  "pile_pink_e3_aug": "Missing in the model.",
+  "pf_grey_bar3": "Length and section measured in two photos (330 x 60 x 33); before 189 mm long and inside the pipe outline.",
+  "pile_pink_se1_aug": "Missing in the model.",
+  "pf_pink_stand_aug": "Stands on the wrapped brick, top at -1025 +- 25 by the ray in the east photo.",
+  "pf_white_brick_aug": "Four corners measured in the north photo and tied to the west photo. It rests on the Li-PE ring and on the bar.",
+  "pf_pink_n3_aug": "Now lies on pile_bpe_w4_aug (y -1245); before it was at -1213.",
+  "pile_bar_nw_aug": "Missing in the model.",
+  "pf_pink_se_july": "Now lies on pf_brown_se_july (y -1265); before it was at -1245.",
+  "pf_pink_n1": "Moved 30 mm north, out of the Li-PE ring.",
+  "pf_pink_nw1": "Measured in the July photo from the north.",
+  "pf_pink_w1": "As pf_pink_nw1.",
+  "pf_pink_nw4": "As pf_pink_nw1.",
+  "pf_pink_nw3": "As pf_pink_nw1.",
+  "pf_white_brick_july": "Top corners measured at -1145.",
+  "pf_green_brick_july": "It ran through the pipe. Measured in two photos beside the pipe, on the Li-PE ring.",
+  "pf_pink_sw1": "Corners measured in the June photo (240 x 105).",
+  "pf_pink_sw2": "Corners measured in the June photo.",
+  "pf_pink_sw3": "Corners measured in the June photo.",
+  "pf_pink_sw4": "The June photo shows two wrapped pieces west of the ring W, not three.",
+  "pf_pink_s1": "Corners measured in the June photo.",
+  "pf_pink_s2": "Corners measured in the June photo.",
+  "pf_pink_nw2": "No photo shows it: the July photo from the north shows six wrapped pieces there, all drawn.",
+  "pile_bar_s1_july": "Missing in the model.",
+  "pile_bar_s2_july": "Missing in the model.",
+  "pile_bar_s3_july": "Missing in the model.",
+  "pf_lipe_disc": "replaced by pile_lipe_disc_up and pile_lipe_disc_low",
+  "pile_lipe_disc_up": "Disc of 110 mm replaced by 220 mm with the slot for the hose; see the note.",
+  "pile_lipe_disc_low": "See pile_lipe_disc_up.",
+  "pile_window_neck_july": "The neck is in the photos of 1, 2 and 7 July; the model had it only from 15 July.",
+  "pile_square_july": "Missing in the model.",
+  "pile_square_late": "Missing in the model.",
+  "pile_cap_white": "Missing in the model.",
+  "pile_cap_white_boss": "Missing in the model.",
+  "pf_target_disc": "It stands on a rod, NOT on the flange: 284 +- 20 mm above it, from a fit of the flange bolts and the target in five photos together with their mirror images in the chamber foils.",
+  "pf_target_plate": "It stands on a rod, NOT on the flange: 284 +- 20 mm above it, from a fit of the flange bolts and the target in five photos together with their mirror images in the chamber foils.",
+  "pile_target_rod": "Missing in the model.",
+  "pile_target_arm": "Missing in the model.",
+  "pf_gasmon_base": "August place; lowered 18 mm so that the base lies on the brown plate M. In July it stood about 35 mm away.",
+  "pile_gasmon_base_july": "The July photos show the monitor about 35 mm west of its August place.",
+  "pf_gasmon_post": "August place; lowered 18 mm so that the base lies on the brown plate M. In July it stood about 35 mm away.",
+  "pile_gasmon_post_july": "The July photos show the monitor about 35 mm west of its August place.",
+  "pf_gasmon_head": "August place; lowered 18 mm so that the base lies on the brown plate M. In July it stood about 35 mm away.",
+  "pile_gasmon_head_july": "The July photos show the monitor about 35 mm west of its August place.",
+  "pf_hose2": "replaced by pile_hose_up_july and pile_hose_up_aug: off by up to 100 px in the July photo",
+  "pf_hose3": "replaced by pile_hose_up_july and pile_hose_up_aug: off by up to 100 px in the July photo",
+  "pf_hose4": "replaced by pile_hose_up_july and pile_hose_up_aug: off by up to 100 px in the July photo",
+  "pf_hose5": "replaced by pile_hose_up_july and pile_hose_up_aug: off by up to 100 px in the July photo",
+  "pf_hose1": "replaced by the hose paths",
+  "pile_hose_up_july": "Missing in the model.",
+  "pile_hose_up_aug": "Missing in the model.",
+  "pile_hose_low": "Missing in the model.",
+  "pile_sheet_low": "Missing in the model.",
+  "pile_simon_foil": "Missing in the model.",
+  "pf_sheet": " Lowered 5 mm onto the slab.",
+  "pile_cap_green_skirt": "The cap is hollow and sits over the neck."
+ }
+}

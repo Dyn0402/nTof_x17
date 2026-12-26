@@ -1,0 +1,102 @@
+{
+ "drop": [],
+ "set": {
+  "pf_window": {
+   "material": "plastic",
+   "density": 1.42,
+   "note": "Kapton window (n_TOF, Dec 2025). The thickness of 0.1 mm is assumed."
+  },
+  "fluka_roof_bpe_cap": {
+   "material": "Pb",
+   "density": 11.35,
+   "note": "50 mm lead disc in front of the dump (Weiss 2015; updated n_TOF FLUKA 2025). The 2022 input had borated polyethylene here."
+  },
+  "pf_lipe_disc": {
+   "density": 1.06
+  },
+  "pf_lipe_ring": {
+   "density": 1.06
+  },
+  "pf_bpe_e1": {
+   "density": 1.0
+  },
+  "pf_bpe_e2": {
+   "density": 1.0
+  },
+  "pf_bpe_se3": {
+   "density": 1.0
+  },
+  "pf_bpe_se2": {
+   "density": 1.0
+  },
+  "pf_bpe_se1": {
+   "density": 1.0
+  },
+  "pf_bpe_sw1": {
+   "density": 1.0
+  },
+  "pf_bpe_w1": {
+   "density": 1.0
+  },
+  "pf_bpe_w2": {
+   "density": 1.0
+  },
+  "pf_bpe_n1": {
+   "density": 1.0
+  },
+  "pf_bpe_n2": {
+   "density": 1.0
+  },
+  "pf_bpe_n3": {
+   "density": 1.0
+  },
+  "pf_bpe_n4": {
+   "density": 1.0
+  },
+  "he3_capillary": {
+   "material": "Al",
+   "density": 2.7,
+   "note": "Thin aluminium tube (Dylan, 15 Oct 2026). In the photos it is coiled, the model draws a straight solid rod."
+  },
+  "mx17_board_A": {
+   "density": 2.3,
+   "note": "0.53 mm board. The density includes the copper of pads, strips and via lands (41 um on average). X0 is then 22 g/cm2, not the 32 of FR4."
+  },
+  "mx17_board_B": {
+   "density": 2.3,
+   "note": "0.53 mm board. The density includes the copper of pads, strips and via lands (41 um on average). X0 is then 22 g/cm2, not the 32 of FR4."
+  },
+  "mx17_board_C": {
+   "density": 2.3,
+   "note": "0.53 mm board. The density includes the copper of pads, strips and via lands (41 um on average). X0 is then 22 g/cm2, not the 32 of FR4."
+  },
+  "mx17_board_D": {
+   "density": 2.3,
+   "note": "0.53 mm board. The density includes the copper of pads, strips and via lands (41 um on average). X0 is then 22 g/cm2, not the 32 of FR4."
+  }
+ },
+ "add": [],
+ "why": {
+  "pf_window": "n_TOF update of the EAR2 simulation (Vienna, Dec 2025, slide list item 5): Kapton windows replaced the Al ones. Kapton 1.42 g/cm3 (PDG). An orange film is visible in 0722_081059546 and 0810_072338902.",
+  "fluka_roof_bpe_cap": "Weiss et al. 2015 (NIM A 799, dump section) and the updated FLUKA drawing of n_TOF (Dec 2025): a 50 mm lead disc sits at the top of the liner. The 2022 input had borated PE.",
+  "pf_lipe_disc": "Density of lithiated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.06 g/cm3, 7.5 % natural lithium.",
+  "pf_lipe_ring": "Density of lithiated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.06 g/cm3, 7.5 % natural lithium.",
+  "pf_bpe_e1": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_e2": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_se3": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_se2": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_se1": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_sw1": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_w1": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_w2": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_n1": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_n2": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_n3": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "pf_bpe_n4": "Density of borated PE in the n_TOF FLUKA input ntof.inp (2022-07-27): 1.0 g/cm3, as the fluka_* parts already have. A 5 % borated sheet of another maker is quoted at 1.04. The product used at n_TOF is not known.",
+  "he3_capillary": "HANDOFF_CAPSULE_POSE_FIT.md, Dylan 2026-10-15: \"a thin Al tube\".",
+  "mx17_board_A": "docs/detector_spec/stackup_3498A/README.md: 30+17+17+30 um of copper at Gerber coverages 0.5645, 0.3635, 0.3630, 0.3978 = 41 um of copper on average in the active area (0.037 g/cm2), plus 459 um of glass-epoxy at 1.85 = 0.122 g/cm2 in 0.53 mm.",
+  "mx17_board_B": "docs/detector_spec/stackup_3498A/README.md: 30+17+17+30 um of copper at Gerber coverages 0.5645, 0.3635, 0.3630, 0.3978 = 41 um of copper on average in the active area (0.037 g/cm2), plus 459 um of glass-epoxy at 1.85 = 0.122 g/cm2 in 0.53 mm.",
+  "mx17_board_C": "docs/detector_spec/stackup_3498A/README.md: 30+17+17+30 um of copper at Gerber coverages 0.5645, 0.3635, 0.3630, 0.3978 = 41 um of copper on average in the active area (0.037 g/cm2), plus 459 um of glass-epoxy at 1.85 = 0.122 g/cm2 in 0.53 mm.",
+  "mx17_board_D": "docs/detector_spec/stackup_3498A/README.md: 30+17+17+30 um of copper at Gerber coverages 0.5645, 0.3635, 0.3630, 0.3978 = 41 um of copper on average in the active area (0.037 g/cm2), plus 459 um of glass-epoxy at 1.85 = 0.122 g/cm2 in 0.53 mm."
+ }
+}

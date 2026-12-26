@@ -37,13 +37,6 @@
    "h": 976,
    "note": "Only the part inside the roof is kept. Below the ceiling the pipe comes from the photos."
   },
-  "frame_long_E": {
-   "pos": [
-    0,
-    -881,
-    684
-   ]
-  },
   "fluka_wall_west": {
    "confidence": "drawing",
    "source": "2013 floor plan (INTC, Oct 2013, slide 9); thickness as in n_TOF's FLUKA input"
@@ -57,7 +50,15 @@
  "epochs": [
   [
    "2026-06-29",
-   "Technical stop. The shielding pile of May is in place. The chambers and the first wall go in on 30 June and 1 July."
+   "Technical stop. The shielding pile of May is in place."
+  ],
+  [
+   "2026-06-30",
+   "The frame and the four chambers go in."
+  ],
+  [
+   "2026-07-01",
+   "The first SiPM wall goes in, on arm B."
   ],
   [
    "2026-07-02",
@@ -69,15 +70,23 @@
   ],
   [
    "2026-07-10",
-   "A target of the MArEx experiment hangs on the axis (not drawn, size not recorded)."
+   "The target of the MArEx experiment hangs on two strings (seen in two photos of 10 July, material not known)."
+  ],
+  [
+   "2026-07-13",
+   "Liquid cells on arms A and D, with their spill trays, and the new electronics stand."
   ],
   [
    "2026-07-14",
-   "Liquid cells complete, with spill trays below. The B4C target goes in for the night."
+   "Last liquid cells. The B4C target goes in for the night."
   ],
   [
    "2026-07-15",
-   "Helium-3 capsule in."
+   "Helium-3 capsule in. The detectors move to their final places, with spill trays below A, C and D."
+  ],
+  [
+   "2026-07-16",
+   "From about 19:00 until 11:59 on 17 July a 20 mm lead filter is in the beam upstream (not drawn)."
   ],
   [
    "2026-07-17",
@@ -220,5 +229,18 @@
   "pf_pb_stack": {
    "note_add": ""
   }
- }
+ },
+ "changes": [
+  "physics.json",
+  "pile.json",
+  "arms.json",
+  "bins.json",
+  "cables.json",
+  "room.json",
+  "lead.json",
+  "checks.json",
+  "v_room.json",
+  "v_setup.json",
+  "final.json"
+ ]
 }
