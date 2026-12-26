@@ -1,0 +1,38 @@
+RUN.txt -- 12B in the capsule wrap at the production pose of 26 December, with K X-rays (--pixe k): b12prod (normal wrap) and b12heavy (wrap 1.6 x density).  Nothing below needs a new decision.
+
+0. Configuration
+   Capsule --capsule-pose -15.2,-35,-8.1,-0.020,0.111 ; gaps D,B,A,C 26.7,31.4,27.7,29.1 mm ; 720.8 torr ; mechanics on ; --pixe k ; --skim 0.2:1.5.
+   b12prod,  32 jobs x 1e6 decays:  k_000-023  points for the beam at offset (10,4.5) mm  (b12_cfrp_ear2_pose1226.csv)
+                                    f_000-007  points for the beam at offset (6,0) mm, SAME capsule  (b12_cfrp_ear2_pose1226_b60.csv)
+   b12heavy,  8 jobs x 1e6 decays:  h_000-007  points (10,4.5), --cfrp-scale 1.6: DENSITY of the capsule's wrap 1.55 -> 2.48 g/cm3, shape unchanged (as yield did).
+     The points fill the wrap evenly along the beam, so the same list is right for the heavier wrap.
+   Why two lists in b12prod: weighting (10,4.5) points to (6,0) keeps only 13 % of the statistics.  With 1/4 of the jobs at (6,0) all three places keep > 75 % (size.py, size2.py).
+   Both lists: 400,000 of 400,000 points inside He3Cap_CFRP (inwrap.cc, inwrap.txt).  The k jobs alone are the plain sample of the production pose, without any weight.
+   Finished test jobs with the same physics and other seeds are added in step 3: b12test (6 x 1e6), b12size kt_ (3 x 4e5, normal wrap), ht_ (3 x 4e5, heavy wrap).
+
+1a. Before submitting: the sizing verdict of the last test (needs lxplus; I could not log in any more).  Expected: efficiency ~98 %, memory well below 2500 MB.  If the peak is above 2500 MB, do not submit.
+   ssh lxplus 'cd ~/condor/ntof/GEANT1226 && for s in b12prod b12heavy; do condor_budget size b12size/logs/b12size.log --submit $s.sub; done'
+   (its estimate of core-hours is 2.5 x too low, because the test jobs have 4e5 decays and the production jobs 1e6)
+
+1. Submit (lead).  One folder, ~/condor/ntof/GEANT1226 on lxplus; program, geometry, scripts, log and EOS folders are there.
+   ssh lxplus 'cd ~/condor/ntof/GEANT1226 && condor_submit b12prod.sub && condor_submit b12heavy.sub'
+   ssh lxplus "lxops task ntof/GEANT1226 'Full 12B capsule sample (b12prod, waits for the lead)' doing; lxops task ntof/GEANT1226 '12B sample with the capsule wrap 1.6 x heavier (b12heavy, waits for the lead)' doing"
+
+2. Check when they are finished (expect 32 and 8; every job also checks itself: wrap density, births in the wrap, 3.2 % of the decays after 100 ms, event count, checksummed copy to EOS):
+   ssh lxplus 'for d in b12prod b12heavy; do echo $d $(cat /eos/experiment/ntof/data/x17/full_sim/geant2_1226/$d/*_skim.csv | grep -c ^1000000,); condor_budget size ~/condor/ntof/GEANT1226/$d/logs/$d.log | head -5; done; lxops alerts ntof/GEANT1226'
+
+3. Fetch and select (one process per sample).  Never put the two wraps into one folder.
+   E=lxplus:/eos/experiment/ntof/data/x17/full_sim/geant2_1226; PY=/home/dylan/PycharmProjects/nTof_x17/.venv/bin/python; H=/media/ucla/work/ntof_pass2/holistic2/geant/b12
+   W=/media/ucla/work/ntof_pass2/g4lib2/b12_pose1226;  mkdir -p $W/in $W/in_heavy
+   scp -q "$E/b12prod/*" "$E/b12test/*" $W/in/ ; for i in 0 1 2; do for f in $(ssh lxplus ls /eos/experiment/ntof/data/x17/full_sim/geant2_1226/b12size | grep kt_00$i); do scp -q $E/b12size/$f $W/in/s$f; done; done
+   scp -q "$E/b12heavy/*" "$E/b12size/ht_*" $W/in_heavy/
+   $PY $H/select_b12.py $W/in $W/normal ; $PY $H/select_b12.py $W/in_heavy $W/heavy
+   -> strata.json (true shares per arm), truth.parquet (stratum, birth point, weights w_10_4.5, w_6_0, w_12_6 of every tracked trigger), steps.parquet
+
+4. Digitise and reconstruct (about 57,000 events normal and 19,000 heavy, 2.0 s per event and process on the busy desktop = 42 core-hours, ~5 h with 8 processes):
+   for v in normal heavy; do for a in A C; do $PY $H/digitise_b12.py $a 8 $W/$v > $W/$v/$a.log 2>&1; done; done
+   The digitiser is the one of the repo.  If the lead merges csecond's patch_digitise_xy_offset.diff, do it BEFORE this step.
+
+5. Predict:  $PY $H/predict_b12.py $W/normal ; $PY $H/predict_b12.py $W/heavy      -> prediction.csv, chambers A and C at the three beam places
+   DATA, REAL, FAKE at the top of the script are those of 24 December (data without the cut on the shape of the points).  Put in the accepted values of csecond first; they do not change 'own' and 'own_err'.
+   Quick answer without step 4: fold the true shares of strata.json with csecond's acceptance (board 02:45), as in size2.py.

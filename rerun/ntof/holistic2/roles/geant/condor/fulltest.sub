@@ -1,0 +1,34 @@
+# fulltest: 20 jobs, 12B decays with run_geant2.sh (nTof_x17 holistic round 2, role geant, 2026-12-26)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/run_geant2.sh
+arguments  = $(tag) $(nev) $(seed) $(pixe) $(lib) $(vol) /eos/experiment/ntof/data/x17/full_sim/geant2_1226/fulltest $(st)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/fulltest/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/fulltest/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/fulltest/logs/fulltest.log
++JobFlavour = "workday"
+request_cpus = 1
+request_memory = 2500
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,nev,seed,pixe,lib,vol,st from (
+  full_000 30000 261229001 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_001 30000 261229008 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_002 30000 261229015 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_003 30000 261229022 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_004 30000 261229029 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_005 30000 261229036 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_006 30000 261229043 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_007 30000 261229050 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_008 30000 261229057 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_009 30000 261229064 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_010 30000 261229071 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_011 30000 261229078 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_012 30000 261229085 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_013 30000 261229092 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_014 30000 261229099 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_015 30000 261229106 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_016 30000 261229113 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_017 30000 261229120 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_018 30000 261229127 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_019 30000 261229134 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+)

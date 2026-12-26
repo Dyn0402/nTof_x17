@@ -1,0 +1,6 @@
+"""fig_out.py -- tables/classes.csv, field/production.csv -> fig_outside.png: triggers from 12B born outside the capsule, per 100 triggers of capsule-born 12B"""
+import pandas as pd,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+c=pd.read_csv('tables/classes.csv').set_index('cls'); K=['plastic','wall','chamber','liquid','lsvessel','wrap']; N=['plastic bars','wall bars','chambers','liquid','liquid vessel','plastic wrap']; f,a=plt.subplots(1,2,figsize=(10,4.6),sharey=True); y=np.arange(len(K))
+for col,o,cc,n in(('trig_per_1e4',-.15,'C0','all triggers'),('tracked_per_1e4',.15,'C1','with a track ≥ 20 mm')):
+    m=c.loc[K,col]*c.loc[K,'made_per_100_caps']/c.loc['caps',col]; a[0].barh(y+o,m,.3,color=cc,label=f'{n} (sum {m.sum():.2f})'); e=c.loc[K,col]*c.loc[K,'carbon_g']; e=e/(c.loc['plastic','trig_per_1e4']*c.loc['plastic','carbon_g']); a[1].barh(y+o,e,.3,color=cc)
+a[0].set_yticks(y,N); a[0].invert_yaxis(); a[0].set_xlabel('per 100 capsule triggers,\nneutrons scattered in the modelled set-up (±40 %)'); a[1].set_xlabel('relative to plastic-born triggers,\neven neutron field (carbon mass)'); a[0].legend(frameon=False,fontsize=9); f.tight_layout(); f.savefig('fig_outside.png',dpi=130)

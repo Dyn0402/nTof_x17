@@ -1,0 +1,46 @@
+# b12prod: 32 jobs, 12B decays with run_geant2_v4.sh (nTof_x17 holistic round 2, role geant, 2026-12-26)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/run_geant2_v4.sh
+arguments  = $(tag) $(nev) $(seed) $(pixe) $(lib) $(vol) /eos/experiment/ntof/data/x17/full_sim/geant2_1226/b12prod $(st) $(wrap)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/b12prod/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/b12prod/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/b12prod/logs/b12prod.log
++JobFlavour = "workday"
+request_cpus = 1
+request_memory = 2500
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,nev,seed,pixe,lib,vol,st,wrap from (
+  k_000 1000000 261228001 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_001 1000000 261228008 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_002 1000000 261228015 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_003 1000000 261228022 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_004 1000000 261228029 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_005 1000000 261228036 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_006 1000000 261228043 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_007 1000000 261228050 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_008 1000000 261228057 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_009 1000000 261228064 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_010 1000000 261228071 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_011 1000000 261228078 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_012 1000000 261228085 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_013 1000000 261228092 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_014 1000000 261228099 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_015 1000000 261228106 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_016 1000000 261228113 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_017 1000000 261228120 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_018 1000000 261228127 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_019 1000000 261228134 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_020 1000000 261228141 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_021 1000000 261228148 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_022 1000000 261228155 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  k_023 1000000 261228162 k b12_cfrp_ear2_pose1226.csv He3Cap_CFRP 1 1.0
+  f_000 1000000 261228501 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+  f_001 1000000 261228508 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+  f_002 1000000 261228515 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+  f_003 1000000 261228522 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+  f_004 1000000 261228529 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+  f_005 1000000 261228536 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+  f_006 1000000 261228543 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+  f_007 1000000 261228550 k b12_cfrp_ear2_pose1226_b60.csv He3Cap_CFRP 1 1.0
+)

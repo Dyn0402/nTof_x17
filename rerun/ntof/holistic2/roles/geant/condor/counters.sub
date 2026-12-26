@@ -1,0 +1,27 @@
+# counters: 13 jobs, 12B decays with run_geant2.sh (nTof_x17 holistic round 2, role geant, 2026-12-26)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/run_geant2.sh
+arguments  = $(tag) $(nev) $(seed) $(pixe) $(lib) $(vol) /eos/experiment/ntof/data/x17/full_sim/geant2_1226/counters $(st)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/counters/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/counters/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/counters/logs/counters.log
++JobFlavour = "workday"
+request_cpus = 1
+request_memory = 2500
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,nev,seed,pixe,lib,vol,st from (
+  plastic_000 1000000 261227101 k b12_out_geant2.csv plastic: 0
+  plastic_001 1000000 261227108 k b12_out_geant2.csv plastic: 0
+  plastic_002 1000000 261227115 k b12_out_geant2.csv plastic: 0
+  wall_000 1000000 261227201 k b12_out_geant2.csv wall: 0
+  wall_001 1000000 261227208 k b12_out_geant2.csv wall: 0
+  liquid_000 1000000 261227301 k b12_out_geant2.csv liquid: 0
+  liquid_001 1000000 261227308 k b12_out_geant2.csv liquid: 0
+  lsvessel_000 1000000 261227401 k b12_out_geant2.csv lsvessel: 0
+  chamber_000 1000000 261227501 k b12_out_geant2.csv chamber: 0
+  chamber_001 1000000 261227508 k b12_out_geant2.csv chamber: 0
+  wrap_000 300000 261227601 k b12_out_geant2.csv wrap: 0
+  caps_000 1000000 261227701 k b12_caps_talys.csv caps: 0
+  caps_001 1000000 261227708 k b12_caps_talys.csv caps: 0
+)

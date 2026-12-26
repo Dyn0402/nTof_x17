@@ -1,0 +1,13 @@
+model,chi2,ndf,par,err
+"normal wrap, nothing free",52.32955197424142,14,[],[]
+"wrap 1.6 x, nothing free",28.04786290997419,14,[],[]
+normal x one common factor,13.060023214713084,13,[1.29],[0.06]
+"wrap 1.6 x, x one common factor",9.321914198133927,13,[1.21],[0.06]
+normal + x times more second electrons born in wrap,19.98758838106787,13,[0.49],[0.12]
+"   the same, A and C separately",19.922184118191414,12,"[0.46, 0.51]","[0.16, 0.15]"
+"normal + x times more second electrons born in capsule Al, gas",19.169204320830605,13,[1.6],[0.38]
+"   the same, A and C separately",13.016157478156593,12,"[5.36, 1.55]","[1.57, 0.38]"
+normal + x times more second electrons born in air,13.28778870096257,13,[1.53],[0.32]
+"   the same, A and C separately",9.841683417473906,12,"[1.25, 2.35]","[0.35, 0.54]"
+normal + x times more second electrons born in chamber,34.77306950878424,13,[0.39],[0.27]
+"   the same, A and C separately",34.77265291707689,12,"[0.39, 0.4]","[0.39, 0.37]"

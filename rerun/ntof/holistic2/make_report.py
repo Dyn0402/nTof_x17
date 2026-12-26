@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""make_report.py -- report.html of round 2 (2026-12-26). Numbers are typed from roles/<role>/FINDINGS.txt, named in the last column of each table."""
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+CSS = '''body{font-family:system-ui,sans-serif;max-width:62rem;margin:2rem auto;padding:0 1rem;color:#1b2430;line-height:1.55}h2{margin-top:2.4rem}
+table{border-collapse:collapse;margin:.6rem 0 1.4rem;font-size:.95rem}th,td{padding:.3rem .6rem;border-bottom:1px solid #e6e9ee;text-align:left;vertical-align:top}
+.verdict{background:#eef5f6;border-left:4px solid #1f7a8c;padding:.6rem 1rem}img{max-width:100%}figure{margin:1.2rem 0}figcaption{color:#4a5564;font-size:.92rem}
+.ok{color:#1f7a4c;font-weight:600}.no{color:#b3402a;font-weight:600}.mid{color:#9a6a00;font-weight:600}'''
+S = {'ok': '<span class="ok">agrees</span>', 'no': '<span class="no">does not agree</span>', 'mid': '<span class="mid">open</span>'}
+
+
+def table(head, rows):
+    return '<table><thead><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr></thead><tbody>' + ''.join(
+        '<tr>' + ''.join(f'<td>{S.get(c, c)}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table>'
+
+
+def fig(f, text):
+    assert (HERE / 'roles' / f).exists(), f
+    return f'<figure><img src="roles/{f}" alt=""><figcaption>{text}</figcaption></figure>'
+
+
+MAIN = [
+    ('¹²B half-life (not a blind analysis)', '20.45 ± 0.21 ms', '20.20 ± 0.02 ms (evaluated)', 'ok', 'lifetime, ref_life'),
+    ('²⁸Al half-life', '2.32 ± 0.33 min', '2.245 min', 'ok', 'lifetime'),
+    ('⁸Li half-life', '0.86 ± 0.5 s', '0.839 s', 'ok', 'lifetime'),
+    ('Activity of about 10 s, likely ¹⁶N', '7.4 ± 2.0 s', '7.13 s', 'ok', 'lifetime'),
+    ('Beam axis from the capsule axis, towards D and A', '10.9 ± 1.7 and 7.0 ± 1.5 mm', 'tracks and arm rates agree', 'ok', 'ref_yield, geant'),
+    ('Pairs in two chambers from the capsule axis', '146', '147.1 ± 4.1', 'ok', 'redo'),
+    ('The same at 109–150°', '9', '5.6; away from the capsule the model also gives too few (19 seen, 10.1 expected)', 'mid', 'redo'),
+    ('¹²B decays in the capsule per nominal pulse', '970 ± 100', '504 (410–617)', 'no', 'ref_yield'),
+    ('Second tracks in chamber A after 25 ms, data / simulation', '1.24 ± 0.08', '1', 'no', 'geant, csecond'),
+    ('Second tracks in chamber C after 25 ms, data / simulation', '1.32 ± 0.07', '1', 'no', 'geant, csecond'),
+    ('Point-like tracks (absorbed X-rays), data / simulation, A', '0.40 ± 0.09', '1', 'no', 'geant'),
+    ('Late triggers from outside the capsule', '16.1 ± 1.3 %', 'mostly ¹²B in the counters and near the chambers', 'mid', 'ref_yield, far'),
+    ('Tracks more than 160 mm from the capsule', '1.3–1.9 %', '0.10 % (scattering in Geant4)', 'no', 'ref_yield'),
+]
+CH = [
+    ('A', 'good', 'before 12 ms, correct for blocked channels. At 5–6 ms only 21 % of the tracks after a dedicated pulse lie on working channels, and 96 % after a parasitic pulse (run 145 only)'),
+    ('B', 'for finding tracks and pairs', '62 of 272 h are usable, because the cathode was only charged by sparks. The angle scale is verified to about 10 %. Read <code>b_tanx</code> and <code>b_tany</code>'),
+    ('C', 'good', 'as A, with a smaller effect (68 against 98 % at 5–6 ms)'),
+    ('D', 'from 26 ms now', 'from 20 ms for single tracks and from 24 ms for rates, once the pass of 18–30 ms is merged (cluster 4894187). Tracks before 20 ms are not in the waveforms'),
+]
+OPEN = [
+    ('¹²B: 1.9 times the prediction (95 %: 1.2–3.1)', 'A heavier wrap, a larger cross section or a larger fast flux give the same result. The mass of the wrap is the largest error (12 %). A data sheet or a weight of the capsule would help most.'),
+    ('Second tracks: 1.24 and 1.32 times the simulation', 'A wrap 1.6 times heavier gives 7 % more pairs where the data ask for 30 %. One common factor describes the shape as well as extra electrons from the air. The data therefore do not single out a material.'),
+    ('Fewer X-ray points than simulated', 'The simulation with K X-rays makes 2.5 times too many point-like tracks in A. The second-track ratios scale this part to the data; without that they are about 1.18 and 1.27.'),
+    ('Slow activity after the beam (half-life 107–186 min)', '⁴¹Ar is refuted (150 times too little). ⁵⁶Mn from about 1 % of manganese in the aluminium is a candidate, but its spectrum fits badly.'),
+    ('Chamber D at 20–24 ms', '16 % fewer tracks than expected after the correction for blocked channels.'),
+    ('B–D lines at one velocity setting', 'slope 0.90 ± 0.02. The data cannot decide the cause.'),
+]
+DEC = [
+    '¹²B half-life in the paper: 20.45 ± 0.21 ms, with the sentence that the analysis was not blind?',
+    'Publish the ¹²B yield as "1.9 times the prediction, cause open"?',
+    'Is there a data sheet or a weight for the carbon wrap of the capsule? The drawing says 0.9 mm.',
+    'Which uncertainty do we quote for the chamber distance (239.6 / 239.1 mm) and for the proton calibration? We found no source and assumed 1 mm for the distance.',
+    'Which aluminium alloys are the plates, posts, frames and the capsule? Less than 0.3 % manganese everywhere would exclude ⁵⁶Mn.',
+]
+html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>n_TOF X17 follow-up, round 2</title><style>{CSS}</style></head><body>
+<h1>n_TOF X17 follow-up, round 2</h1><p>26 December 2026. This page answers the open items of the wide check (<a href="../holistic/report.html">first round</a>). Referees repeated the main results with their own code.</p>
+<div class="verdict"><p>After 25 ms the triggers are ¹²B decays and cosmic muons, and the decay time, the energy and the pairs between two chambers agree with this. Two numbers do not agree with the simulation:
+the capsule makes about 1.9 times more ¹²B than predicted, and chambers A and C both see about 1.3 times more second tracks. We do not know the cause of either.
+There is no sign of X17 and none was expected, because the data hold about 4·10⁻⁴ such events.</p></div>
+<h2>Main results</h2>{table(('Quantity', 'Measured', 'Expected', 'Verdict', 'Source'), MAIN)}
+{fig('lifetime/fig_b12_decay.png', 'Late triggers against the time since the flash, with the fit. The mean life in time alone is 29.70 ± 0.28 ms, and in energy and time 29.35 ± 0.35 ms.')}
+{fig('geant/fig_second_tracks_final.png', 'Second tracks in the data against the ¹²B simulation. Both chambers lie above it at distances of 25 to 180 mm.')}
+{fig('redo/fig_two_chambers.png', 'Pairs with one track in each of two chambers, for all six combinations, against the expected background.')}
+{fig('syst/fig_pulls.png', 'All results that have a second measurement. Of the 38 independent ones, five differ by more than two standard deviations. The others have an rms of 0.92. Values are those before the last second-track numbers.')}
+<h2>Which chamber can be used when</h2>{table(('Chamber', 'Status', 'Conditions'), CH)}
+<p>Track tables <code>stage3_r4</code> are selected with <code>X17_PASS1_VIEW=stage3_r4</code>. They become the default when the new tracks of D are merged (<code>stage3_r5</code>).</p>
+{fig('dwave/fig_recovery_map.png', 'Chamber D: when each channel starts to work again after the flash.')}
+<h2>Errors found and corrected</h2><ul>
+<li>Same-chamber pairs: the selection had lost four quality cuts. Pairs at early times were 1.3 (A) to 2.3 (C) times too many. After 25 ms the change is 1 % or less.</li>
+<li>Coincidence flag of arm A: 17 % of the late triggers were missed. The rebuilt flag finds all of them.</li>
+<li>Rates of chamber B were 4.4 times too low for a few hours of 26 December, because all pulses were counted.</li>
+<li>The predicted ¹²B number of the first round (860 per pulse) was too high, since it assumed a centred beam and no attenuation.</li>
+<li>"Chamber A agrees with the simulation and C does not" was accidental. Two corrections were missing.</li></ul>
+<h2>Open</h2>{table(('Question', 'What we know'), OPEN)}
+<h2>Questions for Dylan</h2><ol>{''.join(f'<li>{d}</li>' for d in DEC)}</ol>
+<h2>What this does not rule out</h2><p>The room, the holders and the B₄C disc are not in the simulation yet. The early captures, 270 per pulse against 28 simulated, were not studied in this round.
+Tracks alone cannot separate the width of the beam from its position: a beam 1.2 times wider would move the offset to about (15, 10) mm.
+The two-chamber model was changed twice after the first look, so its agreement is a consistency check and not a search result.</p></body></html>'''
+(HERE / 'report.html').write_text(html); print(len(html))

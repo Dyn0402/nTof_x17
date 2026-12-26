@@ -10,7 +10,20 @@
 >
 > **Lifted 2026-12-23/25 (Dylan):** Paper I is paused for the CNRS application; the n_TOF library and comparisons go on.
 
-## Wide check of the n_TOF data — updated 2026-12-26 (dylan-MS-7C84)
+## n_TOF follow-up, round 2 — updated 2026-12-26 evening (dylan-MS-7C84)
+
+**Resume:** read `rerun/ntof/holistic2/report.html`. Then finish chamber D: condor cluster 4894187 (3,227 jobs, `lxops show ntof/ntof/liveD`), then the merge in
+`rerun/ntof/pass2/r5/README.md` → `stage3_r5`, compare with `stage3_r4`, make it the default view in `pass1_tracks.py`, rerun `rerun/ntof/pass2/DOWNSTREAM.sh`, back up to EOS.
+
+**Done:** parts A, B, C, E, F of `rerun/ntof/holistic/PLAN_NEXT.md`. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
+capsule axis. ¹²B 1.9 times the prediction (1.2–3.1), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 147 expected.
+
+**Waits for Dylan:** the five questions at the end of the report. Room and holders: `ear2_room/` (another session) is the starting point.
+
+**Gotchas:** select r4 with `X17_PASS1_VIEW=stage3_r4`; B is read through `b_tanx`, `b_tany`; early rates of A and C need `acc_blocked` (pulse type matters);
+same-chamber pair counts before 25 ms made before `ae9cee38` are too high; quote FINDINGS, never the boards.
+
+## Wide check of the n_TOF data — first round, 2026-12-26 (dylan-MS-7C84)
 
 **Resume:** start with part A of `rerun/ntof/holistic/PLAN_NEXT.md` (track tables), then part B (chamber D before 26 ms). Read
 `rerun/ntof/holistic/report.html` first. **No room modelling until Dylan has brought the pictures** (part D).

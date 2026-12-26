@@ -1,7 +1,16 @@
 # Plan after the wide check of the n_TOF data (2026-12-26)
 
 Read `report.html` first. Dylan answered the open questions on 2026-12-26. This file records the answers and turns them into work.
-**Nothing on this page is applied yet.**
+
+**Status 2026-12-26, evening: parts A, B, C, E and F are done (`../holistic2/report.html`). Part D (hall and holders) still waits for Dylan.**
+| Part | Result |
+|---|---|
+| A | track tables `stage3_r4`, checked by a referee; they become the default together with the new tracks of D |
+| B | D is repaired from 20 ms on; before that the tracks are not in the waveforms. Pass of 18–30 ms: cluster 4894187, then `rerun/ntof/pass2/r5/README.md` |
+| C | `--pixe k` in MX17_Full_Geant, +4 % CPU |
+| E | second tracks: A 1.24 ± 0.08, C 1.32 ± 0.07, the excess is common and its cause is open. The 14–23 % between gammas and electrons was an artefact of the estimator |
+| F | ¹²B half-life 20.45 ± 0.21 ms; chamber B usable in 62 of 272 h; tracks from outside 16.1 ± 1.3 %; ledger of errors in `../holistic2/roles/syst/` |
+
 
 ## Dylan's decisions
 

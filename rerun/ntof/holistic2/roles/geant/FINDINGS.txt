@@ -1,0 +1,131 @@
+role geant, FINAL, 26 December 2026.  Folder /media/ucla/work/ntof_pass2/holistic2/geant .
+PART S (new): second tracks and pose closure with b12prod (32e6 decays) and b12heavy (8e6), plus the test jobs.  PART 1-6 (below): PIXE, preparation of the samples, 12B outside the capsule; unchanged.
+Data: csecond's table, runs >= 84, own-arm trigger, 25-76 ms, f < 0.85.  Offset = place of the beam-pipe AXIS from the capsule axis (dx, dz) in mm.  Errors of ratios hold everything known; the error of the offset is separate.
+
+S1. ANSWER
+ 1. At the central offset (10.9, 7.0) the data have more second tracks than the 12B simulation: data / simulation = 1.24 +- 0.08 (A) and 1.32 +- 0.07 (C).
+ 2. The two chambers agree with each other: C/A = 1.06 +- 0.08.  Nothing special in C is left.  The excess is common to both, about 30 %.
+ 3. The offset moves these numbers little.  (10, 4.5): 1.20, 1.37, C/A 1.14.  (12, 6): 1.22, 1.33, 1.09.  A beam 1.2 x wider at (15.2, 10.2): 1.25, 1.30, 1.04.
+ 4. A capsule wrap 1.6 x heavier gives 1.16 +- 0.08 (A) and 1.26 +- 0.08 (C).  It adds 6.6 +- 3.4 % true pairs beyond 24 mm, where the data ask for about 30 %.  It is not the cause by itself.
+ 5. The dependence on the separation does not name the cause.  One common factor describes it (13.2/13, factor 1.3 +- 0.06).  More electrons born in the air between capsule and chamber describe it equally well (14.6/13, 1.52 +- 0.31 times the present number in addition).
+    csecond's preference for the air (E3) is therefore not confirmed with the larger sample.
+ 6. K X-rays from the electrons add at most 3 % (A) and nothing measurable in C once they are scaled to the point-like tracks seen in the data.  Without this scaling they would add 8 % (A) and 4 % (C) and lower the ratios to about 1.18 and 1.27.
+ 7. The weights place the pipe axis, not the centroid.  yield's error is not in them.
+ 8. The pose fit of ref_yield stops too early and gives dx 1-2.5 mm too small on simulated tracks.  With a smooth model and statistical weights the closure returns the true offset within 1.3 mm, if the beam width is right.
+    With the weights used for the data (they hold the assumed systematic errors) tracks alone return dx within 2.1 mm and dz within 0.4 mm; tracks + arm rates are within 0.4 mm.
+ 9. The data then give (11.6 +- 1.6, 7.9 +- 1.3) from tracks and arm rates.  The adopted (10.9 +- 1.7, 7.0 +- 1.5) stands.
+10. The tracks cannot measure the beam width.  If the beam were 1.2 x wider, the offset would be about (15, 10).  The second-track ratios would change by about 0.02 at most.
+
+S2. TABLE: what | size +- error | status | consequence | script
+ S-1 centroid of my beam density from its origin | (-3.46, +0.17) mm, pose-fit density (-3.47, +0.16) | established | the offset is that of the pipe axis | b12/axischeck.py
+ S-2 true second-electron fraction, normal wrap, (10.9,7.0) | A 0.562 +- 0.009, C 0.704 +- 0.010 % (csecond 0.536, 0.682 +- 0.015) | established (simulation) | (10,4.5) 0.574, 0.682; (12,6) 0.568, 0.699; wide beam 0.560, 0.713 | truth2.py, addwide.py
+ S-3 the same, wrap 1.6 x | A 0.577 +- 0.019, C 0.727 +- 0.022 % | established (simulation) | heavy / normal beyond 24 mm: A 1.064 +- 0.052, C 1.066 +- 0.044 | truth2.py
+ S-4 data / simulation, normal wrap | A 1.24 +- 0.08, C 1.32 +- 0.07, C/A 1.06 +- 0.08 | established as an excess; cause open | - | second.py
+ S-5 data / simulation, wrap 1.6 x | A 1.16 +- 0.08, C 1.26 +- 0.08, C/A 1.09 +- 0.09 | established | wrap mass explains about a quarter of the excess at 1.6 x | second.py
+ S-6 chi2, 14 bins of separation, nothing free | normal 54.8/14, wrap 1.6 x 29.4/14 | established | both rejected as they stand | second.py
+ S-7 chi2 with one free number | normal x factor 13.2/13 (1.3 +- 0.06); wrap x factor 9.0/13 (1.21 +- 0.06); more from the air 14.6/13 | open | shapes do not separate the causes.  "More from the wrap" 20.3/13, "from the chamber" 35.9/13 | second.py
+ S-8 errors of the prediction, percent (A, C) | digitised sample 2.3, 2.0; response real/digitised 2.5, 2.3; true pairs 1.5, 1.5; plastic-born 2.9; edges 1.2, 1.7; random tracks of the data 3.5, 1.6 | established | I stopped digitising: C reaches the target of 2 %, A just misses it.  More events of A would change the total error only from 6.4 to about 6.3 % | second.py
+ S-9 old against new digitised pairs | A 0.975 +- 0.040, C 0.949 +- 0.037 | established | may be pooled.  The same 240 events with the same seeds in both programs: 1.010 +- 0.010 | poolcheck.py, samecheck.py
+ S-10 point-like second tracks (f >= 0.85), data / simulated X-rays | A 0.40 +- 0.09, C -0.09 +- 0.11 | open | the simulation with K X-rays makes more of them than the data show; the scale is used in line 6 | second.py
+ S-11 closure of the pose fit as delivered by ref_yield | true dx 10.9 -> 8.0 to 10.0 (9 fits, matched model), depends on the start point; 7.2 and 7.5 when the angle spread is left out | established | its dx is 1-2.5 mm low; dz has no bias (+-0.9) | pose/clos.py, run_clos*.py
+ S-12 closure with the smooth model, right width | (10.9,7.0) -> (11.1,6.4); (10,4.5) -> (9.7,3.8); (12,6) -> (12.9,5.4); (6,0), own Geant4 points -> (4.7,0.2); errors +-0.7-1.5.  With the data's weights (13.0,7.2), (10.9,4.3), (13.3,5.6), (4.2,0.0), errors +-1-2.4; tracks + rates (10.5,6.8) | established | the 1 mm test is passed in dz; in dx only with statistical weights (three of four) or with the rates | pose/emu.py, emuclos.py, emudata.py
+ S-13 closure, true beam 1.2 x wider, fit assumes 1.0 | (6.8,4.4) for tracks, (7.5,5.1) with rates, true (10.9,7.0) | established | bias -3 to -4 mm in dx, -2 to -2.6 in dz | pose/emuclos.py
+ S-14 beam width free | closure: true 1.0 returned as 1.27 +- 0.21, dx too large by 5 mm; data 1.07 +- 0.17 | established | width and offset are degenerate, the width is not measured | pose/emuclos.py, emudata.py
+ S-15 data, smooth model from 30e6 decays | tracks (10.2 +- 2.2, 7.1 +- 1.6), chi2 15/34; tracks + arm rates (11.6 +- 1.6, 7.9 +- 1.3), 18/38; at width 1.2 (14.7, 10.1), 18/38 | likely | confirms the adopted offset for the nominal width | pose/emudata.py all
+
+S3. FIGURE
+ fig_second_tracks_final.png  Left: data / simulation for A, C and C/A, normal and heavier wrap, and other beam places.  Middle and right: second tracks against the distance of the two tracks.
+                              Both chambers lie above the simulation by a similar factor at 24-180 mm.  The heavier wrap closes only a small part of the gap.
+
+S4. OPEN, and what decides it
+ - Cause of the common excess.  The data and these samples cannot tell a general factor from extra light material before the chamber.  A Geant4 sample with such material would only show what is possible, not what was there.
+ - The real/digitised response and the 2.9 % for plastic-born electrons are now as large as the statistics.  More decays do not help.
+ - S-10: why the simulation makes more point-like tracks than the data have.
+ - The beam width at the capsule.  It needs an input from outside the tracks (the EAR2 profile measurement).
+
+S5. REBUILD (cd geant; . ./env.sh)
+ fetch: ~/.venvs/xrd/bin/python fetch.py small b12prod sim/prod . ; ... steps b12prod sim/prod 'k_0(0[0-9]|1[0-5])' ; heavy: small b12heavy sim/heavy .
+ $PY truth2.py normal ; $PY truth2.py heavy ; $PY addwide.py ; $PY resp_old.py ; $PY sel3.py ; $PY digi3.py A 3 ; $PY digi3.py C 3 ; $PY ana3.py ; $PY second.py 10.9_7 (10_4.5, 12_6, wide) ; $PY figsec.py ; $PY mkfind.py
+ pose: cd pose; . ./env.sh; simtrk2.py ; emu.py half 0 18 5 ; emu.py all 0 30 6 ; emuclos.py ; emudata.py all
+ pose/emufit.py is the replacement for the minimiser of ref_yield/posefit.py.
+
+S6. NOT DONE, AND LIMITS
+ - The heavy wrap was not digitised.  The response is taken by true separation from the normal wrap.
+ - Digitised: pairs and X-ray events of 22e6 decays (3360 events in A, 3840 in C).  The events with a second electron outside |tan| 0.5 come from last round's sample.
+ - The digitised events of last round and csecond's response factor are inputs; I did not repeat the overlays.
+ - The closure uses one independent half (12e6 decays), one draw per place.  The fits at different places share these events.
+ - The chi2 values use the full covariance, but the overlay factors per separation bin are taken as independent.
+ - The search tried 12 fits (2 with nothing free, 10 with one or two free numbers).  None was fixed before looking at csecond's shape.
+ - For less than two minutes seven processes ran instead of six.
+
+========================================================================================================================
+PARTS 1-6, written before the production
+role geant, 26 December 2026.  Folder /media/ucla/work/ntof_pass2/holistic2/geant .  All results are SIMULATED (Geant4) unless marked otherwise.  Errors are statistical unless stated.
+
+1. ANSWER IN TEN LINES
+ 1. PIXE is an option of the physics list now: --pixe off (default) | k | full.  With every option off the patched program gives the same output as main 4b5767a, branch by branch.
+ 2. "k" is a new process that makes only the K X-rays (cross section Bote et al. 2009, fluorescence yields and lines EADL).  "full" is Geant4's own PIXE.
+ 3. In the n_TOF set-up both give the same number of X-ray points in the gap: 704 +- 16 (k) and 685 +- 40 (full) per 1e5 tracked electrons, against 158 +- 11 without PIXE.
+ 4. k costs about 4 % more CPU time than no PIXE (single nodes differ by +-10 %), full costs a factor 20.  Therefore k is the recommended setting, and no restriction to regions is needed.
+ 5. The 12B sample at the production pose (beam offset 10, 4.5 mm) is ready to submit: b12prod 32 jobs (normal wrap) and b12heavy 8 jobs (wrap 1.6 x density), 1e6 decays each,
+    about 50 core-hours, 1.3-1.5 h of wall time, 9.5 GB on EOS.  Expected error on the second tracks per chamber: 2.4-2.9 % at all three beam places, 5.4 % (A) and 5.2 % (C) with the heavy wrap.
+ 6. All 400,000 decay points of each of its two lists lie inside the capsule wrap of the simulated geometry.  No decay is lost by a time cut.
+ 7. Weighting that pose to a beam at (6,0) would keep only 13 % of the statistics.  Therefore 8 of the 32 jobs draw their points at (6,0) in the same capsule.
+ 8. 12B born outside the capsule: 1.03e7 decays in six classes of volumes, and 2e6 capsule decays, delivered as tables per event, arm and track.  Role far used them.
+ 9. Neutrons scattered in the modelled set-up make 2.8 +- 1.1 such triggers per 100 capsule triggers, 0.96 with a track >= 20 mm.  Role far measures about 8 times more, even in height.
+10. INFERRED: the fast neutrons that make them do not come from the capsule but from a wide field that our model does not have.  Its origin (hall, beam halo) was out of scope.
+
+2. TABLE (what | size | status | consequence | script)
+A1 K X-rays per electron in slabs, k / literature | 0.97-1.02, each +- 0.02 (Cu 9 um-1 mm, steel, Al, Ar gas) | established | the process does what it should | pixe/slab.sh, slab_gas.sh
+A2 the same, Geant4 full / literature | 0.94-1.02 +- 0.02 in solids, 1.07 +- 0.03 in chamber gas | established | full PIXE is right to 3-7 %; my hypothesis that it misses thin layers and gas is REFUTED | same
+A3 full minus k in argon | 9 +- 3 % | likely | a systematic error of < 10 % on the Ar line, ~4 % on all X-ray points | slab_gas.csv
+A4 X-ray conversions >= 1.5 keV, > 5 mm from the electron, per 1e5 tracked, triggered electrons >= 4 MeV | off 158 +- 11, k 704 +- 16, full 685 +- 40 (2e6, 4e6, 6e5 decays) | established | agrees with close (727 +- 25 with PIXE) | pixe/gap.py
+A5 line shares k / full, all charge within 1.5 mm | Ar .39/.45, Cr-Fe-Ni .22/.20, Cu .27/.22 (+-.02/.03) | established | summed per photon, "full" looks 0.3-0.6 keV too low: bookkeeping of Auger tracks | pixe/around.py
+A6 CPU per decay | off 3.83 ms, k 3.97 ms, full 75 ms | established | use k | logs of pixetest, fulltest
+A7 true second-electron share, all arms, old edges | off 0.587 +- 0.021, k 0.590 +- 0.015 % | established | X-rays do not change the pairs | pixe/gap.py
+B1 decay points inside He3Cap_CFRP | 100.0000 % of 400,000 (10,4.5), of 400,000 (6,0) and of 200,000 (pose of 25 Dec.); drawn list in the new capsule 2.1 % | established | escale's error cannot enter | b12/inwrap.cc, inwrap.txt
+B2 decays later than 1e8 ns | 3.25-3.31 % after 100 ms in each of 6 x 1e6 decays, expected 3.23 +- 0.05 | established | calo's 3.2 % loss is not repeated | condor/check_job.py
+B3 statistics left after weighting (10,4.5) to (6,0) / (12,6) | 0.13 / 0.94 | established | mixed points, 1/4 at (6,0) | b12/beamweight.py, size.py
+B4 closure of the weights | mean and rms of the points within 0.1 mm of points made at the target place; azimuth within 6 % | established | weights usable | b12/beamweight.py
+B6 heavy wrap, FIRST LOOK, true second-electron share heavy / normal | A 1.01 +- 0.10, C 1.03 +- 0.09 (1.2e6 heavy, 7.2e6 normal decays, final edges) | open | compatible with 1.0 and with csecond's +10-20 % | condor/b12size.sub, FINDINGS section 5
+B7 memory of the reduction | old 3.2 GB at 1e6 decays (over the 3 GB of one core); new 1.12 GB against 2.50 GB on the same file of 2e5 decays | established on the desktop, NOT read back from condor | new reducer reduce_ev_v3.py, same tables | b12test logs, reduce_ev_v3.py
+B8 expected error of the prediction, statistics | normal A 2.5 / 2.9 / 2.6 %, C 2.4 / 2.7 / 2.6 % at (10,4.5) / (6,0) / (12,6); heavy 3.8 % for A and C together, 1.0 against 1.3 = 6 sigma | established | csecond's common error of 0.08-0.10 is not in it and limits an absolute ratio to ~3 sigma | b12/size2.py
+B5 arms A and C are no copies of each other at the measured pose | true pairs A 0.557, C 0.640 % (csecond) | established | each chamber uses its own arm | b12/select_b12.py
+C1 12B made per 100 in the capsule wrap (neutrons 13.6-200 MeV) | liquid 3.35, plastic 2.07, liquid vessel 1.29, wall 0.95, chambers 0.47, plastic wrap 0.045 (+- 1 % stat, +- 40 % scattering model, TENDL shape +20 %) | likely, as a lower limit | set-up scattering alone is too weak | field/mkvtx.py, production.csv
+C2 jump of Geant4's neutron scattering at 20 MeV (45-135 deg) | C 209 -> 144, 3He 109 -> 157, Al 268 -> 367 mb | established | the 40 % of C1 | field/nscat.cc
+C3 triggers / with a track >= 20 mm per 1e4 decays (wall bar 0.285, plastic bar 3.2 MeV) | capsule 765/765, wall 732/118, chambers 684/332, plastic 387/154, plastic wrap 290/135, vessel 120/55, liquid 52/21 | established | needed by far, yield | counters_merge.py, tables/classes.csv
+C4 carbon in the model [kg] | liquid 19.6, plastic 9.06, vessel 7.50, wall 2.27, chambers 0.62, plastic wrap 0.20, capsule 0.006 | established (geometry) | one scale for all classes in an even field | field/c0_carbon.csv
+
+3. FIGURES
+fig_pixe_slab.png   K photons made in slabs relative to the literature (top) and CPU time relative to no PIXE (bottom).
+                    Both routes agree with the literature; the new process costs almost nothing.
+fig_pixe_gap.png    X-ray points in the drift gap of 12B electrons (left) and the energy at the point (right).
+                    The new process and Geant4's full PIXE give the same number and the same lines.
+fig_outside.png     Triggers from 12B born outside the capsule: neutrons scattered in the set-up (left), even field (right).
+                    The plastic and wall bars dominate the triggers, the plastic bars the tracks.
+
+4. OPEN, and what would decide it
+- Origin of the wide fast-neutron field (factor ~8 above C1).  The hall model of role simroom with --fast-field would decide it; it was out of scope tonight.
+- Difference of 9 +- 3 % in the Ar K rate between the two routes.  A second evaluated cross section for Ar would tell; the effect on the second tracks is < 1 %.
+- Capsule pose: yield has a 3 sigma tension between tracks and arm rates.  b12prod can be weighted to other BEAM places, not to another CAPSULE place.
+
+5. DELIVERED, and how to rebuild
+- patch/MX17_Full_Geant_pixe_field_skim.patch against MX17_Full_Geant main 4b5767a (the desktop folder ~/CLionProjects/MX17_Full_Geant has the branch nfs checked out: apply on main).
+  Options: --pixe off|k|full ; --skim <wall MeV>:<plastic MeV> (write only events near a trigger) ; --fast-field <sigma.csv> <K> <K capsule> (12C(n,p) points in all carbon, and <out>_carbon.csv) ; birth volume of --ion runs in EventTree capture_vol.
+  Test: patch/same.py, same_str.C (12B 3000 and neutrons 20,000 events, same seed: identical; capture_vol and capture_proc of --ion runs change on purpose, they were empty).
+  To the repo with it: b12/b12_cfrp_ear2_pose1226.csv and _b60.csv -> data/geometry (made by scripts/make_b12_vertex_lib.py).
+- tables/{events,arms,tracks}_{caps,plastic,wall,liquid,lsvessel,chamber,wrap}.parquet, classes.csv.  Columns: reduce_ev.py.  caps is at the pose of 25 December.
+  Rebuild: field/run_field2.sh, mkvtx.py f1,f2,f3,f4 f1,f2,f3,f4 ; condor/counters.sub ; counters_merge.py sim/counters tables
+- b12/RUN.txt: the full chain of b12prod and b12heavy with every command.  Job script condor/run_geant2_v4.sh, reducer reduce_ev_v3.py.
+  --cfrp-scale <f> (density of the capsule wrap) is in the patch too.
+
+6. NOT DONE
+- PIXE by regions: not needed, since k costs 4 %.
+- L X-rays (below 1 keV) and K X-rays of C, O, Si are not in --pixe k; they do not cross a millimetre of gas or are below the threshold.
+- The digitisation of a large sample: it waits for b12prod.
+- condor_budget size on the last test (b12size, cluster 4892114, 6 jobs x 4e5 decays): lxplus refused the login on 26 December at 16:05, and I stopped using it as the brief says.
+  All 6 jobs delivered complete tables that pass the checks (read through root://eospublic).  The verdict and the memory seen by condor are missing; the command is step 1a of RUN.txt.
+  The test before it (b12test, same physics, old reducer) gave: 98 % CPU efficiency, 75 min median, 81 min longest, no restart, no hold, but the memory problem of B7.
+- For the same reason the tasks on the lxops page are not updated after 03:15.
+- The aluminium foil and the capsule's own aluminium carry no carbon; the holders, cables and the hall are not in the model.
+- For ~1.5 minutes I ran three processes instead of two (01:17).  I stopped the third.

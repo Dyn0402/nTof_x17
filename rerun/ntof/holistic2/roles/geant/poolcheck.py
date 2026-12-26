@@ -1,0 +1,4 @@
+"""poolcheck.py -- may old (no K X-rays, old x-y offset) and new digitised pairs be pooled?  Found share by true separation, new against old; and the error budget of the ratio."""
+import numpy as np,pandas as pd; S='dig/'; B=[0,12,24,40,60,80,120,180,400]
+for a in 'AC':
+    o,n=(pd.read_parquet(S+f'{k}_events_{a}.parquet') for k in ('old','new')); o,n=(d[d.kind=='pair'] for d in (o,n)); f=lambda d:(np.histogram(d.s_true[d.keep],B)[0],np.histogram(d.s_true,B)[0]); (ko,no),(kn,nn)=f(o),f(n); eo,en=ko/no,kn/nn; p=(ko+kn)/(no+nn); z=(en-eo)/np.sqrt(p*(1-p)*(1/no+1/nn)); w=no/no.sum(); print(a,'n old',no,'new',nn,'\n  old',eo.round(3),'\n  new',en.round(3),'\n  chi2 %.1f/8'%(z**2).sum(),'new/old folded %.3f +- %.3f'%((w@en)/(w@eo),(w@en)/(w@eo)*np.sqrt((w**2*en*(1-en)/nn).sum()/(w@en)**2+(w**2*eo*(1-eo)/no).sum()/(w@eo)**2)))

@@ -1,0 +1,24 @@
+# pixetest: 10 jobs, 12B decays with run_geant2.sh (nTof_x17 holistic round 2, role geant, 2026-12-26)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/run_geant2.sh
+arguments  = $(tag) $(nev) $(seed) $(pixe) $(lib) $(vol) /eos/experiment/ntof/data/x17/full_sim/geant2_1226/pixetest $(st)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/pixetest/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/pixetest/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/GEANT1226/pixetest/logs/pixetest.log
++JobFlavour = "workday"
+request_cpus = 1
+request_memory = 2500
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,nev,seed,pixe,lib,vol,st from (
+  off_000 1000000 261226101 off b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  off_001 1000000 261226108 off b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  k_000 1000000 261226201 k b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  k_001 1000000 261226208 k b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  k_002 1000000 261226215 k b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  k_003 1000000 261226222 k b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_000 200000 261226301 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_001 200000 261226308 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_002 200000 261226315 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+  full_003 200000 261226322 full b12_cfrp_ear2_pose1225.csv He3Cap_CFRP 1
+)

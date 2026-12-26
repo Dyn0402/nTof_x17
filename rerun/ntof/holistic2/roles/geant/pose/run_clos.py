@@ -1,0 +1,13 @@
+from clos import *; O=[]; t0=time.time()
+def go(n,M,d,**k): O.append(show2(n,fit7(M,d,**k)[0])); pd.DataFrame(O).to_csv('clos_1.csv',index=False)
+M=Model('ACDB','p10',1,files=range(0,18),extra=X,seed=3); S1,S2=range(18,24),range(24,30); J=(10.9,7.)
+P={(p,i,w):pseudo('p10',s,p,w,71+i) for p in (J,(10.,4.5),(12.,6.)) for i,s in enumerate((S1,S2)) for w in ((1.,1.2) if p==J else (1.,))}
+for i in(0,1): go(f'true {J} width 1.0 set {i}, width free',M,P[J,i,1.])
+for i in(0,1): go(f'true {J} width 1.2 set {i}, width free',M,P[J,i,1.2])
+for i in(0,1): go(f'true {J} width 1.0 set {i}, width fixed 1',M,P[J,i,1.],free=False)
+for i in(0,1): go(f'true {J} width 1.2 set {i}, width fixed 1',M,P[J,i,1.2],free=False)
+d6=pseudo('p6',None,(6.,0.),1.,75); go('true (6,0) own sample, width free',M,d6); go('true (6,0) own sample, width fixed 1',M,d6,free=False)
+for i in(0,1): go(f'true (10,4.5) unweighted set {i}, width free',M,P[(10.,4.5),i,1.])
+go('true (12,6) set 0, width free',M,P[(12.,6.),0,1.]); M0=Model('ACDB','p10',1,files=range(0,18),seed=3)
+for i in(0,1): go(f'true {J} set {i}, model without angle spread',M0,P[J,i,1.],free=False)
+print('minutes',(time.time()-t0)/60)
