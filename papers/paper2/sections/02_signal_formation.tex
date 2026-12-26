@@ -19,12 +19,11 @@ The second is the prompt footprint, which is the width with which the charge rea
 depth. The avalanche and the induction through the insulator are much narrower than a strip (about 0.03 and 0.05\,mm), so
 they do not set this footprint. In the X view, which measures the coordinate across the resistive strips, the footprint
 comes from the resistive strips themselves. The charge that lands on a resistive strip is seen at once by the two columns
-of pads below it. A calculation of the induced signals for the board as built gives a footprint equivalent to a Gaussian
-of 0.26 to 0.34\,mm, depending on how much of the signal is induced by the ions. In the Y view the footprint is the
-spreading of the charge along the resistive strip during the first sample. With the spreading constants of
-\cref{tab:calib} this reaches 0.16 to 0.29\,mm.
-\askDylan{The imaging calculation behind the 0.26--0.34\,mm (in \texttt{hits\_daq/coupling}) has no home in a paper yet.
-A short appendix here, or the technical report?}
+of pads below it. We calculated the induced signals for the board as built~\cite{paperItr}. The footprint is equivalent to a
+Gaussian of 0.26 to 0.34\,mm if the charge that lands between two resistive strips stays there, and of 0.32 to 0.44\,mm if it
+moves to the nearer strip. The two ranges come from the part of the signal that is induced by the ions, which we do not know
+exactly. In the Y view the footprint is the spreading of the charge along the resistive strip during the first sample. With the
+spreading constants of \cref{tab:calib} this reaches 0.16 to 0.29\,mm.
 
 The third effect is this spreading itself. The charge deposited on a resistive strip does not stay where it landed. It
 spreads along the strip as on an RC line, with a variance that grows linearly with the time since it landed. Since the
@@ -53,6 +52,11 @@ The response does not depend on the track angle in the view that stays at normal
 the response of the X view with chamber~E flat and with chamber~E turned by 25.4\textdegree{}, so that the Y view is
 inclined and the X view is not. With the chamber turned, the first-neighbor fractions of the X view are 0.43 and 0.35 on
 its two sides. With the chamber flat in the same run they are 0.43 and 0.36.
+
+The response also changes little with the gain. In a scan of the amplification voltage of chamber~E at normal incidence, the signal of
+a track decreases by a factor of two. We compare signals of the same amplitude, so that the zero suppression removes the same part of
+the neighbors at every voltage. The first-neighbor fraction then increases by only about 3\,\% (X) and 2\,\% (Y) of its value.
+% update_2026-12-26_gain/README.md (run 66; Dylan 2026-12-26: repeat with the present chain, then include)
 
 \begin{figure}[tbp]
   \centering

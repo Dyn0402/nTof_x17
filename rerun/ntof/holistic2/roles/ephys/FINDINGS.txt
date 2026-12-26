@@ -1,0 +1,80 @@
+FINDINGS of role ephys: what the tracks at 1 to 20 ms contain, and what we gain from them.   2026-12-26, evening
+Data: track tables stage3_r4, runs 84-162, gated tracks of A and C without X-ray points and noise corners. "Own" = the wall and the plastic of the same arm fired. "Capsule" = closer than 30 mm to the measured capsule axis, "far" = more than 60 mm.
+One nominal pulse is 7e12 protons. "ded" / "par" = dedicated (>= 6e12) and parasitic pulses. Errors are statistical unless stated. M = measured, S = simulated, I = inferred.
+Channel acceptance: the PROVISIONAL first table of eblock (22:01, nine acquisitions per arm). Trigger rates: full pulse trees of n_TOF, therefore independent of the DREAM live fraction.
+
+(1) ANSWER IN TEN LINES
+ 1. After correction the two pulse types give the same number of capsule tracks per proton within 7 % from 6 ms in A, and within 6 % from 8 ms in C. The remaining deviations are 3 to 6 % up to 14 ms, mostly downwards. Before 5 ms the dedicated pulses cannot be corrected.
+ 2. Parasitic pulses can be used from 3 ms (0.22 eV). An independent check with 12B electrons above 8 MeV gives the efficiency after the channel correction: A 0.98 +- 0.10, 0.96 +- 0.09 and 1.02 +- 0.05 at 3-5, 5-8 and 8-12 ms, C 0.79 +- 0.14, 0.97 +- 0.14 and 0.87 +- 0.06.
+ 3. The largest part of the early capsule tracks is 12B: 77 % (A) and 65 % (C) of them at 3-12 ms.
+ 4. About 80 % of the tracks that are left after 12B do not come from the capsule. They are spread evenly over the distance from the axis, which means that they come from the surroundings.
+ 5. The captures in the capsule AGREE with Geant4: data / simulation at 3-12 ms is 0.89 +- 0.20 (A) and 0.87 +- 0.18 (C), or 0.98 +- 0.36 and 1.37 +- 0.38 with the efficiency of line 2. The large lack of early triggers (270 against 28) is therefore not in the capsule.
+ 6. The plastic spectrum of the early tracks is the capture spectrum. It ends at 7.7 MeV, its mean is constant at 3-12 ms, and it is the same for capsule and far tracks.
+ 7. Pairs in one chamber that meet in the capsule, 3-12 ms: 48 observed, 12.8 random, 35.2 +- 7.6 left, 27 expected from 12B and captures. There is no excess.
+ 8. Pairs in A and C, 1-12 ms: 20 observed, 23.1 +- 2.9 expected from electrons that cross the capsule and from randoms. There is no excess.
+ 9. No capsule pair from 3He can be tested. We expect 0.015 internal pairs in one chamber and 4e-4 in A-C at 1-12 ms, in all data.
+10. The time before 12 ms holds 94 % of the 3He captures. It would make the expected signal 3.6 times larger, and signal / sqrt(background) about 4 to 5 times larger. Both stay 3 to 5 orders of magnitude too small, so the reach of our data does not change.
+
+(2) TABLE
+what | size | status | consequence | script
+M capsule tracks ded / par per proton, corrected, by ms | A: 5-6 .74, 6-7 .94, 7-8 .94, 8-9 .98, 9-10 1.00, 10-11 .94, 11-12 1.01, all +-.02-.03; C: 4-5 .53, 5-6 .76, 6-7 .89, 7-8 .89, 8-9 .95, 9-10 .94, 10-11 .95, 11-12 .97; both 0.95-1.03 at 11-30 ms | established; before 8 ms it depends on the provisional table (with the run-145 table A 5-6 is .99 and 6-7 1.09) | ded: A from 6-8 ms, C from 8 ms | origin.py, fig_rate.png
+M own-arm triggers of DREAM / live fraction against the full trees | ded 0.86-0.93 at 4-10 ms, 1.01-1.05 from 11 ms; par 0.96-1.05 | established. eeff finds the same with another method | early rates per proton must not use cal/live_fraction.csv before 11 ms | ftree.py
+M capsule tracks per pulse at 3-5 / 5-8 / 8-12 ms | A 1.22 / 1.90 / 1.85, of these 12B 0.96 / 1.32 / 1.56; C 1.07 / 1.78 / 1.55, 12B 0.71 / 0.98 / 1.16 | established (3-5 % systematic) | early capsule tracks are mostly 12B | dca.py
+M/S captures in the capsule, per pulse, 3-5 / 5-8 / 8-12 ms (acc only) | A 0.14+-0.05 / 0.35+-0.08 / 0.16+-0.07, Geant4 0.22 / 0.34 / 0.19; C 0.19+-0.06 / 0.47+-0.11 / 0.22+-0.07, Geant4 0.21 / 0.50 / 0.30 | likely. The systematic errors dominate: 12B size, efficiency, and the level under the capsule peak | the capsule in Geant4 is right within ~40 % | hard.py, ratio_final.csv
+M time shape of the captures in the capsule | follows capture in a thin 1/v absorber (Geant4) and the shape of the neutron flux equally well | open | 12-20 ms is not usable, because 12B is 13 (C) to 29 (A) times larger than the captures there | yield.py, fig_time_A_C.png
+S 3He(n,gamma) | 0.025 captures per pulse, against 28 simulated capture triggers per pulse (brief) | established | invisible. 3He(n,p) gives no particle that leaves the capsule, only the flux shape | reach.py
+M far tracks (> 60 mm) after 12B at 5-8 ms | A 1.00, C 1.36 per pulse; Geant4 has 0.07 or less, from 3 to 6 heavy events | established | same outside source as the missing triggers | dca.py
+M share not from the capsule, after 12B, 3-12 ms | A 0.79-0.83, C 0.79-0.82 | likely (assumes the level at 40-90 mm continues to the axis) | pointing is needed for any early sample | dca.py
+M mean plastic energy, 3.4-14 MeV, 3-5 / 5-8 / 8-12 ms | capsule A 4.32, 4.34, 4.11; C 4.28, 4.40, 4.32 (+-.03-.05); far 4.30-4.39; Geant4 4.34 (A), 4.31 (C) | established; A at 8-12 ms is low by 6 sigma statistically and follows the subtraction of 12B | no sign of another reaction | dca.py, fig_plastic.png
+M share above 7.7 MeV after 12B | capsule -0.004 to -0.009 +- 0.003-0.006; far 0.000-0.002 +- 0.001 | established | nothing above the capture end point | dca.py
+M share of own tracks with a pulse in the liquid | capture part A 0.04-0.07 (late 0.046), far A 0.01; C below 0.006 at all times | established as a pulse count, no physical share: zero suppression cuts the liquids | S: 7-8 % of the capture tracks with a trigger reach the liquid, > 90 % stop before it | dca.py
+S capture electrons in the gap | 55-59 % give a wall signal, 16-20 % reach the plastic, 3-4 % trigger their own arm | S only: a trigger needs wall and plastic, so the data cannot measure it | -
+M all second tracks in time, per own event, 5-8 / 8-12 ms | A 0.39+-0.04 / 0.45+-0.02 %, C 0.43+-0.04 / 0.45+-0.03 %; late 0.27 / 0.26 %. Equal in ded and par | established | not accidental, because it does not grow with intensity | same.py
+M/S the same against the expectation | A 8-12: 659+-34 against 415 (3.7 sigma with 25 % on the simulated part); C 661+-38 against 523 (1.4 sigma); all slices before 8 ms within 1.4 sigma | open; not from the capsule (next line) | the outside source gives more second tracks than assumed (I) | gpair.py
+M capsule pairs in one chamber, prompt / random | 3-5: 3 / 0.8; 5-8: 15 / 1.6; 8-12: 30 / 10.4. Halves 19.0+-5.8 (14.4 expected), 16.2+-5.0 (12.6 expected) | no excess, 1.0 sigma | the capture part of the expectation (5.6) rests on ONE Geant4 event; 12B alone gives 21.4 (1.8 sigma) | gpair.py
+M A-C pairs at 1-3 / 3-5 / 5-8 / 8-12 ms | 1 / 3 / 4 / 12 observed, 1.1 / 2.8 / 6.3 / 12.8 expected, randoms 0.25 in total. Opening 100-160 deg: 2 observed, 5.4 expected | no excess. The crossing electrons are scaled from the side band with the ratio at 26-76 ms, 0.18+-0.03 | randoms do not limit the two-chamber sample, crossing electrons do | two/early2.py
+M A-B and B-C pairs, 1-12 ms, B charged | 0 observed, 0.2 random | no information | - | two/early2.py
+S share of the 3He captures by time | 1-3 ms 0.23, 3-5 0.22, 5-8 0.34, 8-12 0.14, 12-26 0.047, > 26 0.003 | established | - | reach.py
+
+REACH, all data (172,000 ded and 68,000 par nominal pulses). Yields from pairs/q4.py: (n,gamma) 55 ub, M1 pairs, E0 estimate (order of magnitude), X17 = 5.25e-5 of (n,gamma), hypothetical.
+ time [ms]                 1-3      3-5      5-8      8-12     12-26    26-74
+ neutron energy [meV]      1800-220 220-80   80-31    31-14    14-3     < 3
+ internal pairs recorded   0.74     0.73     0.94     0.77     0.64     0.06      (DREAM live, before acceptance; the two pulse types are in reach.csv)
+ found, one chamber        8e-4     2.8e-3   5.6e-3   6.1e-3   5.4e-3   5e-4
+   measured background     0        3        15       30       131      235
+ found, A-C                2e-5     8e-5     1.6e-4   1.8e-4   1.5e-4   1.5e-5
+ X17, A-C                  4e-6     1.4e-5   3e-5     3e-5     2.8e-5   3e-6
+   expected background     1.1      2.8      6.3      12.8     43       61
+ Signal at 1-12 ms / after 12 ms: 2.6. S/sqrt(B) against > 12 ms alone: 2.3-2.6 with 8-12 ms, 3.6-4.0 with 5-12, 4.0-5.3 with 3-12. Adding 1-3 ms gains nothing for A-C.
+ Energies gained: 14 to 80 meV with both pulse types (ded from 6-8 ms), 80 to 220 meV with parasitic pulses only. From 0.2 to 1 eV only C in parasitic pulses works, and it is not reliable. Internal pairs have the same angles at all these energies (ipc_channels.py), so the energy itself teaches nothing new.
+ SENSITIVITY: a pair signal in A-C at 100-160 deg would need about 6 events at 1-12 ms; the hypothetical X17 gives 8e-5. We are short by a factor ~7e4. For internal pairs in one chamber the factor is ~1e3. No X17 statement is possible.
+
+ITEM 5, CHAMBER D WITH THE X VIEW ALONE (dwave/xonly.csv against A and C, each relative to its late value): D / mean of A and C = 0.56+-0.09 (8-10 ms), 0.78+-0.07, 0.80+-0.06, 0.84+-0.05, 0.84+-0.05 (16-18), 0.95+-0.04 (18-20), 0.96 or more after 20 ms.
+ D follows A and C, but it lacks 15-20 % at 10-18 ms, which is the size expected if some x channels are still blocked (I; 45-60 % of the x channels work there). Its background is half of the signal at 10-12 ms. It gives no height, no distance from the axis and no pair vertex.
+ Answer: it adds nothing to item 1 and nothing to item 2.
+
+(3) FIGURES
+fig_rate.png     Capsule tracks per proton, dedicated over parasitic pulses. The correction for blocked channels brings the ratio to one from 6-8 ms.
+fig_time_A_C.png Capsule and far tracks against time, with 12B (dashed), Geant4 captures (red) and the shape of the neutron flux (green). The data before 8 ms lie above the red line because the outside source also puts tracks near the axis.
+fig_origin.png   Distance from the capsule axis after removal of 12B. A peak of the simulated size stands on a flat level that Geant4 lacks. Single high bins of Geant4 are single events with a large weight.
+fig_plastic.png  Energy in the plastic after removal of 12B, capsule and far tracks, with Geant4 captures. All have the same shape and stop below 7.7 MeV.
+fig_reach.png    Left: internal pairs made, recorded and found against time. Right: expected pairs and measured background per time slice.
+
+(4) OPEN
+ - Second tracks in A at 8-12 ms are 1.6 times the expectation. It needs a simulation of the outside source, which waits for the pictures of the hall.
+ - Ded pulses before 6 ms (A) and 8 ms (C): repeat with eblock's final acceptance per position and intensity (command below). The conclusions on origin use par only before 8 ms and do not depend on it.
+ - Capsule captures to better than ~30 %: not possible with these data, because 12B is 3 (C) to 5 (A) times larger than all other tracks near the axis, and only a part of those are capsule captures.
+ - The peak at the axis is wider in the data (20-50 mm) than in Geant4. A source close to the capsule, such as the boards, can do this. Not tested.
+
+(5) TABLES AND REBUILD
+ No patch. run_all.sh rebuilds everything. New channel table: put it into the format of acc_blocked.csv, set ACC=<file>, then origin.py, yield.py, dca.py, hard.py, gpair.py, reach.py, figrate.py (2 minutes).
+ origin.csv (rate per ms, arm, class of pulse and distance), dp_eblock.csv, ftree.csv, dca.csv, spec.csv, hard.csv, ratio_final.csv, same.csv, same_expect.csv, early2.csv, reach.csv, reach_sum.csv, dx.csv.
+
+(6) EXPECTATIONS, CHANGES AND LIMITS
+ - Expected and failed: the pulse types in C should agree from 6 ms (it is 8 ms). Expected and held: capsule captures within 1 to 2.5 of Geant4, end point 7.7 MeV, no pair excess, less than one event of signal.
+ - Changes to the fixed pair test, made before the expectation was compared: (a) no cut on t0 <= 300 ns, because it removes the late randoms; (b) halves by sub-run number, because 90 % of the runs have an even number; (c) line distance < 30 mm and vertex < 20 mm, the constants of the code.
+ - The simulated share of second electrons of captures is 1.58 (A) and 2.41 % (C) from the role pairs. My first own count without a cut on the separation gave 2.5 and 2.7 %, with the cut 1.8 and 1.7 % (+-0.3). With the higher value A at 8-12 ms is only 1.4 sigma high.
+ - Looks: 12 slices x arm for the second tracks, 12 for A-C, 3 energy cuts for the efficiency (8.0 MeV chosen for its statistics).
+ - The random rate assumes that the late side (150-450 ns) also holds for early tracks. The 12B size assumes that all 12B is made at the flash and a half-life fixed at 20.2 ms.
+ - Geant4 captures at the measured pose used the older beam offset. The drawn pose gives 40 % (A) and 29 % (C) more at 3-12 ms. I ASSUME a 10 % error for the present place.
+ - Runs 79 and 81 are not used. D in two views is not used. Chamber B is used only for the pairs with A and C.

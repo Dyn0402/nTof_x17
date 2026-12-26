@@ -1,0 +1,50 @@
+FINDINGS of role `select`: are the compact deposits next to bench muons X-rays?                          2026-12-26
+Unit of charge: E = charge of the deposit / median charge of a single muon at the same place (40 mm cells) and in the same file. No keV here (roles `fit`, `geant`).
+"per 1e5" = per 1e5 events with a muon in the chamber. Errors are statistical.
+
+(1) ANSWER
+ 1. Yes, most of them are point-like deposits of a photon type: one pulse long, 1 strip rms wide, equal charge in X and Y, isolated from the muon by centimetres of empty gas, at every depth.
+    That they are K X-rays rests on the energy: this role shows a peak near 0.5 muon charges and a broad excess from 0.7 to 1.5, not the line energies.
+ 2. Run 1 (cuts chosen there): 99 points next to a muon. Run 2 (cuts frozen, applied once): 298. Per 1e5 muons, E 0.35-0.6: 104 +- 19 and 91 +- 10; 0.8-1.5: 139 +- 22 and 120 +- 12. Run 2 confirms Run 1.
+ 3. Purity by eye on 47 random Run 2 points: 43 points, 4 not (91 %, 68 % interval about 86-95 %). Swapping views between events gives 8.3 false points per 487 (1.7 %).
+ 4. The efficiency for a point more than 45 mm from the muon is 84-90 %; it falls to 70 % at 20 mm, 28 % at 6-10 mm and zero below 3 mm. It does not depend on E from 0.35 to 1.5, so the cuts do not make the peak.
+ 5. CAUTION: the shape alone is not a proof. The densest 5 samples of ordinary muons (delta-ray clumps) also have a broad maximum, at E 0.3-0.5. The point peak is narrower and higher, and it stays for r > 20 mm, where no clump of the muon can be.
+ 6. CAUTION: 29 % of the points at E 0.35-0.6, 70 % at 0.6-0.8 and 98 % at 0.8-1.5 have a saturated sample. The upper part of the spectrum is compressed; its shape needs the saturation-aware fit.
+
+(2) TABLE
+what | value | status | script
+S1 clean events (< 90 strips over 6 sigma) | 95.0 % (A1), 94.9 % (A2) kept | cost of the discharge and noise-band cut | cost.py
+S2 other cuts, injected points r > 30 mm | separate region in both views 98.4 %; all cuts after that 86.9 %. Single passes: onset 94.8, charge balance 92.7, profile 95.4, X duration 91.9, X width 97.7, Y width 97.1 % | measured | cost.py
+S3 fiducial | strips 8-503 in X, 32-474 in Y: ~14 % of Y is given up. Muons that clip the Y sides (strips 24-30, 480-487) leave short, point-like pieces with a FALLING spectrum | needed | pieces.py, eye.csv
+S4 eye scan Run 1 | 84 candidates + 24 muon-only controls, shuffled, labels hidden, classes fixed first. Controls: 23 muon, 1 split. Candidates inside the later fiducial: 36 point, 7 curling, 2 split. At the Y sides: 19 point, 12 clipped, 8 curling. The FINAL cuts (width, fiducial, split rule: post hoc, from this scan and 48 more displays) keep 34 of the 36 points and none of the 9 others | one person | eye_tally.py
+S5 eye scan Run 2, frozen cuts | 43 point, 2 pieces of a muon on a dead X strip, 1 clipped late track, 1 end of a curling electron, 1 not shown | confirmation | eye2_tally.py
+S6 view swap (3 shifts) | 8.3 +- 1.7 per 487 | null passed, flat in E | nulls.py
+S7 onset before the muon | 5 of 397 | small out-of-time rate (one seen by eye is a late track) | nulls.py
+S8 spectrum in thirds of depth | peak at 0.4-0.6 in the middle and late thirds; weaker in the early third, which has more charge below 0.35 | soft electrons near the mesh likely (inferred) | nulls.py
+S9 X charge alone, Y charge alone | both have the maximum at 0.4-0.6 | | nulls.py
+S10 halves (even / odd events; left / right; low / high Y) | maximum at 0.4-0.6 in all six | | nulls.py
+S11 distance | median 27 mm at both E; symmetric in x and y (dx < 0: 199, > 0: 174; dy 194, 169, within 100 mm; 7 have dy = 0 because the Y region taken for the muon is the point itself); after the efficiency correction still falling from the muon outwards | below 10 mm the correction is > 5 and not reliable | nulls.py, figs.py
+S12 files | 239-518 per 1e5 in 15 files, no trend; time since the last noisy event 3.4-3.9 s for points, 3.5-3.6 s for muons | not discharge-related | nulls.py
+S13 points without a paired muon | 90 (A1+A2): 44 have nothing else in X, 46 have another region (mostly a muon that is unbalanced or cut) | not used in the yields | nomu.py
+S14 reference tracks (chi2 < 1, 4 clusters) inside the fiducial area, per 1e5, E 0.35-0.6 / 0.6-0.8 / 0.8-1.5 | A1 147 +- 47 / 0 / 206 +- 55; A2 103 +- 22 / 66 +- 18 / 179 +- 29; B 114 +- 25 / 34 +- 14 / 80 +- 21 | agrees with the chamber-only count (all points of the event, also without a paired muon) | m3.py
+
+YIELDS per 1e5 muons, not corrected for efficiency (run_row.py)
+row   muons    points+mu  0.05-0.25  0.25-0.35  0.35-0.6  0.6-0.8  0.8-1.4   remark
+A1    28,790     99          14         10        104       63       125     cuts chosen here
+A2    90,483    298          18         14         91       65       111     frozen
+B    113,966    356          33         17        103       56        90     same peak, at 0.4-0.5; muon charge 1.3 x A
+A3   110,100    210          12          7         26       34        76     DO NOT USE the unit: slow gas, the muon column runs out of the 32-sample record, 66 % of muons saturated
+C     35,596     92          51         42         90       34        17     peak not resolved; muon charge 2.3 x A, 24 % of points not saturated
+D     32,318     41          43          6         37       12         6     too few
+E     21,601    200         394         83        153       60       106     broken strips make short pieces (2,261 "points" without a muon): not usable
+A total yield corrected for efficiency within 120 mm of the muon is 1.4 x the found one for r > 10 mm.
+
+(3) FILES
+ cuts.py: select(row) -> (points, all pairs, reference values). Needs clusters2_<row>.parquet from find2.py (splits touching deposits).
+ $WORK_DATA/nTof_x17/bench_xray/select/: cand_<row>.parquet (use `mu` == True), pairs_<row>, clusters2_<row>, fig_select.png, fig_displays.png (8 events), eye.csv, eye2_tally.csv, eye_0*.png, l2_0*.png, eye2_0*.png, inj_scored.parquet, cost.csv, nulls.txt, pieces.txt
+
+(4) LIMITS
+ - Points that merge with the muon in one view are recovered only if the split works; if both views merge (r < ~5 mm) they are lost.
+ - Injected points are real selected points, so the efficiency is conditional on the shape cuts for genuine points; it measures the loss by the neighbour, the board and the noise.
+ - One person scanned; the scans of Run 1 were used to set the cuts, only the Run 2 scan is a test.
+ - The four fakes of the Run 2 scan were left in: the cuts stay frozen. A mask for dead X strips (about 205 and 268) would remove two of them.

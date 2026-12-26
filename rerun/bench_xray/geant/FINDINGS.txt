@@ -1,0 +1,62 @@
+FINDINGS of role `geant`: X-ray conversions next to cosmic muons in chamber A on the bench, predicted from simulation only          2026-12-26
+Sample: 1,000,000 muons (main_s1, main_s2), MX17_Geant 185acf7 (as-built module, board and mesh of December 2026), drift gap 28.3 mm, Ar/iC4H10 95/5
+at 20 C and 1 atm, PAI ionisation in the gas. No waveform, no threshold, no reconstruction: these are true deposits.
+
+(1) ANSWER
+ 1. One muon deposits 5.71 keV (median) and 4.97 keV (most probable) in the gap, over the bench angles. Heed gives 5.64-5.70 and 4.92-4.95 keV for the
+    bare gas. We quote 5.7 +- 0.2 keV; the error is the gas density, the muon spectrum and the gap, not the ionisation model.
+ 2. 613 +- 2 (stat) X-rays above 1.5 keV per 1e5 muons convert in the gas more than 5 mm from the muon. The systematic error is about -20/+10 %.
+ 3. They are lines: argon 2.96 keV 325, Cr + Fe + Ni 133 (from the mesh), copper 8.05 keV 144 (137 from the cathode foil). The continuum is 11.
+ 4. PIXE makes 98 % of them. Without it only 14 +- 1 remain.
+ 5. GEANT4'S OWN PIXE IS WRONG HERE. It gives 88 +- 4, seven times too few. It has no K-shell cross section for a GeV muon, and in thin foils it
+    also drops vacancies because it asks for more continuous loss in the step than the K binding energy. We therefore sampled the K shell ourselves.
+ 6. An X-ray is a point (< 0.3 mm). Half of them lie within 17.6 mm of the muon and 16 % beyond 42 mm.
+ 7. Compact electrons are a small background under the lines: 2 per 1e5 between 1.5 and 9 keV beyond 5 mm, against 612 X-rays. Longer electrons are
+    common (2,656 per 1e5), so the real background depends on how well the analysis rejects a deposit that extends in depth or across strips.
+
+(2) TABLE
+what | value +- stat error | script
+S1 deposit within 5 mm of the muon, all angles | median 5.710 +- 0.002, most probable 4.97 +- 0.01, mean 6.68 keV | ana.py, tables/scale.csv
+S2 all deposit in the gap | median 5.777, most probable 4.97, mean 7.61 keV | same
+S3 path 28.4 / 28.7 / 29.2 / 29.9 / 30.8 mm | median 5.58, 5.66, 5.77, 5.92, 6.15 (+- 0.01 to 0.02) keV; most probable 4.88, 4.93, 5.02, 5.15, 5.36 keV | same
+S4 muon momentum < 0.7 / 0.7-1.5 / 1.5-4 / > 4 GeV/c | median 4.81, 5.13, 5.64, 6.39 keV. The relativistic rise is large, so the spectrum matters | same
+S5 Heed, bare 28.3 mm slab, 11 deg, eight muon energies | median 5.70 (cluster energy) or 5.64 (electrons x 26.25 eV), most probable 4.95 or 4.92 keV | heed.sh
+S6 Geant4 option4 without PAI | median 5.85, most probable 5.21 keV: 2.5 % and 5 % high | jobs.sh (nopai)
+S7 muon entering through the board instead of the window | median 5.715 keV; X-rays 627 +- 3 | jobs.sh (flip)
+X1 X-rays > 1.5 keV, r > 5 mm, per 1e5 muons | all 613.2 +- 2.1; r > 10 mm 461; r > 20 mm 273; any r 785 | tables/rates.csv
+X2 by line, r > 5 mm | Ar 325.5 +- 1.3; Cr 34.7 +- 0.5; Fe 94.2 +- 0.8; Ni 4.3 +- 0.2; Cu 143.8 +- 0.9; continuum 10.8 +- 1.0 | same
+X3 by origin | Ar: gas (100 %). Cr, Fe, Ni: mesh (> 99 %). Cu: cathode foil 136.5, board 7.0 | same
+X4 PIXE off | 14.4 +- 1.2: continuum 9.8 to 11, Fe, Cu and Ar 1 to 2 each | same
+X5 Geant4's own PIXE | 87.6 +- 4.2: Ar 43, Cu 17, Cr + Fe + Ni 16, continuum 12 | same (g4pixe_s1)
+X6 distance r, 16 / 50 / 84 / 95 % | all 8.0, 17.6, 42, 73 mm; Ar 8.0, 17.8, 43, 72; Fe 7.7, 16.1, 36, 61; Cu 8.6, 19.4, 46, 79 | tables/distance_depth.csv
+X7 height above the mesh, 16 / 50 / 84 % | Ar 5.1, 14.1, 23.0 mm (flat); Fe 4.2, 10.9, 20.7 (towards the mesh); Cu 6.5, 16.3, 23.7 (towards the cathode) | same
+X8 deposited energy, r > 5 mm: 1.5-2.5 / 2.5-3.5 / 3.5-5 / 5-6.5 / 6.5-9 / 9-15 keV | 5.8, 334, 4.4, 121, 146, 1.2 per 1e5. The 2.5-3.5 bin has argon plus the
+   escape peaks of Fe and Cu (the photon of 2.96 keV that leaves). Bins are true energy, not smeared | tables/compact.csv
+E1 electrons, r > 5 mm, any length, same bins | 9.6, 28, 105, 151, 229, 342; above 15 keV 1,791 per 1e5 | same
+E2 electrons, compact (rms < 1.5 mm in each view and < 6.8 mm in depth = 180 ns), same bins | 1.9, 0.5, 0.7, 0.3, 0.7, 0.5; above 15 keV 18 | same
+E3 electrons, loose (rms < 3 mm, < 10 mm in depth), same bins | 4.4, 4.1, 5.0, 3.1, 7.0, 10; above 15 keV 257 | same
+K1 K cross section used (Livermore) against an independent Fano-type integral over the photoabsorption cross section | Livermore is 15-22 % higher for Ar,
+   11-16 % for Fe, 14-21 % for Cu at 1-100 MeV electron energy (equal velocity), with the same rise | xs.cc, bethe.py
+Figures: figures/fig_prediction.png (smeared spectrum, distance, height), figures/fig_scale.png (Geant4 against Heed).
+Unsmeared spectrum per line in 0.1 keV bins: tables/spectrum_true.csv.
+
+(3) HOW THE X-RAYS ARE MADE
+ For each step of a muon or an electron in any material we draw the number of K vacancies (Z >= 13) from the Livermore electron cross section at the
+ same velocity, times 20. Geant4's own atomic data turn each vacancy into a photon of weight 1/20, and Geant4 then tracks the photon. Bremsstrahlung and
+ fluorescence after photoabsorption are Geant4's own. K shells only: L lines of these elements are below 1.5 keV.
+ The energy of the photon is not taken off the track deposit. This is negligible (< 0.1 %).
+ To repeat: muons.py, build.sh, jobs.sh, heed.sh, reduce.py, ana.py. The build is in ~/.cache/bench_xray_build.
+
+(4) LIMITS
+ - Systematic error of the X-ray rate, estimated and not fitted: cross section -17/+5 %, fluorescence yields about 5 %, mass of mesh and foil about 5 %
+   (enters Fe and Cu only), steel grade open (changes Cr : Fe : Ni). The Ar : Cu ratio is safer than the absolute rate, since the cross section errors agree.
+ - Systematic error of the scale: gas density 2-3 % (Saclay's pressure is a little below 1 atm and the hall is probably warmer than 20 C, so the true value
+   is more likely lower), muon spectrum about 2 %, gap 1 %, ionisation model 1.5 %.
+ - The muon spectrum is a sea-level parametrisation (Reyna) above 0.3 GeV/c. The building and the bench are not modelled.
+ - LEFT OUT above the chamber: the top scintillator, the two upper M3 planes, the frame, and 480 mm of air (the simulation has 86 mm). Electrons from there
+   that cross with the muon are missing, so "electrons, r > 5 mm" is a lower limit. X-rays from them do not reach the gas in number. Also left out: the second chamber.
+ - Angles: straight lines through the outer M3 planes give 5.7 / 11.0 / 16.6 deg (16 / 50 / 84 %); reconstructed Run 1 tracks give 5.1 / 9.7 / 15.4. Effect on the scale < 0.5 %.
+ - Which way up the chamber stood was not found in the notes. The window-up case is used; turning it over changes the X-ray rate by 2 %.
+ - Pillars are on the old wrong grid (amplification gap only, no effect here).
+ - `close` compared n_TOF points with Geant4's own PIXE. That holds for its electrons, but not for the beam-off muons, for which Geant4's PIXE fails.
+ - Outputs: $WORK_DATA/nTof_x17/bench_xray/geant (875 MB; out/*.bin can be deleted and remade in about 20 min).

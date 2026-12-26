@@ -1,0 +1,90 @@
+FINDINGS of role eeff: how good are the tracks of A and C between 1 and 20 ms?   2026-12-26
+Runs >= 84, table stage3_r4, own triggers. "Relative" always means relative to tracks later than 30 ms. Dedicated and parasitic pulses are separate everywhere.
+
+1. ANSWER
+ 1. Parasitic pulses: A works from 3 ms (efficiency 0.75+-0.07, then 0.85-0.90), C from 2 ms (0.79+-0.08, then 0.84-0.88). Both are back at 1 within 5 % from 12 ms.
+ 2. Dedicated pulses: A is blind before 4 ms and reaches 0.44 at 6-7, 0.62 at 7-8, 0.75 at 8-9, 0.83 at 9-10 ms. C reaches 0.45 at 5-6, 0.62 at 6-7, 0.79 at 8-9 ms. Both are at 0.95 from 12 ms.
+ 3. Most of the loss is blocked channels. Crossing electrons show a further loss at 3-9 ms: C 12+-3 %, A 8+-3 %. For A another role's 12B rate shows no such loss, so for A it is not established. The cause is not known.
+ 4. The live fraction in cal/live_fraction.csv is too high before 11 ms. The referee is right. The factor is 0.87-0.95 in dedicated and about 0.955 in parasitic pulses. Rates go up by its inverse. Tracks per trigger do not change.
+ 5. False tracks matter only in dedicated pulses. The share off the fired wall group in the odd half is 21 % (A) and 25 % (C) at 3-4 ms, 6 and 8 % at 6-7 ms, and equals the parasitic share within 1.5 % from 8 ms (A) and 9 ms (C).
+ 6. Early tracks point less sharply (width of tan x 0.09 against 0.067 in A). Dedicated and parasitic pulses show nearly the same width at the same ms, so most of this comes from the particles or from something that does not depend on the intensity.
+ 7. We see no change of the drift velocity above about 1 % from 7 ms on. In A, dedicated, 4-6 ms, the slope is 3-4 % lower than in parasitic pulses.
+ 8. Earliest use for single tracks: parasitic A 3 ms, C 2 ms; dedicated A 7 ms, C 6 ms.
+ 9. Earliest use for rates with the table below: parasitic A and C 4 ms (error 5-6 %); dedicated A 7 ms, C 6 ms (error 6-7 %). Without any correction: from 12-13 ms (error 3-4 %).
+10. D with the x view alone: dedicated, odd half, 0.38+-0.09 at 8-10, 0.67+-0.09 at 10-12, 0.73+-0.09 at 14-16 and 0.89+-0.08 at 16-18 ms. It is usable for rates from 16 ms, and from 10 ms in parasitic pulses with an error of 12 %.
+
+2. TABLES
+Efficiency relative to > 30 ms (final_eff.csv, all runs; halves in final_eff_halves.csv)
+ms       A par        A ded        C par        C ded      | off the fired wall group, odd half [%]: A par, A ded, C par, C ded
+ 1-2  0.305+-0.076 0.012+-0.010 0.436+-0.109 0.023+-0.015  |   9.7  39.2  13.9  37.0
+ 2-3  0.482+-0.060 0.001+-0.001 0.786+-0.076 0.022+-0.004  |   3.0  41.2   5.4  37.4
+ 3-4  0.751+-0.070 0.004+-0.002 0.842+-0.071 0.065+-0.007  |   2.7  20.6   4.7  24.8
+ 4-5  0.849+-0.050 0.041+-0.004 0.874+-0.052 0.211+-0.014  |   3.0  14.4   5.0  14.9
+ 5-6  0.882+-0.050 0.211+-0.014 0.868+-0.052 0.447+-0.030  |   3.6   8.3   5.9  11.1
+ 6-7  0.898+-0.050 0.438+-0.028 0.881+-0.052 0.623+-0.040  |   3.7   6.3   5.2   8.3
+ 7-8  0.903+-0.050 0.624+-0.038 0.873+-0.052 0.681+-0.044  |   3.2   4.1   4.8   7.2
+ 8-9  0.905+-0.050 0.754+-0.046 0.877+-0.052 0.789+-0.051  |   3.1   4.3   4.1   6.3
+ 9-10 0.917+-0.048 0.830+-0.048 0.891+-0.049 0.828+-0.050  |   2.7   3.1   4.2   5.1
+10-11 0.935+-0.043 0.863+-0.042 0.922+-0.044 0.870+-0.044  |   2.4   2.9   3.6   4.2
+11-12 0.951+-0.038 0.919+-0.040 0.928+-0.039 0.904+-0.041  |   2.0   2.3   3.1   3.6
+12-13 0.968+-0.033 0.950+-0.036 0.958+-0.034 0.961+-0.037  |   1.6   1.8   2.7   2.8
+13-14 0.985+-0.029 0.980+-0.032 0.981+-0.029 0.942+-0.032
+14-15 0.991+-0.027 0.985+-0.030 1.004+-0.027 1.001+-0.031  |   1.4   1.5   2.4   2.4
+15-16 0.991+-0.027 1.004+-0.031 1.004+-0.027 0.993+-0.031
+16-17 0.997+-0.027 0.998+-0.030 0.999+-0.027 0.996+-0.031  |   1.4   1.4   1.9   2.2
+17-18 0.997+-0.027 0.995+-0.030 0.999+-0.027 0.995+-0.031
+18-19 0.994+-0.027 1.007+-0.031 1.000+-0.027 0.982+-0.031  |   1.4   1.5   1.8   2.0
+19-20 0.994+-0.027 0.992+-0.030 1.000+-0.027 1.001+-0.031
+
+How the efficiency is built: parasitic = working channels (eblock/table1_norm.csv, PROVISIONAL) x g, where g is fitted to crossing electrons at 3-9 ms. Dedicated = parasitic x measured ratio of pointing tracks per own trigger.
+
+What | size | status | consequence | script
+ratio dedicated / parasitic, pointing tracks per trigger | A .24 .49 .69 .83 .905 .92 .97 (5-12 ms), C .24 .51 .71 .78 .90 .93 .94 .97 (4-12 ms), +-.01 stat | established; even and odd agree | gives the dedicated efficiency if the particle mix per trigger does not depend on the intensity (ephys: tracks per proton agree within 7 %) | ratio.py
+extra loss at 3-9 ms, parasitic | C .117+-.031 (even .102+-.043, odd .136+-.045); A .085+-.029 (even .110+-.039, odd .064+-.042) | C likely; A open | included in the table with +-.05 | final.py, gvar.py
+dedicated crossing electrons against the table, 6-16 ms | ratio A .974, C 1.024; chi2 14.9/10, 16.4/10 | consistent | check of the table; only the late normalisation is shared with the fit | final.py
+hard triggers against 12B + cosmics | A parasitic 1.0-1.15 at 3-11 ms, C .83-1.07 | upper limits; captures leak in (inferred) | not used | hard.py
+spread of the ratio between 8 run groups (beyond statistics) | A 30, 15, 5, 4, 2, 5 % at 4-10 ms; C 13, 10 % at 4-6 ms, 0 after | likely | one table for all runs is not good enough before 6 ms | spread.py
+live fraction, factor on the table | dedicated .94-.95 (1.2-2 ms), .88, .94, .91, .91, .87, .89, .88, .90, .95 (2-11 ms), 1.00 later; parasitic .955+-.007 (1.5-10 ms) | established (independent support: ephys, .86-.93 at 4-10 ms) | early rates x 1/factor | livefrac.py, live2.py, live3.py
+tracks without own wall signal in triggers of other arms | <= 2 per 1000 triggers above the random rate | established for parasitic; dedicated A 3-7 ms gives a negative excess, so there the late window overestimates the randoms | none for parasitic | false.py
+rejection by the low-charge rule, tracks matched to the wall | A dedicated 48 % (5-6 ms), 16 % (6-7), 5 % (7-8); C 39 % (4-5), 17, 10, 6 % | established | part of the dedicated loss, already inside the ratio | flagloss.py
+matched tracks more than 40 mm off the capsule line | A .32-.38, C .40-.47 (parasitic, 3-8 ms) against .07 and .10 late; dedicated equal from 8 ms | established | they follow the particles, not the flash | false.py
+slope of tan x against x, dedicated minus parasitic | A -.03 to -.04 at 4-6 ms; 6-7 ms even -.037, odd -.008; |difference| < .011 from 7 ms. C -.02 at 5-6 ms, < .01 from 6 ms | likely | no velocity correction from 7 ms | quality.py
+drift time below which 90 % of the charge lies | dedicated / parasitic within 1 % from 6 ms (A) and 4 ms (C); A 4-5 ms 8-11 % shorter | likely | record end unchanged from 6 ms | quality.py
+chi2 excess, x view, dedicated / parasitic / late | A .85 / -.02 / .00 at 7-8 ms, .11 / -.07 / .01 at 10-11 ms; C .75 / .12 / -.01 and .28 / .02 / -.01 | established | do not cut on chi2 before 12 ms | quality.py
+arrival time | A dedicated 5-7 ms: 7-9 ns late, width 42 against 35 ns; from 11 ms < 1 ns and < 1 ns | established | the in-time window loses little from 7 ms | quality.py
+charge (q_rel) | dedicated about 4-9 % below parasitic of the same ms at 5-9 ms, but also 2-3 % below after 20 ms | likely | no gain correction above 5-7 % | quality.py
+X-ray points (point_like) | A dedicated 7.8, 9.7, 6.8 per 1000 own triggers at 4-7 ms, 3.1 late; triggers of other arms 7.2, 8.9, 6.1, 0.3 late | established | early points are mostly not related to the trigger | spread.py
+D, x view alone, efficiency (background share 5-7 %) | see line 10; all: dx.csv | likely; 37 acquisitions of runs 104 and 145 only | ephys: adds nothing to the reach | dx.py
+
+3. FIGURES
+fig_efficiency.png: Efficiency of A and C per ms relative to late tracks. Lines and bands are the adopted table, dotted lines the working channels, points the crossing electrons.
+  The points agree with the bands. The parasitic points were used to fit g; the dedicated points were not.
+fig_live.png: Measured live fraction divided by cal/live_fraction.csv.
+  The table is too high before 11 ms, more in dedicated than in parasitic pulses.
+fig_quality.png: Width of tan x about the capsule line, slope of tan x against x, and share of tracks off the fired wall group.
+  Dedicated and parasitic pulses converge at 7-9 ms. Both reach the late values at about 15 ms.
+fig_d_xview.png: Chamber D with the x view alone: efficiency relative to late, and signal and background shares.
+  The background stays at 4-7 %; the signal exceeds it by a factor 2 or more from 10 ms.
+
+4. OPEN
+- Cause of the extra loss. eblock's test fits (live+beta) decide whether it is recoverable. The table must then be rebuilt.
+- A: crossing electrons give 0.92+-0.03 after the channel correction; the 12B electrons above 8 MeV of ephys give .98+-.10, .96+-.09, 1.02+-.05. The two differ by about 2 sigma. The error +-.05 is meant to cover part of this.
+- A common change of the drift field in both pulse types cannot be separated from the change of the particle mix with these tests. Geant4 tracks with the early mixture would help.
+- Runs before 84 were not measured here.
+
+5. DELIVERED, rebuild (in this folder: . ./env.sh)
+Tables: final_eff.csv, final_eff_halves.csv, live_corrected.csv, ratio.csv, ratio_spread.csv, false.csv, false_odd.csv, quality.csv, xray_points.csv, dx.csv.
+$PY ratio.py; $PY final.py; $PY dx.py; $PY quality.py; $PY false.py; $PY false_odd.py; $PY spread.py; $PY gvar.py; $PY figs.py
+Live fraction: $PY livefrac.py; $PY live2.py; $PY live3.py.  Caches first, if missing: cache.py, hits.py, cross.py, cr1.py, cr2.py, tarr.py, qual.py.
+No code patch: the live fraction is a table, and live_corrected.csv holds the replacement (column live_corrected).
+
+6. CHOICES MADE AFTER SEEING THE DATA, AND WHAT I DID NOT DO
+- The model of the extra loss was changed after the first fit. The first version was a constant loss over 3-11 ms that stops at 11 ms (A .922+-.024, C .882+-.024). The final version fits 3-9 ms and lets the loss fade linearly to zero at 14 ms. The fade is an assumption.
+- gvar.py tries 8 windows. g varies between .88 and .975 (A) and between .85 and .90 (C) for windows that end by 12 ms.
+- The table uses all runs, not the odd half alone. The odd half is in final_eff_halves.csv; it differs by at most .04 from 2 ms on (C 1-2 ms: .33 against .44).
+- The errors contain systematic terms set by judgement: .04 at 3-9 ms falling to .015, and 2 % of the ratio before 10 ms.
+- The limits in lines 8 and 9 have no threshold fixed beforehand. I used: efficiency above about 0.6, off-wall share within about 3 % of the parasitic one, spread between run groups below about 5 %.
+- About 15 variations of the crossing-electron selection were looked at. They agree within about .05.
+- hard2.py (a fit of the capture leak) was unstable and is not used.
+- I expected the live-fraction table to be right. This failed.
+- I did not test stage-2 fits, angles in y in detail, or the correction acquisition by acquisition.

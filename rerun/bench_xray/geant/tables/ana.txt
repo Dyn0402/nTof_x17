@@ -1,0 +1,109 @@
+                                                                              what                   sample       n  median  median_err    mpv  mpv_err   mean
+0                                           near: deposits within 5 mm of the muon               all angles  999990   5.710       0.002  4.971    0.009  6.675
+1                                                                 total in the gap               all angles  999990   5.777       0.003  4.971    0.011  7.613
+2                                     near, no other deposit > 0.5 keV beyond 5 mm               all angles  973728   5.710       0.002  4.971    0.007  6.673
+3                                                                             near            path 28.39 mm  231701   5.580       0.005  4.883    0.022  6.524
+4                                                                             near            path 28.73 mm  384139   5.657       0.004  4.931    0.009  6.625
+5                                                                             near            path 29.23 mm  215342   5.773       0.006  5.019    0.023  6.749
+6                                                                             near            path 29.85 mm  155569   5.915       0.006  5.146    0.034  6.879
+7                                                                             near            path 30.80 mm   13238   6.153       0.022  5.361    0.082  7.155
+8                                                                             near            p 0-700 MeV/c   95612   4.812       0.007  4.134    0.029  5.826
+9                                                                             near         p 700-1500 MeV/c  220337   5.128       0.005  4.457    0.017  6.109
+10                                                                            near        p 1500-4000 MeV/c  359526   5.644       0.004  4.952    0.018  6.615
+11                                                                            near  p 4000-1000000000 MeV/c  324515   6.390       0.004  5.634    0.012  7.375
+12                                                                            near                    nopai  199995   5.852       0.005  5.208    0.019  6.789
+13                                                                            near                  flip_s1  499995   5.715       0.003  4.957    0.012  6.697
+14  Heed bare slab, 11 deg, cluster energy (counts energy of electrons that leave)            muon spectrum  120000   5.697       0.006  4.954    0.026  7.251
+15                                            Heed bare slab, electrons x 26.25 eV            muon spectrum  120000   5.644       0.013  4.919    0.019  6.838
+       sample                 line        origin      per1e5   err       n
+0        main                  all           all  613.169983  2.11  119897
+1        main             PIXE off           all   14.400000  1.20     144
+2        main       all, r > 20 mm           all  272.640015  1.47       0
+3        main           all, any r           all  785.130005  2.36       0
+4        main                 Ar K           all  325.480011  1.30   64962
+5        main                 Ar K     drift gas  325.470001  1.30   64961
+7        main                 Cr K           all   34.660000  0.46    6855
+9        main                 Cr K          mesh   34.360001  0.43    6852
+10       main                 Cu K           all  143.820007  0.91   28554
+11       main                 Cu K         board    7.000000  0.19    1399
+12       main                 Cu K  cathode foil  136.529999  0.89   27096
+14       main                 Fe K           all   94.169998  0.78   18567
+16       main                 Fe K          mesh   93.870003  0.76   18564
+17       main                 Ni K           all    4.290000  0.18     838
+19       main                 Ni K          mesh    4.190000  0.14     837
+20       main            continuum           all   10.770000  1.03     121
+21       main            continuum         board    0.700000  0.26       7
+22       main            continuum  cathode foil    0.700000  0.26       7
+23       main            continuum     drift gas    7.820000  0.88      81
+24       main            continuum          mesh    1.210000  0.35      13
+27       main       PIXE off: Ar K           all    0.700000  0.26       7
+29       main       PIXE off: Cu K           all    1.100000  0.33      11
+30       main       PIXE off: Fe K           all    1.400000  0.37      14
+32       main  PIXE off: continuum           all   10.700000  1.03     107
+33    flip_s1                  all           all  627.330017  3.13   60984
+34    flip_s1             PIXE off           all   18.400000  1.92      92
+35    flip_s1       all, r > 20 mm           all  279.549988  2.17       0
+36    flip_s1           all, any r           all  802.880005  3.55       0
+37    flip_s1                 Ar K           all  330.309998  1.87   32936
+39    flip_s1                 Ar K     drift gas  330.290009  1.87   32934
+41    flip_s1                 Cr K           all   36.180000  0.69    3561
+42    flip_s1                 Cr K          mesh   36.180000  0.69    3561
+43    flip_s1                 Cu K           all  145.949997  1.30   14481
+44    flip_s1                 Cu K         board    6.730000  0.32     654
+45    flip_s1                 Cu K  cathode foil  138.850006  1.26   13790
+47    flip_s1                 Fe K           all   95.400002  1.00    9521
+48    flip_s1                 Fe K          mesh   95.400002  1.00    9521
+49    flip_s1                 Ni K           all    4.140000  0.28     395
+50    flip_s1                 Ni K          mesh    4.140000  0.28     395
+51    flip_s1            continuum           all   15.340000  1.74      90
+52    flip_s1            continuum         board    0.800000  0.40       4
+53    flip_s1            continuum  cathode foil    0.800000  0.40       4
+54    flip_s1            continuum     drift gas   11.460000  1.51      63
+55    flip_s1            continuum          mesh    2.010000  0.63      11
+58    flip_s1       PIXE off: Ar K           all    1.000000  0.45       5
+59    flip_s1       PIXE off: Cr K           all    0.600000  0.35       3
+60    flip_s1       PIXE off: Cu K           all    1.200000  0.49       6
+63    flip_s1  PIXE off: continuum           all   15.200000  1.74      76
+64  g4pixe_s1                  all           all   87.599998  4.19     438
+65  g4pixe_s1             PIXE off           all   87.599998  4.19     438
+66  g4pixe_s1       all, r > 20 mm           all   51.599998  3.21       0
+67  g4pixe_s1           all, any r           all  102.199997  4.52       0
+68  g4pixe_s1                 Ar K           all   42.799999  2.93     214
+69  g4pixe_s1                 Ar K     drift gas   42.799999  2.93     214
+70  g4pixe_s1                 Cr K           all    4.400000  0.94      22
+72  g4pixe_s1                 Cr K          mesh    4.200000  0.92      21
+73  g4pixe_s1                 Cu K           all   17.400000  1.87      87
+74  g4pixe_s1                 Cu K         board    0.800000  0.40       4
+75  g4pixe_s1                 Cu K  cathode foil   16.600000  1.82      83
+76  g4pixe_s1                 Fe K           all   10.600000  1.46      53
+78  g4pixe_s1                 Fe K          mesh   10.400000  1.44      52
+79  g4pixe_s1                 Ni K           all    0.600000  0.35       3
+83  g4pixe_s1            continuum           all   11.800000  1.54      59
+85  g4pixe_s1            continuum  cathode foil    1.400000  0.53       7
+86  g4pixe_s1            continuum     drift gas    8.400000  1.30      42
+87  g4pixe_s1            continuum          mesh    1.000000  0.45       5
+88  g4pixe_s1            continuum   window side    0.600000  0.35       3
+89  g4pixe_s1       PIXE off: Ar K           all   42.799999  2.93     214
+90  g4pixe_s1       PIXE off: Cr K           all    4.400000  0.94      22
+91  g4pixe_s1       PIXE off: Cu K           all   17.400000  1.87      87
+92  g4pixe_s1       PIXE off: Fe K           all   10.600000  1.46      53
+93  g4pixe_s1       PIXE off: Ni K           all    0.600000  0.35       3
+94  g4pixe_s1  PIXE off: continuum           all   11.800000  1.54      59
+        line  r16   r50   r84    r95  depth16  depth50  depth84
+0       Ar K  8.0  17.8  42.8   72.2      5.1     14.1     23.0
+1       Cr K  7.1  13.5  29.1   46.6      3.6      9.4     18.9
+2       Cu K  8.6  19.4  46.3   78.9      6.5     16.3     23.7
+3       Fe K  7.7  16.1  36.4   60.5      4.2     10.9     20.7
+4       Ni K  8.3  17.5  41.3   67.4      5.6     13.0     22.7
+5  continuum  9.2  25.3  72.8  139.9      6.4     14.2     22.7
+6        all  8.0  17.6  42.2   72.7      5.0     13.8     22.9
+                                                                     what  per1e5 > 1.5 keV        err  1.5-2.5     2.5-3.5       3.5-5       5-6.5       6.5-9        9-15      15-1000
+0                                                 electrons r > 5 mm, all       2656.350098  16.290001     9.56   27.990000  104.519997  151.289993  229.369995  342.299988  1791.020020
+1  electrons r > 5 mm, compact (rms < 1.5 mm per view, < 6.8 mm in depth)         22.719999   1.440000     1.85    0.490000    0.720000    0.290000    0.670000    0.500000    18.200001
+2                                                         same, r > 10 mm          3.850000   0.460000     1.64    0.280000    0.390000    0.270000    0.370000    0.100000     0.800000
+3                                                         same, r > 20 mm          2.350000   0.330000     1.10    0.240000    0.350000    0.210000    0.150000    0.000000     0.300000
+4                                               of these from muon in gas         17.000000   1.300000     0.00    0.000000    0.200000    0.000000    0.100000    0.300000    16.400000
+5                electrons r > 5 mm, loose (rms < 3 mm, < 10 mm in depth)        290.519989   5.370000     4.36    4.090000    5.020000    3.090000    6.970000   10.400000   256.500000
+6                                                         X-rays r > 5 mm        613.169983   2.110000     5.76  334.250000    4.440000  120.730003  146.449997    1.200000     0.700000
+7                                                X-rays r > 5 mm, compact        612.900024   2.100000     5.76  334.230011    4.440000  120.709999  146.419998    1.200000     0.500000
+8                                                         same, r > 10 mm        460.700012   1.840000     4.19  250.899994    3.420000   86.330002  114.370003    1.200000     0.500000

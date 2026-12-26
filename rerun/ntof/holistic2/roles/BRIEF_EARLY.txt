@@ -1,0 +1,13 @@
+EARLY TIMES (evening of 2026-12-26). Dylan: "let's try to study what we can on the early times while we wait for the D run."
+Question: from which time after the gamma flash can chambers A and C (and D in the x view alone) be used, with which efficiency and quality, and what do we gain?
+Roles: eblock (channels that work, common mode and pedestal early), eeff (efficiency and track quality), ephys (rates, content and reach). Same rules as BRIEF.txt, with these changes:
+- Limits now: 3 processes and 10 GB per role. Condor: test clusters of at most 20 one-core jobs, only role eblock.
+- Tables: X17_PASS1_VIEW=stage3_r4 (code on main, commit 6993a39a or later). Triggers and denominators: pass1_tracks.read_triggers, denominators.
+- Dedicated (>= 6e12 protons) and parasitic pulses are ALWAYS separate. Bins of 1 ms or finer below 12 ms.
+KNOWN
+- After the flash a DREAM channel is blocked until its own recovery time: neither signal nor pick-up, sample-to-sample noise ~2 ADC. rerun/ntof/ringing/live_cm.py (docstring), roles dwave/FINDINGS.txt.
+- Share of tracks on working channels in both views, run 145 ONLY: rerun/ntof/pass2/r5/cal/acc_blocked.csv. A 5-6 ms: 0.21 dedicated, 0.96 parasitic; C 0.68, 0.98; parasitic 2-3 ms: A 0.62, C 0.87.
+- Tag and probe with the other chamber, not corrected for random probes: A 0.77, C 0.70 of late at 10-12 ms, 0.87 and 0.81 at 12-14 (rerun/ntof/holistic/roles/tracks/FINDINGS.txt T9). Lower limits.
+- Gas gain at 8.5 ms is 3 % below late (roles/dedx F19). DREAM live fraction: cal/live_fraction.csv; a referee finds it 4-8 % lower at 8-12 ms, open (ref_tables).
+- Same-chamber pairs at 8-25 ms show no common vertices beyond pairs mixed in the same slice (redo). Early captures: 270 triggers per pulse against 28 simulated: the source is NOT part of this work, and no room modelling.
+- Neutron energy at 19.5 m: 12 ms 14 meV, 5 ms 80 meV, 3 ms 0.22 eV, 2 ms 0.5 eV.

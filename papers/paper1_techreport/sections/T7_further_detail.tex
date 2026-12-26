@@ -273,6 +273,54 @@ close to $\sqrt2$ times the resolution of a single track. The separation of the 
   \label{fig:separationfull}
 \end{figure}
 
+\subsection{X-rays next to cosmic muons}\label{app:xray}
+\sectionstate{partial}{New on 2026-12-27 (Dylan: a brief discussion and a figure). Study: \texttt{rerun/bench\_xray/README.md}; statements limited to those of \texttt{rerun/bench\_xray/referee/FINDINGS.txt}. Figure: \texttt{papers/paper1\_v2/figs/make\_bench\_xray.py}.}
+A muon that crosses the chamber can remove an electron from the K shell of an atom. The atom can then emit an X-ray of
+a fixed energy: 2.96\,keV for the argon of the gas, about 6.4\,keV for the iron of the mesh, and 8.05\,keV for the
+copper of the cathode and of the board. When such an X-ray is absorbed in the drift gap, its energy is deposited within
+less than a millimeter, typically one to a few centimeters away from the muon. We therefore expect to see a point of
+charge next to the track of the muon.
+
+Since the bench records the full waveform of every strip, we can search for these points directly. We select compact
+deposits that appear in both views at the same time and with the same charge, more than 12\,mm from the muon.
+\Crefp{fig:xray}{a,b} show one such event. The track of the muon extends over the whole drift time, while the second
+deposit has the duration of a single pulse and covers a few strips. We express the charge of each point as a fraction
+of the median charge of the muons that cross the chamber at the same place. The simulated median deposit of a muon is
+5.7\,keV, so the argon line is expected at 0.52.
+
+\Crefp{fig:xray}{c} shows the charge of the points. The spectrum has a peak at $0.46\pm0.01$\,(stat.) of the
+median muon charge, both at 490\,V and at lower voltages. A spectrum that only decreases with charge does not describe
+the data (6.1 standard deviations, from the samples that were not used to choose the cuts). Compared to a broad smooth
+hump, the significance of the peak is 3.4 standard deviations. Point-like deposits in events without a reconstructed
+muon do not show the peak. The peak is about 10\,\% below the expected position of the argon line. The fit of the
+point charge explains 3 to 5\,\% of this difference, and we have not identified the origin of the rest. We
+attribute the peak to argon X-rays induced by the muon, because argon is the only abundant element of the chamber
+with a line near this energy. The energy scale alone does not prove this.
+
+At the reduced voltages there are also points with 0.8 to 1.6 times the median muon charge. This is the range in which the lines of the
+steel mesh and of the copper cathode are expected. The data do not resolve these lines, and we do not claim their
+identification. At 490\,V the signals of such points saturate the ADC, so that their charge is not reliable.
+
+The number of points is of the order of the number expected from a Geant4 simulation~\cite{Agostinelli2003Geant4,Allison2016Geant4}, in which
+we sampled the ionization of the K shell separately, because the X-ray emission model of Geant4 has no cross section
+for muons of these energies. For argon, the measured rate is between 0.3 and 1.0 of the simulated rate. This range is set by the sample and by the
+subtraction of the smooth background under the peak. The rate at 490\,V is lower than the rate at the reduced
+voltages, and we do not have an explanation for this difference. For these reasons we do not use the points to
+calibrate the energy scale. They show, however, that the chamber detects and separates a deposit of about 3\,keV next to
+a muon track.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{bench_xray}
+  \caption{Point-like deposits next to cosmic muons. (a,~b) One event of chamber~A (Run~1), as amplitude in each strip
+  and 60\,ns sample, in the X and Y views. The arrow marks the point; the other deposit is the muon. Red is positive
+  and blue is negative amplitude. (c) Charge of the points, divided by the median muon charge at the same place. Filled
+  circles: chambers A and B at 450--485\,V, points more than 12\,mm from a muon. Open squares: chamber~A at 490\,V (Runs 1 and 2),
+  shown only below 0.65, since larger charges saturate the ADC. Gray line: points in events without a reconstructed muon, at
+  450--485\,V. Dotted lines: expected positions of the argon, iron and copper lines. Error bars are statistical. The samples are not normalized to each other.}
+  \label{fig:xray}
+\end{figure}
+
 \subsection{Position resolution: the measurement in full}\label{app:positiondetail}
 We measure the position resolution from the residual between the reconstructed position of the track at the mesh
 and the reference ray. For chamber~A, this residual has a Gaussian core of 0.55\,mm in X and 0.53\,mm in Y. Only a
@@ -488,7 +536,8 @@ made. Details of the pattern are given in \cref{app:pattern}. We measure the cha
 pulsed, high-intensity facility makes likely. On the bench a discharge costs no measurable dead time
 (\cref{app:discharges}). The resistive layer also spreads the charge of each avalanche along the resistive strips. In a
 TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the
-footprint of the avalanche already cause. It therefore adds to the bias of per-strip hit times~\cite{paperIIb}. Once
+prompt footprint of the charge already cause. This prompt footprint, about 0.3\,mm, is set by the resistive strips and
+not by the avalanche~\cite{paperII}. It therefore adds to the bias of per-strip hit times~\cite{paperIIb}. Once
 the waveforms are fitted with a forward model that includes the charge spreading (\cref*{I-sec:reco}\ofI{}), this costs little.
 The view read along the resistive strips is not systematically worse than the other (\cref*{I-sec:angle}\ofI{}).
 

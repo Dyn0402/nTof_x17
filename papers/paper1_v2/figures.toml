@@ -433,3 +433,17 @@ state = "current"
 source = "papers/paper1_v2/figs/out/gas_scatter_g4.pdf"
 producer = ".venv/bin/python papers/paper1_v2/figs/make_gas_scatter_g4.py   # builds and runs gas_scatter_g4/ (Geant4 11.4.3, ~2 min) unless the per-event cache in $WORK_DATA/claude-jobs/gas_scatter_g4/ exists; --rerun forces it"
 note = "2026-12-17 (Dylan, v5 feedback on Fig. 20): Geant4 instead of the Highland/Gaussian toy, true scale, the full 30 mm design gap, panel (c) dropped. G4EmStandardPhysics_option4, 0.1 mm steps, 1e5 events per energy. Gaussian-model lines from make_gas_scatter.py at L = 30 mm. Numbers in out/gas_scatter_g4.json. fig.gas_scatter (toy, 28.2 mm) stays for v2."
+
+[fig.footprint_calc]
+title = "Technical report, app:footprint: (a) near neighbour against landing position; (b) equivalent Gaussian width against the strip offset"
+state = "current"
+source = "papers/paper1_v2/figs/out/footprint_calc.pdf"
+producer = ".venv/bin/python papers/paper1_v2/figs/make_footprint_calc.py"
+note = "2026-12-26 (Dylan: document the imaging calculation in the report). Reads papers/paper2/hits_daq/results/coupling_imaging_kernel.json (imaging_kernel.py, 2026-12-16)."
+
+[fig.bench_xray]
+title = "Technical report, app:xray: a muon with a point-like deposit in both views; charge spectrum of the points next to muons"
+state = "current"
+source = "papers/paper1_v2/figs/out/bench_xray.pdf"
+producer = "WORK_DATA=/media/ucla/work .venv/bin/python papers/paper1_v2/figs/make_bench_xray.py [extract]   # extract needs the waveforms (rerun/bench_xray/fetch.py)"
+note = "2026-12-27 (Dylan: a brief discussion and a figure in the report). Study: rerun/bench_xray/README.md; allowed statements: rerun/bench_xray/referee/FINDINGS.txt. Points with the x-y balance cut (`good`), muon more than 12 mm away. 490 V charges above 0.65 are not calibrated and not drawn."

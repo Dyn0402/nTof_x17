@@ -12,7 +12,7 @@
    "new": "so that the hit emulators can be run on windows whose truth is\nknown exactly.",
    "oldDisplay": "so that the hit emulators can be run on windows whose truth is known exactly [ref].",
    "newDisplay": "so that the hit emulators can be run on windows whose truth is known exactly.",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "2",
@@ -22,7 +22,7 @@
    "new": "(each with its fit and its residual, as for chamber~A above; 2\\,129, 6\\,119, 6\\,388 and 375 planes\nfor B, A, E and D)",
    "oldDisplay": "(the residual-bootstrap extraction of [ref]; 2 129, 6 119, 6 388 and 375 planes for B, A, E and D)",
    "newDisplay": "(each with its fit and its residual, as for chamber A above; 2 129, 6 119, 6 388 and 375 planes for B, A, E and D)",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "3",
@@ -32,7 +32,7 @@
    "new": "Over the inclined planes as a whole, the single ratio of the hit slope to the fit slope orders the four\nchambers with $D_{RC}$ on Y,",
    "oldDisplay": "Over the inclined planes as a whole the single slope ratios of [ref] order the four chambers with D_RC on Y,",
    "newDisplay": "Over the inclined planes as a whole, the single ratio of the hit slope to the fit slope orders the four chambers with D_RC on Y,",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "4",
@@ -42,7 +42,7 @@
    "new": "its model over-predicts its hit bias at\nlarge angles,",
    "oldDisplay": "its model over-predicts its hit bias at large angles [ref],",
    "newDisplay": "its model over-predicts its hit bias at large angles,",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "5",
@@ -52,7 +52,7 @@
    "new": "slope ratio 1.53 (data) / 1.54 (model) over the inclined planes}",
    "oldDisplay": "slope ratio 1.53 (data) / 1.54 (model) over the inclined planes [ref]",
    "newDisplay": "slope ratio 1.53 (data) / 1.54 (model) over the inclined planes",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "6",
@@ -62,7 +62,7 @@
    "new": "as it should be\nif the footprint across the strips includes the image of each resistive strip on the readout. The resistive strips are\n\\SI{486}{\\micro\\metre} wide on the \\SI{780}{\\micro\\metre} pad pitch, with their gaps over the pad centres, so each\nresistive strip lies over the border of two pad columns~\\cite{paperI}. The charge that lands on a resistive strip is\ntherefore seen by both columns at once.",
    "oldDisplay": "as it should be if the footprint across the strips includes the equalisation of the avalanche charge over the 550 strip width [ref].",
    "newDisplay": "as it should be if the footprint across the strips includes the image of each resistive strip on the readout. The resistive strips are 486 wide on the 780 pad pitch, with their gaps over the pad centres, so each resistive strip lies over the border of two pad columns [ref]. The charge that lands on a resistive strip is therefore seen by both columns at once.",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "7",
@@ -72,7 +72,7 @@
    "new": "A channel-map test assigns most of the",
    "oldDisplay": "A channel-map test [ref] assigns most of the",
    "newDisplay": "A channel-map test assigns most of the",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "8",
@@ -82,7 +82,7 @@
    "new": "the shape of the kernels that we fit with a footprint and a same-time term ($\\sigma_0 = \\SI{0.25}{mm}$ with\n$k_1 = 0.06$ on X, and \\SI{0.12}{mm} with $0.09$ on Y).",
    "oldDisplay": "the shape of the kernels fitted with a footprint and a same-time term (σ_0 = 0.25mm with k_1 = 0.06 on X; 0.12mm with 0.09 on Y [ref]).",
    "newDisplay": "the shape of the kernels that we fit with a footprint and a same-time term (σ_0 = 0.25mm with k_1 = 0.06 on X, and 0.12mm with 0.09 on Y).",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "9",
@@ -92,7 +92,8 @@
    "new": "a factor two to five below the 15 to 30\\,\\% of the strip-$\\mu$TPC literature. We computed the image of the\nresistive strips on the pad columns for the board as built. It gives at most 0.8\\,\\% on the far neighbour, where the\ndata's floor is 6 to 7\\,\\% on X. The floor therefore needs a further same-time process.",
    "oldDisplay": "a factor two to five below the 15 to 30 % of the strip-TPC literature, and consistent with the published fraction that a floating resistive strip images onto the adjacent readout column for this stack-up ( 1 % per side [ref]) only if a further same-time process is present.",
    "newDisplay": "a factor two to five below the 15 to 30 % of the strip-TPC literature. We computed the image of the resistive strips on the pad columns for the board as built. It gives at most 0.8 % on the far neighbour, where the data's floor is 6 to 7 % on X. The floor therefore needs a further same-time process.",
-   "status": "pending"
+   "status": "accepted"
   }
- ]
+ ],
+ "applied": "2026-12-26 (Dylan, decision page)"
 }

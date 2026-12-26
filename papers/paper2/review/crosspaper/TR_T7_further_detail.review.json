@@ -12,7 +12,8 @@
    "new": "TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the\nprompt footprint of the charge already cause. This prompt footprint, about 0.3\\,mm, is set by the resistive strips and\nnot by the avalanche~\\cite{paperII}.",
    "oldDisplay": "TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the footprint of the avalanche already cause.",
    "newDisplay": "TPC this adds, in one view, to the mixing of charge from different drift depths onto each strip that diffusion and the prompt footprint of the charge already cause. This prompt footprint, about 0.3 mm, is set by the resistive strips and not by the avalanche [ref].",
-   "status": "pending"
+   "status": "accepted"
   }
- ]
+ ],
+ "applied": "2026-12-26 (Dylan, decision page)"
 }
