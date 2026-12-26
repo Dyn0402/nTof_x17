@@ -1,0 +1,29 @@
+# chamber D with live_cm in a time window (rerun/ntof/pass2/r5/README.md); one acquisition per job, 1 core
+#   condor_submit live_window.sub code=$HOME/x17rerun/code_<commit> jobfile=jobs_liveD.txt logdir=log_liveD
+if ! defined window
+  window = 18 30
+endif
+if ! defined times
+  times = /eos/experiment/ntof/data/x17/dwave_test_2026-12-26/trigger_times
+endif
+if ! defined flavour
+  flavour = workday
+endif
+if ! defined maxmat
+  maxmat = 600
+endif
+executable     = $ENV(HOME)/x17rerun/ntof/liveD/live_window.sh
+arguments      = $(code) $(args)
+output         = $(logdir)/$(Cluster).$(ProcId).out
+error          = $(logdir)/$(Cluster).$(ProcId).err
+log            = $(logdir)/liveD.log
+request_cpus   = 1
+request_memory = 2000
+request_disk   = 4 GB
+environment    = "NTOF_JOBS=1 PYTHONDONTWRITEBYTECODE=1 LIVE_WINDOW='$(window)' LIVE_TIMES=$(times)"
++JobFlavour    = "$(flavour)"
+max_retries    = 2
+should_transfer_files = NO
+requirements   = (Machine != "b9g42p2031.cern.ch")
+max_materialize = $(maxmat)
+queue args from $(jobfile)

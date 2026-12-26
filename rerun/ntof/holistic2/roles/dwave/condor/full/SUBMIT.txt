@@ -1,0 +1,9 @@
+# Targeted pass: chamber D, 18-30 ms, live_cm, 3227 beam acquisitions. Everything is on lxplus already; the size record of the test cluster 4894165 is OK.
+ssh lxplus 'cd ~/x17rerun/ntof/liveD && condor_submit live_window.sub code=$HOME/x17rerun/code_dwave1226 jobfile=jobs_window.txt logdir=log_liveD'
+# 1 core, 2000 MB, workday, at most 600 jobs at once (maxmat=...). 1.9 h per job (longest 2.2 h in the test, up to ~2.6 h expected). ~6,000 core-hours, ~10 h at 600 cores.
+# code_dwave1226 = code_9aef4870 (the code of D in pass 2) + ntof_reco.py and ringing/live_cm.py of live_cm.patch.
+# Output: /eos/experiment/ntof/data/x17/july_beam/Analysis_pass2_liveD/stage2/
+# Not in the list: six acquisitions without times or with < 25 late triggers (r5/cal/no_live.txt), and the cosmic runs.
+# Afterwards, with the patch applied on main (environment as in pass 2: X17_W_STRIP=35.1, WORK_DATA):
+rsync -a --include='*/' --include='*.candidates.parquet' --include='*.meta.json' --exclude='*' lxplus:/eos/experiment/ntof/data/x17/july_beam/Analysis_pass2_liveD/stage2/ $WORK_DATA/ntof_pass2/stage2_liveD/
+.venv/bin/python rerun/ntof/pass2/r5/merge_live.py --live $WORK_DATA/ntof_pass2/stage2_liveD --out <new directory>/stage3_r5 --live-code dwave1226 --jobs 4

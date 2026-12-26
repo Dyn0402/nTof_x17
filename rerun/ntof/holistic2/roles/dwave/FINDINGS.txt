@@ -1,0 +1,113 @@
+CHAMBER D BEFORE 26 ms. Role dwave, round 2, 2026-12-26. Folder: /media/ucla/work/ntof_pass2/holistic2/dwave/
+Samples: 37 D acquisitions (24 of run_145, 13 of run_104), 8 more from other periods. "Pointing" = gated track, wall signal, < 40 mm from the capsule axis.
+Cuts were chosen on even acquisitions and are quoted on odd ones, unless "all" is written. Errors are statistical. M measured, I inferred.
+
+
+UPDATE 2026-12-26 19:00 (targeted pass, wrong fits, stage 3). Where it differs from the text below, this part is valid.
+ A. WINDOW. ntof_reco.py --window-ms 18 30 --trigger-times FILE restricts the fits only; pedestal, noise and common mode use every trigger.
+    Against the full live_cm run the windows, seeds and noise are equal in every compared acquisition. The fits are identical (0-2 of ~2000 differ) in the 7 acquisitions where both ran on the same
+    type of computer. On another type 1-2 % of the paired views move by > 0.5 mm, with or without the window (12 acquisitions). Pass 2 has the same spread (I). ident.py, nodes.py, nodes.csv
+ B. SIZE. Test cluster 4894165: 20 of 20 jobs good, 1.9 h median, 2.2 h longest, CPU 99 %, 1.2 GB. 3227 acquisitions with 4.36 million triggers: ~6,000 core-hours. condor_budget: OK.
+ C. STEP AT 30 MS (37 acquisitions, after 30 ms, live_cm / pass 2): rate +2.3+-0.4 %; the shape cut costs 3.1+-0.2 %, net -0.9+-0.5 %. Median charge -5.4+-0.7 % (even and odd equal), removed
+    from q_rel in the merge, not from q_total. Mean angle change < 0.001. step30.py, gq.py, step30.csv. My expectation of < 2 % in charge failed.
+ D. WRONG FITS. Charge on blocked strips is free in the fit, so a fit can slide into a blocked region, mostly in y. Usual place: next to a blocked block, where a few channels show an edge of a real track.
+    Share of final pointing tracks without support (< 2 working channels above 3.5 sigma, or none above 5, in the column), 20 acquisitions, all times 18-30 from the window run:
+      time [ms]      18-20   20-22        22-24          24-26   26-30   after 30
+      pass 2         0.68    0.39+-0.03   0.042+-0.012   0.000   0.004   0.006
+      live_cm + cut  0.09    0.17+-0.03   0.012+-0.006   0.000   0.001   0.003 (22 acquisitions)
+      with the rule  0.00    0.01         0.006          0.000   0.001   -
+    The shape cut hardly removes them, the strip limit only wide windows. The new rule (supported() in live_cm.py) makes such a fit implausible. It removes 47 of 628 pointing events at 18-24 ms, 1 is won.
+    Supported pointing tracks at 20-24 ms: 411 in pass 2, 511 with live_cm, cut and rule (+24 %). This replaces 442 -> 500 as the gain. ruleeff.py, ruleeff.csv
+    Another class stays: a fit on noise while a stronger cluster is elsewhere, 3.6 % at 20-22 ms, ~1 % at 22-26 ms, 0.6 % late (many of these are events with two tracks). wrong2.py
+    The dashed line of the old display showed only the position at the mesh. The three events (fig_wrong.png): 18718 y is a fit on residual noise at 202 mm, the real track is the second candidate; it was in
+    my count of gained tracks, and the acceptance |tan| < 0.5 of stage 3 removes it. The rule does not catch it. 23487 x is a real faint track, y is noise; d_faint and the shape cut remove it.
+    21039 y lies on one real channel at a blocked edge with a window of 86 strips; the strip limit and the rule remove it.
+ E. STAGE 3. rerun/ntof/pass2/r5/merge_live.py. Closure: fed with the pass-2 candidates it returns all columns of stage3_r4 exactly (96,971 rows, closure.py). In the four test sub-runs all rows outside
+    the window are unchanged. New columns live_src, d_shape_ok, acc_blocked, gated_r4; gated and d_early are redefined. The shape cut also acts on the pass-2 rows of D before 18 ms.
+    acc_blocked at 5-6 ms: A 0.21 in dedicated and 0.96 in parasitic pulses, C 0.68 and 0.98; at 8-9 ms A 0.82 and 0.99, C 0.94 and 0.99 (run 145 only).
+ F. LIMIT. D / A over acc_blocked is flat from 24 ms. At 20-24 ms it is 0.84+-0.05 of the late value, so the working channels do not explain all of the loss. My expectation (flat within 10 %) failed.
+    D is good for rates from 24 ms, and for tracks from 20 ms. fig_step30.png (20 acquisitions, rule on), ruleeff.csv, step_final.csv
+ G. Submission: condor/full/SUBMIT.txt, condor/full/jobs_window.txt (3227 rows).
+
+(1) THE ANSWER
+ 1. Yes, we can remove the oscillation. It does not bring back the tracks before ~20 ms, because their charge is not in the waveforms.
+ 2. After the flash each channel is blocked. It shows no signal and no oscillation (noise 2 ADC) until its own recovery time, which lies between 2 and 28 ms.
+ 3. A late track placed at 12-14 ms would lie on working channels of both views in 4 % of the cases, at 18-20 ms in 14 %, at 20-22 in 53 %, at 22-24 in 90 %, at 24-26 in 99 %.
+ 4. The oscillation is permanent pick-up. Pass 2 fails early because its 64-channel median follows the blocked channels, so the working channels keep the full wave.
+ 5. The new treatment (live_cm) takes the common mode, pedestal and noise from working channels, and tells the fit which channels are blocked.
+ 6. With live_cm and one cut on the tracks, the share without a wall signal falls from 58 to 7 % at 20-22 ms and from 16 to 3 % at 22-24 ms (late: 2 %).
+ 7. Pointing tracks at 20-24 ms rise from 442 to 500 (odd half) although the false ones are gone. After 30 ms they rise by 2 %; there is no net loss.
+ 8. D can be used from 22 ms as it is, and from 20 ms with the acceptance of the blocked channels. Before 20 ms D has no two-view tracks worth using.
+ 9. The x view recovers earlier. Tracks in x alone stand above background from ~10 ms, with signal/background 2.8 at 12-14 ms and 7.6 at 18-20 ms.
+10. The patch is ready and reproduces the test exactly. All of D with beam costs ~30,000 core-hours. The lead submits.
+
+(2) RESULTS
+ what | size | status | consequence | script
+ a. Blocked share of channels, x / y (M, 3 runs) | 12-14 ms 0.48 / 0.64, 20-22 ms 0.29 / 0.35, after 26 ms ~0.02 | established | cause of the lost efficiency | a2.py, a3.py
+    The recovery time of a channel repeats between runs (correlation 0.95-0.99).
+ b. Recovery against pulse intensity (M), 80 % of channels working, 4e12 / 8e12 protons | D x 21.5 / 23.5, D y 21.5 / 22.5; A x 4.5 / 8.5, A y 5.5 / 11.5; C 2.5 / 7.5 ms (bins of 1 ms)
+      | established | A and C also lose early tracks | a9.py, recovery_vs_intensity.csv
+ c. Acceptance of the working channels (M) | D 0.037 (12-14), 0.143 (18-20), 0.531 (20-22), 0.901 (22-24), 0.989 (24-26). A 0.64 (5-8), 0.91 (8-10), 0.97 (10-12), 0.98 (12-14). C 0.89, 0.97, 0.99, 1.00
+      | established | correct early rates of A and C | b1.py, b2.py, acceptance_blocked.csv
+ d. The oscillation (M) | period 350-375 ns; rms of the common mode 110 (x) and 135-150 ADC (y) after 22 ms; equal in all blocks of a view (correlation 1.00); x-y correlation 0.4-0.7; random phase from trigger to trigger
+      | established | it is not ringing after the flash | a1.py, a8.py
+    One common wave per view and a fixed factor per channel remove it in most channels. About 50 noisy channels per view need two more fixed patterns (noise 59-83 -> 15 ADC in x, 28 -> 15 in y). a7.py
+    A damped sinusoid was not fitted, since the amplitude does not fall inside the window or with time.
+ e. Gas gain or voltage sag as the cause (M) | charge of single clusters at 20-26 ms: x 1390-1670 against ~1700 late, y 760-1310 against ~1450 | refuted as the main cause; a smaller y charge is likely | b1.py
+ f. Second fault of pass 2 (M) | pedestal and noise come from the first 300 triggers, when many channels are blocked: noise 2-4 times too small in ~100 channels per view | established
+      | false hits at all times, also in "permanently oscillating" channels | a5.py. For A and C the same is possible, not tested.
+ g. Injection of 360 real late tracks into D triggers without a wall signal (M) | found in both views 0.00 (12-16), 0.07 (16-20), 0.43 (20-22), 0.80 (22-24), 0.98 (24-30), 1.00 (> 35 ms)
+      | charge kept to 0.95-1.03, median angle change 0.003-0.014 | established | losses follow the blocked channels | inj.py, inj_ev.py
+    inj/result.parquet also holds a "pass2" row. It used another seeder than pass 2 did, so it is not a fair comparison. Do not quote it.
+ h. Judgement on the odd half, same cuts for both chains (M) | judge_final.csv, clean2.py, figjudge.py | established
+      time [ms]                    12-16        18-20        20-22        22-24        24-26        26-30        30-76
+      no wall signal, pass 2       0.69+-0.02   0.62+-0.02   0.58+-0.02   0.16+-0.02   0.04+-0.01   0.03+-0.01   0.017
+      no wall signal, live + cut   0.28+-0.04   0.08+-0.03   0.07+-0.02   0.03+-0.01   0.02+-0.01   0.02+-0.01   0.017
+      pointing, pass 2             60           98           175          267          326          675          4073
+      pointing, live / live + cut  67 / 52      78 / 62      229 / 197    318 / 303    352 / 335    689 / 655    4168
+      D / A, pass 2                0.06+-0.01   0.18+-0.02   0.32+-0.03   0.51+-0.04   0.62+-0.04   0.69+-0.03   0.70
+      D / A, live + cut            0.05+-0.01   0.12+-0.02   0.36+-0.03   0.58+-0.04   0.64+-0.05   0.67+-0.03   0.72
+    Before 22 ms part of the pass-2 "pointing" tracks are false tracks in a trigger with a wall signal.
+    The cut: |ln(q_x/q_y) + 0.07| < 1.2 and at most 60 strips per view, used before 30 ms only. Charge on blocked strips is free in the fit, which makes such tracks. Seven versions of the cut were compared on the even half.
+ i. Repeat rate at one place, neighbouring triggers (M, all) | pass 2 0.11-0.36 before 22 ms; live + cut 0 of the few pairs left at 12-30 ms | likely, few pairs | judge_final.csv
+ j. After 30 ms (M, all) | 7825 pointing tracks in both chains, 559 only in pass 2, 723 only in live_cm. 3.9 % of the pass-2 ones have no live track at all; 5.9 % the other way round
+      | established | no net loss, but 4 % of the tracks change | the median of the angle change is 0.000, 68 % within 0.005 (x) and 0.008 (y); chi2/dof in y 9.2 -> 3.0
+ k. x view alone (M, odd) | net share of D triggers with an x track on the capsule line 0.161+-0.011 (12-14), 0.262+-0.014 (16-18), 0.343+-0.015 (18-20), 0.517+-0.007 late; background 0.06, 0.06, 0.05
+      | likely useful for yields and one angle | new use of D from ~10-12 ms | xonly.py, xonly.csv
+ l. Other periods (M, one acquisition each) | runs 79, 81, 88, 118, 160: same behaviour, no loss after 30 ms | likely | era_tracks.parquet
+    Cosmic runs 80, 89, 149: events good in both views 588 / 577 / 616 with live_cm against 400 / 586 / 696 in pass 2. Run 149 loses 11 %, not explained. Keep pass 2 for cosmic runs.
+ MY EXPECTATION AND THE RESULT: I expected fewer than 25 % false tracks at 8-20 ms. That failed (57, 37, 40 and 26 % without the cut in the four slices). The gain at 20-26 ms and the late change were as expected.
+
+(3) FIGURES
+ fig_recovery_map.png         When each strip of D works again, and the area that works in both views. Most of the area returns between 20 and 25 ms.
+ fig_blocked_acceptance.png   Share of late tracks that would fit on working channels, for A, C and D. The seen D tracks follow this curve after 18 ms.
+ fig_display_false_removed.png  Five false pass-2 tracks at 9-19 ms, before and after. The wave disappears and most channels are blocked (grey).
+ fig_display_gained.png       Five triggers at 20-23 ms with a track that live_cm finds and pass 2 fits at a wrong place or misses.
+ fig_display_late.png         Five triggers after 30 ms. The tracks stay the same and the wave is gone. In 23508 a group of noisy channels keeps its wave (0.1-0.9 % of triggers).
+ fig_judge.png                False share, pointing tracks, D / A and repeat rate against time, for pass 2 and live_cm (all 37 acquisitions).
+ fig_injection.png            Injected late tracks found again by live_cm. The losses follow the share of charge on working channels.
+ fig_xonly.png                Tracks in the x view alone, with the background from triggers of A.
+
+(4) OPEN, AND WHAT EXISTING DATA WOULD DECIDE IT
+ - Pointing D / A relative to late is 0.80 at 22-24 and 0.89 at 24-26 ms, against 0.90 and 0.99 from the working channels. The full D pass will show whether this 10 % is real (errors now 7 %).
+ - The 11 % loss in cosmic run 149. A track-by-track comparison of the test output era/run_149 with pass 2 decides it.
+ - Many channels of D's dead list carry normal signals after live_cm (y 44 of 61, x 46 of 154). A new list needs a check on all of D. d1.py
+ - Whether the pedestal fault (f) also hurts A and C. Their waveforms decide it.
+ - Why the front end is blocked. The dependence on pulse intensity points to the charge of the flash (I).
+ - Acquisitions with fewer than 25 triggers with a working plane stop with a message (6 of 3233). They keep pass 2, and D before 26 ms is dropped there. This stopped one test job, which ran after the limit went from 50 to 25 (shortref.py).
+
+(5) DELIVERED
+ live_cm.patch   new option --ringing live_cm in rerun/ntof/ntof_reco.py (off by default, in no recipe), module rerun/ntof/ringing/live_cm.py, test rerun/ntof/tests/test_live_cm.py. Applies to main 7e2586e4.
+     git apply live_cm.patch && .venv/bin/python -m pytest -q rerun/ntof/tests/test_live_cm.py      (3 passed)
+     The patched code gives the same 83 candidates as the condor test in 36 events (differences 0). It also writes <name>.channels.npz: the working channels of every trigger, for efficiencies.
+ condor/full/jobs_liveD.txt, condor/full/SUBMIT.txt   3233 rows (output Analysis_pass2_liveD), submit lines. 1 core, 3 GB, 6.5-13.2 h per job, ~30,000 core-hours, ~2.3 days at 600 cores.
+ Flag for the EXISTING tables, if D is not redone: flag.py. A track must have two channels above 3.5 sigma, one of them above 5, in both views after live_cm.
+     Odd half: at 20-24 ms the share without a wall signal falls from 0.40 to 0.05 and 86 % of the pointing tracks stay; after 30 ms 99.5 % stay. Needs the waveforms (~30 s per acquisition). D is then usable from 22 ms.
+ acceptance_blocked.csv, recovery_vs_intensity.csv, recovery_time.npz, judge_final.csv, xonly.csv
+ Rebuild (after `. ./env.sh`): bash pull.sh; $PY ev.py live; $PY clean2.py; $PY xonly.py; $PY figjudge.py; $PY figmap.py; $PY disp.py 1
+
+(6) NOT DONE
+ - `condor_budget size`, the last look at the job logs and `lxops alerts`: the lxplus login was refused at 16:05, so I stopped using it. All 65 outputs of the tests that count are on EOS. Run time is from their time stamps.
+ - The stage-3 steps for the new D tables (kappa, angle map, r4 gain map, arrival time). The late angles do not move, so the present maps should hold (I).
+ - The cut above is not in the patch; it belongs in stage 3 with the d_early flag.
+ - The dependence of (h) on pulse intensity. Only the recovery time was split.

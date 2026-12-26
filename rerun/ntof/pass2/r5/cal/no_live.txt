@@ -1,0 +1,7 @@
+# D acquisitions without live_cm output: no trigger has a time since the flash, or fewer than 25 late triggers (no reference). They keep the rows of pass 2 (d_early stays set)
+run_86_stat090_0008 260727_23H39_011
+run_108_stat090_0000 260731_00H03_000
+run_112_stat090_0000 260731_09H51_000
+run_116_stat090_0012 260801_05H12_012
+run_130_stat090_0004 260803_22H10_002
+run_156_stat090_0023 260809_07H37_004

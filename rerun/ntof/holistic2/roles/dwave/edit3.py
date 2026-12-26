@@ -1,0 +1,5 @@
+s=open('live_cm.py').read()
+s=s.replace("NSIG, GAP_BRIDGE = 5.0, 4  ","NSIG, NSIG_NB, GAP_BRIDGE = 5.0, 3.5, 4  ").replace("hit threshold; blocked","hit threshold (3.5 for the direct neighbours of a hit); blocked")
+s=s.replace("    out=[]\n    for feu in feus:","    out=[]; pm=wio.strip_position_map(cfg)\n    for feu in feus:\n        o=np.argsort(pm[feu]); o=o[np.isfinite(pm[feu][o])]",1)
+s=s.replace("ok=(sig>=NSIG)&~r.ref.never&~((mn<-NSIG*nz)&(-mn>.5*amp)); ch=","good=~r.ref.never&~((mn<-NSIG*nz)&(-mn>.5*amp)); ok=(sig>=NSIG)&good; h=ok[o]; nb=np.zeros(512,bool)\n            nb[o]=np.r_[False,h[:-1]]|np.r_[h[1:],False]; ok|=nb&good&(sig>=NSIG_NB); ch=")
+open('live_cm.py','w').write(s)

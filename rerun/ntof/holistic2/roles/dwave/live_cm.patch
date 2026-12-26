@@ -1,0 +1,833 @@
+diff --git a/docs/PARAMETERS.md b/docs/PARAMETERS.md
+--- a/docs/PARAMETERS.md
++++ b/docs/PARAMETERS.md
+@@ -168,6 +168,11 @@
+ | `t_arr_ns`, `t_arr_err_ns` (r4) | A, C, D | arrival time of the track against its trigger, from t0 and the 5–95 % charge times of both views (weights in `cal/arrival.json`); 0 = in time. The 68 % resolution is 38 (A), 57 (C) and 64 ns (D). The error is a table in charge and compactness. **Early tracks are compressed**: a track 150–300 ns before its trigger reads only about 115 ns early (late tracks are right to 10 ns), so a 90 % cut rejects 98 / 95 / 86 % (A, C, D) of tracks 150–300 ns late but only 89 / 62 / 62 % of the early ones (ref_tables 2026-12-26). Take a random rate from the late side only. Do not use it for `point_like` tracks. In digitised simulation the start time is drawn from data tracks, so the simulated single-track width is about √2 too large |
+ | `x_f`, `y_f`, `f_min`, `point_like` (r4) | per track | share of the fitted charge in the densest 180 ns of the drift column, per view, and the smaller of the two. `point_like` = `f_min` ≥ 0.85: an absorbed X-ray or another local deposit. It removes 0.45 (A) and 0.15 % (C) of simulated single electrons. A flag only, never in `gated` |
+ | `corner_fake`, `d_early`, `x_/y_chi2_ex`, `chi2_ex` (r4) | per track | Flags only. `corner_fake` = areas where noisy strips make false tracks, own scintillators in 20–50 % (`cal/corners.csv`, A and B). `d_early` = chamber D before 26 ms. `*_chi2_ex` = ln(χ²/dof) minus its median at the same charge of that view and chamber (`cal/chi2_ref.csv`); `chi2_ex` is the larger of the two |
++| n_TOF analysis view r5 (`stage3_r5/`; `rerun/ntof/pass2/r5/merge_live.py`) | per sub-run table | r4 with the D rows from 18 to 30 ms taken from the reconstruction with `--ringing live_cm` (pedestal, noise and common mode from the channels that work in that trigger; blocked channels are censored). All other rows are those of r4. |
++| `live_src`, `d_shape_ok`, `gated_r4` (r5) | per track | `live_src` 1 = row from live_cm. `d_shape_ok`: D before 30 ms, abs(ln(q_x/q_y) + 0.07) < 1.2 and at most 60 strips per view; it removes 3.1 ± 0.2 % of the good late tracks. `gated` = `gated_r4` and `d_shape_ok`. `d_early` is D before 20 ms for live rows, before 26 ms for the others. |
++| `acc_blocked` (r5) | A, C, D, beam | Expected share of tracks on working channels in both views, from `r5/cal/acc_blocked.csv` (chamber, pulse class, time), relative to late times. Divide a rate by it. Null for D rows of pass 2 before 30 ms. |
++| `LIVE_LN_GAIN` = −0.054 (`merge_live.py`) | D live rows | The median charge of D is 5.4 ± 0.7 % lower with live_cm (tracks after 30 ms, 37 acquisitions). It is taken out of `ln_gain` and `q_rel`, not of the charges. |
++| `SUPPORT` (`rerun/ntof/ringing/live_cm.py`) | D with live_cm | A fit whose column crosses blocked strips needs two working strips above 3.5 σ and one above 5 σ within 2 mm of the column, otherwise it is not plausible. |
+ | n_TOF trigger list (`pass1_tracks.read_triggers`, `denominators`; `$X17_TRIGGERS`) | per recorded trigger | all 25,567,702 triggers of the 293 production sub-runs. 291,328 have no Micromegas hit (`no_mm_hit`), almost all after 20 ms, and these have no n_TOF flags. `denominators(edges_ms, arm=…)` gives recorded and dead-time-free triggers, pulses and protons per slice from 1.05 to 74 ms, with the voltage exclusions of that chamber taken out (`cal/live_fraction.csv`) |
+ | capsule source (`pass1_tracks.SOURCE_XZ_MM`) | global x, z [mm] | (−10.9, −4.5): x from the A/C late band crossings, z from D (±1). Miss distances in focus scans, `capsule_point`, `dca_source_mm` and the pose fit's z (`capsule_pose.Z_BD`) use it; `$X17_SOURCE_XZ` overrides |
+ | band crossing (`capsule_tof.crossing`) | per sample | MAD-clipped line fit, then refit twice within `WINDOW_MM` 100 mm of the crossing (robust to 40 % background on A/C, audit 3.1). `tilt`: D at ≥ `D_MIN_MS` 25 ms with the wall. `FOOT_SIM` A 16.35, C 17.3 (was 16.4). Pose `chi2_x` adds each toy crossing's library error in quadrature to `SIG_X_SYS` 1.0 |
+diff --git a/rerun/ntof/ntof_reco.py b/rerun/ntof/ntof_reco.py
+--- a/rerun/ntof/ntof_reco.py
++++ b/rerun/ntof/ntof_reco.py
+@@ -66,11 +66,19 @@
+     ap.add_argument('--hits-dir', default='combined_hits_root', help='hits generation dir name under the sub-run')
+     ap.add_argument('--events', default=None, help='text file of event ids: fit only these (studies; seeding still '
+                                                    'runs over every tag, so the seeded-but-not-listed count is kept)')
++    ap.add_argument('--window-ms', type=float, nargs=2, default=None, metavar=('LO', 'HI'),
++                    help='fit only triggers with LO <= time since the flash < HI [ms]; needs --trigger-times. Pedestal, noise, '
++                         'common mode, hits and seeds still use every trigger, so the fits are those of the full run')
++    ap.add_argument('--trigger-times', default=None,
++                    help='parquet of the sub-run with event_id and t_since_flash_ns (the clock stage 3 uses; '
++                         'rerun/ntof/pass2/r5/trigger_times.py)')
+     ap.add_argument('--recipe', choices=sorted(NR.RECIPES), default=NR.DEFAULT,
+                     help='the pass configuration of the chamber (rerun/ntof/ntof_recipe.py); pass1 = every switch off')
+-    ap.add_argument('--ringing', choices=('recipe', 'none', 'deflect_hits'), default='recipe',
++    ap.add_argument('--ringing', choices=('recipe', 'none', 'deflect_hits', 'live_cm'), default='recipe',
+                     help='roadmap 4.10: deflect_hits = the gated A/C ringing correction of the waveforms '
+                          '(rerun/ntof/ringing/deflect.py) and the hits it no longer supports dropped. '
++                         'live_cm = common mode, pedestal and noise from the working channels, blocked channels censored '
++                         'per event (rerun/ntof/ringing/live_cm.py; made for D, in no recipe). '
+                          'Default: the recipe\'s value for the chamber')
+     ap.add_argument('--headon-rescue', action=argparse.BooleanOptionalAction, default=None,
+                     help='roadmap 4.5: wft_beam.HEADON_RESCUE_BEAM (2-strip seeds and the whole-plane rescue window). '
+@@ -89,6 +97,8 @@
+     from wft import diag
+     rec = NR.install(a.arm, a.recipe, headon_rescue=a.headon_rescue)
+     ringing = rec['ringing'] if a.ringing == 'recipe' else a.ringing
++    if bool(a.window_ms) != bool(a.trigger_times):
++        raise SystemExit('--window-ms and --trigger-times go together')
+     rows = registry_rows(a.run, a.subrun)
+     rows = [r for r in rows if r['excluded'] != 'True']
+     if not rows:
+@@ -120,14 +130,26 @@
+             raise SystemExit('--ringing deflect_hits is for A and C (rerun/ntof/ringing/README.md: not on D)')
+         extra['phase4']['ringing_stats'] = DF.install('gated')
+         DF.install_hits_filter(wb, cfg)
++    if ringing == 'live_cm':
++        from rerun.ntof.ringing import live_cm
++        live_cm.install_beam(wb, cfg, sidecar=a.out.replace('.parquet', '.channels.npz'))
++        extra['phase4']['live_cm'] = live_cm.settings()
+     allow = None
+     if a.events:
+         ids = {int(x) for x in open(a.events).read().split()}
+         allow = {t_: ids for t_ in tags}          # event ids run on across a sub-run's acquisitions: no collision
+         extra['events_file'] = os.path.abspath(a.events)
++    if a.window_ms:
++        # only the fits are restricted: hits, seeds, pedestals, noise and common mode use every trigger, as without it
++        import pandas as pd
++        lo, hi = a.window_ms
++        tt = pd.read_parquet(a.trigger_times, columns=['event_id', 't_since_flash_ns'])
++        ids = set(tt.event_id[(tt.t_since_flash_ns >= lo * 1e6) & (tt.t_since_flash_ns < hi * 1e6)].astype(int))
++        allow = {t_: ids & allow[t_] if allow else ids for t_ in tags}
++        extra['window_ms'] = dict(lo=lo, hi=hi, trigger_times=os.path.basename(a.trigger_times), n_triggers=len(ids))
+     t = time.time()
+     df = wb.reconstruct_subrun(cfg, a.bundle, a.out, jobs=a.jobs, limit_per_tag=a.limit_per_tag,
+-                               allow_events=allow, allow_meta=dict(source=a.events) if allow else None,
++                               allow_events=allow, allow_meta=dict(source=a.events or a.trigger_times) if allow else None,
+                                allow_bow=True, min_strips=MIN_STRIPS, extra_meta=extra, seed_source=a.seed)
+     dt = time.time() - t
+     print(f'[ntof] {len(df):,} events in {dt:.0f} s wall ({a.jobs} workers): '
+diff --git a/rerun/ntof/pass2/r5/cal/acc_blocked.csv b/rerun/ntof/pass2/r5/cal/acc_blocked.csv
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/pass2/r5/cal/acc_blocked.csv
+@@ -0,0 +1,181 @@
++arm,cls,lo,hi,ms,n,acc,err
++A,ded,1.0,2.0,1.5,130,0.05653846153846154,0.009495133573559883
++A,ded,2.0,3.0,2.5,88,0.0,0.0
++A,ded,3.0,4.0,3.5,81,0.004320987654320988,0.0020026084194454735
++A,ded,4.0,5.0,4.5,109,0.0408256880733945,0.006963484731948439
++A,ded,5.0,6.0,5.5,103,0.21310679611650485,0.017328765264202503
++A,ded,6.0,7.0,6.5,86,0.45348837209302323,0.022631145350144863
++A,ded,7.0,8.0,7.5,101,0.658910891089109,0.01805377061633683
++A,ded,8.0,9.0,8.5,82,0.8146341463414632,0.012970672129843007
++A,ded,9.0,10.0,9.5,97,0.8850515463917525,0.010184217828057996
++A,ded,10.0,11.0,10.5,96,0.9333333333333332,0.005622765963120233
++A,ded,11.0,12.0,11.5,84,0.9607142857142857,0.005156155115883433
++A,ded,12.0,13.0,12.5,96,0.9708333333333333,0.004544291451406
++A,ded,13.0,14.0,13.5,78,0.9814102564102564,0.003546580568953691
++A,ded,14.0,15.0,14.5,78,0.992948717948718,0.0021830102179530592
++A,ded,15.0,16.0,15.5,67,0.9940298507462686,0.002261307098032424
++A,ded,16.0,17.0,16.5,70,0.9964285714285714,0.0015502048790757715
++A,ded,17.0,18.0,17.5,60,0.9983333333333333,0.0011684812361551667
++A,ded,18.0,19.0,18.5,62,1.0,0.0
++A,ded,19.0,20.0,19.5,57,1.0,0.0
++A,ded,20.0,21.0,20.5,44,1.0,0.0
++A,ded,21.0,22.0,21.5,61,1.0,0.0
++A,ded,22.0,23.0,22.5,55,1.0,0.0
++A,ded,23.0,24.0,23.5,47,1.0,0.0
++A,ded,24.0,25.0,24.5,53,1.0,0.0
++A,ded,25.0,26.0,25.5,44,1.0,0.0
++A,ded,26.0,27.0,26.5,39,1.0,0.0
++A,ded,27.0,28.0,27.5,34,1.0,0.0
++A,ded,28.0,29.0,28.5,44,1.0,0.0
++A,ded,29.0,30.0,29.5,31,1.0,0.0
++A,ded,30.0,76.0,40.0,1038,1.0,0.0
++A,par,1.0,2.0,1.5,91,0.4362637362637362,0.02950617093696463
++A,par,2.0,3.0,2.5,58,0.617241379310345,0.031342991686425056
++A,par,3.0,4.0,3.5,57,0.8175438596491227,0.014186991247664264
++A,par,4.0,5.0,4.5,62,0.9306451612903227,0.007394135511687636
++A,par,5.0,6.0,5.5,66,0.9583333333333335,0.005771820190711792
++A,par,6.0,7.0,6.5,66,0.9727272727272728,0.0047282588177193245
++A,par,7.0,8.0,7.5,51,0.9745098039215687,0.0054901960784313735
++A,par,8.0,9.0,8.5,65,0.9892307692307691,0.003551189483196037
++A,par,9.0,10.0,9.5,57,0.9973684210526315,0.0019474022892130394
++A,par,10.0,11.0,10.5,55,0.9972727272727273,0.0015451574283614513
++A,par,11.0,12.0,11.5,60,0.9983333333333333,0.0011684812361551667
++A,par,12.0,13.0,12.5,47,1.0,0.0
++A,par,13.0,14.0,13.5,42,0.9976190476190476,0.0016629292756418538
++A,par,14.0,15.0,14.5,39,0.9974358974358974,0.0017890787562163106
++A,par,15.0,16.0,15.5,41,0.9987804878048782,0.0012195121951219523
++A,par,16.0,17.0,16.5,33,1.0,0.0
++A,par,17.0,18.0,17.5,26,0.9980769230769231,0.0019230769230769247
++A,par,18.0,19.0,18.5,33,1.0,0.0
++A,par,19.0,20.0,19.5,28,0.9982142857142857,0.0017857142857142872
++A,par,20.0,21.0,20.5,23,1.0,0.0
++A,par,21.0,22.0,21.5,19,1.0,0.0
++A,par,22.0,23.0,22.5,23,1.0,0.0
++A,par,23.0,24.0,23.5,11,1.0,0.0
++A,par,24.0,25.0,24.5,15,1.0,0.0
++A,par,25.0,26.0,25.5,13,1.0,0.0
++A,par,26.0,27.0,26.5,15,1.0,0.0
++A,par,27.0,28.0,27.5,20,1.0,0.0
++A,par,28.0,29.0,28.5,12,1.0,0.0
++A,par,29.0,30.0,29.5,21,1.0,0.0
++A,par,30.0,76.0,40.0,378,1.0,0.0
++C,ded,1.0,2.0,1.5,224,0.15310197134627615,0.012903753206383792
++C,ded,2.0,3.0,2.5,139,0.05474784351623179,0.007026081219384659
++C,ded,3.0,4.0,3.5,154,0.20253755147706443,0.011635688162586694
++C,ded,4.0,5.0,4.5,151,0.4250590893562859,0.014136150046753122
++C,ded,5.0,6.0,5.5,152,0.6795068976447404,0.013182290732951983
++C,ded,6.0,7.0,6.5,146,0.8370533776682557,0.00902214546607492
++C,ded,7.0,8.0,7.5,168,0.9148867192857767,0.0063645600969049615
++C,ded,8.0,9.0,8.5,142,0.9441923075504614,0.005092859123247107
++C,ded,9.0,10.0,9.5,135,0.968303123757431,0.004440797349069953
++C,ded,10.0,11.0,10.5,134,0.9803863635475413,0.004955396583406504
++C,ded,11.0,12.0,11.5,138,0.9915138267472704,0.0018465108303366855
++C,ded,12.0,13.0,12.5,112,0.9963920996521153,0.001414216001840562
++C,ded,13.0,14.0,13.5,118,0.99918782536914,0.0009323683342786012
++C,ded,14.0,15.0,14.5,101,0.9988307550315125,0.0010860191278623825
++C,ded,15.0,16.0,15.5,110,0.9999438215620462,0.0007810607455544473
++C,ded,16.0,17.0,16.5,89,1.0,0.0005625332827288739
++C,ded,17.0,18.0,17.5,79,0.9962393230383723,0.003889463789951639
++C,ded,18.0,19.0,18.5,83,1.0,0.0008478337843373897
++C,ded,19.0,20.0,19.5,69,0.9976813112166094,0.0029812996321851764
++C,ded,20.0,21.0,20.5,77,0.9967578376062272,0.004551405651169986
++C,ded,21.0,22.0,21.5,71,1.0,0.0007051473544066166
++C,ded,22.0,23.0,22.5,64,1.0,0.0
++C,ded,23.0,24.0,23.5,53,0.9975307178111426,0.0037785254462543274
++C,ded,24.0,25.0,24.5,72,0.9978324750516422,0.00347676820575485
++C,ded,25.0,26.0,25.5,51,1.0,0.0
++C,ded,26.0,27.0,26.5,63,1.0,0.0007946898756011078
++C,ded,27.0,28.0,27.5,52,1.0,0.0
++C,ded,28.0,29.0,28.5,56,1.0,0.0
++C,ded,29.0,30.0,29.5,41,1.0,0.0
++C,ded,30.0,76.0,40.0,1184,1.0,0.0005062930402076078
++C,par,1.0,2.0,1.5,136,0.6900015973232225,0.018983219998905836
++C,par,2.0,3.0,2.5,100,0.8673717307417463,0.013679918474415576
++C,par,3.0,4.0,3.5,100,0.9519079605545234,0.005925231579250778
++C,par,4.0,5.0,4.5,91,0.9723947625905607,0.004001775425336423
++C,par,5.0,6.0,5.5,114,0.9841937271361911,0.0028897112493814986
++C,par,6.0,7.0,6.5,110,0.99451713071836,0.0017963972978197853
++C,par,7.0,8.0,7.5,105,0.9961412033728743,0.0016739123500630335
++C,par,8.0,9.0,8.5,106,0.9942940505499662,0.003123789582660175
++C,par,9.0,10.0,9.5,81,0.9954883662663186,0.003580983319712084
++C,par,10.0,11.0,10.5,86,0.9992654659305817,0.0008177167562649226
++C,par,11.0,12.0,11.5,84,0.9998332618741366,0.0005954933066552355
++C,par,12.0,13.0,12.5,77,0.9900346901919004,0.007002272390025722
++C,par,13.0,14.0,13.5,70,0.996141203372874,0.0031771723197078577
++C,par,14.0,15.0,14.5,50,0.9994283264256112,0.0010004287551807958
++C,par,15.0,16.0,15.5,51,1.0,0.0
++C,par,16.0,17.0,16.5,38,0.987265218928413,0.009561182732098418
++C,par,17.0,18.0,17.5,37,0.9896133091788373,0.01081544600195451
++C,par,18.0,19.0,18.5,37,1.0,0.0
++C,par,19.0,20.0,19.5,31,1.0,0.0
++C,par,20.0,21.0,20.5,33,1.0,0.0
++C,par,21.0,22.0,21.5,27,0.9874602342803,0.012968520900491743
++C,par,22.0,23.0,22.5,24,1.0,0.0
++C,par,23.0,24.0,23.5,28,1.0,0.0
++C,par,24.0,25.0,24.5,25,1.0,0.0
++C,par,25.0,26.0,25.5,22,1.0,0.0
++C,par,26.0,27.0,26.5,23,1.0,0.0
++C,par,27.0,28.0,27.5,24,1.0,0.0
++C,par,28.0,29.0,28.5,16,1.0,0.0
++C,par,29.0,30.0,29.5,20,0.9904244676289838,0.01000428755180792
++C,par,30.0,76.0,40.0,448,1.0,0.0001929589946537007
++D,ded,1.0,2.0,1.5,1175,0.0004698655234276496,0.0001534654041738466
++D,ded,2.0,3.0,2.5,742,0.0,0.0
++D,ded,3.0,4.0,3.5,730,0.0,0.0
++D,ded,4.0,5.0,4.5,835,0.0,0.0
++D,ded,5.0,6.0,5.5,864,0.0,0.0
++D,ded,6.0,7.0,6.5,785,0.0005114922895448646,0.00018003070240167388
++D,ded,7.0,8.0,7.5,852,0.002061803206462024,0.0003799998996797125
++D,ded,8.0,9.0,8.5,775,0.0077066213270699235,0.000712034387700342
++D,ded,9.0,10.0,9.5,775,0.009455182468505957,0.0008002504382807101
++D,ded,10.0,11.0,10.5,834,0.011012953365492736,0.0008007741134283297
++D,ded,11.0,12.0,11.5,721,0.013713544576398335,0.0009880299886015995
++D,ded,12.0,13.0,12.5,718,0.016007731794922108,0.001074529540534205
++D,ded,13.0,14.0,13.5,689,0.017555636574300655,0.0010975973617342286
++D,ded,14.0,15.0,14.5,644,0.022679103486448207,0.0013407715586386953
++D,ded,15.0,16.0,15.5,599,0.02915890310055637,0.0015995574988064102
++D,ded,16.0,17.0,16.5,554,0.03795972166418077,0.001818318298753822
++D,ded,17.0,18.0,17.5,539,0.05158693919298845,0.0022302435845302187
++D,ded,18.0,19.0,18.5,491,0.07727856775796726,0.002886887377565085
++D,ded,19.0,20.0,19.5,522,0.11701427235518169,0.0034696072618614336
++D,ded,20.0,21.0,20.5,441,0.30284823448013737,0.006988931655063449
++D,ded,21.0,22.0,21.5,422,0.6038283139529422,0.006869929198052964
++D,ded,22.0,23.0,22.5,436,0.8160509001886707,0.005690130170311393
++D,ded,23.0,24.0,23.5,385,0.937578652249751,0.003249487700403794
++D,ded,24.0,25.0,24.5,373,0.9794485974677277,0.002048601938069475
++D,ded,25.0,26.0,25.5,367,0.9929997373271221,0.0014098955987978201
++D,ded,26.0,27.0,26.5,339,0.9986217411465294,0.0011232208810417119
++D,ded,27.0,28.0,27.5,352,0.9973872598766218,0.0016107120906546204
++D,ded,28.0,29.0,28.5,338,1.0,0.0006175141048943302
++D,ded,29.0,30.0,29.5,305,0.9991959950661425,0.0010862367834696008
++D,ded,30.0,76.0,40.0,7763,1.0,0.0002688268998608243
++D,par,1.0,2.0,1.5,779,0.0038016259139072805,0.0006066596191477856
++D,par,2.0,3.0,2.5,577,0.0001739838784439545,0.00012291834118238073
++D,par,3.0,4.0,3.5,606,0.0,0.0
++D,par,4.0,5.0,4.5,623,0.002175357016274773,0.0004098043823517737
++D,par,5.0,6.0,5.5,627,0.00864591656229144,0.0008456115139780042
++D,par,6.0,7.0,6.5,599,0.013156114828346738,0.0010402535799229297
++D,par,7.0,8.0,7.5,582,0.017248917158447032,0.001236714837245402
++D,par,8.0,9.0,8.5,599,0.02296035326730577,0.0014000114869181035
++D,par,9.0,10.0,9.5,571,0.02909689929279819,0.0016949584813714053
++D,par,10.0,11.0,10.5,529,0.037005285601363964,0.001895882049424839
++D,par,11.0,12.0,11.5,519,0.05483660085534268,0.00245584539124365
++D,par,12.0,13.0,12.5,424,0.07067459035814924,0.002933079403912039
++D,par,13.0,14.0,13.5,410,0.08251461263304513,0.0031727934939341364
++D,par,14.0,15.0,14.5,364,0.09418335252727536,0.003289346124570646
++D,par,15.0,16.0,15.5,322,0.11940643255033523,0.00425790109974164
++D,par,16.0,17.0,16.5,280,0.14269536338978703,0.004815751166933228
++D,par,17.0,18.0,17.5,271,0.15243523679069945,0.005318959766712856
++D,par,18.0,19.0,18.5,249,0.19009345800003719,0.006211698099307781
++D,par,19.0,20.0,19.5,212,0.34899278454911886,0.011659283573686594
++D,par,20.0,21.0,20.5,204,0.6549870434045945,0.011237096677506046
++D,par,21.0,22.0,21.5,193,0.8605860135385834,0.007493750580366209
++D,par,22.0,23.0,22.5,187,0.952618953777572,0.0044217135906711455
++D,par,23.0,24.0,23.5,177,0.978080844425412,0.003644331372620538
++D,par,24.0,25.0,24.5,192,0.9889855312827027,0.0025423296006015952
++D,par,25.0,26.0,25.5,178,0.9993751270323067,0.0015633191208578809
++D,par,26.0,27.0,26.5,166,0.998444217894151,0.0020129030439144844
++D,par,27.0,28.0,27.5,152,0.9992638149042811,0.0013543771625473791
++D,par,28.0,29.0,28.5,146,0.9946044620384723,0.005454693466476342
++D,par,29.0,30.0,29.5,121,1.0,0.0014108263588334079
++D,par,30.0,76.0,40.0,3310,1.0,0.0003856646095768926
+diff --git a/rerun/ntof/pass2/r5/cal/no_live.txt b/rerun/ntof/pass2/r5/cal/no_live.txt
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/pass2/r5/cal/no_live.txt
+@@ -0,0 +1,7 @@
++# D acquisitions without live_cm output: no trigger has a time since the flash, or fewer than 25 late triggers (no reference). They keep the rows of pass 2 (d_early stays set)
++run_86_stat090_0008 260727_23H39_011
++run_108_stat090_0000 260731_00H03_000
++run_112_stat090_0000 260731_09H51_000
++run_116_stat090_0012 260801_05H12_012
++run_130_stat090_0004 260803_22H10_002
++run_156_stat090_0023 260809_07H37_004
+diff --git a/rerun/ntof/pass2/r5/condor/live_window.sh b/rerun/ntof/pass2/r5/condor/live_window.sh
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/pass2/r5/condor/live_window.sh
+@@ -0,0 +1,58 @@
++#!/bin/bash
++# live_window.sh = rerun/ntof/condor/ntof_stage.sh for chamber D with live_cm in a time window: it also stages the trigger times
++# of the sub-run (TIMES, made by trigger_times.py) and adds --ringing live_cm --window-ms $LIVE_WINDOW --trigger-times.
++# ntof_stage.sh <code_dir> <run> <subrun> <tag> <arm> <bundle dir> <out dir> [extra ntof_reco.py args]
++# Condor entry point for one n_TOF (acquisition, arm) of pass 1 (NTOF_PASS_PLAN P6).
++#  - stages from EOS only what the arm reads: run_config.json, the arm's two FEU files of this acquisition from
++#    decoded_root_fa80c06 (staged as decoded_root, rerun/inputs.py rule) and its rr1_cm0 combined hits (as
++#    combined_hits_root);
++#  - runs rerun/ntof/ntof_reco.py from the frozen code archive with the lock venv, staged into scratch by ~/bin/lockpy;
++#  - copies <out>/<run>_<subrun>_<tag>_<arm>.{parquet,candidates.parquet,splits.parquet,meta.json} to EOS and
++#    leaves nothing large in the scratch dir (condor copies it back to AFS otherwise).
++# All EOS I/O goes over xrootd (listing with xrdfs, copies with ~/bin/eosio: adler32-verified, retried, --posc on the
++# way out), never through the worker's /eos FUSE mount: pass 1 (code ed0b1162) still used `cp` through FUSE, the way
++# 5 of 31,496 re-decoded files were cut on 2026-11-08 (rerun/condor/README.md). Exit 2 = an input could not be staged,
++# 3 = an output did not verify. NTOF_STAGE_ONLY=1 stages the inputs, lists them and exits 0 (a test on lxplus).
++set -u
++CODE=$1; RUN=$2; SUB=$3; TAG=$4; ARM=$5; BUNDLE=$6; OUT=$7; shift 7
++set +u; source /cvmfs/sft.cern.ch/lcg/views/LCG_110/x86_64-el9-gcc14-opt/setup.sh >/dev/null 2>&1; set -u
++export RERUN_CODE_COMMIT=$(basename $CODE | sed 's/^code_//') WFT_REPO=$CODE MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1
++EOSR=/eos/experiment/ntof/data/x17/july_beam/runs
++case $ARM in A) FX=03; FY=04;; B) FX=05; FY=06;; C) FX=07; FY=08;; D) FX=01; FY=02;; esac
++W=${_CONDOR_SCRATCH_DIR:-/tmp/$USER/ntof_$$}/w; SD=$W/runs/run_$RUN/$SUB
++mkdir -p $SD/decoded_root $SD/combined_hits_root $W/bundle $W/out
++EOSIO=/afs/cern.ch/user/d/dneff/bin/eosio
++XRD=${EOSIO_HOST:-eospublic.cern.ch}
++xls() {   # xls <eos dir>: full paths of its entries over xrootd, retried (an empty listing is not an error)
++  local k out
++  for k in 1 2 3 4 5; do out=$(xrdfs $XRD ls "$1" 2>/dev/null) && { echo "$out"; return 0; }; sleep $((15*k)); done
++  echo "listing failed: $1" >&2; return 1
++}
++pick() {  # pick <eos dir> <glob on the basename>: the first match, sorted like `ls`
++  local d=$1 g=$2 e
++  xls "$d" | sort | while read -r e; do case $(basename "$e") in $g) echo "$e"; break;; esac; done
++}
++$EOSIO in $EOSR/run_$RUN/run_config.json $W/runs/run_$RUN/ || exit 2
++for F in $FX $FY; do
++  f=$(pick $EOSR/run_$RUN/$SUB/decoded_root_fa80c06 "*_datrun_${TAG}_$F.root")
++  [ -n "$f" ] || { echo "no decoded file for FEU $F tag $TAG"; exit 2; }
++  $EOSIO in $f $SD/decoded_root/ || exit 2
++done
++h=$(pick $EOSR/run_$RUN/$SUB/combined_hits_root_rr1_cm0 "*_datrun_${TAG}_feu-combined_hits.root")
++[ -n "$h" ] || { echo "no rr1_cm0 hits for tag $TAG"; exit 2; }
++$EOSIO in $h $SD/combined_hits_root/ || exit 2
++$EOSIO in ${LIVE_TIMES:?}/times_run_${RUN}_${SUB}.parquet $W/ || exit 2
++BF=$(xls $BUNDLE) || exit 2
++[ -n "$BF" ] || { echo "empty bundle dir $BUNDLE"; exit 2; }
++for f in $BF; do $EOSIO in $f $W/bundle/ || exit 2; done
++if [ -n "${NTOF_STAGE_ONLY:-}" ]; then (cd $W && find . -type f -exec ls -l {} +); rm -rf $W; exit 0; fi
++NAME=run_${RUN}_${SUB}_${TAG}_$ARM
++/afs/cern.ch/user/d/dneff/bin/lockpy $CODE/rerun/ntof/ntof_reco.py \
++  --run $RUN --subrun $SUB --arm $ARM --tag $TAG --bundle $W/bundle --out $W/out/$NAME.parquet --base $W/runs \
++  --jobs ${NTOF_JOBS:-1} --ringing live_cm --window-ms ${LIVE_WINDOW:?} --trigger-times $W/times_run_${RUN}_${SUB}.parquet "$@"
++rc=$?
++if [ $rc -eq 0 ]; then
++  for f in $W/out/$NAME*; do $EOSIO out $f $OUT/$(basename $f) || rc=3; done
++fi
++rm -rf $W
++exit $rc
+diff --git a/rerun/ntof/pass2/r5/condor/live_window.sub b/rerun/ntof/pass2/r5/condor/live_window.sub
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/pass2/r5/condor/live_window.sub
+@@ -0,0 +1,29 @@
++# chamber D with live_cm in a time window (rerun/ntof/pass2/r5/README.md); one acquisition per job, 1 core
++#   condor_submit live_window.sub code=$HOME/x17rerun/code_<commit> jobfile=jobs_liveD.txt logdir=log_liveD
++if ! defined window
++  window = 18 30
++endif
++if ! defined times
++  times = /eos/experiment/ntof/data/x17/dwave_test_2026-12-26/trigger_times
++endif
++if ! defined flavour
++  flavour = workday
++endif
++if ! defined maxmat
++  maxmat = 600
++endif
++executable     = $ENV(HOME)/x17rerun/ntof/liveD/live_window.sh
++arguments      = $(code) $(args)
++output         = $(logdir)/$(Cluster).$(ProcId).out
++error          = $(logdir)/$(Cluster).$(ProcId).err
++log            = $(logdir)/liveD.log
++request_cpus   = 1
++request_memory = 2000
++request_disk   = 4 GB
++environment    = "NTOF_JOBS=1 PYTHONDONTWRITEBYTECODE=1 LIVE_WINDOW='$(window)' LIVE_TIMES=$(times)"
+++JobFlavour    = "$(flavour)"
++max_retries    = 2
++should_transfer_files = NO
++requirements   = (Machine != "b9g42p2031.cern.ch")
++max_materialize = $(maxmat)
++queue args from $(jobfile)
+diff --git a/rerun/ntof/pass2/r5/merge_live.py b/rerun/ntof/pass2/r5/merge_live.py
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/pass2/r5/merge_live.py
+@@ -0,0 +1,145 @@
++#!/usr/bin/env python3
++"""merge_live.py -- stage3_r5 = stage3_r4 with the tracks of chamber D between LO and HI ms taken from the live_cm reconstruction.
++
++    merge_live.py --live STAGE2_LIVE --out OUT [--window-ms 18 30] [--only run_145_stat090_0000] [--jobs 4] [--allow-missing]
++
++STAGE2_LIVE is a local copy of the output of the live_cm pass (same tree as the pass-2 stage 2).  Its candidates inside the window go through the
++same steps and the same calibrations as pass 2 (ntof_stage3, vt_view, map_view, censor_join, quality_join, feat, trackcols; kappa, angle map,
++charge references, gain and arrival time are not refitted).  An acquisition without live output keeps its pass-2 rows (live_src says so); that is
++an error unless it is listed in cal/no_live.txt or --allow-missing is given.  All rows outside the window, and all rows of A, B and C, are copied unchanged from r4.
++
++New columns:
++  live_src      1 = row from live_cm, 0 = row from pass 2
++  d_shape_ok    D before 30 ms: |ln(q_x/q_y) + 0.07| < 1.2 and at most 60 strips in each view; True everywhere else
++  acc_blocked   expected share of tracks that lie on working channels in both views (cal/acc_blocked.csv: chamber, pulse class and time).
++                1 after 30 ms and for B; null where it is not known (no time or no intensity, D rows of pass 2 before 30 ms, beam-off).  Divide a RATE
++                by it; it is no weight of a single track.
++  gated         r4 rule (kept as gated_r4) and d_shape_ok
++  ln_gain, q_rel  of live rows: the gain is lowered by 5.4 % (LIVE_LN_GAIN), so that q_rel has no step at the edge of the window
++  d_early       D before 26 ms for pass-2 rows (as in r4), before 20 ms for live_cm rows
++"""
++import warnings; warnings.filterwarnings("ignore")
++import argparse, csv, glob, hashlib, json, os, sys, tempfile, time
++from concurrent.futures import ProcessPoolExecutor
++from pathlib import Path
++import numpy as np, pandas as pd
++
++HERE = Path(__file__).resolve().parent; NT = HERE.parents[1]; REPO = NT.parents[1]
++sys.path[:0] = [str(REPO), str(NT), str(NT / 'stage3'), str(HERE.parent / 'r4')]
++WD = Path(os.environ.get('WORK_DATA', '/media/ucla/work')); P1, P2 = WD / 'ntof_pass1', WD / 'ntof_pass2'
++os.environ.setdefault('X17_TRIGTIME_DIR', str(P1 / 'context_r2/trigtime')); os.environ.setdefault('X17_KAPPA_FILE', str(P2 / 'kappa/d239/vt_kappa.json'))
++CANON = NT / 'ledger_canon_pass2.json'
++#: medians of chi2/dof of the live winners in 37 full live_cm tables (runs 145 and 104).  The window alone has another median.
++CHI2_MEDIAN = {'x': 2.92, 'y': 3.63}
++CUT_LNB0, CUT_LNB, CUT_NSTRIP, CUT_BEFORE_MS, D_EARLY_LIVE_MS = 0.07, 1.2, 60, 30.0, 20.0
++#: ln(q_rel) of live_cm minus pass 2 for the same D tracks after 30 ms, 37 acquisitions: even -0.054 +- 0.009, odd -0.054 +- 0.010.  Taken out of ln_gain and
++#: q_rel of live rows, because the gain table was made from pass-2 tracks.  The charges themselves are not changed.
++LIVE_LN_GAIN = -0.054
++KEY = ['tag', 'event_id', 'arm', 'track_id']
++
++
++def acceptance(arm, ms, intensity, live, cal=None):
++    """expected share of tracks on working channels, see the column acc_blocked"""
++    a = pd.read_csv(cal or HERE / 'cal/acc_blocked.csv'); out = np.full(len(arm), np.nan); out[arm == 'B'] = 1.0
++    for A in 'ACD':
++        for c, m in (('ded', intensity >= 600), ('par', intensity < 600)):
++            q = a[(a.arm == A) & (a.cls == c)].dropna(subset=['acc']).sort_values('ms'); m = m & (arm == A) & np.isfinite(ms)
++            if not m.any() or not len(q): continue
++            v = np.interp(ms[m], q.ms, q.acc, left=np.nan); v[ms[m] >= 30] = 1.0; out[m] = v
++    out[(arm == 'D') & ~live & ~(ms >= 30)] = np.nan
++    return out.astype('f4')
++
++
++def shape_ok(d):
++    ms = d.t_since_flash_ns.to_numpy(float) / 1e6
++    with np.errstate(all='ignore'):
++        ok = (np.abs(np.log(d.x_q_sum.to_numpy(float) / d.y_q_sum.to_numpy(float)) + CUT_LNB0) < CUT_LNB) & (np.fmax(d.x_n_strips.to_numpy(float), d.y_n_strips.to_numpy(float)) <= CUT_NSTRIP)
++    return ok | (d.arm.to_numpy() != 'D') | ~(ms < CUT_BEFORE_MS)
++
++
++def live_rows(stem, live, window, tmp, medians):
++    """(D rows of the live_cm output inside the window in the r4 schema, tags with output)"""
++    import ntof_ledger as L, ntof_stage3 as S3, vt_view, map_view, censor_join, quality_join
++    from sept26_prelim_analysis import build_tracks as BT
++    import build as R4, feat, trackcols as TC
++    run, sub = stem.split('_')[2], '_'.join(stem.split('_')[3:]); canon = L.load_canon(str(CANON))
++    rows = [r for r in csv.DictReader(open(NT / 'ntof_registry.csv')) if r['excluded'] != 'True' and (r['run'], r['subrun']) == (run, sub)]
++    key = f'run_{run}_{sub}'; tt = pd.read_parquet(tmp / f'../times/{key}.parquet').set_index('event_id').t_since_flash_ns / 1e6
++    roots = {'stage2': str(live)}; S = {k: str(tmp / 's2' ) for k in ('stage2', 'side', 'tests', 'rerun_dbeam_L1')}; S['pass1_stage2'] = str(tmp / 'none')
++    tags = []; n = 0; full = dict(pass1_stage2='/none', side='/none', tests='/none', rerun_dbeam_L1='/none', **roots)
++    for r in rows:
++        d, s = S3.canonical(r, 'D', canon, full); f = Path(d) / f'{s}.candidates.parquet'
++        if not f.exists(): continue
++        c = pd.read_parquet(f); t = tt.reindex(c.event_id).to_numpy(); c = c[(t >= window[0]) & (t < window[1])]; tags.append(r['tag'])
++        o = Path(S3.canonical(r, 'D', canon, S)[0]); o.mkdir(parents=True, exist_ok=True); c.to_parquet(o / f.name, index=False); n += len(c)
++        (o / f'{s}.meta.json').write_text((Path(d) / f'{s}.meta.json').read_text())
++    if not n: return None, tags
++    BT._late_quality_medians = lambda *a: dict(medians)
++    for k in ('s3', 'vt', 'map', 'none'): (tmp / k).mkdir()
++    vt = P1 / 'vt/vt_smooth.parquet'
++    x = S3.one(run, sub, rows, canon, S, str(tmp / 's3'), True, str(vt), hashlib.md5(vt.read_bytes()).hexdigest(), str(P1 / 'context_r2/stage1'), True)
++    if x[3]: raise RuntimeError(x[3])
++    vt_view.one(tmp / 's3' / f'{stem}.parquet', tmp / 'vt', True)
++    mp = P2 / 'd239/map/angle_map.json'; map_view.one(tmp / 'vt' / f'{stem}.parquet', tmp / 'map', json.load(open(mp)), str(mp), hashlib.md5(mp.read_bytes()).hexdigest(), True)
++    v = tmp / 'map' / f'{stem}.parquet'; censor_join.one(v, rows, canon, S, True)
++    quality_join.one(v, rows, canon, json.loads((P2 / 'd239/final/quality_refs.json').read_text()), 'none', True)   # low_charge is a cut of A and C
++    old = os.getcwd(); os.chdir(tmp)
++    try:
++        os.symlink(P2 / 'triggers', 'triggers'); feat.S2 = str(tmp / 's2'); feat.one(f'run_{run}', sub)
++        add_b = TC.add_b; TC.add_b = lambda d, r, s, beam, info: add_b(d, r, s, False, info)                          # no rows of B here
++        R4.SRC, R4.OUT = str(tmp / 'map') + '/', str(tmp / 'r4') + '/'; R4.one(stem); TC.add_b = add_b
++    finally: os.chdir(old)
++    return pd.read_parquet(tmp / 'r4' / f'{stem}.parquet'), tags
++
++
++def one(stem, a):
++    dst = Path(a.out) / f'{stem}.parquet'
++    if dst.exists() and not a.force: return f'{stem}: exists'
++    from trigger_times import table
++    src = Path(a.r4) / f'{stem}.parquet'; r4 = pd.read_parquet(src); lo, hi = a.window_ms; m0 = r4.arm.astype(str).to_numpy()
++    beam = (P2 / f"triggers/triggers_{stem[len('tracks_'):]}.parquet").exists(); new, tags = None, []
++    if beam:
++        with tempfile.TemporaryDirectory(dir=a.tmp) as td:
++            td = Path(td); (td / 'times').mkdir(); (td / 'w').mkdir(); k = stem[len('tracks_'):]; table(k).to_parquet(td / 'times' / f'{k}.parquet')
++            new, tags = live_rows(stem, Path(a.live), (lo, hi), td / 'w', dict(x=a.chi2_median[0], y=a.chi2_median[1]))
++        none = {tuple(q.split()) for q in open(HERE / 'cal/no_live.txt') if q[0] != '#'}
++        missing = sorted(t for t in set(json.load(open(src.with_suffix('.meta.json')))['rows']) - set(tags) if (k, t) not in none)
++        if missing and not a.allow_missing: raise FileNotFoundError(f'{stem}: no live_cm output for {missing}')
++    ms = r4.t_since_flash_ns.to_numpy(float) / 1e6; drop = (m0 == 'D') & (ms >= lo) & (ms < hi) & r4.tag.astype(str).isin(tags).to_numpy()
++    keep = r4[~drop].copy(); keep['live_src'] = np.int8(0); parts = [keep[keep.arm.astype(str) != 'D'], keep[keep.arm.astype(str) == 'D']]
++    if new is not None:
++        assert list(new.columns) == list(r4.columns), set(new.columns) ^ set(r4.columns)
++        t = new.t_since_flash_ns.to_numpy(float) / 1e6; assert ((t >= lo) & (t < hi)).all() and (new.arm == 'D').all()
++        new = new.astype({c: r4[c].dtype for c in r4.columns}); new['live_src'] = np.int8(1); new['ln_gain'] += np.float32(a.live_ln_gain); new['q_rel'] /= np.float32(np.exp(a.live_ln_gain)); parts.append(new)
++    d = pd.concat(parts[1:]).sort_values(['tag', 'event_id', 'track_id'], kind='stable'); d = pd.concat([parts[0], d], ignore_index=True)
++    assert not d.duplicated(KEY).any() and len(d) == len(r4) - drop.sum() + (0 if new is None else len(new))
++    live = (d.live_src == 1).to_numpy(); arm = d.arm.astype(str).to_numpy(); ms = d.t_since_flash_ns.to_numpy(float) / 1e6
++    d['d_shape_ok'] = shape_ok(d) if beam else True
++    d['acc_blocked'] = acceptance(arm, ms, d.intensity_e10.to_numpy(float), live) if beam else np.float32('nan')
++    d['gated_r4'] = d.gated.astype(bool); d['gated'] = d.gated_r4 & d.d_shape_ok
++    d['d_early'] = np.where(live, ~(ms >= D_EARLY_LIVE_MS), d.d_early.to_numpy(bool))
++    os.makedirs(a.out, exist_ok=True); d.to_parquet(str(dst) + '.tmp', index=False, compression='zstd'); os.replace(str(dst) + '.tmp', dst)
++    m = json.load(open(src.with_suffix('.meta.json')))
++    m['r5'] = dict(built=time.strftime('%Y-%m-%dT%H:%M:%S'), window_ms=[lo, hi], live_stage2=str(a.live), r4=str(src.resolve()), tags_live=tags, chi2_median=a.chi2_median, live_ln_gain=a.live_ln_gain,
++                   rows_r4=len(r4), rows_replaced=int(drop.sum()), rows_live=int(live.sum()), gated_replaced=int(r4.gated[drop].sum()), gated_live=int(d.gated[live].sum()),
++                   gated_lost_shape_cut_pass2_rows=int((d.gated_r4 & ~d.gated & ~live).sum()), code_live=a.live_code)
++    json.dump(m, open(dst.with_suffix('.meta.json'), 'w')); q = m['r5']
++    return f"{stem}: {len(tags)} live acquisitions, D rows in the window {q['rows_replaced']} -> {q['rows_live']}, gated {q['gated_replaced']} -> {q['gated_live']}"
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    p.add_argument('--live', required=True); p.add_argument('--out', required=True); p.add_argument('--r4', default=str(P2 / 'stage3_r4')); p.add_argument('--window-ms', type=float, nargs=2, default=(18., 30.))
++    p.add_argument('--only', default=None, help='comma list of run_<r>_<sub>'); p.add_argument('--jobs', type=int, default=4); p.add_argument('--allow-missing', action='store_true'); p.add_argument('--force', action='store_true')
++    p.add_argument('--tmp', default=None); p.add_argument('--chi2-median', type=float, nargs=2, default=(CHI2_MEDIAN['x'], CHI2_MEDIAN['y'])); p.add_argument('--live-code', default=''); p.add_argument('--live-ln-gain', type=float, default=LIVE_LN_GAIN)
++    a = p.parse_args(); a.live = os.path.abspath(a.live); a.out = os.path.abspath(a.out)
++    if os.path.realpath(a.out) == os.path.realpath(a.r4): raise SystemExit('--out must not be the r4 directory')
++    L = [f'tracks_{s}' for s in a.only.split(',')] if a.only else sorted(os.path.basename(f)[:-8] for f in glob.glob(a.r4 + '/tracks_run_*.parquet')); bad = 0
++    with ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as ex:
++        for s, f in [(s, ex.submit(one, s, a)) for s in L]:
++            try: print(f.result(), flush=True)
++            except Exception as e: bad += 1; print(f'{s}: FAILED {type(e).__name__}: {e}', flush=True)
++    sys.exit(1 if bad else 0)
++
++
++if __name__ == '__main__': main()
+diff --git a/rerun/ntof/pass2/r5/README.md b/rerun/ntof/pass2/r5/README.md
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/pass2/r5/README.md
+@@ -0,0 +1,21 @@
++# Analysis view r5: chamber D from 18 to 30 ms with the common mode of the working channels
++
++After the flash many channels of D are blocked. In pass 2 they spoil the common mode of their chip, and false tracks appear. `ntof_reco.py --ringing live_cm`
++(`rerun/ntof/ringing/live_cm.py`) takes pedestal, noise and common mode from the working channels only and tells the fit which channels are blocked.
++A fit that lies on blocked channels only counts as not plausible (`supported()`).
++
++1. `trigger_times.py OUT`: time since the flash of every trigger, one small table per sub-run.
++2. `condor/live_window.sub`: one acquisition per job, 1 core. `--window-ms 18 30` restricts the fits only. Pedestal, noise and common mode still use every trigger.
++3. `merge_live.py --live STAGE2_LIVE --out OUT`: D rows inside the window from live_cm, everything else from `stage3_r4`. The calibrations of pass 2 are used unchanged.
++   Column meanings are at the top of the script. Select the result with `X17_PASS1_VIEW=<OUT>`.
++4. `cal/acc_blocked.csv`: expected share of tracks on working channels for A, C and D, by pulse class (`ded` = 6e12 protons and more) and time.
++   It was measured on run 145 (A, C) and runs 145 and 104 (D).
++
++Closure test of step 3: fed with the pass-2 stage 2 and the pass-2 medians of chi2/dof (`--chi2-median`), it gives back `stage3_r4` exactly.
++Limit: `pass1_tracks.read` with the unmapped or frozen angles rebuilds `gated` from the r4 rules only; apply `d_shape_ok` there yourself.
++
++Measured on test acquisitions of runs 104 and 145 (2026-12-26):
++- One job takes 1.9 h (longest 2.2 h), 1 core and 1.2 GB. The 3227 beam acquisitions take about 6,000 core-hours.
++- From 24 ms on, D / A divided by `acc_blocked` agrees with its value after 30 ms. At 20-24 ms it is 0.84 +- 0.05 of it, so rates there need this extra factor.
++- At 30 ms the rate has a step of -0.9 +- 0.5 % (live_cm +2.3 %, `d_shape_ok` -3.1 %), the charge -5.4 % (corrected in `q_rel`, not in `q_total`), and the angle none (< 0.001).
++- The fits depend on the type of worker node: the same acquisition gives another p0 (> 0.5 mm) in 1-2 % of the paired views on another type.
+diff --git a/rerun/ntof/pass2/r5/trigger_times.py b/rerun/ntof/pass2/r5/trigger_times.py
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/pass2/r5/trigger_times.py
+@@ -0,0 +1,27 @@
++#!/usr/bin/env python3
++"""trigger_times.py OUT -- one small parquet per beam sub-run (event_id, t_since_flash_ns) for ntof_reco.py --window-ms.
++
++The time is the one stage 3 writes into the track tables (trigtime, n_TOF clock).  Where that is missing, it is the time of the r4 trigger
++list for triggers inside a bunch (run_104/stat090_0016), which r4 fills into the tables."""
++import glob, os, sys
++import numpy as np, pandas as pd
++WD = os.environ.get('WORK_DATA', '/media/ucla/work')
++TT, TR = f'{WD}/ntof_pass1/context_r2/trigtime', f'{WD}/ntof_pass2/triggers'
++
++
++def table(stem):
++    """stem = run_<r>_<sub>"""
++    f, g = f'{TT}/trigtime_{stem}.parquet', f'{TR}/triggers_{stem}.parquet'
++    r = pd.read_parquet(g, columns=['event_id', 't_since_flash_ns', 'in_bunch', 'is_flash'])
++    t = np.where(r.in_bunch.fillna(False).astype(bool), r.t_since_flash_ns.astype(float), np.nan)
++    fl = r.is_flash.fillna(False).astype(bool).to_numpy()
++    if os.path.exists(f):
++        q = pd.read_parquet(f, columns=['eventId', 't_pred_ns', 'is_flash']).drop_duplicates('eventId').set_index('eventId').reindex(r.event_id)
++        p = q.t_pred_ns.to_numpy(float); t = np.where(np.isfinite(p), p, t); fl = np.where(np.isfinite(p), (q.is_flash == 1).to_numpy(), fl)
++    return pd.DataFrame(dict(event_id=r.event_id.astype('int64'), t_since_flash_ns=np.where(fl, np.nan, t)))
++
++
++if __name__ == '__main__':
++    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
++    for g in sorted(glob.glob(TR + '/triggers_run_*.parquet')):
++        s = os.path.basename(g)[len('triggers_'):-8]; table(s).to_parquet(f'{out}/times_{s}.parquet', index=False)
+diff --git a/rerun/ntof/ringing/live_cm.py b/rerun/ntof/ringing/live_cm.py
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/ringing/live_cm.py
+@@ -0,0 +1,177 @@
++"""live_cm.py -- waveforms of a chamber whose channels are partly BLOCKED after the flash (chamber D; option, off by default).
++
++After the n_TOF flash a DREAM channel is blocked for 2-28 ms: it shows neither signal nor the common pick-up, and its sample-to-
++sample noise falls to ~2 ADC (6-90 ADC when it works).  This breaks two steps of wft.io.FeuReader on chamber D:
++  * the 64-channel median follows the blocked channels once they are the majority of a block.  The working channels then keep the
++    whole common oscillation (rms ~100 ADC, 2.8 MHz), and the seeder makes tracks of it;
++  * pedestal and noise come from the first 300 events.  In a channel that is blocked in most of them the noise is 2-4 times too
++    small and the pedestal is off by up to 150 ADC, at every time after the flash.
++install() makes every FeuReader
++  1. judge the state of each channel in each event (rms of the second difference against 0.2 x its working value);
++  2. take pedestal, noise and the coupling beta to the block median from the events in which the plane works (n_ref events read);
++  3. take the common mode from the working channels, and predict it from the other blocks (their measured covariance) in a block
++     with fewer than NMIN working channels;
++  4. remove two further waveforms shared by the ~50 noisy channels of a view (median over the group of residual / fixed pattern);
++     their noise falls from 60-80 to ~15 ADC, that of the other channels;
++  3b. subtract beta x common mode (beta is fixed per file, so no charge of the event enters it) and set blocked channels to 0.
++The blocked channels of each event are kept in rdr.blocked[eventId] (bool 512).  blocked_windows() marks them 'missing' in the fit
++windows, so that the fit censors them (unknown charge, not zero charge)."""
++from __future__ import annotations
++import numpy as np
++CNS, NMIN, N_REF, RATIO, FLOOR, LOW = 64, 8, 1500, 0.2, 3.5, 3.0
++GRP, NTMPL, NGRP = 1.6, 2, 7
++NFULL = 25                                        # events with a working plane that the reference needs (test: 30 are enough, 15 are not)
++def dnoise(X): return np.diff(X,2,axis=-2).std(axis=-2)/np.sqrt(6)
++class Ref:
++    def __init__(s,A):
++        """A (n_event, n_sample, 512) raw samples"""
++        N,ns,nc=A.shape; nb=nc//CNS; wn=dnoise(A); s.ref=np.percentile(wn,80,axis=0); s.thr=np.maximum(RATIO*s.ref,FLOOR); s.never=s.ref<5.0
++        L=wn>s.thr; full=L[:,~s.never].mean(1)>.97; s.nfull=int(full.sum())
++        if s.nfull<NFULL: raise RuntimeError(f'live_cm: only {s.nfull} events with a working plane (need {NFULL}); keep the pass-2 result of this acquisition and drop D before 26 ms')
++        X=A[full].astype(np.float32); s.ped=np.median(X,(0,1)); X-=s.ped
++        s.beta=np.ones(nc,np.float32)
++        for _ in range(2):                                    # offset, coupling
++            c=np.median(X.reshape(len(X),ns,nb,CNS),3); C=np.repeat(c,CNS,2); R=X-s.beta*C
++            off=np.median(R,(0,1)); s.ped=s.ped+off; X-=off
++            s.beta=np.median((X*C).sum(1)/np.maximum((C*C).sum(1),1.),0).astype(np.float32)
++        R=X-s.beta*C; s.noise=np.maximum(1.4826*np.median(np.abs(R),(0,1)),1e-3).astype(np.float32); s.ped=s.ped.astype(np.float32)
++        s.tmpl=[]; s.G=np.flatnonzero((s.noise>GRP*np.median(s.noise[~s.never]))&~s.never&(s.noise<200))   # noisy group
++        if len(s.G)>=20:                                      # two templates common to the group, fixed pattern V per file
++            Y=R[:,:,s.G].copy()
++            for _ in range(NTMPL):
++                n=1.4826*np.median(np.abs(Y),(0,1)); _,_,vt=np.linalg.svd((np.clip(Y,-5*n,5*n)/n).reshape(-1,len(s.G))[:40000],full_matrices=False)
++                V=(vt[0]*n).astype(np.float32); k=np.abs(vt[0])>.4*np.abs(vt[0]).max(); s.tmpl.append((V,k)); Y-=np.median(Y[:,:,k]/V[k],2)[...,None]*V
++            s.noise[s.G]=np.maximum(1.4826*np.median(np.abs(Y),(0,1)),1e-3)
++        q=c.reshape(-1,nb); q=q[np.abs(q).max(1)<1000]; s.mu=np.median(q,0); s.cov=np.cov(q.T)
++    def correct(s,raw):
++        """raw (n_sample,512) -> (W, blocked mask)"""
++        X=raw.astype(np.float32)-s.ped; ns,nc=X.shape; nb=nc//CNS; w=dnoise(X); bad=~(w>s.thr); blocked=bad&~s.never
++        B=X.reshape(ns,nb,CNS); c=np.median(B,2)
++        if blocked.any():
++            lb=(~bad).reshape(nb,CNS); bl=blocked.reshape(nb,CNS); have=np.zeros(nb,bool)
++            for b in range(nb):
++                if not bl[b].any(): have[b]=True
++                elif lb[b].sum()>=NMIN: c[:,b]=np.median(B[:,b,lb[b]],1); have[b]=True
++            m,h=np.flatnonzero(~have),np.flatnonzero(have)
++            if len(m) and len(h): c[:,m]=s.mu[m]+(c[:,h]-s.mu[h])@(s.cov[np.ix_(m,h)]@np.linalg.inv(s.cov[np.ix_(h,h)]+30*np.eye(len(h)))).T
++            elif len(m): c[:,m]=0
++        W=X-s.beta*np.repeat(c,CNS,1)
++        if s.tmpl:
++            g=~bad[s.G]; Y=W[:,s.G]
++            for V,k in s.tmpl:
++                j=k&g
++                if j.sum()<NGRP: blocked[s.G]|=g; break        # too few working channels to measure the template: censored
++                Y=Y-np.median(Y[:,j]/V[j],1)[:,None]*V
++            W[:,s.G]=Y
++        if blocked.any(): blocked|=~bad&(np.median(W,0)<-LOW*s.noise)      # just released, baseline still low: censored as well
++        W[:,blocked]=0
++        return W,blocked
++_CACHE={}
++def install():
++    from wft import io as wio
++    if wio.CM_MASK>0: raise RuntimeError('live_cm assumes CM_MASK = 0')
++    init0=wio.FeuReader.__init__
++    def init(self,path,n_ped=wio.N_PED_EVENTS):
++        init0(self,path,n_ped)
++        if path not in _CACHE:
++            a=self.tree.arrays(['amplitude'],entry_stop=min(N_REF,self.n_entries),library='np')['amplitude']
++            _CACHE[path]=Ref(np.stack([x.reshape(-1,512) for x in a if len(x)==self.n_sample*512]).astype(np.float32))
++        self.ref=_CACHE[path]; self.ped,self.noise=self.ref.ped,self.ref.noise; self.blocked={}
++    def iter_events(self,wanted=None,with_raw=False):
++        idx=(np.where(np.isin(self.event_ids,np.fromiter(wanted,dtype=np.int64)))[0] if wanted is not None else np.arange(self.n_entries))
++        for lo in range(0,len(idx),wio.CHUNK):
++            blk=idx[lo:lo+wio.CHUNK]; arr=self.tree.arrays(['eventId','amplitude','ftst'],entry_start=int(blk[0]),entry_stop=int(blk[-1])+1,library='np')
++            for i in blk:
++                j=i-int(blk[0]); a=arr['amplitude'][j]; e=int(arr['eventId'][j])
++                if len(a)!=self.n_sample*512: self.incomplete[e]=len(a)//512; continue
++                W,b=self.ref.correct(a.reshape(-1,512)); self.blocked[e]=b
++                yield (e,int(arr['ftst'][j]),W.T,np.asarray(a,dtype=np.int16).reshape(-1,512).T) if with_raw else (e,int(arr['ftst'][j]),W.T)
++    wio.FeuReader.__init__=init; wio.FeuReader.iter_events=iter_events
++
++# ---- seeding and fit windows of ntof_tracking.wft_beam -------------------------------------------------------------
++NSIG, NSIG_NB, GAP_BRIDGE = 5.0, 3.5, 4            # hit threshold (3.5 for the direct neighbours of a hit); blocked runs of at most GAP_BRIDGE strips are bridged like dead strips
++SUPPORT = True                                     # refuse fits that lie on blocked strips only, see supported()
++def supported(P,fit,gap=28.,n=2,lo=3.5,hi=5.,edge=2.):
++    """False when the fitted column of one view crosses blocked strips and its working strips do not show the track.
++
++    Charge on blocked strips is free in the fit, so a fit can slide into a blocked region where nothing speaks against it.  Asked for:
++    n working strips above lo sigma, one of them above hi sigma, within `edge` mm of the column (p0 to p0 + gap tan).  Windows
++    without a blocked strip in the column are never touched."""
++    m=P.get('missing') if isinstance(P,dict) else None
++    if m is None: return True
++    from wft import model as wm
++    pos=np.asarray(P['pos'],float); t=float(fit.tan_theta); c=np.abs(pos-(float(fit.p0)+gap/2*t))<=gap/2*abs(t)+edge; miss=np.asarray(m,bool).all(1)
++    if not (c&miss).any(): return True
++    W=np.asarray(P['W'],float); nz=np.maximum(np.asarray(P['noise'],float),3.); z=W.max(1)/nz; z=z[c&~miss&(W.min(1)/nz>-5)]
++    return bool((z>lo).sum()>=n and (z>hi).any())
++def hits(cfg,tag,feus,blocked):
++    """the analyser's hit table, made from the corrected waveforms (peak or 3-sample sum above 5 sigma of the working noise)"""
++    import pandas as pd
++    from wft import io as wio
++    out=[]; pm=wio.strip_position_map(cfg)
++    for feu in feus:
++        o=np.argsort(pm[feu]); o=o[np.isfinite(pm[feu][o])]
++        f=[f for f in wio.subrun_files(cfg.BASE_PATH,cfg.RUN,cfg.SUB_RUN,feu) if wio.file_tag(f)==tag]
++        if not f: continue
++        r=wio.FeuReader(f[0]); nz=r.noise.astype(float); ev=[]; S=[]; full=[]
++        for e,_,W in r.iter_events():
++            c=np.cumsum(np.pad(W.astype(np.float64),((0,0),(1,0))),axis=1); rs=c[:,3:]-c[:,:-3]
++            S.append((e,W.max(1),W.argmax(1),rs.max(1),W.min(1)))
++            if len(full)<300 and not r.blocked[e].any(): full.append(rs)
++        nr=np.maximum(1.4826*np.median(np.abs(np.concatenate(full,1)),1),1e-3) if len(full)>20 else nz*np.sqrt(3)*1.3
++        for e,amp,t,rs,mn in S:
++            sig=np.maximum(amp/nz,rs/nr); good=~r.ref.never&~((mn<-NSIG*nz)&(-mn>.5*amp)); ok=(sig>=NSIG)&good; h=ok[o]; nb=np.zeros(512,bool)
++            nb[o]=np.r_[False,h[:-1]]|np.r_[h[1:],False]; ok|=nb&good&(sig>=NSIG_NB); ch=np.flatnonzero(ok)
++            if len(ch): out.append(pd.DataFrame(dict(eventId=e,feu=feu,channel=ch,amplitude=amp[ch],significance=sig[ch],max_sample=t[ch])))
++        blocked[feu]=r.blocked
++    return pd.concat(out,ignore_index=True)
++def short_runs(b,pos,n=GAP_BRIDGE):
++    """channels of the blocked runs (in position order) of at most n strips"""
++    o=np.argsort(pos); o=o[np.isfinite(pos[o])]; f=np.flatnonzero(b[o])
++    if not len(f): return []
++    return [int(c) for g in np.split(f,np.flatnonzero(np.diff(f)>1)+1) if len(g)<=n for c in o[g]]
++def settings():
++    return dict(nsig=NSIG,nsig_neighbour=NSIG_NB,ratio=RATIO,floor=FLOOR,low=LOW,bridge=GAP_BRIDGE,n_ref=N_REF,nmin=NMIN,nfull=NFULL,support=SUPPORT,group=GRP,templates=NTMPL,group_min=NGRP)
++def install_beam(wb,cfg,sidecar=None):
++    """live_cm in the beam driver: hits, seeds and windows of every event know its blocked channels.
++    sidecar: npz file with the working channels of EVERY trigger, for efficiencies (keys <tag>_<x|y>_event_id and _working =
++    np.packbits of a 512 bool row)"""
++    from wft import io as wio, seed as wseed
++    from wft import reco as wreco
++    score0=wreco._candidate_score
++    def score(P,plane,fit):
++        ok,d=score0(P,plane,fit)
++        return ok and supported(P,fit),d
++    if SUPPORT: wreco._candidate_score=score           # an unsupported fit is 'implausible': another cluster wins, the track is not gated
++    install(); st=dict(blocked={}); side={}; win0=wb._windows_for_tag; seed0=wb.seeds_from_hits_beam
++    def read(path,feus):
++        import re
++        tag=re.search(r'_datrun_(.+)_feu-combined',path).group(1); st['blocked']={}; h=hits(cfg,tag,feus,st['blocked'])
++        if sidecar:
++            for p,f in zip('xy',feus):
++                b=st['blocked'].get(f,{}); ev=np.array(sorted(b),np.int64); side[f'{tag}_{p}_event_id']=ev; side[f'{tag}_{p}_working']=np.packbits(~np.array([b[e] for e in ev]).reshape(len(ev),-1),axis=1)
++            np.savez_compressed(sidecar,**side)
++        return h
++    def seeds(df,pos_maps,feu_x,feu_y,dead=None,**k):
++        out={}; fe={'x':feu_x,'y':feu_y}; plain=[]
++        for e,g in df.groupby('eventId',sort=False):
++            d={}; n=0
++            for p,f in fe.items():
++                b=st['blocked'][f].get(e); n+=0 if b is None else int(b.sum())
++                d[p]=sorted(set((dead or {}).get(p,[]))|set(short_runs(b,pos_maps[f]) if b is not None and b.any() else []))
++            if n==0: plain.append(e); continue
++            out.update(seed0(g,pos_maps,feu_x,feu_y,dead=d,**k))
++        out.update(seed0(df[df.eventId.isin(plain)],pos_maps,feu_x,feu_y,dead=dead,**k)); return out
++    def windows(cfg_,tag,pos_maps,seeds_,wanted,pad,dead=None):
++        pay=win0(cfg_,tag,pos_maps,seeds_,wanted,pad,dead=dead)
++        for eid,w,*_ in pay:
++            for p,f in (('x',cfg_.MX17_FEU_X),('y',cfg_.MX17_FEU_Y)):
++                b=st['blocked'].get(f,{}).get(eid)
++                if b is None or not b.any(): continue
++                for P in w.get(p) or []:
++                    m=b[np.asarray(P['ch'],int)]
++                    if m.any(): P['missing']=np.repeat(m[:,None],P['W'].shape[1],1)
++                R=w.get(f'_rescue_{p}')
++                if R is not None: R['noise']=np.where(b,1e9,R['noise'])
++        return pay
++    wb.read_hits_tag=read; wb.seeds_from_hits_beam=seeds; wb._windows_for_tag=windows
+diff --git a/rerun/ntof/tests/test_live_cm.py b/rerun/ntof/tests/test_live_cm.py
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/tests/test_live_cm.py
+@@ -0,0 +1,45 @@
++"""Test of rerun/ntof/ringing/live_cm.py on made-up waveforms: pytest rerun/ntof/tests/test_live_cm.py"""
++import numpy as np
++from rerun.ntof.ringing import live_cm as L
++
++def make(n=200, seed=0):
++    r = np.random.default_rng(seed); t = np.arange(20) * 60.
++    A = 300 + r.normal(0, 12, (n, 20, 512)); cm = 150 * np.sin(2 * np.pi * t[None] / 370 + r.uniform(0, 6.3, (n, 1)))
++    beta = np.ones(512); beta[::17] = 0.1
++    A += cm[..., None] * beta
++    early = np.arange(n) % 2 == 0                       # half of the events: 60 % of the channels blocked
++    blk = np.zeros((n, 512), bool); blk[early, :310] = True
++    A = np.where(blk[:, None], 330 + r.normal(0, 1.5, A.shape), A)
++    return A.astype(np.float32), blk, beta
++
++def test_state_common_mode_and_signal():
++    A, blk, beta = make(); R = L.Ref(A)
++    assert not R.never.any() and np.allclose(R.beta, beta, atol=.05) and abs(np.median(R.noise) - 12) < 1.5
++    pulse = np.zeros((20, 512), np.float32); pulse[8:14, 400:405] = 200; pulse[8:14, 100:105] = 200
++    for i in range(10):
++        W, b = R.correct(A[i]); W2, b2 = R.correct(A[i] + pulse * ~blk[i])
++        assert (b == blk[i]).mean() > .995 and (W[:, b] == 0).all()
++        assert W[:, ~b].std() < 15                       # the wave (rms 106) is gone although most channels are blocked
++        assert abs((W2 - W)[8:14, 400:405].mean() - 200) < 6
++        if blk[i].any(): assert np.abs(W2 - W)[:, :310].max() == 0
++
++def test_plain_median_fails_here():
++    A, blk, _ = make(); X = A[0].reshape(20, 8, 64); P = (X - np.median(X, 2)[..., None]).reshape(20, 512)
++    assert P[:, 310:320].std() > 50
++
++def test_short_runs():
++    b = np.zeros(512, bool); b[10:13] = True; b[100:120] = True
++    assert L.short_runs(b, np.arange(512.)) == [10, 11, 12]
++
++
++def test_supported():
++    from types import SimpleNamespace as N
++    pos = np.arange(40) * .78; W = np.zeros((40, 20)); nz = np.full(40, 10.); miss = np.zeros((40, 20), bool); miss[:20] = True
++    P = dict(pos=pos, W=W, noise=nz, missing=miss); f = N(p0=pos[10], tan_theta=0.)
++    assert not L.supported(P, f)                         # on blocked strips only
++    W[20, 5], W[21, 6] = 400, 60
++    assert L.supported(P, N(p0=pos[19], tan_theta=0.))   # at the edge, two working strips show it
++    W[21, 6] = 0
++    assert not L.supported(P, N(p0=pos[19], tan_theta=0.))
++    assert L.supported(P, N(p0=pos[32], tan_theta=0.))   # no blocked strip in the column: never touched
++    assert L.supported(dict(P, missing=None), f)
+diff --git a/rerun/ntof/tests/test_merge_live.py b/rerun/ntof/tests/test_merge_live.py
+new file mode 100644
+--- /dev/null
++++ b/rerun/ntof/tests/test_merge_live.py
+@@ -0,0 +1,17 @@
++"""Rules of merge_live.py (stage3_r5).  The full check is the closure: the merge fed with the pass-2 candidates gives back stage3_r4 (README of r5)."""
++import sys
++from pathlib import Path
++import numpy as np, pandas as pd
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pass2/r5'))
++import merge_live as M
++
++
++def test_shape_cut_only_for_d_before_30_ms():
++    d = pd.DataFrame(dict(arm=['D', 'D', 'D', 'D', 'A'], t_since_flash_ns=[2e7, 2e7, 2e7, 4e7, 2e7], x_q_sum=[1., 9, 1, 9, 9], y_q_sum=1., x_n_strips=[9, 9, 61, 9, 9], y_n_strips=9))
++    assert M.shape_ok(d).tolist() == [True, False, False, True, True]
++
++
++def test_acceptance():
++    arm = np.array(list('AADDDBA')); ms = np.array([6., 40, 21, 21, 21, 6, np.nan]); q = np.array([700., 700, 700, 350, 700, 700, 700]); live = np.array([0, 0, 1, 1, 0, 0, 0], bool)
++    a = M.acceptance(arm, ms, q, live)
++    assert 0 < a[0] < .9 and a[1] == 1 and a[2] < a[3] < 1 and np.isnan(a[4]) and a[5] == 1 and np.isnan(a[6])

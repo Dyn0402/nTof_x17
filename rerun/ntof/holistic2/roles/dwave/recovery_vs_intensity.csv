@@ -1,0 +1,17 @@
+arm,run,view,pulse,bunches,t50_ms,t80_ms,t95_ms
+A,run_145,x,parasitic (~4e12),113,2.5,4.5,9.5
+A,run_145,x,dedicated (~8e12),157,5.5,8.5,16.5
+A,run_145,y,parasitic (~4e12),113,1.5,5.5,8.5
+A,run_145,y,dedicated (~8e12),157,7.5,11.5,15.5
+C,run_145,x,parasitic (~4e12),113,1.5,2.5,5.5
+C,run_145,x,dedicated (~8e12),157,4.5,7.5,11.5
+C,run_145,y,parasitic (~4e12),113,1.5,2.5,4.5
+C,run_145,y,dedicated (~8e12),157,5.5,7.5,10.5
+D,run_104,x,parasitic (~4e12),373,8.5,21.5,26.5
+D,run_104,x,dedicated (~8e12),288,13.5,23.5,27.5
+D,run_104,y,parasitic (~4e12),373,14.5,20.5,22.5
+D,run_104,y,dedicated (~8e12),288,19.5,22.5,24.5
+D,run_145,x,parasitic (~4e12),530,9.5,21.5,25.5
+D,run_145,x,dedicated (~8e12),805,14.5,23.5,27.5
+D,run_145,y,parasitic (~4e12),530,15.5,21.5,23.5
+D,run_145,y,dedicated (~8e12),805,20.5,22.5,24.5

@@ -1,0 +1,15 @@
+# role dwave: n_TOF chamber D with live_cm (test cluster)
+executable     = $ENV(HOME)/x17rerun/ntof/dwave_2026-12-26/dwave_stage.sh
+arguments      = $ENV(HOME)/x17rerun/code_9aef4870 $(args)
+output         = $(logdir)/$(Cluster).$(ProcId).out
+error          = $(logdir)/$(Cluster).$(ProcId).err
+log            = $(logdir)/dwave.log
+request_cpus   = 1
+request_memory = 3000
+request_disk   = 4 GB
+environment    = "NTOF_JOBS=1 PYTHONDONTWRITEBYTECODE=1"
++JobFlavour    = "$(flavour:tomorrow)"
+max_retries    = 2
+should_transfer_files = NO
+requirements   = (Machine != "b9g42p2031.cern.ch")
+queue args from $(jobfile)

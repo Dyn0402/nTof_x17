@@ -66,11 +66,19 @@ def main():
     ap.add_argument('--hits-dir', default='combined_hits_root', help='hits generation dir name under the sub-run')
     ap.add_argument('--events', default=None, help='text file of event ids: fit only these (studies; seeding still '
                                                    'runs over every tag, so the seeded-but-not-listed count is kept)')
+    ap.add_argument('--window-ms', type=float, nargs=2, default=None, metavar=('LO', 'HI'),
+                    help='fit only triggers with LO <= time since the flash < HI [ms]; needs --trigger-times. Pedestal, noise, '
+                         'common mode, hits and seeds still use every trigger, so the fits are those of the full run')
+    ap.add_argument('--trigger-times', default=None,
+                    help='parquet of the sub-run with event_id and t_since_flash_ns (the clock stage 3 uses; '
+                         'rerun/ntof/pass2/r5/trigger_times.py)')
     ap.add_argument('--recipe', choices=sorted(NR.RECIPES), default=NR.DEFAULT,
                     help='the pass configuration of the chamber (rerun/ntof/ntof_recipe.py); pass1 = every switch off')
-    ap.add_argument('--ringing', choices=('recipe', 'none', 'deflect_hits'), default='recipe',
+    ap.add_argument('--ringing', choices=('recipe', 'none', 'deflect_hits', 'live_cm'), default='recipe',
                     help='roadmap 4.10: deflect_hits = the gated A/C ringing correction of the waveforms '
                          '(rerun/ntof/ringing/deflect.py) and the hits it no longer supports dropped. '
+                         'live_cm = common mode, pedestal and noise from the working channels, blocked channels censored '
+                         'per event (rerun/ntof/ringing/live_cm.py; made for D, in no recipe). '
                          'Default: the recipe\'s value for the chamber')
     ap.add_argument('--headon-rescue', action=argparse.BooleanOptionalAction, default=None,
                     help='roadmap 4.5: wft_beam.HEADON_RESCUE_BEAM (2-strip seeds and the whole-plane rescue window). '
@@ -89,6 +97,8 @@ def main():
     from wft import diag
     rec = NR.install(a.arm, a.recipe, headon_rescue=a.headon_rescue)
     ringing = rec['ringing'] if a.ringing == 'recipe' else a.ringing
+    if bool(a.window_ms) != bool(a.trigger_times):
+        raise SystemExit('--window-ms and --trigger-times go together')
     rows = registry_rows(a.run, a.subrun)
     rows = [r for r in rows if r['excluded'] != 'True']
     if not rows:
@@ -120,14 +130,26 @@ def main():
             raise SystemExit('--ringing deflect_hits is for A and C (rerun/ntof/ringing/README.md: not on D)')
         extra['phase4']['ringing_stats'] = DF.install('gated')
         DF.install_hits_filter(wb, cfg)
+    if ringing == 'live_cm':
+        from rerun.ntof.ringing import live_cm
+        live_cm.install_beam(wb, cfg, sidecar=a.out.replace('.parquet', '.channels.npz'))
+        extra['phase4']['live_cm'] = live_cm.settings()
     allow = None
     if a.events:
         ids = {int(x) for x in open(a.events).read().split()}
         allow = {t_: ids for t_ in tags}          # event ids run on across a sub-run's acquisitions: no collision
         extra['events_file'] = os.path.abspath(a.events)
+    if a.window_ms:
+        # only the fits are restricted: hits, seeds, pedestals, noise and common mode use every trigger, as without it
+        import pandas as pd
+        lo, hi = a.window_ms
+        tt = pd.read_parquet(a.trigger_times, columns=['event_id', 't_since_flash_ns'])
+        ids = set(tt.event_id[(tt.t_since_flash_ns >= lo * 1e6) & (tt.t_since_flash_ns < hi * 1e6)].astype(int))
+        allow = {t_: ids & allow[t_] if allow else ids for t_ in tags}
+        extra['window_ms'] = dict(lo=lo, hi=hi, trigger_times=os.path.basename(a.trigger_times), n_triggers=len(ids))
     t = time.time()
     df = wb.reconstruct_subrun(cfg, a.bundle, a.out, jobs=a.jobs, limit_per_tag=a.limit_per_tag,
-                               allow_events=allow, allow_meta=dict(source=a.events) if allow else None,
+                               allow_events=allow, allow_meta=dict(source=a.events or a.trigger_times) if allow else None,
                                allow_bow=True, min_strips=MIN_STRIPS, extra_meta=extra, seed_source=a.seed)
     dt = time.time() - t
     print(f'[ntof] {len(df):,} events in {dt:.0f} s wall ({a.jobs} workers): '
