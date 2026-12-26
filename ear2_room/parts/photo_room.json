@@ -1,0 +1,1885 @@
+[
+ {
+  "id": "photo_col_se_plate",
+  "name": "Column SE: plate with the hole grid, facing the beam",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   20,
+   3920,
+   207
+  ],
+  "pos": [
+   -817.0,
+   470.0,
+   673.5
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 15,
+  "source": "0707_073318604, 0701_094517324, 0810_073843910",
+  "note": "207-213 mm wide. Thickness 20 mm ASSUMED. Holes not drawn (they remove a few per cent). Al inferred from its look."
+ },
+ {
+  "id": "photo_col_se_profile",
+  "name": "Column SE: grooved Al profile behind the plate",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   171,
+   3920,
+   207
+  ],
+  "pos": [
+   -912.5,
+   470.0,
+   673.5
+  ],
+  "material": "Al",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 15,
+  "source": "0707_073318604, 0701_094517324, 0810_073843910",
+  "note": "The profile is hollow. Density 0.95 = 35 % of solid Al, ASSUMED: section and mass per metre not known."
+ },
+ {
+  "id": "photo_col_ne_plate",
+  "name": "Column NE: plate with the hole grid, facing the beam",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   20,
+   3920,
+   207
+  ],
+  "pos": [
+   817.0,
+   470.0,
+   673.5
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 40,
+  "source": "0707_073314942, 0810_072329293, 0810_073843910",
+  "note": "207-213 mm wide. Thickness 20 mm ASSUMED. Holes not drawn (they remove a few per cent). Al inferred from its look."
+ },
+ {
+  "id": "photo_col_ne_profile",
+  "name": "Column NE: grooved Al profile behind the plate",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   171,
+   3920,
+   207
+  ],
+  "pos": [
+   912.5,
+   470.0,
+   673.5
+  ],
+  "material": "Al",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 40,
+  "source": "0707_073314942, 0810_072329293, 0810_073843910",
+  "note": "The profile is hollow. Density 0.95 = 35 % of solid Al, ASSUMED: section and mass per metre not known."
+ },
+ {
+  "id": "photo_col_w_plate",
+  "name": "Column W: plate with the hole grid, facing the beam",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   213,
+   3920,
+   20
+  ],
+  "pos": [
+   2.5,
+   470.0,
+   -1022.0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 25,
+  "source": "0707_073318604, 0810_072331838",
+  "note": "207-213 mm wide. Thickness 20 mm ASSUMED. Holes not drawn (they remove a few per cent). Al inferred from its look."
+ },
+ {
+  "id": "photo_col_w_profile",
+  "name": "Column W: grooved Al profile behind the plate",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   213,
+   3920,
+   173
+  ],
+  "pos": [
+   2.5,
+   470.0,
+   -1118.5
+  ],
+  "material": "Al",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 25,
+  "source": "0707_073318604, 0810_072331838",
+  "note": "The profile is hollow. Density 0.95 = 35 % of solid Al, ASSUMED: section and mass per metre not known."
+ },
+ {
+  "id": "photo_col_se_base",
+  "name": "Column SE: base plate with levelling bolts and gussets",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   530,
+   20,
+   475
+  ],
+  "pos": [
+   -908,
+   -1500,
+   666
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 40,
+  "pos_err_mm": 40,
+  "source": "0810_073843910, 0707_073318604",
+  "note": "Thickness 20 mm assumed. Gussets not drawn."
+ },
+ {
+  "id": "photo_col_ne_base",
+  "name": "Column NE: base plate",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   530,
+   20,
+   475
+  ],
+  "pos": [
+   908,
+   -1500,
+   666
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "guess",
+  "size_err_mm": 40,
+  "pos_err_mm": 60,
+  "source": "0810_073843910",
+  "note": "Seen, but not measured. Mirror image of SE."
+ },
+ {
+  "id": "photo_col_w_base",
+  "name": "Column W: base plate",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   475,
+   20,
+   530
+  ],
+  "pos": [
+   2,
+   -1500,
+   -1108
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 80,
+  "source": "desktop photo of 29 June",
+  "note": "Seen, but not measured. Size of SE."
+ },
+ {
+  "id": "photo_top_ns",
+  "name": "Top frame: large N-S profile at the W column",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   1781,
+   200,
+   90
+  ],
+  "pos": [
+   24.5,
+   2050.0,
+   -1225.0
+  ],
+  "material": "Al",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 30,
+  "pos_err_mm": 70,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "200 mm high. Depth 90 mm assumed. z is weak (+-70). The profile is hollow. Density 0.95 = 35 % of solid Al, ASSUMED: section and mass per metre not known."
+ },
+ {
+  "id": "photo_top_ew_s",
+  "name": "Top frame: E-W profile, south side",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   90,
+   90,
+   1750
+  ],
+  "pos": [
+   -830.0,
+   2025.0,
+   -305.0
+  ],
+  "material": "Al",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "About 90 mm square. The profile is hollow. Density 0.95 = 35 % of solid Al, ASSUMED: section and mass per metre not known."
+ },
+ {
+  "id": "photo_top_ew_n",
+  "name": "Top frame: E-W profile, north side",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   90,
+   90,
+   1750
+  ],
+  "pos": [
+   850.0,
+   2025.0,
+   -305.0
+  ],
+  "material": "Al",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "About 90 mm square. The profile is hollow. Density 0.95 = 35 % of solid Al, ASSUMED: section and mass per metre not known."
+ },
+ {
+  "id": "photo_lift_block",
+  "name": "Rusty block on the vertical profile at the W column",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   120,
+   120,
+   116
+  ],
+  "pos": [
+   0,
+   50,
+   -923
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 50,
+  "source": "0810_071932041 (pose turned by 90 deg, see PHOTOS_ROOM.md), 0717_090034150, 0717_090044738",
+  "note": "116 mm (z) x 120 mm (y) measured, x assumed equal. Steel inferred from the rust. 13 kg if solid. Purpose not known."
+ },
+ {
+  "id": "photo_lift_tube",
+  "name": "Vertical metal tube above the block",
+  "group": "structure",
+  "shape": "tube",
+  "r_in": 18,
+  "r_out": 21,
+  "h": 2180,
+  "pos": [
+   0,
+   1210,
+   -928
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 60,
+  "source": "0810_071932041 (pose turned by 90 deg, see PHOTOS_ROOM.md), 0717_090034150, 0717_090044738",
+  "note": "Outer diameter 42 mm. Wall 3 mm and upper end (y 2300) assumed."
+ },
+ {
+  "id": "photo_lift_profile",
+  "name": "Vertical profile marked 970",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   50,
+   970,
+   50
+  ],
+  "pos": [
+   0,
+   -405,
+   -841
+  ],
+  "material": "Al",
+  "density": 0.75,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 50,
+  "source": "0810_071932041 (pose turned by 90 deg, see PHOTOS_ROOM.md), 0717_090034150, 0717_090044738",
+  "note": "Top at y = 80, width 53 mm. Length 970 mm from the hand-written mark. Density for 1.9 kg/m, a typical value, assumed."
+ },
+ {
+  "id": "photo_hoist",
+  "name": "Yellow hand chain hoist on the W column",
+  "group": "structure",
+  "shape": "box",
+  "size": [
+   150,
+   200,
+   120
+  ],
+  "pos": [
+   0,
+   2330,
+   -930
+  ],
+  "material": "Fe",
+  "density": 3,
+  "confidence": "guess",
+  "size_err_mm": 50,
+  "pos_err_mm": 150,
+  "source": "0810_073848370",
+  "note": "Size and density assumed. The chain hangs in front of the column down to the beam height."
+ },
+ {
+  "id": "photo_pipe_up_window_flange",
+  "name": "Upper pipe: bottom flange pair with window",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 95,
+  "r_out": 142.5,
+  "h": 25,
+  "pos": [
+   0,
+   1105,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 5,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Diameter equal to the standard ISO-F DN200 flange (285 mm). Thickness 25 mm assumed. FLUKA has the window at y = 1260."
+ },
+ {
+  "id": "photo_pipe_up_window",
+  "name": "Upper pipe: window foil",
+  "group": "beamline",
+  "shape": "cyl",
+  "r": 95,
+  "h": 0.1,
+  "pos": [
+   0,
+   1093,
+   0
+  ],
+  "material": "plastic",
+  "density": 1.42,
+  "confidence": "guess",
+  "size_err_mm": null,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Reddish-brown foil. Kapton inferred from its colour, thickness 0.1 mm assumed. FLUKA has 0.1 mm Al."
+ },
+ {
+  "id": "photo_pipe_up_wide",
+  "name": "Upper pipe: last section, with the pump port",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 93.5,
+  "r_out": 98.5,
+  "h": 300,
+  "pos": [
+   0,
+   1267,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 6,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Outer diameter 197 +-5 mm. Wall 5 mm from FLUKA."
+ },
+ {
+  "id": "photo_pipe_up_flange1",
+  "name": "Upper pipe: flange pair 1",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 98.5,
+  "r_out": 142.5,
+  "h": 25,
+  "pos": [
+   0,
+   1430,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 5,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Diameter equal to the standard ISO-F DN200 flange (285 mm). Thickness 25 mm assumed."
+ },
+ {
+  "id": "photo_pipe_up_flange2",
+  "name": "Upper pipe: flange pair 2",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 98.5,
+  "r_out": 142.5,
+  "h": 25,
+  "pos": [
+   0,
+   1527,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 5,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Diameter equal to the standard ISO-F DN200 flange (285 mm). Thickness 25 mm assumed."
+ },
+ {
+  "id": "photo_pipe_up_flange3",
+  "name": "Upper pipe: flange pair 3",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 98.5,
+  "r_out": 142.5,
+  "h": 25,
+  "pos": [
+   0,
+   1637,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 5,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Diameter equal to the standard ISO-F DN200 flange (285 mm). Thickness 25 mm assumed."
+ },
+ {
+  "id": "photo_pipe_up_flange4",
+  "name": "Upper pipe: flange pair 4",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 98.5,
+  "r_out": 142.5,
+  "h": 25,
+  "pos": [
+   0,
+   1747,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 5,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Diameter equal to the standard ISO-F DN200 flange (285 mm). Thickness 25 mm assumed."
+ },
+ {
+  "id": "photo_pipe_up_mid",
+  "name": "Upper pipe: short spools and pipe up to the bellows",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 93.5,
+  "r_out": 98.5,
+  "h": 588,
+  "pos": [
+   0,
+   1711,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 6,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Outer diameter 197 +-5 mm. Wall 5 mm from FLUKA."
+ },
+ {
+  "id": "photo_pipe_up_flange_s",
+  "name": "Upper pipe: flange below the bellows",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 98.5,
+  "r_out": 142.5,
+  "h": 25,
+  "pos": [
+   0,
+   2005,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 8,
+  "pos_err_mm": 15,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Diameter equal to the standard ISO-F DN200 flange (285 mm)."
+ },
+ {
+  "id": "photo_pipe_up_bellows",
+  "name": "Upper pipe: bellows with tie rods",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 99.5,
+  "r_out": 100,
+  "h": 290,
+  "pos": [
+   0,
+   2163,
+   0
+  ],
+  "material": "SS",
+  "density": 7.9,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 20,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Steel inferred. Wall 0.5 mm assumed. Tie rods not drawn."
+ },
+ {
+  "id": "photo_pipe_up_flange_b",
+  "name": "Upper pipe: large flange",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 100,
+  "r_out": 212.5,
+  "h": 25,
+  "pos": [
+   0,
+   2320,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 6,
+  "pos_err_mm": 20,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "427 +-3 mm, equal to the standard ISO-F DN320 flange (425 mm). Thickness 25 mm assumed."
+ },
+ {
+  "id": "photo_pipe_up_top",
+  "name": "Upper pipe: wide section to the ceiling",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 158.5,
+  "r_out": 165,
+  "h": 1621,
+  "pos": [
+   0,
+   3143,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 100,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838; axis within 10 mm of the beam axis",
+  "note": "Outer diameter 320-340 mm in the photo; 330 mm and the 6.5 mm wall are from FLUKA (fluka_pipe_wide). Upper end = ceiling at floor + 5500."
+ },
+ {
+  "id": "photo_ceiling_plate",
+  "name": "Octagonal plate at the ceiling",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 165,
+  "r_out": 530,
+  "h": 20,
+  "pos": [
+   0,
+   3980,
+   0
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 150,
+  "source": "0810_072329293",
+  "note": "Drawn round. 1020-1100 mm across. Height taken from the 5.50 m hall height, since the photo gives y = 4360 +-150. Thickness 20 mm assumed. Al inferred."
+ },
+ {
+  "id": "photo_pipe_up_port",
+  "name": "Upper pipe: pump port towards the north",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 18,
+  "r_out": 20,
+  "h": 190,
+  "pos": [
+   190,
+   1254,
+   22
+  ],
+  "material": "SS",
+  "density": 7.9,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 30,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "rot": [
+   0,
+   0,
+   90
+  ],
+  "note": "The hose goes on to the north wall. Wall thickness assumed."
+ },
+ {
+  "id": "photo_target_panel",
+  "name": "Hanging plate with the target gas valves and a blue bottle",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   150,
+   550,
+   60
+  ],
+  "pos": [
+   130,
+   2750,
+   40
+  ],
+  "material": "Al",
+  "density": 1.0,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "date_from": "2026-07-15",
+  "date_to": "2026-08-10",
+  "note": "Hangs on a chain next to the pipe. On 10 August it was taken down. We do not know since when it hung there."
+ },
+ {
+  "id": "photo_crane_beam",
+  "name": "Blue crane beam, E-W, on the north side",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   150,
+   270,
+   6700
+  ],
+  "pos": [
+   1850,
+   3590,
+   950
+  ],
+  "material": "Fe",
+  "density": 1.2,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838, 0810_073848370",
+  "note": "Seen from z = -2400 to +2200. Continued to the east wall (assumed). Density for an I beam (15 % fill) assumed. A second beam on the south side was not seen."
+ },
+ {
+  "id": "photo_duct",
+  "name": "Ventilation duct along the west wall",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 204,
+  "r_out": 205,
+  "h": 5710,
+  "pos": [
+   -995,
+   2550,
+   -1950
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "rot": [
+   0,
+   0,
+   90
+  ],
+  "note": "Galvanised sheet, 1 mm assumed. North end at x = +1860. South end not seen, continued to the south wall."
+ },
+ {
+  "id": "photo_tray_w1",
+  "name": "Cable tray 1, west wall",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   5400,
+   60,
+   400
+  ],
+  "pos": [
+   -1100,
+   1072,
+   -2130
+  ],
+  "material": "Fe",
+  "density": 0.8,
+  "confidence": "photo",
+  "size_err_mm": 80,
+  "pos_err_mm": 100,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Outer edge at z = -1930 to -2030. Density 0.8 stands for a ladder with about 20 kg/m of tray and cables (assumed)."
+ },
+ {
+  "id": "photo_tray_n1",
+  "name": "Cable tray 1, north wall",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   400,
+   60,
+   5900
+  ],
+  "pos": [
+   1930,
+   1072,
+   1000
+  ],
+  "material": "Fe",
+  "density": 0.8,
+  "confidence": "photo",
+  "size_err_mm": 80,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838, 0810_073843910",
+  "note": "Continues the west tray around the corner. Density 0.8 stands for a ladder with about 20 kg/m of tray and cables (assumed)."
+ },
+ {
+  "id": "photo_tray_w2",
+  "name": "Cable tray 2, west wall",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   5400,
+   60,
+   400
+  ],
+  "pos": [
+   -1100,
+   1275,
+   -2130
+  ],
+  "material": "Fe",
+  "density": 0.8,
+  "confidence": "photo",
+  "size_err_mm": 80,
+  "pos_err_mm": 100,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Outer edge at z = -1930 to -2030. Density 0.8 stands for a ladder with about 20 kg/m of tray and cables (assumed)."
+ },
+ {
+  "id": "photo_tray_n2",
+  "name": "Cable tray 2, north wall",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   400,
+   60,
+   5900
+  ],
+  "pos": [
+   1930,
+   1275,
+   1000
+  ],
+  "material": "Fe",
+  "density": 0.8,
+  "confidence": "photo",
+  "size_err_mm": 80,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838, 0810_073843910",
+  "note": "Continues the west tray around the corner. Density 0.8 stands for a ladder with about 20 kg/m of tray and cables (assumed)."
+ },
+ {
+  "id": "photo_tray_w3",
+  "name": "Cable tray 3, west wall",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   5400,
+   60,
+   400
+  ],
+  "pos": [
+   -1100,
+   1435,
+   -2130
+  ],
+  "material": "Fe",
+  "density": 0.8,
+  "confidence": "photo",
+  "size_err_mm": 80,
+  "pos_err_mm": 100,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Outer edge at z = -1930 to -2030. Density 0.8 stands for a ladder with about 20 kg/m of tray and cables (assumed)."
+ },
+ {
+  "id": "photo_tray_n3",
+  "name": "Cable tray 3, north wall",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   400,
+   60,
+   5900
+  ],
+  "pos": [
+   1930,
+   1435,
+   1000
+  ],
+  "material": "Fe",
+  "density": 0.8,
+  "confidence": "photo",
+  "size_err_mm": 80,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838, 0810_073843910",
+  "note": "Continues the west tray around the corner. Density 0.8 stands for a ladder with about 20 kg/m of tray and cables (assumed)."
+ },
+ {
+  "id": "photo_wire_tray",
+  "name": "Wire basket with the red, blue and brown cables",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   1700,
+   60,
+   200
+  ],
+  "pos": [
+   950,
+   1000,
+   -1900
+  ],
+  "material": "Cu",
+  "density": 1.0,
+  "confidence": "guess",
+  "size_err_mm": 80,
+  "pos_err_mm": 200,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Runs from the W column to the blue patch frame. Position partly guessed, density assumed."
+ },
+ {
+  "id": "photo_lamp_w1",
+  "name": "Fluorescent lamp on the trays",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   1200,
+   90,
+   150
+  ],
+  "pos": [
+   -2070,
+   1446,
+   -1800
+  ],
+  "material": "plastic",
+  "density": 0.2,
+  "confidence": "photo",
+  "size_err_mm": 100,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Length 1200 mm assumed."
+ },
+ {
+  "id": "photo_lamp_w2",
+  "name": "Fluorescent lamp on the trays",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   1200,
+   90,
+   150
+  ],
+  "pos": [
+   380,
+   1420,
+   -1800
+  ],
+  "material": "plastic",
+  "density": 0.2,
+  "confidence": "photo",
+  "size_err_mm": 100,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Length 1200 mm assumed."
+ },
+ {
+  "id": "photo_lamp_n1",
+  "name": "Fluorescent lamp on the trays",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   150,
+   90,
+   1200
+  ],
+  "pos": [
+   1650,
+   1500,
+   -370
+  ],
+  "material": "plastic",
+  "density": 0.2,
+  "confidence": "photo",
+  "size_err_mm": 100,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Length 1200 mm assumed."
+ },
+ {
+  "id": "photo_lamp_n2",
+  "name": "Fluorescent lamp on the trays",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   150,
+   90,
+   1200
+  ],
+  "pos": [
+   1700,
+   1600,
+   2350
+  ],
+  "material": "plastic",
+  "density": 0.2,
+  "confidence": "photo",
+  "size_err_mm": 100,
+  "pos_err_mm": 150,
+  "source": "0810_072329293, 0810_072330385, 0810_072331838",
+  "note": "Length 1200 mm assumed."
+ },
+ {
+  "id": "photo_gas_panel",
+  "name": "Gas panel (black and red, isobutane), west wall",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   694,
+   460,
+   60
+  ],
+  "pos": [
+   566,
+   -115,
+   -2360
+  ],
+  "material": "Al",
+  "density": 0.6,
+  "confidence": "photo",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0810_072340927, 0708_165113952",
+  "note": "Al box with fittings below it not drawn. Density assumed."
+ },
+ {
+  "id": "photo_blue_frame",
+  "name": "Blue steel frame with the patch panel and cable bundle",
+  "group": "readout",
+  "shape": "box",
+  "size": [
+   60,
+   1640,
+   528
+  ],
+  "pos": [
+   1810,
+   -465,
+   -1044
+  ],
+  "material": "Fe",
+  "density": 0.5,
+  "confidence": "photo",
+  "size_err_mm": 40,
+  "pos_err_mm": 60,
+  "source": "0701_094514086, 0810_072331838",
+  "note": "About 370 mm from the north wall, on blue brackets. Density assumed."
+ },
+ {
+  "id": "photo_leak_detector",
+  "name": "Pump cart with red and orange lamps",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   350,
+   700,
+   450
+  ],
+  "pos": [
+   930,
+   -1160,
+   -2050
+  ],
+  "material": "Fe",
+  "density": 0.6,
+  "confidence": "photo",
+  "size_err_mm": 100,
+  "pos_err_mm": 100,
+  "source": "0714_142726690, 0810_072340927",
+  "note": "Position from the point cloud (y -840 to -930 at the lamps). Size and density assumed."
+ },
+ {
+  "id": "photo_white_pump",
+  "name": "White pump on red plastic, north side",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   450,
+   320,
+   280
+  ],
+  "pos": [
+   1770,
+   -1350,
+   -690
+  ],
+  "material": "Fe",
+  "density": 2.0,
+  "confidence": "photo",
+  "size_err_mm": 80,
+  "pos_err_mm": 80,
+  "source": "0701_094514086, 0810_072340927",
+  "note": "Position from the point cloud. Size and density assumed."
+ },
+ {
+  "id": "photo_floor_sheet",
+  "name": "Al sheets on the floor, west side",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   4400,
+   2,
+   950
+  ],
+  "pos": [
+   -800,
+   -1509,
+   -1900
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 400,
+  "pos_err_mm": 300,
+  "source": "0708_165113952, PXL_20260629_153439078",
+  "note": "Outline and 2 mm thickness guessed."
+ },
+ {
+  "id": "photo_rack",
+  "name": "Blue DREAM rack",
+  "group": "readout",
+  "shape": "box",
+  "size": [
+   451,
+   1027,
+   658
+  ],
+  "pos": [
+   -920,
+   -996.5,
+   -163
+  ],
+  "material": "Fe",
+  "density": 0.32,
+  "confidence": "photo",
+  "size_err_mm": 40,
+  "pos_err_mm": 40,
+  "source": "0707_073318604, 0701_094517324, 0810_073843910",
+  "date_to": "2026-08-10",
+  "note": "Footprint 451 x 658 mm, top at y = -483. Same place from 29 June to 10 August, 09:38; about 150 mm further south on 10 August. 100 kg assumed."
+ },
+ {
+  "id": "photo_rack_top",
+  "name": "Instruments on the rack (scope, supplies)",
+  "group": "readout",
+  "shape": "box",
+  "size": [
+   420,
+   200,
+   450
+  ],
+  "pos": [
+   -920,
+   -383,
+   -163
+  ],
+  "material": "Al",
+  "density": 0.5,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Density assumed."
+ },
+ {
+  "id": "photo_stand_old_top",
+  "name": "Stand with black pillars, top plate",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   480,
+   20,
+   400
+  ],
+  "pos": [
+   -3330,
+   -155,
+   -1450
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "PXL_20260629_153439078, 0707_073318604",
+  "date_from": "2026-06-29",
+  "date_to": "2026-07-13",
+  "note": "Al plates on four black tubes; materials inferred. In the south-west corner. Thickness 20 mm assumed."
+ },
+ {
+  "id": "photo_stand_old_mid",
+  "name": "Stand with black pillars, mid plate",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   480,
+   20,
+   400
+  ],
+  "pos": [
+   -3330,
+   -790,
+   -1450
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "PXL_20260629_153439078, 0707_073318604",
+  "date_from": "2026-06-29",
+  "date_to": "2026-07-13",
+  "note": "Al plates on four black tubes; materials inferred. In the south-west corner. Thickness 20 mm assumed."
+ },
+ {
+  "id": "photo_stand_old_low",
+  "name": "Stand with black pillars, low plate",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   480,
+   20,
+   400
+  ],
+  "pos": [
+   -3330,
+   -1500,
+   -1450
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "PXL_20260629_153439078, 0707_073318604",
+  "date_from": "2026-06-29",
+  "date_to": "2026-07-13",
+  "note": "Al plates on four black tubes; materials inferred. In the south-west corner. Thickness 20 mm assumed."
+ },
+ {
+  "id": "photo_stand_old_leg0",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -3500,
+   -828,
+   -1590
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "PXL_20260629_153439078, 0707_073318604",
+  "date_from": "2026-06-29",
+  "date_to": "2026-07-13",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_stand_old_leg1",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -3500,
+   -828,
+   -1310
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "PXL_20260629_153439078, 0707_073318604",
+  "date_from": "2026-06-29",
+  "date_to": "2026-07-13",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_stand_old_leg2",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -3160,
+   -828,
+   -1590
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "PXL_20260629_153439078, 0707_073318604",
+  "date_from": "2026-06-29",
+  "date_to": "2026-07-13",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_stand_old_leg3",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -3160,
+   -828,
+   -1310
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "PXL_20260629_153439078, 0707_073318604",
+  "date_from": "2026-06-29",
+  "date_to": "2026-07-13",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_stand_new_top",
+  "name": "Stand with black pillars, top plate",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   480,
+   20,
+   400
+  ],
+  "pos": [
+   -945,
+   -155,
+   -632
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0717_090105779, 0723_080251836",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Al plates on four black tubes; materials inferred. Moved between 7 and 14 July. Thickness 20 mm assumed."
+ },
+ {
+  "id": "photo_stand_new_mid",
+  "name": "Stand with black pillars, mid plate",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   480,
+   20,
+   400
+  ],
+  "pos": [
+   -945,
+   -790,
+   -632
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0717_090105779, 0723_080251836",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Al plates on four black tubes; materials inferred. Moved between 7 and 14 July. Thickness 20 mm assumed."
+ },
+ {
+  "id": "photo_stand_new_low",
+  "name": "Stand with black pillars, low plate",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   480,
+   20,
+   400
+  ],
+  "pos": [
+   -945,
+   -1500,
+   -632
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0717_090105779, 0723_080251836",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Al plates on four black tubes; materials inferred. Moved between 7 and 14 July. Thickness 20 mm assumed."
+ },
+ {
+  "id": "photo_stand_new_leg0",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -1115,
+   -828,
+   -772
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0717_090105779, 0723_080251836",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_stand_new_leg1",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -1115,
+   -828,
+   -492
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0717_090105779, 0723_080251836",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_stand_new_leg2",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -775,
+   -828,
+   -772
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0717_090105779, 0723_080251836",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_stand_new_leg3",
+  "name": "Stand, black tube",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 32,
+  "r_out": 35,
+  "h": 1325,
+  "pos": [
+   -775,
+   -828,
+   -492
+  ],
+  "material": "Fe",
+  "density": 7.87,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0717_090105779, 0723_080251836",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Diameter about 70 mm. Steel and 3 mm wall assumed."
+ },
+ {
+  "id": "photo_nim_top",
+  "name": "NIM/HV crate on the stand",
+  "group": "readout",
+  "shape": "box",
+  "size": [
+   450,
+   280,
+   440
+  ],
+  "pos": [
+   -945,
+   5,
+   -632
+  ],
+  "material": "Al",
+  "density": 0.5,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0723_080251836, 0810_072343175",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Standard NIM crate size assumed. Density assumed."
+ },
+ {
+  "id": "photo_nim_mid",
+  "name": "NIM/HV crate on the stand",
+  "group": "readout",
+  "shape": "box",
+  "size": [
+   450,
+   280,
+   440
+  ],
+  "pos": [
+   -945,
+   -630,
+   -632
+  ],
+  "material": "Al",
+  "density": 0.5,
+  "confidence": "photo",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "0714_142714149, 0723_080251836, 0810_072343175",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Standard NIM crate size assumed. Density assumed."
+ },
+ {
+  "id": "photo_spill_a_grate",
+  "name": "Spill tray A: yellow grate",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   560,
+   40,
+   335
+  ],
+  "pos": [
+   0,
+   -640,
+   530
+  ],
+  "material": "PE",
+  "density": 0.35,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 60,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Protection against a leak of the liquids, not a shield. PE inferred. "
+ },
+ {
+  "id": "photo_spill_a_tub",
+  "name": "Spill tray A: black tub, bottom",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   560,
+   5,
+   335
+  ],
+  "pos": [
+   0,
+   -778,
+   530
+  ],
+  "material": "PE",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 60,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "5 mm assumed. Side walls not drawn. Rests on the support beams."
+ },
+ {
+  "id": "photo_spill_b_grate",
+  "name": "Spill tray B: yellow grate",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   335,
+   40,
+   560
+  ],
+  "pos": [
+   -530,
+   -640,
+   0
+  ],
+  "material": "PE",
+  "density": 0.35,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 100,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Protection against a leak of the liquids, not a shield. PE inferred. Seen, position by symmetry."
+ },
+ {
+  "id": "photo_spill_b_tub",
+  "name": "Spill tray B: black tub, bottom",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   335,
+   5,
+   560
+  ],
+  "pos": [
+   -530,
+   -778,
+   0
+  ],
+  "material": "PE",
+  "density": 0.95,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 100,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "5 mm assumed. Side walls not drawn. Rests on the support beams."
+ },
+ {
+  "id": "photo_spill_c_grate",
+  "name": "Spill tray C: yellow grate",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   560,
+   40,
+   335
+  ],
+  "pos": [
+   0,
+   -640,
+   -530
+  ],
+  "material": "PE",
+  "density": 0.35,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 100,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Protection against a leak of the liquids, not a shield. PE inferred. Seen, position by symmetry."
+ },
+ {
+  "id": "photo_spill_c_tub",
+  "name": "Spill tray C: black tub, bottom",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   560,
+   5,
+   335
+  ],
+  "pos": [
+   0,
+   -778,
+   -530
+  ],
+  "material": "PE",
+  "density": 0.95,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 100,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "5 mm assumed. Side walls not drawn. Rests on the support beams."
+ },
+ {
+  "id": "photo_spill_d_grate",
+  "name": "Spill tray D: yellow grate",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   335,
+   40,
+   560
+  ],
+  "pos": [
+   530,
+   -640,
+   0
+  ],
+  "material": "PE",
+  "density": 0.35,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 60,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "Protection against a leak of the liquids, not a shield. PE inferred. "
+ },
+ {
+  "id": "photo_spill_d_tub",
+  "name": "Spill tray D: black tub, bottom",
+  "group": "shielding_floor",
+  "shape": "box",
+  "size": [
+   335,
+   5,
+   560
+  ],
+  "pos": [
+   530,
+   -778,
+   0
+  ],
+  "material": "PE",
+  "density": 0.95,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 60,
+  "source": "0810_071940926, 0810_073843910",
+  "date_from": "2026-07-14",
+  "date_to": "2026-08-10",
+  "note": "5 mm assumed. Side walls not drawn. Rests on the support beams."
+ },
+ {
+  "id": "photo_yellow_cylinder",
+  "name": "Long cylinder under yellow mats, on steel feet",
+  "group": "furniture",
+  "shape": "cyl",
+  "r": 200,
+  "h": 1500,
+  "pos": [
+   1850,
+   -1050,
+   3050
+  ],
+  "material": "mixed",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 100,
+  "pos_err_mm": 200,
+  "source": "0810_073843910, 0717_090049294",
+  "rot": [
+   90,
+   0,
+   0
+  ],
+  "note": "West end at z = 2300. Length 1500 mm guessed. Content not known. The mats look like lead blankets, which is not verified."
+ },
+ {
+  "id": "photo_white_drums",
+  "name": "White conical drums on black pallets, NE corner",
+  "group": "furniture",
+  "shape": "cone",
+  "r1": 500,
+  "r2": 300,
+  "h": 900,
+  "pos": [
+   1500,
+   -910,
+   3600
+  ],
+  "material": "PE",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 250,
+  "pos_err_mm": 400,
+  "source": "0810_091300525",
+  "note": "Drawn as one cone. PE inferred from the look. Solid or hollow not known, so the density is null."
+ },
+ {
+  "id": "photo_sector_plates",
+  "name": "Large perforated Al sector plate leaning on the east wall",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 250,
+  "r_out": 600,
+  "h": 15,
+  "pos": [
+   -2400,
+   -900,
+   3850
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "guess",
+  "size_err_mm": 300,
+  "pos_err_mm": 500,
+  "source": "0723_080251836, 0810_091300525",
+  "rot": [
+   90,
+   0,
+   0
+  ],
+  "note": "Drawn as a disc. Diameter about 1.2 m and thickness 15 mm guessed."
+ },
+ {
+  "id": "photo_ring_frame",
+  "name": "Ring frame with rods, SW corner",
+  "group": "furniture",
+  "shape": "tube",
+  "r_in": 610,
+  "r_out": 650,
+  "h": 10,
+  "pos": [
+   -2700,
+   -780,
+   -2150
+  ],
+  "material": "Al",
+  "density": 2.7,
+  "confidence": "photo",
+  "size_err_mm": 150,
+  "pos_err_mm": 400,
+  "source": "PXL_20260629_153439078, 0701_094517324",
+  "rot": [
+   90,
+   0,
+   0
+  ],
+  "note": "Diameter about 1.3 m. Leans on the west wall. Ring section 40 x 10 mm assumed. Rods not drawn."
+ },
+ {
+  "id": "photo_table_1",
+  "name": "Table with pink cover, south wall",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   600,
+   30,
+   980
+  ],
+  "pos": [
+   -3550,
+   -825,
+   750
+  ],
+  "material": "SS",
+  "density": 1.0,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 150,
+  "source": "PXL_20260629_153439078",
+  "note": "705 mm above the floor of this fit. Depth and top thickness assumed."
+ },
+ {
+  "id": "photo_table_2",
+  "name": "Trolley with pink cover, south wall",
+  "group": "furniture",
+  "shape": "box",
+  "size": [
+   500,
+   30,
+   1030
+  ],
+  "pos": [
+   -3600,
+   -665,
+   -320
+  ],
+  "material": "Fe",
+  "density": 1.0,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 200,
+  "source": "PXL_20260629_153439078, 0723_080251836",
+  "note": "Only the top is drawn."
+ }
+]

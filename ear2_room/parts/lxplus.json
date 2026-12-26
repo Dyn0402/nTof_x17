@@ -1,0 +1,68 @@
+[
+ {
+  "id": "lx_loose_ring_1",
+  "name": "Loose collimator ring 1 on the shielding pile (29 June)",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 22.5,
+  "r_out": 80,
+  "h": 70,
+  "pos": [
+   -310,
+   -950,
+   0
+  ],
+  "material": "Pb",
+  "density": 11.35,
+  "date_from": "2026-06-29",
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 150,
+  "source": "EOS july_beam/pictures/n_TOF X17 July 26-1-001.zip : PXL_20260629_154854544.jpg (local copy lxplus_docs/eos_zip_extra/)",
+  "note": "State on 2026-06-29 17:48 local, BEFORE the detectors were mounted; whether it stayed for the run is not known from lxplus (so no date_to). Bore 45 mm comes from the handwritten '45' (read as bore in mm: inference). OD from the OD/bore ratio in the photo (3.7 -> ~165) and set to 160 to match the 80 mm radius lead collar of ntof.inp. Height 70 mm from the visible side (rough). Lead is an inference from the grey colour. Position: scaled from the arc of the floor recess (r 490-500 mm) in the same photo, no perspective correction; y is a guess (on top of the pile)."
+ },
+ {
+  "id": "lx_loose_ring_2",
+  "name": "Loose collimator ring 2 on the shielding pile (29 June)",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 22.5,
+  "r_out": 80,
+  "h": 70,
+  "pos": [
+   -270,
+   -950,
+   -350
+  ],
+  "material": "Pb",
+  "density": 11.35,
+  "date_from": "2026-06-29",
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 150,
+  "source": "EOS july_beam/pictures/n_TOF X17 July 26-1-001.zip : PXL_20260629_154854544.jpg (local copy lxplus_docs/eos_zip_extra/)",
+  "note": "State on 2026-06-29 17:48 local, BEFORE the detectors were mounted; whether it stayed for the run is not known from lxplus (so no date_to). Bore 45 mm comes from the handwritten '45' (read as bore in mm: inference). OD from the OD/bore ratio in the photo (3.7 -> ~165) and set to 160 to match the 80 mm radius lead collar of ntof.inp. Height 70 mm from the visible side (rough). Lead is an inference from the grey colour. Position: scaled from the arc of the floor recess (r 490-500 mm) in the same photo, no perspective correction; y is a guess (on top of the pile)."
+ },
+ {
+  "id": "lx_loose_ring_3",
+  "name": "Loose collimator ring 3 on the shielding pile (29 June)",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 22.5,
+  "r_out": 80,
+  "h": 70,
+  "pos": [
+   -480,
+   -950,
+   -310
+  ],
+  "material": "Pb",
+  "density": 11.35,
+  "date_from": "2026-06-29",
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 150,
+  "source": "EOS july_beam/pictures/n_TOF X17 July 26-1-001.zip : PXL_20260629_154854544.jpg (local copy lxplus_docs/eos_zip_extra/)",
+  "note": "State on 2026-06-29 17:48 local, BEFORE the detectors were mounted; whether it stayed for the run is not known from lxplus (so no date_to). Bore 45 mm comes from the handwritten '45' (read as bore in mm: inference). OD from the OD/bore ratio in the photo (3.7 -> ~165) and set to 160 to match the 80 mm radius lead collar of ntof.inp. Height 70 mm from the visible side (rough). Lead is an inference from the grey colour. Position: scaled from the arc of the floor recess (r 490-500 mm) in the same photo, no perspective correction; y is a guess (on top of the pile)."
+ }
+]
