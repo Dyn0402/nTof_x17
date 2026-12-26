@@ -17,7 +17,8 @@ W1  WALL MIP SCALE.  run_149 beam-off muons (`mip_sample` cosmic), single
     Landau width held at xi/Delta_p for 3 mm.  mV/MeV = MPV / Bichsel Delta_p(3 mm).
     Checks: response along the bar (attenuation of the sum), per group, and
     linearity in path.  The plastic scale is C1's (`c1/calib_plastic_e.json`).
-W2  BEAM ELECTRONS vs GEANT4.  Data: every gated single track >= 12 ms after
+W2b LATE ELECTRONS (>= 40 ms) vs GEANT4 12B DECAYS: `b12_compare`.
+W2  BEAM ELECTRONS vs GEANT4 (captures; meaningless after ~20 ms).  Data: every gated single track >= 12 ms after
     the flash whose OWN arm fired the trigger (A, C).  E_plas = the larger
     calibrated bar, E_wall = the largest group sum.  Geant4: the 10^9-neutron
     thermal campaign reduced by MX17_Full_Geant scripts/stack_edep.py (TOTAL
@@ -33,6 +34,7 @@ from __future__ import annotations
 
 import glob
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -45,10 +47,11 @@ sys.path.insert(0, str(REPO))
 from ntof_calorimetry import landau as LD  # noqa: E402
 from ntof_calorimetry import mip_sample as MS  # noqa: E402
 from ntof_calorimetry.mip_sample import OUT  # noqa: E402
-from ntof_scint_stack.extract import WALL_THR, PLAS_THR  # noqa: E402
+from ntof_calorimetry import scint_cal as SCAL  # noqa: E402
+from ntof_scint_stack.extract import WALL_THR  # noqa: E402
 from sept26_prelim_analysis import paths  # noqa: E402
 
-WP = OUT / 'wp'
+WP = Path(os.environ.get('X17_WP_OUT', OUT / 'wp'))
 WALL_MM = 3.0
 BG = 30.0
 MIP_W = LD.mpv(WALL_MM, BG)                       # MeV, Bichsel Delta_p
@@ -75,6 +78,9 @@ EP_BINS = np.arange(0.0, 10.01, 0.25)
 EW_BINS = np.arange(0.0, 2.51, 0.05)
 EP_FIT = (3.0, 8.0)
 LATE_PLATEAU_MS = 40.0
+#: >= 40 ms the electrons are 12B decays, not captures (AFFECTED.md). Geant4 12B sample, capsule at the measured pose, one row
+#: per (event, arm): arm, g0..g3, pL, pR [MeV], ntrk (e+- with >= 20 mm in the drift gap). Env X17_G4_B12 names it.
+G4_B12 = Path(os.environ.get('X17_G4_B12', '/media/ucla/work/ntof_pass2/holistic/calo/sim/b12m_000.parquet'))
 #: which Geant4 bar (BackScintL) is data bar 1, per arm.  Pinned on A by the
 #: bar-1 / bar-2 ratio of the electron spectra (data 1.063 at every quantile,
 #: Geant4 L/R 1.06-1.07).  Data bar 1 is Geant4's L (u < 0) on EVERY arm: tracks that point to the capsule and fire
@@ -241,6 +247,10 @@ def beam_data(cal_w: dict, anc_p: dict) -> pd.DataFrame:
                      + np.nan_to_num(T[f'w{2 * g + 2}_amp_on'].to_numpy()) for g in range(4)], 1)
     T['e_wall'] = sums.max(1) / T.arm.map(cal_w).to_numpy()
     T['wgrp'] = sums.argmax(1)
+    for i in range(4):
+        T[f's{i}_mv'] = sums[:, i]
+    for i in (1, 2):
+        T[f'p{i}_mv'] = np.nan_to_num(T[f'p{i}_amp_on'].to_numpy())
     # predicted plastic crossing (the scint-stack's calibrated pointing predictor)
     from ntof_scint_stack import ana as SA
     cal = json.loads(paths.spell('scint', 'ana', 'meta.json').read_text())['cal']
@@ -335,12 +345,46 @@ def g4_sample(cal_w_res: dict, rng, anc_p: dict) -> pd.DataFrame:
             r = pc[f'PSS{arm}{b}']['resolution_sigma_over_mpv']
             pl.append(np.clip(e + rng.normal(0, 1, len(e)) * r * np.sqrt(np.clip(e, 0, None) * MIP_P0), 0, None))
         thr_w = WALL_THR[arm] / cal_w_res[f'{arm}_mvpm']
-        tp = [PLAS_THR[arm] / (pc[f'PSS{arm}{b}']['mip_mpv_mv'] / anc_p[f'PSS{arm}{b}']) for b in (1, 2)]
+        tp = [SCAL.edge(f'{arm}{b}') / (pc[f'PSS{arm}{b}']['mip_mpv_mv'] / anc_p[f'PSS{arm}{b}']) for b in (1, 2)]
         trig = (sw.max(1) >= thr_w) & ((pl[0] >= tp[0]) | (pl[1] >= tp[1]))
         y = x.assign(e_plas=np.fmax(pl[0], pl[1]), e_wall=sw.max(1), e_plas_true=np.fmax(x.pL, x.pR),
                      e_wall_true=Gx.max(1), trig=trig)
         out.append(y[y.trig])
     return pd.concat(out, ignore_index=True)
+
+
+def b12_compare(T: pd.DataFrame, rng) -> tuple:
+    """Late electrons (>= LATE_PLATEAU_MS) against Geant4 12B decays: spectra and scales, per arm and bar.
+    Data in MeV with `scint_cal`; Geant4 goes through the same curves, resolutions and trigger edges (in mV).
+    Data and Geant4 keep only events above 1.1 x the edge (the trigger turn-on is not simulated)."""
+    R = pd.read_parquet(G4_B12)
+    R = R[R.ntrk == 1]
+    T = T[(T.t_since_flash_ns >= LATE_PLATEAU_MS * 1e6) & ~T.p_sat]
+    out, spec = [], []
+    for arm in ARMS:
+        x = R[R.arm == SIM_ARM[arm]]
+        eb = x[['pL', 'pR']].to_numpy(float)              # bar 1 = BackScintL on every arm
+        eb, ew = np.tile(eb, (4, 1)), np.tile(x[['g0', 'g1', 'g2', 'g3']].to_numpy(float), (4, 1))
+        _, p, w = SCAL.triggers(eb, ew, arm, rng)
+        ep = np.stack([SCAL.plastic_MeV(p[:, i], f'{arm}{i + 1}')[0] for i in (0, 1)], 1)
+        wm = np.stack([SCAL.wall_MeV(w[:, i], f'{arm}{i + 1}')[0] for i in range(4)], 1)
+        d = T[T.arm == arm]
+        dp = np.stack([SCAL.plastic_MeV(d[f'p{i}_mv'], f'{arm}{i}')[0] for i in (1, 2)], 1)
+        dw = np.stack([SCAL.wall_MeV(d[f's{i}_mv'], f'{arm}{i + 1}')[0] for i in range(4)], 1)
+        thr_p = np.array([SCAL.plastic_MeV(1.1 * SCAL.edge(f'{arm}{i}'), f'{arm}{i}')[0] for i in (1, 2)])
+        thr_w = np.array([SCAL.wall_MeV(1.1 * SCAL.edge(f'W{arm}{i}'), f'{arm}{i}')[0] for i in (1, 2, 3, 4)])
+        for b in (0, 1):
+            ks = (ep.argmax(1) == b) & (ep[:, b] > thr_p[b]) & (wm > thr_w).any(1)
+            kd = (dp.argmax(1) == b) & (dp[:, b] > thr_p[b]) & (dw > thr_w).any(1)
+            lo = max(1.15 * thr_p[b], 2.5)
+            for var, a, s, win in (('e_plas', dp[kd, b], ep[ks, b], (lo, 8.0)),
+                                   ('e_wall', dw[kd].max(1), wm[ks].max(1), (0.42, 1.6))):
+                f = scale_fit(a, s, None, *win, n_boot=60)
+                out.append(dict(arm=arm, bar=b + 1, var=var, n_data=int(kd.sum()), n_g4=int(ks.sum()), lo=win[0], hi=win[1], **f))
+                bins = EP_BINS if var == 'e_plas' else EW_BINS
+                spec += [dict(arm=arm, bar=b + 1, var=var, lo=l, hi=h, data=int(m), g4=int(n)) for l, h, m, n in
+                         zip(bins[:-1], bins[1:], np.histogram(a, bins)[0], np.histogram(s, bins)[0])]
+    return pd.DataFrame(out), pd.DataFrame(spec)
 
 
 def hist(v, bins, lo, hi):
@@ -495,6 +539,11 @@ def main() -> int:
     rp['hi'] = rp.mb.map(lambda i: i.right).astype(float)
     rp.drop(columns='mb').to_csv(WP / 'rate_profile.csv', index=False)
     T.to_parquet(WP / 'beam_data.parquet')
+    if G4_B12.exists():
+        BF, BS = b12_compare(T, np.random.default_rng(9))
+        BF.to_csv(WP / 'b12_scale_fits.csv', index=False)
+        BS.to_csv(WP / 'b12_spectra.csv', index=False)
+        print(BF.round(3).to_string())
     summ = dict(mip_wall_bichsel=MIP_W, mip_plas_bichsel=MIP_P, xi_over_mpv_wall=XI_OVER_MPV_W,
                 anchor_wall=aw, anchor_plas=ap, wall_mv_per_mev=cal_w, wall_res_sigma_over_mpv=res,
                 n_beam={a: int((T.arm == a).sum()) for a in ARMS})
