@@ -23,6 +23,12 @@ The n_TOF pass 1 (`rerun/ntof/NTOF_PASS_PLAN_2026-11-02.md`, final 2026-11-20) r
 
 Both derived directories are regenerable from EOS; neither is archived.
 
+``stage3_r4/``  the analysis view of 2026-12-26 (``rerun/ntof/pass2/r4/``): every column of ``stage3_vt`` plus the
+                rebuilt coincidence flags, ``hv_ok`` (in ``gated``), gain-corrected charge, arrival time, point-like
+                flag and more (docs/PARAMETERS.md).  Select it with ``X17_PASS1_VIEW=stage3_r4`` (or a full path).
+``triggers/``   every trigger DREAM recorded, with and without a Micromegas hit (``read_triggers``); use
+                ``denominators`` for rates per trigger, per pulse or per proton.  ``$X17_TRIGGERS`` overrides.
+
     from sept26_prelim_analysis import pass1_tracks as p1
     d = p1.read(['run', 'arm', 'event_id', 'gated', 'tanx', 'tany'], arms=('A', 'C'))
 
@@ -188,13 +194,117 @@ def nomap(d: pd.DataFrame) -> pd.DataFrame:
     d = d.drop(columns=tw).rename(columns={c + '_nomap': c for c in tw})
     if 'gated' in tw and 'censored_window' in d.columns:
         d['gated'] = d['gated'].fillna(False).astype(bool) & ~d['censored_window'].fillna(False).astype(bool)
+    if 'gated' in tw and 'hv_ok' in d.columns:            # stage3_r4: the voltage exclusion is not an angle cut either
+        d['gated'] = d['gated'].fillna(False).astype(bool) & d['hv_ok']
+    return d
+
+
+R4_CAL = Path(os.environ.get('X17_R4_CAL', Path(__file__).resolve().parents[1] / 'rerun/ntof/pass2/r4/cal'))
+
+
+def hv_ok(t_wall, arm: str):
+    """True where the drift and resistive voltages of ``arm`` were nominal at wall-clock time ``t_wall`` (the column of the
+    trigger list and of stage3_r4: seconds, local time read as UTC).  One list for every analysis: cal/hv_exclude.csv, from the
+    HV log of all 543 sub-runs.  In production the only loss is A, 2026-08-10 05:52:38-06:02:13.  B's drift channel is not in it."""
+    import numpy as np
+    h = pd.read_csv(R4_CAL / 'hv_exclude.csv', parse_dates=['start', 'stop'])
+    h = h[h.arm == arm]
+    t = np.asarray(t_wall, float)
+    ok = np.ones(t.shape, bool)
+    for a, b in zip(h.start, h.stop):
+        with np.errstate(invalid='ignore'):
+            ok &= ~((t >= a.timestamp()) & (t <= b.timestamp()))
+    return ok
+
+
+def triggers_dir() -> Path:
+    env = os.environ.get('X17_TRIGGERS')
+    return Path(env) if env else _need('triggers', 'rerun/ntof/pass2/r4/trg.py')
+
+
+def read_triggers(columns: Sequence[str] | None = None, runs: Iterable | None = None, filter=None) -> pd.DataFrame:
+    """The full trigger list (25,567,702 rows; 291,328 with ``no_mm_hit``).  One row per recorded trigger of the 293 production
+    sub-runs; the flash trigger of each burst has ``is_flash``; ``in_bunch`` = the burst has an n_TOF bunch."""
+    import pyarrow.dataset as ds
+    fs = sorted(triggers_dir().glob('triggers_run_*.parquet'))
+    if runs is not None:
+        want = {r if str(r).startswith('run_') else f'run_{int(r)}' for r in runs}
+        fs = [f for f in fs if '_'.join(f.stem.split('_')[1:3]) in want]
+    return ds.dataset([str(f) for f in fs], format='parquet').to_table(
+        columns=list(columns) if columns is not None else None, filter=filter).to_pandas()
+
+
+def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Iterable | None = None,
+                 intensity_class: str | None = None) -> pd.DataFrame:
+    """What to divide by, per slice of time since the flash (1.05-74 ms).
+
+    ``n_recorded``   triggers DREAM recorded (flash excluded), with or without a Micromegas hit
+    ``n_with_hit``   those with a hit: the rows a table made from combined_hits has
+    ``n_arm``        recorded triggers whose own wall and plastic were in ``arm`` (``trig_<arm>``); a trigger without a
+                     Micromegas hit has no n_TOF flags and is not in it (they are 1.1 %, `arm_unknown`)
+    ``n_true``       n_recorded corrected for the dead time (live fraction per run group, intensity class and slice,
+                     cal/live_fraction.csv); ``w_live`` = n_recorded / n_true
+    ``pulses``, ``protons``   delivered pulses with beam and an n_TOF bunch
+    ``ms``           pulses x slice width; n_true / ms is a rate
+
+    With ``arm`` (A, C, D) the times of ``cal/hv_exclude.csv`` are taken out of the triggers AND of the pulses.  Cut the tracks
+    the same way (``hv_ok``; ``gated`` of stage3_r4 has it).  ``intensity_class``: 'ded' (>= 6e12 protons), 'par' or None.
+    To correct a number of tracks for the dead time, divide it by ``w_live``: DREAM is dead for all chambers together."""
+    import numpy as np
+    E = np.asarray(edges_ms, float)
+    if E[0] < 1.05 or E[-1] > 74.0:
+        raise ValueError('the live time is known from 1.05 to 74 ms')
+    lf = pd.read_csv(R4_CAL / 'live_fraction.csv')
+    lo = np.sort(lf.lo_ms.unique())
+    cols = ['run', 't_wall', 'ntof_run', 'bunch', 'intensity_e10', 'has_beam', 'in_bunch', 'is_flash', 't_since_flash_ns',
+            'no_mm_hit', 'has_flags'] + ([f'trig_{arm}'] if arm else [])
+    allr = sorted({'_'.join(f.stem.split('_')[1:3]) for f in triggers_dir().glob('triggers_run_*.parquet')})
+    if runs is not None:
+        want = {r if str(r).startswith('run_') else f'run_{int(r)}' for r in runs}
+        allr = [r for r in allr if r in want]
+    k = len(E) - 1
+    S = {c: np.zeros(k) for c in ('n_recorded', 'n_with_hit', 'n_arm', 'arm_unknown', 'n_true')}
+    pulses = protons = 0.
+    for run in allr:
+        t = read_triggers(cols, [run])
+        t = t[t.in_bunch & t.has_beam & (t.intensity_e10 > 50)]
+        if arm in ('A', 'C', 'D'):
+            t = t[hv_ok(t.t_wall, arm)]
+        cls = np.where(t.intensity_e10 >= 600, 'ded', 'par')
+        if intensity_class:
+            t, cls = t[cls == intensity_class], cls[cls == intensity_class]
+        p = t[['ntof_run', 'bunch', 'intensity_e10']].drop_duplicates(['ntof_run', 'bunch'])
+        pulses += len(p)
+        protons += p.intensity_e10.sum() * 1e10
+        ms = t.t_since_flash_ns.to_numpy(float) / 1e6
+        i = np.digitize(ms, E) - 1
+        m = ~t.is_flash.to_numpy(bool) & (i >= 0) & (i < k)
+        q = lf[lf.runs == ('79-81' if run in ('run_79', 'run_81') else '82-162')]
+        f = np.full(len(t), np.nan)
+        for c in ('ded', 'par'):
+            z = q[q.cls == c].set_index('lo_ms').live_fraction.reindex(lo).to_numpy()
+            s = m & (cls == c)
+            f[s] = z[np.digitize(ms[s], lo) - 1]
+        h = lambda w=None, s=m: np.bincount(i[s], None if w is None else w[s], minlength=k)   # noqa: E731
+        S['n_recorded'] += h()
+        S['n_with_hit'] += h(s=m & ~t.no_mm_hit.to_numpy(bool))
+        S['arm_unknown'] += h(s=m & ~t.has_flags.to_numpy(bool))
+        S['n_true'] += h(1 / f)
+        if arm:
+            S['n_arm'] += h(s=m & t[f'trig_{arm}'].to_numpy(bool))
+    d = pd.DataFrame(dict(lo_ms=E[:-1], hi_ms=E[1:], **S))
+    if not arm:
+        d = d.drop(columns='n_arm')
+    d['w_live'] = d.n_recorded / d.n_true
+    d['pulses'], d['protons'] = int(pulses), protons
+    d['ms'] = pulses * (d.hi_ms - d.lo_ms)
     return d
 
 
 def _main():
     b = base()
     print(f'{PASS} base {b}')
-    for n in ('stage3', 'stage3_vt', 'reco_tree'):
+    for n in ('stage3', 'stage3_vt', 'stage3_r4', 'reco_tree'):
         p = b / n
         k = len(list(p.glob('tracks_run_*.parquet'))) if n.startswith('stage3') else \
             len(list(p.glob('run_*'))) if p.is_dir() else 0

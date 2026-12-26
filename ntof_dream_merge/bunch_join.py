@@ -71,9 +71,15 @@ DELTA_BAND_S = 0.1
 MIN_DELTA_MATCH = 3
 
 
-def dream_events(run: str, subrun: str) -> pd.DataFrame:
+def dream_events(run: str, subrun: str, trigger_list: pd.DataFrame | None = None) -> pd.DataFrame:
     """
     Per-event table for one DREAM subrun, with burst structure and flash timing.
+
+    ``combined_hits`` has no row for a trigger without a Micromegas hit, so 1.1 %
+    of the recorded triggers (291,328 in the campaign) are missing here, and from
+    the slims built on it.  ``trigger_list`` (columns eventId, trigger_ns: every
+    event of decoded_root) adds them.  The default is unchanged, so an existing
+    slim is reproduced as it was; for rates use pass1_tracks.denominators.
 
     Columns: eventId, trigger_ns (raw), burst_id, is_flash, t_since_flash_ns.
     Times are kept as int64 nanoseconds throughout -- the intra-burst alignment
@@ -97,6 +103,10 @@ def dream_events(run: str, subrun: str) -> pd.DataFrame:
     t = np.concatenate(tns).astype(np.int64)
     eid, idx = np.unique(eid, return_index=True)         # events repeat across parts
     t = t[idx]
+    if trigger_list is not None:
+        new = trigger_list[~trigger_list['eventId'].isin(eid)].drop_duplicates('eventId')
+        eid = np.concatenate([eid, new['eventId'].to_numpy(eid.dtype)])
+        t = np.concatenate([t, new['trigger_ns'].to_numpy(np.int64)])
     o = np.argsort(t)
     eid, t = eid[o], t[o]
 

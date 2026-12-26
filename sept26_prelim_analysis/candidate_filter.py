@@ -86,6 +86,9 @@ DET_CODE = {t: i for i, t in enumerate(SCINT_TREES)}
 #: and the DAQ's own N1081B use -- ``slim_pipeline/config.py::ACCEPT_NS``.
 ACCEPT_NS = 25.0
 
+#: Triggers a slim needs before the latencies are measured from its own hits (:mod:`ntof_center`).
+MIN_CENTRE_EVENTS = 200
+
 #: Two track-like clusters in one plane count as resolved when the GAP between
 #: their strip intervals exceeds this.  Below it they merge into one bad-chi2
 #: cluster that the reconstruction cannot separate either (D1), so this is the
@@ -113,7 +116,15 @@ def arm_flags(slim_root: Path, accept_ns: float = ACCEPT_NS) -> pd.DataFrame:
     """Per-trigger n_TOF evidence: one row per ``eventId`` in the slim.
 
     An arm is in **coincidence** when the same trigger has a wall hit *and* a
-    plastic hit from that arm inside ``±accept_ns``.  That is the physical
+    plastic hit from that arm inside ``±accept_ns`` of where that arm's hits are
+    expected.  Until 2026-12-26 the window was centred on 0 for every arm; the arm
+    latencies are about A -16, B +10, C +2.5, D +1 ns and the flash time of each
+    channel jitters by 2-13 ns per bunch, so ``coinc_A`` was missing for 17 % of
+    the late A triggers.  The hits of the +100 us control window were counted too.
+    Both are handled in :mod:`ntof_center`, which also returns the arm that made
+    the trigger (``trig_arm``, ``trig_<arm>``).  A slim with fewer than
+    ``MIN_CENTRE_EVENTS`` triggers, or a beam-off one, only gets the constant
+    latency per arm.  That is the physical
     question the DAQ trigger asks, and it is deliberately not "did the offline
     N1081B emulation rebuild it" -- 99.5 % of the triggers the emulator calls
     unmatched do have both legs inside the window, so requiring the emulation
@@ -126,12 +137,35 @@ def arm_flags(slim_root: Path, accept_ns: float = ACCEPT_NS) -> pd.DataFrame:
     """
     import uproot
 
-    with uproot.open(slim_root) as f:
-        ev = f['events'].arrays(
-            ['eventId', 'bunch', 't_dream_ns', 'is_flash', 'matched', 'arm'],
-            library='pd')
-        hi = f['hits'].arrays(['eventId', 'det', 'dt_ns'], library='pd')
+    from sept26_prelim_analysis import ntof_center as nc
 
+    with uproot.open(slim_root) as f:
+        have_ev, have_hi = set(f['events'].keys()), set(f['hits'].keys())
+        ev = f['events'].arrays(
+            [c for c in ('eventId', 'bunch', 't_dream_ns', 'is_flash', 'matched', 'arm', 't_pred_ns') if c in have_ev],
+            library='pd')
+        hi = f['hits'].arrays([c for c in ('eventId', 'det', 'detn', 'dt_ns', 'amp', 'is_control', 'tof') if c in have_hi],
+                              library='pd')
+        beam = 'bunches' in f and 'has_beam' in f['bunches'].keys() and bool((f['bunches']['has_beam'].array(library='np') > 0).any())
+
+    trig = ev[ev['is_flash'] == 0].sort_values('eventId').reset_index(drop=True)
+    if beam and len(trig) >= MIN_CENTRE_EVENTS and {'detn', 'amp', 'is_control', 'tof'} <= have_hi and 't_pred_ns' in have_ev:
+        near = hi[np.abs(hi['dt_ns'].to_numpy()) < 120.]
+        fl, _ = nc.trigger_flags(trig.assign(bunch_key=trig['bunch']), near, nc.mv_factors(), accept_ns)
+        out = ev.drop(columns='t_pred_ns').merge(fl, on='eventId', how='left')
+        for c in fl.columns[1:]:                         # the flash trigger itself has no flags
+            if fl[c].dtype == bool:
+                out[c] = out[c].astype('boolean').fillna(False).astype(bool)
+            elif c == 'trig_arm':
+                out[c] = out[c].fillna(-1).astype('int8')
+            elif c.startswith('n_'):
+                out[c] = out[c].fillna(0).astype(int)
+        return out
+
+    ev = ev.drop(columns='t_pred_ns', errors='ignore')
+    if 'is_control' in have_hi:
+        hi = hi[hi['is_control'] == 0]
+    hi = hi.assign(dt_ns=hi['dt_ns'].to_numpy() - np.asarray(nc.ARM_LATENCY_NS)[hi['det'].to_numpy().astype(int) % 4])
     near = hi[np.abs(hi['dt_ns'].to_numpy()) <= accept_ns]
     out = ev.set_index('eventId')
 

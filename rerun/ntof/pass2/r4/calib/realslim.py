@@ -1,0 +1,6 @@
+"""realslim.py -- the patched candidate_filter.arm_flags on a real slim ROOT file (run_145/stat090_0000) against the trigger list, and the unpatched one."""
+import importlib.util,sys,numpy as np,pandas as pd,time
+from sept26_prelim_analysis import candidate_filter as N
+s=importlib.util.spec_from_file_location('old','/home/dylan/PycharmProjects/nTof_x17/sept26_prelim_analysis/candidate_filter.py'); O=importlib.util.module_from_spec(s); sys.modules['old']=O; s.loader.exec_module(O)
+f='/media/dylan/data/x17/beam_july/analysis/slim_dev/run_145_stat090_0000/ntof_hits_run_145_stat090_0000_224670.root'; t=time.time(); a=N.arm_flags(f).set_index('eventId'); print('patched',time.time()-t,'s',len(a)); b=O.arm_flags(f).set_index('eventId'); T=pd.read_parquet('/media/ucla/work/ntof_pass2/holistic2/tables/triggers/triggers_run_145_stat090_0000.parquet').set_index('event_id'); T=T[T.has_flags]; i=a.index.intersection(T.index); print('common triggers',len(i),'of',len(T))
+for x in 'ABCD': print(x,*(f"{c} {(a.loc[i,f'{c}_{x}'].to_numpy()==T.loc[i,f'{c}_{x}'].to_numpy()).mean():.6f}" for c in('coinc','wall','plastic','liq','trig')),'| unpatched coinc given trig %.4f, patched %.4f'%(b.loc[i,f'coinc_{x}'][a.loc[i,f'trig_{x}']].mean(),a.loc[i,f'coinc_{x}'][a.loc[i,f'trig_{x}']].mean()))

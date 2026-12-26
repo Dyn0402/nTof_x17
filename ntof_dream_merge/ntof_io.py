@@ -288,6 +288,12 @@ def read_bunches(run: int, tree: str, bunches, branches=HIT_BRANCHES,
     rather than one per bunch. Adds `t_since_flash_ns` = tof - tflash, where
     tflash is the REPAIRED per-bunch flash time (see module docstring and
     tflash_repair.py) unless repair_tflash=False.
+
+    With repair_tflash=False the reference is each CHANNEL's own stored tflash,
+    which jitters by 2-13 ns from bunch to bunch independently of the others.
+    The slims are made that way (slim.pass2_hits); a time difference between two
+    channels read from a slim must therefore be put on one reference per bunch
+    first: sept26_prelim_analysis/ntof_center.py (2026-12-26).
     """
     bunches = np.unique(np.asarray(bunches, dtype=np.int64))
     if bunches.size == 0:

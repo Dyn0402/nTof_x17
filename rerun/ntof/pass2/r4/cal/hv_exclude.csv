@@ -1,0 +1,23 @@
+arm,start,stop,drift_min_V,resistive_min_V,run,subrun_start,subrun_stop,production,triggers_inside,reason
+A,2026-07-27 11:26:48,2026-07-27 11:28:37,199.5,199.75,81,stat090_0000,stat090_0000,True,0.0,voltage ramp before data taking
+C,2026-07-27 11:26:48,2026-07-27 11:28:37,199.5,199.5,81,stat090_0000,stat090_0000,True,0.0,voltage ramp before data taking
+D,2026-07-27 11:26:48,2026-07-27 11:28:37,200.0,199.5,81,stat090_0000,stat090_0000,True,0.0,voltage ramp before data taking
+A,2026-07-27 14:21:31,2026-07-27 14:23:19,199.5,199.75,83,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+C,2026-07-27 14:21:31,2026-07-27 14:23:19,199.5,199.5,83,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+D,2026-07-27 14:21:31,2026-07-27 14:23:19,200.0,199.5,83,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+A,2026-07-28 13:07:32,2026-07-28 13:09:20,199.5,199.75,95,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+C,2026-07-28 13:07:32,2026-07-28 13:09:20,199.75,199.5,95,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+D,2026-07-28 13:07:32,2026-07-28 13:09:20,200.0,199.5,95,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+A,2026-07-30 11:47:33,2026-07-30 11:49:21,199.5,199.75,105,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+C,2026-07-30 11:47:33,2026-07-30 11:49:21,199.75,199.5,105,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+D,2026-07-30 11:47:33,2026-07-30 11:49:21,200.0,199.5,105,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+A,2026-08-04 09:22:06,2026-08-04 09:23:53,199.5,199.75,133,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+C,2026-08-04 09:22:06,2026-08-04 09:23:53,199.5,199.5,133,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+D,2026-08-04 09:22:06,2026-08-04 09:23:53,200.0,199.5,133,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+A,2026-08-06 14:49:23,2026-08-06 14:51:09,199.5,199.75,149,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+C,2026-08-06 14:49:23,2026-08-06 14:51:09,199.5,199.5,149,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+D,2026-08-06 14:49:23,2026-08-06 14:51:09,200.0,199.5,149,cosbounce_cos_0000,cosbounce_cos_0000,False,,voltage ramp before data taking
+A,2026-08-09 19:53:08,2026-08-09 19:54:55,199.5,199.75,162,stat090_0000,stat090_0000,True,0.0,voltage ramp before data taking
+C,2026-08-09 19:53:08,2026-08-09 19:54:55,199.5,199.5,162,stat090_0000,stat090_0000,True,0.0,voltage ramp before data taking
+D,2026-08-09 19:53:08,2026-08-09 19:54:55,199.75,199.5,162,stat090_0000,stat090_0000,True,0.0,voltage ramp before data taking
+A,2026-08-10 05:52:36,2026-08-10 06:02:17,0.0,539.75,162,stat090_0009,stat090_0010,True,9249.0,drift channel tripped and switched off
