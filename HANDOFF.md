@@ -124,9 +124,9 @@ quickly, and he wants a thorough investigation in a new session.
 - Geant4 jobs: MX17_Geant `scripts/condor/{ntof_library2,ntof_pose}`; code MX17_Full_Geant `main` (`--capsule-pose`, `--al-cascade`, `--mechanics`).
 - lxplus `~/condor/ntof/G4POSE1225` (test 4889816; outputs EOS `full_sim/pose1225_*`, ~250 GB, only needed if the moved samples are digitised).
 
-## Paper II rewritten, WS7 analyses done — updated 2026-12-21 (dylan-MS-7C84)
+## Paper II rewritten, WS7 analyses done — updated 2026-12-26 (dylan-MS-7C84)
 
-**Resume:** discuss the decisions below with Dylan, D2 first (`papers/paper2/update_2026-12-21/ws3_known_angle/KNOWN_ANGLE_D2.md`).
+**Resume:** when Dylan has answered the decision page, read the answers and apply them (Next steps).
 
 **Goal:** a Paper II draft that is accurate now, for Dylan's first real read. He asked for it on 2026-12-21 ("rewrite it as accurately as
 possible for now ... then run any new analysis that is straightforward ... afterwards we can discuss decisions").
@@ -138,6 +138,17 @@ possible for now ... then run any new analysis that is straightforward ... after
 - WS7 (`papers/paper2/update_2026-12-21/ws7_followup/README.md`): far-hit split with script; CO2 settings at the gas D_p; a true Y view of the
   floor simulation (Y remainder A 0.43-0.46, B 0.58-0.62 deg); CPU cost.
 
+- 2026-12-26: decision page rebuilt on the main Claude account, with a figure per decision and an overview with Accept buttons. No answers yet.
+  Paper II builds `ok` on the Writing page. No paper text changed.
+
+**Next steps (after Dylan answers):**
+1. Read the answers with `db_list`, slug `b3153efb-3d63-4a65-958a-f372f5bac931`, collection `decisions` (or his pasted "Copy my answers").
+   A missing document is no answer. Write them in `papers/paper2/decisions_2026-12-21/DECISIONS.md`.
+2. Apply them to Papers I, II, III and the report (`papers/overleaf.sh status` and `pull` first). If he takes the gas D_p for `tab:tiers`,
+   run the missing fits (~17 CPU h).
+3. Close the Writing cards that he answered on the page: `sjknaj` (footprint) and `mjdh6r` (numbers). The pillar sentence shares a card with another suggestion.
+4. Build all with `writing.mjs build`, push to Overleaf, then close plan tasks `kXBrZlHA` and `hYs7xs-A`.
+
 **Waiting on Dylan:** he answers on the decision page <https://claude.ai/artifact/P7cGNkSEPFxiWtdQanKSji> (republished 12-26), which explains each point from the
 beginning. How to read his answers back: `papers/paper2/decisions_2026-12-21/README.md`. The list in short:
 1. D2, the known-angle convention. The text keeps 0.98 (first-draft convention) with "scale uncertainty about 6 %". Recommended: (a).
@@ -147,7 +158,7 @@ beginning. How to read his answers back: `papers/paper2/decisions_2026-12-21/REA
 4. Defaults taken in the text: sigma0 "inside 0.17-0.35 mm"; §5 budget on chambers A and B only; bootstrap share dropped; the run_66
    gain-invariance statement left out; no n_TOF calibration in the outlook; map not applied to the hit tiers in the table.
 5. Cross-paper hunks still pending in `papers/paper2/review/crosspaper/` (Paper I §2/§3/§4/refs, TR T7, Paper III §5/refs). The P1_S02 hunk
-   collides with his accepted S02 hunk 3, and Paper I is under the publication block. Its Y-remainder numbers, if any, predate WS7.
+   is obsolete (his Section 2 text was applied 12-24), and Paper I is under the publication block. Its Y-remainder numbers, if any, predate WS7.
 6. Author list of Papers II and III (Paper I has its list since 12-16).
 
 **Gotchas:**
