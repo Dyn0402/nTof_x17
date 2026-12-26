@@ -27,7 +27,7 @@ it reads the reference slope to within 1\,\% at every angle (\cref{fig:universal
 
 The same model regenerates each projection's waveforms with its own fitted track and charge profile and with one ingredient
 changed, and the real residual (data minus fit) added back, so that the hit emulators can be run on windows whose truth is
-known exactly~\cite{paperII}. We use the arms: \emph{base} (the model as fitted), \emph{metallic} (footprint reduced to the
+known exactly. We use the arms: \emph{base} (the model as fitted), \emph{metallic} (footprint reduced to the
 \SI{0.07}{mm} induction floor and no resistive term, what a metallic readout in the same gas would show), \emph{no diffusion}, \emph{geometry only}
 (no diffusion, floor footprint, no resistive term: the strip width alone) and a footprint of \SI{0.45}{mm}. The residual carries
 the real noise and whatever the model does not describe, so these arms include the data's unmodelled components; a
@@ -124,8 +124,8 @@ LMU chambers and most-probable or mean angles quoted, this is a consistency chec
 The same measurement on the other bench chambers tests the scaling on a second axis, since their calibrated resistive
 spreading constants span a factor three ($D_{RC} = 2.2$, $3.8$, $5.1$ and $6.8\times10^{-4}$~mm$^2$/ns for chambers E, A, B and D)
 and their diffusion constants differ by 25\,\%. For this comparison all four are treated alike: the clean planes of each
-chamber's calibration run (the residual-bootstrap extraction of~\cite{paperII}; 2\,129, 6\,119, 6\,388 and 375 planes for B,
-A, E and D), the fit's own slope as the truth on the calibrated angle scale, and the model arms regenerated on the plane's own
+chamber's calibration run (each with its fit and its residual, as for chamber~A above; 2\,129, 6\,119, 6\,388 and 375 planes
+for B, A, E and D), the fit's own slope as the truth on the calibrated angle scale, and the model arms regenerated on the plane's own
 strips. On this selection chamber A reads $C = 6.1 \pm 0.1$ (X) and $9.7 \pm 0.2$ (Y), below the $7.0$ and $11.7$ of the full
 sample of \cref{sec:ratio}: the clean selection removes the brightest and partly saturated planes, which carry more ghosts,
 and the arms regenerated without padding strips beyond the window lose the ghosts that lie outside it. The comparison between
@@ -136,12 +136,12 @@ and $7.2 \pm 0.8$ (B, A, E, D) against the model's 5.5, 5.8, 7.2 and 5.1; the ge
 and the metallic arm 4.2 to 5.2. On Y the data read $10.1 \pm 0.3$, $9.7 \pm 0.2$ and $9.1 \pm 0.3$ (B, A, E; chamber D's 198
 Y planes do not fill the bins) against the model's 10.4, 10.4 and 8.2, and the increment the resistive spreading adds, $C_Y$
 with and without the RC term in the model, is 4.9, 4.5 and 2.1 in the order of $D_{RC}$. The data follow: chamber E, with the
-smallest spreading constant, has the smallest $C_Y$ and the largest $C_X$. Over the inclined planes as a whole the single
-slope ratios of~\cite{paperII} order the four chambers with $D_{RC}$ on Y, 1.27, 1.37, 1.42 and 1.53 for E, A, B and D against
+smallest spreading constant, has the smallest $C_Y$ and the largest $C_X$. Over the inclined planes as a whole, the single ratio of the hit slope to the fit slope orders the four
+chambers with $D_{RC}$ on Y, 1.27, 1.37, 1.42 and 1.53 for E, A, B and D against
 the model's 1.48, 1.43, 1.49 and 1.54, while on X all four read 1.17 to 1.20. Two X values are outliers. Chamber D reads $7.2 \pm 0.8$ against the model's 5.1 on only 177 planes (2.6 standard
 deviations). Chamber E is the
 chamber with dead and low-gain bands and a measured column 2.5~mm short~\cite{paperI}, its model over-predicts its hit bias at
-large angles~\cite{paperII}, and its clean sample is the least representative. The toy law of \cref{eq:Claw} with each
+large angles, and its clean sample is the least representative. The toy law of \cref{eq:Claw} with each
 chamber's $D_p$ gives 6.8, 6.5, 5.8 and 6.2 on X, within a unit of the data on A, B and D.
 
 \begin{table}[t]
@@ -161,7 +161,7 @@ chamber's $D_p$ gives 6.8, 6.5, 5.8 and 6.2 on X, within a unit of the data on A
     E (det4) & 0.020, 2.2 & X & 3000 & $8.0 \pm 0.3$ & 7.2 & 5.2 & & 1.4 & 5.8 \\
              &            & Y & 3388 & $9.1 \pm 0.3$ & 8.2 & 4.3 & 6.2 & 1.0 & \\
     D (det7) & 0.0225, 6.8 & X & 177 & $7.2 \pm 0.8$ & 5.1 & 4.2 & & 1.1 & 6.2 \\
-             &            & Y & 198  & \multicolumn{6}{l}{too few planes; slope ratio 1.53 (data) / 1.54 (model) over the inclined planes~\cite{paperII}} \\
+             &            & Y & 198  & \multicolumn{6}{l}{too few planes; slope ratio 1.53 (data) / 1.54 (model) over the inclined planes} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -235,14 +235,16 @@ data's, so a same-time share is required at the mesh, equivalent in the width me
 on X. On Y (744 planes) the first-neighbour share grows to 2.0 by \SI{800}{ns} and the resistive spreading supplies most of
 the growth (the arm without it reaches only 1.1); the mesh-end share is lower than on X ($0.49$ against $0.50$ with a model
 that puts $0.60$ there), i.e.\ the same-time footprint along the resistive strips is narrower than across them, as it should be
-if the footprint across the strips includes the equalisation of the avalanche charge over the \SI{550}{\micro\metre} strip
-width~\cite{paperII}.
+if the footprint across the strips includes the image of each resistive strip on the readout. The resistive strips are
+\SI{486}{\micro\metre} wide on the \SI{780}{\micro\metre} pad pitch, with their gaps over the pad centres, so each
+resistive strip lies over the border of two pad columns~\cite{paperI}. The charge that lands on a resistive strip is
+therefore seen by both columns at once.
 
 The second neighbours tell a different story. At $t_0$ their share is $0.049 \pm 0.004$ on X and $0.047 \pm 0.001$ on Y, about
 2.4\,\% per side, where any Gaussian footprint of the fitted width gives less than 0.01 and the model 0.006; the kernels fitted
 with a same-time second-neighbour term ($k_2 = 0.01$ to $0.02$) reproduce it (0.044 and 0.061). At depth the data's second-neighbour
 share also exceeds every arm (0.27 against 0.24 for the model at \SI{1000}{ns} on X): the lateral distribution of the collected charge
-has heavier tails than a Gaussian, at the mesh and at the cathode. A channel-map test~\cite{paperII} assigns most of the
+has heavier tails than a Gaussian, at the mesh and at the cathode. A channel-map test assigns most of the
 mesh-end second-neighbour share to the electronics (1.34\,\% within a chip against $0.45 \pm 0.11$\,\% across a chip or connector
 boundary on X); the first-neighbour share does not change across boundaries and is a property of the board.
 
@@ -281,11 +283,11 @@ $0.060$ to $0.067$ from a quarter pitch outward, where the Gaussian truth falls 
 at 0.13: the data have a floor, and it is half the published coupling. On Y the floor is $0.10$ against a Gaussian's 0.07 and the
 coupling's 0.13, while the centre bin ($0.216/0.159$) lies below the Gaussian's $0.279/0.209$: the same-time footprint along the
 resistive strips is narrower than the fitted \SI{0.28}{mm} with a floor on top. In both views the same-time share is a narrow core
-plus a flat few-per-cent floor, the shape of the kernels fitted with a footprint and a same-time term ($\sigma_0 = \SI{0.25}{mm}$ with
-$k_1 = 0.06$ on X; \SI{0.12}{mm} with $0.09$ on Y~\cite{paperII}). A fixed nearest-neighbour coupling on chamber A is thus bounded at
-about 6\,\% (X) to 10\,\% (Y) per neighbour, a factor two to five below the 15 to 30\,\% of the strip-$\mu$TPC literature, and
-consistent with the published fraction that a floating resistive strip images onto the adjacent readout column for this stack-up
-($\sim 1\,\%$ per side~\cite{paperII}) only if a further same-time process is present. Its physical origin is not identified. For
+plus a flat few-per-cent floor, the shape of the kernels that we fit with a footprint and a same-time term ($\sigma_0 = \SI{0.25}{mm}$ with
+$k_1 = 0.06$ on X, and \SI{0.12}{mm} with $0.09$ on Y). A fixed nearest-neighbour coupling on chamber A is thus bounded at
+about 6\,\% (X) to 10\,\% (Y) per neighbour, a factor two to five below the 15 to 30\,\% of the strip-$\mu$TPC literature. We computed the image of the
+resistive strips on the pad columns for the board as built~\cite{paperItr}. For a charge that lands near the edge of the pad column, it gives at most 0.8\,\%
+on the far neighbour, where the data's floor is 6 to 7\,\% on X. The floor therefore needs a further same-time process. Its physical origin is not identified. For
 the angle it does not matter: the floor's variance is what the ghost strips see, and the forward model carries it as part of
 $\sigma_0$.
 
