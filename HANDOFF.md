@@ -16,7 +16,7 @@
 `rerun/ntof/pass2/r5/README.md` → `stage3_r5`, compare with `stage3_r4`, make it the default view in `pass1_tracks.py`, rerun `rerun/ntof/pass2/DOWNSTREAM.sh`, back up to EOS.
 
 **Done:** parts A, B, C, E, F of `rerun/ntof/holistic/PLAN_NEXT.md`. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
-capsule axis. ¹²B 1.9 times the prediction (1.2–3.1), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 147 expected.
+capsule axis. ¹²B 1.9 times the prediction (1.2–3.1), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 157.7 ± 13.1 expected.
 
 **Waits for Dylan:** the five questions at the end of the report. Room and holders: `ear2_room/` (another session) is the starting point.
 

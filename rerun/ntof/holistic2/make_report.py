@@ -25,7 +25,7 @@ MAIN = [
     ('⁸Li half-life', '0.86 ± 0.5 s', '0.839 s', 'ok', 'lifetime'),
     ('Activity of about 10 s, likely ¹⁶N', '7.4 ± 2.0 s', '7.13 s', 'ok', 'lifetime'),
     ('Beam axis from the capsule axis, towards D and A', '10.9 ± 1.7 and 7.0 ± 1.5 mm', 'tracks and arm rates agree', 'ok', 'ref_yield, geant'),
-    ('Pairs in two chambers from the capsule axis', '146', '147.1 ± 4.1', 'ok', 'redo'),
+    ('Pairs in two chambers from the capsule axis', '146', '157.7 ± 13.1 (p = 0.45)', 'ok', 'redo'),
     ('The same at 109–150°', '9', '5.6; away from the capsule the model also gives too few (19 seen, 10.1 expected)', 'mid', 'redo'),
     ('¹²B decays in the capsule per nominal pulse', '970 ± 100', '504 (410–617)', 'no', 'ref_yield'),
     ('Second tracks in chamber A after 25 ms, data / simulation', '1.24 ± 0.08', '1', 'no', 'geant, csecond'),
@@ -69,11 +69,12 @@ There is no sign of X17 and none was expected, because the data hold about 4·10
 <p>Track tables <code>stage3_r4</code> are selected with <code>X17_PASS1_VIEW=stage3_r4</code>. They become the default when the new tracks of D are merged (<code>stage3_r5</code>).</p>
 {fig('dwave/fig_recovery_map.png', 'Chamber D: when each channel starts to work again after the flash.')}
 <h2>Errors found and corrected</h2><ul>
-<li>Same-chamber pairs: the selection had lost four quality cuts. Pairs at early times were 1.3 (A) to 2.3 (C) times too many. After 25 ms the change is 1 % or less.</li>
+<li>Same-chamber pairs: the selection had lost four quality cuts. At all times together, A had 42,751 pairs and has 19,295 now, and C had 80,716 and has 17,580 now. After 12 ms the vertex pairs do not change, and after 25 ms the correlated fraction does not change.</li>
 <li>Coincidence flag of arm A: 17 % of the late triggers were missed. The rebuilt flag finds all of them.</li>
 <li>Rates of chamber B were 4.4 times too low for a few hours of 26 December, because all pulses were counted.</li>
 <li>The predicted ¹²B number of the first round (860 per pulse) was too high, since it assumed a centred beam and no attenuation.</li>
-<li>"Chamber A agrees with the simulation and C does not" was accidental. Two corrections were missing.</li></ul>
+<li>"Chamber A agrees with the simulation and C does not" was accidental. Two corrections were missing.</li>
+<li>Expected two-chamber pairs: the first value, 147.1 ± 4.1, treated the common 25 % error of the ¹²B simulation as independent in each bin. At the measured beam place we expect 157.7 ± 13.1.</li></ul>
 <h2>Open</h2>{table(('Question', 'What we know'), OPEN)}
 <h2>Questions for Dylan</h2><ol>{''.join(f'<li>{d}</li>' for d in DEC)}</ol>
 <h2>What this does not rule out</h2><p>The room, the holders and the B₄C disc are not in the simulation yet. The early captures, 270 per pulse against 28 simulated, were not studied in this round.
