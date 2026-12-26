@@ -1,0 +1,181 @@
+<!--note
+tags: x17, ntof
+-->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n_TOF EAR2 room in 3D, summer 2026</title>
+<meta name="description" content="Fly-through model of EAR2 with the MX17 set-up, for the material around the detectors.">
+<style>
+:root{--ink:#1c242c;--mute:#5f6b76;--line:#d5dbe1;--bg:#f5f7f8;--acc:#1f6fb2}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 350px;height:100vh;overflow:hidden}
+#view{position:relative;background:linear-gradient(#eef2f5,#d9e0e6);overflow:hidden;height:100vh}
+#view canvas{display:block;outline:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.bar{position:absolute;left:10px;top:10px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+button,select{font:inherit;font-size:13px;padding:4px 9px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);cursor:pointer}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#hint{position:absolute;left:10px;bottom:64px;font-size:12px;color:#44505a;background:#ffffffb0;padding:3px 7px;border-radius:4px;pointer-events:none}
+#dates{position:absolute;left:10px;right:10px;bottom:8px;background:#fffffff0;border:1px solid var(--line);border-radius:6px;padding:5px 10px;display:flex;gap:10px;align-items:center}
+#dates input{flex:1;min-width:60px}#dates b{white-space:nowrap}#dnote{font-size:12px;color:var(--mute);flex:1.2;max-height:2.9em;overflow:hidden}
+aside{overflow:auto;border-left:1px solid var(--line);background:var(--bg);padding:10px 14px 30px;height:100vh}
+h1{font-size:16px;margin:0 0 2px}h2{font-size:13px;margin:16px 0 5px;border-top:1px solid var(--line);padding-top:10px}
+label.g{display:flex;align-items:center;gap:7px;margin:2px 0;cursor:pointer}.sw{width:12px;height:12px;border-radius:2px;flex:none;border:1px solid #0002}
+.n{color:var(--mute);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;overflow-wrap:anywhere}
+.card table,.t{border-collapse:collapse;width:100%;font-size:13px}.card td,.t td{padding:1px 4px 1px 0;vertical-align:top}.card td:first-child{color:var(--mute);white-space:nowrap}.t td+td{text-align:right;font-variant-numeric:tabular-nums}
+textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:5px;min-height:46px;margin-top:6px}
+.mute{color:var(--mute);font-size:12px}
+#photo{position:absolute;right:10px;top:50px;width:min(38%,460px);background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px;display:none}
+#photo img{width:100%;display:block;max-height:62vh;object-fit:contain}#photo.full{right:0;top:0;width:100%;height:100%;padding:0;background:none;border:0;pointer-events:none}
+#photo.full img{width:100%;height:100%;max-height:none}#photo.full .pb{position:absolute;right:10px;top:46px;pointer-events:auto;background:#fff;padding:5px;border-radius:5px}
+#photo .pb{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:4px;flex-wrap:wrap}
+#map{width:100%;display:block;cursor:crosshair;border-radius:3px}
+@media(max-width:820px){body{grid-template-columns:1fr;grid-template-rows:62vh auto;overflow:auto;height:auto}#view{height:62vh}aside{height:auto;border-left:0}#dnote{display:none}}
+</style></head><body>
+<div id="view" ><div id="load">Loading the model…</div>
+<div class="bar" id="views"></div>
+<div id="photo"><img alt=""><div class="pb"><button id="pfull">Overlay</button><input id="pop" type="range" min="0" max="1" step="0.05" value="1" aria-label="photo opacity" style="width:90px"><button id="pclose">Close</button><span id="pcap"></span></div></div>
+<div id="hint"></div>
+<div id="dates"><b id="dlab"></b><input id="date" type="range" min="0" step="1" aria-label="date"><span id="dnote"></span></div></div>
+<aside>
+<h1>EAR2 with the MX17 set-up</h1><div class="mute" id="sub"></div>
+<h2>Selected part</h2><div id="pick" class="card mute">Click a part. Its size, material, source and certainty appear here, and you can write a correction.</div>
+<h2>Your notes</h2><div id="notes" class="mute"></div>
+<h2>Layers</h2><div id="groups"></div>
+<label class="g" style="margin-top:6px"><input type="checkbox" id="ghost" checked>See through walls from outside</label>
+<label class="g"><input type="checkbox" id="edges" checked>Outlines</label>
+<div style="margin-top:6px">Colour by <select id="cby"><option value="look">appearance</option><option value="mat">material</option><option value="conf">how well we know it</option><option value="group">layer</option></select></div>
+<div id="legend" style="margin-top:6px"></div>
+<div style="margin-top:8px">Cut: <select id="cax"><option value="">none</option><option value="x">keep south of (x)</option><option value="z">keep west of (z)</option><option value="y">keep below (y)</option></select><input id="cpos" type="range" min="-4500" max="4500" step="20" value="0" style="width:100%"></div>
+<h2>Material along a line</h2><div class="mute">From the capsule to the point you click. Press the button, then click.</div>
+<button id="ray" style="margin:5px 0">Pick the end point</button><div id="rayout"></div>
+<h2>Material around the capsule</h2><div class="mute">g/cm² from the capsule outwards, for what is switched on now. Horizontal: compass direction. Vertical: angle from straight down to straight up. Click the map to list one direction.</div>
+<select id="mapr" style="margin:5px 0"><option value="1500">out to 1.5 m</option><option value="700">out to 0.7 m</option><option value="20000">everything, with the walls</option></select> <button id="domap">Compute</button>
+<canvas id="map" width="360" height="180" style="display:none"></canvas><div id="mapout" class="mute"></div>
+<h2>Mass switched on</h2><div class="mute">Walls, floor, roof and ground are not counted.</div><div id="mass"></div>
+</aside>
+<script type="application/json" id="D">%%DATA%%</script>
+<script type="module">
+const D=JSON.parse(document.getElementById("D").textContent),$=i=>document.getElementById(i);
+const unz=async b=>{const s=new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"));return new Response(s)};
+const mod=async t=>URL.createObjectURL(new Blob([t],{type:"text/javascript"}));
+const tURL=await mod(await (await unz("%%THREE%%")).text());
+const THREE=await import(tURL);
+const {OrbitControls}=await import(await mod((await (await unz("%%ORBIT%%")).text()).replace(/from\s*['"]three['"]/,`from "${tURL}"`)));
+const S=.001,view=$("view"),R=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true,preserveDrawingBuffer:true});
+R.localClippingEnabled=true;R.setPixelRatio(Math.min(devicePixelRatio,2));view.prepend(R.domElement);R.domElement.tabIndex=0;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xe4eaee);const cam=new THREE.PerspectiveCamera(55,1,.02,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8d8578,1.7));
+for(const [x,y,z,i] of [[3,6,4,1.5],[-5,3,-2,.8]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
+const oc=new OrbitControls(cam,R.domElement);oc.enableDamping=true;oc.dampingFactor=.12;oc.zoomSpeed=.8;
+const CONF={measured:["measured","#1b8a5a"],drawing:["CAD or drawing","#3d7fd0"],fluka:["n_TOF simulation input","#7a5cc4"],photo:["read off photos","#e39a1c"],guess:["guess","#d9433a"]};
+const clip=new THREE.Plane(new THREE.Vector3(-1,0,0),0);let clips=[];
+function geom(p){let g;
+ if(p.shape=="box")g=new THREE.BoxGeometry(...p.size);
+ else if(p.shape=="cyl")g=new THREE.CylinderGeometry(p.r,p.r,p.h,48);
+ else if(p.shape=="tube"||(p.shape=="cone")){const a=p.shape=="tube"?[p.r_in,p.r_out,p.r_in,p.r_out]:[p.r1_in||0,p.r1,p.r2_in||0,p.r2],h=p.h/2;
+  const v=(r,y)=>new THREE.Vector2(Math.max(r,0),y),L=[v(a[0],-h),v(a[1],-h),v(a[3],h),v(a[2],h),v(a[0],-h)];
+  g=new THREE.LatheGeometry(L,48);g=g.toNonIndexed();g.computeVertexNormals()}
+ else if(p.shape=="prism"){const s=new THREE.Shape(p.poly.map(q=>new THREE.Vector2(q[0],-q[1])));
+  for(const h of p.holes||[])s.holes.push(new THREE.Path(h.map(q=>new THREE.Vector2(q[0],-q[1]))));
+  g=new THREE.ExtrudeGeometry(s,{depth:p.h,bevelEnabled:false});g.rotateX(-Math.PI/2)}
+ return g}
+const root=new THREE.Group();root.scale.setScalar(S);scene.add(root);root.updateMatrixWorld(true);
+const objs=[],byId={};
+const LOWOP={air:.05,gas_Ar:.12,He3:.35,mylar:.45,liquid_scint:.6,vacuum:.04};
+for(const p of D.parts){let g;try{g=geom(p)}catch(e){console.warn(p.id,e);continue}
+ const m=new THREE.Mesh(g,null);m.position.set(...p.pos);if(p.rot)m.rotation.set(...p.rot.map(a=>a*Math.PI/180),"XYZ");
+ m.userData=p;g.computeBoundingBox();const b=g.boundingBox.getSize(new THREE.Vector3());
+ p._n=new THREE.Vector3(b.x<=b.y&&b.x<=b.z?1:0,b.y<b.x&&b.y<=b.z?1:0,b.z<b.x&&b.z<b.y?1:0);
+ root.add(m);m.updateMatrixWorld(true);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),null);e.raycast=()=>{};m.add(e);p._e=e;p._m=m;
+ p._c=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());p._w=p._n.clone().transformDirection(m.matrixWorld);
+ objs.push(m);byId[p.id]=p}
+const mk={};
+function mat(col,op,sel){const k=col+op+sel;return mk[k]||(mk[k]=new THREE.MeshStandardMaterial({color:col,roughness:.72,metalness:.08,transparent:op<1,opacity:op,depthWrite:op>.9,side:THREE.DoubleSide,emissive:sel?0x1f6fb2:0,emissiveIntensity:sel?.75:0}))}
+const eM=o=>mk["e"+o]||(mk["e"+o]=new THREE.LineBasicMaterial({color:0x1c242c,transparent:true,opacity:o}));
+let cby="look",sel=null,edges=true,ghost=true;const hid=new Set(D.groups.filter(g=>g[3]===false).map(g=>g[0])),hidPart=new Set();
+const gcol=Object.fromEntries(D.groups.map(g=>[g[0],g[2]]));
+const colOf=p=>cby=="conf"?(CONF[p.confidence]||["?","#888"])[1]:cby=="group"?gcol[p.group]:((cby=="look"&&p.color)||(D.mat[p.material]||[0,0,0,"#888"])[3]);
+const days=[];for(let d=new Date("2026-06-29T12:00Z");d<=new Date("2026-08-10T12:00Z");d=new Date(+d+864e5))days.push(d.toISOString().slice(0,10));
+let day="2026-08-03";const inDate=p=>(!p.date_from||p.date_from<=day)&&(!p.date_to||p.date_to>=day);
+const shown=p=>inDate(p)&&!hid.has(p.group)&&!hidPart.has(p.id);
+const isWall=p=>p.group=="room"||p.group=="building";
+function paint(){for(const m of objs){const p=m.userData;m.visible=shown(p);if(!m.visible)continue;
+  let op=p.opacity??LOWOP[p.material]??1;const g=ghost&&isWall(p)&&p._c.clone().sub(cam.position).dot(p._w)*p._c.clone().sub(C0).dot(p._w)<0;
+  if(g)op=Math.min(op,.07);p._g=g;m.material=mat(colOf(p),op,p===sel);m.material.clippingPlanes=clips;p._e.visible=edges;p._e.material=eM(op<.2?.18:.45);p._e.material.clippingPlanes=clips;m.renderOrder=op<1?2:0}}
+const C0=new THREE.Vector3(...(D.center||[0,1000,0])).multiplyScalar(S);
+// labels N E S W
+for(const [t,x,z] of [["N",1,0],["S",-1,0],["E",0,1],["W",0,-1]]){const c=document.createElement("canvas");c.width=c.height=64;const k=c.getContext("2d");k.font="bold 46px system-ui";k.textAlign="center";k.textBaseline="middle";k.fillStyle="#1f6fb2";k.fillText(t,32,34);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.position.set(x*2.3,D.floor_y*S+.05,z*2.3);s.scale.setScalar(.3);scene.add(s)}
+const beam=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-5,0),new THREE.Vector3(0,9,0)]),new THREE.LineDashedMaterial({color:0xd9433a,dashSize:.06,gapSize:.05}));beam.computeLineDistances();scene.add(beam);
+function go(c,t,up,f){cam.up.set(...(up||[0,1,0]));cam.position.set(...c).multiplyScalar(S);oc.target.set(...t).multiplyScalar(S);cam.fov=f||55;cam.updateProjectionMatrix();oc.update()}
+const F=D.floor_y,V={"Outside":[[-8500,6200,8500],[-400,1000,600]],"In the room":[[-2300,F+1700,2300],[0,-200,0]],"Shielding pile":[[-900,F+950,1500],[60,F+250,0]],"From above":[[-420,1150,420],[0,-150,0]],"Side, looking north":[[-6500,300,0],[0,300,0]],"Upper pipe":[[-1700,300,1500],[0,2000,0]]};
+for(const k in V){const b=document.createElement("button");b.textContent=k;b.onclick=()=>go(...V[k]);$("views").append(b)}
+if(D.poses.length){const s=document.createElement("select");s.setAttribute("aria-label","photo views");s.innerHTML="<option value=''>Stand where a photo was taken…</option>"+D.poses.map((q,i)=>`<option value=${i}>${q.label}</option>`).join("");
+ s.onchange=()=>{if(s.value==="")return;const q=D.poses[s.value];if(q.date){day=q.date;$("date").value=days.indexOf(day);setDay()}go(q.cam,q.look_at,q.up,q.vfov_deg);
+  if(q.img){$("photo").style.display="block";$("photo").querySelector("img").src=q.img;$("pcap").textContent=q.label+(q.quality=="solved"?"":", position approximate")}};$("views").append(s)}
+$("pclose").onclick=()=>{$("photo").style.display="none";$("photo").className="";cam.up.set(0,1,0)};$("pfull").onclick=()=>{$("photo").classList.toggle("full");if($("photo").className){$("pop").value=.5}else $("pop").value=1;$("pop").oninput()};$("pop").oninput=()=>$("photo").querySelector("img").style.opacity=$("pop").value;
+$("hint").textContent="Drag: turn. Right-drag: move. Wheel: zoom. W A S D and Q E: fly (Shift is faster). H: hide the selected part.";
+// fly
+const keys={};addEventListener("keydown",e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)&&e.target.type!="checkbox"&&e.target.type!="range")return;keys[e.code]=1;if(e.code=="KeyH"&&sel){hidPart.add(sel.id);pick(null)}});addEventListener("keyup",e=>keys[e.code]=0);addEventListener("blur",()=>{for(const k in keys)keys[k]=0});
+let last=performance.now();const f=new THREE.Vector3,r=new THREE.Vector3,mv=new THREE.Vector3;
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener("resize",size);
+let fr=0;function loop(t){const dt=Math.min((t-last)/1000,.1);last=t;cam.getWorldDirection(f);r.crossVectors(f,cam.up).normalize();mv.set(0,0,0);
+ if(!keys.ControlLeft&&!keys.MetaLeft){if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);if(keys.KeyE)mv.y+=1;if(keys.KeyQ)mv.y-=1}
+ if(mv.lengthSq()){mv.normalize().multiplyScalar(dt*(keys.ShiftLeft?4.5:1.4));cam.position.add(mv);oc.target.add(mv);const d=oc.target.distanceTo(cam.position);if(d>1.2){oc.target.copy(cam.position).addScaledVector(f,1.2)}}
+ oc.update();if(fr++%6==0)paint();R.render(scene,cam);requestAnimationFrame(loop)}
+// pick
+const rc=new THREE.Raycaster();let rayMode=false,down=null;
+R.domElement.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];R.domElement.focus()});
+R.domElement.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const b=R.domElement.getBoundingClientRect();
+ rc.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);rc.near=0;rc.far=200;
+ const h=rc.intersectObjects(objs.filter(m=>m.visible&&!m.userData._g),false).filter(h=>!clips.length||clip.distanceToPoint(h.point)>0)[0];
+ if(rayMode){if(h){const o=O();scan(o,h.point.clone().sub(o),h.point);rayMode=false;$("ray").classList.remove("on")}return}pick(h?h.object.userData:null)});
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const dim=p=>p.shape=="box"?p.size.map(v=>+v.toFixed(1)).join(" × ")+" mm (N–S × height × E–W before turning)":p.shape=="cyl"?`⌀ ${2*p.r} × ${p.h} mm`:p.shape=="tube"?`⌀ ${2*p.r_in} inside, ${2*p.r_out} outside, ${p.h} mm long`:p.shape=="cone"?`⌀ ${2*p.r1} → ${2*p.r2}, ${p.h} mm long`:`outline of ${p.poly.length} points, ${p.h} mm high`;
+let N={};try{N=JSON.parse(localStorage.ear2notes||"{}")}catch(e){}
+const saveN=()=>{try{localStorage.ear2notes=JSON.stringify(N)}catch(e){}notes()};
+const fkg=m=>m==null?"–":m>=1000?(m/1000).toFixed(1)+" t":m>=10?m.toFixed(0)+" kg":m.toFixed(2)+" kg";
+function pick(p){sel=p;const e=$("pick");if(!p){e.className="card mute";e.textContent="Click a part.";return paint()}e.className="card";const M=D.mat[p.material]||[p.material];
+ const rows=[["Size",dim(p)],["Centre",`${p._c.toArray().map(v=>(v/S).toFixed(0)).join(", ")} mm (north, up, east)`],["Above floor",`${((p._c.y/S-F)/10).toFixed(0)} cm`],["Material",M[0]+(p.fill&&p.fill<1?`, ${(p.fill*100).toFixed(0)} % of the box`:"")],["Mass",fkg(p.kg)],["Known from",(CONF[p.confidence]||["?"])[0]+(p.size_err_mm?`, size ±${p.size_err_mm} mm`:"")+(p.pos_err_mm?`, position ±${p.pos_err_mm} mm`:"")],["Dates",(p.date_from||"start")+" to "+(p.date_to||"end")],["Source",p.source],["Remark",p.note]].filter(r=>r[1]);
+ e.innerHTML=`<b>${esc(p.name)}</b><div class="mute">${esc(p.id)}</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table><textarea id="nt" placeholder="What is wrong or missing here?">${esc(N[p.id]||"")}</textarea><button id="hb">Hide this part</button>`;
+ $("nt").oninput=ev=>{if(ev.target.value)N[p.id]=ev.target.value;else delete N[p.id];saveN()};$("hb").onclick=()=>{hidPart.add(p.id);pick(null);layers()};paint()}
+function notes(){const k=Object.keys(N);$("notes").innerHTML=`<textarea id="gn" placeholder="General remarks about the room">${esc(N._general||"")}</textarea>`+k.filter(i=>i!="_general").map(i=>`<div><b>${esc(byId[i]?.name||i)}</b>: ${esc(N[i])}</div>`).join("")+`<button id="cp" style="margin-top:5px">Copy all notes</button> <span id="cpd"></span>`;
+ $("gn").onchange=e=>{if(e.target.value)N._general=e.target.value;else delete N._general;saveN()};
+ $("cp").onclick=async()=>{const t=Object.entries(N).map(([i,v])=>`- ${i}: ${v}`).join("\n");try{await navigator.clipboard.writeText(t);$("cpd").textContent="Copied. Paste it in the session."}catch(e){const a=document.createElement("textarea");a.value=t;$("notes").append(a);a.select()}}}
+// line scan
+const DBL=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});const O=()=>new THREE.Vector3(...D.capsule).multiplyScalar(S);let line=null;
+function cross(o,d,far,list){rc.set(o,d.clone().normalize());rc.near=0;rc.far=60;const keep=list.map(m=>m.material);list.forEach(m=>m.material=DBL);const hs=rc.intersectObjects(list,false);list.forEach((m,i)=>m.material=keep[i]);
+ const per=new Map();for(const h of hs){const a=per.get(h.object)||[];if(!a.length||h.distance-a[a.length-1]>1e-6)a.push(h.distance);per.set(h.object,a)}
+ const out=[];for(const [m,a] of per){if(a.length%2)a.unshift(0);let s=0,first=1e9;for(let i=0;i+1<a.length;i+=2){const x=Math.min(a[i],far),y=Math.min(a[i+1],far);if(y>x){s+=y-x;first=Math.min(first,x)}}
+  if(s>0){const p=m.userData,rho=p.rho??0;out.push({p,at:first,cm:s*100,g:s*100*rho*(p.fill??1)})}}return out.sort((a,b)=>a.at-b.at)}
+function table(L,extra){const g=L.reduce((s,x)=>s+x.g,0),x0=L.reduce((s,x)=>s+x.g/((D.mat[x.p.material]||[0,0,30])[2]||30),0);
+ return `<div>${extra} <b>${g.toFixed(1)} g/cm²</b>, ${x0.toFixed(2)} radiation lengths</div><table class="t">${L.filter(x=>x.g>.005).map(x=>`<tr><td>${esc(x.p.name)}</td><td>${(x.at*100).toFixed(0)} cm</td><td>${x.g.toFixed(2)}</td></tr>`).join("")}</table><div class="mute">Columns: part, distance from the start, g/cm².</div>`}
+const vis=()=>objs.filter(m=>shown(m.userData)&&m.userData.material!="air"&&m.userData.material!="vacuum");
+function scan(o,d,end,far,label){const L=cross(o,d,far??o.distanceTo(end)+.0005,vis());if(line)scene.remove(line);line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([o,end]),new THREE.LineBasicMaterial({color:0xd9433a,depthTest:false}));line.renderOrder=9;scene.add(line);$("rayout").innerHTML=table(L,label||"Capsule to the point:")}
+$("ray").onclick=()=>{rayMode=!rayMode;$("ray").classList.toggle("on",rayMode)};
+let mp=null;const dir=(i,j,nx,ny)=>{const a=(i+.5)/nx*2*Math.PI-Math.PI,t=Math.PI/2-(j+.5)/ny*Math.PI;return new THREE.Vector3(Math.cos(t)*Math.cos(a),Math.sin(t),Math.cos(t)*Math.sin(a))};
+const cmap=v=>{const s=[[247,251,255],[198,219,239],[107,174,214],[33,113,181],[8,48,107],[60,10,60]],x=Math.min(Math.max(v,0),.9999)*5,i=x|0,k=x-i;return s[i].map((c,q)=>c+(s[i+1][q]-c)*k)};
+$("domap").onclick=async()=>{const nx=120,ny=60,far=+$("mapr").value*S,o=O(),L=vis(),v=new Float32Array(nx*ny);$("map").style.display="block";const k=$("map").getContext("2d");
+ for(let j=0;j<ny;j++){for(let i=0;i<nx;i++){const g=cross(o,dir(i,j,nx,ny),far,L).reduce((s,x)=>s+x.g,0);v[j*nx+i]=g;k.fillStyle=`rgb(${cmap((Math.log10(g+.1)+1)/4)})`;k.fillRect(i*3,j*3,3,3)}if(j%4==0){$("mapout").textContent=`${Math.round(100*j/ny)} %`;await new Promise(r=>setTimeout(r))}}
+ k.fillStyle="#d9433a";k.font="bold 11px system-ui";for(const [t,a] of [["S",3],["W",90],["N",180],["E",270]])k.fillText(t,a,94);
+ let s=0,w=0;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const c=Math.cos(Math.PI/2-(j+.5)/ny*Math.PI);s+=c*v[j*nx+i];w+=c}mp={nx,ny,v,far,day};$("mapout").innerHTML=`${day}: mean over all directions ${(s/w).toFixed(1)} g/cm². Scale: white 0, dark blue 100, purple 1000 g/cm².`};
+$("map").onclick=e=>{if(!mp)return;const b=$("map").getBoundingClientRect(),i=Math.floor((e.clientX-b.left)/b.width*mp.nx),j=Math.floor((e.clientY-b.top)/b.height*mp.ny),d=dir(i,j,mp.nx,mp.ny),o=O();scan(o,d,o.clone().addScaledVector(d,Math.min(mp.far,4)),mp.far,"In this direction:")};
+// panels
+function layers(){const e=$("groups");e.innerHTML="";for(const g of D.groups){const n=D.parts.filter(p=>p.group==g[0]&&inDate(p)).length;const l=document.createElement("label");l.className="g";l.innerHTML=`<input type="checkbox" ${hid.has(g[0])?"":"checked"}><span class="sw" style="background:${g[2]}"></span>${g[1]}<span class="n">${n}</span>`;l.firstChild.onchange=ev=>{ev.target.checked?hid.delete(g[0]):hid.add(g[0]);mass();paint()};e.append(l)}
+ if(hidPart.size){const b=document.createElement("button");b.textContent=`Show ${hidPart.size} hidden part${hidPart.size>1?"s":""}`;b.onclick=()=>{hidPart.clear();layers();paint()};e.append(b)}
+ $("legend").innerHTML=cby=="mat"?[...new Set(D.parts.filter(shown).map(p=>p.material))].map(k=>`<span style="display:inline-flex;gap:5px;align-items:center;margin-right:9px"><span class="sw" style="background:${D.mat[k][3]}"></span>${D.mat[k][0]}</span>`).join(""):cby=="conf"?Object.values(CONF).map(c=>`<div class="g" style="display:flex;gap:7px;align-items:center"><span class="sw" style="background:${c[1]}"></span>${c[0]}</div>`).join(""):"";mass()}
+function mass(){const m={};for(const p of D.parts)if(shown(p)&&p.group!="room"&&p.group!="building"&&p.kg)m[p.material]=(m[p.material]||0)+p.kg;$("mass").innerHTML=`<table class="t">${Object.entries(m).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.05).map(([k,v])=>`<tr><td>${(D.mat[k]||[k])[0]}</td><td>${fkg(v)}</td></tr>`).join("")}</table>`}
+function setDay(){day=days[+$("date").value];$("dlab").textContent=new Date(day).toLocaleDateString("en-GB",{day:"numeric",month:"short"});$("dnote").textContent=(D.epochs.filter(e=>e[0]<=day).pop()||["",""])[1];layers();paint()}
+$("date").max=days.length-1;$("date").value=days.indexOf(day);$("date").oninput=setDay;
+$("cby").onchange=e=>{cby=e.target.value;layers();paint()};$("ghost").onchange=e=>{ghost=e.target.checked;paint()};$("edges").onchange=e=>{edges=e.target.checked;paint()};
+const cut=()=>{const a=$("cax").value;clips=a?[clip]:[];clip.normal.set(a=="x"?-1:0,a=="y"?-1:0,a=="z"?-1:0);clip.constant=+$("cpos").value*S;for(const k in mk)mk[k].needsUpdate=true;paint()};$("cax").onchange=$("cpos").oninput=cut;
+$("sub").textContent=`${D.parts.length} parts. Built ${D.built}.`;
+size();const q=new URLSearchParams(location.search);if(q.get("day")){day=q.get("day");$("date").value=days.indexOf(day)}if(q.get("color")){cby=q.get("color");$("cby").value=cby}
+go(...(V[q.get("view")]||V["In the room"]));if(q.get("cam"))go(q.get("cam").split(",").map(Number),q.get("at").split(",").map(Number),null,+q.get("fov")||55);
+if(q.get("photo")){const i=D.poses.findIndex(p=>p.photo==q.get("photo")),e=$("views").querySelector("select");e.value=i;e.onchange();if(q.get("over"))$("pfull").onclick()}
+notes();setDay();$("load").remove();requestAnimationFrame(loop);if(q.get("map"))$("domap").click();window.READY=true;window.EAR2={D,pick:i=>pick(byId[i]),along:(d,far=20)=>cross(O(),new THREE.Vector3(...d),far,vis()).map(x=>[x.p.id,+(x.at*1000).toFixed(0),+x.cm.toFixed(3),+x.g.toFixed(3)])};
+</script></body></html>

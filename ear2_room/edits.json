@@ -1,0 +1,224 @@
+{
+ "order": [
+  "fluka.json",
+  "photo_room.json",
+  "photo_floor.json",
+  "setup.json"
+ ],
+ "floor_y": -1510,
+ "center": [
+  -800,
+  1200,
+  1000
+ ],
+ "capsule": [
+  -12,
+  -35,
+  -6
+ ],
+ "drop": [
+  "fluka_window_low",
+  "fluka_window_up"
+ ],
+ "drop_prefix": [
+  "fluka_pipe_low",
+  "fluka_pipe_up",
+  "fluka_pipe_foot",
+  "fluka_plug_lipe"
+ ],
+ "drop_poses": [],
+ "set": {
+  "fluka_pipe_wide": {
+   "pos": [
+    0,
+    4478,
+    0
+   ],
+   "h": 976,
+   "note": "Only the part inside the roof is kept. Below the ceiling the pipe comes from the photos."
+  },
+  "frame_long_E": {
+   "pos": [
+    0,
+    -881,
+    684
+   ]
+  },
+  "fluka_wall_west": {
+   "confidence": "drawing",
+   "source": "2013 floor plan (INTC, Oct 2013, slide 9); thickness as in n_TOF's FLUKA input"
+  },
+  "fluka_wall_east": {
+   "confidence": "drawing",
+   "source": "2013 floor plan (INTC, Oct 2013, slide 9); thickness as in n_TOF's FLUKA input"
+  }
+ },
+ "add": [],
+ "epochs": [
+  [
+   "2026-06-29",
+   "Technical stop. The shielding pile of May is in place. The chambers and the first wall go in on 30 June and 1 July."
+  ],
+  [
+   "2026-07-02",
+   "Chambers and one SiPM wall in place."
+  ],
+  [
+   "2026-07-09",
+   "The other three SiPM walls and the plastics go in."
+  ],
+  [
+   "2026-07-10",
+   "A target of the MArEx experiment hangs on the axis (not drawn, size not recorded)."
+  ],
+  [
+   "2026-07-14",
+   "Liquid cells complete, with spill trays below. The B4C target goes in for the night."
+  ],
+  [
+   "2026-07-15",
+   "Helium-3 capsule in."
+  ],
+  [
+   "2026-07-17",
+   "Survey of the detector stack. The full set-up from now on."
+  ],
+  [
+   "2026-08-04",
+   "08:45: beam off, four large lead slabs taken out, the rest of the lead laid again."
+  ],
+  [
+   "2026-08-10",
+   "Last beam. The set-up is dismounted during the day."
+  ]
+ ],
+ "set_prefix": {
+  "plan_": {
+   "group": "building"
+  },
+  "fluka_soil": {
+   "group": "building"
+  },
+  "fluka_isr": {
+   "group": "building"
+  },
+  "fluka_balls": {
+   "density": 4.8,
+   "note": "Steel balls: solid steel is 8.0; the packing makes about 60 % of it."
+  },
+  "photo_spill": {
+   "group": "furniture"
+  },
+  "photo_rack": {
+   "color": "#2f5d8f"
+  },
+  "photo_tray_": {
+   "color": "#aeb6bd"
+  },
+  "photo_crane": {
+   "color": "#2d5fa8"
+  },
+  "photo_blue_frame": {
+   "color": "#2d5fa8"
+  },
+  "photo_duct": {
+   "color": "#b4bcc3"
+  },
+  "photo_lamp": {
+   "color": "#fffbe0"
+  },
+  "photo_yellow": {
+   "color": "#f0c81e"
+  },
+  "photo_white": {
+   "color": "#efefea"
+  },
+  "photo_stand": {
+   "color": "#3a3d42"
+  },
+  "photo_table": {
+   "color": "#e79aa5"
+  },
+  "photo_leak": {
+   "color": "#c9ced3"
+  },
+  "photo_lift_block": {
+   "color": "#8a5a3c"
+  },
+  "photo_wire": {
+   "color": "#b04a3a"
+  },
+  "photo_hoist": {
+   "color": "#444"
+  },
+  "photo_nim": {
+   "color": "#8d959c"
+  },
+  "photo_spill_a_grate": {
+   "color": "#f2cf1d"
+  },
+  "photo_spill_a_tub": {
+   "color": "#222428"
+  },
+  "photo_spill_b_grate": {
+   "color": "#f2cf1d"
+  },
+  "photo_spill_b_tub": {
+   "color": "#222428"
+  },
+  "photo_spill_c_grate": {
+   "color": "#f2cf1d"
+  },
+  "photo_spill_c_tub": {
+   "color": "#222428"
+  },
+  "photo_spill_d_grate": {
+   "color": "#f2cf1d"
+  },
+  "photo_spill_d_tub": {
+   "color": "#222428"
+  },
+  "pf_bpe": {
+   "color": "#17a673"
+  },
+  "pf_c3": {
+   "color": "#f3f2ec"
+  },
+  "pf_ring": {
+   "color": "#45484f",
+   "note_add": "Dylan, 26 Dec 2026: thinks they are lead."
+  },
+  "pf_brown": {
+   "color": "#94805f",
+   "note_add": "Dylan, 26 Dec 2026: the brown-wrapped plates were lead."
+  },
+  "pf_pink": {
+   "color": "#dfa3b0"
+  },
+  "pf_pb_": {
+   "color": "#878d96",
+   "note_add": "Dylan, 26 Dec 2026: the four slabs taken out on 4 Aug were probably placed somewhat symmetrically."
+  },
+  "pf_grey": {
+   "color": "#a7adb4"
+  },
+  "pf_white_brick": {
+   "color": "#f3f2ec"
+  },
+  "pf_green_b": {
+   "color": "#2c5b45"
+  },
+  "pf_lipe": {
+   "color": "#ded8c4"
+  },
+  "pf_cap": {
+   "color": "#3fae5a"
+  },
+  "pf_gasmon_head": {
+   "color": "#2d5fa8"
+  },
+  "pf_pb_stack": {
+   "note_add": ""
+  }
+ }
+}
