@@ -155,4 +155,33 @@ def make(T, L, dbl, fig):
         return fig(780, 130, b, "The one physics number that changes. It is the charge on the neighbor strip on the far side of the track, as a share of the main strip. The board "
                    "cannot explain the measured charge, so the argument of Paper III becomes stronger.", "Calculated and measured charge")
 
-    return dict(authors=authors, clean=clean, gain=gain, ntof=ntof, sigma0=sigma0, widths=widths, like=like, pillars=pillars, strip2=strip2)
+    def gapcharge():
+        px = lambda v: 230 + v / .5 * 450
+        rows = [("Charge stays in the gap", .26, .34, S1), ("Charge moves to the strip", .32, .44, S2), ("Measured, five chambers", .17, .35, INK), ("Avalanche alone", .03, .03, MUT)]
+        b = ""
+        for v in (0, .1, .2, .3, .4, .5):
+            b += L(px(v), 6, px(v), 170, LINE, 1) + T(px(v), 190, f"{v:.1f} mm", "m", "middle")
+        for i, (n, lo, hi, c) in enumerate(rows):
+            y = 26 + 42 * i
+            t = f"{lo:.2f} mm" if lo == hi else f"{lo:.2f} to {hi:.2f} mm"
+            b += T(0, y + 5, n, "b") + L(px(lo), y, px(hi), y, c, 6) + dot(px(lo), y, c, t, 6.5) + dot(px(hi), y, c, t, 6.5) + T(px(hi) + 14, y + 5, t)
+        return fig(780, 200, b, "The width of the prompt footprint in the X view. The first two rows are the calculation for our board. Each range covers what we do not know about the signal of the ions.",
+                   "Calculated and measured footprint")
+
+    def gainnew():
+        g = J("papers/paper2/update_2026-12-26_gain/summary.json")
+        X, Y, b = lambda r: 90 + (1 - r) / .55 * 520, lambda s: 210 - s / .5 * 180, ""
+        for t in (0, .1, .2, .3, .4, .5):
+            b += L(90, Y(t), 640, Y(t), LINE, 1) + T(82, Y(t) + 5, f"{t:.1f}", "m", "end")
+        for r in (1, .9, .8, .7, .6, .5):
+            b += T(X(r), 232, f"{r:.1f}", "m", "middle")
+        for v, c, up in (("x", S1, -14), ("y", S2, 24)):
+            P = g[v]["points"]
+            for p in P:
+                b += dot(X(p["gain"]), Y(p["share"]), c, f"{v.upper()} view, {p['V']:.0f} V: share {p['share']:.3f} ± {p['err']:.3f}, signal {p['gain']:.2f} of that at 780 V", 5)
+            b += T(X(P[-1]["gain"]) + 14, Y(P[-1]["share"]) + up / 2 + 3, f"{v.upper()} view", "b")
+        b += T(X(1), 252, "780 V", "m", "middle") + T(X(.504), 252, "580 V", "m", "middle") + T(365, 252, "signal of a track, relative to 780 V", "m", "middle")
+        return fig(780, 262, b, "The amplitude of a neighbor strip divided by the amplitude of the main strip, at equal amplitude of the main strip. Chamber E in the beam, nine voltages. "
+                   "The statistical errors are smaller than the points.", "Charge sharing against the size of the signal")
+
+    return dict(gapcharge=gapcharge, gainnew=gainnew, authors=authors, clean=clean, gain=gain, ntof=ntof, sigma0=sigma0, widths=widths, like=like, pillars=pillars, strip2=strip2)

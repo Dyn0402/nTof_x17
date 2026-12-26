@@ -442,6 +442,86 @@ certain. The analysis is in \texttt{docs/detector\_spec/board\_matching\_2026-12
 19~June (boards A, B and C)? Our inference is B = PCB~4, D = PCB~6 and E = PCB~1, with A = PCB~2. A number on the
 underside of a chamber would also settle it.}
 
+\subsection{The prompt footprint of the charge on the readout}\label{app:footprint}
+\sectionstate{partial}{New on 2026-12-26 (Dylan: document the calculation here). Calculation of 2026-12-16:
+\texttt{papers/paper2/hits\_daq/coupling/imaging\_kernel.py}, results in \texttt{coupling\_imaging\_kernel.json}; kernels from
+\texttt{MX17\_Geant/scratchpad/2026-12-16/strip780/solve.py}. Dylan to review.}
+Even without any diffusion, the charge of one electron reaches more than one readout strip. We call the width of this spread
+the \emph{prompt footprint}. The reconstruction papers describe it with a Gaussian of 0.30\,mm~\cite{paperII,paperIIb}. The
+avalanche is only about 0.03\,mm wide, and the induction through the 53\,\textmu m of insulator adds about 0.05\,mm. Neither of
+them can explain the footprint. In this section we calculate what the resistive strips add to it in the X view.
+
+\emph{The idea.} The gaps between the resistive strips lie over the centers of the pads. Each resistive strip therefore lies
+over the border between two columns of pads. A charge that lands on a resistive strip spreads quickly across its width, and
+the strip then induces a signal on both columns at the same time.
+
+\emph{The calculation.} We solve for the charge that a unit charge on the resistive layer induces on each readout strip, as a
+function of time after it has landed. The inputs are the production stack-up of \cref{tab:boardstack}, resistive strips
+486\,\textmu m wide on a pitch of 780\,\textmu m, and a sheet resistance of 4\,M$\Omega/\square$. The solution is periodic, and it uses a
+grid of 10\,\textmu m across the strips. We then shape the signal with a CR--RC$^2$ filter with a peaking time of
+180\,ns, as in the DREAM chip, and we compare the neighboring X strips with the central strip at the peak of the central
+strip. We do this for all landing positions. Finally, we fit the ratios with a Gaussian spread of the charge over columns with
+the same pitch. We call the width of this Gaussian the equivalent width.
+
+\emph{What is not known.} Two inputs are not fixed by a measurement. The first is the part of the signal that the ions induce
+while they drift to the mesh. We use 0, 20 and 91\,\%. The value of 91\,\% comes from a calculation of the
+amplification gap, and about 20\,\% is needed to reproduce the rise of our pulses. We do not understand this difference. The second is what happens to a charge that lands on the bare
+insulator between two resistive strips. It can stay where it lands, or it can move to the edge of the nearer strip.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{footprint_calc}
+  \caption{Calculation of the prompt footprint in the X view. (a) The signal of the nearer neighbor relative to the column
+  on which the charge lands, as a function of the landing position, with 20\,\% of the signal induced by the ions. The band
+  shows a Gaussian spread of 0.26 to 0.34\,mm. (b) The equivalent Gaussian width as a function of the offset between the centers of
+  the resistive strips and the centers of the pad columns, for a charge that stays where it lands. The board is
+  designed with an offset of 390\,\textmu m. The band shows the range of the widths that we measured on the five
+  chambers.}
+  \label{fig:footprintcalc}
+\end{figure}
+
+\emph{Result.} \Cref{tab:footprintcalc} gives the equivalent widths. If the charge stays where it lands, the width is 0.26 to
+0.34\,mm. If it moves to the nearer strip, the width is 0.32 to 0.44\,mm. The measured widths are 0.17 to
+0.35\,mm~\cite{paperII}. The resistive strips can therefore explain the whole footprint of the X view.
+\Crefp{fig:footprintcalc}{a} shows that the response is not a Gaussian. It is nearly flat or it has a step where the charge lands in a gap, so the
+equivalent width describes its size and not its shape.
+
+\begin{table}[tbp]
+  \centering\small
+  \caption{Equivalent Gaussian width of the calculated prompt footprint in the X view, for the resistive strips as designed
+  (over the borders of the pad columns), without diffusion.}
+  \label{tab:footprintcalc}
+  \begin{tabular}{lll}
+    \hline
+    signal induced by the ions & charge stays in the gap & charge moves to the nearer strip \\
+    \hline
+    none & 0.26\,mm & 0.32\,mm \\
+    20\,\% & 0.27\,mm & 0.33\,mm \\
+    91\,\% & 0.34\,mm & 0.44\,mm \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\emph{Dependence on the registration.} The result depends on where the resistive strips lie. If each strip were centered on one pad
+column, the equivalent width would be only 0.06\,mm (\crefp{fig:footprintcalc}{b}). The asymmetry of the X neighbors shows
+that the offset between the strips and the pads changes slowly across the boards (\cref{sec:xasym}). The footprint should
+therefore change across a board as well. The reconstruction does not include this, since it uses one width for each chamber.
+
+\emph{The neighbor on the far side.} The calculation also gives the signal on the neighbor on the other side of the track.
+For a charge that lands within 0.1 of a pitch of the edge of a column, with the strips as designed and a diffusion of
+0.15\,mm, this neighbor receives at most 0.8\,\% of the signal of the central strip. The data show 6 to
+7\,\%~\cite{paperIIb}. The resistive strips therefore do not explain the signal on the far side.
+
+\emph{The Y view.} The Y strips measure the coordinate along the resistive strips. In this direction there is no such image,
+and the footprint is the spreading of the charge along the resistive strip during the first sample of 60\,ns. With the
+spreading constants of the five chambers, this gives 0.16 to 0.29\,mm.
+
+\emph{Checks.} The solution agrees with an independent solution on the full grid to $1.5\times10^{-7}$, and a shift by a whole
+number of pads reproduces the same response to $2\times10^{-7}$. A full simulation of cosmic muons with the same
+response describes how the charge sharing and the asymmetry vary across chamber~B. This works only if the charge that lands in a gap moves
+to the nearer strip. This favors the right column of \cref{tab:footprintcalc}, whose upper value lies above the
+measured range. We have no direct measurement of what this charge does.
+
 \subsection{Production and quality control: summary}\label{app:prodsummary}
 \sectionstate{partial}{TR 2026-11-30: Section 2.4 of Paper~I in its full v2 wording; Paper~I keeps two paragraphs.}
 The CERN MPT workshop produced eight readout boards, which were delivered in November 2025. At Saclay each board then

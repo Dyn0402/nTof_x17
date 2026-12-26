@@ -72,7 +72,7 @@ We therefore use per-strip hits only to find candidate tracks, and then fit the 
 The charge deposited along the track is not predicted. The charge of each 60\,ns slice of the drift is a free,
 non-negative parameter. For each trial track the charge profile that best matches the data is solved directly, so
 that the fit searches only the three track parameters (\cref{fig:reco}, bottom row). The model includes the diffusion of
-the drifting electrons, the footprint of the avalanche, the spreading of the charge along the resistive strips and
+the drifting electrons, the prompt footprint of the charge on the readout, the spreading of the charge along the resistive strips and
 the pulse response of the electronics~\cite{paperII}. The reconstructed angle follows from the transverse rate and the
 drift velocity, $\tan\theta=w/\vd$. The two views (X and Y) are fitted separately and paired by their charge balance
 and charge-arrival time (\cref{sec:pairing}). Dead channels are excluded from the fit rather than interpreted as zero

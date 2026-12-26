@@ -24,6 +24,12 @@ The older versions (`paper1_v2/`, `v3`, `v4`) carry the same text. They are supe
 
 Suggested table row: "on a triangular grid with 4.5 mm spacing (measured with tracks); mask diameter to be confirmed".
 
+## To do together with the corrected pillar text (Dylan, 2026-12-26)
+
+Paper I, Section 4 ("What it is compared with"): add that the pillars explain part of the resolution. Dylan decided to add it when the
+mask question is settled, and not before. The proposed wording is hunk 2 of `paper1_trim/moved_to_writing_page/P1_S04_angle.review.json`
+(18 to 28 % of the squared remainder; grid 4.49 mm, effective diameter 1.25 mm for A and 1.43 mm for B).
+
 ## What resolves it
 
 1. Stephan tells us which mask film was used in June 2026, with its dot diameter and spacing (email planned for 2026-12-21).

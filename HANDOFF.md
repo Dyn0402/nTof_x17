@@ -124,46 +124,27 @@ quickly, and he wants a thorough investigation in a new session.
 - Geant4 jobs: MX17_Geant `scripts/condor/{ntof_library2,ntof_pose}`; code MX17_Full_Geant `main` (`--capsule-pose`, `--al-cascade`, `--mechanics`).
 - lxplus `~/condor/ntof/G4POSE1225` (test 4889816; outputs EOS `full_sim/pose1225_*`, ~250 GB, only needed if the moved samples are digitised).
 
-## Paper II rewritten, WS7 analyses done — updated 2026-12-26 (dylan-MS-7C84)
+## Paper II: first decisions applied, five questions open — updated 2026-12-26 late (dylan-MS-7C84)
 
-**Resume:** when Dylan has answered the decision page, read the answers and apply them (Next steps).
+**Resume:** when Dylan has answered the page again, read the answers (`db_list`, slug `b3153efb-3d63-4a65-958a-f372f5bac931`, collection `decisions`)
+and apply only the keys listed as open in `papers/paper2/decisions_2026-12-21/DECISIONS.md`.
 
-**Goal:** a Paper II draft that is accurate now, for Dylan's first real read. He asked for it on 2026-12-21 ("rewrite it as accurately as
-possible for now ... then run any new analysis that is straightforward ... afterwards we can discuss decisions").
+**Done:** ten of twelve answers applied to Papers I, II, III and the technical report; all four build `ok` and are on Overleaf. Papers II and III
+have Dylan as the only author. New: technical report §2.6 (footprint calculation), and the gain check with the present chain
+(`papers/paper2/update_2026-12-26_gain/README.md`).
 
-**Done:**
-- All sections, abstract and conclusions of `papers/paper2/` rewritten directly (US spelling, Dylan's style) from the WS1-WS6 results. The P2
-  hunk files are superseded (`papers/paper2/review/superseded_2026-12-21/`). `sharing_cartoon` dropped; new `known_angle` and
-  `known_angle_geometry` figures.
-- WS7 (`papers/paper2/update_2026-12-21/ws7_followup/README.md`): far-hit split with script; CO2 settings at the gas D_p; a true Y view of the
-  floor simulation (Y remainder A 0.43-0.46, B 0.58-0.62 deg); CPU cost.
-
-- 2026-12-26: decision page rebuilt on the main Claude account, with a figure per decision and an overview with Accept buttons. No answers yet.
-  Paper II builds `ok` on the Writing page. No paper text changed.
-
-**Next steps (after Dylan answers):**
-1. Read the answers with `db_list`, slug `b3153efb-3d63-4a65-958a-f372f5bac931`, collection `decisions` (or his pasted "Copy my answers").
-   A missing document is no answer. Write them in `papers/paper2/decisions_2026-12-21/DECISIONS.md`.
-2. Apply them to Papers I, II, III and the report (`papers/overleaf.sh status` and `pull` first). If he takes the gas D_p for `tab:tiers`,
-   run the missing fits (~17 CPU h).
-3. Close the Writing cards that he answered on the page: `sjknaj` (footprint) and `mjdh6r` (numbers). The pillar sentence shares a card with another suggestion.
+**Next steps (after Dylan answers <https://claude.ai/artifact/P7cGNkSEPFxiWtdQanKSji>):**
+1. `known-angle`: Paper II §7, abstract, conclusions, then Paper I §4/App. A3 and Paper III §5 together. Remove the D2 box.
+2. `sps-table`: with the gas D_p, run the missing fits of `tab:tiers` (~17 CPU h).
+3. `gap-charge`, `gain-text`, `thanks`: small text changes.
 4. Build all with `writing.mjs build`, push to Overleaf, then close plan tasks `kXBrZlHA` and `hYs7xs-A`.
 
-**Waiting on Dylan:** he answers on the decision page <https://claude.ai/artifact/P7cGNkSEPFxiWtdQanKSji> (republished 12-26), which explains each point from the
-beginning. How to read his answers back: `papers/paper2/decisions_2026-12-21/README.md`. The list in short:
-1. D2, the known-angle convention. The text keeps 0.98 (first-draft convention) with "scale uncertainty about 6 %". Recommended: (a).
-   Then Paper I §4/App. A3 and Paper III §5 follow together.
-2. `tab:tiers` SPS rows: keep them at the bench D_p (text gives the change) or move them to the gas D_p (needs H2c again, ~17 CPU h).
-3. Home of the imaging calculation (0.26-0.34 mm): an appendix of Paper II or the technical report.
-4. Defaults taken in the text: sigma0 "inside 0.17-0.35 mm"; §5 budget on chambers A and B only; bootstrap share dropped; the run_66
-   gain-invariance statement left out; no n_TOF calibration in the outlook; map not applied to the hit tiers in the table.
-5. Cross-paper hunks still pending in `papers/paper2/review/crosspaper/` (Paper I §2/§3/§4/refs, TR T7, Paper III §5/refs). The P1_S02 hunk
-   is obsolete (his Section 2 text was applied 12-24), and Paper I is under the publication block. Its Y-remainder numbers, if any, predate WS7.
-6. Author list of Papers II and III (Paper I has its list since 12-16).
-
 **Gotchas:**
+- The footprint calculation gives 0.26 to 0.34 mm only if charge that lands between two resistive strips stays there. If it moves to the strip, which
+  the simulation of chamber B favors, it gives 0.32 to 0.44 mm.
+- `papers/standalone.py` deletes any file in `paper1_techreport/figures/` that is not a registered figure. Masters go in `paper1_v2/figs/` + `figures.toml`.
 - §5 numbers for Y come from WS7, not from `rerun/paper1_floor/update_2026-12-21/results.json` (its Y toy was X-like in the generation).
-- Scratch: `/media/ucla/work/paper2_update/` (ws1-ws7); delete when the text is final.
+- Scratch: `/media/ucla/work/paper2_update/` (ws1-ws7, gain); delete when the text is final.
 
 ## Pillars: wrong bulk mask, Paper I blocked from publication — updated 2026-12-20 (dylan-MS-7C84)
 

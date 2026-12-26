@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper II decisions</title>
-<meta name="claude:search" content="A decision page for a detector-physics paper on track reconstruction. It explains twelve open questions from the beginning, with diagrams and a recommendation for each. An overview table accepts a recommendation in one click, and the answers are saved with notes. Also known as a decision log or review form.">
+<meta name="claude:search" content="A decision page for a detector-physics paper on track reconstruction. It lists the answers already applied and explains the five open questions from the beginning, with diagrams and a recommendation for each. An overview table accepts a recommendation in one click, and the answers are saved with notes. Also known as a decision log or review form.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11161b);--ink:light-dark(#14202b,#e6ebef);--mut:light-dark(#55636f,#9dabb6);
@@ -59,25 +59,26 @@ textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:var(--ink)
 .gl .set{color:var(--ok);font-weight:600}.gl .q{color:var(--cop);font-weight:600}.gl button[hidden]{display:none}button{min-height:44px}
 table caption{text-align:left;font-size:15px;color:var(--mut);padding-bottom:4px}.num{font-variant-numeric:tabular-nums;min-width:520px}
 @media(max-width:600px){.gl thead{display:none}.gl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.gl td,.gl .grp th{display:block;border:0;padding:2px 0;width:auto!important;text-align:left!important}}
-sub{line-height:0}header>div{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}h1{grid-column:1/-1}@media(max-width:820px){header>div{display:block}}
+sub{line-height:0}header>div{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}h1{grid-column:1/-1}@media(max-width:820px){header>div{display:block}}.ap{min-width:620px;max-width:none}.ap th:first-child,.ap td:first-child{width:27%}.ap td:nth-child(2){width:20%}
 </style></head><body>
 <header><div><h1>Paper II decisions</h1>
-<section><p>The draft of Paper II is complete, but {{NQ}} choices need your judgment. This page explains each one from the beginning. You do not need to
-remember earlier sessions.</p>
-<p>Three of them change what the papers say. The others are quick.</p></section><section><p>Each has a recommendation, and you can always answer
+<section><p>You answered ten of the twelve questions, and I have applied your answers. {{NQC}} questions are left.</p>
+<p>Two are from the first round, and both change what the papers say. The other three came up while I applied your answers.</p></section><section><p>Each has a recommendation, and you can always answer
 “not clear yet” and write a question. Your answers are saved as you go, and nothing in the papers changes until you tell me in the session
 that you are done.</p>
 <p>These are unpublished results, and Paper I and the technical report are blocked from publication. Please do not share this page.</p></section></div></header>
 <div class="bar"><div class="wrap"><span><b id="count">0</b> of {{NQ}} answered</span><span id="save" role="status">loading saved answers…</span><button id="copy" type="button">Copy my answers</button></div></div>
 <div id="banner" hidden></div>
 <noscript><p style="padding:12px 16px;margin:0;max-width:none;background:var(--copbg)">Scripts are off in this preview, so answers are not saved here. Please open the page at {{URL}}.</p></noscript>
-<div class="cols"><nav aria-label="Decisions"><div><b>Start here</b><a href="#glance">All decisions at a glance</a><a href="#basics">What you need to know</a>{{NAV}}</div></nav>
+<div class="cols"><nav aria-label="Decisions"><div><b>Start here</b><a href="#glance">What is left</a><a href="#applied">What I did with your answers</a><a href="#basics">What you need to know</a>{{NAV}}</div></nav>
 <main>
-<section id="glance"><h2 style="margin-top:36px">All decisions at a glance</h2>
+<section id="glance"><h2 style="margin-top:36px">What is left</h2>
 <p>The second column is my recommendation until you answer, and your answer after that. If you agree, press Accept. Otherwise open the question and choose
 another option there. You can change every answer later.</p>
 <table class="gl"><thead><tr><th>Question</th><th>Recommendation or answer</th><th></th></tr></thead><tbody>{{GLANCE}}</tbody></table>
 <p><button type="button" id="accall">Accept the recommendation for all unanswered questions</button></p></section>
+<section id="applied"><h2>What I did with your answers</h2>
+<div class="scroll"><table class="ap"><thead><tr><th>Question</th><th>Your answer</th><th>What was done</th></tr></thead><tbody>{{DONE}}</tbody></table></div></section>
 <section id="basics"><h2>What you need to know first</h2>
 <h4>The four texts</h4>
 <table class="stack4"><tbody>

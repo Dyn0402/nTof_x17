@@ -1,12 +1,12 @@
 # Paper II: the open decisions (page of 2026-12-21)
 
-Dylan reads the background of the 12 open decisions and records his answers here:
+Dylan reads the background of the open decisions and records his answers here:
 <https://claude.ai/artifact/P7cGNkSEPFxiWtdQanKSji> (private artifact of the Claude account of this session). Unpublished results; Paper I and
 the technical report are under the publication block, so the page stays private.
 
-**Republished 2026-12-26** on Dylan's main Claude account, because the first page (`39z7pcvRAXYD7bQLFUZobc`) is on another account and cannot be
-read from here. New: a figure for every decision (`figs_extra.py`), an overview with an Accept button per question, and the state of 26 December
-(Section 2 of Paper I is done; the Paper I changes are also cards on the Writing page: `sjknaj` footprint, `mjdh6r` numbers; close them when applied).
+**First round answered 2026-12-26** (10 of 12). The answers and what was done are in `DECISIONS.md`. The page now shows the answers applied, the two
+questions left and three new ones. The old text of the answered questions is in `content_2026-12-26_answered.py`. The database still holds the
+documents of the first round. Do not apply them again.
 
 - `content.py`: the text of each decision. The ids and option values are the database keys; do not rename them.
 - `template.html`, `make_page.py`: layout, figures and assembly. `../../../.venv/bin/python make_page.py` writes `index.html`.

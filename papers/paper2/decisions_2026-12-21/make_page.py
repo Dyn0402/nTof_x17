@@ -8,7 +8,7 @@ Proposed text changes: ../review/crosspaper/*.review.json. The answers are in th
 """
 import difflib, html, json, re
 from pathlib import Path
-from content import DECISIONS, GROUPS
+from content import APPLIED, DECISIONS, GROUPS
 import figs_extra
 
 HERE = Path(__file__).resolve().parent
@@ -252,12 +252,13 @@ for g, gt in GROUPS:
             glance += (f'<tr><td><a href="#{d["id"]}">{d["title"]}</a></td><td><span id="g-{d["id"]}">{esc(r[1])}</span></td>'
                        f'<td><button type="button" id="acc-{d["id"]}" aria-label="Accept the recommendation: {esc(r[1])}">Accept</button></td></tr>')
     cards += f"<h2>{gt}</h2>" + "".join(map(card, ds))
+done = "".join(f"<tr><td><b>{q}</b></td><td>{a}</td><td>{w}</td></tr>" for q, a, w in APPLIED)
 qjson = json.dumps([dict(id=d["id"], title=d["title"], opts=[[v, l] for v, l, *_ in (d["opts"] + [UNCLEAR] if d["opts"] else [])],
                          rec=next((o[0] for o in d["opts"] if o[3]), "")) for d in DECISIONS],
                    ensure_ascii=False).replace("<", "\\u003c")
 page = (HERE / "template.html").read_text()
-nq = {11: "eleven", 12: "twelve", 13: "thirteen"}[sum(bool(d["opts"]) for d in DECISIONS)]
-for k, v in dict(NQ=nq, URL=URL, NAV=nav, GLANCE=glance, CARDS=cards, QJSON=qjson).items():
+nq = "zero one two three four five six seven eight nine ten eleven twelve thirteen".split()[sum(bool(d["opts"]) for d in DECISIONS)]
+for k, v in dict(NQC=nq.capitalize(), NQ=nq, URL=URL, NAV=nav, GLANCE=glance, CARDS=cards, QJSON=qjson, DONE=done).items():
     page = page.replace("{{" + k + "}}", v)
 page = fill(page)
 assert "{{" not in page, page[page.index("{{"):][:80]
