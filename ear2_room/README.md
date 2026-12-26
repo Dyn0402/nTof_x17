@@ -10,6 +10,10 @@ geometry, our CAD and Geant4 geometry, the collaboration-meeting slides and the 
 ./shot.sh "view=Outside" /tmp/a.png       # headless screenshot; ?view= ?photo= ?day= ?color= ?map=1
 ```
 
+Published without the photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-3d.html>, linked from the X17 board. To update it, build with
+`--no-photos --out <tmp>/ear2-room-3d.html`, then `dylan-cern-site/scripts/add-note.py <file> --slug ear2-room-3d --force --deploy`
+(repeat `--title`, `--summary` and `--tags`).
+
 | file | what |
 |---|---|
 | `SCHEMA.md` | the frame, the part format, the evidence rules. Read it first |
