@@ -10,6 +10,33 @@
 >
 > **Lifted 2026-12-23/25 (Dylan):** Paper I is paused for the CNRS application; the n_TOF library and comparisons go on.
 
+## EAR2 room model (ear2_room/) — updated 2026-12-26 (dylan-Yoga)
+
+**Resume:** Dylan flies through the model and pastes "Copy all notes" into the chat; put the corrections in `ear2_room/edits.json`, rebuild, republish.
+
+**Goal:** a 3D model of the EAR2 hall, beam line, floor shielding and MX17 set-up, dated 29 June to 10 August, for the material that makes our background.
+It is the starting point of the Geant4 room.
+
+**Done:** 640 parts from photos, n_TOF's FLUKA input, the 2013 plan and our CAD, checked by overlaying the photos. Live without photos at
+<https://dylan-neff.web.cern.ch/notes/ear2-room-3d.html>, on the X17 board. Dylan confirmed that the brown-wrapped plates and the dark rings are lead.
+
+**Next steps:**
+1. Apply Dylan's corrections (`edits.json`), then `build.py` and the publish command in `ear2_room/README.md`.
+2. Flight path: the photos put the chamber centre 1.51 ± 0.03 m above the floor, which gives L = 19.67 to 19.91 m with the published floor levels, not 19.5 m.
+   Find where 19.5 m comes from, and check whether neutron resonances in our own data can fix L.
+3. Before Geant4: separate the parts that overlap by 10 to 50 mm (e.g. the Li-PE disc with the floor and the collar), and add cables if they matter.
+
+**Open, Dylan does not know:** which collimator was in, and whether its lead stack was complete; the cylinder under yellow mats at the north wall; the white drums;
+which four lead slabs left on 4 August (probably symmetric; the model removes one per side); whether the height was ever taped.
+
+**Gotchas / decisions:**
+- The pile lead, about 640 kg before and 410 kg after 4 August, is good to ±40 %, and much of it is in parts marked "guess".
+- The repo is public: photos, n_TOF slides and the built page with photos stay out of it. `parts/` and `*.png` are git-ignored, so new files there need `git add -f`.
+- The photos are only on the laptop, `~/x17/ntof_photos/` (1.2 GB, with the slides and the camera-fit scripts in `fit_scripts/`). Elsewhere build with `--no-photos`.
+- The CERN mail on the lead (3 August) was not read; that needs Dylan's OK.
+
+**Key files & commands:** `ear2_room/README.md` first; `.venv/bin/python ear2_room/build.py`; evidence in `ear2_room/research/`.
+
 ## n_TOF follow-up, round 2 — updated 2026-12-26 evening (dylan-MS-7C84)
 
 **Resume:** read `rerun/ntof/holistic2/report.html`. Then finish chamber D: condor cluster 4894187 (3,227 jobs, `lxops show ntof/ntof/liveD`), then the merge in
