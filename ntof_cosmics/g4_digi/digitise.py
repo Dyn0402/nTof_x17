@@ -360,6 +360,15 @@ def y_view(R: pd.DataFrame) -> tuple:
     return v, -sg * R['y_tan_theta'].to_numpy(float)
 
 
+def xy_offset(ov: dict, dt_xy: dict) -> float:
+    """t0x - t0y [ns] of one overlay trigger.  Both views read the same electrons, so the offset is the difference of
+    their DREAM clock phases, 10 ns per ftst step.  The bundle's ``dt_xy`` holds only the phase differences of the bench
+    run (A -5/+1, C -1/+5); the n_TOF triggers have -4/+2, and the old fallback of -18.8 ns was then used for every event."""
+    d = int(ov['ftst_x']) - int(ov['ftst_y'])
+    v = dt_xy.get(d, dt_xy.get(str(d)))
+    return float(v) if v is not None else -10.0 * d
+
+
 def digitise_event(steps: pd.DataFrame, ov: dict, t0: float, adc_per_e: float,
                    xy_split: float, v_true: float, rng, pos_offset=(0.0, 0.0)):
     """One event's two planes: (W_x, W_y) as (512, ns) CNS'd ADC, plus truth."""
@@ -383,8 +392,7 @@ def _digitise_event(steps, ov, t0, adc_per_e, xy_split, v_true, rng, pos_offset)
             coord = (STRIP_MAP_HALF - el['u'] if p == 'x'
                      else STRIP_MAP_HALF + STRIP_V_SIGN * el['v']) + pos_offset[p == 'y']
             share = xy_split if p == 'x' else 1.0 - xy_split
-            t0p = t0 if p == 'x' else t0 - dt_xy.get(str(int(ov['ftst_x'] - ov['ftst_y'])),
-                                                     dt_xy.get(int(ov['ftst_x'] - ov['ftst_y']), -18.8))
+            t0p = t0 if p == 'x' else t0 - xy_offset(ov, dt_xy)
             sig = plane_waveform(p, coord, el['t'], el['g'] * adc_per_e * share,
                                  _ST['pos_maps'][p], t0p, hyper)
             sig *= wm.GAIN[p][:, None]
