@@ -1,0 +1,75 @@
+FINDINGS of role `referee`: can the K X-ray claims for the bench be broken?                                   2026-12-26
+m = charge / local median muon charge. Points: points2_low_pool, `good`, pair, r > 12 mm, muon in the event, unless said otherwise. Z = one-sided Gaussian equivalent. Errors statistical.
+
+(1) VERDICTS
+C1 peak at 0.45 next to muons: STANDS as an excess that no falling background makes. WEAKENED as "is the argon K line": that is an inference from the energy scale and from the simulation.
+   Low-voltage chamber A does not show the peak on its own.
+C2 second excess = steel / copper K X-rays: WEAKENED. Charges at 0.8-1.6 exist. At the argon-derived scale (0.97, 1.22) there is no line signal above a falling background (p = 0.8).
+   At low voltage there is a bump, but at 1.35-1.45. 490 V must not be used here.
+C3 rate within a factor 1.5: FAILS for argon at 490 V (data / simulation 0.3 to 0.7), OPEN for argon at low voltage (0.35 to 1.05, set by the background treatment). Holds only for the total count at 0.8-1.6 at low voltage.
+
+(2) EVIDENCE FOR C1
+1a counts at m 0.15-0.35 against 0.35-0.55 (peak2.py). A density that does not rise must give N2 <= N1. The efficiency is flat there (0.83, 0.83, 0.91 at E 0.15-0.25, 0.35-0.45, 0.45-0.55).
+     Run 1: 5, 18, Z 2.6 | Run 2: 16, 59, Z 5.0 | low A: 6, 16, Z 1.9 | low B: 23, 56, Z 3.6 | the three samples without Run 1 (Fisher): Z 6.1.
+     The windows were chosen knowing the peak. That costs a factor of a few in p and does not change the conclusion.
+1b control, points WITHOUT a muon, same cuts: Run 1 2, 1; Run 2 5, 4; low A 5, 3; low B 28, 18. No peak. Share at 0.35-0.55: 149/410 with a muon, 26/136 without (Fisher exact p = 2e-4).
+     This control is not the same population: at low voltage its points lie near the mesh (median height 7 mm against 17 mm).
+1c smooth nulls against null + Gaussian (mean 0.35-0.60, sigma 0.025-0.08, both free, 300 toys each, so the search in position is included), Z local to the sample (peak_test.py):
+     null                    Run 1   Run 2   low A   low B   all four
+     exp(cubic)               3.1     6.9     1.9     4.2     8.7      the null itself fits badly
+     log-normal + flat        1.4     1.7     0.8     3.2     3.4
+     exponential x threshold  1.8     0.8     0.3     2.5     2.6      needs a threshold at 0.42 (Run 2), 0.29 (low). The real one is <= 0.15, so this null is unphysical
+     Large Z above come from an exponential extrapolation of the toy tail. A free broad hump is therefore excluded only by low B and by the sum.
+1d delta-ray clumps (densest 5 samples of single muons; 16/50/84 % at 0.28, 0.44, 0.72) + exponentials + flat, fitted to the points: a Gaussian on top is still wanted,
+     p 0.020 (Run 1), <= 0.007 (Run 2, toy floor), 0.013 (low). Clumps have the right charge but are too broad. (peak2.py)
+1e cut sculpting: excluded. In 13 cut variations the mean is 0.445-0.484 at 490 V and 0.450-0.481 at low voltage, each +- 0.01 to 0.06 (cuts_test.py). Points rejected by the shape cuts show no peak.
+     With all shape cuts off the mean is 0.438 +- 0.012 and 0.398 +- 0.020, and the net excess at 490 V is unchanged (48 and 49).
+     r > 40 mm keeps it at 490 V (37 in the peak, 12 in the two half-width sidebands). At low voltage r > 40 mm it is weak (32 against 23).
+1f width: expected 0.045 (26 eV with F 0.2 and avalanche 0.55, plus gain map 5 % and files 3 %). Found 0.044 +- 0.015 (490 V), 0.057 +- 0.019 (low). Agrees, weak test.
+     BUT lines.py reaches its good low-voltage fit with a constant width term AT ITS LIMIT of 30 %. With a physical 5-8 % a smooth component of ~60 % of all points is needed (lines2.py),
+     where the simulation has ~2 % (continuum + compact electrons). Its scale also differs: k = 0.98 +- 0.05 (low A), 0.79 +- 0.03 (low B). Do not quote or show that fit as a line fit.
+1g eye scan, 20 random points at 0.35-0.56 (look.py, look_0/1.png), one person, not blind: 17 clean points; #14 a real point with the wrong Y partner; #12 a piece of a broken curling track; #5 a piece of a second track.
+
+(3) EVIDENCE FOR C2 (range 0.65-2.15, falling exponential, 1000 toys; bump2.py, bump3.py)
+2a model-free: 0.75-1.0 against 1.0-1.5 is compatible with a falling density in every sample (p 0.48 to 0.98; bump_test.py).
+2b free Gaussian (0.85-1.55, search included): Run 1 p 0.25; low A 0.013 at 1.45; low B 0.026 at 1.35; low together 0.001 (Z 3.1), 14 points at 1.45. Start of range 0.55-0.85: p 0.001-0.003.
+     Run 2 p 0.003, but as a broad hump at the edge (1.55, width 0.20), where the clipped charges pile up.
+2c simulated steel + Cu shape: at the argon-derived scale p 0.81 (low), 2 +- few points; at the simulated scale (1.12, 1.41) p 0.001, 29 points of 86.
+     So the bump and the argon peak do not share one scale: 1.45 / 0.455 = 3.2, Cu / Ar = 2.72. This is unexplained. Range, background and pooling are post hoc, so 3.1 is an upper value.
+2d no-muon points also have charges at 0.65-2.15 (42 of 136, low voltage 42 of 103). Such charges alone do not indicate X-rays.
+2e 490 V: may be used below 0.65 only. Above 0.8 every point is clipped, and the refit moves charge above 1.6.
+
+(4) EVIDENCE FOR C3 (r > 12 mm; simulation folded with real muon positions, fiducial strips, 10 % smearing)
+Expected before efficiency, per 1e5 muons: 203 at 0.3-0.6, 151 at 0.8-1.6. Found-and-good efficiency from injection: argon 0.60-0.70 +- 0.04, upper 0.45-0.48 +- 0.03 (model pulses higher, recorded points lower).
+Data / simulation (rate2.py), ranges = the two injections. raw = all points in the window; net = side bands subtracted.
+     sample     muons     argon raw       argon net      upper, no background subtracted
+     Run 1      29,738    0.59-0.69 (14)  0.46-0.54 (17)  0.70-0.74 (19)  not usable (clipping)
+     Run 2      93,689    0.54-0.63 (7)   0.31-0.36 (10)  0.49-0.51 (9)   not usable (clipping)
+     low A      22,323    0.72-0.85 (18)  0.21-0.25 (26)  0.93-0.98 (25)
+     low B      46,562    0.98-1.15 (14)  0.42-0.50 (20)  1.19-1.25 (20)
+     low A+B    68,885    0.89-1.05 (11)  0.35-0.42 (16)  1.11-1.17 (16)       () = larger statistical error, last digits
+Independent path, `select` charges and its efficiency against distance (rate.py): argon raw 0.56 +- 0.11, 0.51 +- 0.06, 0.52 +- 0.05 (Run 1, 2, B); net 0.28, 0.25, 0.15 (+- 0.08 to 0.15).
+Raw argon per muon is 1.7 x higher at low voltage than in Run 2 (128 +- 14 against 77 +- 9 per 1e5, 3.1 sigma): unexplained. No injection exists at low voltage; the 490 V efficiency was used.
+Distance: in Run 2 argon is 0.35-0.44 of the simulation from 8 to 60 mm, and beyond 100 mm there are 3-7 times more points than simulated. Those are not X-rays of that muon (inferred).
+Shape-cut loss for never-selected model pulses is 6 % at m = 0.455, so it does not explain the argon deficit. Simulation error -20/+10 % does not either.
+
+(5) THE LOW ARGON POSITION
+Measured 0.455 +- 0.01 (median by sample 0.441, 0.464, 0.476, 0.456, +- 0.008 to 0.022) against 0.518: 12 % low; 9 % after the 1.04 box factor of `fit`.
+ supported    fit reads points 3-5 % below muons (fit F7).
+ possible     harder muons than simulated: the median is 6.39 keV above 4 GeV/c, which gives 0.463. The building is not in the simulation. Only part of this is plausible. Not tested.
+ possible     simulated scale +- 0.2 keV (3.5 %).
+ excluded     avalanche saturation and electronics compression as the main cause: 0.444, 0.450, 0.459 while the charge changes by 5 (fit T4). Attachment: flat in drift time (fit).
+ unlikely     background slope: window changes move the peak by < 0.02.
+ not excluded another line near 2.6 keV by energy alone (Cl K is 2.62 keV). The identification needs the argument that argon is the only abundant emitter.
+The shift does not refute argon. But it means the energy scale is not a confirmation, and the upper bump prefers the other scale (2c). Say "about 10 % below" in the paper.
+
+(6) SENTENCES I WOULD ALLOW
+C1 "Next to cosmic muons we observe point-like deposits whose charge spectrum has a peak at 0.46 +- 0.01 (stat.) of the median muon charge. The peak is absent for point-like deposits in events without a
+    reconstructed muon. Its position is about 10 % below the value expected for the argon K line at 2.96 keV (0.52), and we attribute it to argon K fluorescence induced by the muon."
+C2 "At reduced amplification voltage we also observe point-like deposits with 0.8 to 1.6 times the median muon charge, the range in which the K lines of the steel mesh and of the copper cathode are expected.
+    The data do not resolve these lines, and we do not claim their identification."
+C3 "The number of point-like deposits is of the order of the simulated number of X-ray conversions. For argon the measured rate is between 0.3 and 1.0 of the simulated rate, depending on the sample and on the
+    background subtraction." Do not write "agrees within a factor 1.5".
+
+(7) LIMITS: one eye scan by one person; toys 300 (peak) and 1000 (bump); Z above ~3 extrapolated; low-voltage efficiency assumed; angle-position correlation of the muons ignored in the folding.
+Scripts here; tables and displays in $WORK_DATA/nTof_x17/bench_xray/referee/.

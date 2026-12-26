@@ -1,0 +1,19 @@
+"""figs.py -- fig_select.png (spectrum in muon units, Run 1, Run 2, nulls, distance) and fig_displays.png (eight events)"""
+import numpy as np, pandas as pd, cuts as C, sheet; import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+O = C.W + '/select/'; plt.rcParams.update({'font.size': 10.5, 'axes.spines.top': False, 'axes.spines.right': False}); L = {r: C.select(r) for r in ('A1', 'A2')}; c = pd.concat([L[r][0].assign(row=r) for r in L], ignore_index=True); m = c[c.mu]; e = np.arange(0, 1.85, .075); x = (e[1:] + e[:-1]) / 2; t = np.zeros(len(x))
+for r in L:
+    d = C.load(r); i = np.sort(C.clean(d).event_id.unique())
+    for s in (1, 2, 3): q = C.pairs(d, L[r][2], swap=dict(zip(i[s:], i[:-s]))); t += np.histogram(q[q.point].E, e)[0] / 3
+M = pd.concat([L[r][1][L[r][1].is_mu & (L[r][1].nreg == 1)] for r in L]); P = np.clip(np.stack(M.prof_x), 0, None); den = np.lib.stride_tricks.sliding_window_view(P[:, 4:22], 5, axis=1).sum(2).max(1) / P.sum(1) * M.E.to_numpy()
+f, a = plt.subplots(1, 3, figsize=(14, 4)); h = np.histogram(m.E, e)[0]; a[0].errorbar(x, h, np.sqrt(np.maximum(h, 1)), fmt='ko', ms=4, lw=.9, label=f'point next to a muon, Runs 1+2 ({len(m)})'); a[0].stairs(np.histogram(m[~m.sat].E, e)[0], e, color='#2a6fb0', label='no saturated sample'); a[0].stairs(t, e, color='#c8553d', fill=True, alpha=.6, label='x and y of different events'); a[0].legend(frameon=False, fontsize=9); a[0].set(xlabel='charge / median muon charge at the same place', ylabel='deposits per 0.075', ylim=0)
+for r, k in (('A1', 's'), ('A2', 'o')): h = np.histogram(L[r][0][L[r][0].mu].E, e)[0]; n = len(L[r][2]['mu_all']) / 1e5; a[1].errorbar(x + (r == 'A2') * .01, h / n, np.sqrt(np.maximum(h, 1)) / n, fmt=k, ms=4, lw=.9, label={'A1': 'Run 1 (cuts chosen here)', 'A2': 'Run 2 (cuts frozen)'}[r])
+hh = np.histogram(den, e)[0]; a[1].stairs(hh / hh.sum() * h.sum() / n, e, color='.6', label='densest 5 samples of single muons, same area'); a[1].legend(frameon=False, fontsize=9); a[1].set(xlabel='charge / median muon charge', ylabel='per 100,000 muons per 0.075', ylim=0)
+b = np.arange(0, 121, 10); h = np.histogram(m.r, b)[0]; T = pd.read_parquet(O + 'inj_scored.parquet'); ef = T[T.E > .3].groupby(pd.cut(T[T.E > .3].r, b), observed=False).hit.mean().to_numpy(); a[2].errorbar(b[:-1] + 5, h, np.sqrt(h), fmt='ko', ms=4, label='found'); a[2].plot(b[:-1] + 5, h / np.maximum(ef, .05), 'D', mfc='none', color='#2a6fb0', label='divided by the injection efficiency'); a[2].legend(frameon=False, fontsize=9); a[2].set(xlabel='distance to the muon [mm]', ylabel='deposits per 10 mm', ylim=0); f.tight_layout(); f.savefig(O + 'fig_select.png', dpi=140)
+print('corrected / found, r < 120:', round((h / np.maximum(ef, .05))[0:].sum() / h.sum(), 2), 'without the first bin', round((h / ef)[1:].sum() / h[1:].sum(), 2), ef.round(2))
+B = [('A1', 37), ('A1', 169), ('A1', 11619), ('A1', 26710), ('A2', 35228), ('A2', 85373), ('A2', 68415), ('A2', 24285)]; t = pd.concat([c[(c.row == r) & (c.event_id == i)].head(1) for r, i in B], ignore_index=True); W = sheet.waves(t); f, ax = plt.subplots(4, 4, figsize=(14, 12), sharey=True)
+for A, q in zip(ax.reshape(-1, 2), t.itertuples()):
+    for a, v in zip(A, 'xy'):
+        s, u = getattr(q, 'strip_' + v), getattr(q, 'mu_strip_' + v); im = a.imshow(np.clip(W[(q.row, q.file, q.event_id, v)].T, -1000, 4095), aspect='auto', origin='lower', cmap='RdBu_r', norm=matplotlib.colors.AsinhNorm(60, vmin=-4000, vmax=4000), extent=(-.5, 511.5, -.03, 1.89)); a.set_xlim(min(s, u) - 15, max(s, u) + 15); a.annotate('', (s, 1.75), (s, 1.89), arrowprops=dict(arrowstyle='-|>', color='#1a7f37', lw=2)); a.set_title(f'{v.upper()} view, Run {q.row[1]}, event {q.event_id}' + (f': {q.E:.2f} muon charges' if v == 'x' else ''), fontsize=9.5)
+    A[0].set_ylabel('time [µs]')
+for a in ax[-1]: a.set_xlabel('strip')
+f.tight_layout(); f.savefig(O + 'fig_displays.png', dpi=130); print(t[['row', 'event_id', 'E', 'r']])

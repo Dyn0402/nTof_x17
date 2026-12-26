@@ -1,0 +1,92 @@
+FINDINGS of role `fit`: charge, depth and position of point-like deposits in the bench waveforms          2026-12-26, UPDATE 2
+Units: m = charge / local median muon charge per crossing at normal incidence. Errors are statistical. The first report is kept below; items marked there as REPLACED must not be used.
+
+(A) ANSWER
+ 1. The 490 V charges above m ~ 0.65 are NOT a calibrated energy, also after the refit. The refit removes the x-y disagreement, but the spectrum it gives does not match the low-voltage data,
+    where the same charges are recorded without clipping. It sits higher: median of the points at m 0.65-3 is 1.37 (490 V) against 1.14 (low voltage), KS p = 2e-4 (all low), 0.08 (chamber A only).
+    x-y agreement could not show this, because a bias common to both views cancels in it. No efficiency correction was made in this comparison.
+ 2. Use the low-voltage sub-runs (A 455-485 V, B 450-485 V) above m ~ 0.65. 303 of the 331 points there are unclipped. Use the 490 V runs for the argon region only.
+ 3. The argon position does not move with voltage, see T4. The 490 V argon peak did not move with the refit: 0.453 +- 0.009 (before: 0.454 +- 0.008).
+
+(B) TASK 1: REFIT AT 490 V
+ Treatments (ptlib.treat): prod = old rule. drop = every unclipped sample after the first clipped one is dropped, the plateau stays as lower limits. first = only the first clipped sample stays as a limit. wings = clipped strips left out.
+ +T = both views share one arrival time (fit_pair); the charges stay free per view. Rails: raw >= 4090, the 12-bit rail itself, which is per channel and per sample after the pedestal and the common mode.
+R1 | Run 1, clipped in both views, median x/y | prod 1.50 (39 points), drop 1.04 (31), first 1.06 (32), wings 1.00 (13), drop+T 1.05 (33) | the points passing the shape cuts differ between treatments
+R2 | same, spread of ln(x/y) | 0.29, 0.19, 0.20, 0.23, 0.17 | unclipped points: 0.12
+R3 | artificial rail at 0.5 of the peak, Run 1 (46), x | drop 1.04, spread 0.26; wings 0.97, spread 0.52; drop+T 1.05, spread 0.22 | no overdrive in this test, so it shows only the loss of information
+R4 | CHOICE, made on Run 1: drop+T | smallest spread in R2 and R3. Seven variants were tried on Run 1 (these five, first+t, drop+t) and two more, with a 10 ns timing error, in R3 only | compare.py, railtest2.py
+R5 | Run 2, applied once | x/y 0.97 clipped in both (103 points, spread 0.23), 0.96 unclipped (114, spread 0.14) | confirms the x-y agreement
+R6 | dependence on the local gain G, m > 0.65, rank correlation of by with G | Run 1 -0.41 (29 points), Run 2 +0.02 (88) | Run 1 alone is not independent of G; Run 2 is
+R7 | clipped muons, same rule | median Qn 21,814 -> 21,874 (A1), 22,641 -> 22,714 (A2); clipped muons rise by 7-8 %, x/y 1.17 -> 0.97 | the median G holds within 0.3 %
+R8 | points at 490 V, pairs, r > 12 mm | 332 without the asym cut, 292 with it; unclipped share by m: 0.35-0.6 0.80, 0.6-0.8 0.28, above 0.8 zero | spec2.py
+
+(C) TASK 2: LOW VOLTAGE (own muon median per sub-run; cell map of A from Runs 1+2, of B from the long run and the scan together)
+T1 | muon finding | muons per event A 0.120-0.128 against 0.117-0.125 at 490 V; B 0.064-0.074 against 0.066. Share of muons below 0.6 of the median 8-13 % against 11-14 % | flat, so ALL 15 sub-runs are used
+T2 | median muon | A 4,588 (455 V) to 15,600 (485 V); B 4,096 (450 V) to 16,500 (485 V) | 3-6 % error per sub-run, enters m directly
+T3 | points and unclipped points by m | 0.05-0.35: 70, 70; 0.35-0.6: 103, 103; 0.6-0.8: 42, 38; 0.8-1.0: 23, 21; 1.0-1.2: 27, 27; 1.2-1.5: 35, 28; 1.5-2: 13, 8; 2-5: 18, 8 | low_sum.py
+     spectrum, bins 0.05 to 1.95 by 0.1, then 2.4, 3, 5:
+     without asym 374: 16 39 35 52 51 27 20 20 7 17 11 9 11 14 11 5 2 3 0 | 10 7 7
+     with asym    331:  8 30 32 47 46 25 18 17 7 17 11 9 11 14 11 4 2 3 0 | 8 6 5
+     unclipped    303:  8 30 32 47 46 23 16 17 6 16 11 9 7 11 11 1 2 1 0 | 5 3 1
+T4 | argon, median of m 0.33-0.58 | up to 465 V 0.444 +- 0.011 (54), 470-485 V 0.450 +- 0.012 (47), 490 V 0.459 +- 0.008 (95) | muon charge changes by ~5; no compression of points against muons seen, at the 3 % level
+     peak fit, window 0.33-0.56: low voltage 0.439 +- 0.026, 490 V 0.453 +- 0.009
+T5 | shape above m = 0.65 against the 490 V refit | see (A) 1 | shape.py. A and B at low voltage agree with each other (KS p 0.21)
+
+(D) LIMITS
+ - The unclipped-only spectrum loses the largest charges first (T3). Above m = 1.2 use all low-voltage points and give the clipped share.
+ - Candidate finding at low voltage was not tested by injection. A threshold loss at small m, or a voltage-dependent efficiency, is not measured.
+ - The points per event fall with voltage in both chambers. The rates of different voltages must not be pooled as if the efficiency were equal.
+ - T4 compares points with muons. A loss of gain common to both would not show.
+ - The KS test, the pooling of A and B, and the ranges in T4 were chosen after seeing data (post hoc).
+
+(E) FILES in $WORK_DATA/nTof_x17/bench_xray/fit/
+ points2_<row>.parquet for A1, A2, AL455..AL485, BL450..BL485 (pairs only): bx, by = 2 q_v / G; mb = recommended (weights 0.05 unclipped, 0.22 x and 0.15 y clipped), mb_err, sat, u, z, good0 (all cuts but asym), good (with asym).
+ points2_low_pool.parquet: all of them, r_mu > 12 mm. muons2_<row>, refit_<row>_<treatment>, clusters_<row> of the sub-runs.
+ The old points_<row> are kept. points_B, C, D were NOT finished: I stopped that chain, since it used the old clipping rule.
+ Scripts: refit.py, compare.py, railtest2.py, points2.py, spec2.py, low.py, fetch_lowhv.py, run_low.sh, low_sum.py, shape.py.
+
+(F) REPLACED IN THE FIRST REPORT BELOW: (1) items 2 and 3; F5 (true only for ADC clipping without overdrive recovery); F6 and the Qb, mb it feeds, for clipped points; F2 above m = 0.65; in LIMITS "ADC clipping is tested".
+
+======================================== FIRST REPORT (superseded where (F) says so) ========================================
+FINDINGS of role `fit`: charge, depth and position of point-like deposits in the bench waveforms                          2026-12-26
+Charge unit: ADC at the peak of a unit pulse, summed over strips and arrival times (the wft unit), the same for points and muons.
+m = charge / median muon charge per crossing of the gap at normal incidence, at the same place. Errors are statistical.
+
+(1) ANSWER
+ 1. A one-point fit (position, arrival time, charge; response = pass-1 bundle: template, 0.3 mm footprint, diffusion, RC in y) works. The two views are fitted separately.
+ 2. [REPLACED] Clipping is not the danger we feared. Recorded pulses cut at an artificial rail give back their charge within 4-5 % (x) and 1.5 % (y) when only half of the peak is visible,
+    which is the case of ~8 keV. A bias correction for this is in `mb`.
+ 3. [REPLACED] Trust: m up to ~1.6 (~9-10 keV) with 2-3 % bias and 4-6 % resolution before the correction. At m = 2.2 (~13 keV) the charge is 5 % low with tails to -25 %. Do not use energies above that.
+ 4. Argon peak, Runs 1+2, separate clusters in both views, more than 12 mm from the muon: mb = 0.454 +- 0.008, sigma 0.039 +- 0.008 (window 0.33-0.56). It does not move with drift time
+    (medians 0.446, 0.462, 0.447, 0.467 in four slices). Without the gain map sigma is 0.073 +- 0.020.
+ 5. The fit reads points 3-5 % LOWER than muons (box test). NOT corrected in mb: multiply mb by 1.04 +- 0.02 for the point / muon ratio, i.e. 0.47.
+
+(2) TABLE
+what | value | status | script
+F1 injected, model pulses, separate in both views | R = 1.00, sigma < 1 % at all charges | closure only: same response in and out | inject.py, injsum.py
+F2 [REPLACED above m = 0.65] injected, recorded points (21 of Run 1, scaled, moved), m = 0.23 / 0.455 / 0.70 / 0.97 / 1.22 / 1.6 / 2.2 | median 0.998, 1.000, 0.992, 0.996, 0.978, 0.976, 0.952; s68 2.0, 1.3, 2.0, 3.6, 4.4, 5.6, 3.8 % | only 21 sources; ADC clipping only | same
+F3 same, found by the loose candidate cuts, all separations 3 mm and more (exponential, mean 35 mm) | 0.82, 0.83, 0.67, 0.66, 0.50, 0.44, 0.42; model pulses 0.86, 0.85, 0.74, 0.65, 0.54, 0.57, 0.52 | THE EFFICIENCY FALLS WITH CHARGE | same
+F4 same, separation 3-6 / 6-10 / 10-15 / 15-25 / 25-40 / > 40 mm | m = 0.455: 0.00, 0.54, 0.77, 0.97, 0.92, 0.94; m = 1.22: 0.00, 0.15, 0.42, 0.64, 0.57, 0.67 | ~20-30 events per number | same
+F5 [REPLACED] artificial rail on recorded points, Run 1 (46) and Run 2 (132), rail at 0.8 / 0.65 / 0.5 / 0.4 / 0.3 / 0.2 of the peak | x, Run 2: 0.987, 0.979, 0.962, 0.947, 0.935, 0.903 (s68 1.6 to 11 %); y: 0.995, 0.989, 0.985, 0.984, 0.979, 0.976 (0.6 to 5 %) | no simulated pulse; Run 2 confirms Run 1 | railtest.py
+F6 [REPLACED] correction from Run 1 | q_x / (1 - 0.16 fclip_x^2), q_y / (1 - 0.04 fclip_y) | applied in Qb, mb; Run 2 biases are 0-2 % smaller | gainmap.py
+F7 box sum of the data / box sum of the model, point against muon | Run 1 x 1.049 +- 0.015, y 1.027 +- 0.026; Run 2 x 1.062 +- 0.016, y 1.015 +- 0.024 | independent of the fit weights | boxtest.py
+F8 point hidden under the muon in one view | its charge there is not reliable (0.6-1.0 of the truth). Twice the clean view: s68 4-17 % | use only as a cross-check; class is less pure in data | injsum.py
+F9 position / time error, recorded points injected | 0.02 / 0.01 mm, 5 ns; relative to the source, so the absolute error is not tested | | injsum.py
+F10 median muon | A1 21,179 +- 159, A2 21,910 +- 96; 30-32 % of the views are clipped, but only 4-5 % of the clipped muons lie below the median, so the median is safe | | run_muons.py, gainmap.py
+F11 gain map, chamber A (50 mm cells, both runs pooled) | 10-90 % range 0.84-1.39; files +-3 % | corrected in G | gainmap.py
+
+(3) FILES in $WORK_DATA/nTof_x17/bench_xray/fit/
+ points_A1 (1,402 rows), points_A2 (4,271): LOOSE candidates, most are not points. peak.py:good() has the cuts used above. points_B, _C, _D: written by run_all.sh + run_after.sh, not checked here.
+ muons_<row>, gain_<row>.csv, inj_A1_{model,data}, inj_summary.csv, railtest (last run: A2), boxtest_<row>.csv, bundles/.
+ Columns of points: event_id, file, ts [10 ns], ftst, nstr | kind: pair = separate in both views, x / y = separate in that view only | per view v: q_v, p_v [mm], ta_v (arrival, ns), u_v = ta - t0
+  (drift time, ns), chi2_v, chi2n_v (samples under the point; 5 % model error), nclip_v, nclipstrip_v, fclip_v (share of the fitted charge under clipped samples); with an f (qf, pf, taf, slf, st2f):
+  second fit with free longitudinal width sl [ns] and extra transverse variance st2 [mm2], for point-likeness | joint_v fitted together with the muon, hid_v hidden, dchi2_v gain of adding the point, dead_v dead strip within 2 mm |
+  mu_p0_v, mu_w_v, mu_t0_v, mu_q_v, mu_chi2_v, mu_clip_v the muon | d_v, r_mu distance to the muon at the point's depth [mm] (10 rows of A2 are > 1 m: failed muon fits) |
+  Q, asym, sat, u, z = u x v [mm] | G local muon median, m = Q / G, Qb and mb RECOMMENDED charge.
+
+(4) LIMITS
+ - ADC clipping is tested; a non-linear amplifier below the rail is not. Gain saturation of a dense cloud in the avalanche would also lower the points against the muons, and is not tested.
+ - The peak error 0.008 is statistical; the choice of window moves it (0.28-0.72 gives 0.455 +- 0.018). No fit of the upper lines was made here.
+ - Points closer than 6 mm to the muon are lost. The efficiency falls with charge mainly through the clipped, longer pulses: line ratios need F3.
+ - Point cuts were chosen on Run 1; the r > 12 mm cut and the pairs-only choice for item 4 were made after seeing both runs (post hoc).
+ - Rows A3 and E were not run (`select`: slow gas, broken strips).

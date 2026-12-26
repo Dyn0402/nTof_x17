@@ -1,0 +1,96 @@
+sample,line,origin,per1e5,err,n
+main,all,all,613.17126,2.1056864,119897
+main,PIXE off,all,14.400145,1.200012,144
+main,"all, r > 20 mm",all,272.64276,1.4733444,0
+main,"all, any r",all,785.13306,2.355894,0
+main,Ar K,all,325.4783,1.3015026,64962
+main,Ar K,drift gas,325.4733,1.301493,64961
+main,Ar K,window side,0.00500005,0.00500005,1
+main,Cr K,all,34.65535,0.4596512,6855
+main,Cr K,drift gas,0.300003,0.1732068,3
+main,Cr K,mesh,34.35535,0.42576826,6852
+main,Cu K,all,143.81645,0.90751946,28554
+main,Cu K,board,6.9950714,0.18701792,1399
+main,Cu K,cathode foil,136.5264,0.88720965,27096
+main,Cu K,other,0.29500294,0.03840611,59
+main,Fe K,all,94.165955,0.7770696,18567
+main,Fe K,drift gas,0.300003,0.1732068,3
+main,Fe K,mesh,93.86595,0.75752,18564
+main,Ni K,all,4.2850437,0.17585683,838
+main,Ni K,cathode foil,0.100001,0.100001,1
+main,Ni K,mesh,4.1850424,0.14465621,837
+main,continuum,all,10.770107,1.0345875,121
+main,continuum,board,0.700007,0.26457778,7
+main,continuum,cathode foil,0.700007,0.26457778,7
+main,continuum,drift gas,7.815078,0.8832274,81
+main,continuum,mesh,1.2050121,0.34644973,13
+main,continuum,other,0.0500005,0.015811548,10
+main,continuum,window side,0.300003,0.1732068,3
+main,PIXE off: Ar K,all,0.700007,0.26457778,7
+main,PIXE off: Cr K,all,0.400004,0.200002,4
+main,PIXE off: Cu K,all,1.100011,0.33166578,11
+main,PIXE off: Fe K,all,1.400014,0.3741695,14
+main,PIXE off: Ni K,all,0.100001,0.100001,1
+main,PIXE off: continuum,all,10.700107,1.0344183,107
+flip_s1,all,all,627.32635,3.1256037,60984
+flip_s1,PIXE off,all,18.400185,1.9183519,92
+flip_s1,"all, r > 20 mm",all,279.55283,2.166932,0
+flip_s1,"all, any r",all,802.8781,3.5480917,0
+flip_s1,Ar K,all,330.31335,1.8690025,32936
+flip_s1,Ar K,board,0.0100001,0.0100001,1
+flip_s1,Ar K,drift gas,330.29337,1.8689488,32934
+flip_s1,Ar K,window side,0.0100001,0.0100001,1
+flip_s1,Cr K,all,36.180367,0.6897895,3561
+flip_s1,Cr K,mesh,36.180367,0.6897895,3561
+flip_s1,Cu K,all,145.95148,1.2990512,14481
+flip_s1,Cu K,board,6.7300687,0.32450286,654
+flip_s1,Cu K,cathode foil,138.85143,1.2563963,13790
+flip_s1,Cu K,other,0.37000367,0.060828235,37
+flip_s1,Fe K,all,95.40096,0.9960019,9521
+flip_s1,Fe K,mesh,95.40096,0.9960019,9521
+flip_s1,Ni K,all,4.1400423,0.28178293,395
+flip_s1,Ni K,mesh,4.1400423,0.28178293,395
+flip_s1,continuum,all,15.340155,1.7439786,90
+flip_s1,continuum,board,0.800008,0.400004,4
+flip_s1,continuum,cathode foil,0.800008,0.400004,4
+flip_s1,continuum,drift gas,11.4601145,1.5101806,63
+flip_s1,continuum,mesh,2.0100203,0.63254094,11
+flip_s1,continuum,other,0.0700007,0.026457781,7
+flip_s1,continuum,window side,0.200002,0.200002,1
+flip_s1,PIXE off: Ar K,all,1.00001,0.44721806,5
+flip_s1,PIXE off: Cr K,all,0.600006,0.3464136,3
+flip_s1,PIXE off: Cu K,all,1.200012,0.48990285,6
+flip_s1,PIXE off: Fe K,all,0.200002,0.200002,1
+flip_s1,PIXE off: Ni K,all,0.200002,0.200002,1
+flip_s1,PIXE off: continuum,all,15.200152,1.743577,76
+g4pixe_s1,all,all,87.60018,4.1856985,438
+g4pixe_s1,PIXE off,all,87.60018,4.1856985,438
+g4pixe_s1,"all, r > 20 mm",all,51.6001,3.212482,0
+g4pixe_s1,"all, any r",all,102.20021,4.521071,0
+g4pixe_s1,Ar K,all,42.800083,2.9257536,214
+g4pixe_s1,Ar K,drift gas,42.800083,2.9257536,214
+g4pixe_s1,Cr K,all,4.4000087,0.938085,22
+g4pixe_s1,Cr K,drift gas,0.2000004,0.2000004,1
+g4pixe_s1,Cr K,mesh,4.2000084,0.916517,21
+g4pixe_s1,Cu K,all,17.400036,1.8654795,87
+g4pixe_s1,Cu K,board,0.8000016,0.4000008,4
+g4pixe_s1,Cu K,cathode foil,16.600033,1.8220904,83
+g4pixe_s1,Fe K,all,10.600021,1.4560249,53
+g4pixe_s1,Fe K,drift gas,0.2000004,0.2000004,1
+g4pixe_s1,Fe K,mesh,10.400021,1.4422234,52
+g4pixe_s1,Ni K,all,0.6000012,0.34641084,3
+g4pixe_s1,Ni K,cathode foil,0.2000004,0.2000004,1
+g4pixe_s1,Ni K,drift gas,0.2000004,0.2000004,1
+g4pixe_s1,Ni K,mesh,0.2000004,0.2000004,1
+g4pixe_s1,continuum,all,11.800024,1.5362322,59
+g4pixe_s1,continuum,board,0.4000008,0.2828433,2
+g4pixe_s1,continuum,cathode foil,1.4000028,0.5291513,7
+g4pixe_s1,continuum,drift gas,8.400017,1.2961507,42
+g4pixe_s1,continuum,mesh,1.000002,0.4472145,5
+g4pixe_s1,continuum,window side,0.6000012,0.34641084,3
+g4pixe_s1,PIXE off: Ar K,all,42.800083,2.9257536,214
+g4pixe_s1,PIXE off: Cr K,all,4.4000087,0.938085,22
+g4pixe_s1,PIXE off: Cu K,all,17.400036,1.8654795,87
+g4pixe_s1,PIXE off: Fe K,all,10.600021,1.4560249,53
+g4pixe_s1,PIXE off: Ni K,all,0.6000012,0.34641084,3
+g4pixe_s1,PIXE off: continuum,all,11.800024,1.5362322,59
