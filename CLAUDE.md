@@ -68,6 +68,8 @@ position, and write that fact next to the constant. Frame, conventions and the e
   `sept26_prelim_analysis/SAME_CHAMBER_PAIRS.md`.
 - `papers/` — the two MX17 companion papers (LaTeX), synced to Overleaf by `papers/overleaf.sh`;
   figures come from `papers/<paper>/figures.toml` via `papers/make_figures.py`. Its README is the workflow.
+- `ear2_room/` — 3D model of the EAR2 hall, beam line, floor shielding and our set-up by date, for the background material
+  (starting point of the Geant4 room). Corrections go in `edits.json`; photos and n_TOF slides stay out of this public repo. Its README first.
 - `ntof_scint_stack/` — every SiPM wall, plastic and liquid mapped (efficiency,
   response) by the MM tracks that point at them; output in
   `/media/dylan/data/x17/scint_stack/`. Its README has the track-extrapolation
