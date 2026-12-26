@@ -1,0 +1,5 @@
+pair,sample,n,zero,err,half_step,sigma,n_hi0,ok0,med0,n_hi1,ok1,med1
+AC,all beam-off pairs,2565,-0.05,0.039,2.362,1.238,394,0.865,-2.273,442,0.851,2.229
+AC,both plastics fired,299,-0.032,0.089,2.253,1.034,16,0.812,-2.016,21,0.81,1.974
+BD,all beam-off pairs,2622,-0.319,0.035,2.388,1.575,390,0.89,-2.647,397,0.814,2.247
+BD,both plastics fired,224,-0.418,0.127,2.125,1.493,0,,,10,0.4,-0.49

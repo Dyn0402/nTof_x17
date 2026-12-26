@@ -1,0 +1,14 @@
+key,ntof_run,bmin,bmax,q,file,nfiles
+run_139_stat090_0002,224666,1839,2737,2288,/eos/experiment/ntof/processing/official/completed/224666/run224666_0029.root,41
+run_158_stat090_0001,224703,1107,2201,1823,/eos/experiment/ntof/processing/official/completed/224703/run224703_0023.root,36
+run_162_stat090_0009,224714,2030,3041,2535,/eos/experiment/ntof/processing/official/completed/224714/run224714_0032.root,47
+run_79_stat090_0000,224572,146,1157,172,/eos/experiment/ntof/processing/official/completed/224572/run224572_0003.root,38
+run_104_stat090_0016,224618,2859,2949,2904,/eos/experiment/ntof/processing/official/completed/224618/run224618_0037.root,37
+run_147_stat090_0003,224672,1,784,392,/eos/experiment/ntof/processing/official/completed/224672/run224672_0005.root,34
+run_132_stat090_0008,224663,763,1642,1202,/eos/experiment/ntof/processing/official/completed/224663/run224663_0016.root,33
+run_114_stat090_0002,224629,1790,2895,2732,/eos/experiment/ntof/processing/official/completed/224629/run224629_0035.root,39
+run_116_stat090_0016,224636,2537,3659,3098,/eos/experiment/ntof/processing/official/completed/224636/run224636_0039.root,53
+run_122_stat090_0000,224652,1,1117,970,/eos/experiment/ntof/processing/official/completed/224652/run224652_0013.root,53
+run_118_stat090_0014,224645,2939,3900,3419,/eos/experiment/ntof/processing/official/completed/224645/run224645_0043.root,49
+run_88_stat090_0002,224586,1425,2478,1444,/eos/experiment/ntof/processing/official/completed/224586/run224586_0019.root,40
+run_102_stat090_0000,224606,1,1110,191,/eos/experiment/ntof/processing/official/completed/224606/run224606_0003.root,41

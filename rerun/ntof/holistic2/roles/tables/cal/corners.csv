@@ -1,0 +1,6 @@
+arm,x0,x1,y0,y1,run0,run1,note
+A,190,202,172,184,0,999,corner - own wall fired in 20 % of the tracks (all A 96 %)
+B,-104,-92,160,178,0,999,noisy strips - own wall 22 % (all B 90 %)
+B,-104,-98,-182,-164,0,999,noisy strips - own wall 23-38 %
+B,-56,-38,-182,-158,0,999,noisy strips - own wall 33-54 % (overlaps b_box)
+B,-50,-44,160,178,0,999,noisy strips - own wall 22-29 %

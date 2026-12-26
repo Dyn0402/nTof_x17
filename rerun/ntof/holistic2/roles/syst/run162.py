@@ -1,0 +1,5 @@
+"""run162.py -- silicon monitor and pick-up per proton in the last run against the runs from 28 July to 9 August (yield/mon.csv) -> stdout"""
+import pandas as pd,numpy as np
+b=pd.read_parquet('cache/bunch.parquet',columns=['ntof_run','run']).drop_duplicates(); m=pd.read_csv('../yield/mon.csv'); b['ntof_run']=b.ntof_run.astype(int); m=m.merge(b,left_on='run',right_on='ntof_run',suffixes=('','_d')); m['d']=m.run_d.str[4:].astype(int); a=m[(m.d>=84)&(m.d<162)]; l=m[m.d==162]; print('n_TOF runs',len(a),len(l),l.run.tolist(),'dedicated share %.2f / %.2f'%(a.f_ded.mean(),l.f_ded.mean()))
+for c in ('S_mid','S_th','S_epi','S_fast','pk_ded'): w=a.protons; r=(a[c]*w).sum()/w.sum(); print(c,'run 162 / others %.4f, rms of the others %.4f'%((l[c]*l.protons).sum()/l.protons.sum()/r,a[c].std()/r))
+s=pd.read_csv('stab_run.csv'); s=s[(s.split=='all')&s.run.isin([158,162])]; print(s[s.q.str.contains('per 7e12|signal|tracked|gas')].pivot_table(index=['q','arm'],columns='run',values='y').assign(rel=lambda t:100*(t[162]/t[158]-1)).round(2).to_string())

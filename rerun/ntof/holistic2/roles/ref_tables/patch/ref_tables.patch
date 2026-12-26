@@ -1,0 +1,742 @@
+--- a/sept26_prelim_analysis/pass1_tracks.py	2026-12-26 16:36:55.275514000 +0100
++++ b/sept26_prelim_analysis/pass1_tracks.py	2026-12-26 16:39:44.572329800 +0100
+@@ -191,9 +191,12 @@
+     tw = [c[:-6] for c in d.columns if c.endswith('_nomap') and c[:-6] in d.columns]
+     if not tw:
+         return d
++    keep_b = d['gated'].fillna(False).astype(bool) if 'gated' in tw and {'arm', 'b_quality'} <= set(d.columns) else None
+     d = d.drop(columns=tw).rename(columns={c + '_nomap': c for c in tw})
+     if 'gated' in tw and 'censored_window' in d.columns:
+         d['gated'] = d['gated'].fillna(False).astype(bool) & ~d['censored_window'].fillna(False).astype(bool)
++    if keep_b is not None:                                # stage3_r4: the gate of B does not contain the angle map
++        d['gated'] = d['gated'].fillna(False).astype(bool).where(d['arm'].astype(str) != 'B', keep_b)
+     if 'gated' in tw and 'hv_ok' in d.columns:            # stage3_r4: the voltage exclusion is not an angle cut either
+         d['gated'] = d['gated'].fillna(False).astype(bool) & d['hv_ok']
+     return d
+@@ -217,6 +220,10 @@
+     return ok
+ 
+ 
++#: arm shares of the triggers without a Micromegas hit, from the raw n_TOF pulses (ref_tables 2026-12-26, 13 sub-runs)
++NO_HIT_ARM = dict(A=0.193, B=0.394, C=0.221, D=0.192)
++
++
+ def triggers_dir() -> Path:
+     env = os.environ.get('X17_TRIGGERS')
+     return Path(env) if env else _need('triggers', 'rerun/ntof/pass2/r4/trg.py')
+@@ -234,6 +241,20 @@
+         columns=list(columns) if columns is not None else None, filter=filter).to_pandas()
+ 
+ 
++def b_usable(ntof_run, bunch):
++    """True for the pulses in which chamber B's cathode was charged (class I-III), the only ones with ``gated`` B tracks in
++    stage3_r4.  Table: role bdrift, ``out/b_bunches.parquet`` ($X17_B_BUNCHES)."""
++    import numpy as np
++    p = os.environ.get('X17_B_BUNCHES', '/media/ucla/work/ntof_pass2/holistic2/bdrift/out/b_bunches.parquet')
++    q = pd.read_parquet(p, columns=['run', 'subrun', 'ntof_run', 'bunch', 'quality'])
++    q = q[q.quality.astype(str).isin(['I', 'II', 'III'])]
++    bad = pd.read_csv(R4_CAL / 'b_bad_pulses.csv')         # bunch numbers that occur twice in a sub-run: velocity unknown
++    q = q[~pd.MultiIndex.from_frame(q[['run', 'subrun', 'bunch']].astype({'run': int, 'subrun': str, 'bunch': int})).isin(
++        list(bad.itertuples(index=False, name=None)))]
++    good = np.unique(q.ntof_run.to_numpy('int64') * 100000 + q.bunch.to_numpy('int64'))
++    return np.isin(np.asarray(ntof_run, 'int64') * 100000 + np.asarray(bunch, 'int64'), good)
++
++
+ def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Iterable | None = None,
+                  intensity_class: str | None = None) -> pd.DataFrame:
+     """What to divide by, per slice of time since the flash (1.05-74 ms).
+@@ -247,6 +268,11 @@
+     ``pulses``, ``protons``   delivered pulses with beam and an n_TOF bunch
+     ``ms``           pulses x slice width; n_true / ms is a rate
+ 
++    ``arm='B'`` counts only the pulses with a charged cathode (:func:`b_usable`, 24 % of all), because ``gated`` B tracks exist
++    only there (referee ref_tables, 2026-12-26: without this a rate of B is about 4 times too low).
++    ``n_arm`` misses the triggers without a Micromegas hit.  Their arm shares are A 0.19, B 0.39, C 0.22, D 0.19 (raw n_TOF
++    pulses, 1,106 of them), so after 26 ms n_arm is 3.0 (A), 5.5 (B), 3.2 (C), 2.8 % (D) too small; ``n_arm_all`` corrects this.
++
+     With ``arm`` (A, C, D) the times of ``cal/hv_exclude.csv`` are taken out of the triggers AND of the pulses.  Cut the tracks
+     the same way (``hv_ok``; ``gated`` of stage3_r4 has it).  ``intensity_class``: 'ded' (>= 6e12 protons), 'par' or None.
+     To correct a number of tracks for the dead time, divide it by ``w_live``: DREAM is dead for all chambers together."""
+@@ -270,6 +296,8 @@
+         t = t[t.in_bunch & t.has_beam & (t.intensity_e10 > 50)]
+         if arm in ('A', 'C', 'D'):
+             t = t[hv_ok(t.t_wall, arm)]
++        if arm == 'B':
++            t = t[b_usable(t.ntof_run, t.bunch)]
+         cls = np.where(t.intensity_e10 >= 600, 'ded', 'par')
+         if intensity_class:
+             t, cls = t[cls == intensity_class], cls[cls == intensity_class]
+@@ -293,7 +321,9 @@
+         if arm:
+             S['n_arm'] += h(s=m & t[f'trig_{arm}'].to_numpy(bool))
+     d = pd.DataFrame(dict(lo_ms=E[:-1], hi_ms=E[1:], **S))
+-    if not arm:
++    if arm:
++        d['n_arm_all'] = d.n_arm + NO_HIT_ARM[arm] * d.arm_unknown
++    else:
+         d = d.drop(columns='n_arm')
+     d['w_live'] = d.n_recorded / d.n_true
+     d['pulses'], d['protons'] = int(pulses), protons
+--- a/docs/PARAMETERS.md	2026-12-26 16:36:55.276783900 +0100
++++ b/docs/PARAMETERS.md	2026-12-26 16:42:24.601172200 +0100
+@@ -164,8 +164,8 @@
+ | `hv_ok` (r4; `pass1_tracks.hv_ok(t_wall, arm)`) | per track, or (wall-clock time, chamber) | False while a drift or resistive voltage of A, C or D was not nominal: drift < 690 V or off, or resistive strips > 10 V from the set value, for ≥ 5 s (margins 2 s before, 5 s after). `cal/hv_exclude.csv`, from the HV log of all 543 sub-runs. In production the only loss with triggers is A, 2026-08-10 05:52:38–06:02:13. B is never excluded |
+ | Chamber B, beam runs (r4: `b_quality`, `b_clean`, `b_v_cathode`, `b_v_state`, `b_v_sd`, `b_tanx`, `b_tany`, `b_sig_tanx`, `b_sig_tany`, `b_since_recharge_s`, `b_miss_mm`) | per track of B, null for A, C, D | From role `bdrift` (round 2). The drift cathode of B was not connected; it was recharged by sparks and then discharged within minutes. The drift velocity is therefore known per pulse. `b_quality` is its class: I ≥ 24, II 14–24, III 8–14, IV 5–8, V < 5 µm/ns on the pointing scale (`b_v_state`; true velocity = `b_v_state`/0.958). **`gated` of B = class I–III and `b_clean`.** The old gate assumed 42.6 µm/ns and rejected about half of the good tracks (`gated_r3`). **`tanx`/`tany` of B stay null, as before; read `b_tanx`/`b_tany`**, the tangents corrected with the velocity of the pulse. The uncorrected tangent stays in `tan_raw_x/y_frozen`. `b_sig_*` is the error B adds to A's spread. Rows of B with a bad fit in one view or without a time have no class and are not gated. `b_clean` keeps only the first track of an event, so **`gated` never gives two tracks in B**; use `b_quality` with other cuts for that. Beam-off runs are not covered: there `gated` is the old gate and `b_quality` is null. `b_since_dip_s` = time since the last supply dip the HV monitor saw (it misses about one recharge in three) |
+ | n_TOF coincidence flags (`wall_/plastic_/liq_/coinc_<arm>`, `coinc_this_arm`, `trig_<arm>`, `trig_arm`, `trig_this_arm`) | per trigger | `sept26_prelim_analysis/ntof_center.py`, used by `candidate_filter.arm_flags`. Every hit time is put on one flash reference per bunch and centred on the latency of its channel. `wall_` … `coinc_` = a hit within ±25 ns of the arm that made the trigger. `trig_<arm>` = wall group sum and plastic bar above 0.85 × (26, 35, 38, 37) and (112, 136, 151, 130) mV and within 6 ns of each other: the arm that made the trigger. These values only recognise the arm; energies and true edges come from `ntof_calorimetry/scint_cal.py`. Until 2026-12-26 the ±25 ns window was centred on 0 for every arm, which missed about 15–17 % of the late A triggers, and the +100 µs control window was counted (false plastic flag in 1.5–2.2 % of the triggers). The old flags stay as `coinc_<arm>_old` and `coinc_this_arm_old` |
+-| `q_rel`, `ln_gain`, `gain_src` (r4) | A, C, D, beam runs | `q_rel` = (x_q_sum + y_q_sum) / √(1 + tan²x + tan²y) / exp(`ln_gain`). `ln_gain` = acquisition + 8 mm position map + time since the flash (from 8 ms). `gain_src` 1 = measured in that acquisition (≥ 80 tracks), 2 = interpolated. D has no measured early term and uses the mean of A and C |
+-| `t_arr_ns`, `t_arr_err_ns` (r4) | A, C, D | arrival time of the track against its trigger, from t0 and the 5–95 % charge times of both views (weights in `cal/arrival.json`); 0 = in time. The 68 % resolution is 38 (A), 57 (C) and 64 ns (D). The error is a table in charge and compactness. Do not use it for `point_like` tracks. In digitised simulation the start time is drawn from data tracks, so the simulated single-track width is about √2 too large |
++| `q_rel`, `ln_gain`, `gain_src` (r4) | A, C, D, beam runs | `q_rel` = (x_q_sum + y_q_sum) / √(1 + tan²x + tan²y) / exp(`ln_gain`). `ln_gain` = acquisition + 8 mm position map + time since the flash (from 8 ms). `gain_src` 1 = measured in that acquisition (≥ 80 tracks), 2 = interpolated. D has no measured early term and uses the mean of A and C. D's map is not constant at x = 0–48 mm (3–5 % of its tracks): `q_rel` there is (23 ± 4) % lower from run 133 on |
++| `t_arr_ns`, `t_arr_err_ns` (r4) | A, C, D | arrival time of the track against its trigger, from t0 and the 5–95 % charge times of both views (weights in `cal/arrival.json`); 0 = in time. The 68 % resolution is 38 (A), 57 (C) and 64 ns (D). The error is a table in charge and compactness. **Early tracks are compressed**: a track 150–300 ns before its trigger reads only about 115 ns early (late tracks are right to 10 ns), so a 90 % cut rejects 98 / 95 / 86 % (A, C, D) of tracks 150–300 ns late but only 89 / 62 / 62 % of the early ones (ref_tables 2026-12-26). Take a random rate from the late side only. Do not use it for `point_like` tracks. In digitised simulation the start time is drawn from data tracks, so the simulated single-track width is about √2 too large |
+ | `x_f`, `y_f`, `f_min`, `point_like` (r4) | per track | share of the fitted charge in the densest 180 ns of the drift column, per view, and the smaller of the two. `point_like` = `f_min` ≥ 0.85: an absorbed X-ray or another local deposit. It removes 0.45 (A) and 0.15 % (C) of simulated single electrons. A flag only, never in `gated` |
+ | `corner_fake`, `d_early`, `x_/y_chi2_ex`, `chi2_ex` (r4) | per track | Flags only. `corner_fake` = areas where noisy strips make false tracks, own scintillators in 20–50 % (`cal/corners.csv`, A and B). `d_early` = chamber D before 26 ms. `*_chi2_ex` = ln(χ²/dof) minus its median at the same charge of that view and chamber (`cal/chi2_ref.csv`); `chi2_ex` is the larger of the two |
+ | n_TOF trigger list (`pass1_tracks.read_triggers`, `denominators`; `$X17_TRIGGERS`) | per recorded trigger | all 25,567,702 triggers of the 293 production sub-runs. 291,328 have no Micromegas hit (`no_mm_hit`), almost all after 20 ms, and these have no n_TOF flags. `denominators(edges_ms, arm=…)` gives recorded and dead-time-free triggers, pulses and protons per slice from 1.05 to 74 ms, with the voltage exclusions of that chamber taken out (`cal/live_fraction.csv`) |
+--- a/rerun/ntof/pass2/r4/trackcols.py	2026-12-26 16:39:44.257325500 +0100
++++ b/rerun/ntof/pass2/r4/trackcols.py	2026-12-26 16:39:44.571912100 +0100
+@@ -78,6 +78,9 @@
+     if beam:
+         b=pd.read_parquet(B_TRACKS,columns=K+list(_B),filters=[('run','==',run),('subrun','==',subrun)]); b['tag']=b.tag.astype(str); assert not b.duplicated(K).any()
+         x=d.loc[isb,K].merge(b,on=K,how='left',validate='1:1',indicator=True); hit=(x._merge=='both').to_numpy(); assert hit.sum()==len(b),(run,subrun,int(hit.sum()),len(b))
++        # bdrift keys the state of a pulse on (run, subrun, bunch) without the n_TOF run; where one DREAM sub-run holds the same bunch number twice the velocity is that of another pulse (ref_tables 2026-12-26)
++        bad=_load('b_bad_pulses.csv',pd.read_csv); bad=bad[(bad.run==run)&(bad.subrun==subrun)].bunch; z=d.bunch[isb].isin(bad).to_numpy()
++        if z.any(): x.loc[z,list(_B)]=None; info['b_ambiguous_pulse_rows']=int(z.sum())
+         e=d[isb]; fit=(e.x_quality_ok.astype(bool)&e.y_quality_ok.astype(bool)).to_numpy(); tm=e.t_since_flash_ns.notna().to_numpy()
+         info.update(b_rows=int(isb.sum()),b_matched=int(hit.sum()),b_unmatched_bad_fit=int((~hit&~fit).sum()),b_unmatched_no_time=int((~hit&fit&~tm).sum()),b_unmatched_other=int((~hit&fit&tm).sum()))
+     for c,o in _B.items():
+--- /dev/null
++++ b/rerun/ntof/pass2/r4/cal/b_bad_pulses.csv	2026-12-26 16:39:44.571617300 +0100
+@@ -0,0 +1,635 @@
++run,subrun,bunch
++116,stat090_0000,1
++116,stat090_0000,2
++116,stat090_0000,3
++116,stat090_0000,4
++116,stat090_0000,5
++116,stat090_0000,6
++116,stat090_0000,7
++116,stat090_0000,8
++116,stat090_0000,9
++116,stat090_0000,10
++116,stat090_0000,11
++116,stat090_0000,12
++116,stat090_0000,13
++116,stat090_0000,14
++116,stat090_0000,15
++116,stat090_0000,16
++116,stat090_0000,17
++116,stat090_0000,18
++116,stat090_0000,19
++116,stat090_0000,20
++116,stat090_0000,21
++116,stat090_0000,22
++116,stat090_0000,23
++116,stat090_0000,24
++116,stat090_0000,25
++116,stat090_0000,26
++116,stat090_0000,27
++116,stat090_0000,28
++116,stat090_0000,29
++116,stat090_0000,30
++116,stat090_0000,31
++116,stat090_0000,32
++116,stat090_0000,33
++116,stat090_0000,34
++116,stat090_0000,35
++116,stat090_0000,36
++116,stat090_0000,37
++116,stat090_0000,38
++116,stat090_0000,39
++116,stat090_0000,40
++116,stat090_0000,41
++116,stat090_0000,42
++116,stat090_0000,43
++116,stat090_0000,44
++116,stat090_0000,45
++116,stat090_0000,46
++116,stat090_0000,47
++116,stat090_0000,48
++116,stat090_0000,49
++116,stat090_0000,50
++116,stat090_0000,51
++116,stat090_0000,52
++116,stat090_0000,53
++116,stat090_0000,54
++116,stat090_0000,55
++116,stat090_0000,56
++116,stat090_0000,57
++116,stat090_0000,58
++116,stat090_0000,59
++116,stat090_0000,60
++116,stat090_0000,61
++116,stat090_0000,62
++116,stat090_0000,63
++116,stat090_0000,64
++116,stat090_0000,65
++116,stat090_0000,66
++116,stat090_0000,67
++116,stat090_0000,68
++116,stat090_0000,69
++116,stat090_0000,70
++116,stat090_0000,71
++116,stat090_0000,72
++116,stat090_0000,73
++116,stat090_0000,74
++116,stat090_0000,75
++116,stat090_0000,76
++116,stat090_0000,77
++116,stat090_0000,78
++116,stat090_0000,79
++116,stat090_0000,80
++116,stat090_0000,81
++116,stat090_0000,82
++116,stat090_0000,83
++116,stat090_0000,84
++116,stat090_0000,85
++116,stat090_0000,86
++116,stat090_0000,87
++116,stat090_0000,88
++116,stat090_0000,89
++116,stat090_0000,90
++116,stat090_0000,91
++116,stat090_0000,92
++116,stat090_0000,93
++116,stat090_0000,94
++116,stat090_0000,95
++116,stat090_0000,96
++116,stat090_0000,97
++116,stat090_0000,98
++116,stat090_0000,99
++116,stat090_0000,100
++116,stat090_0000,101
++116,stat090_0000,102
++116,stat090_0000,103
++116,stat090_0000,104
++116,stat090_0000,105
++116,stat090_0000,106
++116,stat090_0000,107
++116,stat090_0000,108
++116,stat090_0000,109
++116,stat090_0000,110
++116,stat090_0000,111
++116,stat090_0000,112
++116,stat090_0000,113
++116,stat090_0000,114
++116,stat090_0000,115
++116,stat090_0000,116
++116,stat090_0000,117
++116,stat090_0000,118
++116,stat090_0000,119
++116,stat090_0000,120
++116,stat090_0000,121
++116,stat090_0000,122
++116,stat090_0000,123
++116,stat090_0000,124
++116,stat090_0000,125
++116,stat090_0000,126
++116,stat090_0000,127
++116,stat090_0000,128
++116,stat090_0000,129
++116,stat090_0000,130
++116,stat090_0000,131
++116,stat090_0000,132
++116,stat090_0000,133
++116,stat090_0000,134
++116,stat090_0000,135
++116,stat090_0000,136
++116,stat090_0000,137
++116,stat090_0000,138
++116,stat090_0000,139
++116,stat090_0000,140
++116,stat090_0000,141
++116,stat090_0000,142
++116,stat090_0000,143
++116,stat090_0000,144
++116,stat090_0000,145
++116,stat090_0000,146
++116,stat090_0000,147
++116,stat090_0000,148
++116,stat090_0000,149
++116,stat090_0000,150
++116,stat090_0000,151
++116,stat090_0000,152
++116,stat090_0000,153
++116,stat090_0000,154
++116,stat090_0000,155
++116,stat090_0000,156
++116,stat090_0000,157
++116,stat090_0000,158
++116,stat090_0000,159
++116,stat090_0000,160
++116,stat090_0000,161
++116,stat090_0000,162
++116,stat090_0000,163
++116,stat090_0000,164
++116,stat090_0000,165
++116,stat090_0000,166
++116,stat090_0000,167
++116,stat090_0000,168
++116,stat090_0000,169
++116,stat090_0000,170
++116,stat090_0000,171
++116,stat090_0000,172
++116,stat090_0000,173
++116,stat090_0000,174
++116,stat090_0000,175
++116,stat090_0000,176
++116,stat090_0000,177
++116,stat090_0000,178
++116,stat090_0000,179
++116,stat090_0000,180
++116,stat090_0000,181
++116,stat090_0000,182
++116,stat090_0000,183
++116,stat090_0000,184
++116,stat090_0000,185
++116,stat090_0000,186
++116,stat090_0000,187
++116,stat090_0000,188
++116,stat090_0000,189
++116,stat090_0000,190
++116,stat090_0000,191
++116,stat090_0000,192
++116,stat090_0000,193
++116,stat090_0000,194
++116,stat090_0000,195
++116,stat090_0000,196
++116,stat090_0000,197
++116,stat090_0000,198
++116,stat090_0000,199
++116,stat090_0000,200
++116,stat090_0000,201
++116,stat090_0000,202
++116,stat090_0000,203
++116,stat090_0000,204
++116,stat090_0000,205
++116,stat090_0000,206
++116,stat090_0000,207
++116,stat090_0000,208
++116,stat090_0000,209
++116,stat090_0000,210
++116,stat090_0000,211
++116,stat090_0000,212
++116,stat090_0000,213
++116,stat090_0000,214
++116,stat090_0000,215
++116,stat090_0000,216
++116,stat090_0000,217
++116,stat090_0000,218
++116,stat090_0000,219
++116,stat090_0000,220
++116,stat090_0000,221
++116,stat090_0000,222
++116,stat090_0000,223
++116,stat090_0000,224
++116,stat090_0000,225
++116,stat090_0000,226
++116,stat090_0000,227
++116,stat090_0000,228
++116,stat090_0000,229
++116,stat090_0000,230
++116,stat090_0000,231
++116,stat090_0000,232
++116,stat090_0000,233
++116,stat090_0000,234
++116,stat090_0000,235
++116,stat090_0000,236
++116,stat090_0000,237
++116,stat090_0000,238
++116,stat090_0000,239
++116,stat090_0000,240
++116,stat090_0000,241
++116,stat090_0000,242
++116,stat090_0000,243
++116,stat090_0000,244
++116,stat090_0000,245
++116,stat090_0000,246
++116,stat090_0000,247
++116,stat090_0000,248
++116,stat090_0000,249
++116,stat090_0000,250
++116,stat090_0000,251
++116,stat090_0000,252
++116,stat090_0000,253
++116,stat090_0000,254
++116,stat090_0000,255
++116,stat090_0000,256
++116,stat090_0000,257
++116,stat090_0000,258
++116,stat090_0000,259
++116,stat090_0000,260
++116,stat090_0000,261
++116,stat090_0000,262
++116,stat090_0000,263
++116,stat090_0000,264
++116,stat090_0000,265
++116,stat090_0000,266
++116,stat090_0000,267
++116,stat090_0000,268
++116,stat090_0000,269
++116,stat090_0000,270
++116,stat090_0000,271
++116,stat090_0000,272
++116,stat090_0000,273
++116,stat090_0000,274
++116,stat090_0000,275
++116,stat090_0000,276
++116,stat090_0000,277
++116,stat090_0000,278
++116,stat090_0000,279
++116,stat090_0000,280
++116,stat090_0000,281
++116,stat090_0000,282
++116,stat090_0000,283
++116,stat090_0000,284
++116,stat090_0000,285
++116,stat090_0000,286
++116,stat090_0000,287
++116,stat090_0000,288
++116,stat090_0000,289
++116,stat090_0000,290
++116,stat090_0000,291
++116,stat090_0000,292
++116,stat090_0000,293
++116,stat090_0000,294
++116,stat090_0000,295
++116,stat090_0000,296
++116,stat090_0000,297
++116,stat090_0000,298
++116,stat090_0000,299
++116,stat090_0000,300
++116,stat090_0000,301
++116,stat090_0000,302
++116,stat090_0000,303
++116,stat090_0000,304
++116,stat090_0000,305
++116,stat090_0000,306
++116,stat090_0000,307
++116,stat090_0000,308
++116,stat090_0000,309
++116,stat090_0000,310
++116,stat090_0000,311
++116,stat090_0000,312
++116,stat090_0000,313
++116,stat090_0000,314
++116,stat090_0000,315
++116,stat090_0000,316
++116,stat090_0000,317
++116,stat090_0000,318
++116,stat090_0000,319
++116,stat090_0000,320
++116,stat090_0000,321
++116,stat090_0000,322
++116,stat090_0000,323
++116,stat090_0000,324
++116,stat090_0000,325
++116,stat090_0000,326
++116,stat090_0000,327
++116,stat090_0000,328
++116,stat090_0000,329
++116,stat090_0000,330
++116,stat090_0000,331
++116,stat090_0000,332
++116,stat090_0000,333
++116,stat090_0000,334
++116,stat090_0000,335
++116,stat090_0000,336
++116,stat090_0000,337
++116,stat090_0000,338
++116,stat090_0000,339
++116,stat090_0000,340
++116,stat090_0000,341
++116,stat090_0000,342
++116,stat090_0000,343
++116,stat090_0000,344
++116,stat090_0000,345
++116,stat090_0000,346
++116,stat090_0000,347
++116,stat090_0000,348
++116,stat090_0000,349
++116,stat090_0000,350
++116,stat090_0000,351
++116,stat090_0000,352
++116,stat090_0000,353
++116,stat090_0000,354
++116,stat090_0000,355
++116,stat090_0000,356
++116,stat090_0000,357
++116,stat090_0000,358
++116,stat090_0000,359
++116,stat090_0000,360
++116,stat090_0000,361
++116,stat090_0000,362
++116,stat090_0000,363
++116,stat090_0000,364
++116,stat090_0000,365
++116,stat090_0000,366
++116,stat090_0000,367
++116,stat090_0000,368
++116,stat090_0000,369
++116,stat090_0000,370
++116,stat090_0000,371
++116,stat090_0000,372
++116,stat090_0000,373
++116,stat090_0000,374
++116,stat090_0000,375
++116,stat090_0000,376
++116,stat090_0000,377
++116,stat090_0000,378
++116,stat090_0000,379
++116,stat090_0000,380
++116,stat090_0000,381
++116,stat090_0000,382
++116,stat090_0000,383
++116,stat090_0000,384
++116,stat090_0000,385
++116,stat090_0000,386
++116,stat090_0000,387
++116,stat090_0000,388
++116,stat090_0000,389
++116,stat090_0000,390
++116,stat090_0000,391
++116,stat090_0000,392
++116,stat090_0000,393
++116,stat090_0000,394
++116,stat090_0000,395
++116,stat090_0000,396
++116,stat090_0000,397
++116,stat090_0000,398
++116,stat090_0000,399
++116,stat090_0000,400
++116,stat090_0000,401
++116,stat090_0000,402
++116,stat090_0000,403
++116,stat090_0000,404
++116,stat090_0000,405
++116,stat090_0000,406
++116,stat090_0000,407
++116,stat090_0000,408
++116,stat090_0000,409
++116,stat090_0000,410
++116,stat090_0000,411
++116,stat090_0000,412
++116,stat090_0000,413
++116,stat090_0000,414
++116,stat090_0000,415
++116,stat090_0000,416
++116,stat090_0000,417
++116,stat090_0000,418
++116,stat090_0000,419
++116,stat090_0000,420
++116,stat090_0000,421
++116,stat090_0000,422
++116,stat090_0000,423
++116,stat090_0000,424
++116,stat090_0000,425
++116,stat090_0000,426
++116,stat090_0000,427
++116,stat090_0000,428
++116,stat090_0000,429
++116,stat090_0000,430
++116,stat090_0000,431
++116,stat090_0000,432
++116,stat090_0000,433
++116,stat090_0000,434
++116,stat090_0000,435
++116,stat090_0000,436
++116,stat090_0000,437
++116,stat090_0000,438
++116,stat090_0000,439
++116,stat090_0000,440
++116,stat090_0000,441
++116,stat090_0000,442
++116,stat090_0000,443
++116,stat090_0000,444
++116,stat090_0000,445
++116,stat090_0000,446
++116,stat090_0000,447
++116,stat090_0000,448
++116,stat090_0000,449
++116,stat090_0000,450
++116,stat090_0000,451
++116,stat090_0000,452
++116,stat090_0000,453
++116,stat090_0000,454
++116,stat090_0000,455
++116,stat090_0000,456
++116,stat090_0000,457
++116,stat090_0000,458
++116,stat090_0000,459
++116,stat090_0000,460
++116,stat090_0000,461
++116,stat090_0000,462
++116,stat090_0000,463
++116,stat090_0000,464
++116,stat090_0000,465
++116,stat090_0000,466
++116,stat090_0000,467
++116,stat090_0000,468
++162,stat090_0000,98
++162,stat090_0000,99
++162,stat090_0000,100
++162,stat090_0000,101
++162,stat090_0000,102
++162,stat090_0000,103
++162,stat090_0000,104
++162,stat090_0000,105
++162,stat090_0000,106
++162,stat090_0000,107
++162,stat090_0000,108
++162,stat090_0000,109
++162,stat090_0000,110
++162,stat090_0000,111
++162,stat090_0000,112
++162,stat090_0000,113
++162,stat090_0000,114
++162,stat090_0000,115
++162,stat090_0000,116
++162,stat090_0000,117
++162,stat090_0000,118
++162,stat090_0000,119
++162,stat090_0000,120
++162,stat090_0000,121
++162,stat090_0000,122
++162,stat090_0000,123
++162,stat090_0000,124
++162,stat090_0000,125
++162,stat090_0000,126
++162,stat090_0000,127
++162,stat090_0000,128
++162,stat090_0000,129
++162,stat090_0000,130
++162,stat090_0000,131
++162,stat090_0000,132
++162,stat090_0000,133
++162,stat090_0000,134
++162,stat090_0000,135
++162,stat090_0000,136
++162,stat090_0000,137
++162,stat090_0000,138
++162,stat090_0000,139
++162,stat090_0000,140
++162,stat090_0000,141
++162,stat090_0000,142
++162,stat090_0000,143
++162,stat090_0000,144
++162,stat090_0000,145
++162,stat090_0000,146
++162,stat090_0000,147
++162,stat090_0000,148
++162,stat090_0000,149
++162,stat090_0000,150
++162,stat090_0000,151
++162,stat090_0000,152
++162,stat090_0000,153
++162,stat090_0000,154
++162,stat090_0000,155
++162,stat090_0000,156
++162,stat090_0000,157
++162,stat090_0000,158
++162,stat090_0000,159
++162,stat090_0000,160
++162,stat090_0000,161
++162,stat090_0000,162
++162,stat090_0000,163
++162,stat090_0000,164
++162,stat090_0000,165
++162,stat090_0000,166
++162,stat090_0000,167
++162,stat090_0000,168
++162,stat090_0000,169
++162,stat090_0000,170
++162,stat090_0000,171
++162,stat090_0000,172
++162,stat090_0000,173
++162,stat090_0000,174
++162,stat090_0000,175
++162,stat090_0000,176
++162,stat090_0000,177
++162,stat090_0000,178
++162,stat090_0000,179
++162,stat090_0000,180
++162,stat090_0000,181
++162,stat090_0000,182
++162,stat090_0000,183
++162,stat090_0000,184
++162,stat090_0000,185
++162,stat090_0000,186
++162,stat090_0000,187
++162,stat090_0000,188
++162,stat090_0000,189
++162,stat090_0000,190
++162,stat090_0000,191
++162,stat090_0000,192
++162,stat090_0000,193
++162,stat090_0000,194
++162,stat090_0000,195
++162,stat090_0000,196
++79,stat090_0008,1
++79,stat090_0008,2
++79,stat090_0008,3
++79,stat090_0008,4
++79,stat090_0008,5
++79,stat090_0008,6
++79,stat090_0008,7
++79,stat090_0008,8
++79,stat090_0008,9
++79,stat090_0008,10
++79,stat090_0008,11
++79,stat090_0008,12
++79,stat090_0008,13
++79,stat090_0008,14
++79,stat090_0008,15
++79,stat090_0008,16
++79,stat090_0008,17
++79,stat090_0008,18
++79,stat090_0008,19
++79,stat090_0008,20
++79,stat090_0008,21
++79,stat090_0008,22
++79,stat090_0008,23
++79,stat090_0008,24
++79,stat090_0008,25
++79,stat090_0008,26
++79,stat090_0008,27
++79,stat090_0008,28
++79,stat090_0008,29
++79,stat090_0008,30
++79,stat090_0008,31
++79,stat090_0008,32
++79,stat090_0008,33
++79,stat090_0008,34
++79,stat090_0008,35
++79,stat090_0008,36
++79,stat090_0008,37
++79,stat090_0008,38
++79,stat090_0008,39
++79,stat090_0008,40
++79,stat090_0008,41
++79,stat090_0008,42
++79,stat090_0008,43
++79,stat090_0008,44
++79,stat090_0008,45
++79,stat090_0008,46
++79,stat090_0008,47
++79,stat090_0008,48
++79,stat090_0008,49
++79,stat090_0008,50
++79,stat090_0008,51
++79,stat090_0008,52
++79,stat090_0008,53
++79,stat090_0008,54
++79,stat090_0008,55
++79,stat090_0008,56
++79,stat090_0008,57
++79,stat090_0008,58
++79,stat090_0008,59
++79,stat090_0008,60
++79,stat090_0008,61
++79,stat090_0008,62
++79,stat090_0008,63
++79,stat090_0008,64
++79,stat090_0008,65
++79,stat090_0008,66
++79,stat090_0008,67

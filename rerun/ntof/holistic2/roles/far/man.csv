@@ -1,0 +1,13 @@
+src,stem,ndec,flat
+caps,../geant/sim/counters/caps_000,1000000,0
+caps,../geant/sim/counters/caps_001,1000000,0
+chamber,../geant/sim/counters/chamber_000,1000000,1
+chamber,../geant/sim/counters/chamber_001,1000000,1
+liquid,../geant/sim/counters/liquid_000,1000000,1
+liquid,../geant/sim/counters/liquid_001,1000000,1
+lsvessel,../geant/sim/counters/lsvessel_000,1000000,1
+plastic,../geant/sim/counters/plastic_000,1000000,1
+plastic,../geant/sim/counters/plastic_001,1000000,1
+plastic,../geant/sim/counters/plastic_002,1000000,1
+wall,../geant/sim/counters/wall_000,1000000,1
+wall,../geant/sim/counters/wall_001,1000000,1

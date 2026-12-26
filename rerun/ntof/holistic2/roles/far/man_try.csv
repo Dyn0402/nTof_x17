@@ -1,0 +1,3 @@
+src,stem,ndec,flat
+caps,../geant/sim/try/try,8000,0
+plastic,../geant/sim/try/trypl,15000,1

@@ -1,0 +1,87 @@
+FINDINGS, role far, 2026-12-26 (night).  STATUS: FINAL.
+Cuts unless stated: production runs >= 84, 25-74 ms after the flash (D from 27 ms), gated tracks, own-arm trigger. Halves are run blocks (run//2)%2.
+s = horizontal miss of the capsule axis at the measured pose (-12.2, -35, -5.7 mm). "Far" = |s| > 60 mm.
+
+(1) ANSWER
+ 1. Cosmics are counted and subtracted (MEASURED, beam off). They are 0.5 % of the late tracks and 5.5-7 % of those that miss the capsule. Last round subtracted ~14 % too many.
+ 2. After cosmics 4.2 / 5.7 / 4.4 % (A / C / D) of the late own-trigger tracks miss the capsule by > 60 mm (all gated tracks: 5.7 / 6.8 / 5.7 %). They have the 12B lifetime.
+ 3. Capsule electrons make 1.65 / 2.0 / 1.6 % (+-0.4) of it: scattered, or with a wrong angle.
+ 4. 12B born in the plastics makes 1.0 / 1.5 / 1.2 %, in the walls 0.2 %, in liquid and vessel 0-0.5 % (not separable from the plastic).
+ 5. 12B born in the chambers, or in material beside them, makes 1.2 %. These electrons fly outward. The shape of the miss spectrum requires them.
+ 6. No unexplained part is seen: unknown -0.1+-0.6 (A), 0.5+-0.7 (C), 0.0+-0.6 % (D).
+    CAUTION: the far tracks are inputs of the fit and the chamber class is free, so this is a closure, not an independent proof.
+ 7. About 18+-2 % of all late own-arm TRIGGERS come from 12B outside the capsule (fit), against 15.4+-2.4 % (targets) and 14.3+-2.2 % (two arms) that were not used. Most of them leave no track.
+ 8. The plastic makes ~8 times more 12B than neutrons scattered from the capsule can (geant), and it is born evenly in height (capsule: x3.5 from bottom to top). INFERRED: a wide fast-neutron field that our set-up model does not contain. So the surroundings do matter, as the source of the neutrons, not as a source of tracks.
+ 9. The wider core (17-19 against 13-14 mm) comes from more scattering than Geant4 has, the angle resolution and the residual of the angle map. A keeps ~5 mm without a cause.
+ 10. Every crossing particle now has a direction: t(A)-t(C) zero 14.22 ns, t(B)-t(D) -12.42 ns, checked with downward cosmics to 0.05 and 0.3 ns.
+
+BUDGET of the late own-trigger tracks, % (budget.csv, fig_budget.png)     A            C            D        of which > 60 mm (A, C, D)
+ 12B in the capsule, < 60 mm (remainder of the fit)                  94.0+-0.8    92.4+-0.9    93.7+-0.9    -
+ 12B in the capsule, > 60 mm                                         1.65+-0.40   2.02+-0.40   1.61+-0.40   all
+ 12B in the plastics                                                 1.56+-0.40   2.23+-0.57   1.91+-0.49   1.02, 1.52, 1.22
+ 12B in or beside the chambers                                       1.57+-0.38   1.60+-0.39   1.59+-0.39   1.17, 1.20, 1.16
+ 12B in the walls                                                    0.40+-0.13   0.39+-0.13   0.42+-0.14   0.23, 0.23, 0.22
+ 12B in liquid + vessel                                              0.37+-0.41   0.34+-0.38   0.38+-0.42   0.25, 0.23, 0.22
+ cosmics                                                             0.47+-0.04   0.53+-0.04   0.40+-0.03   0.32, 0.35, 0.26
+ unrelated track (INFERRED from match)                               0.04+-0.02   0.03+-0.02   0.04+-0.02   -
+ unknown (only visible beyond 60 mm)                                -0.09+-0.62   0.51+-0.69  -0.03+-0.64   all
+ By construction an unknown source that points at the capsule is counted in the first line.
+
+(2) TABLE: what | size | status | consequence | script
+ a1 zero of t(A)-t(C), t(B)-t(D) in the flags3 frame | 14.22 ns, -12.42 ns; crossing step +-2.2/2.3 ns, width 1.1/1.3 ns; seven run blocks +-0.1 ns | established | every crosser has a direction | arms_cache.py, ac_mu.py
+ a2 the same from downward cosmics, beam off | -0.05+-0.04 (A-C, 2565 pairs), -0.32+-0.03 ns (B-D, 2622) from a1; higher wall first in 81-89 % | established | sign fixed by an external fact; use 0.3 ns as systematic for B-D | rawtof.py, zero.py
+ b1 live time of DREAM | 0.77 (25-28 ms) to 0.94 (70-74 ms), not 0.95-0.97 | established | last round subtracted ~14 % too many cosmics | live.py
+ b2 cosmics | 0.5 % of all late own-trigger tracks, 5.5-7 % of the far ones; scale 1.00+-0.08 | established (scale: likely) | cosmics do not make the 5-6 % | cosm.py, cosm2.py, props.py
+ b3 far share, cosmics subtracted | own trigger: A 4.25, C 5.73, D 4.43 %; all gated tracks: 5.67, 6.81, 5.73 % (stat 0.03-0.04, cosmic scale 0.03) | established | - | props.py
+ b4 lifetime of the far tracks above 35 ms | 28.1+-0.5, 28.8+-0.5, 28.3+-0.6 ms (12B 29.1) | established | they are 12B | props.py
+ b5 constant per run | chi2 24.5/24, 18.9/24, 20.8/23 | established | no dependence on the run; the production runs hold ONE target, so a target dependence cannot be tested with them | props.py
+ b6 capsule electrons thrown beyond 60 mm | A 1.7, C 1.75, D 1.8 % (+-0.4) of the capsule tracks | likely | 30-40 % of the far tracks | kink.py, tail2.py
+ b7 far single tracks with a wrong angle (they hit the wall group of a capsule track) | 60-100 mm: 28+-5, 18+-5, 12+-5 %; > 100 mm: 20+-3, 11+-4, 11+-4 % (A, C, D) | established (A), likely (C, D: baseline from A and C) | part of b6 | wallcheck2.py, wrongfrac.py
+ b8 far tracks that fly INWARD | 0.20-0.25 (outward reference: near tracks), 0.24-0.35 (reference: crossers); systematic 0.07 | likely | most far tracks fly outward | dirn.py
+ b9 charge excess of far tracks (dedx F17), at the same place of the chamber | > 100 mm: 1.18, 1.08, 1.17; tracks with a confirmed angle 1.03, 0.96, 1.25 (+-0.01-0.02) | A, C explained by wrong angles; D OPEN | do not use the charge of far tracks in D | f17.py
+ c1 late particles that cross both arms, per 1e5 own triggers of the pair | A-C 943+-15, B-D 1003+-14 (40-74 ms); 914, 1005+-10 (25-40 ms) | established | 12B born in the counters | xdata.py
+ c2 share with both plastics | 0.333+-0.006, 0.331+-0.005 (halves agree) | established | replaces 0.38 of last round, which had cosmics over-subtracted | xdata.py
+ c3 birth height of the crossers, top/bottom fifth of the plastic | 1.03 (0.90-1.16) entry A, 0.95 (0.76-1.19) entry C; scattering from the capsule gives 3.5 | established that it does not rise | the neutrons that make this 12B do not come from the capsule (INFERRED) | height2.py
+ d1 extra width of the core | sigma 8.6, 10.9, 9.5 mm (A, C, D) on top of 13.2-14.1 mm | established | - | core.py
+ d2 its parts: angle resolution 4.9 (A), 6.2 mm (C); map residual 2.7, 2.8, 2.1 mm; scattering variance x1.09-1.22 (A), x1.54-1.67 (C), x1.20 (D) | likely | Geant4 scatters too little, or material is missing upstream | core2.py, core4.py
+ d3 the same excess in crossers that miss the capsule: 73.2+-1.2 against 58.5 mrad (exit A), 78.9+-1.0 against 59.4 (exit C) | established | the excess is made in or near the chambers, not in the capsule | kink2.py
+ d4 not the cause: capsule pose (< 0.3 mm), drift velocity in time (sigma flat over five run blocks), charge-dependent pulse of C (flat with charge) | refuted | - | core2.py
+ d5 A keeps ~5 mm (27 mm2) without a cause | - | open | - | core4.py
+
+ c4 source fit (geant's 1.1e7 decays, births even in height; capsule, plastic, wall, liquid+vessel, chambers free) | even runs chi2 26 (23 dof), odd runs with the same scales 27 (28 values) | likely | decays per 100 in the capsule: plastic 17, wall 5.4, chambers 6.3 (stat 11-19 %) | fitdata.py, simobs.py, fit.py, sysfit.py
+    The fit needs 15 % systematic error on own triggers (known: A and D need ~20 % more than B and C, escale) and on every class. With 3 % on the triggers chi2 is 110. So the chi2 is no proof of the 15 % level.
+ c5 plastic needed | chi2 +215 without | established | - | sysfit.py
+ c6 walls needed | chi2 +37 without | likely | - | sysfit.py
+ c7 liquid | 0 when free; by carbon mass (19.6 kg against 9.1 kg plastic) 28 % of the capsule's decays, then chi2 46 | open, degenerate with plastic | budget uses the mean of both | sysfit.py
+ c8 chambers | rate fit alone: a capsule tail 4 x larger beyond 100 mm does as well (chi2 22.9). Shape of |s|: tail only chi2 235, 174, 198; chambers + tail 21, 19, 37 (10 dof); chamber size from the shape 1.07, 1.05, 0.93 (+-0.08) of the rate fit | established that a source at the distance of the chambers exists; likely that it is 12B in their material | it is 5-9 x more than one common scale by carbon mass gives, so carbon may be missing in the model (the frames have none), or another source sits there: OPEN | shape.py
+ c9 tracks per own trigger (not in the fit) | predicted 0.715, 0.623; measured 0.742, 0.614 (A, C) | established | the "trackless" triggers are 12B in the counters plus chamber inefficiency | sysfit.py, trk_frac.csv
+ c10 both-plastics share | the fitted simulation gives 0.26 (A-C) and 0.26 (B-D), the data 0.333 and 0.331; entry-plastic-only classes of C and B are 40 % too high in the simulation (1.9 sigma of the 15 % error each) | open | crossing classes are understood to 15-40 % only | fitpred.csv
+
+(3) FIGURES
+ fig_budget.png  Budget of the late tracks in each arm, adding up to 100 %. Left: capsule within 60 mm. Right: everything else.
+ fig_sspec.png  Miss of the capsule axis beyond 60 mm, odd run blocks. Counters, chambers and the measured capsule tail together describe it.
+ fig_arms_time.png  Time between opposite walls, with the zero of the late crossers. Cosmics whose higher hit is in one arm fire that arm first, so the sign is fixed.
+ fig_far_rate.png  Own-trigger tracks per live second. The far tracks follow the 12B lifetime above ~35 ms and lie 6 to 30 times above the cosmics.
+ fig_height.png  Height at which late crossers enter. They are born evenly in height, and neutrons scattered from the capsule are excluded.
+ fig_kink.png  Angle between the two arms for crossers that miss the capsule. The data scatter more than Geant4 at every energy.
+ fig_wallgroup.png  Share of far tracks that hit the wall group of a capsule track. Single far tracks do so 2 to 3 times more often than crossers of known direction.
+
+(4) OPEN
+ - Origin of the fast neutrons that make 12B in the counters: cannot be answered with our set-up model. Out of scope tonight.
+ - Whether the chamber-side source is carbon in the frames or glue missing in the model: decided by a list of materials from the drawings and a rerun of geant's chamber class.
+ - Liquid against plastic: the liquid amplitudes of late crossers (existing data) can separate them. Not done.
+ - D: far tracks with a confirmed angle keep 1.25 x the normal charge. A: 27 mm2 of core width without a cause.
+ - Why Geant4 scatters less than the data (variance x1.1-1.2 in A, x1.5-1.7 in C): other scattering models on the existing geometry can test it. Different size in A and C speaks against one common physics error.
+ - Target dependence of the far tracks: cannot be answered, the production runs hold one target.
+
+(5) DELIVERED (no patch to the repo). cd /media/ucla/work/ntof_pass2/holistic2/far; . ./env.sh; run with $PY -W ignore
+ data: arms_cache.py fl_cache.py rawtof.py(on, off) zero.py live.py base.py cosm.py cosm2.py cosref.py kink.py kink2.py tail2.py props.py dirn.py xdata.py wallcheck.py wallcheck2.py wrongfrac.py f17.py height2.py
+ fit and budget: fitdata.py; rm -f cache/simobs.pkl; fit.py man.csv; sysfit.py; shape.py; budget.py; figs1.py
+
+(6) NOT DONE, AND LIMITS
+ - No B chamber tracks. The fit uses B only through its counters.
+ - geant's capsule sample is at the pose of 25 December (beam offset (6,0)); the later vertex density was not used. The capsule tail is taken from data, so the effect is small.
+ - Edges in the data are last round's mV cuts; the simulation uses escale's MeV edges (they differ by < 6 %).
+ - Exit-plastic energy spectra are extracted (spec.csv) but were not fitted.
+ - Tables are stage3 before tables' stage3_r4 (new hv_ok gate).
+ - Looks: about 40 comparisons in (b)-(d), 14 fit variants. The height test and the shape test were announced on the board before looking.

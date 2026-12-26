@@ -1,0 +1,10 @@
+"""side.py -- true second-electron fraction of tracked own-arm 12B triggers against the place of the decay on the wrap (azimuth about the capsule axis; 90 deg = towards A, 270 = towards C), posed library -> side.csv, cache_side.parquet"""
+import sys; sys.path[:0]=['/media/ucla/work/ntof_pass2/holistic/pairs/r2','/media/ucla/work/ntof_pass2/holistic2/yield']; import q3; from q3 import *; from azim import loc
+O='/media/ucla/work/ntof_pass2/holistic2/csecond/'; C=['event','arm','track','file','w_min','w_max','u0','v0','w0','px0','py0','pz0','ke0','wall_bar_eV','plas_bar_eV','plas_eV','wall_eV','op','ox','oy','oz']; L=[]
+for f in sorted((W/'g4lib2/parts_pose_b12_moved').glob('*.parquet')): t=pd.read_parquet(f,columns=C); t=t[(t.arm>=2)&(t.plas_bar_eV>1.5e6)&(t.wall_bar_eV>.2e6)]; t['file']=f.stem; L.append(t)
+L=pd.concat(L,ignore_index=True); q=prep(L); b=L[L.op=='Radioactivation'].drop_duplicates(['file','event']).set_index(['file','event'])[['ox','oy','oz']]; out=[]; K=[]
+for ch in 'AC':
+    f=strata(q[q.arm==A4[ch]],ch).reset_index(); f=f.join(b,on=['file','event']); print(ch,'events whose beta itself did not enter an arm (birth place unknown): %.4f, their pair share %.3f'%(f.ox.isna().mean(),(f[f.ox.isna()].kind=='pair').mean())); f=f[f.ox.notna()]; s,r,ph=loc(f[['ox','oy','oz']].to_numpy()); f['ch']=ch; f['s']=s; f['phi']=ph; f['toward']=np.cos(np.radians(ph-(90 if ch=='A' else 270))); f['pair']=f.kind=='pair'; f['near']=f.kind=='near'; K.append(f[['ch','s','phi','toward','pair','near','ox','oy','oz']])
+    for lo,hi in ((-1,-.7),(-.7,-.3),(-.3,.3),(.3,.7),(.7,1.001)): g=f[(f.toward>=lo)&(f.toward<hi)]; out.append(dict(ch=ch,lo=lo,hi=hi,n=len(g),pair=100*g.pair.mean(),err=100*g.pair.sum()**.5/len(g)))
+    for nm,g in (('own side',f[f.toward>0]),('far side',f[f.toward<0])): out.append(dict(ch=ch,lo=nm,hi='',n=len(g),pair=100*g.pair.mean(),err=100*g.pair.sum()**.5/len(g)))
+X=pd.DataFrame(out); print(X.round(3).to_string()); X.to_csv(O+'side.csv',index=False); pd.concat(K).to_parquet(O+'cache_side.parquet')

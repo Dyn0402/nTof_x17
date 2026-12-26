@@ -1,0 +1,81 @@
+ROLE escale -- ENERGY SCALE OF THE PLASTIC BARS AND OF THE SiPM WALLS                              2026-12-26
+Folder: /media/ucla/work/ntof_pass2/holistic2/escale/    "Edge" = hardware trigger threshold at 50 %. MeV = energy deposited by an electron.
+Samples: source runs 224588-596 (28 July, beam off, Cs-137 and Y-88), 36 production sub-runs (5632 bunches; single gammas 3-20 ms, wall x plastic > 40 ms), B4C run 224450, 3He run 224457, beam-off run_149 (cosmic muons).
+
+1. ANSWER IN TEN LINES
+ 1. The 14-23 % difference between gammas and electrons is not in the detector. It is made by the estimator that read the Compton step.
+ 2. That estimator takes the steepest fall of the spectrum. On simulated 2.2 MeV gammas with the measured resolution it returns 1.20 +-0.03 times the true edge, for the 478 keV step also 1.19-1.21.
+ 3. When the whole spectra are fitted with Geant4, gammas and electrons agree. The 2.2 MeV step reads 2.8 +-0.4 % above the Y-88 source and 2 +-1 % above the 12B electrons (7 bars; B1 is excluded because it compresses).
+ 4. One curve per bar, mV = k L/(1 + c L), describes sources, captures, 12B and muons. The error is 2-3 % at 3 MeV and 3-8 % below 1.5 MeV. D1 and D2 describe the 12B spectrum badly (chi2/ndf 2.8-2.9).
+ 5. The plastic edges are A 3.05/2.92, B 1.65/2.41, C 2.07/2.44, D 2.77/2.14 MeV. Last round's edges of 'scint' were right within 6 %. The lower "gamma" edges of 2.0-2.6 MeV are wrong.
+ 6. The wall scale is the same for 478 keV gammas, capture gammas, 12B electrons and muons, within 4-5 % per group. We see no SiPM saturation up to the muon peak.
+ 7. The new scale changes earlier predictions little: 12B triggers by -4 to +0.4 % per arm, capture triggers by +0.4 % in total, the share of 12B triggers with two tracks by -0.4 to +2 %.
+ 8. The arms still disagree in 12B. Above a common 3.3 MeV, A and D need ~20 % more decays than B and C, on odd runs too. The energy scale cannot make this. It stays open.
+ 9. The electron comparison of ntof_calorimetry at >= 40 ms now uses 12B. The plastic scale data/Geant4 is 0.98, 1.02 (A) and 1.03, 1.03 (C). The old excess of C1 (1.20) is gone. Wall A is 6-7 % low at the peak, wall C 0-3 %.
+10. The scint_stack efficiency maps do not need to be redone. The complete export changes the efficiencies by 0.1 % on average and by at most 0.5 %.
+
+2. TABLE
+ what | size +- error | status | consequence | script
+ bias of the steepest-fall estimator | apparent / true edge 1.08 (perfect resolution), 1.14 (0.10/sqrt E), 1.20 +-0.03 (0.20-0.35/sqrt E) | established (simulation) | explains the 14-23 %; do not use "gamma-step" scales | est.py
+ 2.2 MeV step over Y-88 (1.6 MeV) | 1.028 +-0.004, bar-to-bar rms 0.012 | established as a number | cause unknown, included in the error | stage1.py
+ 12B (3-5 MeV) over Y-88 | 1.006 +-0.008, 7 bars; B1 0.82 because it compresses | established | electrons and gammas share one scale | stage1.py
+ sources over beam samples in the joint fit | 0.92-0.98 (nuisance g_src, even runs) | open | largest error below 1.5 MeV; 2-8 % | joint.py
+ muon peak over the curve | 0.995 mean, rms 6 % (C2 +8 %, D2 -7 %) | likely | muons alone set a bar to ~6 %, not 2 % | final.py, stage1.py
+ compression c per MeV (even runs) | B1 0.060, D1 0.039, C2 0.025, C1 0.021, D2 0.020, A2 0.006, B2 0.003, A1 -0.004 | established for B1 and D1, likely for C1 C2 D2 | B1 reads 32 % less per MeV at 8 MeV than near 0 | final.py
+ even curve on odd runs | captures 0.988-0.997, 12B 0.976-1.033 | established | included in the error | oddtest.py
+ plastic edges | A 3.05+-.07 2.92+-.05 | B 1.65+-.09 2.41+-.06 | C 2.07+-.09 2.44+-.09 | D 2.77+-.08 2.14+-.06 | likely | tables/edges.csv | final.py
+ gammas that can fire a bar alone | lowest energy 3.3 3.2 | 1.9 2.7 | 2.3 2.7 | 3.0 2.4 MeV at the 50 % point | likely | the 2.2 MeV gamma passes only by resolution, and mainly in B1 and C1 | final.py
+ wall scale | tables/wall.csv, errors 2-5 % | likely | edges A .32 .29 .29 .33 B .32 .28 .28 .28 C .34 .31 .30 .33 D .30 .32 .31 .52 MeV | wall.py, wall2.py
+ wall saturation | muons / 478 keV 1.04 +-0.014; MPV against path length 1.08-1.46 MIP agrees with Bichsel, except one D point (1.18 against 1.26) | likely: none seen | a linear wall scale is enough up to ~1.5 MIP | wall2.py, wp/wall_path.csv
+ wall D group 4 | 74 +-3 mV/MeV, 0.55 of the other D groups, equal for all three samples | established | it is a gain problem of that group. The edge of 38.4 mV is therefore 0.52 MeV, near the MIP peak | wall2.py
+ top / bottom sharing | ln(end 1/end 2) stable to 0.03 between runs 118, 135, 145 in all groups except D4 (-0.44, -0.52, -0.50) | established | the lost weight of channel 8 in D4 is in the hardware sum, hardly in the digitiser | ends.py
+ 12B decays needed above 3.3 MeV | A 1089 1065, B 894 912, C 853 864, D 1045 1195 per 7e12 p; statistics +-10, scale +-22-33 | established as a number | not an energy-scale effect; cause open | closure.py
+ decays needed at the real edges | A 1025, B 897, C 859, D 1042, together 951; capsule only, no other 12B source subtracted | likely | agrees with yield's 1020 +-100 | rates.py
+ stability with time after the flash | 2.2 MeV region against 12-20 ms: 0.98-1.03 from 3 ms on | established | the gain sag cannot make 14-23 % | sag.py
+ stability with the run | early / middle / late runs within +-1.2 % | established | -- | sag.py
+ electron comparison, plastic, >= 40 ms | 0.979 1.021 1.034 1.027 (A1 A2 C1 C2), +-0.004 statistical, +-0.02-0.03 scale | likely | with captures C1 gave 1.199, C2 0.968 | patch, wp/b12_scale_fits.csv
+ electron comparison, wall, >= 40 ms | peak ratio A .94 .93, C .97 1.00; the truncated-mean estimator gives .90 .85 .98 1.01 | A open | the simulated wall A peak is too wide, so the second estimator exaggerates | wp/b12_spectra.csv
+ scint_stack maps, old against complete export | largest change 0.47 %, mean -0.11 % (A) and -0.14 % (C), although 25 % of the late tracks regain hits | established on run_110 and run_114 | below 1 %, no redo | stack.sh, stackcmp.py
+
+ HYPOTHESES, with my predictions from the board
+  estimator (resolution and multi-Compton): predicted +8 to +15 %, found +20 %. CONFIRMED, and larger than I predicted.
+  Birks: switching it off moves the edges by < 1.2 %. REFUTED as the cause.      Cherenkov: 0 to 4 times nominal moves the edges by < 1.5 %. REFUTED.
+  position on the bar: < 1.5 % for A and C. REFUTED there. No map exists for B and D.      gain sag: < 3 %. REFUTED.
+  compression: real, but it acts between 2 and 8 MeV and does not make gammas read high.      50 mV/MeV for B: wrong (B1 88, B2 58 at 1 MeV).
+  mV conversion < 0.5 %, HV unchanged since 19 July: REFUTED.
+
+3. FIGURES
+ fig_curves.png   mV per MeV against energy, eight bars. Band: the delivered curve with its error. Points: each sample fitted alone.
+                  The red crosses are the old estimator. They lie above the fits of the same step; only the one at 0.3 MeV in A1 and D2 does not.
+ fig_spectra.png  The four spectra of bars A2 and C2 on even runs, with Geant4 folded with one curve per bar.
+                  The expectation is agreement in all four with the same curve, and this is seen.
+ fig_wall.png     Wall scale from four samples, relative to the adopted value. Point errors are drawn as 2 %.
+                  The samples agree within the 4-5 % scatter.
+ fig_closure.png  12B decays that each bar needs above 3.3, 3.8 and 4.5 MeV. The dashed line is one common number.
+                  A and D lie above it, B and C below, at every energy cut.
+ fig_b12.png      Tracks at >= 40 ms against Geant4 12B, plastic (top) and wall (bottom), arms A and C.
+                  The plastic agrees within 3.5 %. The simulated wall A peak is too high in energy and too wide.
+
+4. WHAT REMAINS OPEN
+ (1) Why A and D need ~20 % more 12B than B and C. geant's 12B born outside the capsule, folded with scint_cal.triggers for each arm, decides if extra sources do it. If they do not, it is an efficiency or an acceptance of B and C.
+ (2) Why the sources read 2-8 % below the beam samples. Candidates are pile-up in the beam spectra and the light at the bar centre in B and D. Light maps of B and D from late tracks would test the second one: bdrift's B tracks, and D after 26 ms.
+ (3) The poor 12B fit of D1 and D2. The same D light map is the test.
+ (4) Wall A for electrons. Repeat the comparison with the height dependence (attenuation length 510-590 mm) in the simulation; the tracks give the height.
+ (5) Plastic below 0.45 MeV cannot be calibrated for all bars. The B4C runs were at production HV only for A1, A2 and C1.
+
+5. PATCH, TABLES, REBUILD
+ tables/plastic.csv (curve, resolution, errors at 11 energies), tables/wall.csv, tables/edges.csv; module scint_cal.py ("python scint_cal.py" tests it).
+ escale.patch: adds ntof_calorimetry/scint_cal.py with its tables, and the 12B comparison to wall_plastic.py. "git apply --check" passes on main (bf7163f1).
+  The C bar order was already fixed in main (b7cd5814); I checked it by the result (C1 and C2 now agree). Test run of the patched code, not in the repo:
+  E=/media/ucla/work/ntof_pass2/holistic2/escale; cd /home/dylan/PycharmProjects/nTof_x17; X17_WP_OUT=$E/wp WORK_DATA=/media/ucla/work X17_W_STRIP=35.1 X17_G4_W_MESH=35.1 PYTHONPATH=$E/repo:. .venv/bin/python $E/repo/ntof_calorimetry/wall_plastic.py
+  WARNING: without X17_WP_OUT the script overwrites <calo>/wp. The capture comparison is still printed; ignore it after ~20 ms.
+ All other commands, in order: README_rebuild.txt.
+
+6. NOT DONE, AND LIMITS
+ - The plastic test in line 9 is not independent. The same 12B spectrum is one of five inputs of the curve. The muon-only scale is the independent check, and it is good to 6 % per bar.
+ - The final curve is the mean of two even-run fits, with and without the 2.2 MeV step. I chose this after seeing both, on all runs. They differ by 1-8 %, and half the difference is in the error.
+ - Sources and muons are not split into even and odd runs. The wall fits use all runs. The late 12B sample also holds 7-20 % capture-like background, taken from the data at 3-8 ms with a free norm.
+ - Nine fit variants per bar were made. A prior on the number of decays had no effect because the norm was free; I deleted it. The variant without 12B stopped with a program error and was not repeated. The oldest source runs 224476-79 (other HV) were not fitted.
+ - scint_stack: arm D was not tested, because its per-run fit fails with two runs. Arm B has no angle there.
+ - The wall_plastic test used the older track tables (/media/dylan/data/x17/scint_stack), since the pass-2 ones have no pointing calibration for arm B. Amplitudes do not depend on the tracking.
+ - For about a minute three of my processes ran at once instead of two (wall2.py).

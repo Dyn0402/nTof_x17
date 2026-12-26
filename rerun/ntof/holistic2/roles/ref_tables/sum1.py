@@ -1,0 +1,6 @@
+from cm import *; import json,pandas as pd,numpy as np
+J=[json.load(open(f)) for f in sorted(glob.glob('res1/*.json'))]; r=[]
+for o in J: r.append(dict(key=o['key'],raw_only=o['trigger_list']['raw_only'],list_only=o['trigger_list']['list_only'],dt=o['trigger_list']['time_in_burst_differs'],bun=o['join']['bunches'],own_min=o['join']['own_min'],own_med=o['join']['own_median'],nb_max=o['join']['neighbour_max'],best=o['join']['best_is_own'],res=o['residual_ns'],armagree=o['trig_arm_agree'],mine=o['some_arm_mine'],r4=o['some_arm_r4'],nomm=o['no_mm_with_arm_mine'][:2],trk_mis=o['tracks']['flag_mismatch'],bm=o['tracks']['bunch_mismatch'],rows=o['tracks']['rows'],lat=o['arm_latency']))
+print(pd.DataFrame(r).round(4).to_string()); print('no hit arms',sum(np.array(o['no_mm_with_arm_mine'][2]) for o in J))
+C=pd.concat(pd.read_csv(f) for f in glob.glob('res1/*.cmp.csv')); g=C.groupby('flag')[['n','true_r4','true_mine','r4_only','mine_only','not_edge']].sum(); g['disagree_permille']=1e3*(g.r4_only+g.mine_only)/g.n; g['mine_eff']=1-g.mine_only/g.true_mine; g['r4_purity']=1-g.r4_only/g.true_r4; print(g.round(5).to_string()); g.to_csv('flags_summary.csv')
+print(C[C.flag.str.startswith('coinc')].assign(d=lambda q:q.r4_only+q.mine_only).pivot(index='key',columns='flag',values='d').to_string())

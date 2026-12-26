@@ -1,0 +1,9 @@
+"""evenodd.py -- second tracks per 1e5 tracked events (f<0.85) on even and odd runs, randoms from the silent arms of the same runs; ratio to close's prediction with the response factor as argument -> evenodd.csv"""
+import sys; sys.path.insert(0,'/media/ucla/work/ntof_pass2/holistic/close'); import cut; from cut import *; O2='/media/ucla/work/ntof_pass2/holistic2/csecond/'; RESP={'A':float(sys.argv[1]),'C':float(sys.argv[2])} if len(sys.argv)>2 else None; ERR={'A':float(sys.argv[3]),'C':float(sys.argv[4])} if len(sys.argv)>4 else {'A':.037,'C':.048}; T=.85; out=[]
+C_=pd.read_csv(H+'close/cut_ratio.csv'); C_=C_[C_['T']==T].set_index('arm'); par=lambda s:s.astype(str).str[4:].astype(int)%2
+for a in 'AC':
+    ex=C_.expected[a]*(RESP[a]/F.response[a] if RESP else 1); rest=np.sqrt((C_.err[a]/C_.ratio[a])**2-F.rel_response[a]**2-(C_.data_err[a]/C_.data[a])**2); rr=F.rel_response[a] if not RESP else ERR[a]/RESP[a]
+    BE=[('all',lambda s:np.ones(len(s),bool)),('even runs',lambda s:(par(s)==0).to_numpy()),('odd runs',lambda s:(par(s)==1).to_numpy())]
+    for nm,m in BE:
+        o=ON[(ON.K==a)&(ON.b>=6)&(ON.ntr>=1)]; N=o[m(o.run)].n.sum(); b=B[B.arm==a]; k=b[m(b.run)]; n=(k.fm<T).sum(); nall=len(k); r=R[R.arm==a]; r=r[m(r.run)]; rn=RN[(RN.K==a)&RN.trg.isin(['B','D'])]; nn=rn[m(rn.run)].n.sum(); g=r[r.f<T]; k1,h1=g.tb.between(200,480).sum(),g.tb.between(480,700).sum(); q=1e5*(k1/280*600+h1)/nn; eq=1e5*np.hypot(k1**.5/280*600,h1**.5)/nn; cos=C_.cosmic[a]; d=n/N*1e5-q-cos; ed=np.hypot(n**.5/N*1e5,eq); out.append(dict(arm=a,runs=nm,tracked=N,pairs=n,random=q,random_err=eq,cosmic=cos,data=d,data_err=ed,expected=ex,ratio=d/ex,err_stat=ed/ex,err_common=d/ex*np.hypot(rest,rr)))
+X=pd.DataFrame(out); print(X.round(3).to_string()); X.to_csv(O2+('evenodd.csv' if RESP else 'evenodd_oldresponse.csv'),index=False)

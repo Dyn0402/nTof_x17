@@ -1,0 +1,5 @@
+arm,pose,true_pct,true_err,near_pct,source
+A,"(10,4.5)",0.550,0.013,1.592,side3.py/side4.py
+C,"(10,4.5)",0.664,0.014,1.853,side3.py/side4.py
+A,"(10.9,7.0)",0.536,0.013,1.592,side4.py
+C,"(10.9,7.0)",0.682,0.015,1.853,side4.py

@@ -1,0 +1,14 @@
+source,size,used,comment
+constant from 8Li (A8 +-1 sigma),0.19270298001623587,1,11.5+-1.7 Hz; without any 8Li tau = 30.944
+"capture tail, power law or Maxwell",0.07171447792761931,1,"power 29.801 (chi2 132), Maxwell 29.657 (chi2 130)"
+"capture tail, width of the prior on n",0.05666023910451656,1,"0.25: +0.057, 1.0: -0.012"
+start time,0.06333274546914279,1,18: +0.000 22: -0.119 25: -0.177 28: -0.094 32: -0.067
+"cosmic rays, gain in beam windows",0.025685976456877313,1,"+-1 sigma -0.009 +0.009, uncorrected -0.026"
+"cosmic rays, rate +-2 %",0.025911586852956248,1,
+gain drift of 1 % at 25 ms,0.10923812488628926,1,"recovery 10 ms +0.038, 30 ms -0.109"
+"13B, at most 1.1 % of 12B",0.05336714043955837,1,
+accidental pairs,0.0016248955230118156,1,
+"dead time, bins, clock",0.003,1,
+end of the fit at 65 ms,0.06831546828621171,0,
+constant free (no 8Li input),0.22447505117275668,0,n = 4: 29.954+-0.164; n free 30.357+-0.419
+"exponent free, no prior",0.06082978187648891,0,"29.790+-0.190, n = 4.01"

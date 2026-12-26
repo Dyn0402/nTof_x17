@@ -1,0 +1,95 @@
+ROLE lifetime -- LIFETIMES OF 12B AND OF OTHER NUCLIDES FROM THE FULL n_TOF PULSE TREES      2026-12-26, FINAL, after the referee (ref_life)
+Folder: /media/ucla/work/ntof_pass2/holistic2/lifetime/ (event files: /media/dylan/data/x17/holistic2/lifetime/). The version before the referee is in old_v1/.
+Samples: 94 beam runs 224540-224715 (269,662 pulses, 2.53e5 nominal pulses of 7e12 p), 3,900 windows without protons inside them, 5,670 s of beam-off runs, and two beam pauses (runs 224608-613 and 224678-687).
+A "trigger" is our emulation: a wall group and a plastic bar above their hardware edges within +-38 ns, one per arm in 200 ns. tau = mean life, T1/2 = half-life. (M) measured, (I) inferred.
+
+1. ANSWER IN TEN LINES
+ 1. (M) 12B: tau = 29.5 +-0.3 ms, T1/2 = 20.45 +-0.21 ms. The evaluated value is 20.20 +-0.02 ms (tau 29.14 +-0.03). We are 1.2 sigma high, therefore the data are consistent with 12B.
+ 2. The value is the mean of two fits to the same events: time only 29.70 +-0.28 ms, energy and time together 29.35 +-0.35 ms. THE RESULT IS NOT BLIND. The blinding broke twice, and both the 8Li term and the mean of the two fits were chosen after values had been seen.
+ 3. (M) The 8Li constant is confirmed by two analyses: 11.3 +-1.3 Hz per nominal pulse. It moves the time-only value by -1.2 ms. With an own 8Li constant for each arm the four arms agree (chi2 2.0/3).
+ 4. (M) Gain drift after the flash: dedicated and parasitic pulses have the same gain at 20 ms within 0.10-0.14 %. For a drift proportional to the charge, the mean pulse drifts by 0.2 % or less with an error of 0.2 % (smooth drift). This does not make the error on tau smaller, because tau moves by up to 1.7 ms per 1 % in the fit in energy and time.
+ 5. (M) Cross-check with chamber tracks of A and C: 29.17 +-0.5 ms. It uses part of the same decays, so we do not average it in.
+ 6. (M) Other lifetimes, half-life free: 28Al 2.32 +-0.33 min (2.245), a ~10 s activity 7.4 +-2.0 s (16N 7.13), 8Li 0.86 +-0.5 s (0.839), stopped cosmic muons tau 2.02 +-0.15 us (~2.1 in plastic).
+ 7. (M) 35,100 +-400 triggers above cosmics lie at 8.5-13 MeV and 40-79 ms. This is above every capture line of aluminium (7.72 MeV) and excludes 16N as their source.
+ 8. (M) After the beam stops, a slow activity gives 51 Hz in the walls and 27 Hz in the plastics 60 min after the last pulse. My earlier "~48 min" was wrong: it is at least two activities. The slow one has T1/2 between 107 and 186 min. The value depends on which nuclide is assumed for the faster one.
+ 9. (M+I) 41Ar IN OUR SET-UP IS EXCLUDED as the source. The argon in the chambers and in the 1.4 m3 of air around them gives 0.34 Hz in the walls, 150 times too little.
+10. (I) 56Mn from manganese in the aluminium has the right size, for about 1 % Mn by mass. It is the best candidate, but it is not proven: its spectrum fits badly and we do not know the alloys.
+
+2. TABLE
+ what | size +- error | status | consequence | script
+ 12B, adopted | tau 29.5 +-0.3 ms, T1/2 20.45 +-0.21 ms | likely; 1.2 sigma from evaluated; not blind | late triggers are 12B | below
+ 12B, time only, 3.3-7.5 MeV, 20-79 ms, 8.95e6 triggers | 29.72 +-0.18 (stat, 8Li, tail exponent), total +-0.28; chi2 76/55. My first procedure without 9Li 29.73, referee 29.76 | likely | - | r2/final1d.py, lp.py
+ same, start 18 / 22 / 25 / 28 / 32 ms | 29.72 / 29.47 / 29.37 / 29.42 / 29.46 (+-0.17-0.23) | - | 20 ms was fixed before unblinding | r2/final1d.py
+ 12B, energy and time (referee's fit) | 29.26 +-0.13 from 2.5 MeV, 29.52 +-0.17 from 3.3 MeV; with systematics 29.35 +-0.35 | likely | uses the capture spectrum, not a power law | ref_life/et1.py, et2.py
+ four arms, time only, own 8Li constant | A 29.47 B 29.96 C 29.47 D 29.86 (+-0.3); mean 29.68 +-0.15, chi2 2.0/3 | established | the arm term is dropped from the error | r2/final1d.py
+ 9Li of the present pulse, 0.7 (0-1.3) Hz | -0.04 (0 to -0.08) ms | included | - | r2/final1d.py
+ dedicated / parasitic pulses, energy and time from 3.3 MeV | 29.48 +-0.18 / 29.71 +-0.27 | agree | no effect of the flash size seen | r2/gaincomb.py
+ gain, dedicated minus parasitic, 20 ms against late | -0.02 +-0.10 % (rate and shape), +0.2 +-0.14 % (shape only) | established | drift of the mean pulse -0.1 to +0.3 %, error 0.2 %, if it follows the charge | r2/dgain.py
+ wall gain, 20-25 ms against 42-79 ms, 12B electrons of 8.5-13 MeV | -0.4 +-0.2 % (+-0.2 % cosmics) | established | no effect on the plastic energies; second order for the trigger | r2/wallg.py
+ 12B tau, triggers 8.5-13 MeV from 12 ms | 29.4 +-1.0 ms (stat) | cross-check | 1 % gain drift moves it by 1.7-3.3 ms | main12b.py
+ 12B tau, chamber tracks A+C, 25-74 ms | 29.17 +-0.5 ms. With tail and constant free: 29.36 +-0.57 (referee) | cross-check, not blind | - | dream.py
+ 8Li in triggers of 3.3-7.5 MeV at zero time | 11.3 +-1.3 Hz per nominal pulse (model +-1). Arms A 4.1 +-0.7, B 2.0 +-0.6, C 3.1 +-0.6, D 2.0 +-0.6 | likely | 221 +-25 decays per pulse; the largest cross section gives 82 | const.py, ref_life/regr.py
+ 8Li half-life | 0.86 +-0.5 s; referee 1.19 +-0.51 | likely (signal 4-5 sigma) | - | short.py
+ 28Al half-life, plastics 1.3-2.5 MeV | 2.32 +-0.33 min; amplitude 1.15 +-0.07 Hz per pulse | established | the spectrum ends at the 1.78 MeV line | short.py
+ ~10 s activity, walls | T1/2 7.4 +-2.0 s, 20.7 +-3.0 Hz per pulse | likely 16N | 20F (11.0 s) is not excluded | short.py
+ stopped muons, beam off, 270 decays | tau 2.02 +-0.15 us | established | - | mu2.py
+ slow activity, two beam pauses, 60 min after the last recorded pulse | walls 50.6, plastics 27.2 Hz (+-2 each), equal in the four arms (walls 11-13 Hz each) | established | - | ref_life/pause3.py
+ its half-life, by the assumed middle nuclide | 27Mg: 116 (108-124) min; 11C: 157 (137-186); 27Mg and 11C: 128 (116-147); chi2 1109 / 1112 / 1104 | 107-186 min | the half-life separates neither 41Ar (110) nor 56Mn (155) | r2/mid.py
+ 27Mg in the pause of 6 August | half-life free 13.8 (10.5-17.3) min with a slow part of 114 min, 22 (18-27) min with one of 155 min | open | 27Mg (9.44 min) is possible, not shown | r2/mg27free.py
+ 41Ar expected from our set-up | 71 atoms per pulse (gas 32, window gap 7, air 32): walls 0.34, plastics 0.16 Hz | 41Ar refuted as the source, factor 150 | chamber gas needs no 41Ar correction | r2/slowpred.py
+ 56Mn expected per 1 % Mn in all aluminium parts | 9,700 atoms per pulse: walls 46, plastics 20 Hz | best candidate, open | the data need 1.0-1.1 % Mn, or 1.7-1.8 % if the capsule holds none | r2/slowpred.py, slowfit.py
+ 12B end point | 13.2 MeV, variants to 15.0 | consistency only | - | spec2.py
+ gain in beam windows / beam off | C1 1.103 +-0.010, A1 1.035 +-0.008, others within 2.5 % | likely | cosmics above 8 MeV must not be subtracted without it | gainoff.py
+ yield after an earlier nominal pulse 1.2 s before | +1 to +2 % | established, cause open | equal at all energies, so not a gain change | slow4.py, ref_life/regr.py
+ 214Bi-214Po; 8Li on B4C | nothing in 48 choices; 145 windows only | not measurable | - | bipo.py, b4c.py
+
+ ERROR OF THE ADOPTED 12B MEAN LIFE [ms]: 8Li constant 0.17 | gain drift 0.2 | capture tail and spectra 0.15 | sum 0.3. The pure counting error is 0.06.
+
+3. THE GAIN DRIFT (one hour of work, as asked)
+ - Idea: dedicated and parasitic pulses (1.21 and 0.59 nominal) make the same capture and 12B spectra per proton. Their ratio in energy and time therefore gives the difference of the two gains without a capture model. The flash differs by a factor of 2.
+ - Result: chi2 232/207 with one common rate ratio. The 0.2 % that was asked for is reached, under one assumption: the drift grows in proportion to the charge. If it grew as the square root, the error would be 0.3-0.4 %. A drift that is equal for both pulse types is invisible to this method.
+ - A gain per time slice (knots at 20, 25, 32, 42 ms, zero from 55 ms) in the fit in energy and time: -0.2 to -0.4 % without the constraint, tau 28.93 +-0.29 ms from 3.3 MeV. With the constraint 29.1-29.3 +-0.25 from 3.3 MeV and 28.8-28.9 +-0.18 from 2.5 MeV.
+ - These gains cannot be separated from a capture spectrum that changes slowly with time. I therefore do not take them as a correction. In the time-only fit the same gains move tau by 0.2 ms or less. The adopted mean would move by -0.2 ms at most.
+ - Cosmic muons above 13 MeV reach only 0.7 % per slice, the walls 0.25 %. Neither helps for the plastic gain.
+ - CONCLUSION: 29.5 +-0.3 ms stays. I agree with the referee that the gain drift limits the method.
+
+4. THE SLOW ACTIVITY: 41Ar OR 56Mn
+ - Rate per arm: equal in the four arms. This does not decide, because argon and aluminium are both spread evenly over the arms.
+ - Expected size. The neutron captures per part come from role simroom's Geant4 runs. The same runs reproduce the measured 28Al singles (measured / predicted 0.75 in the walls, 0.97 in the plastics), and I apply these two factors. I simulated the decays of 41Ar and 56Mn in the same geometry and used the recorded pulse list of the hours before each pause for the build-up.
+ - Check by hand: 37 g of argon in the chambers x 0.0100 cm2/g x 80 thermal neutrons/cm2 per pulse = 29 atoms per pulse. Geant4 gives 32.
+ - Model-free: the walls count 0.04-0.05 per decay in or near the chambers. So 51 Hz need about 6,000 atoms per pulse, or 2,200 if all of them sit in the plates next to the walls. This is 6-20 % of all captures in aluminium. A trace gas cannot do it. Manganese captures 28 times as often per gram as aluminium and can.
+ - Spectrum. 41Ar gives nothing above 1.6 MeV in the plastics; the data have 3.4 +-0.4 Hz at 1.6-2.5 MeV and 1.0 +-0.2 Hz at 2.5-4.5 MeV. 56Mn gives the first but not the second (0.03 Hz). It also predicts 5 Hz in the walls at 1.0-1.5 MeV, where the data have -0.4 +-0.7 (both pauses) and 1.5 +-1.3 Hz (29 July). Shape chi2 with 25 % allowed per band, 8 degrees of freedom: 56Mn 44, 41Ar 107; 29 July alone 17 and 43.
+ - Half-life. The referee disfavours 56Mn alone by 11 units of chi2. This holds only if the middle activity is 27Mg. With 11C (20.4 min) instead, the slow half-life is 157 min and the total chi2 is the same within 3 units. HERE I CONTRADICT THE REFEREE.
+ - Limits: the alloys and their Mn content are in none of the documents I searched (docs/, simroom's notes). 1 % is at the upper end of what I know for common structural alloys (from memory, not checked). The 28Al factors carry ~10-15 %. Steel parts were not looked at. Argon outside the 1.4 m3 of the simulated set-up was not evaluated (outside the task).
+
+5. REFEREE'S POINTS
+ Adopted: 29.5 +-0.3 ms; 9Li; 8Li constant per arm and no arm term; larger errors for 28Al, 8Li and the tracks; "~48 min" and "cannot be answered" withdrawn; two long pauses exist.
+ Contradicted: (a) 41Ar as the main slow activity (section 4). (b) "27Mg + 114 (107-122) min" as the only solution. (c) "0.2 % cannot be reached": it is reached for a drift that follows the charge, but it does not make the error smaller.
+
+6. FIGURES (.png and .pdf)
+ fig_b12_decay -- Triggers per ms against the time since the flash for 3.3-7.5 and 8.5-13 MeV, with the time-only fit and its components. Lower panels: data minus fit in standard deviations.
+ fig_other_lifetimes -- Rate after one pulse for 28Al, 16N and 8Li, the muon decay, the slow activity in the two beam pauses, and its energy against 41Ar and 56Mn.
+     The lags in the first 8Li bin are nearly all 1.2 s, although the point is drawn at the centre of the bin.
+ fig_summary -- Left: measured divided by evaluated lifetime. Right: the 12B mean life from both fits, the adopted value and the chamber tracks, on a zoomed axis. 41Ar and 27Mg are not shown, because neither is established.
+ fig_b12_spectrum, fig_al28_spectrum (.png) -- Unchanged: the plastic spectrum at 40-79 ms against simulated 12B electrons; the spectra of 28Al and of the slower activity.
+
+7. PARAGRAPH FOR A PAPER
+ We identify the late triggers by their decay time. The trigger condition is applied offline to the complete pulse list of the scintillators. We use triggers with an energy between 3.3 and 7.5 MeV in the plastic scintillator, and we fit their time distribution between 20 and 79 ms after the gamma flash. The fit contains an exponential decay, a tail from neutron captures, and a constant. The constant has two parts. The rate of cosmic rays is measured with the beam off, and the rate of 8Li decays is measured from its dependence on the earlier proton pulses. Figure X shows the time distribution together with the fit. This fit gives a mean life of 29.7 +- 0.3 ms. In a second fit we use the energy and the time of each trigger. The capture tail is then separated from the decay by its energy spectrum, and no assumption on its time dependence is needed beyond a smooth shape. The second fit gives 29.35 +- 0.35 ms. Both fits use the same events, so we take their mean, and we obtain a mean life of 29.5 +- 0.3 ms, which corresponds to a half-life of 20.45 +- 0.21 ms. This is consistent with the evaluated half-life of 12B, 20.20 +- 0.02 ms. The uncertainty is systematic. It is dominated by the 8Li rate, by a possible change of the gain after the flash, and by the capture tail. The analysis was not blind. The energy spectrum supports the identification. After 40 ms we find 35 100 +- 400 triggers above the cosmic background between 8.5 and 13 MeV, which is above the highest gamma-ray energy from neutron capture in aluminium (7.7 MeV). We therefore conclude that the late triggers are produced by electrons from the decay of 12B. The same data show the decays of 28Al and 8Li, with measured half-lives of 2.32 +- 0.33 min and 0.86 +- 0.5 s. They agree with the evaluated values of 2.245 min and 0.839 s. We also observe an activity with a half-life of 7.4 +- 2.0 s, which is consistent with 16N.
+ References: 12B 20.20(2) ms: ENSDF, Kelley, Purcell, Sheu, Nucl. Phys. A 968 (2017) 71, https://www.nndc.bnl.gov/ensnds/12/B/adopted.pdf. Others: NUBASE2020, https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt (copy in web/).
+
+8. OPEN, AND WHICH EXISTING DATA DECIDE IT
+ - Manganese: the material certificates or drawings of the plates, posts, frames and the capsule. A Mn content below ~0.3 % everywhere would refute 56Mn as the main part.
+ - What makes 1.0 +-0.2 Hz at 2.5-4.5 MeV in the plastics during the pauses. Not known.
+ - 8Li to better than 12 %, and a gain drift common to both pulse types: cannot be answered with our data.
+ - Why the yield per recorded proton grows after an earlier pulse. The pick-up signal shapes (PKUP tree) could decide it. Not looked at.
+
+9. REBUILD (python = /home/dylan/PycharmProjects/nTof_x17/.venv/bin/python)
+ In this folder: ./final.sh, mg27.py, short.py, then in r2/: dgain.py, slicegain.py, gaincomb.py, wallg.py, final1d.py; xargs -P 2 -L 1 bash dec.sh < dec.txt (Geant4, ~10 min; needs /tmp/simroom_build6/mx17_full_sim, built from simroom's g4/); slowact.py, slowpred.py, slowfit.py, mg27free.py, mid.py; then here fig_b12.py, fig_other.py, fig_summary.py.
+ r2/base.py, et.py, pause.py and pause2.py are the referee's code with only the paths changed. Do not run step.sh (its source on lxplus is deleted). final.sh writes the first time-only value (29.73) to result.txt. The adopted numbers of fig_summary.py are typed in by hand.
+ No patch to the repo is needed.
+
+10. NOT DONE, AND LOOKS
+ - Runs 224548, 224558 (late in the reduction) and 224677 (beam before the pause of 6 August, not reduced) are not used. In that pause the amplitudes per pulse of the short nuclides are therefore unknown, and the build-up of the slow one is a slight underestimate.
+ - The expectation for 41Ar (factor > 5 too small) and 56Mn (0.3-1 % Mn) was on the board before the simulation.
+ - Looks in this round: 2 methods x 2 charge laws x 2 energy ranges for the gain; 5 choices of the middle nuclide; 4 source groups x 2 band errors x 2 samples for the spectrum. First round: 6 splits, 6 start times, 4 tail shapes; 9 singles samples; 48 muon and 48 Bi-Po choices.
+ - The session was cut at 04:05. Two decay simulations died and were run again from the start; no partial file was used.

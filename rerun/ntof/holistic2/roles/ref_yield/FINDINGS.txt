@@ -1,0 +1,70 @@
+FINDINGS, role ref_yield (referee of yield, far, csecond), 2026-12-26.  STATUS: FINAL.
+"per pulse" = per 7e12 protons. Offset (dx, dz) = place of the beam-pipe axis from the capsule axis in mm, +x towards D, +z towards A.
+Track data: stage3_r4, runs >= 84, >= 40 ms, own-arm trigger. Simulation: geant's b12test (6e6 decays, true offset (10, 4.5)) and tables/caps (2e6, true offset (6, 0)).
+
+(1) ANSWER
+ 1. VERDICT A (12B 1.9 x the prediction): CONFIRMED WITH ANOTHER ERROR. yield/geom.py puts the centre of the fast beam, not the pipe axis, at the fitted offset. The two differ by 3.6 mm in x.
+    Corrected, the prediction is 603 (not 531) at (10, 4.5) and 708 (not 627) at (6, 0).
+ 2. My measured number is 970 +-100 decays per pulse in the capsule (yield: 1030). I remove 8Li (2 %) and count at the hardware edges; cuts above 3.3 MeV give about 1020, as yield has.
+ 3. At the fixed offset (10, 4.5) the ratio is therefore 1.6, not 1.9. My own joint offset lies further out, where the prediction is 504 (410-617), and the ratio returns to 1.9 (68 %: 1.5-2.4; 95 %: 1.2-3.1). So 1.9 survives, but only because two changes cancel. A value of 1 is excluded at 0.2 % with the errors listed.
+ 4. VERDICT B (pose): WRONG on the tension. The old track fit leaves out an angle spread that the data have (8.6-10.9 mm at the capsule, role far). On simulated tracks with this spread the fit returns dx 2.3 mm too small at a true 10 mm, and 2.8 mm too small at 12 mm. dz is not biased.
+ 5. With the spread in the model, chamber B as a fourth view, and the old production tables replaced by r4, the tracks alone give (9.3, 6.7) +-(1.3, 1.3) from the fit. The arm rates (yield: 13.5, 7.2) agree. There is no 3 sigma tension.
+    The spread explains the shift in dx only. My fit gives dz 5.1 already without it, where yield had 1.5; I did not find the reason, apart from the noise of the old fit (B3).
+    JOINT: dx 10.9 +-1.7, dz 7.0 +-1.5 mm, correlation 0.13. (10, 4.5) is 1.7 sigma away in dz and stays usable.
+ 6. VERDICT C (second tracks): CONFIRMED as an excess, WEAKER on the cause. Plain count: data/simulation 1.11 (A) and 1.42 (C) at the drawn pose, as csecond has. At (10, 4.5), from the mean of two methods (C2), I get 1.28 +-0.09 (A) and 1.39 +-0.09 (C).
+    C/A falls from 1.28 to 1.09 +-0.09. The place of the 12B explains a part of the difference, consistent with all of it, not proven to be all.
+ 7. VERDICT D (far): CONFIRMED, with a smaller number. The three estimates 18+-2, 15.4+-2.4 and 14.3+-2.2 % combine to 16.1 +-1.3 %.
+ 8. The far class is 12B: lifetime 27.9 +-0.5 ms beyond 160 mm. 16N and 8Li would be flat in our window and are excluded as main source. Air cannot make it (thresholds 18.6 and 21.0 MeV, and its 12B would lie along the beam).
+ 9. Scattering in the material that Geant4 has gives 0.10 % of the capsule tracks beyond 160 mm. The data have 1.3-1.9 % (about 1.1-1.7 % after cosmics). The chamber class is still only inferred: energy does not separate it from scattered capsule electrons.
+10. B4C runs (carbon known): 12B relative to the capsule 0.19 +-0.04 measured. A rough model gives 0.12-0.16 with the drawn wrap and 0.07-0.09 with a wrap 1.7 times heavier. This prefers a common factor (cross section x flux) over a heavier wrap at about 2 sigma. It is weak, because the size and place of the disc are not recorded.
+
+(2) TABLE: what | size +- error | status | consequence | script
+ A1 centre of the fast beam from the pipe axis | x -3.55, z +0.30 mm | established | geom.py needs the patch; column.py and the decay-point lists are right | chk_geom.py
+ A2 prediction, corrected with yield's code / my own ray sum | (6,0) 708 / 708; (10,4.5) 606 / 603; (12,6) 526 / 525 | established (for the drawn wrap) | replaces 627, 531, 457 | chk_geom.py, fold_own.py
+ A3 EAR1 input (68.5 per 7e12 p, 0.114 at/b) | my weight gives the paper's kappa 1.565 and its TALYS number 68.4 against 68.1 | established | used correctly | fold_own.py
+ A4 EAR2 fold | 2.18-2.31e7 mb n for eight shapes (yield 2.28e7) | established | - | fold_own.csv
+ A5 beam width at (10,4.5) | x0.8 +18 %, x0.9 +8 %, x1.1 -7 %, x1.2 -14 %; 10 % halo -8 % | likely | best place AND width give 880 +-12 %, so geometry alone could reach 970 only at a pose that tracks and rates exclude | width_scan.csv
+ A6 triggers at time zero | 103.4 per pulse from the DREAM list (239,990 pulses), 101.2 after 8Li; yield's independent 101.4 before 8Li | established | live time and proton count agree to 2 % | ntrig.py
+ A7 triggers per 1000 decays, four arms | 88.2 (b12test), 89.2 (escale), 88.4 (caps), 88.9 (yield) | established | independent of sample and pose within 1 % | accept_own.py
+ A8 capsule decays per pulse | 970 +-100 (edges and gain dominate; 910 with far's 18 % outside, 1020 for higher cuts) | likely | - | accept_own.py
+ A9 prediction at the joint offset | 504, 68 % 410-617 | likely | error: pose 11 %, wrap thickness 11 %, EAR1 10 %, width 8 % | final.py, budget_final.csv
+ A10 measured / predicted | 1.93, 68 % 1.54-2.42, 95 % 1.24-3.05 | likely | the CAUSE is open | final.py
+ A11 B4C / capsule, no-target runs subtracted | 0.189 +-0.042 (last round's normalisation to production; the same period gives up to 10 % more) | likely | see line 10; the efficiency of the disc is a toy (+-15 %), not Geant4 | b4c_toy.py
+ A12 lead runs | 0.67 +-0.08 and 0.85 +-0.04 of the capsule 12B | likely | not a test per gram: lead removes beam | b4c_toy.py
+ A13 other reactions to 12B | 13C(n,d) 16.5, 14N(n,3He) 18.6, 16O 21.0, 15N(n,a) 8.1 MeV thresholds | established (thresholds) | oxygen and 13C of the resin add about 1 %; no other source inside the capsule can give a factor | thr.py
+ B1 closure, fit without the spread | dx bias -0.6 (true 6), -2.3 (10), -2.8 mm (12), 2 fits each | established | the "tracks only" (6.8, 1.5) is biased low in dx | posefit_sys.py 2, fig_closure.png
+ B2 closure, fit with the spread | dx bias -0.6, 0.0, -2.1 mm, scatter 1.6-2.5 mm; dz +0.9 +-1.0 mm | established | tracks alone know dx to about +-2.4 mm, not +-1.5 | same
+ B3 yield's own fit code on simulation | truth (10,4.5): best grid points (14,3), (14,-3), (10,0), chi2 15-16; truth (6,0): (4,3), (4,0) | established | its chi2 is noisy by ~5; it cannot give +-1.5 mm | closure_old.py
+ B4 spread improves the data fit | chi2 24.8 -> 17.2 (34 dof) for four chambers | likely | - | posefit_data.log, posefit_sys1.log
+ B5 variants of the joint fit | dx 10.1-11.8, dz 6.6-8.9 (start, background x0.5, width x1.2, spread x0.7 and x1.3, other sample). Background x1.5 fails (chi2 > 400) and is left out | likely | the closure bias in dz (0.9) is subtracted, the scatter is in the error | posefit_sys1.csv
+ B6 a beam 1.2 times wider | joint chi2 18.3 against 21-23, arm rates chi2 0.7 | open | a hint only; it would lower the prediction by another 14 % | posefit_sys1.csv
+ B7 joint capsule | x -14.8, z -9.5 at y = -35, slopes -0.049, 0.159; pipe axis x -4.5, z -1.8 (before the dz correction) | likely | pose_final.csv holds the covariance of the offset | final.py
+ C1 plain count, drawn pose | A 1.109 +-0.044, C 1.421 +-0.052 (statistics) | established | equal to csecond's 1.11 and 1.43 | csec_count.py
+ C2 effect of (10,4.5) on the expected number | A x0.996 +-0.06 (weights) and x0.84 +-0.05 (true pairs of b12test); C x1.01 and x1.04 | likely | the weights move only the birth place in the wrap, b12test also moves the capsule; I used the mean after correcting the first for the moved capsule (A x0.91, csecond's pose.csv) | csec_count.py
+ C3 true pairs at (10,4.5) | A 0.583 +-0.022, C 0.651 +-0.023 % | established (simulation) | the 0.51 / 0.68 of the claim is not confirmed; csecond corrected it at 16:07 | csec_count.py
+ D1 lifetime by miss distance | near 30.3 +-0.1 (capture tail and 8Li left in), 60-100 mm 28.8, beyond 160 mm 27.4+-0.8, 28.9+-0.9, 27.4+-1.0 ms (A, C, D) | established | 12B; 2.4 sigma short of 29.14 beyond 160 mm, possibly 10 % too much cosmics subtracted | farclass.py
+ D2 median plastic energy, far / near | 0.96, 0.95, 0.91 beyond 160 mm; Geant4: plastic-born 0.93, chamber-born 1.02, scattered capsule 1.00 | likely | a mixture fits; energy cannot name the chamber source | farclass.csv, farclass_g4.csv
+
+(3) FIGURES
+ fig_pose.png  Beam offset from the capsule axis. With the extra angle spread and chamber B the tracks agree with the arm rates.
+ fig_closure.png  Offset returned for simulated tracks of known offset. Without the extra spread the fit is too small above 8 mm.
+ fig_yield.png  Predicted (blue) and measured (red) 12B decays. The corrected prediction rises, and falls again at the joint offset.
+ fig_far_lifetime.png  Lifetime of late tracks against their miss of the capsule. The far tracks live as long as 12B.
+
+(4) OPEN
+ - Cause of the factor 1.9. The B4C runs can decide between wrap mass and cross section x flux only with the size of the disc. That is not recorded, so today it cannot be answered.
+ - Beam width: b12prod (running) gives the statistics to fit it together with the pose from the existing tracks.
+ - Chamber-side source: needs the material list of the frames, or a Geant4 run with carbon in them.
+ - C - A difference of the second tracks: b12prod decides (error of the true pairs falls from 4 to about 2 %).
+
+(5) DELIVERED: patch/geom_pipe_axis.patch (for holistic2/yield/geom.py; repo unchanged). Rebuild: cd here; . ./env.sh; then with $PY
+ simtrk.py; data_r4.py; t1.py; posefit_run.py closure; posefit_run.py data (its rate part: posefit_rate.py); posefit_sys.py 1; posefit_sys.py 2; posefit_bg.py; closure_old.py; fold_own.py; chk_geom.py; ntrig.py; accept_own.py; b4c_toy.py; csec_count.py; farclass.py; thr.py; final.py
+
+(6) NOT DONE, AND LIMITS
+ - Tracks at (12, 6) are the (10, 4.5) sample with weights, not an own simulation. "Digitised" was replaced by the measured resolution.
+ - My "random" closure fits share events between splits, so the scatter is a guide, not an exact error.
+ - The systematic errors of the pose fit (0.7 mm per arm, 0.35 mm per bin) are assumed. chi2 is well below the number of degrees of freedom, so they are rather large.
+ - The rate part uses yield's arm rates (even runs) as input; I did not recount them per arm. All four arms use the 3.3 MeV cut.
+ - The extra spread was put in as an angle error. It comes from far's core width, not from an independent measurement.
+ - The outside share was not refitted. The hall was not modelled.
+ - Looks: 27 pose fits on data and simulation variants were all kept in the csv files; one (background x1.5) is excluded from the joint number, after seeing its chi2.

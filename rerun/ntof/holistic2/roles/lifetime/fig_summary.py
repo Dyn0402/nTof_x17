@@ -1,0 +1,12 @@
+"""fig_summary.py -- final lifetimes: left all nuclides, measured / evaluated; right the 12B values on a zoomed axis -> summary.csv, fig_summary.png/.pdf"""
+import numpy as np,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; plt.rcParams.update({'font.size':10.5,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False})
+# half-lives (muon: mean life); errors are total errors, 28Al 8Li and the tracks with the referee's larger errors
+R=pd.DataFrame([('$^{12}$B',20.45,.21,20.20,'ms'),('$^{8}$Li',.86,.5,.8387,'s'),('$^{16}$N',7.4,2.0,7.13,'s'),('$^{28}$Al',2.32,.33,2.245,'min'),('stopped muons',2.02,.15,2.12,'µs')],columns=['what','value','err','ref','unit']); R['ratio']=R.value/R.ref; R['eratio']=R.err/R.ref; R.to_csv('summary.csv',index=False)
+fg,(a,b)=plt.subplots(1,2,figsize=(12,4.2),gridspec_kw=dict(width_ratios=[1.15,1],wspace=.62)); y=np.arange(len(R))[::-1]; a.axvline(1,color='k',lw=1); a.errorbar(R.ratio,y,xerr=R.eratio,fmt='o',ms=5,color='#2c6fbb',lw=1.4,capsize=3); a.set_yticks(y); a.set_yticklabels(R.what); a.tick_params(axis='y',length=0); a.set_xlim(.3,2.75); a.set_ylim(-.6,len(R)-.2)
+for yy,r in zip(y,R.itertuples()): a.text(1.72,yy,f"{'τ' if 'muon' in r.what else 'T$_{1/2}$'} = {r.value} ± {r.err} {r.unit}  ({ {'ms':'20.20','s':r.ref,'min':2.245,'µs':'~2.1'}[r.unit] })",va='center',fontsize=9.3)
+a.text(1.72,len(R)-.55,'measured  (evaluated)',fontsize=9.3,color='#555'); a.set_xlabel('measured lifetime / evaluated lifetime'); a.set_xticks([.4,.6,.8,1,1.2,1.4,1.6]); a.grid(axis='x',alpha=.2)
+Z=[('fit in time',29.70,.28,'#2c6fbb'),('fit in energy\nand time',29.35,.35,'#2c6fbb'),('adopted, both fits',29.5,.3,'k'),('chamber tracks\n(cross-check)',29.17,.5,'#888')]
+yb=np.arange(4)[::-1]; b.axvspan(29.142-.029,29.142+.029,color='#c0562b',alpha=.35,lw=0,label='evaluated, 29.14 ± 0.03 ms')
+for yy,(l,t,e,c) in zip(yb,Z): b.errorbar(t,yy,xerr=e,fmt='o',ms=5.5,color=c,lw=1.6,capsize=3); b.text(t,yy+.16,f'{t:.2f} ± {e:.2f}' if l[:3]=='fit' or l[:3]=='cha' else '29.5 ± 0.3',ha='center',fontsize=9)
+b.set_yticks(yb); b.set_yticklabels([z[0] for z in Z]); b.tick_params(axis='y',length=0); b.set_ylim(-.6,4.3); b.set_xlim(28.4,30.3); b.set_xlabel('mean life of $^{12}$B [ms]'); b.legend(frameon=False,fontsize=9,loc='upper left'); b.grid(axis='x',alpha=.2)
+fg.savefig('fig_summary.png',dpi=170,bbox_inches='tight'); fg.savefig('fig_summary.pdf',bbox_inches='tight')

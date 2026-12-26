@@ -1,0 +1,91 @@
+errors,output,input,percent,share,total_inputs
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,beam offset,10.843001872122741,0.29124026464131847,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,"capsule position, lean",2.1463348741848347,0.011411620376153486,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,energy scale,0.0,0.0,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,wrap mass,12.09430483467893,0.3623382420450037,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,"12C(n,p) cross section",8.0,0.15853761682134038,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,fast flux of the beam,6.3,0.09831809393185936,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,beam width,5.616941233463753,0.07815416218432475,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,8Li constant,0.0,0.0,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,gain change at 25 ms,0.0,0.0,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",predicted 12B decays,chamber distance,0.0,0.0,20.092030291767994
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,beam offset,0.12290010135729527,0.0005713222068817614,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,"capsule position, lean",0.12631697708611214,0.000603531679011256,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,energy scale,4.807535412390292,0.87422174931531,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,wrap mass,1.815,0.12460339679879687,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,"12C(n,p) cross section",0.0,0.0,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,fast flux of the beam,0.0,0.0,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,beam width,0.0,0.0,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,8Li constant,0.0,0.0,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,gain change at 25 ms,0.0,0.0,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured 12B decays,chamber distance,0.0,0.0,5.141758663628672
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,beam offset,10.786659288815969,0.3020512454560883,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,"capsule position, lean",2.199470001470128,0.012558645296587616,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,energy scale,4.807535412390292,0.06000006105980097,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,wrap mass,10.279304834678928,0.27430530013064464,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,"12C(n,p) cross section",8.0,0.166144772902374,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,fast flux of the beam,6.3,0.10303571932023788,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,beam width,5.616941233463753,0.08190425583426629,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,8Li constant,0.0,0.0,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,gain change at 25 ms,0.0,0.0,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",measured / predicted,chamber distance,0.0,0.0,19.626671147858787
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),beam offset,4.4011291605654765,0.3863288785585835,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),"capsule position, lean",1.524765682875811,0.04636979364695562,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),energy scale,5.237068170778153,0.547022763977314,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),wrap mass,1.0083333333333335,0.020278563817146978,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),"12C(n,p) cross section",0.0,0.0,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),fast flux of the beam,0.0,0.0,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),beam width,0.0,0.0,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),8Li constant,0.0,0.0,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),gain change at 25 ms,0.0,0.0,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",arm ratio (A+D)/(B+C),chamber distance,0.0,0.0,7.0808521670872535
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,beam offset,0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,"capsule position, lean",0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,energy scale,0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,wrap mass,0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,"12C(n,p) cross section",0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,fast flux of the beam,0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,beam width,0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,8Li constant,0.4860636439583812,0.9505636499049571,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,gain change at 25 ms,0.11084745762711865,0.049436350095042804,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)",12B mean life,chamber distance,0.0,0.0,0.4985429017050547
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",beam offset,3.027226703260977,0.8609017093582656,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim","capsule position, lean",0.0,0.0,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",energy scale,1.2,0.13527768758627415,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",wrap mass,0.20166666666666666,0.003820603055460339,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim","12C(n,p) cross section",0.0,0.0,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",fast flux of the beam,0.0,0.0,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",beam width,0.0,0.0,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",8Li constant,0.0,0.0,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",gain change at 25 ms,0.0,0.0,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks A, data/sim",chamber distance,0.0,0.0,3.2626325195125436
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",beam offset,1.668394035680569,0.4608840664294838,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim","capsule position, lean",0.0,0.0,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",energy scale,1.7,0.4785113898138965,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",wrap mass,0.605,0.060604543756619896,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim","12C(n,p) cross section",0.0,0.0,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",fast flux of the beam,0.0,0.0,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",beam width,0.0,0.0,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",8Li constant,0.0,0.0,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",gain change at 25 ms,0.0,0.0,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)","second tracks C, data/sim",chamber distance,0.0,0.0,2.4575523714245633
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,beam offset,4.683711294611485,0.9815355288485681,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,"capsule position, lean",0.0,0.0,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,energy scale,0.5,0.011185767774352127,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,wrap mass,0.4033333333333333,0.007278703377079532,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,"12C(n,p) cross section",0.0,0.0,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,fast flux of the beam,0.0,0.0,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,beam width,0.0,0.0,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,8Li constant,0.0,0.0,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,gain change at 25 ms,0.0,0.0,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",second tracks C/A,chamber distance,0.0,0.0,4.727560604481869
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,beam offset,0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,"capsule position, lean",0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,energy scale,0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,wrap mass,0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,"12C(n,p) cross section",0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,fast flux of the beam,0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,beam width,0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,8Li constant,0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,gain change at 25 ms,0.0,0.0,0.41736227045075125
+"adopted offset (10.9+-1.7, 7.0+-1.5)",angle scale,chamber distance,0.41736227045075125,1.0,0.41736227045075125

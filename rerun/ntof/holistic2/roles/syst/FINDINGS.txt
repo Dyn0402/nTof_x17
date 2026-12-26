@@ -1,0 +1,90 @@
+FINDINGS, role syst, 26 December 2026.  Folder S = /media/ucla/work/ntof_pass2/holistic2/syst/
+"Per pulse" = per 7e12 protons. "Late" = 28-74 ms (triggers) or 26-76 ms (track shapes) after the flash. Runs >= 84 unless stated. M = measured, I = inferred.
+PRELIMINARY = roles csecond, redo, ref_tables were still running at 16:30. Everything of ref_yield is its final version. Beam offset = (10.9+-1.7, 7.0+-1.5) mm, as the lead adopted.
+
+(1) ANSWER
+ 1. The ledger has 88 rows. 38 of them can be compared with an independent measurement or reference. Their pulls have an rms of 1.40 (chi2 74 for 38). My expectation of 1.3-1.6 held.
+ 2. The excess over 1 comes from five numbers above 2 sigma: second tracks in C (+3.8) and A (+2.5), predicted against measured 12B (-3.0), the drift gap of D (-3.4), and the x angle scale of A (-2.3). The other 33 have an rms of 0.92.
+    The first three are open physics or simulation. The gap of D is a known hardware difference. Therefore the quoted errors are in general honest.
+ 3. The 35 comparisons that share an input or the events have an rms of 0.60. They are no independent check. This holds for all 24 trigger edges: both determinations use the same 12B spectrum and the same mV edges.
+ 4. The 12B yield is measured to 10 % and predicted to 21 %. Measured / predicted is 1.84 with my central prediction of 526, and 1.93 with ref_yield's median of 504. In the logarithm this is 2.6 sigma from 1.
+ 5. Dominant input: predicted yield: wrap mass (12 %), then beam offset (11 %). Measured yield: disagreement of the arms (5 %) and energy scale (5 %). Mean life: statistics (0.6 %), then the 8Li constant (0.5 %).
+    Arm ratio: energy scale (5 %), then offset (4 %). Second tracks: digitised sample with random pairs (3-4 %) and response (3.5 %). The beam offset gives only 3 % (A) and 2 % (C). Here my expectation FAILED.
+ 6. The beam offset is the input that ties most results together. If it moves outward, the predicted yield falls, the arm ratio falls towards 1, the excess of A rises and that of C falls. These four numbers must be quoted at one offset.
+ 7. Run-to-run scatter beyond statistics (M): 12B triggers per proton 1.3 %, captures 1.3 %, tracks per own trigger 0.4 (A), 0.5 (C), 1.1 % (D). Second tracks, X-ray points and, in A and C, pointing are constant within statistics.
+ 8. The step of 7 August is +1.8+-0.5 % (12B) and +1.8+-0.5 % (captures) with the scatter in the error. Much of it is run 162, the last run, which is 4.5 % (12B) and 4.8 % (captures) high. Without run 162 it is +1.3+-0.5 and +1.2+-0.5 %.
+    Run 162 is high mainly in A and D, and the plastic signals of A and D are 1.7 and 3.1 % larger there. The proton number is not the cause (silicon monitor +0.2+-0.3 %).
+ 9. Dedicated pulses give 1.1+-0.2 % fewer 12B triggers per proton. The cause is the pulse before (M): the yield rises by 5.0+-0.2 % per unit of earlier charge i8. At equal i8 the difference is +0.4+-0.1 %. Day and night agree.
+10. I found 30 pairs of statements that do not fit together. 19 are decided, 5 are open, 6 are no real contradiction (contradictions.csv).
+
+(2) TABLE: what | size +- error | status | consequence | script
+ A. LEDGER AND PULLS
+ A1 independent pulls | 38, mean -0.11, rms 1.40, five above 2; without these five rms 0.92 | established | errors are honest apart from the five | ledger.py, pulls.csv
+ A2 pulls with a shared input | 35, rms 0.60, none above 2 | established | do not quote them as confirmation | ledger.py
+ A3 12B triggers at zero time, DREAM with dead time against n_TOF digitiser | 103.3+-1.3 against 101.4+-1.5 per pulse | established | live time and matching are right to 2 %. ref_yield finds 103.4 | ledger.py
+ A4 beam offset x, tracks against arm rates | 9.3+-2.4 against 13.5+-1.2 mm, 1.6 sigma | likely | no tension, but the combination is not tight | ledger.py
+ A5 no second measurement | distance of the chambers (no source gives an error, I took 1 mm = 0.4 % on angles), absolute protons, efficiency of B, angle resolution, cause of the triggers without hits | open | must be stated in a paper as not cross-checked | ledger.csv
+
+ B. DERIVATIVES at the adopted offset, change in % (deriv.csv, all inputs)     predicted 12B | measured 12B | arm ratio | second tracks A | C | C/A
+      beam offset x, per mm towards D                                            -5.2          0.0            -2.0        +1.2              -0.5   -1.7
+      beam offset z, per mm towards A                                            -3.6         -0.1            -1.6        +1.4              -0.9   -2.2
+      capsule moved by 1 mm with the beam, x or z                                 0            0.0            -0.5        not evaluated
+      wrap mass, per %                                                           +1.0         +0.15           -0.08       -0.02+-0.17       -0.05+-0.15
+      12C(n,p) cross section or fast flux, per %                                 +1.0          0               0           0                 0      0
+      energy scale of all edges, per %                                            0           +2.0             0          0.6, no sign      0.85, no sign
+      8Li constant, per Hz                                                       mean life -0.09 ms (-0.3 %)
+      chamber distance, per mm                                                   angles 0.42 %. Effect on the yields and pairs not evaluated.
+ B1 correlations through these inputs | predicted 12B with second tracks A -0.53, with arm ratio +0.26; A with C -0.35 | likely | corr_outputs.csv | deriv.py
+ B2 arm ratio at (6,0), (10,4.5), adopted | 1.33, 1.17, 1.10+-0.08 | likely | the excess of A and D is mostly the offset. At the offset from tracks alone it is 1.15+-0.08 | central.csv
+    CAUTION: the adopted offset already uses the arm rates. Only the 1.15 is an independent test (1.7 sigma).
+ B3 predicted 12B at the same places | 709, 606, 526; offset error alone 469-574 | established (for the drawn wrap) | same code as yield, pipe axis at the offset | central.csv
+
+ C. STABILITY (stab_summary.csv, stab_split.csv, prev.csv, fig_stability.png)
+ C1 12B triggers per proton | excess 1.28 % (even 1.28, odd 0.91); per arm A 1.6, B 1.7, C 1.4, D 2.5 % | established | add 1.3 % to any yield | stab2.py
+ C2 arms against each other, run to run | captures r = 0.4 to 0.7; 12B window r = -0.2 to 0.4 | established | captures have a common cause; the late scatter is mostly in the single arms (thresholds), so it is not the proton number (I) | stab2.py
+ C3 tracks per own trigger | A 0.708, C 0.589, D 0.457; excess 0.4, 0.5, 1.1 %; D +2.0+-0.2 % after 7 Aug | established | the triggers without a hit must be in the denominator. Without them the scatter is 1.9-2.7 % | stab2.py
+ C4 dedicated against parasitic, tracks per trigger | +2.3 to +2.6 %; expected from the cosmic share (2.8 against 5.6 %) +2.4 to +2.6 % | established | no effect of the chamber | ded.py
+ C5 dedicated against parasitic, 12B triggers | -1.07+-0.20 %, explained by the pulse before; chi2 of the straight line 96 for 6 | established as an effect, form open | 8Li gives about 1.6 of the 5 % (I). The mean effect on the campaign is +0.9 % | prev.py
+ C6 the same as cause of the run-to-run scatter | 1.30 -> 1.17 % after correction | refuted as the main cause | - | prev.py
+ C7 captures, dedicated against parasitic | -0.4+-0.2 % at 9-12 ms, but -5 % at 8-9 ms in livetime.csv | open below 9 ms | do not compare intensities below 9 ms | stab2.py
+ C8 day against night | 13 runs, 37 quantities, largest 2.5 sigma | established | no effect | stab2.py
+ C10 run 162 against run 158 | 12B triggers A +3.2, B -0.4, C +1.0, D +5.2 %; captures +4.6, +1.8, +0.6, +6.1; plastic signal A +1.7, C -0.2, D +3.1 %; silicon monitor 1.002, pick-up 0.996 of the other runs | likely a gain rise of the plastics of A and D | with yield's sensitivities the gain gives captures +3.3 (A), +4.8 % (D) and 12B +2.2 % in both, i.e. half or more; the rest is open | run162.py
+ C9 signals | wall 0.7-0.9 %, plastic 0.4-0.8 % scatter; gas charge without correction 2.3-3.8 % | established | the plastic scatter alone makes 0.3-0.6 % in the 12B rate | stab2.py
+
+ D. CONTRADICTIONS (all 30 with reasons in contradictions.csv). The ones that matter:
+ D1 decided: 12B prediction 531 (yield) is wrong, 606 at (10,4.5). I reproduced both conventions.
+ D2 decided: "measured 79, predicted 76" (yields, last round) is wrong because of the prediction, not of the measurement.
+ D3 decided: the tension between tracks and arm rates is gone. OPEN: why yield had dz 1.5 and ref_yield 5.1 mm without the extra spread.
+ D4 decided: A and D are not brighter for an unknown reason (B2).
+ D5 decided: 8-12 % tracks from outside the capsule (dedx) is wrong, 4-5 % (far) is right.
+ D6 open: "chamber A is explained" (close, 1.01) against 1.23-1.28+-0.09 now. Random efficiency adds 6 %, response 3 %, offset 11 %.
+ D7 open: Geant4 second electrons "sound to 5 %" (simroom) against 20-35 % more in the data.
+ D8 open: early efficiency of A and C at 10-12 ms, 0.77 and 0.70 (tracks) against 0.97 and 0.99 (dwave). Accidental probes may explain it. Not shown.
+ D9 open: focus scale of A 0.973 against the angle scale from cosmic lines. I keep the lines, because the focus scale changes with the wall condition by 5 to 30 %.
+
+(3) FIGURES
+ fig_pulls.png         Pulls of all quantities (the 24 trigger edges only in the histogram). Blue: independent. Grey: shares an input or the events.
+                       The blue ones are wider than a normal distribution because of five numbers. The grey ones are too narrow.
+ fig_error_budget.png  Contributions to the error of seven results. Blue: inputs shared with other results. Grey: errors of this result only.
+                       "Digitised sample, random pairs" is what remains of csecond's common error after the parts I could compute.
+ fig_stability.png     Triggers per proton and tracks per trigger, run by run. Dashed: 28 July and 7 August. The last point is run 162. The first two points, runs 79 and 81, are not in the means.
+
+(4) OPEN, AND WHAT DECIDES
+ - Excess of the second tracks: b12prod (running) reduces the errors "simulation of true pairs" and the offset part. It does not reduce the response and random part (5 %), so A stays near 3 sigma at best.
+ - Factor 1.9 in the 12B yield: the errors I propagated do not explain it. A wrap 1.9 times heavier would, but that is 7 times its assumed error. Existing data cannot separate wrap mass from cross section times flux (ref_yield, B4C).
+ - Rise of the yield after an earlier pulse: a simulation of the 8Li part and the pick-up signal shapes (PKUP tree, existing) can test it.
+ - Run 162: the part of D's rise in the 12B window that the gain does not give (about 3 %). The pulse spectra of that run (existing) decide it.
+ - Chamber distance: cannot be checked with the data we have.
+
+(5) DELIVERED.  No patch to the repository.
+ ledger.csv, pulls.csv, deriv.csv, central.csv, corr_outputs.csv, budget_joint.csv, budget_full.csv, contradictions.csv, stab_run.csv, stab_summary.csv, stab_split.csv, prev.csv
+ Rebuild: cd /media/ucla/work/ntof_pass2/holistic2/syst; . ./env.sh; for s in c_trig c_trk stab stab2 ded prev step run162 deriv ledger contradictions figs; do $PY $s.py; done      (deriv.py takes 100 s)
+
+(6) NOT DONE, AND LIMITS
+ - Recomputed from tables by me: the rates and fractions of part C, the zero-time rate, predicted and measured 12B at any offset (with yield's column code and ref_yield's acceptance class), all pulls. The other values are read from the tables or FINDINGS of the roles. I did not refit them.
+ - Errors I assigned myself, because no source gives them: chamber distance 1 mm, capsule height 3 and 2 mm, lean 0.03, arm energy scale 2.6 % and common 2 %, beam width 8 %, prediction of the track fraction 3 %, simulated single-track efficiency 0.01. The pulls of these rows depend on them.
+ - No source found for: an error of the proton calibration, an error of the chamber distance.
+ - The derivatives of the second tracks come from the re-weighted library alone; averaged with the direct sample they are smaller. The sign of the energy-scale effect is not known to me. The wrap mass effect has an error larger than itself.
+ - Changes after the first look: tracks per trigger got the triggers without hits in the denominator (first version 1.9-2.7 % scatter); the pulls of yield's track fit were taken out as superseded; the beam offset was moved to the lead's value.
+ - Looks: 37 quantity x arm cells, each with run, half, step and slope, 74 split comparisons, 73 pulls. Among so many about four are expected above 2 sigma by chance. The split into odd and even runs is in stab_summary.csv; odd runs hold 12 % of the sample.
+ - The step of 28 July is outside my run range (only runs 79 and 81 lie before it).

@@ -1,0 +1,18 @@
+{
+ "schema": "ntof_scint_stack/5",
+ "y_convention": "up",
+ "windows": {
+  "on": [
+   -100.0,
+   60.0
+  ],
+  "off": [
+   -560.0,
+   -400.0
+  ]
+ },
+ "mv_per_adc": 0.0306,
+ "n_runs": 2,
+ "n_tracks": 236498,
+ "failed": []
+}

@@ -1,0 +1,124 @@
+ROLE yield -- 12B YIELD FROM CROSS SECTIONS, ARM DIFFERENCES, RISE PER PROTON                      2026-12-26, parts 1 and 2 in one
+Folder: /media/ucla/work/ntof_pass2/holistic2/yield/     Large files: /media/dylan/data/x17/holistic2/yield/     "per pulse" = per 7e12 protons. "Edge" = trigger threshold.
+Main sample: scint's emulated triggers (cand2), 36 sub-runs, 5632 bunches, 5092 nominal pulses, 40-74 ms, beam-off cosmics subtracted. Energies: scint_cal.
+Beam offset (dx, dz) = place of the fast beam relative to the capsule axis in mm, +x towards D, +z towards A. The pose used until now is (6, 0).
+
+1. ANSWER IN TEN LINES
+ 1. The 20 % excess of A and D is a real excess of ELECTRONS. It is not the energy scale, not the counters and not 12B born outside the capsule. It comes, at least for the larger part, from the place of the 12B in the wrap.
+ 2. escale's 12B simulation used the decay points of the DRAWN capsule position with the capsule moved. With the right points the excess is larger, not smaller: (A+D)/(B+C) = 1.34 +-0.02, and 1.39 after the outside 12B is subtracted. escale's edges stay valid (changes <= 0.09 MeV). Its number of 951 decays per pulse does not.
+ 3. The capsule stops 22-29 % of the electrons above 3.3 MeV. An arm therefore sees a decay on its own side of the wrap twice as often as one on the far side (24-26 against 11-13 per 1000).
+ 4. If the fast beam sits further towards D and A inside the capsule, the excess goes away: 1.39 at (6,0), 1.28 at (8,2), 1.20 at (10,3), 1.10 +-0.03 at (12,6). At (12,6) all eight bars agree within 5 %.
+ 5. The tracks alone want (6.8 +-1.5, 1.5 +-1.8), the arm rates alone (13.5 +-1.2, 7.2 +-1.4). Together they give about (10, 4.5) +-(1.3, 1.6). They differ by about 3 sigma, so an excess of 10-15 % is not explained by a pose that the tracks like.
+ 6. The measured yield does not depend on this: 1030 +-100 decays per pulse in the capsule (1020-1045 for all four poses), 1220 +-120 from all places.
+ 7. The prediction does depend on it. It falls from 627 to 531 +-100 atoms per pulse, because the beam passes the wrap less centrally.
+ 8. Measured over predicted is therefore 1.9 +-0.4 (95 %: 1.3-2.9), no longer 1.6 +-0.35. Read as a cross section this is 30 +-6 mb between 14 and 100 MeV, against 15.6 mb from EAR1. Read as wrap mass it needs 1.9-2.3 times the drawn 0.9 mm. Neither reading is shown.
+ 9. The rise per proton is not the proton count and not the beam. The silicon monitor stays constant to 0.3 % and the pick-up falls by 0.9 %, while captures rise by 5 % and 12B by 4 % at matched gain.
+10. The rise is mostly two steps, at 28 July (access for the source calibration) and at 7-10 August. A gain change adds 1-3 %. The rest is in our set-up and is not explained.
+
+2. TABLE
+ what | size +- error | status | consequence | script
+ -- arms A, D against B, C --
+ decay points in escale's simulation | drawn list with a moved capsule; triggers above 3 MeV per 1000 decays A B C D 26.3 21.9 25.3 26.8 instead of 20.2 20.3 20.6 19.7 (+-0.7) | established | closure.py and rates.py of escale must be rerun with b12_cfrp_ear2_pose1225.csv | cmp40.py
+ effect on the energy scale | edges A 3.04 2.88, B 1.69 2.38, C 2.04 2.53, D 2.76 2.15 MeV; changes <= 0.09 MeV | established | scint_cal can stay | newscale.py, scale_change.csv
+ decays needed per arm, all sources, at the edges | even runs A 1311 B 990 C 1030 D 1326; odd 1277 964 1002 1323 (stat +-20) | established for the pose (6,0) | -- | arms2.py
+ excess (A+D)/(B+C) at the edges / 3.3 / 4 / 5 / 6 MeV | even 1.31 1.34 1.32 1.29 1.25; odd 1.32 1.36 1.33 1.31 1.18 (+-.015 .02 .02 .03 .05) | established | a pure count factor, nearly flat in energy | arms2.py
+ H5 energy scale | a scale error that makes 1.34 at 3.3 MeV would make about 2 at 5.5 MeV | refuted | -- | arms2.py
+ H2 counters, cosmic muons | above 2.6 MeV A 5.95 B 5.83 C 5.87 D 5.66 Hz (+-0.07), (A+D)/(B+C) 0.992 +-0.008 | refuted | acceptance of B and C is not low | muacc.py
+ H2 counters, tracks | pointed bar without signal although the wall fired: A 35.0 +-0.7, C 34.9 +-0.7, D 35.9 +-0.8 % (slow electrons included; B not tested) | refuted for A, C, D | -- | trkeff.py
+ H2 counters, capture gammas | above 3.3 MeV A 26.4 B 25.8 C 27.3 D 24.1 per pulse, excess 0.95; 12B on the same cut 1.18 | likely | only electrons differ; the simulated captures (1602 rows) are too few for a ratio per arm | gamacc.py
+ H6 wall cut | excess unchanged with the wall cut at 0.25 MeV; wall peak 0.54-0.56 MeV in data and simulation | refuted | -- | wallcut.py
+ H3 12B born outside | even field gives (A+D)/(B+C) = 0.70 at the edges and 0.88 above 3.3 MeV; spectrum equal to the capsule's within 7 % | refuted as the cause | subtracting it (15.4 % of all triggers) raises the excess to 1.39 | outside.py
+ H4 self-absorption | lost above 3.3 MeV: A 24, B 29, C 26, D 22 % (+-1.3) | established (simulation) | makes the arms sensitive to the side of the wrap | absorb.py
+ own side / far side | 24-26 / 11-13 triggers per 1000 decays | established (simulation) | -- | azim.py
+ H1 place of the 12B | capsule excess 1.39 1.28 1.20 1.10 (+-0.03) at (6,0) (8,2) (10,3) (12,6); odd 1.43 1.31 1.23 1.13 | likely | the pose needs a new fit with both inputs | poses.py
+ eight bars (3 free numbers for the arms) | rms 17, 12, 10, 5 % at these poses, simulation statistics 4 % | likely | supports H1 | bars_pose.py
+ track fit | chi2 for 33 points: best 12-19 near (6-7, 2-3), about 26 at (10,4.5), 37-40 at (12,6); single fits scatter by 5; a 0.7 mm systematic error is assumed | likely | (12,6) is disfavoured, not excluded | posescan.py, jointpose.py, combine.py
+ pose from both | (10,4.5) +-(1.3,1.6); capsule x -15.2, z -8.1 mm at y = -33, beam axis x -5.2, z -3.6 | likely, 3 sigma tension | shifts the capsule by about 3 mm towards B and 2.5 mm towards C | combine.py
+ heavier wrap (mass x 1.6) | excess 1.14 at (10,3) and 1.05 at (12,6); decays needed +7-9 % | open | helps a little, cannot replace the pose | poses.py
+ second handle | csecond: ratio C/A of true second electrons 1.42 +-0.13 measured; simulated 1.15 at (6,0), 1.33 at (10,4.5), 1.43 at (12,6) | likely | points the same way | board, 02:07 and 02:24
+ wall groups | group 1 high and group 4 low in every arm, at every pose | open | a common offset of the wall window or of the height; < 3 % for the total | bars_pose.py
+ -- yield --
+ EAR2 fold, 12C(n,p)12B scaled to EAR1 | 2.28e7 mb x neutrons per pulse; shape +-4 %, normalisation +-7 % | established | replaces 36 mb x 7.4e5 = 2.66e7 | fold.py
+ carbon seen by the beam | 2.75e-5 atoms/mb at (6,0); relative 0.95 (8,2), 0.87 (10,3), 0.73 (12,6) | likely | the largest change of the prediction | geom.py, column.py
+ 12B atoms per pulse, predicted | 531 +-100 (19 %); 627 if the pose is (6,0), 457 if (12,6) | likely | replaces 860 | budget.py
+ 12B decays per pulse, measured | capsule 1030 +-100, all places 1220 +-120 | likely | same as part 1 (1020 +-100), now with confirmed edges | poses.py, budget.py
+ measured / predicted | 1.9 +-0.4; 1.6 at (6,0), 2.25 at (12,6) | likely | below 1 in < 0.1 % of the trials, if the errors listed are complete | budget.py
+ lower limit without any plastic threshold | 773 all places, 654 capsule at (6,0) | established (simulation) | replaces 900 / 762; calo's sample drops bars below 1 MeV | floor.py
+ calo's 12B sample | cut at 1e8 ns loses 3.2 % of the decays | established | its rates per decay are 3 % low | reduce_sim.py of calo
+ rate 40-74 ms | 101.4 triggers per pulse at time zero (even 101.8, odd 99.7); constant to 1 % after division by the decay | established | no capture tail | tbins.py
+ -- rise per proton --
+ silicon monitor per proton | 22-26 July 0.997, 27-28 July 1.001, 7-10 Aug 1.001 (reference 28 July-6 Aug); run rms 0.3 %; its four detectors keep their ratios to 0.2 % | established | slow-neutron flux per proton and beam at the monitor are constant | mon.py, mon_epochs.csv
+ beam pick-up per proton | 1.005 -> 0.996, slow fall | established | limits a drift of the proton count to < 1 %, wrong size for the rise | mon.py
+ step at 28 July, gain divided out | captures +3.6 +-0.3 %, 12B +1.6 +-0.6 %. A 3.6, B 5.8, C 3.9, D 0.3 (captures, +-0.5) | established as a number | see the warning on D in section 4 | rise.py, riseq.py
+ step at 7 August | captures +1.7 +-0.3 %, 12B +2.2 +-0.7 % | established as a number | -- | riseq.py
+ captures against 12B | 28 July: captures rise more, by 2.0 +-0.7 %. 7 August: equal (-0.5 +-0.8) | likely | fast and slow neutrons rise together to ~2 % | riseq.py
+ step against time after the flash | 28 July: 1.5-2.1 % at 1-4 ms, 3.3-3.9 % at 4-20 ms, 1.6 +-0.7 % after 40 ms | open | not a pure efficiency factor | rise.csv
+ plastic gain | +1 to +3 % over the campaign; 1 % gain = 1.5 % captures, 0.8 % 12B | likely | explains about a third to a half of the raw rise | sens.py, last round's drift.csv
+ capsule position | chambers A and C see no step above ~0.5 mm from run_86 on; 22-27 July is not covered | established for 27 July onwards | excludes a capsule shift as the cause of the 28 July step | capsule_b12/stability.csv
+ 28Al activity per proton | 7.63 +-0.10 before, 7.77 +-0.12 Hz after 28 July: +1.8 +-2.1 % | established | cannot tell 0 from 4 % | al28.py
+ triggers without protons | 25.1 +-0.7 Hz before, 24.4 +-0.5 Hz after 28 July | established | no change of the trigger efficiency above ~4 %; not sharp enough for a 3 % step | singles.py
+
+ DECISION ON THE RISE
+ proton monitor: excluded (< 1 %, wrong sign in the pick-up). Beam or moderator: excluded for slow neutrons (< 0.4 %). Beam position at the monitor: no change; at the capsule not measured. Gain: 1-3 % in gain.
+ Capsule moved: excluded above ~0.5 mm for the 28 July step. Remaining: something in the set-up changed at the 28 July access, when sources were put on every plastic bar (INFERRED from the date only).
+
+ WHICH PARTS OF THE 1030 +-100 CHANGED
+ The three changes almost cancel. Right decay points (+22 % against escale's 951), outside share (-15.4 %), pose (-1 %). The edges are now measured, so the old range 1050-1400 for the plastic scale is gone.
+
+ ERROR TABLE, per cent (budget.csv)
+  prediction:  wrap thickness 11 (0.1 mm assumed) | pose and beam offset 8 | EAR1 normalisation 7 | EAR2 flux 6 | carbon density and fraction 5 | shape 4 | beam width 4 | flight path 4 | attenuation 3 | total 19
+  measurement: energy scale 5 | arms that do not agree 5 | choice of the energy cut 4 | outside share 3.5 | electron transport 3 (assumed) | pose 2 | wrap in the absorption 2 | statistics and protons 1.5 | total 10
+
+ OTHER NUCLIDES, atoms per pulse in the capsule CFRP (nuclides.csv), carbon column of the pose (6,0), as 627 for 12B. For the pose (10,4.5) multiply all by 0.85. A thicker wrap scales all up together.
+  8Li   ENDF/B-VIII.0 82, Geant4 Binary 81, Bertini 3.5. One datum near 90 MeV (0.82 +-0.42 mb) is below ENDF. Uncertain by more than a factor 5.
+  16N   33, from the CFRP oxygen. Evaluated against many data below 20 MeV. Air and counters are NOT included.
+  9Li   1.8 to 3.3 (Geant4 only)       12N 0.06 to 0.14 (Geant4 only)       13B < 7 (from 13C if its cross section is that of 12C; ENDF has none)
+  11Be  2.1 to 3.3    9C 0.3 to 0.4    8B 0.8 to 6    6He 7 to 39 (all Geant4 only).  12B from the CFRP oxygen: 4.
+  Geant4's own 12C(n,p)12B is 6-14 mb at 20 MeV against ~50 measured, so its numbers are good to a factor of a few.
+
+3. FIGURES
+ fig_arms.png    Capsule decays that each arm needs, for four places of the beam in the capsule (dots even runs with 5 % calibration error, crosses odd runs, band = 1030 +-100).
+                 The arms come together when the beam moves towards D and A, and the mean does not change.
+ fig_side.png    Triggers per 1000 decays against the place of the decay on the wrap, plastic above 3.3 MeV.
+                 Each arm sees its own side twice as well as the far side.
+ fig_yield.png   Predicted and measured 12B atoms in the wrap.
+                 The better pose lowers the prediction and leaves the measurement.
+ fig_groups.png  Data over simulation for the four wall groups at (10,3), each arm normalised to its own total.
+                 All arms show the same slope, so the cause is common to the arms.
+ fig_xs.png      Cross-section shapes scaled to the EAR1 activation yield, with the n_TOF carbon (n,p) points and the EAR2 flux.
+                 TALYS-1.6 follows the points up to 23 MeV; the points count all protons, so they may lie above 12B.
+ fig_rise.png    Left: triggers per proton at matched gain by period. Right: silicon monitor and beam pick-up per proton, by run.
+                 The counters rise in steps and the beam monitors do not.
+
+4. WHAT REMAINS OPEN
+ (1) The pose. The track fit moves simulated electrons to another place without simulating the capsule material again. A track library from Geant4 at (10,4.5) and (12,6), digitised and fitted like the data, decides whether the tension of 3 sigma is real. geant can make it. csecond's C/A ratio is a third input.
+ (2) The factor 1.9. A thicker wrap, a larger cross section or a wrong beam profile above 1 MeV can each make it. The wrap mass is a document question (data sheet or maker). The data cannot separate the three.
+ (3) The slope over the wall groups, in all arms. A Geant4 scan of the wall offset and of the capsule height decides it.
+ (4) The cause of the 28 July and 7 August steps. WARNING on D: D is flat only after a gain correction of 2-3 %, and its raw wall singles rise by 3-4 % as in the other arms. "D did not change" is not safe.
+ (5) The place of the fast beam cannot be measured independently of the pose with the data we have.
+
+5. TABLES AND REBUILD
+ cd /media/ucla/work/ntof_pass2/holistic2/yield; PY=/home/dylan/PycharmProjects/nTof_x17/.venv/bin/python; export WORK_DATA=/media/ucla/work X17_W_STRIP=35.1 X17_G4_W_MESH=35.1
+ Geant4 (escale's binary /tmp/escale_build/mx17_full_sim, rebuild it from escale/g4 if /tmp was cleared): run_sim.sh with the job lists go1.sh, go3.sh, go4.sh, go5.sh in the large-file folder; decay points from gen/scripts/make_b12_vertex_lib.py there (--beam-offset is the absolute beam position).
+ Private copy of escale's fit with the right 12B sample: escale2/ in the large-file folder; $PY joint.py even; $PY joint.py even u_h=0 (run there with PYTHONPATH=that folder).
+ Part 2, in this order: $PY cmp40.py pA pB; $PY newscale.py; $PY arms2.py drawn; $PY arms2.py right; $PY arms2.py right tables_new; $PY muacc.py; $PY trkeff.py; $PY gamacc.py; $PY wallcut.py; $PY azim.py; $PY beamoff.py; $PY outside.py; $PY posescan.py; $PY jointpose.py; $PY jointpose.py plain; $PY column.py; $PY poses.py; $PY bars_pose.py; $PY combine.py; $PY absorb.py; $PY floor.py; $PY budget.py; $PY figs.py
+ Part 1: for s in beamfast geom fold cache40 tbins rise riseq al28 singles mon g4read nuclides; do $PY $s.py; done      Superseded scripts and tables (old edges): part1/. cells.py stays here because sens.py and tbins.py import it.
+ Tables: arms2_*, poses, bars_pose, outside, azim, absorb, posescan, jointpose, column, scale_change, muacc, trkeff, gamacc, wallcut, budget, fold, geom, nuclides, tbins, rise, riseq, mon, mon_epochs, al28, singles, g4res (.csv), budget.json. Monitor extracts: mon/ (made on lxplus with lx_mon.py).
+ nuclides.py writes only the evaluated rows; the Geant4 rows were added from g4res_fold.csv. mon_epochs.csv was also made by hand from mon.csv.
+ No code patch. The number to change in the repo is the 860 atoms per pulse of rerun/ntof/pass2/pair_deficit/team/physics/boron_yield.py.
+
+6. SOURCES
+ EAR1 activation yield, weight and TALYS-1.6: arXiv:1604.05749 (N = 68.5 +-0.4 +-4.8 per bunch; integral 37 +-3 mb), 1408.6652. Carbon (n,p): 2507.11227, 2604.25437. EAR2 flux: 2505.00042 (10-100 MeV 1.66e6 per pulse, 5.3 % stat, 3.4 % syst; our file gives 1.644e6).
+ ENDF/B-VIII.0 (NNDC), EXFOR tables (exfortables), Geant4 11.4.3 (example Hadr03). There is no published beam profile above 1 MeV; ours is the optical model, which agrees with the PPAC monitor at ~1 MeV.
+
+7. NOT DONE
+ - JEFF and TENDL-2023 were not folded. The JENDL and IAEA sites refuse automated downloads. INCL in Geant4 11.4.3 was too slow; I stopped it. INCL for 12B is from the published curve.
+ - The flash amplitude (flash_pull) was not used, because the counters saturate in the flash. The pick-up and the silicon monitor replace it.
+ - Pressure, temperature and 3He pressure: I found no log in the places I searched, so they are not tested. The time-dependence of the 28 July step is the only handle.
+ - Cosmics before 28 July have only the windows without protons (2.8 %). Counter-born 12B per arm was not subtracted arm by arm; the flat share of 15.4 +-3 % was used.
+ - The analysis choices (windows, cuts, periods) were made on all runs, not on the even half. Even and odd runs were compared only for the absolute rate. Three energy scales, nine yields and three periods were looked at.
+ - Part 2: walls were not refitted with the right decay points; only the plastics were. escale's error variants were not repeated, so its errors are used.
+ - The 3He gas, the aluminium and the wrap were not separated in the absorption; only the whole capsule was removed.
+ - The outside share of 15.4 +-3 % is last round's value. It was not measured again with the new pose. Outside samples used: plastic, liquid, liquid vessel, plastic wrap. Walls and chambers were not ready.
+ - No track test of the counters of B, because its tracks were left out.
+ - Looks in part 2: six hypotheses, five energy cuts, eight simulated capsules. The hypothesis on the side of the wrap came after the counters and the wall cut had failed. The pose was chosen on even runs above 3.3 MeV; odd runs, the bars and the other energies are the check.

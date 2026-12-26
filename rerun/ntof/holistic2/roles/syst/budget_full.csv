@@ -1,0 +1,53 @@
+output,input,percent,shared,total
+predicted 12B decays,beam offset,10.84300187212274,True,20.657436463543164
+predicted 12B decays,"capsule position, lean",2.1463348741848347,True,20.657436463543164
+predicted 12B decays,wrap mass,12.09430483467893,True,20.657436463543164
+predicted 12B decays,"12C(n,p) cross section",8.0,True,20.657436463543164
+predicted 12B decays,fast flux of the beam,6.3,True,20.657436463543164
+predicted 12B decays,beam width,5.616941233463753,True,20.657436463543164
+predicted 12B decays,"flight path, attenuation",4.8,False,20.657436463543164
+measured 12B decays,beam offset,0.1229001013572952,True,9.53612511217216
+measured 12B decays,"capsule position, lean",0.1263169770861121,True,9.53612511217216
+measured 12B decays,energy scale,4.807535412390292,True,9.53612511217216
+measured 12B decays,wrap mass,1.815,True,9.53612511217216
+measured 12B decays,arms disagree,5.0,False,9.53612511217216
+measured 12B decays,choice of the energy cut,4.0,False,9.53612511217216
+measured 12B decays,outside share,3.5,False,9.53612511217216
+measured 12B decays,electron transport,3.0,False,9.53612511217216
+measured 12B decays,"statistics, protons",1.5,False,9.53612511217216
+measured / predicted,beam offset,10.786659288815969,True,21.742727987678833
+measured / predicted,"capsule position, lean",2.199470001470128,True,21.742727987678833
+measured / predicted,energy scale,4.807535412390292,True,21.742727987678833
+measured / predicted,wrap mass,10.279304834678928,True,21.742727987678833
+measured / predicted,"12C(n,p) cross section",8.0,True,21.742727987678833
+measured / predicted,fast flux of the beam,6.3,True,21.742727987678833
+measured / predicted,beam width,5.616941233463753,True,21.742727987678833
+measured / predicted,"measurement, not shared",8.031189202104505,False,21.742727987678833
+measured / predicted,"flight path, attenuation",4.8,False,21.742727987678833
+arm ratio (A+D)/(B+C),beam offset,4.4011291605654765,True,7.30605689904919
+arm ratio (A+D)/(B+C),"capsule position, lean",1.524765682875811,True,7.30605689904919
+arm ratio (A+D)/(B+C),energy scale,5.237068170778153,True,7.30605689904919
+arm ratio (A+D)/(B+C),wrap mass,1.0083333333333335,True,7.30605689904919
+arm ratio (A+D)/(B+C),statistics,1.8,False,7.30605689904919
+12B mean life,8Li constant,0.4860636439583812,True,0.8703706249871349
+12B mean life,gain change at 25 ms,0.1108474576271186,True,0.8703706249871349
+12B mean life,statistics,0.58,False,0.8703706249871349
+12B mean life,capture tail,0.31,False,0.8703706249871349
+12B mean life,start time,0.21,False,0.8703706249871349
+12B mean life,13B,0.18,False,0.8703706249871349
+"second tracks A, data/sim",beam offset,3.027226703260977,True,7.648204476311301
+"second tracks A, data/sim",energy scale,1.2,True,7.648204476311301
+"second tracks A, data/sim",wrap mass,0.2016666666666666,True,7.648204476311301
+"second tracks A, data/sim",response of the reconstruction,3.531786074672049,False,7.648204476311301
+"second tracks A, data/sim",simulation of true pairs,2.425373134328358,False,7.648204476311301
+"second tracks A, data/sim",plastic-born electrons,2.9,False,7.648204476311301
+"second tracks A, data/sim",statistics of the data,1.9769809390141013,False,7.648204476311301
+"second tracks A, data/sim","digitised sample, random pairs",4.144376841322856,False,7.648204476311301
+"second tracks C, data/sim",beam offset,1.668394035680569,True,6.75021424858558
+"second tracks C, data/sim",energy scale,1.7,True,6.75021424858558
+"second tracks C, data/sim",wrap mass,0.605,True,6.75021424858558
+"second tracks C, data/sim",response of the reconstruction,3.4246575342465753,False,6.75021424858558
+"second tracks C, data/sim",simulation of true pairs,2.19941348973607,False,6.75021424858558
+"second tracks C, data/sim",plastic-born electrons,2.9,False,6.75021424858558
+"second tracks C, data/sim",statistics of the data,1.8162799613189908,False,6.75021424858558
+"second tracks C, data/sim","digitised sample, random pairs",3.3542893315752513,False,6.75021424858558

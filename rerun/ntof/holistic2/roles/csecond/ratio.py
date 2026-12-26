@@ -1,0 +1,16 @@
+"""ratio.py -- (d) ln(q_y/q_x) and x_t0-y_t0 of late one-track events: width, and how much of the variance is a fixed function of place, channel, sub-pitch phase, angle, charge, run -> ratio.csv, ratio_map_{A,C}.npz"""
+from simsplit import *; np.set_printoptions(linewidth=200,precision=3,suppress=True); G=.78; out=[]
+h68=lambda v:np.diff(np.percentile(v,[16,84]))[0]/2
+def expl(v,keys,mn=8):   # share of the robust variance explained by the cell mean (unbiased: split halves)
+    d=pd.DataFrame(dict(v=np.clip(v-np.median(v),-4*h68(v),4*h68(v)),h=np.arange(len(v))%2)); g=d.groupby([d.h]+[np.asarray(k) for k in keys]).v.agg(['mean','size']).unstack(0); g=g[(g['size'].min(axis=1)>=mn)]; w=g['size'].sum(axis=1); m0,m1=g['mean'][0],g['mean'][1]; mu=(w*(m0+m1)/2).sum()/w.sum(); return (w*(m0-mu)*(m1-mu)).sum()/w.sum()/d.v.var(),len(g)
+for a in 'AC':
+    e=load(a); e=e[(e.n==1)&(e.x_q_sum>0)&(e.y_q_sum>0)].reset_index(drop=True); lq=np.log(e.y_q_sum/e.x_q_sum).to_numpy(); s=sim(a); X=[json.loads(c) for c in s.cx]; Y=[json.loads(c) for c in s.cy]; ls=np.log([y['q_sum']/x['q_sum'] for x,y in zip(X,Y)]); print(f'\n{a} ln(qy/qx): data median {np.median(lq):.3f} 68half {h68(lq):.3f}; sim {np.median(ls):.3f} {h68(ls):.3f}')
+    k=dict(run=[e.run.astype(str)],x_strip=[np.round(e.x_local/G)],y_strip=[np.round(e.y_local/G)],cell20=[np.floor(e.x_local/20),np.floor(e.y_local/20)],cell5=[np.floor(e.x_local/5),np.floor(e.y_local/5)],cell2=[np.floor(e.x_local/2),np.floor(e.y_local/2)],phase_xy=[np.floor(e.x_local/G%1*8),np.floor(e.y_local/G%1*8)],tan=[np.floor(e.tanx/.05),np.floor(e.tany/.05)],charge=[pd.qcut(e.q_total,30,labels=False)],ftst=[e.x_ftst],acq=[e.tag.astype(str)])
+    for n,z in k.items(): x,m=expl(lq,z); print(f'   {n:9s} cells {m:6d} explains {100*x:5.1f} % of the variance'); out.append(dict(arm=a,quantity='lnqyqx',by=n,cells=m,share=x))
+    for nm,b in (('charge',pd.qcut(e.q_total,8)),('max|tan|',pd.cut(np.maximum(abs(e.tanx),abs(e.tany)),[0,.05,.1,.2,.3,.5])),('chi2y',pd.qcut(e.chi2dof_y,6))): g=pd.Series(lq).groupby(b.reset_index(drop=True),observed=True); print('   by',nm,'median',g.median().round(3).tolist(),'width',[round(h68(v),3) for _,v in g])
+    qs=s.q_total; print('   sim width by charge',[round(h68(ls[(qs>=l)&(qs<h)]),3) for l,h in zip(qs.quantile([0,.25,.5,.75]),qs.quantile([.25,.5,.75,1]))])
+    v=pd.Series(lq).groupby([np.floor(e.x_local/10),np.floor(e.y_local/10)]).agg(['median','size']); v=v[v['size']>40]['median'].unstack(); np.savez(O+f'ratio_map_{a}.npz',x=v.index.values*10+5,y=v.columns.values*10+5,m=v.values)
+    dt=(e.x_t0-e.y_t0).to_numpy(); ok=np.isfinite(dt); dt=dt[ok]; ds_=np.array([x['t0']-y['t0'] for x,y in zip(X,Y)]); print(f'  t0x-t0y: data median {np.median(dt):.1f} 68half {h68(dt):.1f}; sim {np.median(ds_):.1f} {h68(ds_):.1f}')
+    for n,z in k.items(): x,m=expl(dt,[np.asarray(t)[ok] for t in z]); print(f'   {n:9s} explains {100*x:5.1f} %'); out.append(dict(arm=a,quantity='t0x-t0y',by=n,cells=m,share=x))
+    f=e.x_ftst.to_numpy()[ok]; print('   by ftst x',[(int(i),round(np.median(dt[f==i]),1)) for i in np.unique(f)],' by charge',pd.Series(dt).groupby(pd.qcut(e.q_total[ok],5).values,observed=True).median().round(1).tolist())
+pd.DataFrame(out).to_csv(O+'ratio.csv',index=False)

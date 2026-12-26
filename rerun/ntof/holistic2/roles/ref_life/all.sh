@@ -1,0 +1,1 @@
+cd /media/dylan/data/x17/holistic2/ref_life; bash go.sh li8a 100000 8001 3:8; bash go.sh b12a 100000 1201 5:12; bash go.sh li8b 100000 8002 3:8; bash go.sh b12b 100000 1202 5:12; bash go.sh li9 60000 9001 3:9

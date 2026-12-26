@@ -1,0 +1,22 @@
+source,percent
+PREDICTION,
+cross-section integral (n_TOF EAR1 activation),6.992403216476928
+cross-section shape,3.9908735665490753
+EAR2 flux 14-100 MeV,6.3075465629434575
+"capsule pose and beam offset (0.85+-0.07 of the pose (6,0))",8.279928656485334
+beam width above 1 MeV,3.99447493528
+flight path / height,3.685847411685439
+attenuation in the capsule,3.000292071142962
+CFRP density and carbon fraction,4.9998739037718165
+CFRP thickness 0.9+-0.1 mm (assumed error),10.991302243974399
+total prediction,18.911716193956956
+MEASUREMENT,
+"plastic and wall energy scale (2-6 % per bar, partly common)",5.00909305065221
+"cut energy: 987 at the edges, 1045 at 3.3, 1080 at 4-6 MeV",4.004233158367606
+pose in the acceptance (1020-1045),2.0005619807133823
+"arms do not agree fully (10 % rms at (10,3), 4 arms)",5.004715464768416
+share outside the capsule 0.154+-0.03,3.498877696001417
+"Geant4 electron transport, 12B spectrum (assumed)",2.9932567767231895
+"statistics, cosmics, proton number",1.4971788192373225
+wrap thickness in the absorption (0.15 per unit),1.65828260285892
+total measurement,9.829813873753166

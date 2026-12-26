@@ -1,0 +1,65 @@
+{
+ "key": "run_122_stat090_0000",
+ "two_feu_same_stamp": 1.0,
+ "n_raw_events": 97326,
+ "duplicate_ids": 0,
+ "trigger_list": {
+  "raw_only": 0,
+  "list_only": 0,
+  "both": 97326,
+  "time_in_burst_differs": 0
+ },
+ "clock_ratio_minus_1": 0.00011256999826869674,
+ "join": {
+  "bunches": 80,
+  "own_median": 1.0,
+  "own_min": 0.9166666666666666,
+  "neighbour_median": 0.020618556701030927,
+  "neighbour_max": 0.04918032786885246,
+  "best_is_own": 80,
+  "offset_spread_ns": 21.989838453223463,
+  "offset_out": 0
+ },
+ "t_since_flash_minus_mine_us": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "bunch_ratio_sd": [
+  8.580046437345195e-07,
+  1.4509658414329664e-08,
+  1.6343357872330633e-09
+ ],
+ "arm_latency": [
+  -20.22,
+  8.81,
+  1.35,
+  0.0
+ ],
+ "residual_ns": 4.179046522625037,
+ "trig_arm_agree": 0.9982295662437297,
+ "some_arm_mine": 0.9901150781941576,
+ "some_arm_r4": 0.9898200059014458,
+ "no_mm_with_arm_mine": [
+  148,
+  1.0,
+  [
+   0,
+   30,
+   52,
+   36,
+   30
+  ]
+ ],
+ "tracks": {
+  "rows": 11212,
+  "flag_mismatch": 0,
+  "bunch_mismatch": 0,
+  "this_arm_wrong": 0,
+  "time_rel": [
+   -0.00015428069294509683,
+   8.525011878668387e-05,
+   0.00011056349703619794
+  ]
+ }
+}

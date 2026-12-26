@@ -1,0 +1,65 @@
+{
+ "key": "run_162_stat090_0009",
+ "two_feu_same_stamp": 1.0,
+ "n_raw_events": 94608,
+ "duplicate_ids": 0,
+ "trigger_list": {
+  "raw_only": 0,
+  "list_only": 0,
+  "both": 94608,
+  "time_in_burst_differs": 0
+ },
+ "clock_ratio_minus_1": 0.0001115685601495997,
+ "join": {
+  "bunches": 80,
+  "own_median": 1.0,
+  "own_min": 0.8148148148148148,
+  "neighbour_median": 0.02,
+  "neighbour_max": 0.06779661016949153,
+  "best_is_own": 80,
+  "offset_spread_ns": 10.498395638962089,
+  "offset_out": 0
+ },
+ "t_since_flash_minus_mine_us": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "bunch_ratio_sd": [
+  6.961300797029521e-07,
+  3.338864932140512e-08,
+  9.53278731395617e-10
+ ],
+ "arm_latency": [
+  -16.16,
+  9.64,
+  1.28,
+  0.0
+ ],
+ "residual_ns": 4.020776971557374,
+ "trig_arm_agree": 0.9983411667127454,
+ "some_arm_mine": 0.9878352225601327,
+ "some_arm_r4": 0.9872822781310479,
+ "no_mm_with_arm_mine": [
+  141,
+  1.0,
+  [
+   0,
+   25,
+   83,
+   19,
+   14
+  ]
+ ],
+ "tracks": {
+  "rows": 10919,
+  "flag_mismatch": 0,
+  "bunch_mismatch": 0,
+  "this_arm_wrong": 0,
+  "time_rel": [
+   -0.00021139031086880866,
+   8.202588606653904e-05,
+   0.00010931094526855922
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+ROLE ref_life -- REFEREE OF ROLE lifetime (12B MEAN LIFE AND THE OTHER LIFETIMES)                          2026-12-26
+Folder: /media/ucla/work/ntof_pass2/holistic2/ref_life/     Large files: /media/dylan/data/x17/holistic2/ref_life/
+Input: lifetime's event files ev/<run>.npz (94 beam runs, 269,662 pulses, beam-off 5,670 s) and its singles sing/. All fit code is my own. NOT blind: I knew 29.73 and 29.14 ms before I began.
+"A8" = 8Li triggers of 3.3-7.5 MeV in Hz per nominal pulse at zero time. The constant under the 12B is 1.05 x A8. "1D" = fit in time only. "E x t" = fit in energy and time.
+
+1. ANSWER IN TEN LINES
+ 1. The 12B value is CONFIRMED WITH ANOTHER VALUE AND ERROR. I recommend for a paper: mean life 29.5 +-0.3 ms, T1/2 = 20.45 +-0.21 ms. This is 1.2 sigma above the evaluated 29.14 ms, not 2.1 sigma. It must be called "consistent with 12B", not a blind measurement.
+ 2. My 1D fit finds the same events (8,954,332) and the same cosmic rate (14.82 Hz), and gives 29.76 +-0.19 ms (theirs 29.73). There is no arithmetic mistake. Event selection, window ends, dead time and time zero are sound.
+ 3. The new fit in energy and time takes the capture tail from the capture spectrum and does not assume a power law. It gives 29.26 +-0.13 ms from 2.5 MeV and 29.52 +-0.17 ms from 3.3 MeV (statistics and 8Li). It is stable from 16 to 28 ms (29.23-29.29). Its weak point is a gain drift: 1 % at 20 ms moves it by 0.4-0.8 ms.
+ 4. The 8Li constant is CONFIRMED: A8 = 9.1 +-2.5 (windows without protons), 12.0 +-1.5 (regression), together 11.3 +-1.3 Hz; the choice of the model adds about 1 Hz. The E x t fit with the constant free wants 12.9 +-3.1 Hz and no 8Li at all costs 11 units of chi2.
+ 5. 16 Hz is disfavoured (2.9 sigma of the measurements alone, 3.6 with statistics only) but it is not excluded by the time and energy fit. It would give 28.86 ms (E x t) or 29.0 ms (1D).
+ 6. Geant4: an 8Li decay in the wrap triggers 0.95 +-0.01 times as often as a 12B decay, with the same spectrum. 11.3 Hz therefore means 221 +-25 decays per pulse, 0.21 per 12B. The largest cross-section model gives 82, or 156 after the factor 1.9 by which 12B exceeds its own prediction. The smallest gives 3.5. The rate needs the largest model. This is a mild tension, not a contradiction.
+ 7. A term was missing: 9Li (257 ms) of the present pulse. It cannot be seen in windows without protons. For 2-6 atoms per pulse it is 0.4-1.3 Hz and lowers the mean life by 0.02-0.07 ms.
+ 8. Arm A is one of the components, not a real effect. With its own measured 8Li constant per arm, the arms agree (chi2 1.8/3 instead of 11.2/3). Arm A alone: 29.52 +-0.29 ms.
+ 9. The "~48 min activity" is WRONG as one nuclide. Two long pauses of the beam (93-358 min and 65-616 min) show 27Mg (9.44 min) and a slower part of 114 (107-122) min. 38Cl and 116mIn are not needed and neither can be the slow part. 41Ar (109.6 min) fits the half-life; 56Mn alone (154.7 min) is worse by 11 units of chi2, but signal above 1.6 MeV asks for some 56Mn.
+10. 28Al, 16N and muon: confirmed. The samples were changed after seeing values, but all samples agree within errors once 27Mg and the slow activity are in the model. The errors of 28Al (0.33 instead of 0.25 min for the plastics), 8Li (0.5 instead of 0.3 s) and DREAM (0.4-0.6 instead of 0.3 ms) are too small.
+
+2. VERDICT PER CLAIM
+ claim | verdict | my number | script
+ 12B 29.73 +-0.06 +-0.28 ms | confirmed with another value and error | 29.5 +-0.3 ms (section 3) | t1.py, t2.py, et1.py, et2.py
+ 1D central value | confirmed | 29.76 +-0.19 (A8 11.3 +-1.6), chi2 75/55; A8 fixed 29.58 +-0.07; Maxwell tail 29.67 | t2.py
+ start time | confirmed | 1D, A8 fixed: 29.58, 29.39, 29.49 from 20, 25, 30 ms | t2.py
+ beam-off cosmics are a constant | confirmed | flat to 0.5 % over 80 ms (chi2 10.7/15) in all 17 runs | shell check of section 6
+ windows that end early | confirmed, none | plastic counts at 60-79 ms scatter as Poisson; 212 of 269,662 windows are empty (0.08 %, negligible) | t1.py
+ dead time, pile-up, time zero | confirmed | 200 ns merging at < 1.5 kHz is < 3e-4; the zero cancels in an exponential | -
+ pulse normalisation | confirmed | counts per window scatter 1.018 x Poisson around the mean per run and pulse type | t1.py
+ 8Li constant 11.5 +-1.7 Hz | confirmed | 11.8 +-1.3 +-1.0 Hz | regr.py, zero.py
+ yield +1-2 % after an earlier pulse | confirmed, cause open | factor 1 + 0.047 +-0.004 x i8 (+2.3 % at 1.2 s); equal at 2.5-3.3, 3.3-4.5, 4.5-7.5 MeV (5.3, 4.8, 4.5 %), so it is not a gain change | regr.py
+ "~9 triggers expected from the atoms, factor 2" | confirmed with another number | 82 atoms give 5.1, with the factor 1.9 9.6; measured 13.7 +-1.6 | sim.py, zspec.py
+ tail is a power law with n ~ 4 | confirmed with another error | free shape: 0.8 of t^-4 at 32 ms, 0.6-0.7 after 40 ms; n = 4.24 in E x t | et2.py
+ arm spread 0.11 ms in the error table | can be dropped | explained by the constant per arm | t2.py
+ 8.5-13 MeV: 29.4 +-1.0 ms | confirmed | 30.1 +-0.6 from 20 ms, 29.7 +-0.8 from 30 ms (stat; 1 % gain is 1.7-3.3 ms); from 12 ms captures leak in (1.7 +-0.2 % at 20 ms) | hi.py
+ DREAM 29.17 +-0.30 ms | confirmed with another error | tail and constant free: 29.43 +-0.36 (from 20 ms), 29.36 +-0.57 (from 25 ms); it was quoted without the error of the tail | fin1.py
+ 28Al 2.32 +-0.25 min | confirmed with another error | plastics 1.3-2.5 MeV 2.28 +-0.33; walls 0.11-3 MeV 2.31 +-0.22; eight of ten samples 2.1-2.4, the others 2.7 +-0.5 and 3.4 +-1.1 | short2.py
+ 16N 7.4 +-2.0 s | confirmed | 7.9 +-2.1 s, amplitude 23.0 +-2.9 Hz; three wall samples 6.9-7.9; not visible in the plastics | short2.py
+ 8Li half-life 0.86 +-0.30 s | confirmed with another error | triggers 1.19 +-0.51, plastics 0.73-1.17 (+-0.4-0.7) s; signal 4-5 sigma | short2.py
+ stopped muons 2.02 +-0.15 us | confirmed | 2.02 (1.88-2.16) with the same cuts; five other cut sets 2.01-2.27 | fin1.py
+ ~48 min activity | wrong | 27Mg + 114 (107-122) min | pause.py, pause2.py, pause3.py
+ "windows reach back only 50 min, cannot be answered" | wrong | runs 224608-613 and 224678-687 follow the beam for 6 and 10 h | pause.py
+
+3. THE 12B VALUE
+ E x t fit: 14 energy bins 2.5-20 MeV, 1 ms bins 20-79 ms, chi2 789/801. Free: 12B spectrum, capture spectrum (zero above 8.5 MeV), capture time shape (30 % correlated, slope +-0.5 around a power law), cosmic level, A8 (prior 11.3 +-1.3), mean life.
+ With no prior at all on the time shape: 29.34 +-0.33 ms, chi2 750/743. In that fit the data alone fix the mean life; the 8Li prior does not enter, because the split between captures and 12B below 8.5 MeV is then free.
+ Closure, 12 toys each at 28.4, 29.14, 29.73 ms: bias +0.02 to +0.09 ms, not corrected.
+ variation of E x t                              shift [ms]
+ 8Li constant +-1.3 Hz (in the fit error)        0.12
+ A8 = 7 / 16 / 0 Hz                              29.66 / 28.86 / 30.29
+ energy range from 2.5 or 3.3 MeV                29.26 / 29.52
+ gain drift, 10 or 30 ms recovery                data want -0.5 +-0.2 % or -0.2 +-0.2 % at 20 ms: 29.04 or 29.38 (from 3.3 MeV)
+ capture spectrum changes with time              -0.05 +-0.12
+ captures absent above 7.5 instead of 8.5 MeV    -0.28 (chi2 +50: excluded by the data)
+ cosmic level fixed at 1.00 or free              +0.10 / -0.07
+ 8Li spectrum softer by 30 %                     +0.11
+ 9Li 0.7 / 1.5 Hz                                -0.04 / -0.08
+ 13B 1.1 % of 12B                                +0.05
+ end at 65 or 72 ms, energy bins                 < 0.05, coarse bins from 3.3 MeV 29.60
+ Combination: 1D 29.70 +-0.28 (with 9Li) and E x t 29.35 +-0.35 use the same events, so I take the mean and not a weighted average. Error: 8Li 0.17, gain drift 0.2, tail and spectra 0.15 = 0.3 ms.
+ Arms in E x t with a common A8/4: A 29.43, B 29.08, C 29.41, D 29.01 (+-0.19), chi2 about 5/3. Even / odd runs 29.32 / 29.28; parasitic / dedicated 29.35 / 29.26.
+ Per arm A8 (both methods): A 4.1 +-0.7, B 2.0 +-0.6, C 3.1 +-0.6, D 2.0 +-0.6 Hz. Arm A also has 5 % more cosmics above 13 MeV in beam windows than the gain model gives.
+ Sentence for a paper: "The time distribution gives a mean life of 29.5 +- 0.3 ms, which is consistent with the evaluated value of 12B, 29.14 +- 0.03 ms. The error is systematic. It is dominated by the 8Li rate, by a possible gain drift after the flash and by the capture tail."
+
+4. FIGURES
+ fig_energy_time.png -- Triggers per ms split by their energy spectrum into 12B and captures, in every millisecond. The line through the captures is t^-4.24 and is not a fit to the points.
+ fig_tau_summary.png -- All values of the 12B mean life, with statistical and 8Li errors only except for the first two and the last row.
+ fig_a8.png -- The 8Li rate from three measurements and from predicted atoms. The dashed line is 16 Hz. The shaded band is 11.3 +-1.3 Hz.
+ fig_pause.png -- Wall singles of 0.11-1 MeV above the constant in the two long pauses of the beam. The slow part has the same amplitude and half-life in both.
+
+5. THE SLOW ACTIVITY (pause3.py)
+ Free half-life, nine energy bands together: 29 July 107 (94-130) min, 6 August 114 (107-122) min with 28Al and 27Mg in the fit. chi2 at 37 / 54 / 110 / 155 min: 408 / 364 / 342 / 345 (405 points) and 946 / 845 / 772 / 780 (837 points).
+ Amplitude 60 min after the last recorded pulse: walls 48 +-2, plastics 28 +-2 Hz, the same in both pauses and in the four arms (walls 11-13 Hz per arm).
+ Spectrum: mainly below 1 MeV in the walls, with 3.4 +-0.4 Hz at 1.6-2.5 MeV and 1.0 +-0.2 Hz at 2.5-4.5 MeV in the plastics. 41Ar ends near 1.3 MeV, 56Mn has gammas to 2.1 MeV and betas to 2.85 MeV. INFERRED: 41Ar with 56Mn, or 56Mn with a shorter one. The two cannot be separated with these data.
+ 116mIn or 38Cl added to 28Al + 27Mg + 56Mn: consistent with zero in all bands except walls 1.0-1.5 MeV on 6 August (15-18 +-3.4 Hz), which is not seen on 29 July (-1.4 +-4.3). I count it as a flaw of the short components, not as a signal.
+ On 6 August short activities are still visible 65 min after the last recorded pulse. INFERRED: the beam went on in run 224677, which is not in the reduction. Amplitudes of 28Al and 27Mg per pulse can therefore not be derived there.
+
+6. OPEN, AND WHAT CANNOT BE ANSWERED
+ - Gain drift after the flash: 0.2 % at 20 ms limits every method. It needs a reference line in beam at 10-80 ms, and we have none. Cannot be improved with the data we have.
+ - 8Li : 12B to better than 12 %. The two spectra are equal, so energy does not separate them. The excited state of 8Be is a sharp level at 3.03 MeV in Geant4, in nature it is broad; the effect is small against the 30 % test above.
+ - Bar C1 at 8.5-13 MeV has chi2 107/57. No burst and no bad window explains it. It does not enter the main sample.
+ - Cause of the yield increase after an earlier pulse.
+ - The first bins (12-16 ms) do not fit in E x t (chi2 1042/847 even with a free shape). Do not start below 16 ms.
+
+7. REBUILD (cd to this folder; P = /home/dylan/PycharmProjects/nTof_x17/.venv/bin/python)
+ $P redu.py ; $P redu2.py ; bash /media/dylan/data/x17/holistic2/ref_life/all.sh (Geant4, 11 CPU min) ; $P sim.py r1,r2,r3,r4 /media/dylan/data/x17/holistic2/escale/sim/ 12Bmine=b12a,b12b 8Li=li8a,li8b 9Li=li9
+ $P t1.py ; $P regr.py ; $P zero.py ; $P zspec.py ; $P t2.py ; $P et1.py ; $P et2.py ; $P hi.py ; $P fin1.py ; $P pause.py ; $P pause2.py ; $P pause3.py ; $P short2.py (12 min) ; $P figs.py
+ Tables: t2.csv, et_syst.csv, pause2.csv, pause3.csv, short2.csv. No patch to the repo is needed.
+ The check that cosmics are flat was typed in the shell: zero.parquet, beam-off runs >= 224608 without the five bad ones, at most 12 triggers per window, histogram of t in 5 ms.
+
+8. NOT DONE, AND LOOKS
+ - I did not start from the raw trees. Pulse reconstruction, tflash and the trigger emulation in red/ and ev.py were read, not redone. The gains of the beam windows are lifetime's.
+ - Other targets were not used: the reduction holds one target in the runs with a full window. The plastic spectrum against time is used inside the E x t fit, not as a separate handle.
+ - 8Li was simulated in the capsule wrap only. The ratio for decays in the counters is assumed equal.
+ - The configuration of the E x t fit (prior on the shape, 20 ms, bins) was set after its first result with a free shape (29.34) was seen. The error of 0.3 ms and the mean of the two methods were chosen after all values were seen.
+ - Looks: about 60 variants of the 12B fit, 22 of the regression, 18 samples in short2.py, 10 candidate nuclides in up to 4-fold sums.

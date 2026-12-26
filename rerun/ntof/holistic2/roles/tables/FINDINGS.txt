@@ -1,0 +1,87 @@
+NEW TRACK TABLES (stage3_r4), FULL TRIGGER LIST AND PATCH
+Role tables, round 2, 2026-12-26. Folder T = /media/ucla/work/ntof_pass2/holistic2/tables/
+Samples: 293 production and 250 beam-off sub-runs of n_TOF pass 2. "Late" = 26-76 ms after the flash unless stated.
+
+(1) THE ANSWER
+ 1. The new set is complete: 543 sub-runs, 43,140,000 rows, same rows and order as stage3_vt, every old column kept.
+ 2. The HV log of all 543 sub-runs shows one voltage loss during data taking: chamber A, 10 August 05:52:38 to 06:02:13. A's track fraction there is 0.01-0.04 instead of 0.7. No other acquisition is low.
+ 3. The rebuilt flags find 100.0 % of the late A triggers (the old flag 83.1 %). Arms B, C and D were at 99.3-99.9 %. The new trigger-arm flag agrees with `match` in all but 206 of 4 x 24.9 million cases.
+ 4. The wrong-bunch test holds. Late pointing tracks have their own wall and plastic in 98.3 (A), 99.0 (C) and 98.8 % (D). With the next bunch it is 25-26 %, which is accidental.
+ 5. A new bug is fixed: the old flags also counted the control window at +100 us. This gave a false plastic flag to 1.5-2.2 % of the triggers.
+ 6. D can have both a gain correction and an arrival time. Its charge width falls from 0.87 to 0.42 (ln, 68 %), and its time resolution is 64 ns (A 38, C 57).
+ 7. The point-like cut f < 0.85 is stable on halves. Data/12B is 1.01 +- 0.02 and 1.02 +- 0.06 in A, 1.38 +- 0.03 and 1.30 +- 0.08 in C (even, odd runs; common error 0.08 and 0.12). It removes 0.45 (A) and 0.15 % (C) of simulated single electrons.
+ 8. The 291,328 triggers without a hit are 3.1-3.9 % of all triggers after 26 ms and none before 20 ms. Late tracks per trigger were therefore 3-4 % too high for every chamber.
+ 9. Chamber B now has the per-pulse velocity of role bdrift. Its late own-arm tracks fall from 253,000 to 191,000, and the share within 40 mm of the capsule rises from 0.64 to 0.89.
+10. The patch applies to main 9a3a94c4 and its tests pass (38 passed, 3 skipped).
+
+(2) RESULTS   M measured, S simulated, I inferred
+ what | size | status | consequence | script
+ a. Voltage exclusion (M) | A only, 9,249 recorded triggers, 102 gated tracks | established | hv_ok, in gated | hvlist.py, hv4.py
+    scan: 3,212 acquisitions and 16,660 minutes for each of A, C, D, threshold p < 1e-5. The only other low point is run_104/stat090_0016, whose times were missing (now filled).
+    260810_04H59_011 is bad as a whole, _010 in its last part. stat090_0010 is good from its first minute (0.77 +- 0.02).
+ b. C resistive voltage, 369 excursions of 1-4 s (M) | track fraction 0.645 +- 0.013 inside, 0.627 outside; charge -0.9 +- 1.8 % | no effect seen | not excluded | wobble.py
+    D: 13 excursions, 71 triggers; charge -18 +- 8 %, 2.2 sigma, one of four numbers looked at. Too few to say.
+ c. Flags, late efficiency old -> new (M) | A 0.831 -> 1.000, B 0.993, C 0.999, D 0.995 -> 1.000 | established | redo work that used coinc_A or a veto on it | flagval.py, flag_validation.csv
+    own-arm triggers new/old | A 1.15-1.19, B 0.99-1.00, C 0.98-0.99, D 0.98-0.99 | established | C and D fall because trig_ also needs amplitude and 6 ns; coinc_ does not | basum.py
+ d. Tracks per own-arm trigger (M) | changes by less than 0.005 in A, C, D in every slice | established | the old missing A triggers were a random sample | before_after.csv
+ e. Second tracks per tracked own trigger, 26-76 ms (M, raw, no background subtracted) | see table | - | point-like and corner cut removes 23 % (A), 8 % (C), 9 % (D) | before_after.csv
+      slice        A old   new    clean     C old   new    clean     D old   new    clean      [%]
+      26-35 ms     0.535  0.524  0.407      0.494  0.494  0.457      0.259  0.260  0.238
+      35-50 ms     0.528  0.502  0.383      0.429  0.429  0.396      0.242  0.241  0.216
+      50-76 ms     0.495  0.477  0.367      0.443  0.444  0.406      0.233  0.233  0.214
+ f. Pointing, 68 % of the miss distance (M) | A 17.0 -> 16.9, C 18.8 -> 18.7, D 18.2 -> 18.1 mm | established | no real change | late_quality.csv
+    B: 49.5 -> 20.5 mm. For B it is the signed horizontal miss of bdrift, not the distance used for A, C, D.
+ g. Charge width, ln, 68 %, map from the other half of the sub-runs (M) | A 0.395 -> 0.357, C 0.469 -> 0.373, D 0.871 -> 0.420 | established | q_rel | gain.py, gain_test.csv
+ h. Arrival time, odd events (M) | resolution 38 / 57 / 64 ns (A, C, D); the 50 % time has 117 / 169 / 165 | established | t_arr_ns | arrcal.py
+    A track 150-300 ns off time is rejected in 99.5 / 95.1 / 89.9 % at 90 % efficiency.
+ i. The same on digitised 12B (S) | 44 +- 2 (A), 58 +- 2 ns (C), from the two legs of one event | A is 3 sigma above the data | the digitiser draws its start time from data tracks: use leg differences in simulation | simcheck.py
+ j. f cut on halves (M) | even/odd run numbers above; sub-runs A 1.02 / 1.01 (+- 0.03), C 1.35 / 1.40 (+- 0.04) | established | the cut, chosen after seeing the events, holds | cutsplit.py
+    Odd run numbers hold only 12 % of the sample. All use digi's old 12B prediction; csecond's prediction at the measured pose differs.
+ k. False-track corners (M; found on even, confirmed on odd sub-runs) | own wall in 20 % (A corner) and 22-54 % (four areas of B) against 96 and 90 % | established | corner_fake | chi2corner.py
+ l. chi2 excess (S against M) | the simulated median is 0.27 (A) and 1.04 (C) below the data | established | compare chi2_ex only within data, or shift it | sim_check.csv
+ m. Denominators (M) | true rate equal to `trigger`'s livetime.csv within 1.5 % above 1.2 ms, below 0.1 % after 10 ms | established | pass1_tracks.denominators | dencheck.py, denominators.csv
+ n. Join of B (M) | 7,893,132 B rows; 6,197,857 matched, 0 duplicates; 1,656,584 without (bad fit in a view), 38,691 without (no time), 0 unexplained | established | - | b_join.csv
+      The B row count includes beam runs only.
+ o. Why the build stopped (M) | 2 events are split over two acquisition files: run_139/stat090_0002 id 16717, run_158/stat090_0001 id 16682 | fixed | one trigger; allowed for exactly this case, any other tag mismatch still stops the build | build.py split_events
+ p. Rows without a trigger | 49,881, of truncated or empty decoded_root files (mainly run_81/0001, run_124/0006, run_124/0010, run_130/0000) | known since `match` | flags and time are null; they enter no time slice
+
+(3) FIGURES
+ fig_hv_trip.png       Share of late own-arm triggers with a gated track, minute by minute on 10 August. Grey: the excluded time from the HV log.
+   Expected: A falls to zero inside, C does not change. Both are seen.
+ fig_before_after.png  Left: own-arm triggers with the new flags over the old ones. Right: share of them with a gated track, new (full) and old (open).
+   A gains 15-19 %; the share changes only in B, where the gate has a new meaning.
+
+(4) OPEN
+ - D's gain between 8 and 25 ms after the flash. The mean of A and C is used. The charge of the tracks dwave recovers could test it.
+ - D's arrival time, f and chi2 excess have no check in simulation: there is no digitised sample for D. Digitising the existing 12B steps for D would give one.
+ - B has no gain, f or arrival time, and no velocity in beam-off runs. bdrift's B-D lines could give the velocity for part of these hours.
+ - D's x_/y_ charges and chi2 will change if D is re-reconstructed with dwave's common mode. Then feat, gain, arrcal, chi2corner and build must be repeated for D.
+ - Whether f >= 0.85 selects the same objects in A and C: csecond finds that C loses most X-ray points before this cut.
+
+(5) TABLES, PATCH AND REBUILD
+ Track tables    T/stage3_r4 (link to /media/dylan/data/x17/holistic2/tables/stage3_r4, about 30 GB)
+                 export X17_PASS1_VIEW=/media/ucla/work/ntof_pass2/holistic2/tables/stage3_r4
+ Triggers        T/triggers/triggers_<run>_<sub>.parquet, 25,567,702 rows        export X17_TRIGGERS=T/triggers
+ Calibration     T/cal/ ;  HV deviations of every chamber: T/hv_state.csv
+ New columns     t_wall, t_burst_ns, intensity_e10, trig_<arm>, trig_arm, trig_this_arm, liq_<arm>, wall_mv_this_arm, plastic_mv_this_arm, coinc_<arm>_old, coinc_this_arm_old, n_wall_arms,
+                 hv_ok, gated_r3, ln_gain, gain_src, q_rel, t_arr_ns, t_arr_err_ns, x_f, y_f, f_min, point_like, corner_fake, d_early, x_chi2_ex, y_chi2_ex, chi2_ex,
+                 b_quality, b_clean, b_v_cathode, b_v_state, b_v_sd, b_tanx, b_tany, b_sig_tanx, b_sig_tany, b_since_recharge_s, b_since_dip_s, b_miss_mm
+ Changed         wall_/plastic_/coinc_<arm>, n_coinc_arms, coinc_this_arm, ntof_run, gated; times of run_104/stat090_0016
+ Chamber B       gated in beam runs = class I-III and clean; in beam-off runs the old gate. tanx/tany stay null: read b_tanx/b_tany.
+                 clean keeps only the first track of an event, so gated NEVER gives two tracks in B.
+ Times           t_since_flash_ns is on the n_TOF clock in the tracks and on the DREAM clock in the trigger list (1e-4 apart, 8 us at 76 ms). Join on event_id.
+ Patch           T/patch/tables.patch ;  apply: cd /home/dylan/PycharmProjects/nTof_x17 && git apply T/patch/tables.patch
+                 test: python -m pytest sept26_prelim_analysis/tests ;  T/realslim.py compares it with a real slim file
+                 ntof_io.py gets only a note. One flash reference per bunch is applied where the slims are read (ntof_center.py), so the slims need no rebuild.
+                 The patch does not change the default view: X17_PASS1_VIEW still selects it.
+ Rebuild         cd T; . ./env.sh; for s in hv0 hv1 hv2 clock; do $PY $s.py; done; $PY trg.py 0 1; $PY hvval.py; $PY hvlist.py; $PY hv4.py; $PY feat.py 0 1; $PY mk_late.py 0 1;
+                 $PY gain.py; $PY arr0.py; $PY arrcal.py; $PY chi2corner.py; bash runall.sh; $PY basum.py; $PY compare.py; bash mkpatch.sh
+                 (cal/corners.csv is written by hand from corner_scan.csv.)
+
+(6) NOT DONE
+ - No energies in MeV. The tables hold the largest wall group and bar in mV but not which bar it was, and ntof_calorimetry/scint_cal.py needs the bar. Adding it means running trg.py and build.py again.
+ - The 291,328 triggers without a hit have no scintillator flags, because the slims do not hold them. The trigger arm is therefore unknown for 3-4 % of the late triggers.
+ - arrival.json and chi2_ref.csv were made before D of run_104 was added to the features (its files are in stage2/run104_D_L1). The D gain was redone with it.
+ - The second-track numbers in (2)e are raw. Random and cosmic tracks are not subtracted.
+ - Item 2.c for B in the wrong-bunch test: not done, since B's distance to the source is null.
+ - AFFECTED.md analyses were not redone. Nothing was committed, pushed or written to EOS.

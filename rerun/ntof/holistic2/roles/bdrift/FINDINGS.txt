@@ -1,0 +1,106 @@
+CHAMBER B: WHAT HAPPENED TO ITS DRIFT CATHODE, AND WHAT CAN BE RECOVERED
+Role bdrift, round 2, 2026-12-26. Folder: /media/ucla/work/ntof_pass2/holistic2/bdrift/
+Samples: beam runs 79-162 (272 h with a known pulse time), beam-off runs of the same range, HV monitor of all runs (1 Hz).
+"v_state" is the velocity on the pointing scale. The true drift velocity is v_state / 0.958.
+
+==================== 1. THE ANSWER ====================
+ 1. Dylan's first idea is right in substance. The cathode of B was not connected to its supply by a wire. The lead had an open contact somewhere.
+ 2. The cathode was still charged from time to time, because the supply sparked across the open contact. We see 666 recharges in 272 h of beam. 462 of them coincide with a dip of B's drift supply of more than 3 V that lasts 1 s or less.
+ 3. So "charges, then sparks" is the other way round: the spark charges the cathode, and the cathode then discharges slowly. After a recharge it stands at 660-690 V of the 700 V. It falls to half in 1.3-2.2 min when B leaks 1-3 uA on its mesh side, and in about 9 min when B does not leak.
+ 4. The degrader chain is not the cause. It is absent on the bench too, and there B ran at full velocity. A chain of 3 GOhm on a floating cathode would have emptied it in about 1 s. Its absence is what lets B stay charged for minutes.
+ 5. The discharge follows the leakage of B's mesh side and the beam. The likely carrier is positive ions that drift to the cathode (inferred; the current is 0.3-1.7 nA at 500 V, below what the monitor can see).
+ 6. B is useful for 23 % of the beam time (62 of 272 h, cathode above about 200 V). Below that the tracks have no usable angle.
+ 7. In this time the velocity is known pulse by pulse. On held-out data the x angle scale is right to 1-2 %. The spread about the capsule direction is 0.083-0.10 in tan x (A: 0.067) and 0.16-0.17 in tan y (A: 0.136), for cathodes above 300 V.
+ 8. The pass-2 flag `gated` is wrong for B. It rejects about half of B's good tracks, because it expects the column length of 42.6 um/ns. With the flags x_quality_ok and y_quality_ok B has 0.72 tracks per own late trigger when it is charged, against 0.43 with `gated`.
+ 9. Recovered (quality I-III, clean): 199,000 tracks after 25 ms from B's own triggers (307,000 after 12 ms), of which 177,000 point to the capsule within 40 mm. Two-arm pairs gained: 641 with A, 518 with C (after 12 ms) and 751 with D (after 26 ms). For comparison A-C has 13,973.
+10. Correcting the tables gives almost all of the gain. A re-reconstruction of one sub-run with the right velocity made the spread in tan x smaller by 6 +- 2.5 % and in tan y by 3 +- 2 % for quality II-IV, changed nothing for quality I, and added 2-3 % more tracks. I do not recommend it now.
+
+==================== 2. RESULTS ====================
+status: E established, L likely, O open, R refuted.  M measured, I inferred.
+
+ B1 E M  The cathode is recharged in a step. The share of triggers with a track rises from 0.05 to 0.51 within 2 s of a supply dip > 3 V (434 dips, runs >= 84). The first velocity after it is that of 660-690 V. [stack0.py, v0.py, vtime.py]
+         666 recharges; before: v_state median 1.7 (cathode empty), after: 31.6 um/ns; 585 of them are full (> 28 um/ns). [apply.py, recharges.csv]
+         204 recharges have no dip in the monitor. It reads once per second and the pulse is shorter, so dips can be missed (I).
+ B2 E M  The voltage falls as -dV/dt = a (V/500 V)^n. [vtime.py, loss.csv, fig_voltage_time.png]
+            mesh-side leakage   <0.1       1.0        2.0        3.3 uA
+            a [V/s]             0.85(3)    2.89(9)    3.78(11)   4.90(14)
+            n                   2.98(12)   2.50(11)   2.10(10)   2.09(10)
+            chi2 / points       25/24      5/19       3/17       5/16     (8 V added to each point's error)
+            chi2, exponential   357        234        131        148
+         With 340 pF (47 pF to the mesh, about 290 pF to the grounded window; I, from the geometry) a = 0.29, 0.98, 1.28, 1.67 nA at 500 V.
+         Scale error of all voltages: -3 / +6 % (water 0.27-0.35 % by volume, Magboltz; nominal 0.30 %).
+ B3 E M  The decay speed of a recharge rises with the leakage: 0.172(5) at 0.03 uA, 0.65(1) at 1.0, 1.01(2) at 2.2, 1.40(2) at 3.7 uA. No dependence on the proton rate is resolved, within the narrow range that exists (0.16-0.21e13 p/s). [kfit.py, fig_loss.png]
+ B4 L M  Without beam and without leakage the loss is about 7 times slower than with beam at the same voltage: run 105 342 -> 284 V in 34 min, run 151 272 -> 208 V in 77 min, run 149 flat at 116-130 V for 20 h. From B-D muon lines, 60-200 lines per point; the error on each voltage is roughly 15-20 V (estimated, not fitted). [coslines.py]
+ B5 E M  Pulses need more than about 500 V: none in 33 h at 200-500 V, 17 in 51 h at 600 V, 309 in 82 h at 700 V, 1126 in 196 h at 800 V (runs 1-82). At the rate of 700 V, 33 h would have given about 125. This explains why the drift scan of run 58 saw no change of B's column with the set voltage. [sparks.py, fig_loss.png]
+ B6 E M  B's drift supply draws 0.00 uA, A, C and D 0.18 uA through their chains (3 GOhm). [hv.py]
+ B7 E M  Velocity per pulse, held-out half (odd runs, and odd sub-runs of even runs; the pulse's own tracks are not used): slope of tan x against position / expected = 1.00-1.02 for v_state 6-34. Same for all 17 run groups: 0.99-1.03. Tan y came out 2-7 % steep below 300 V; a correction from the tuning half (yscale.py) leaves 0.99-1.025. [test1.py, yscale.py]
+ B8 E M  Independent check with the SiPM wall behind B (four bar groups): the group predicted by the corrected line is hit in 93.0 % (class I), 92.2 % (II), 89.8 % (III), 84.4 % (IV), 73 % (3-5 um/ns). A 95.7 %, C 94.8 %. Where the measured line and the capsule line predict different groups, the measured one is hit in 68(2) / 61(1) / 50(1) % for I / II / III; A 71 %, C 74 %. [wallcheck.py]
+ B9 L M  Independent check with lines B-D. Beam: slope x 0.93(3), 0.95(3), 0.85(3), 0.93(3) and y 0.96(3), 0.93(3), 0.98(3), 0.97(3) for > 24, 18-24, 14-18, 10-14 um/ns. The sample has a contamination that I did not subtract, which lowers the slope. 0.85 is the one outlier in 12 values. Beam-off muons, 11-16 um/ns: x 0.99(2), y 0.95(1). [lines.py, coslines.py]
+ B10 E M False tracks. With |tan| < 0.5, after 25 ms, tracks that miss the capsule by > 60 mm: 6.2 % (I), 6.3 % (II), 7.3 % (III), 10 % (IV), 18-35 % (V). A 4.9 %, C 6.2 %. [clean.py]
+ B11 E M Tracks per own trigger after 25 ms (good fit in both views): 0.72 (I), 0.68 (II), 0.51 (III), 0.30 (IV), 0.09-0.20 (V). A has 0.72 and C 0.60 with their own gate, which also cuts on the angle; B with |tan| < 0.5 has 0.59 (I), 0.54 (II). [perf.py, clean.py]
+ B12 E M The collected charge falls with the voltage: median x+y 4910 (I), 3720 (II), 2370 (III), 1860 (IV) ADC. B's charge must not be compared between classes. I did not separate the causes (shorter visible column, losses in the gas, mesh transparency). [perf.py]
+ B13 O M Position. The residual of B against the D line is about 30 mm wide, because D's angle dominates it. It shows no change of B's reference height with the voltage at the level of 10 mm. The sub-millimetre position resolution of B cannot be measured at n_TOF. [pos.py]
+ B14 L M Re-reconstruction of run_147/stat090_0003 (own triggers after 12 ms; 1039 of class I, 1200 drawn at random from II, III and IV each). One bundle per class: v 29.0 / 18.5 / 11.8 / 7.2 um/ns, Magboltz diffusion for that field, start time fixed to within 15 ns.
+         Spread(new) / spread(pass-2 table), same events, both read with the velocity of the pulse:
+            class      I          II         III        IV
+            tan x      0.995(19)  0.942(33)  0.942(44)  0.900(72)
+            tan y      1.004(20)  0.979(22)  0.958(40)  0.949(59)
+         Tracks per trigger: 0.514 -> 0.527, 0.512 -> 0.521, 0.388 -> 0.398, 0.211 -> 0.218.
+         Control: the production bundle run by me gives the table back (median difference of tan x 0.0000, ratio 1.006(10)). One velocity per class was used, not one per pulse, so a finer grid could gain a little more. [mkb.py, runreco.sh, recocmp.py]
+
+ CIRCUIT MODELS
+ connected cathode, only the field cage missing      REFUTED  predicts 700 V always; we see 120 V for 20 h with the supply at 700 V (run 149). The bench ran without a chain at full velocity.
+ large resistance between supply and cathode         REFUTED  to stay at 120 V it needs > 0.5 TOhm, so a recharge would take minutes; we see < 2 s. It would also charge at 200-600 V, and it gives no supply dips.
+ resistance from cathode to ground                   REFUTED as the main loss: exponential excluded (B2) and the speed varies x6 with leakage and about x7 with beam. A resistance of > 5e13 Ohm is allowed (run 151).
+ missing degrader chain as the cause                 REFUTED  see line 4 above.
+ floating cathode, spark across an open contact,     SUPPORTED by B1-B6. The charge of a supply pulse, about 0.2 uC, equals 340 pF x 600 V (I).
+   slow discharge by positive ions                   The ion part is LIKELY, not proven: I have no calculation that gives n = 2-3. Ion backflow proportional to the field would give n = 1.
+
+==================== 3. FIGURES ====================
+ fig_voltage_time.png   Cathode voltage (left) and drift field (right) against the time since the last recharge, for four leakage classes. Lines: the loss law of B2; dotted: the best fixed resistor to ground, dashed: a connected cathode.
+ fig_trace.png          Three hours of runs 116 and 147. Each point is one pulse; the triangles are dips of B's supply. Most jumps have a dip.
+ fig_loss.png           Left: decay speed of each recharge against B's leakage. Right: supply pulses per hour against the set voltage.
+ fig_performance.png    Test half. Scale of the tangent (before the y correction), spread about the capsule direction with A as reference, and tracks per own trigger, all against the cathode voltage.
+
+==================== 4. WHAT REMAINS OPEN ====================
+ - Where the contact was open, how wide the gap was, and when it opened (between the June bench runs and 1 July): cannot be answered with the data we have.
+ - The capacitance of 340 pF assumes a grounded window: cannot be checked with the data we have.
+ - The exponent n: a field map of the ion paths from the leak spot could test the ion model (Garfield). It changes nothing for the tracks.
+ - The state below about 140 V: the tracks have no lever left. The table gives a value there, but it is not a measurement.
+ - Beam-off runs: the state table covers beam pulses only. For muons the velocity has to come from the B-D lines (coslines.py, 4008 lines). Most of these hours are at 120-200 V.
+
+==================== 5. TABLES AND CODE ====================
+ out/b_tracks.parquet        6.2 M rows, all B tracks of beam runs 79-162 with good fits in both views. Key: run, subrun, tag, event_id, track_id.
+     s_since_recharge, v_state, v_sd, V_cathode, quality (I >= 24, II 14-24, III 8-14, IV 5-8, V < 5 um/ns), clean, tanx, tany (corrected, capsule-frame convention of stage 3), spread_x/y, sig_tanx/y, miss_mm, gated_pass2, coinc_B, wall_B, plastic_B.
+     clean = |tan| < 0.5 in both views, x/y charge ratio within e^0.7, both fits better than no slope by dchi2 > 400, first track of the event.
+     sig_tan is what B adds to A's spread, in quadrature. It is inferred.
+ out/b_bunches.parquet       276,711 beam pulses: voltage, velocity, time since recharge, leakage, quality.
+ out/b_acquisitions.csv      per sub-run: hours and clean tracks in each class, recharges, leakage.
+ Counts (own trigger of B):
+     class  hours   tracks>=12ms   clean>=12ms   clean>=25ms   clean, pointing, >=25ms   old `gated`, >=25ms
+     I        7.5       68,663        51,064        33,011               29,715                 23,058
+     II      20.5      174,862       122,630        79,402               71,204                 47,966
+     III     33.8      220,898       133,289        86,458               75,663                 67,779
+     IV      37.9      147,642        67,247        43,486               35,905                 43,280
+     V      172.7      266,413        34,645        21,447               13,245                 59,484
+ Pairs (pairs2.csv), both tracks within 40 mm of the capsule axis, >= 12 ms (D: >= 26 ms):
+     class   B-A   B-C   B-D   two clean-angle B tracks
+     I        87    83   127    88
+     II      262   193   321   165
+     III     292   242   303   143
+     IV      209   177   190    54
+     reference: A-C 13,973; A-D 1,390; C-D 1,053.  No background is subtracted, in B's pairs or in the reference.
+ HOW TO USE: quality I-III and clean; do not use `gated` for B. Take the efficiency from the class, never one number per run.
+ REBUILD:  cd /media/ucla/work/ntof_pass2/holistic2/bdrift; . ./env.sh; for s in hv build times ev2 sparks hmm apply test1 perf deliver pairs2 vtime kfit wallcheck clean figs; do $PY $s.py; done
+     (test1.py output goes to test1.log, which figs.py reads; ev2 needs the match/ tables of the first round.)
+ No patch of the repository code is delivered. pass1_tracks can join out/b_tracks.parquet on the key; the `gated` definition for B lives in the bundle (velocity window) and would need v per pulse.
+
+     Re-reconstruction test: $PY mkb.py; bash runreco.sh I base; for c in I II III IV; do bash runreco.sh $c new; done; $PY recocmp.py   (ev_II/III/IV.txt were thinned to 1200 events, seed 1; mkb.py writes the full lists again.)
+     runs/ holds 3.2 GB of waveforms copied from EOS for this test. It can be deleted.
+
+==================== 6. WHAT I DID NOT DO ====================
+ - No background subtraction for the pairs, and no fit of the lines' contamination.
+ - No efficiency by tag-and-probe with D. The numbers are tracks per own trigger.
+ - No correction of B's position or of its map; no beam-off table.
+ - The tuning half is the even sub-runs of the even runs (126 of 275 sub-runs), not all even runs, because most odd runs are beam-off or low-leakage runs. The gate change (line 8) was found on runs 116, 118, 147 and 156 of both halves, so it is not a blind choice; the performance table was then made on the test half.
+ - Looks: about 12 slices in velocity, 17 run groups, 4 leakage classes, 12 line slopes. One value (B9, 0.85) is 3-4 sigma low and I have no explanation for it.

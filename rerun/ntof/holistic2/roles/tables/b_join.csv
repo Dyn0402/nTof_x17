@@ -1,0 +1,14 @@
+,rows
+b_rows,7893132
+b_matched,6197857
+b_unmatched_bad_fit,1656584
+b_unmatched_no_time,38691
+b_unmatched_other,0
+b_gated,385209
+n_tracks,43140000
+n_gated,7893182
+n_gated_r3,9396332
+rows_without_trigger,49881
+split_event_rows,2
+time_filled,12530
+rows_ACD_without_profile,130831

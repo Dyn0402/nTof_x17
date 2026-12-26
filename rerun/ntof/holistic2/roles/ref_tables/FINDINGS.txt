@@ -1,0 +1,104 @@
+ref_tables -- referee of the track tables r4 and of the recovered chamber B.  26 Dec 2026.
+M = measured here, I = inferred.  Errors are statistical unless stated.
+
+1. ANSWER
+ 1. r4 is fit to be the default view for A, C and D (D from 26 ms), after the patch of section 5 and with the warnings below.
+ 2. Chamber B is usable for finding tracks and pairs. It is not yet verified as an angle measurement better than about 5 %.
+ 3. Coincidence flags, bunch join, trigger list and voltage exclusion: confirmed with own code from the raw files.
+ 4. One bug in B: in 3 sub-runs 634 bunch numbers occur twice, and the second pulse got the velocity of the first one. 2,081 gated tracks (0.5 %) are affected. The patch sets B to null there.
+ 5. denominators(arm='B') counted all 277,344 pulses, but gated B exists in 63,705. A rate of B was 4.4 times too low. Patched.
+ 6. n_arm misses the triggers without a hit: 2.4-3.1 % in A, 2.9-3.7 % in C, 2.4-3.0 % in D, 4.7-5.8 % in B. Patched as n_arm_all.
+ 7. t_arr_ns is right for late tracks and wrong for early ones. A random rate may be taken from the late side only.
+ 8. q_rel of D at x = 0-48 mm is (23+-4) % lower from run 133 on. A and C are stable.
+ 9. The B-D slope 0.85 becomes 0.90+-0.02 with D from 26 ms. The remaining difference has no explanation. Cannot be decided.
+10. The default view (stage3_vt) gives unchanged numbers.
+
+2. TABLE
+ item  what                                                             size                              status       script
+ 1  flags coinc_A/B/C/D that differ, 91,197 triggers, 13 sub-runs       5.5 / 7.7 / 12.1 / 20.8 per 1e5   established  flags.py, sum1.py
+ 1  flags trig_A..D that differ (nearly all at the threshold)           11 / 4.6 / 4.8 / 7.0 per 1e4      established  flags.py
+ 1  bunch match: own bunch against best neighbour, 1,026 bursts         >= 0.815 against <= 0.079         established  flags.py
+ 1  beam-off: flags are null in all 250 sub-runs, nothing to compare    -                                 established  cosflags.py
+ 2  trigger list against another DREAM FEU, 13 sub-runs                 0 missing, 1 extra                established  flags.py
+ 2  gated tracks not in the denominator (A, C, D, 1.05-74 ms)           5 of 7,260,836                    established  den.py
+ 2  live fraction 12-74 ms, own emulation                               agrees within 3-5 %               likely       live.py
+ 2  live fraction 8-12 ms, own emulation                                4-8 % lower than theirs           open         live15.py
+ 3  voltage loss with triggers in A, C, D                               one: A, 10 Aug 05:52:38, 423 s    established  hv.py
+ 3  C resistive voltage: excursions of 5-60 s (tables says 1-4 s)       54, down to 517 V of 525          established  hv.py
+ 4  q_rel against run, hour, time since flash (A, C)                    flat within 0.2 %                 established  gainf2.py
+ 4  q_rel of D, x = 0-48 mm, runs >= 133 / runs <= 132                  0.77 +- 0.05 (16-32 mm .76(2))   established  dgain.py
+ 4  share of D late tracks in that band                                 2.6-3.0 -> 4.6-5.2 %              established  gainf2.py
+ 4  real single tracks lost by point_like, |tan| > 0.1                  A .09-.14, C .07-.08, D .07-.13 % established  gainf3.py
+ 4  same, |tan| < 0.05                                                  A .32(8), C .17(14), D .84(27) %  established  gainf3.py
+ 4  same for pairs at |tan| < 0.05 (A)                                  20 +- 15 %                        open         gainf3.py
+ 5  t_arr in-time width A / C / D                                       37 / 56 / 63 ns, pull 1.00-1.01   established  arr2.py
+ 5  t_arr of tracks 40-450 ns late                                      offset <= 19 ns                   established  arr2.py
+ 5  t_arr of tracks 150-300 ns early                                    reads ~110 ns too late            established  arr2.py
+ 5  90 % cut rejects 150-300 ns early / late                            A 89/98, C 62/95, D 62/86 %       established  arr2.py
+ 6  default view, 24 sub-runs compared by value                         only declared columns differ      established  same.py, use.py
+ 7  spread of tan x about the capsule direction, B I/II/III/IV          .075 .078 .087 .105 (A .068 C .075) established wall2.py
+ 7  scale of B against the wall-group edges, I/II/III                   1.14 1.12 1.08 (+-.02 stat)       open         wall2.py
+ 7  pointing slope of B, I/II/III (A .958, C .958)                      .942 .939 .929 (+-.002)           established  point.py
+ 8  pointing slope, 2-20 s and > 320 s after a recharge                 .948(3) -> .926(1)                established  point.py
+ 8  B tracks at the capsule without own wall, per trigger of another arm 3.8-6.0 per 1e4 (A,C,D: 4.4-8.6) likely      bbias.py
+ 8  B tracks with the velocity of another pulse                         2,081 gated, 3 sub-runs           established  wrongpulse.py
+ 9  B-D slope x, 14-18 um/ns, D from 26 ms                              0.898 +- 0.020                    established  bd3.py
+ 9  same, the 12-26 ms lines alone                                      0.76 +- 0.13                      likely       bd3.py
+ 9  mean of all velocities, x / y (A-C lines: .969-.985)                .955(12) / .953(11)               established  bd3.py
+
+ Verdicts:
+ (1) confirmed.  (2) confirmed for A, C, D; wrong for B, patched.  (3) confirmed; the excursions of C are longer than stated.
+ (4) confirmed for A and C; wrong for D at x = 0-48 mm (documented in the patch, not corrected).
+ (5) confirmed for late tracks; wrong for early ones (documented in the patch).  (6) confirmed.
+ (7) resolution and class order confirmed; the scale cannot be decided to better than about 10 % with the wall.
+ (8) no large fake-pair excess; a 2-3 % angle-scale change with the time since the recharge is measured.
+ (9) cannot be decided.
+
+ Notes on (7)-(9):
+ - My expectation for the scale in (7) was 5 %. It FAILED. The reference is the reason why I cannot call it a fault of B: with the same method A and C differ from each other by 8 % bare and by about 15 % at equal spread.
+ - The velocity of B is itself fitted to tracks that point to the capsule. The pulse's own tracks are excluded, but neighbouring pulses are not. Therefore the spread and the pointing slope are not fully independent of the calibration. The walls and the B-D lines are.
+ - Class and time since the recharge are correlated. Inside class II the slope still falls, .947(2) to .935(2).
+ - In (8) the cut is b_miss_mm for B and dca_source_mm for A, C, D. The two are not the same, so the test excludes a large excess only.
+ - gated B keeps the first track only. A pair inside chamber B is therefore always hidden.
+ - (9): the 14-18 bin is about 3.5 sigma below the other four x bins (chi2 13.8 for 4). The y view of the same events gives .976(26). Both views share one velocity, so a velocity error is unlikely (I). It is low in even and odd runs, early and late runs. I looked at 5 velocity bins in 2 views, twice in time, plus 12 sub-samples.
+
+ WARNINGS for a user of r4
+ a. Read B through b_tanx, b_tany. tanx is null for every gated B track.
+ b. For B drop b_v_sd > 3 um/ns and b_since_recharge_s < 2 (1.2 % of the tracks). Add 3 % scale error in x.
+ c. trig_this_arm is False, not null, where the flags are missing (all beam-off sub-runs). Not patched.
+ d. Do not use q_rel of D at x = 0-48 mm across run 132/133.
+ e. Do not use a symmetric window in t_arr_ns.
+ f. candidate_filter.arm_flags changed on main. Rebuilt stage-1 flags are new even with the default view.
+ g. Role dwave builds r5 from r4. It needs the bunch fix too if it copies the b_ columns.
+
+3. FIGURES
+ fig_arrival.png    Median t_arr_ns against the time of the wall hit of the same arm. Late tracks follow the line; early tracks saturate near -150 ns.
+ fig_d_gain.png     Median q_rel of D against x for two run ranges. Only the band x = 0-48 mm changes between them.
+ fig_b_quality.png  Left: angular spread of B by class, with A and C as lines. Right: pointing slope and spread against the time since the recharge.
+ fig_bd_lines.png   Slope of tan of B against the B-D line by drift velocity. The band is the same method on A-C lines.
+
+4. OPEN
+ - Slope at 14-18 um/ns: about 400 lines exist, all are used. Cannot be answered with the data we have.
+ - Scale of B to 5 %: Geant4 12B tracks propagated to the walls of A, B and C would give the expected edge lever of each arm. Existing samples can decide it.
+ - Live fraction at 8-12 ms: the raw n_TOF files of more sub-runs can decide it (my emulation may count accidentals).
+ - Cost of point_like for pairs at |tan| < 0.05: the digitised pairs of role csecond can decide it.
+ - Drift of the B slope with the time since the recharge: the r4 data can give a correction. I did not make one.
+
+5. PATCH
+ patch/ref_tables.patch, against main 7e2586e4. Not applied to the repository, nothing committed.
+  pass1_tracks.py   b_usable(); denominators(arm='B') on charged pulses only; n_arm_all; nomap() keeps the gate of B
+  trackcols.py + cal/b_bad_pulses.csv   B null where a bunch number occurs twice in a sub-run
+  PARAMETERS.md     early side of t_arr_ns; D gain band
+ Test:     bash /media/ucla/work/ntof_pass2/holistic2/ref_tables/testpatch.sh   (38 passed, 3 skipped; rebuild reproduced)
+ Rebuild:  REPO_DIR=<repo with the patch> bash /media/ucla/work/ntof_pass2/holistic2/ref_tables/rebuild3.sh <output folder>
+ Rebuilt files: r4_fixed/ (3 sub-runs). They must be copied to stage3_r4 by its owner. Only B columns and gated of B differ; A, C, D are identical.
+ The patch reads bdrift/out/b_bunches.parquet from ucla ($X17_B_BUNCHES). That table needs a permanent place.
+
+6. NOT DONE
+ - No correction of the D gain map, of t_arr for early tracks, or of trig_this_arm.
+ - No fix in bdrift/times.py itself. The patch removes the ambiguous pulses instead of recovering them.
+ - The plastic bars were only checked for order (correlation with x .80-.84 in all classes), not for an edge.
+ - The y angle of B was tested with B-D lines only. b_sig_tanx, b_sig_tany were not verified.
+ - No odd-run-only result for (9) with enough lines (62).
+ - Board corrections: my 16:33 and 16:37 entries were partly wrong and are corrected at 16:43.
+ - raw/ (3.9 GB) and cache/ (2.5 GB) are mine and may be deleted.

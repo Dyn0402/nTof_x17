@@ -1,0 +1,13 @@
+--- a/geom.py	2026-12-26 16:20:48.975938600 +0100
++++ b/geom.py	2026-12-26 16:20:48.984013200 +0100
+@@ -4,8 +4,8 @@
+ S=np.array([-35,-34,-33,-31,-29,-27,-25,-23,-21,-20,20,21,23,25,27,29,31,33,35,37,39,40,51.]); RA=np.array([0,3.803,5.287,7.206,8.48,9.375,9.994,10.386,10.6,10.6,10.6,10.6,10.386,9.994,9.375,8.48,7.206,5.747,4.708,4.015,3.621,3.5,3.5])
+ SG=np.array([-29.5,-28,-26,-24,-22,-20,20,22,24,26,28,30,32,34,36,38,40,44,50.7]); RG=np.array([0,6,8,9.165,9.798,10,10,9.798,9.165,8,6.299,4.842,3.66,2.711,1.967,1.41,1.026,.75,.75])
+ z=np.load('beamfast.npz'); g=np.arange(-28,28.01,.5); X,Z=np.meshgrid(g,g,indexing='ij'); DY=.25
+-def prof(key,y,wid,off):     # density per mm2 at height y (mm about 19.475 m), centred on its own mean
+-    H=z[key]; c=np.arange(-44.5,45); mx=(H.sum(1)*c).sum(); mz=(H.sum(0)*c).sum(); s=wid*(1+.0345*y/100); return map_coordinates(H,[(X-off[0])/s+mx+44.5,(Z-off[1])/s+mz+44.5],order=1)/s**2
++def prof(key,y,wid,off):     # density per mm2 at height y (mm about 19.475 m), off = place of the pipe axis, as in capsule_b12_fit.source
++    H=z[key]; c=np.arange(-44.5,45); mx=(H.sum(1)*c).sum(); mz=(H.sum(0)*c).sum(); s=wid*(1+.0345*y/100); return map_coordinates(H,[(X-off[0]-mx)/s+mx+44.5,(Z-off[1]-mz)/s+mz+44.5],order=1)/s**2
+ def column(ax=-.0815,az=.0973,off=(6.,0.),key='july2021_19.475',wid=1.,wrap=.9,att=True,full=False):
+     """capsule at the origin, axis slopes ax, az (dx/dy, dz/dy), beam axis at off (mm).  returns C atoms per mb averaged over the beam, CFRP path mm, height profile"""
+     ys=np.arange(-40,57,DY)+DY/2; T=np.ones_like(X); tot=0; h=[]; ry=0

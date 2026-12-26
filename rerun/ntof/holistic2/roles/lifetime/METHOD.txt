@@ -1,0 +1,50 @@
+12B LIFETIME: METHOD, FIXED BEFORE THE FINAL VALUE IS SEEN   (26 Dec 2026, written before any fit to the new reduction)
+1. Data: every beam pulse of the n_TOF production runs 224540-224715 (3He target) that the lxplus reduction reaches. Triggers are emulated: wall group (top+bottom) above the measured edge, plastic bar pulse within 35 ns of the arm's mean time difference.
+   Time = tof - tflash of the wall pulse. The DREAM is not used. Accidentals: the same with the plastic pulse 3 us later, subtracted by adding their expectation to the model.
+2. Primary sample H: plastic energy >= 8.5 MeV (12B response of role calo, per bar). Neutron captures end at 7.7 MeV. Secondary sample L: 3.3-7.5 MeV, with a capture-tail model.
+3. Likelihood: binned Poisson, 1 ms bins, from t0 to 79 ms (a bin of 1 ms is 1/29 of the lifetime; model integrated over bins, so nothing is lost against unbinned).
+   mu = Q A exp(-t/tau) + N_bunch k_cos + slow activity (measured in windows without protons of the same runs, same cut) + accidentals + leak * capture shape (capture shape = L sample minus its 12B, leak free >= 0).
+   Free: A, tau, leak; k_cos and slow activity with their measured errors as penalty.
+4. Start time t0: smallest t0 for which later start times change tau by less than their uncorrelated error, on EVEN runs, and at which the gain correction is below 1 %. The odd runs are then the check. Final value: all runs.
+5. Gain recovery: from the spectrum of H itself, N(>10 MeV)/N(8.5-10 MeV) against t, and from dedicated against parasitic pulses.
+6. Blinding: every printed lifetime is multiplied by the hidden factor. (The task said "multiply the time axis". I multiply the result instead, because the capture shape and the window end are at known true times and would give the factor away.)
+   Unblind only when the systematic table is complete.
+7. Splits: arm, bar, period, intensity, energy. Closure: toys from the fitted model with a known, different lifetime.
+ADDED 26 Dec (after counting events of two runs, before any fit): sample H has only ~0.5 12B events per pulse above 8.5 MeV, sample L ~40. With > 1e5 pulses, sample L separates the exponential from a falling tail by itself.
+So both are quoted: H (no tail) and L (3.3-7.5 MeV, t0 = 25 ms, tail N t^-n with N and n free, constant = cosmics + slow activity fixed by measurement). They share no events. If they agree, the result is their combination; if not, H.
+Shared systematics (constant, clock, 13B) are taken once.
+BLINDING BROKEN ONCE (01:18): the first printout of dream.py listed the raw fit parameter tau/29 next to the blinded value. The first hidden factor (1.029) and the raw DREAM lifetime of that printout (29.2 +- 0.2 ms) are therefore known to me.
+Remedy: a new factor was drawn at once, and the raw parameter is no longer printed. The pulse-tree fits seen until then used 5 runs (error 0.4-2 ms). All later pulse-tree fits are blind. The DREAM cross-check is NOT blind.
+
+AMENDMENT 1 (26 Dec 02:05, still blind). The cosmic reference is corrected for the gain of the beam windows.
+ Why I looked: with 39 beam runs sample H came out ~2 ms (blinded units) above sample L, and H is sensitive to the cosmic level. This look was therefore triggered by a difference between two results, not planned.
+ What was found: above 13 MeV, where 12B cannot reach, beam windows hold 1.135+-0.015 times the beam-off rate, constant from 12 to 79 ms and equal for both pulse types; C1 alone 1.6. Windows without protons in the same runs agree with beam-off (1.00+-0.06). Code paths are the same algorithm.
+ A gain change per bar fits better than an extra rate (gainoff.py, summed chi2 77 against 91, no change 174, 72 bins).
+ What changes: the beam-off spectrum of each bar is shifted by the gain g of gainoff.csv before it is used as the constant (cube.py). Systematics: g +-1 sigma per bar, extra-rate model instead of gain, and no correction. All three are kept in the table.
+
+AMENDMENT 2 (26 Dec 02:29, still blind). Rules for the end result, fixed before the last runs arrive:
+ (a) central value = sample L, power-law tail with free exponent, start time from the rule on EVEN runs applied to 18, 20, 22, 25 ms; constant = beam-off cosmics at the gain of the beam windows + 8Li index term (slow.csv).
+ (b) systematic errors: tail shape = largest difference to the other three tail shapes of tailsys.py at the chosen start time; start time = largest difference between 20, 22, 25, 28 ms after subtraction in quadrature of the uncorrelated statistical error; constant = cosmics (gain errors, 1 sigma, statistics of beam-off), 8Li 1 sigma (inside the fit error, listed separately); gain drift = 1 % at 25 ms with 10 or 30 ms recovery, larger one; 13B at 1.1 % of 12B as a limit; accidentals; trigger edges: difference of energy slices only if chi2 asks for it; clock 1e-4.
+ (c) sample H is quoted as a cross-check, not combined: 1 % of gain drift moves it by 1.6-2.4 ms.
+ (d) unblinding after final.sh has written syst_final.csv.
+
+AMENDMENT 3 (26 Dec 02:30, still blind). Tail exponent with a prior.
+ Reason: with the exponent free, fits from >= 25 ms run into the bounds of the exponent (error at 28 ms smaller than at 25 ms), so the start-time rule compares wrong errors.
+ Change: tau is averaged over the tail exponent n (2.5 to 6) with weight exp(-chi2/2) and a Gaussian prior n = 4 +- 0.5 (thin 1/v absorber in the 1/E or Maxwell part of the flux); the error includes the spread over n. The two shapes (power law; power law x Maxwell 300 K) get equal weight, half of their difference is the systematic error of the shape. Prior width 0.25 and 1.0 are variations. The free-exponent result stays in the table. Rule for the start time as in METHOD, with these errors.
+
+PARITY TEST (26 Dec 02:30, still blind). With 56 beam runs, even and odd runs differ in tau by 0.24+-0.10 ms (from 20 ms, n = 4; random halves differ as much in 0.7 %) and by 0.66+-0.16 ms (from 28 ms; < 0.03 %). The scatter over single runs is statistical (47/55, 59/55). This is one of six splits, tried at several start times.
+ Test: the beam runs that arrive after this line are independent (list of the earlier ones: runs_before_paritytest.txt). Expectation if it is a fluctuation: even - odd compatible with 0 in the new runs. If it repeats with the same sign above 2 sigma, it is an unexplained systematic and half of the difference goes into the error.
+
+BLINDING LOST, SECOND TIME (26 Dec 02:38). I reran the DREAM cross-check with the new factor. Its raw value is known since the first breach, so the ratio gives the factor: 0.963. The pulse-tree result at that moment is thus known to me: about 30.7 ms (fit +-0.15), 1.5 ms ABOVE the evaluated 29.14 ms. Everything below this line is NOT blind.
+
+AMENDMENT 4 (not blind). The constant lacked the 8Li made by the PRESENT pulse.
+ The index of the slow activity sums the pulses more than 0.3 s before the window (mean 0.146 nominal pulses). The present pulse makes 8Li too (0.94 nominal pulses, factor 0.96 for the decay until the middle of the window). With the measured amplitude A8 = 9.0 +- 2.6 Hz per nominal pulse this is a nearly constant 8.2 Hz under the 12B, seven times the term used so far.
+ I looked for it because the value was off. The amplitude is not adjusted to the lifetime: it comes from windows without protons and from the pulse-to-pulse regression. Independent sign of the same constant: the DREAM fit with a free constant wants 1.44 times the cosmics (chi2 5.6/8 against 23.4/9 with the constant fixed), a number obtained before the mistake was seen.
+ The free-constant fit is quoted next to the result, since it does not use A8.
+ Factor opened 02:40. Also corrected (not blind): the error of the slow constant was applied to the whole constant (cosmics + slow) and was a factor (cos+slow)/cos too large.
+CORRECTION to amendment 4: the DREAM fits called "fixed" have constant = 0, not = cosmics. So the DREAM sign for the constant is weaker than written there: the free constant is ~4 % of the tracks from 25 ms (dream_final.csv), which cosmics that point to the capsule and 8Li can both supply. It is compatible with the 8Li (2.7 % expected from A8), not a proof of it.
+
+AMENDMENTS AFTER THE REFEREE (04:08, all NOT blind)
+ - The adopted 12B mean life is the plain mean of the time-only fit and the fit in energy and time (ref_life), 29.5 +-0.3 ms. Chosen by the referee after all values were seen; adopted here.
+ - 9Li of the present pulse (0.7 +-0.6 Hz) is in the constant. The 8Li constant is taken per arm; the arm-spread term is dropped because the arms then agree.
+ - The gain drift was measured with dedicated minus parasitic pulses (r2/dgain.py). The rule "drift proportional to the charge, zero from 55 ms" was set before the numbers, the square-root variant after them.

@@ -1,0 +1,3 @@
+# rebuild tables.patch from the private copy and check it against the current repo (read only)
+cd /media/ucla/work/ntof_pass2/holistic2/tables/patch/repo; export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' GIT_CONFIG_KEY_1=core.fileMode GIT_CONFIG_VALUE_1=false
+find rerun sept26_prelim_analysis -name __pycache__ -prune -exec rm -r {} +; git add -A .; git diff --cached --stat | tail -45; git diff --cached > ../tables.patch; cd /home/dylan/PycharmProjects/nTof_x17 && git apply --check /media/ucla/work/ntof_pass2/holistic2/tables/patch/tables.patch && echo "applies cleanly to the repo at $(git log --oneline -1)"

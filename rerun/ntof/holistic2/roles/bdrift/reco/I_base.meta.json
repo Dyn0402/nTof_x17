@@ -1,0 +1,531 @@
+{
+ "n_events": 826,
+ "n_seeded": 826,
+ "status": "PRELIMINARY",
+ "partial": false,
+ "tags_done": [
+  "260805_20H36_000",
+  "260805_20H36_001",
+  "260805_20H36_002",
+  "260805_20H36_003",
+  "260805_20H36_004",
+  "260805_20H36_005",
+  "260805_20H36_006",
+  "260805_20H36_007",
+  "260805_20H36_008",
+  "260805_20H36_009",
+  "260805_20H36_010",
+  "260805_20H36_011"
+ ],
+ "calibration": "/media/ucla/work/ntof_pass1/bundles/pf/B_E2_beam",
+ "bundle": {
+  "detector": "mx17_2",
+  "run_key": "ntof/B",
+  "v_drift": 42.6,
+  "hyper": {
+   "sigma_p0": 0.3,
+   "sigma_p0_x": 0.3,
+   "sigma_p0_y": 0.3,
+   "Dp": 0.025,
+   "rc_D_y": 0.0005125,
+   "rc_D_x": 0.0,
+   "rc_tmpl": 1.0
+  },
+  "sat_adc": 3550.0,
+  "n_depth_bins": 20,
+  "conditions": {
+   "gas": "Ar/Iso 90/10",
+   "latency": 27,
+   "n_samples": 20,
+   "sample_ns": 60.0,
+   "mask_era": "E2_post_access"
+  },
+  "provenance": {
+   "made_by": "rerun/calib/make_bundle.py (E1, from nothing)",
+   "cache": {
+    "path": "/pool/condor/dir_3630794/Analysis/mx17_det2_det3_overnight_6-22-26/longer_run/mx17_2/wft/calib/c1/cache.pkl",
+    "bytes": 7829766,
+    "sha1": "2a1ebd9341b8"
+   },
+   "n_cache_events": 1500,
+   "n_template_windows": {
+    "x": 1500,
+    "y": 1500
+   },
+   "latency": {
+    "x": {
+     "C": 299.782,
+     "rsig": 52.84,
+     "n": 1467,
+     "ftst_slope": -12.064
+    },
+    "y": {
+     "C": 308.931,
+     "rsig": 55.707,
+     "n": 1492,
+     "ftst_slope": -9.403
+    }
+   },
+   "rc_D_y": {
+    "path": "/pool/condor/dir_3630794/Analysis/mx17_det2_det3_overnight_6-22-26/longer_run/mx17_2/wft/calib/c1/drc.json",
+    "bytes": 1422,
+    "sha1": "e0dfea1d14ab",
+    "chi2": 35644823.055762336,
+    "chi2_seed": 35986249.702206455,
+    "converged": true,
+    "n_train": 500
+   },
+   "physics_inputs": {
+    "path": "/afs/cern.ch/user/d/dneff/x17rerun/code_6a0bb1f/rerun/calib/physics_inputs.json",
+    "bytes": 2909,
+    "sha1": "1bdb422ad0a7",
+    "det": {
+     "Dp": 0.025,
+     "gap_mm": 31.12,
+     "gap_err_mm": 0.42,
+     "v_timing_um_ns": 39.3,
+     "rc_D_y": {
+      "seed": 0.0004,
+      "free": true
+     }
+    },
+    "common": {
+     "sigma_p0_mm": {
+      "x": 0.3,
+      "y": 0.3,
+      "source": "FC (model_audit/followups/fc_sigma0_trade): one sigma0 for both views, SPS-measured and independent of the template (TEMPLATE_STUDY T10); free bench sigma0 is not a measurement (runs to 0.058 mm)"
+     },
+     "rc_D_x": 0.0,
+     "rc_tmpl": "x",
+     "t0_prior_sigma": 0.05,
+     "sat_adc": 3550.0,
+     "gain": 1.0
+    }
+   },
+   "masks": {
+    "path": "rerun/model_audit/followups/fe_unify2/masks/bench_det2.json",
+    "rule": "Rule: a dataset's dead list = the chamber's CHAMBER-SIDE faults, carried by strip position (flagged in >= 2 datasets\nread through different electronics: f12_table.json class 'detector'), + that datase",
+    "n_dead": {
+     "x": 6,
+     "y": 11
+    },
+    "hot": {
+     "x": [],
+     "y": []
+    }
+   },
+   "measured_later": "w0/kw, tan_floor, dt_xy, xy_pairing (W0KW on a reconstruction with this bundle); bow (BOW2)",
+   "code_commit": "6a0bb1f",
+   "w0_kw_stale": false,
+   "w0_kw_note": "w0/kw measured by rerun/w12/set_w0kw.py from /pool/condor/dir_480644/Analysis/mx17_det2_det3_overnight_6-22-26/longer_run/mx17_2/wft/calib/r3/angles (a reconstruction with this bundle, o22_long_det2)",
+   "w0_kw_measurement": {
+    "x": {
+     "w0": -0.06222545918164135,
+     "kw": 0.9795624007762311,
+     "n_w0": 3491,
+     "n_kw": 1836,
+     "angle_bias_if_uncorrected_deg": -0.09071898700691164,
+     "old_w0": -0.06278552629364853,
+     "old_kw": 0.97961002693628,
+     "tan_floor": 0.020121976840870467
+    },
+    "y": {
+     "w0": -0.21992774872742693,
+     "kw": 0.9782431531515586,
+     "n_w0": 3536,
+     "n_kw": 1417,
+     "angle_bias_if_uncorrected_deg": -0.3206343969438989,
+     "old_w0": -0.22044813231104587,
+     "old_kw": 0.978248404133678,
+     "tan_floor": 0.0200531025538217
+    },
+    "dt_xy": {
+     "old": {
+      "-5": 40.878009594238904,
+      "1": -19.13191950913486
+     },
+     "new": {
+      "-5": 40.878009594238904,
+      "1": -19.13191950913486
+     },
+     "n": {
+      "-5": 550,
+      "1": 2962
+     }
+    },
+    "xy_pairing": {
+     "features": [
+      "lq",
+      "u50",
+      "u90",
+      "tc"
+     ],
+     "median": {
+      "lq": 0.04608629453824363,
+      "u50": 6.627302486228331,
+      "u90": 2.1274357940976643,
+      "tc": -2.2452199182589823
+     },
+     "rsig": {
+      "lq": 0.07416393990339815,
+      "u50": 46.495117859978045,
+      "u90": 49.38829073184545,
+      "tc": 46.467111112200016
+     },
+     "n": 3512,
+     "source": "/pool/condor/dir_480644/Analysis/mx17_det2_det3_overnight_6-22-26/longer_run/mx17_2/wft/calib/r3/events.parquet",
+     "tc_tol": 230.3994380694676,
+     "tc_q95": 158.42550544713464,
+     "lq_class": {
+      "clean": {
+       "median": 0.05089905274297803,
+       "rsig": 0.06430817214340069,
+       "n": 1241
+      },
+      "cens": {
+       "median": 0.06489205018527515,
+       "rsig": 0.12015359538660882,
+       "n": 228
+      },
+      "sat": {
+       "median": 0.042016470408136726,
+       "rsig": 0.07918170198510119,
+       "n": 2043
+      }
+     }
+    }
+   },
+   "note": "n_TOF pass-1 bundle for arm B from det2 (mx17_det2_det3_overnight_6-22-26/longer_run/mx17_2)",
+   "ntof_bundle": {
+    "source_bundle": "/media/ucla/work/ntof_pass1/bench_bundles/B",
+    "source_chamber": "det2",
+    "source_code": "6a0bb1f",
+    "plan": "rerun/ntof/NTOF_PASS_PLAN_2026-11-02.md P3",
+    "dropped": {
+     "v_map": false,
+     "w0": {
+      "x": -0.06222545918164135,
+      "y": -0.21992774872742693
+     },
+     "t0_abs_bench": true,
+     "t0_prior_sigma_bench": 0.05
+    },
+    "bow": "carried (tilt a_*, scale s_*, height h_*); w0_const_* dropped",
+    "channel_layer": {
+     "file": "rerun/ntof/channel_layer/masks/ntof_B_E2_post_access.json",
+     "mask_era": "E2_post_access",
+     "bench_dead_replaced": {
+      "x": [
+       54,
+       123,
+       269,
+       463,
+       500,
+       502
+      ],
+      "y": [
+       310,
+       458,
+       460,
+       461,
+       462,
+       463,
+       465,
+       466,
+       467,
+       468,
+       470
+      ]
+     },
+     "bench_hot_replaced": {
+      "x": [],
+      "y": []
+     },
+     "n_dead": {
+      "x": 8,
+      "y": 24
+     },
+     "n_hot": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "v_drift": "42.6 um/ns (given); NOT the column-duration measurement yet",
+    "xy_pairing_select": {
+     "source": "gate",
+     "ntof": "cost",
+     "why": "rerun/ntof/tests/q7/FINDINGS.md (beam overlay truth)"
+    },
+    "xy_pairing_split_corrob": {
+     "source": "count",
+     "ntof": "charge",
+     "why": "rerun/ntof/tests/q7/FINDINGS.md (beam overlay truth)"
+    },
+    "tan_max": 0.6,
+    "t0": "free",
+    "not_revalidated": "template (bench X template, 20-sample window; checked at n_TOF 11-04, holds); Dp (bench 95/5 value; n_TOF gas 90/10)"
+   }
+  }
+ },
+ "angle_constants": {
+  "applied": true,
+  "w0": {},
+  "kw": {
+   "x": 0.9795624007762311,
+   "y": 0.9782431531515586
+  }
+ },
+ "run": {
+  "key": "run_147_stat090_0003_mx17_B",
+  "run": "run_147",
+  "sub_run": "stat090_0003",
+  "detector": "mx17_B",
+  "feu_x": 5,
+  "feu_y": 6,
+  "file_tags": [
+   "260805_20H36_000",
+   "260805_20H36_001",
+   "260805_20H36_002",
+   "260805_20H36_003",
+   "260805_20H36_004",
+   "260805_20H36_005",
+   "260805_20H36_006",
+   "260805_20H36_007",
+   "260805_20H36_008",
+   "260805_20H36_009",
+   "260805_20H36_010",
+   "260805_20H36_011"
+  ]
+ },
+ "selection": {
+  "seeder": "ntof_tracking.wft_beam",
+  "dead_seed": {
+   "x": 8,
+   "y": 24
+  },
+  "busy_plane_hits": 150,
+  "min_strips": 3,
+  "n_candidates": 5,
+  "seed_rank": "strips",
+  "seed_cap_after_veto": false,
+  "wide_strips": 10,
+  "isochronous_span": 3,
+  "sig_floor_local_mm": 0.0,
+  "sig_floor_local_mode": "rescue",
+  "split_gap_mm": 0.0,
+  "pad_strips": 3
+ },
+ "reco_config": {
+  "model_frac": 0.0,
+  "sat_solve": true,
+  "col_guard": 0.01,
+  "rc_t0_interp": true,
+  "two_track_min_sep_mm": 3.11390625,
+  "pair_select": false,
+  "chi2dof_rel": 5.0,
+  "diagnostic_overrides": {},
+  "recipe": {
+   "name": null,
+   "settings": {}
+  },
+  "xy_pairing": [
+   "lq",
+   "u50",
+   "u90",
+   "tc"
+  ],
+  "xy_select": "cost",
+  "tan_max_raw": 0.6,
+  "two_sided": false,
+  "pivot_start": true,
+  "two_track_fit": true,
+  "two_track": {
+   "f": 300.0,
+   "f_corrob": 120.0,
+   "t0": "tied",
+   "resid_z": 8.0,
+   "width_mm": 6.0,
+   "selected_only": true,
+   "n_splits": 9
+  }
+ },
+ "quality_rule": {
+  "rule": "chi2/dof <= CHI2DOF_REL x median(chi2/dof) of the view over this table",
+  "rel": 5.0,
+  "chi2dof_median": {
+   "x": 4.460613315919106,
+   "y": 4.225376850334927
+  }
+ },
+ "allowlist": {
+  "applied": true,
+  "per_tag": [
+   {
+    "tag": "260805_20H36_000",
+    "n_allowed": 1039,
+    "n_seeded": 436,
+    "n_missing": 603
+   },
+   {
+    "tag": "260805_20H36_001",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_002",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_003",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_004",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_005",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_006",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_007",
+    "n_allowed": 1039,
+    "n_seeded": 196,
+    "n_missing": 843
+   },
+   {
+    "tag": "260805_20H36_008",
+    "n_allowed": 1039,
+    "n_seeded": 194,
+    "n_missing": 845
+   },
+   {
+    "tag": "260805_20H36_009",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_010",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   },
+   {
+    "tag": "260805_20H36_011",
+    "n_allowed": 1039,
+    "n_seeded": 0,
+    "n_missing": 1039
+   }
+  ],
+  "n_allowed": 12468,
+  "n_seeded": 826,
+  "n_missing": 11642,
+  "seed_efficiency": 0.0662,
+  "header": {
+   "source": "/media/ucla/work/ntof_pass2/holistic2/bdrift/reco/ev_I.txt"
+  }
+ },
+ "ntof_pass": {
+  "plan": "rerun/ntof/NTOF_PASS_PLAN_2026-11-02.md",
+  "code": "bf7163f1",
+  "min_strips": 3,
+  "registry": {
+   "run": "147",
+   "subrun": "stat090_0003",
+   "rclass": "production",
+   "ntof_run": "224672.0",
+   "match_status": "ok",
+   "cut": "",
+   "clean_beam_off": "",
+   "beam_state": "",
+   "ntof_runs": "",
+   "latency": "27",
+   "n_samples": "20",
+   "sample_period_ns": "60",
+   "zero_suppress": "False",
+   "inter_packet_delay": "5",
+   "gas": "Ar/Iso 90/10",
+   "title": "PRODUCTION statistics run at the run_67 optimum on a MEASURED readout window (run_147)",
+   "resist_A": "540",
+   "drift_A": "700",
+   "feu_x_A": "3",
+   "feu_y_A": "4",
+   "resist_B": "540",
+   "drift_B": "700",
+   "feu_x_B": "5",
+   "feu_y_B": "6",
+   "resist_C": "525",
+   "drift_C": "700",
+   "feu_x_C": "7",
+   "feu_y_C": "8",
+   "resist_D": "520",
+   "drift_D": "700",
+   "feu_x_D": "1",
+   "feu_y_D": "2",
+   "eos_dir": "/eos/experiment/ntof/data/x17/july_beam/runs/run_147/stat090_0003",
+   "noise_era": "noisy",
+   "access_epoch": "post_access_27jul",
+   "mask_era": "E2_post_access",
+   "lat_epoch": "L2",
+   "a_cm_x3": "False",
+   "a_x_conn8_dead": "False",
+   "dec_fdf_ratio": "0.5724",
+   "dec_feu_min_rel": "0.9615",
+   "redecode": "False",
+   "tan_max": "0.6",
+   "excluded": "False",
+   "exclude_reason": "",
+   "bench_A": "det3",
+   "bench_B": "det2",
+   "bench_C": "det6",
+   "bench_D": "det7"
+  },
+  "tags": [
+   "260805_20H36_000",
+   "260805_20H36_001",
+   "260805_20H36_002",
+   "260805_20H36_003",
+   "260805_20H36_004",
+   "260805_20H36_005",
+   "260805_20H36_006",
+   "260805_20H36_007",
+   "260805_20H36_008",
+   "260805_20H36_009",
+   "260805_20H36_010",
+   "260805_20H36_011"
+  ],
+  "base": "/media/ucla/work/ntof_pass2/holistic2/bdrift/runs/",
+  "diag": {},
+  "recipe": {
+   "name": "ntof_pass1",
+   "requested": "pass2",
+   "wft": {},
+   "headon_rescue": false,
+   "ringing": "none"
+  },
+  "phase4": {
+   "ringing": "none",
+   "headon_rescue": false,
+   "tc_tol": 0.0
+  },
+  "events_file": "/media/ucla/work/ntof_pass2/holistic2/bdrift/reco/ev_I.txt",
+  "seed_source": "hits",
+  "hits_dir": "combined_hits_root"
+ }
+}

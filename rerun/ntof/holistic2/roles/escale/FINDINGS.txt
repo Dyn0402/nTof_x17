@@ -1,0 +1,79 @@
+ROLE escale -- ENERGY SCALE OF THE PLASTIC BARS AND OF THE SiPM WALLS                    2026-12-26, SECOND VERSION
+Folder E = /media/ucla/work/ntof_pass2/holistic2/escale/    "Edge" = hardware trigger threshold at 50 %. MeV = energy deposited by an electron.
+Samples: source runs 224588-596 (28 July, beam off, Cs-137 and Y-88), 36 production sub-runs (5632 bunches; single gammas 3-20 ms, wall x plastic > 40 ms), B4C run 224450, 3He run 224457, beam-off run_149 (cosmic muons), late single tracks > 26 ms (runs 84-162).
+
+CORRECTION. In the first version (now in round1/) the simulated 12B decays were at the wrong place. I had moved the capsule but had kept the decay points of the drawn position.
+ `yield` found this. I confirm it: only 2 % of my points were inside the capsule wrap, and 83 % were outside the capsule (checkvtx.py). The right lists have 100 % inside.
+ The edges and curves survive (< 3 %). The numbers of 12B decays and the arm comparison of the first version are void.
+ New central pose: beam offset (10, 4.5) mm (own Geant4 run, 6.8e5 decays, points of `geant`). The pose (6, 0) (samples of `yield`) is quoted next to it.
+
+1. ANSWER IN TEN LINES
+ 1. The 14-23 % difference between gammas and electrons is not in the detector. It is made by the estimator that read the Compton step, which returns 1.20 +-0.03 times the true edge.
+ 2. When whole spectra are fitted with Geant4, gammas and electrons agree. The 12B electrons (3-5 MeV) read 1.014 +-0.008 times Y-88 and the 2.2 MeV step reads 1.025 times Y-88 (7 bars; B1 compresses).
+ 3. The right 12B points change the edges by < 3 %: A 3.07/2.92, B 1.67/2.40, C 2.12/2.38, D 2.78/2.14 MeV, errors 2-6 %. Wall edges change by < 1 %.
+ 4. D1 and D2 do not fit better with the right points at (6, 0): chi2/ndf of the 12B spectrum 3.3 and 3.5, before 2.9 and 2.8. At (10, 4.5) they are 2.8 and 2.4. This is a little better, and still poor.
+ 5. The poor fit is a matter of width, not of scale. The 12B spectrum of D alone fits well (1.05 and 0.50) with a narrower resolution than the sources ask for. The curve moves by < 3 % at 3.5 MeV. The cause is open.
+ 6. Maps of all eight bars from late tracks show 4-8 % less at the place of the sources, reproducibly. They are not light: cosmic muons do not follow them (slope 0.08 +-0.12, light would give 0.87 +-0.10).
+ 7. Therefore the maps do not explain the 2-7 % source offset or the D fits, and I do not apply them. They are in the error. For B there are too few muons, so there this is inferred from the other arms.
+ 8. The arms disagree less at the better pose. Above 3.3 MeV on odd runs A and D need 1.17 times the 12B of B and C at (10, 4.5), and 1.40 times at (6, 0). At the real edges it is 1.12 and 1.32. D2 alone stays ~20 % high.
+ 9. Decays needed at the real edges: 1138 per 7e12 protons at (10, 4.5) and 1160 at (6, 0) from all places, or 963 and 981 with 15.4 % outside the capsule subtracted. The first version said 951. The arms scatter by 6 and 16 %.
+10. Earlier predictions change little: 12B triggers by -4 to +0.4 % per arm, two-track share by 0 to +2 %. The electron comparison of ntof_calorimetry gives plastic scales 0.97, 0.99 (A) and 1.03, 0.99 (C). The scint_stack maps need no redo.
+
+2. TABLE
+ what | size +- error | status | consequence | script
+ 12B points of the first version | 2.1 % inside the wrap, 83 % outside the capsule | established | first closure.py and rates.py numbers void | checkvtx.py
+ plastic edges, change against first version | A +0.6 -0.1, B +1.1 -0.5, C +2.1 -2.5, D +0.3 -0.1 % | established | main needs the new tables, no conclusion changes | final.py
+ plastic edges | A 3.07+-.07 2.92+-.05 | B 1.67+-.07 2.40+-.05 | C 2.12+-.10 2.38+-.14 | D 2.78+-.07 2.14+-.05 MeV | likely | tables/edges.csv | final.py
+ curve, change against first version | -3 to +2 % at 1 MeV, -1 to +3 % at 3.5 MeV, +1 to +5 % at 8 MeV | established | within the errors except A2 and B1 at 8 MeV | final.py
+ compression c per MeV (even runs) | B1 .053, D1 .047, C1 .027, D2 .019, C2 .004, B2 .004, A1 A2 -.002 | established for B1 and D1, open for the others | C2 depends on the 2.2 MeV step (0.02 in the delivered mean) | joint.py
+ even curve on odd runs | captures 0.984-1.009, 12B 0.986-1.036 | established | in the error | oddtest.py
+ pose (6,0) instead of (10,4.5) | edges within 1.4 %, 8 MeV within 4 % (all runs) | established | in the error | joint.py
+ 12B chi2/ndf (even runs), first version / (6,0) / (10,4.5) | D1 2.9 / 3.3 / 2.8, D2 2.8 / 3.5 / 2.4; all other bars 0.7-2.5 | established | mild support for (10,4.5) | joint.py
+ resolution of D from 12B alone | D1 a .12 b .02 against .17 .10 in the joint fit; D1 gain curve equal within 0.5 % | established as a number, cause open | upper end of the late D spectrum is 3-7 % lower than simulated, in every time slice | joint.py, dshape.py
+ noise term n/L in the resolution | n = .01-.04 MeV, chi2 unchanged | refuted | -- | joint.py noise=1
+ maps of late electrons, 8 bars | value at the sources .92-.97 +-.02 of the face average; two halves of the runs agree, r = .84-.99 | established as a pattern | not a light map | lmap.py, mapcheck.py
+ do muons follow the maps? | slope 0.08 +-0.12 (1409 muons in A, C, D); expected for light 0.87 +-0.10 | refuted for A, C, D; B inferred | no light correction; maps only in the error | mapbeta.py
+ simulation as the reason of the maps | central dip of 1-3 % is in the data median alone; simulated median flat within 2 %, for blurs of 0, 27, 45 mm | established | the electrons, not the light, depend on the place; cause open | mapsplit.py
+ source offset against the central dip, bar by bar | r = -0.5 | weak test, errors 2-3 % per bar | no support for the hypothesis | mapbeta.py
+ sources over beam samples | without maps 0.93-0.98, mean 0.956 (even runs) | open | largest error below 1.5 MeV | joint.py
+ 12B decays needed above 3.3 MeV, odd runs, (10,4.5) | A 1302 1212, B 1045 1140, C 1088 1094, D 1181 1407; scale error 27-53 | likely | (A+D)/(B+C) 1.17 | closure.py
+ the same at (6,0) | A 1372 1357, B 921 1052, C 1043 993, D 1333 1531 | likely | 1.40 | closure.py
+ decays at the real edges, all places | (10,4.5): A 1206 B 1070 C 1081 D 1196; (6,0): 1319 982 1019 1318; scale +-1-3 % per arm | likely | agrees with `yield` (1030 +-100 capsule, 1220 +-120 all) | rates.py
+ wall scale | tables/wall.csv, errors 2-4 %; edges A .32 .29 .29 .33 B .32 .28 .28 .28 C .34 .31 .30 .33 D .30 .32 .31 .51 MeV | likely | muons / 478 keV 1.034 (rms .047): no SiPM saturation seen | wall.py, wall2.py
+ muon peak over the curve | mean 0.996, rms 5 % (6 bars) | likely | muons alone set a bar to ~5 % | tables/plastic.csv
+ electron comparison, plastic, >= 40 ms | 0.969 0.989 1.031 0.994 (A1 A2 C1 C2), +-0.005 statistical, +-0.02-0.03 scale | likely | the first version gave .979 1.021 1.034 1.027 | wall_plastic.py, wp2/
+ electron comparison, wall, >= 40 ms | .89 .85 .97 1.01 | A open | simulated wall A peak too wide | wp2/b12_scale_fits.csv
+ Not touched by the correction (details in round1/FINDINGS.txt): bias of the old estimator (est.py), stability with time and run (sag.py), sharing of the wall ends (ends.py), scint_stack maps (stackcmp.py), refuted causes (Birks, Cherenkov, gain sag, HV, mV conversion).
+
+3. FIGURES
+ fig_closure.png  12B decays that each bar needs, odd runs, for the two poses. The expectation is one common number.
+                  At (10, 4.5) the bars come closer together. D2 stays high.
+ fig_maps.png     Left: do cosmic muons follow the map of the late electrons? They do not. Right: the source offset against the map at the place of the sources.
+                  The points do not follow the line, but the errors are large, so the left panel decides.
+ fig_curves.png   mV per MeV against energy, eight bars. The band is the delivered curve with its error. The points are samples fitted alone.
+                  In C2 the curve lies ~8 % above the sources, because the fit without the 2.2 MeV step ignores them. The band covers this.
+ fig_spectra.png  The four spectra of A2 and C2 on even runs with one curve per bar. They agree.
+ fig_wall.png     Wall scale from four samples relative to the adopted value. They agree within 4-5 %.
+ fig_b12.png      Tracks at >= 40 ms against Geant4 12B, plastic and wall, arms A and C. The plastic agrees within 3 %.
+
+4. WHAT REMAINS OPEN
+ (1) The 2-7 % source offset. Not the place on the bar. The beam-window gain that `lifetime` sees does not follow it bar by bar either (D1 has -1.5 % there and a 6 % offset). Pile-up in the beam spectra is untested; the raw pulses of the 36 sub-runs decide it.
+ (2) Why the D spectra are narrower than the sources predict. The pose moves chi2 by ~0.5-1. A Geant4 sample at (12, 6) with its own points (yield's q12 exists) shows if this trend goes on.
+ (3) Why late electrons read less at the bar centre, when muons do not. The capture tracks at 5-15 ms with a capture simulation decide if it belongs to 12B.
+ (4) The rest of the arm difference (12 % at the edges, 17 % above 3.3 MeV) and D2. The scale error of an arm is 1-3 %, so the scale cannot make it.
+ (5) Wall A for electrons, and plastic below 0.45 MeV: as in the first version.
+
+5. PATCH, TABLES, REBUILD
+ escale2.patch, against main 539c6997: new scint_cal_tables/{plastic,wall,edges}.csv and two lines of text in scint_cal.py. The function _d4 of main is kept. "git apply --check" passes, and the self test runs after applying it.
+   cd /home/dylan/PycharmProjects/nTof_x17 && git apply /media/ucla/work/ntof_pass2/holistic2/escale/escale2.patch && .venv/bin/python ntof_calorimetry/scint_cal.py
+ Everything else, in order: README_rebuild.txt. Large files: /media/dylan/data/x17/holistic2/escale/ (sim/r1-r4_light.f32, lt.parquet).
+
+6. NOT DONE, AND LIMITS
+ - On the board I first wrote that the maps explain the source offset, and I withdrew it minutes later after the muon test. The average offset had vanished with the maps by coincidence.
+ - Central curve = mean of two even-run fits, with and without the 2.2 MeV step, as before. In C2 these two differ most. The low-energy error of C2 is therefore 11 %.
+ - Looks: 3 map options, 2 poses, 7 other variants, the noise term, and 6 fits of D with samples left out. Without 12B the curves move by up to 4.5 % at 3.5 MeV and up to 15 % at 8 MeV, so above 5 MeV the scale rests on 12B.
+ - The maps use mostly even runs (B has 4 odd runs with 6622 tracks). The agreement of two halves was tested inside the even runs.
+ - B has 34 usable muons, so its map was not tested with muons.
+ - The outside share of 15.4 % is subtracted equally in all arms. `yield` finds more of it in B and C, which would raise the arm difference.
+ - effect.py uses calo's 12B sample at (6, 0). Its decay points are right.
+ - For about 15 minutes three to four of my processes ran instead of two, because an old queue of mine had survived a kill.

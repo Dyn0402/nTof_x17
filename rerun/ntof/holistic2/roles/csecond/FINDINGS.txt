@@ -1,0 +1,75 @@
+FINDINGS, role csecond (second tracks of chamber C against chamber A), 2026-12-26.  STATUS: FINAL.
+Sample unless stated: stage 3 of pass 2, runs >= 84, own-arm trigger, 25-76 ms after the flash, second track with f < 0.85 (cut fixed last round).
+Events with a track: 1,282,652 (A), 1,088,594 (C). "Ratio" = second tracks in the data / 12B simulation. "Offset" = place of the beam-pipe axis from the capsule axis (dx, dz) in mm.
+Errors: first = statistics of the data, second = everything common to a chamber.
+
+(1) ANSWER
+ 1. We find no artefact that makes second tracks in C. About half of the difference between C and A (C/A = 1.36 last round) comes from the place of the 12B, and a fifth from better response factors. What is left, C/A = 1.14 +-0.10 at offset (10, 4.5) and 1.09 +-0.09 at the joint offset (10.9, 7.0), is consistent with 1.
+ 2. Both chambers now lie above the 12B simulation. At (10, 4.5) the ratio is 1.21 +-0.02 +-0.09 in A and 1.38 +-0.03 +-0.09 in C. At (10.9, 7.0) it is 1.23 and 1.35 with the same errors. The value 1.01 of A last round was accidental: two corrections had not been made.
+ 3. Even runs give 1.21 +-0.03 (A) and 1.39 +-0.03 (C) at (10, 4.5). Odd runs give 1.21 +-0.07 and 1.31 +-0.07. The two halves agree. The errors are statistical. The odd runs are not blind.
+ 4. The response factor of C is confirmed on three runs: 0.881, 0.912 and 0.887 (+-0.04 each), together 0.876 +-0.030. A has 0.990 +-0.032. So C finds 12 % fewer real pairs than simulated ones, and this correction RAISES the ratio of C. Its cause is open: the misfit of C's pulses does not produce it (0.99 +-0.04).
+ 5. The 12B sits off the capsule axis, on A's side and away from C. Decays on the far side give a chamber more second electrons per trigger. Geant4 gives a true fraction of 0.550 +-0.013 % (A) and 0.664 +-0.014 % (C) at (10, 4.5). My first value for this effect was too large and is corrected on the board.
+ 6. C's second tracks are real electrons. The wall group behind the weaker track fires in 68.7 +-1.1 % of the pairs (A 71.9 +-1.0, simulation 63 +-2 and 69 +-2, control 4). The excess is flat in run, wall group, bar, charge and slope. Hot strips, dead strips and trigger edges are not the cause.
+ 7. C finds 2.6 times fewer X-ray points because its reconstruction loses them. Its own recorded points, put on real events, are found again in 15.8 +-2.7 %, those of A in 38.2 +-3.6 %. The ratio 0.41 +-0.08 equals the data (0.40 +-0.04).
+ 8. The bad chi2 of C's y view is a wrong and fluctuating prompt charge sharing between neighbouring strips. It is not saturation, delayed cross-talk or the resistive spreading. A narrower kernel lowers chi2/dof by 7 % and changes no track. I recommend no change of the bundles.
+ 9. The x-y charge ratio follows a fixed pattern of 1.56 mm (two strips) in x in both chambers, which is the position of the strips over the pads. The rest of C's width is the same event-to-event sharing. The "25 ns" offset is a clock convention that digitise.py missed; my patch is already on main (7e2586e4), and the offset changes no efficiency.
+10. The common excess is open. Its shape prefers extra second electrons born between capsule and chamber over a heavier wrap (post hoc). Captures (< ~2 %) cannot make it. False tracks cannot either, because the walls fire behind the second tracks at least as often as simulated.
+
+(2) TABLE: what | size +- error | status | consequence | script
+ A1 response real/digitised, C (runs 145, 116, 156; 4310 real, 3255 digitised pairs) | 0.876 +-0.030 (0.903 +-0.026 without re-weighting of rescued donors) | established | use in every C prediction | bench2.py, b2ana.py
+ A2 same, A (3885 real, 2100 digitised pairs) | 0.990 +-0.032; runs 1.012, 0.954, 0.991 | established | A needs no correction | b2ana.py
+ A3 misfit of C added to digitised tracks (about 3/4 of the misfit of the data) | efficiency x 0.99 +-0.04 | likely | misfit does not explain A1; cause of the 12 % open; expectation of a 10 % loss failed | bench4.py, addres.py, digimana.py
+ A4 X-ray points found again, f >= 0.85, run_116 | A on A 0.382 +-0.036; C on C 0.158 +-0.027; A on C 0.014 +-0.007 | established | C's low point rate is a loss of the reconstruction. A's points do not stand for C's: they are twice as wide | ptfetch.py, ptinj.py
+ A5 X-ray rate equal in A and C | 0.41 +-0.08 (loss) against 0.40 +-0.04 (data) | likely (inferred) | no second population in C | ptinj.py
+ B1 false second tracks in C relative to A | 1 +-5 % | likely | hypothesis P2 refuted | wall2.py, latewall.py
+ B2 hot cells | < 0.2 % of the pairs | refuted as cause (P3) | - | hot.py
+ B3 run dependence, C | chi2 29.6/33 | refuted as cause (P6) | no bad run | split.py
+ B4 time slices 25-32, 32-42, 42-55, 55-76 ms, per 1e5 | A 285 310 297 288 (+-12), C 374 325 360 344 (+-13); chi2 2.7/3 and 7.9/3 | established | no capture tail; leak < ~2 % | late_time.py
+ B5 trigger edges (escale's new values) | change < 3 % | refuted as cause (P5) | - | final.py inputs, escale
+ B6 pairs in C arriving 200-480 ns late | about 25 per 1e5; 42 and 26 % still have a prompt wall pulse | likely | true pairs with a bad time in C. The window of 600 ns keeps them. Do not use C at 200-480 ns as random sample | offtime2.py
+ B7 ratio against separation | A 1.47 +-0.23 (24-40 mm) to 0.70 +-0.11 (> 180); C 1.92 +-0.28 to 1.08 +-0.13 | established | same fall in both chambers: common cause | pairprop.py
+ C1 mean residual, y view, strongest tracks (about 85 per chamber) | central strip up to +12 % of the peak in C, +5 % in A; neighbours -12 and -5 % | established | too much sharing in the model on average | resid.py, resana.py
+ C2 dependence on charge | the residual grows in proportion to the pulse, no onset | established | not saturation | resana2.py
+ C3 event-to-event scatter of the sharing | +-9 % (C), +-4 % (A) | established; its cause is open | no single kernel can fit it | pca.py, scalib.py
+ C4 kernel sigma 0.15 in C y | chi2/dof -7 +-1.4 % (2.76 to 2.49; high charge 4.45 to 3.52); slope rms 0.006; no track gained or lost (109 events) | established | not worth a new pass | kern.py
+ D1 width of ln(qy/qx) | A 0.076, C 0.123; simulated 0.067, 0.066 | established | pattern of 1.56 mm plus sharing scatter, not run or channel | ratio2.py, chi2pt.py
+ D2 x-y arrival difference after the clock phase | A -0.8, C +0.7 ns | established | no real 25 ns offset; the simulation had about -60 ns in one phase, patched -1 to -2 | dtoff.py, dttest.py, patch
+ E1 true second-electron fraction, both >= 20 mm and |tan| < 0.5 | (6,0) A 0.577, C 0.632; (10,4.5) A 0.550, C 0.664; (10.9,7.0) A 0.536, C 0.682 % (+-0.013-0.015) | established (simulation) | the offset moves C/A of the simulation from 1.09 to 1.21-1.27 | side3.py, side4.py
+ E2 data / simulation, final | see lines 1-3; C/A 1.143 +-0.031 (stat), +-0.098 (all) | likely | excess of A 2.3 sigma, of C 4.0 sigma (common errors taken as Gaussian) | final.py
+ E3 shape of the excess (4 models per chamber, POST HOC) | A: wrap x 0.74 +-0.10, rest x 1.42 +-0.12 (5/5); C: air x 3.6 +-0.6 (8.9/5) | open | disfavours a heavier wrap; light material of 25-75 mg/cm2 would do (inferred) | sepborn.py
+ E4 acceptance for geant: second tracks per tracked event = 1.03 R [e N(pair) + o N(tracked)] / [s N(tracked)] | A: e 0.297 +-0.012, o 53e-5, s 0.895, R 0.990 +-0.032. C: e 0.282 +-0.010, o 47e-5, s 0.842, R 0.876 +-0.030. Data 296 +-6 and 350 +-6 per 1e5 | established | fold b12prod and b12heavy with it; accept.csv has it by separation | accept.py
+
+(3) FIGURES
+ fig_steps.png  Data / simulation after each correction, for all, even and odd runs. The gap between C and A closes from 1.36 to 1.09-1.14, and both chambers end above 1.
+ fig_response.png  Fraction of overlaid pairs of real tracks in which both are found, by run, against the digitised pairs (grey). C stays below the simulation in all three runs; A does not.
+ fig_pose.png  True second-electron fraction against the birth place of the 12B on the wrap, for three Geant4 samples. Decays on the far side of the capsule give more second electrons in the chamber.
+ fig_splits.png  Ratio against charge, miss distance, separation and slope, with last round's prediction (before the corrections). The only common trend is the fall with separation, and it is the same in A and C.
+ fig_residual_pattern.png  Mean fit residual of the y view for the strongest tracks, against time and strip. In C the central strip holds more charge than the model and its neighbours hold less.
+ fig_ratio_pattern.png  Correlation of the x-y charge ratio of two tracks against their distance. The pattern repeats every 1.56 mm, two strips, in both chambers.
+ fig_arrival.png  Second tracks in the own arm over those in silent arms, against arrival time. The dashed lines are the overlay efficiency; C has a tail of late true pairs at 200-450 ns.
+
+(4) OPEN
+ - Common excess of both chambers (A 1.2, C 1.35-1.4). b12heavy (running) tests the wrap; b12prod gives the true fractions to 2 % and fixes C/A of the simulation. Command in (5).
+   A Geant4 sample with light material added between capsule and chamber would test the shape argument of row E3. What that material is lies outside my scope.
+ - C/A = 1.09-1.14 +- 0.10 cannot be made more precise than about +-0.07 with b12prod alone, because the response of C (+-3 %), its digitised sample (+-4 %) and the trigger edges remain. More digitised pairs would lower the second term.
+ - Why C finds 12 % fewer real pairs than digitised ones. Overlays of real tracks on more runs would sharpen the number, not name the cause. A digitiser with fluctuating prompt sharing would test it.
+ - Why C's prompt charge sharing scatters twice as much as A's from event to event. The data show the pattern but not the cause. It cannot be answered with the data we have, except by comparison with a field map of the strip and pad structure.
+ - The equal X-ray rate in A and C is inferred from the efficiencies. It was tested in run_116 only.
+
+(5) PATCHES AND TABLES DELIVERED (rebuild: cd /media/ucla/work/ntof_pass2/holistic2/csecond; . ./env.sh; $PY <script>)
+ patch_digitise_xy_offset.diff   digitise.py never finds its x-y offset key and uses a constant. The lead has already applied it on main (commit 7e2586e4), so it needs no action. Test: $PY dttest.py A ; $PY dttest.py C -> dttest_{A,C}.csv
+ accept.csv        acceptance by separation for geant            accept.py (after b2ana.py)
+ b2_ratio.csv      response real/digitised by run                bench2.py ARM RUN 2 NPERBIN ; b2ana.py
+ final_steps.csv   ratios, all / even / odd runs                 side3.py ; side4.py ; final.py  (final.py reads truth_best.csv)
+ truth_best.csv    true second-electron fractions per pose. When b12prod is ready: point direct.py and side3.py to its *_tracks.parquet, write the new fractions into this file, run final.py and figfin.py.
+ split.csv pairprop.csv wall2.csv latewall.csv offtime2.csv late_time.csv sepborn.csv born.csv kern_C.csv resid_mean.csv chi2pt.csv digimana.csv side3.csv side4.csv: script of the same name (resid_mean: resid.py + resana.py)
+ Figures: figfin.py figsplit.py figcd.py
+
+(6) NOT DONE, AND LIMITS
+ - The overlay of run_156 for A has fewer pairs than for C (630 instead of 1155). Two file tags per run were used, not whole runs.
+ - The odd runs were not blind. The f cut was fixed last round after looking at A and C, so the even/odd agreement tests stability and not the choice of the cut.
+ - The absolute scale depends on the measured trigger edges, on the digitised sample and on 12B being the only late source. 8Li (2 %) was not simulated for second electrons.
+ - The data are the pass-2 tables of last round (r3). The new r4 tables, with rebuilt flags and the voltage exclusion of A, were not used.
+ - The search looked at about 20 splits per chamber. The few bins at 2-3 sigma are what 20 splits give. The four models of row E3 were tried after seeing the shape.
+ - The digitised samples behind the main numbers were made before the offset patch. The phase test (phase.py) shows that the efficiency does not depend on the offset.
+ - No bundle and no file of the repo was changed. Nothing was written to EOS. Download: about 5 GB.

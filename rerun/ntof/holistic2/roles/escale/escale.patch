@@ -1,0 +1,234 @@
+diff --git a/ntof_calorimetry/scint_cal.py b/ntof_calorimetry/scint_cal.py
+new file mode 100644
+index 0000000..4c143a6
+--- /dev/null
++++ b/ntof_calorimetry/scint_cal.py
+@@ -0,0 +1,40 @@
++#!/usr/bin/env python3
++"""scint_cal.py -- energy calibration of the plastic bars and the SiPM wall groups of the n_TOF set-up (role escale, 2026-12-26).
++
++    from scint_cal import plastic_MeV, plastic_mV, wall_MeV, wall_mV, edge, smear_mV, triggers
++    E, dE = plastic_MeV(amp_mV, 'C1')            # deposited energy of an electron, and the scale error (1 sigma)
++    m     = smear_mV(E_MeV, 'C1', rng)           # simulated deposit -> mV with the measured resolution
++    ok    = triggers(E_bar, E_wall, 'C', rng)    # simulated deposits [n,2], [n,4] in MeV -> arm trigger with the edges in mV
++
++mV = k L / (1 + c L) for the plastics (L = light in MeV of a 1 MeV electron; L/E = 1.012 for electrons of 1.5-4 MeV, 1.001 for gammas), mV = k E for the wall sums (both ends, middle of the bar).
++Amplitudes are digitiser mV (0.0306 mV per ADC count) at the production HV (since 19 July 2026). Not for the B4C runs 224450-454 (other HV). Bar 1 is Geant4's BackScintL on every arm.
++Wall D group 4: the edge moves with the run; give run=."""
++import os, numpy as np, pandas as pd
++_T = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scint_cal_tables')
++P = pd.read_csv(_T + '/plastic.csv').set_index('bar'); W = pd.read_csv(_T + '/wall.csv').set_index('grp'); ED = pd.read_csv(_T + '/edges.csv').set_index('ch')
++LE = 1.012                                   # light per deposited MeV, electrons (12B, 1.5-4 MeV)
++_G = np.array([float(c[4:]) for c in P.columns if c.startswith('err_')])
++#: wall D group 4, edge [mV] by run (scint, dstep.py); 38.4 elsewhere up to run_132
++D4 = {135: 49.2, 141: 52.8, 143: 41.5, 145: 42.0, 160: 40.1, 162: 37.2}
++
++def _err(L, bar): return np.interp(L, _G, P.loc[bar, [f'err_{g:g}' for g in _G]].to_numpy(float))
++def plastic_mV(E, bar, le=LE): L = np.asarray(E, float) * le; r = P.loc[bar]; return r.k * L / (1 + r.c * L)
++def plastic_MeV(mV, bar, le=LE):
++    r = P.loc[bar]; m = np.asarray(mV, float); L = m / (r.k - r.c * m); return L / le, _err(L, bar) * (1 + r.c * L) * L / le
++def wall_mV(E, grp): return W.k[grp] * np.asarray(E, float)
++def wall_MeV(mV, grp): E = np.asarray(mV, float) / W.k[grp]; return E, E * W.err[grp] / W.k[grp]
++def _pearson(L, z, a, b):
++    L = np.maximum(L, 1e-4); r = np.sqrt(a * a / L + b * b); g = np.clip(1.4 * r, 1e-3, 2.); return L * np.maximum(1 + r * (2 / g) * (np.maximum(g / 6 * (z - g / 6) + 1, 0) ** 3 - 1), 0)
++def smear_mV(E, bar, rng, le=LE):
++    E = np.asarray(E, float); r = P.loc[bar]; L = _pearson(E * le, rng.normal(size=E.shape), r.a, r.b); return np.where(E > 0, r.k * L / (1 + r.c * L), 0.)
++def smear_wall_mV(E, grp, rng): E = np.asarray(E, float); r = W.loc[grp]; return np.where(E > 0, r.k * _pearson(E, rng.normal(size=E.shape), r.a, r.b), 0.)
++def edge(ch, run=None): return D4.get(run, ED.edge_mV['WD4']) if ch == 'WD4' else float(ED.edge_mV[ch])     # 'A1' plastic, 'WA1' wall
++def triggers(Ebar, Ewall, arm, rng, run=None, scale=1.):
++    p = np.stack([smear_mV(np.asarray(Ebar)[:, i], f'{arm}{i+1}', rng) * scale for i in (0, 1)], 1); w = np.stack([smear_wall_mV(np.asarray(Ewall)[:, i], f'{arm}{i+1}', rng) for i in range(4)], 1)
++    return (p > [edge(f'{arm}{i+1}') for i in (0, 1)]).any(1) & (w > [edge(f'W{arm}{i+1}', run) for i in range(4)]).any(1), p, w
++
++if __name__ == '__main__':                    # self test: round trip, and the edges of the table
++    for b in P.index:
++        E = np.linspace(.5, 8, 16); assert np.allclose(plastic_MeV(plastic_mV(E, b), b)[0], E); e, d = plastic_MeV(edge(b), b); assert abs(e - ED.edge_MeV_e[b]) < .01, (b, e); print(b, f'edge {edge(b):.1f} mV = {e:.2f} +- {d:.2f} MeV')
++    for g in W.index: e, d = wall_MeV(edge('W' + g), g); print('W' + g, f'{e:.3f} +- {d:.3f} MeV')
++    r = np.random.default_rng(1); m = smear_mV(np.full(200000, 3.), 'A1', r); assert abs(m.mean() / plastic_mV(3., 'A1') - 1) < .01; print('ok')
+diff --git a/ntof_calorimetry/scint_cal_tables/edges.csv b/ntof_calorimetry/scint_cal_tables/edges.csv
+new file mode 100644
+index 0000000..d587941
+--- /dev/null
++++ b/ntof_calorimetry/scint_cal_tables/edges.csv
+@@ -0,0 +1,25 @@
++ch,edge_mV,edge_MeV_e,err,rel,edge_MeV_gamma_deposit,min_gamma_MeV,e10,e90,scint
++A1,119.01280212402344,3.0525944319463796,0.0693180535544346,0.02243281719508447,3.0882084272894845,3.325478704246848,2.4707692307692324,3.9085714285714315,3.167814219417992
++A2,120.00872802734376,2.9194839038841587,0.05099618466359874,0.017255921867053835,2.9535449259017166,3.1900989455273203,2.4709803921568647,3.566400000000003,2.931989734518865
++B1,142.0458755493164,1.649305586995351,0.09067693906203143,0.05431281180420784,1.6685476981909602,1.8936731091350452,1.3174545454545463,2.1696551724137945,1.745639270789158
++B2,140.77332305908203,2.41060462622023,0.05549543423485069,0.02274248065843362,2.4387286577108904,2.6719291427381933,1.963829787234044,3.088800000000002,2.413681420428444
++C1,160.37491607666016,2.0736410597617003,0.09440979536335055,0.04497695381977634,2.097833806191673,2.3280663107422352,1.7553333333333347,2.5448484848484867,2.0955274951508525
++C2,158.43903350830078,2.439633886868817,0.09313508137650708,0.03771335828126476,2.4680965968104154,2.701520234519098,1.9817391304347842,3.1669565217391327,2.4141988865704707
++D1,135.42078399658203,2.7680475159902262,0.07824686924741832,0.027925438075988993,2.8003417606210506,3.036008834971142,2.29387755102041,3.506956521739133,2.812249257696375
++D2,137.51083374023438,2.1428571636312723,0.05474121426628145,0.025236421312442865,2.1678574401985866,2.398762947759507,1.7053846153846166,2.8264000000000022,2.1983859706779123
++WA1,27.66120147705078,0.3181472008766498,0.010570385318931593,0.03322482577185987,0.3181472008766498,,,,0.333304005724223
++WA2,28.37364959716797,0.29255666142794917,0.009967083769469585,0.03406890043392253,0.29255666142794917,,,,0.312948682911477
++WA3,27.19977569580078,0.2940148770811215,0.005958514861165041,0.020266031842739136,0.2940148770811215,,,,0.3062921362453624
++WA4,30.149328231811523,0.33088927211118935,0.00992456900906659,0.02999362580039047,0.33088927211118935,,,,0.3489186729086552
++WB1,36.747108459472656,0.32153947639398467,0.009520795827120017,0.029610037106156496,0.32153947639398467,,,,0.3162875875280583
++WB2,36.27947616577149,0.2790243942899473,0.005619669475928277,0.02014042352902168,0.2790243942899473,,,,0.2864808459306284
++WB3,36.97445297241211,0.2798339039599475,0.00881922331673943,0.03151592138028322,0.2798339039599475,,,,0.2760536755017808
++WB4,36.57036209106445,0.2828542924359507,0.006324787099984875,0.022360583767407575,0.2828542924359507,,,,0.2881229682229583
++WC1,38.74399185180664,0.34399074828372334,0.013577200222522,0.03946966681593289,0.34399074828372334,,,,0.3449743045109032
++WC2,39.57345962524414,0.3081989403035579,0.007459898144659663,0.024204814388109515,0.3081989403035579,,,,0.3159702890092801
++WC3,37.294395446777344,0.3035381577435811,0.007465812711889778,0.02459596107253391,0.3035381577435811,,,,0.3165371845071476
++WC4,44.21173095703125,0.3312919090846093,0.007513388941217355,0.022679059570085956,0.3312919090846093,,,,0.3300825768277015
++WD1,39.63838195800781,0.2953492221664296,0.007842519053107224,0.026553376357591883,0.2953492221664296,,,,0.3109551332462399
++WD2,41.44844055175781,0.31709154182105626,0.009194793254619502,0.028997283250804542,0.31709154182105626,,,,0.3266359101216399
++WD3,43.46533966064453,0.31083335084486546,0.006679682744029837,0.021489594748678096,0.31083335084486546,,,,0.3154161613631285
++WD4,38.4,0.5180171061293305,0.02359559528170078,0.04554983803142941,0.5180171061293305,,,,0.4780816393906427
+diff --git a/ntof_calorimetry/scint_cal_tables/plastic.csv b/ntof_calorimetry/scint_cal_tables/plastic.csv
+new file mode 100644
+index 0000000..5c29114
+--- /dev/null
++++ b/ntof_calorimetry/scint_cal_tables/plastic.csv
+@@ -0,0 +1,9 @@
++bar,k,c,a,b,mV_0.5,mV_1,mV_1.5,mV_2,mV_2.5,mV_3,mV_3.5,mV_4,mV_5,mV_6,mV_8,err_0.5,err_1,err_1.5,err_2,err_2.5,err_3,err_3.5,err_4,err_5,err_6,err_8
++A1,38.09760674706766,-0.003508050423201016,0.257244712701836,0.1026477525646356,19.085809181269227,38.23719976028362,57.4547628389155,76.73909714073682,96.09080913495967,115.51051316280424,134.99883156635008,154.5563948199274,193.88181924235397,233.49199802835454,313.5881646393223,0.0312977303076052,0.029073103233237856,0.02708167231312671,0.02519722655717664,0.023727717325908598,0.022758182016681786,0.0223164975549275,0.02239678226711645,0.024086198884328877,0.027481938681327745,0.037448494032195086
++A2,41.29930176852496,0.005759094551717363,0.1999845304185921,0.08243089695900666,20.591132536100055,41.06398854069286,61.41964507735232,81.65916552296906,101.78359979259348,121.79398455974474,141.69134347229394,161.47668736402665,200.71531058970334,239.51769240222802,315.8441296407306,0.038713224448379525,0.03790310988369334,0.03725597166766282,0.02782542029954679,0.02010562886633262,0.016658912088123805,0.016675436823553935,0.017025625671567443,0.018592886848431682,0.021025393951685338,0.02730968209132847
++B1,93.5853374141343,0.05986831964368451,0.17457205863205139,0.13868636653728145,45.45293393243787,88.32628138524741,128.83604775925983,167.17453025604078,203.51351336561385,238.00695693775168,270.793269068727,301.9972372464089,360.0988429493822,413.0947133297716,506.25956612070866,0.057754976898284134,0.056000116609861636,0.05451845976211983,0.0393559992697616,0.02585624316024594,0.018100852463621458,0.016278817515155822,0.01482798177198134,0.013166004474412237,0.01316347944616508,0.016446621497673765
++B2,58.08147494714812,0.002780507802630251,0.1994148216039755,0.12091092545686125,29.031525012857934,57.96789744987259,86.8119633061523,115.56652171264761,144.23432627166073,172.81808635311248,201.32046835299099,229.74409691534944,286.3653906313172,342.70217387804894,454.60009043544335,0.03834697851345859,0.03412960176445607,0.03008432992101243,0.025905945631485176,0.02213835735504864,0.019016764252957986,0.01677471370365676,0.015654389982957654,0.01739806018858213,0.02305918739678498,0.038645212872108724
++C1,79.7157899534928,0.020657617506693683,0.14847575791296824,0.10113982435649756,39.4874841203119,78.15671085445626,116.03622236600526,153.15313510364223,189.53323190045424,225.20104685643895,260.17994366298467,294.4921879598709,361.2006878835264,425.4851330410234,547.3489086655236,0.06412971243255526,0.06211620486112047,0.060509009177010825,0.04552057492218284,0.0333431340930006,0.02787984810287099,0.027869844771669275,0.028606095430247894,0.03190969458512359,0.036867081956556955,0.049019553136985444
++C2,68.13903530213328,0.02513287635574385,0.17558435866537075,0.14288393987641884,33.65001382765706,66.47330433572753,98.50028122367519,129.75986640422298,160.2795847044823,190.08564795770076,219.20303304487066,247.6555543916565,302.655851075695,355.2562520358848,453.86410391073895,0.07899139860368591,0.07712212182244191,0.07565646533712354,0.05373179672465959,0.034327751551242416,0.024359467543323524,0.024350588136040453,0.025264736398273365,0.0292083265324767,0.03484123400048689,0.04790811990452896
++D1,53.58843941735074,0.03882909540629712,0.16654046364024921,0.1308484251982174,26.321714325132824,51.638629286798505,76.01117947209866,99.49479346893122,122.14042041762023,143.9949899236496,165.10181510910405,185.50094696022427,224.32186267598954,260.72391154529566,327.16426971908606,0.060796148399950976,0.05701413441916372,0.05372114977647983,0.040649714109139624,0.02933898083170922,0.022461866090793745,0.01973582176121234,0.017947525642633935,0.017660846850035144,0.021015337262034486,0.03195263463790647
++D2,66.15854357595606,0.02010195587479915,0.20858056512232281,0.13506937473718014,32.75016053299257,64.85492160238014,96.33318050928412,127.20310373184958,157.48216192573346,187.1871629316584,216.3342829212124,244.93909580229717,300.5812496937184,354.22718881519995,455.94533000661704,0.03266210585487264,0.032112553827740115,0.031683781469458175,0.0256773401446818,0.021256777218778618,0.019517655822843368,0.019523352904990476,0.01967541655250291,0.020364211894721537,0.021466969548645465,0.024478945605852245
+diff --git a/ntof_calorimetry/scint_cal_tables/wall.csv b/ntof_calorimetry/scint_cal_tables/wall.csv
+new file mode 100644
+index 0000000..63226fd
+--- /dev/null
++++ b/ntof_calorimetry/scint_cal_tables/wall.csv
+@@ -0,0 +1,17 @@
++grp,k,err,rms,n,a,b,lam_mm,k478,kg,k12B,kmu
++A1,86.94466398205219,2.888721312596584,4.613441658401652,4,0.125690189525485,0.05,550.0,84.75346221143768,88.31443906771158,82.02449972688171,92.68625492217782
++A2,96.98514283926441,3.304177174960654,5.3498185505341995,4,0.0999208328314124,0.05,550.0,99.78702916495399,103.11276498630392,91.97481797059191,93.0659592352078
++A3,92.511562563877,1.8748422727410852,0.6055670547607609,4,0.1250794029235839,0.05,550.0,93.00887174003216,92.56807140003204,92.82468216414854,91.64462495129526
++A4,91.11606441468548,2.7329011404583503,4.073275716545643,4,0.1262412294745444,0.05,550.0,92.81308912638008,94.1417744815507,85.10861700613417,92.400777044677
++B1,114.28490483217108,3.3839802727541493,4.322119860921219,3,0.0821371803805232,0.05,800.0,111.2094482276311,112.4186802708774,119.22658599800472,
++B2,130.02259626114193,2.6187101570423894,0.5346756153084105,3,0.0605949290092394,0.05,800.0,129.7962242111116,129.63834406403376,130.63322050828043,
++B3,132.12999729190872,4.16419860662883,5.574194711805167,3,0.0517369805427733,0.05,800.0,131.64062259654082,126.81662463714876,137.9327446420366,
++B4,129.29046179967523,2.891010201398447,2.239328412475876,3,0.0551187523326371,0.05,800.0,127.36161390503501,128.7634934148345,131.7462780791562,
++C1,112.63091244492024,4.4455045873755115,7.665043264354506,4,0.0619017047423403,0.05,900.0,107.01565182702598,105.6068718136556,116.16538820037096,121.73573793862847
++C2,128.4023221697862,3.1079543751219143,3.501152874355544,4,0.0471281725913286,0.05,900.0,124.19673201660625,127.76343023078957,128.9611604773508,132.6879659543982
++C3,122.8655920033698,3.021997318068717,3.5180030193728418,4,0.0749807202223019,0.05,900.0,118.61528491046789,123.11578249996263,122.52035035563704,127.21095024741165
++C4,133.45249233279623,3.026577023391925,2.854008685754064,4,0.0709946863981895,0.05,900.0,131.00204029130592,131.58827114486394,137.29028399771732,133.9293738972977
++D1,134.20851989131543,3.5636893390694553,4.0602134109540025,3,0.0624104148522018,0.05,900.0,138.2475954352093,134.2504705393044,130.12749369943265,
++D2,130.71443127659438,3.7903633886952317,5.489025268943765,4,0.0516363296343478,0.05,900.0,132.16133750979554,136.20527713307575,131.37345223343857,123.11765823006768
++D3,139.8348650249495,3.004994581122265,2.1986146928971766,4,0.0534554252028465,0.05,900.0,140.70765869655222,141.39809786993737,140.65757974802074,136.5761237852876
++D4,74.12882614423332,3.376556024329817,5.25445452142157,3,0.0751344966888427,0.05,900.0,72.4903904628754,80.00728688343253,69.88880108639205,
+diff --git a/ntof_calorimetry/wall_plastic.py b/ntof_calorimetry/wall_plastic.py
+index a9050b0..9bf5545 100644
+--- a/ntof_calorimetry/wall_plastic.py
++++ b/ntof_calorimetry/wall_plastic.py
+@@ -17,7 +17,8 @@ W1  WALL MIP SCALE.  run_149 beam-off muons (`mip_sample` cosmic), single
+     Landau width held at xi/Delta_p for 3 mm.  mV/MeV = MPV / Bichsel Delta_p(3 mm).
+     Checks: response along the bar (attenuation of the sum), per group, and
+     linearity in path.  The plastic scale is C1's (`c1/calib_plastic_e.json`).
+-W2  BEAM ELECTRONS vs GEANT4.  Data: every gated single track >= 12 ms after
++W2b LATE ELECTRONS (>= 40 ms) vs GEANT4 12B DECAYS: `b12_compare`.
++W2  BEAM ELECTRONS vs GEANT4 (captures; meaningless after ~20 ms).  Data: every gated single track >= 12 ms after
+     the flash whose OWN arm fired the trigger (A, C).  E_plas = the larger
+     calibrated bar, E_wall = the largest group sum.  Geant4: the 10^9-neutron
+     thermal campaign reduced by MX17_Full_Geant scripts/stack_edep.py (TOTAL
+@@ -33,6 +34,7 @@ from __future__ import annotations
+ 
+ import glob
+ import json
++import os
+ import sys
+ from pathlib import Path
+ 
+@@ -45,10 +47,11 @@ sys.path.insert(0, str(REPO))
+ from ntof_calorimetry import landau as LD  # noqa: E402
+ from ntof_calorimetry import mip_sample as MS  # noqa: E402
+ from ntof_calorimetry.mip_sample import OUT  # noqa: E402
+-from ntof_scint_stack.extract import WALL_THR, PLAS_THR  # noqa: E402
++from ntof_calorimetry import scint_cal as SCAL  # noqa: E402
++from ntof_scint_stack.extract import WALL_THR  # noqa: E402
+ from sept26_prelim_analysis import paths  # noqa: E402
+ 
+-WP = OUT / 'wp'
++WP = Path(os.environ.get('X17_WP_OUT', OUT / 'wp'))
+ WALL_MM = 3.0
+ BG = 30.0
+ MIP_W = LD.mpv(WALL_MM, BG)                       # MeV, Bichsel Delta_p
+@@ -75,6 +78,9 @@ EP_BINS = np.arange(0.0, 10.01, 0.25)
+ EW_BINS = np.arange(0.0, 2.51, 0.05)
+ EP_FIT = (3.0, 8.0)
+ LATE_PLATEAU_MS = 40.0
++#: >= 40 ms the electrons are 12B decays, not captures (AFFECTED.md). Geant4 12B sample, capsule at the measured pose, one row
++#: per (event, arm): arm, g0..g3, pL, pR [MeV], ntrk (e+- with >= 20 mm in the drift gap). Env X17_G4_B12 names it.
++G4_B12 = Path(os.environ.get('X17_G4_B12', '/media/ucla/work/ntof_pass2/holistic/calo/sim/b12m_000.parquet'))
+ #: which Geant4 bar (BackScintL) is data bar 1, per arm.  Pinned on A by the
+ #: bar-1 / bar-2 ratio of the electron spectra (data 1.063 at every quantile,
+ #: Geant4 L/R 1.06-1.07).  Data bar 1 is Geant4's L (u < 0) on EVERY arm: tracks that point to the capsule and fire
+@@ -241,6 +247,10 @@ def beam_data(cal_w: dict, anc_p: dict) -> pd.DataFrame:
+                      + np.nan_to_num(T[f'w{2 * g + 2}_amp_on'].to_numpy()) for g in range(4)], 1)
+     T['e_wall'] = sums.max(1) / T.arm.map(cal_w).to_numpy()
+     T['wgrp'] = sums.argmax(1)
++    for i in range(4):
++        T[f's{i}_mv'] = sums[:, i]
++    for i in (1, 2):
++        T[f'p{i}_mv'] = np.nan_to_num(T[f'p{i}_amp_on'].to_numpy())
+     # predicted plastic crossing (the scint-stack's calibrated pointing predictor)
+     from ntof_scint_stack import ana as SA
+     cal = json.loads(paths.spell('scint', 'ana', 'meta.json').read_text())['cal']
+@@ -335,7 +345,7 @@ def g4_sample(cal_w_res: dict, rng, anc_p: dict) -> pd.DataFrame:
+             r = pc[f'PSS{arm}{b}']['resolution_sigma_over_mpv']
+             pl.append(np.clip(e + rng.normal(0, 1, len(e)) * r * np.sqrt(np.clip(e, 0, None) * MIP_P0), 0, None))
+         thr_w = WALL_THR[arm] / cal_w_res[f'{arm}_mvpm']
+-        tp = [PLAS_THR[arm] / (pc[f'PSS{arm}{b}']['mip_mpv_mv'] / anc_p[f'PSS{arm}{b}']) for b in (1, 2)]
++        tp = [SCAL.edge(f'{arm}{b}') / (pc[f'PSS{arm}{b}']['mip_mpv_mv'] / anc_p[f'PSS{arm}{b}']) for b in (1, 2)]
+         trig = (sw.max(1) >= thr_w) & ((pl[0] >= tp[0]) | (pl[1] >= tp[1]))
+         y = x.assign(e_plas=np.fmax(pl[0], pl[1]), e_wall=sw.max(1), e_plas_true=np.fmax(x.pL, x.pR),
+                      e_wall_true=Gx.max(1), trig=trig)
+@@ -343,6 +353,40 @@ def g4_sample(cal_w_res: dict, rng, anc_p: dict) -> pd.DataFrame:
+     return pd.concat(out, ignore_index=True)
+ 
+ 
++def b12_compare(T: pd.DataFrame, rng) -> tuple:
++    """Late electrons (>= LATE_PLATEAU_MS) against Geant4 12B decays: spectra and scales, per arm and bar.
++    Data in MeV with `scint_cal`; Geant4 goes through the same curves, resolutions and trigger edges (in mV).
++    Data and Geant4 keep only events above 1.1 x the edge (the trigger turn-on is not simulated)."""
++    R = pd.read_parquet(G4_B12)
++    R = R[R.ntrk == 1]
++    T = T[(T.t_since_flash_ns >= LATE_PLATEAU_MS * 1e6) & ~T.p_sat]
++    out, spec = [], []
++    for arm in ARMS:
++        x = R[R.arm == SIM_ARM[arm]]
++        eb = x[['pL', 'pR']].to_numpy(float)              # bar 1 = BackScintL on every arm
++        eb, ew = np.tile(eb, (4, 1)), np.tile(x[['g0', 'g1', 'g2', 'g3']].to_numpy(float), (4, 1))
++        _, p, w = SCAL.triggers(eb, ew, arm, rng)
++        ep = np.stack([SCAL.plastic_MeV(p[:, i], f'{arm}{i + 1}')[0] for i in (0, 1)], 1)
++        wm = np.stack([SCAL.wall_MeV(w[:, i], f'{arm}{i + 1}')[0] for i in range(4)], 1)
++        d = T[T.arm == arm]
++        dp = np.stack([SCAL.plastic_MeV(d[f'p{i}_mv'], f'{arm}{i}')[0] for i in (1, 2)], 1)
++        dw = np.stack([SCAL.wall_MeV(d[f's{i}_mv'], f'{arm}{i + 1}')[0] for i in range(4)], 1)
++        thr_p = np.array([SCAL.plastic_MeV(1.1 * SCAL.edge(f'{arm}{i}'), f'{arm}{i}')[0] for i in (1, 2)])
++        thr_w = np.array([SCAL.wall_MeV(1.1 * SCAL.edge(f'W{arm}{i}'), f'{arm}{i}')[0] for i in (1, 2, 3, 4)])
++        for b in (0, 1):
++            ks = (ep.argmax(1) == b) & (ep[:, b] > thr_p[b]) & (wm > thr_w).any(1)
++            kd = (dp.argmax(1) == b) & (dp[:, b] > thr_p[b]) & (dw > thr_w).any(1)
++            lo = max(1.15 * thr_p[b], 2.5)
++            for var, a, s, win in (('e_plas', dp[kd, b], ep[ks, b], (lo, 8.0)),
++                                   ('e_wall', dw[kd].max(1), wm[ks].max(1), (0.42, 1.6))):
++                f = scale_fit(a, s, None, *win, n_boot=60)
++                out.append(dict(arm=arm, bar=b + 1, var=var, n_data=int(kd.sum()), n_g4=int(ks.sum()), lo=win[0], hi=win[1], **f))
++                bins = EP_BINS if var == 'e_plas' else EW_BINS
++                spec += [dict(arm=arm, bar=b + 1, var=var, lo=l, hi=h, data=int(m), g4=int(n)) for l, h, m, n in
++                         zip(bins[:-1], bins[1:], np.histogram(a, bins)[0], np.histogram(s, bins)[0])]
++    return pd.DataFrame(out), pd.DataFrame(spec)
++
++
+ def hist(v, bins, lo, hi):
+     n, _ = np.histogram(v, bins)
+     c = 0.5 * (bins[1:] + bins[:-1])
+@@ -495,6 +539,11 @@ def main() -> int:
+     rp['hi'] = rp.mb.map(lambda i: i.right).astype(float)
+     rp.drop(columns='mb').to_csv(WP / 'rate_profile.csv', index=False)
+     T.to_parquet(WP / 'beam_data.parquet')
++    if G4_B12.exists():
++        BF, BS = b12_compare(T, np.random.default_rng(9))
++        BF.to_csv(WP / 'b12_scale_fits.csv', index=False)
++        BS.to_csv(WP / 'b12_spectra.csv', index=False)
++        print(BF.round(3).to_string())
+     summ = dict(mip_wall_bichsel=MIP_W, mip_plas_bichsel=MIP_P, xi_over_mpv_wall=XI_OVER_MPV_W,
+                 anchor_wall=aw, anchor_plas=ap, wall_mv_per_mev=cal_w, wall_res_sigma_over_mpv=res,
+                 n_beam={a: int((T.arm == a).sum()) for a in ARMS})

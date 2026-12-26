@@ -1,0 +1,11 @@
+"""hot.py -- P3: do C's second tracks (weaker track, f<0.85) pile up at fixed strips? 1-D strip-group profiles (6.24 mm = 8 strips) of the weaker track over a smooth curve, and 10 mm cells over the mean of their neighbours; excess in cells above 4 sigma -> hot.csv"""
+from simsplit import *; from scipy.ndimage import uniform_filter,gaussian_filter1d; from scipy.stats import poisson
+B0=pd.read_parquet(H+'close/pairb_beam.parquet'); R=[]
+for a in 'AC':
+    b=B0[(B0.arm==a)&(B0.fm<.85)]; e=load(a); e=e[e.n==1]
+    for v in 'xy':
+        E=np.arange(-200,200.1,8*.78); h=np.histogram(b[v+'_local2'],E)[0]; r=np.histogram(e[v+'_local'],E)[0]; q=np.divide(h,r,out=np.zeros(len(h)),where=r>200); m=gaussian_filter1d(h.astype(float),4); z=(h-m)/np.sqrt(np.maximum(m,1)); print(a,v,'8-strip groups: chi2 to smooth %.0f/%d'%((z**2).sum(),len(z)),'largest',[(round(E[i]),h[i],round(m[i],1)) for i in np.argsort(-z)[:4]],'lowest',[(round(E[i]),h[i],round(m[i],1)) for i in np.argsort(z)[:3]])
+    E=np.arange(-200,201,10); h=np.histogram2d(b.x_local2,b.y_local2,[E,E])[0]; m=(uniform_filter(h,5,mode='constant')*25-h)/24; p=poisson.sf(h-1,np.maximum(m,.3)); i=np.argwhere(p<1e-4); print(a,'hot 10 mm cells',len(i),[(int(E[x]),int(E[y]),int(h[x,y]),round(m[x,y],1)) for x,y in i],'excess tracks %.0f of %d'%(sum(h[x,y]-m[x,y] for x,y in i),len(b)))
+    # dead / flagged strips near the second track
+    print(a,'pairs with a flagged strip in either view of the weaker track %.3f'%((b.x_n_flagged_strips2+b.y_n_flagged_strips2)>0).mean(),'stronger %.3f'%((b.x_n_flagged_strips1+b.y_n_flagged_strips1)>0).mean(),'rescued weaker %.3f stronger %.3f'%((b.x_rescued2|b.y_rescued2).mean(),(b.x_rescued1|b.y_rescued1).mean()),'child %.3f'%b.child.mean())
+    d=pd.read_parquet(H+'close/pairb_digi.parquet'); d=d[(d.arm==a)&(d.fm<.85)]; w=d.wt; print('   digitised: flagged',round(np.average((d.x_n_flagged_strips2+d.y_n_flagged_strips2)>0,weights=w),3) if d.x_n_flagged_strips2.notna().all() else 'n/a','rescued %.3f %.3f child %.3f'%(np.average(d.x_rescued2.fillna(False).astype(bool)|d.y_rescued2.fillna(False).astype(bool),weights=w),np.average(d.x_rescued1.fillna(False).astype(bool)|d.y_rescued1.fillna(False).astype(bool),weights=w),np.average(d.child.fillna(False).astype(bool),weights=w)))
