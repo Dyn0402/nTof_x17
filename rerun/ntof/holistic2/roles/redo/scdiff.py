@@ -1,0 +1,8 @@
+"""scdiff.py ARM KIND(same_chamber|same_chamber_late) NEWROOT -- which same-chamber pairs of the present output are gone (or new) and which flag of stage3_r4 explains them. -> prints"""
+import sys,pandas as pd,numpy as np,glob,os
+a,k,new=sys.argv[1:4]; O=f'/media/ucla/work/ntof_pass2/ana/{k}/pass1_{a}/';N=f'{new}/{k}/pass1_{a}/'; K=['run','subrun','event_id','u1','v1','u2','v2']; c=K+['mixed','onwall','vertex','pointing']
+x,y=[pd.read_parquet(p+'pairs.parquet',columns=c) for p in(O,N)]; print('real pairs',(~x.mixed).sum(),(~y.mixed).sum(),'vertex',(x.vertex.fillna(False).astype(bool)&~x.mixed).sum(),(y.vertex.fillna(False).astype(bool)&~y.mixed).sum(),'mixed vertex',(x.vertex.fillna(False).astype(bool)&x.mixed).sum(),(y.vertex.fillna(False).astype(bool)&y.mixed).sum())
+x,y=x[~x.mixed],y[~y.mixed]; m=x[K[:3]].drop_duplicates().merge(y[K[:3]].drop_duplicates(),how='outer',indicator=True); print(m._merge.value_counts().to_dict()); L=m[m._merge=='left_only']; F=['gated','gated_reco','hv_ok','censored_window','point_like','corner_fake','low_charge']; R=[]
+for (r,s),g in L.groupby(['run','subrun']):
+    t=pd.read_parquet(f'/media/ucla/work/ntof_pass2/stage3_r4/tracks_{r}_{s}.parquet',columns=['event_id','arm','tanx','tany']+F,filters=[('arm','=',a)]); t=t[t.event_id.isin(g.event_id)&t.gated_reco.astype('boolean').fillna(False)&(t.tanx.abs()<.5)&(t.tany.abs()<.5)]; u=t.groupby('event_id').agg(n=('arm','size'),hv=('hv_ok','min'),cens=('censored_window','max'),pt=('point_like','max'),corner=('corner_fake','max')); R.append(u)
+R=pd.concat(R); print('events gone',len(L),'found',len(R)); print(R.astype({'hv':bool,'cens':bool,'pt':bool,'corner':bool}).groupby(['hv','cens','pt','corner']).size())

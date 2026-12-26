@@ -140,9 +140,12 @@ def events(chain: str = CHAIN) -> pd.DataFrame:
     else:
         from sept26_prelim_analysis import pass1_tracks as P1
         PRE_ACCESS_RUNS = P1.PRE_ACCESS_RUNS
-        d = P1.read(cols + ['gated'], arms=ARMS)
+        drop = os.environ.get('X17_DROP_POINTS', '0') == '1'        # stage3_r4: without X-ray points and noise corners (det_a_intra)
+        d = P1.read(cols + ['gated'] + (['point_like', 'corner_fake'] if drop else []), arms=ARMS)
         d = d[d.t_since_flash_ns.notna()]          # production rows only (beam-off cosmics have no flash)
         g = d.gated.fillna(False).astype(bool)
+        if drop:
+            g &= ~d.point_like.fillna(False).astype(bool) & ~d.corner_fake.fillna(False).astype(bool)
     d = d[~d.run.isin(PRE_ACCESS_RUNS)]
     g = g.loc[d.index]
     ok = g & (d.x_t0 <= 300) & (d.y_t0 <= 300) & d.angle_calibrated.fillna(False).astype(bool)

@@ -187,7 +187,7 @@ def fig_predictions() -> Path:
     axs[0].set_ylabel('fraction of tracks')
     axs[0].set_title('Estimated electron energy', fontsize=10, loc='left')
     axs[1].set_title('Multi-particle probability', fontsize=10, loc='left')
-    axs[2].set_title('Neutron energy (≥ 12 ms)', fontsize=10, loc='left')
+    axs[2].set_title('Neutron energy (12–20 ms)', fontsize=10, loc='left')
     for ax in axs:
         ax.legend(fontsize=7, frameon=False)
     fig.tight_layout()
@@ -232,7 +232,8 @@ def card(r: pd.Series, i: int) -> Path:
     a2 = fig.add_axes([0.52, 0.05, 0.46, 0.9])
     a2.axis('off')
     lines = [
-        ('Time', f'{r.t_since_flash_ns / 1e6:.2f} ms after the flash  →  E_n ≈ {r.E_n_meV:.2f} meV'),
+        ('Time', f'{r.t_since_flash_ns / 1e6:.2f} ms after the flash'
+                 + (f'  →  E_n ≈ {r.E_n_meV:.2f} meV' if np.isfinite(r.E_n_meV) else '  (no neutron energy: mostly ¹²B decays)')),
         ('Direction', f'θ = {r.theta_deg:.1f}°, φ = {r.phi_deg:.0f}°  (sec θ = {r.sec:.3f})'),
         ('Position', f'x, y = {r.x_local:.0f}, {r.y_local:.0f} mm on the chamber'),
         ('Pointing', f'{r.dca_axis_mm:.0f} mm from the capsule axis'
@@ -405,7 +406,8 @@ particles in the gap). Each is a cross-validated kNN, and the score is the AUC.<
 
 <h2>7. The estimators on the data</h2>
 <p>The Geant4-trained estimators applied to every data track, set against the same estimators on Geant4.
-The neutron energy is shown for completeness. At ≥ 12 ms it is all sub-thermal: 0.4–14 meV at 19.5 m.</p>
+The neutron energy is shown for completeness and only for 12–20 ms (5–14 meV at 19.5 m). Later tracks are mostly
+electrons from ¹²B decay, whose time does not give a neutron energy.</p>
 <figure><img src="figures/predictions.png" alt="estimator outputs data vs Geant4"></figure>
 <p>Track classes in the data (fraction per arm):</p>
 {_tbl(cls, {c: '{:.3f}' for c in cls.columns if c != 'arm'})}

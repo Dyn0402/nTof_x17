@@ -820,7 +820,7 @@ def s_data(D, t):
 event, ≥ 12 ms after the flash (the MM gain has recovered, next slides), on their own arm's hardware trigger.
 The MM deposit is usable when the charge is not saturated, the gain map covers the position, and (A only) the drift
 is contained (f &gt; 1.35).</p>
-<p><b>Time of flight.</b> At 19.5 m, 12–75 ms means 0.4–14 meV neutrons: everything here is sub-thermal, so the
+<p><b>Time of flight.</b> At 19.5 m, 12–20 ms means 5–14 meV neutrons (later tracks are mostly electrons from ¹²B decay, without a neutron energy): everything here is sub-thermal, so the
 TOF is recorded per track but there is no resonance structure to show.</p>
 <p><b>Pointing.</b> Most tracks pass within a few cm of the capsule axis: the capture γ come from the capsule, as
 Geant4 says. The tail is tracks from elsewhere (and A–C differences in acceptance).</p>"""
@@ -1137,7 +1137,8 @@ def _card(t, r) -> str:
                           tip_layers=False)
     diag = sd.svg(770, 380, ''.join(o), 'track')
     pc = 'at the capsule' if r.to_capsule else 'off the capsule'
-    lines = [('when', f'{r.t_since_flash_ns / 1e6:.1f} ms → E_n {r.E_n_meV:.2f} meV'),
+    lines = [('when', f'{r.t_since_flash_ns / 1e6:.1f} ms'
+              + (f' → E_n {r.E_n_meV:.2f} meV' if np.isfinite(r.E_n_meV) else ' (mostly ¹²B, no E_n)')),
              ('direction', f'θ {r.theta_deg:.0f}°, φ {r.phi_deg:.0f}°'),
              ('pointing', f'DCA {r.dca_axis_mm:.0f} mm: {pc}'),
              ('gas dE/dx', f'{r.E_mm:.1f} keV ± {100 * r.sigma_mm:.0f} % ({r.q_rel:.2f} × typ.)'),
@@ -1196,7 +1197,7 @@ def s_perf(D, t):
         ['energy', 'plastic + angle (+ wall, gas)', f'{en(t, "plastic+wall+angle", "all"):.2f} MeV (68 %)',
          'spectra at 1.02–1.05 of Geant4 (C1 1.15)', 'T up to ~6 MeV'],
         ['through-going', 'liquid fires', '—', 'A 4 %, C ~0 (threshold)', 'T above ~6 MeV'],
-        ['time', 'time since γ-flash', '—', '0.4–14 meV at ≥ 12 ms', 'neutron energy'],
+        ['time', 'time since γ-flash', '—', '5–14 meV at 12–20 ms', 'neutron energy (only before ~20 ms)'],
     ]
     body = (sd.title('Performance: what each measurement gives, in simulation and on the real detector',
                      'chambers A / C where they differ; run_145 beam electrons and run_149 cosmics')

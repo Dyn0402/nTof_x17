@@ -5,7 +5,8 @@ track_passport.py -- everything the n_TOF set-up measures about ONE track,
 put together: the tracking (direction, position, pointing, drift), the MM gap
 deposit (dE/dx in the gas), the wall (dE/dx in 3 mm PVT), the plastic (20 mm
 PVT, a calorimeter for the stopping electrons), the liquid (behind the plastic:
-did it get through?) and the time since the flash (the neutron's energy).
+did it get through?) and the time since the flash (the neutron's energy, only
+before ~20 ms: later tracks are mostly electrons from 12B decay).
 
 The point is a demonstrator of the detection capability, not X17 physics.
 Four questions, each answered in simulation (Geant4 neutron-beam events, the
@@ -62,6 +63,8 @@ RUN = 'run_145'
 ARMS = ('A', 'C')
 LATE_NS = 12e6
 FLIGHT_M = 19.5                     # capsule_tof.FLIGHT_M
+#: From here on most tracks are 12B electrons (rerun/ntof/pass2/pair_deficit): their time is a decay time, not a time of flight
+E_N_MAX_NS = 20e6
 M_N_KG, EV = 1.674927e-27, 1.602177e-19
 WALL_MM, PLAS_MM, GAP_MM = 3.0, 20.0, 30.0
 #: stack along the chamber normal (scint_stack geometry.csv, run_84): mm from the mesh
@@ -187,7 +190,7 @@ def data(cal: dict) -> pd.DataFrame:
     B['sec'] = np.sqrt(1 + B.tanx ** 2 + B.tany ** 2)
     B['theta_deg'] = np.degrees(np.arccos(1 / B.sec))
     B['phi_deg'] = np.degrees(np.arctan2(B.tany, B.tanx))
-    B['E_n_meV'] = neutron_energy_ev(B.t_since_flash_ns) * 1e3
+    B['E_n_meV'] = np.where(B.t_since_flash_ns < E_N_MAX_NS, neutron_energy_ev(B.t_since_flash_ns) * 1e3, np.nan)
     B['to_capsule'] = B.dca_axis_mm < CAPSULE_DCA_MM
     # MM: beam-calibrated gap deposit
     B['t0'] = B[['x_t0', 'y_t0']].mean(1)

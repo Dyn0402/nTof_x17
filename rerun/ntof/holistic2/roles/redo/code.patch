@@ -1,0 +1,146 @@
+diff --git a/sept26_prelim_analysis/det_a_intra.py b/sept26_prelim_analysis/det_a_intra.py
+--- a/sept26_prelim_analysis/det_a_intra.py
++++ b/sept26_prelim_analysis/det_a_intra.py
+@@ -132,6 +132,9 @@
+ #: pairs, and since the event-mixed pool is drawn from the same triggers, they
+ #: also set the null.  Unset: every track (the 2026-09-10 behaviour).
+ TOF_MIN_MS = float(os.environ.get('DET_INTRA_TOF_MIN_MS', 'nan'))
++#: stage3_r4 only: drop absorbed X-rays and noise corners (``point_like``, ``corner_fake``); $X17_DROP_POINTS=1.  8 (C) to
++#: 20 % (A) of the late second "tracks" are such points (rerun/ntof/holistic/roles/close).
++DROP_POINTS = os.environ.get('X17_DROP_POINTS', '0') == '1'
+ #: Pointing cut, the same 30 mm the campaign chain applies inside
+ #: `source_imaging._track_table` -- named here rather than buried.
+ DCA_MAX = 30.0
+@@ -216,6 +219,10 @@
+             cols = cols + ['t_since_flash_ns']
+         if np.isfinite(TAN_MAX_TRUE):
+             cols = cols + ['gated_reco']
++        import pyarrow.parquet as pq
++        have = set(pq.read_schema(p).names)
++        veto = [c for c in ('hv_ok', 'censored_window') + (('point_like', 'corner_fake') if DROP_POINTS else ()) if c in have]
++        cols = cols + veto
+         d = pd.read_parquet(p, columns=cols).rename(
+             columns={f'{f}_{ARM}': f'{f}_A' for f in ('wall', 'plastic', 'coinc')})
+         from sept26_prelim_analysis.build_tracks import y_up
+@@ -224,6 +231,10 @@
+         if np.isfinite(TAN_MAX_TRUE):
+             g = (d.gated_reco.astype('boolean').fillna(False).astype(bool)
+                  & (d.tanx.abs() < TAN_MAX_TRUE) & (d.tany.abs() < TAN_MAX_TRUE))
++        # --tan-max-true rebuilds the gate from gated_reco, so the parts of `gated` that are not an angle cut go in here
++        for c in veto:
++            f = d[c].astype('boolean').fillna(c == 'hv_ok').astype(bool)
++            g = g & (f if c == 'hv_ok' else ~f)
+         if np.isfinite(T0_MAX):
+             g = g & (d.x_t0 <= T0_MAX) & (d.y_t0 <= T0_MAX)
+         if np.isfinite(TOF_MIN_MS):
+diff --git a/sept26_prelim_analysis/same_chamber_compare.py b/sept26_prelim_analysis/same_chamber_compare.py
+--- a/sept26_prelim_analysis/same_chamber_compare.py
++++ b/sept26_prelim_analysis/same_chamber_compare.py
+@@ -140,9 +140,12 @@
+     else:
+         from sept26_prelim_analysis import pass1_tracks as P1
+         PRE_ACCESS_RUNS = P1.PRE_ACCESS_RUNS
+-        d = P1.read(cols + ['gated'], arms=ARMS)
++        drop = os.environ.get('X17_DROP_POINTS', '0') == '1'        # stage3_r4: without X-ray points and noise corners (det_a_intra)
++        d = P1.read(cols + ['gated'] + (['point_like', 'corner_fake'] if drop else []), arms=ARMS)
+         d = d[d.t_since_flash_ns.notna()]          # production rows only (beam-off cosmics have no flash)
+         g = d.gated.fillna(False).astype(bool)
++        if drop:
++            g &= ~d.point_like.fillna(False).astype(bool) & ~d.corner_fake.fillna(False).astype(bool)
+     d = d[~d.run.isin(PRE_ACCESS_RUNS)]
+     g = g.loc[d.index]
+     ok = g & (d.x_t0 <= 300) & (d.y_t0 <= 300) & d.angle_calibrated.fillna(False).astype(bool)
+diff --git a/ntof_calorimetry/track_passport.py b/ntof_calorimetry/track_passport.py
+--- a/ntof_calorimetry/track_passport.py
++++ b/ntof_calorimetry/track_passport.py
+@@ -5,7 +5,8 @@
+ put together: the tracking (direction, position, pointing, drift), the MM gap
+ deposit (dE/dx in the gas), the wall (dE/dx in 3 mm PVT), the plastic (20 mm
+ PVT, a calorimeter for the stopping electrons), the liquid (behind the plastic:
+-did it get through?) and the time since the flash (the neutron's energy).
++did it get through?) and the time since the flash (the neutron's energy, only
++before ~20 ms: later tracks are mostly electrons from 12B decay).
+ 
+ The point is a demonstrator of the detection capability, not X17 physics.
+ Four questions, each answered in simulation (Geant4 neutron-beam events, the
+@@ -62,6 +63,8 @@
+ ARMS = ('A', 'C')
+ LATE_NS = 12e6
+ FLIGHT_M = 19.5                     # capsule_tof.FLIGHT_M
++#: From here on most tracks are 12B electrons (rerun/ntof/pass2/pair_deficit): their time is a decay time, not a time of flight
++E_N_MAX_NS = 20e6
+ M_N_KG, EV = 1.674927e-27, 1.602177e-19
+ WALL_MM, PLAS_MM, GAP_MM = 3.0, 20.0, 30.0
+ #: stack along the chamber normal (scint_stack geometry.csv, run_84): mm from the mesh
+@@ -187,7 +190,7 @@
+     B['sec'] = np.sqrt(1 + B.tanx ** 2 + B.tany ** 2)
+     B['theta_deg'] = np.degrees(np.arccos(1 / B.sec))
+     B['phi_deg'] = np.degrees(np.arctan2(B.tany, B.tanx))
+-    B['E_n_meV'] = neutron_energy_ev(B.t_since_flash_ns) * 1e3
++    B['E_n_meV'] = np.where(B.t_since_flash_ns < E_N_MAX_NS, neutron_energy_ev(B.t_since_flash_ns) * 1e3, np.nan)
+     B['to_capsule'] = B.dca_axis_mm < CAPSULE_DCA_MM
+     # MM: beam-calibrated gap deposit
+     B['t0'] = B[['x_t0', 'y_t0']].mean(1)
+diff --git a/ntof_calorimetry/make_passport_report.py b/ntof_calorimetry/make_passport_report.py
+--- a/ntof_calorimetry/make_passport_report.py
++++ b/ntof_calorimetry/make_passport_report.py
+@@ -187,7 +187,7 @@
+     axs[0].set_ylabel('fraction of tracks')
+     axs[0].set_title('Estimated electron energy', fontsize=10, loc='left')
+     axs[1].set_title('Multi-particle probability', fontsize=10, loc='left')
+-    axs[2].set_title('Neutron energy (≥ 12 ms)', fontsize=10, loc='left')
++    axs[2].set_title('Neutron energy (12–20 ms)', fontsize=10, loc='left')
+     for ax in axs:
+         ax.legend(fontsize=7, frameon=False)
+     fig.tight_layout()
+@@ -232,7 +232,8 @@
+     a2 = fig.add_axes([0.52, 0.05, 0.46, 0.9])
+     a2.axis('off')
+     lines = [
+-        ('Time', f'{r.t_since_flash_ns / 1e6:.2f} ms after the flash  →  E_n ≈ {r.E_n_meV:.2f} meV'),
++        ('Time', f'{r.t_since_flash_ns / 1e6:.2f} ms after the flash'
++                 + (f'  →  E_n ≈ {r.E_n_meV:.2f} meV' if np.isfinite(r.E_n_meV) else '  (no neutron energy: mostly ¹²B decays)')),
+         ('Direction', f'θ = {r.theta_deg:.1f}°, φ = {r.phi_deg:.0f}°  (sec θ = {r.sec:.3f})'),
+         ('Position', f'x, y = {r.x_local:.0f}, {r.y_local:.0f} mm on the chamber'),
+         ('Pointing', f'{r.dca_axis_mm:.0f} mm from the capsule axis'
+@@ -405,7 +406,8 @@
+ 
+ <h2>7. The estimators on the data</h2>
+ <p>The Geant4-trained estimators applied to every data track, set against the same estimators on Geant4.
+-The neutron energy is shown for completeness. At ≥ 12 ms it is all sub-thermal: 0.4–14 meV at 19.5 m.</p>
++The neutron energy is shown for completeness and only for 12–20 ms (5–14 meV at 19.5 m). Later tracks are mostly
++electrons from ¹²B decay, whose time does not give a neutron energy.</p>
+ <figure><img src="figures/predictions.png" alt="estimator outputs data vs Geant4"></figure>
+ <p>Track classes in the data (fraction per arm):</p>
+ {_tbl(cls, {c: '{:.3f}' for c in cls.columns if c != 'arm'})}
+diff --git a/ntof_calorimetry/make_passport_deck.py b/ntof_calorimetry/make_passport_deck.py
+--- a/ntof_calorimetry/make_passport_deck.py
++++ b/ntof_calorimetry/make_passport_deck.py
+@@ -820,7 +820,7 @@
+ event, ≥ 12 ms after the flash (the MM gain has recovered, next slides), on their own arm's hardware trigger.
+ The MM deposit is usable when the charge is not saturated, the gain map covers the position, and (A only) the drift
+ is contained (f &gt; 1.35).</p>
+-<p><b>Time of flight.</b> At 19.5 m, 12–75 ms means 0.4–14 meV neutrons: everything here is sub-thermal, so the
++<p><b>Time of flight.</b> At 19.5 m, 12–20 ms means 5–14 meV neutrons (later tracks are mostly electrons from ¹²B decay, without a neutron energy): everything here is sub-thermal, so the
+ TOF is recorded per track but there is no resonance structure to show.</p>
+ <p><b>Pointing.</b> Most tracks pass within a few cm of the capsule axis: the capture γ come from the capsule, as
+ Geant4 says. The tail is tracks from elsewhere (and A–C differences in acceptance).</p>"""
+@@ -1137,7 +1137,8 @@
+                           tip_layers=False)
+     diag = sd.svg(770, 380, ''.join(o), 'track')
+     pc = 'at the capsule' if r.to_capsule else 'off the capsule'
+-    lines = [('when', f'{r.t_since_flash_ns / 1e6:.1f} ms → E_n {r.E_n_meV:.2f} meV'),
++    lines = [('when', f'{r.t_since_flash_ns / 1e6:.1f} ms'
++              + (f' → E_n {r.E_n_meV:.2f} meV' if np.isfinite(r.E_n_meV) else ' (mostly ¹²B, no E_n)')),
+              ('direction', f'θ {r.theta_deg:.0f}°, φ {r.phi_deg:.0f}°'),
+              ('pointing', f'DCA {r.dca_axis_mm:.0f} mm: {pc}'),
+              ('gas dE/dx', f'{r.E_mm:.1f} keV ± {100 * r.sigma_mm:.0f} % ({r.q_rel:.2f} × typ.)'),
+@@ -1196,7 +1197,7 @@
+         ['energy', 'plastic + angle (+ wall, gas)', f'{en(t, "plastic+wall+angle", "all"):.2f} MeV (68 %)',
+          'spectra at 1.02–1.05 of Geant4 (C1 1.15)', 'T up to ~6 MeV'],
+         ['through-going', 'liquid fires', '—', 'A 4 %, C ~0 (threshold)', 'T above ~6 MeV'],
+-        ['time', 'time since γ-flash', '—', '0.4–14 meV at ≥ 12 ms', 'neutron energy'],
++        ['time', 'time since γ-flash', '—', '5–14 meV at 12–20 ms', 'neutron energy (only before ~20 ms)'],
+     ]
+     body = (sd.title('Performance: what each measurement gives, in simulation and on the real detector',
+                      'chambers A / C where they differ; run_145 beam electrons and run_149 cosmics')

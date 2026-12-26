@@ -1,0 +1,6 @@
+"""tightattr.py -- is the +17 % of tight_coincidence the slim export?  Sub-runs whose old export lacks no n_TOF run must not change. -> tightattr.csv"""
+import pandas as pd,json,glob,os
+O='/media/ucla/work/ntof_pass2/ana/tight_coincidence/';N='/media/dylan/data/x17/holistic2/redo/ana_r4/tight_coincidence/'; a,b=[pd.read_parquet(p+'pairs_tight_campaign.parquet') for p in (O,N)]
+M=lambda d:{tuple(os.path.basename(f)[10:-10].split('_stat')):json.load(open(f))['n_events'] for f in glob.glob(d+'/*.meta.json')}; mo,mn=M('/media/dylan/data/x17/sept26_prelim/slim'),M('/media/ucla/work/ntof_pass1/context_r2/slim'); n={k:2 if mn[k]>1.0001*mo.get(k,0) else 1 for k in mn}; print(len(n),'sub-runs, more triggers in the complete export:',sum(v>1 for v in n.values()),'; triggers +%.1f %%'%(100*(sum(mn.values())/sum(mo.get(k,0) for k in mn)-1)))
+for d in(a,b): d['multi']=[n.get((r,s[4:]),0)>1 for r,s in zip(d.run.astype(str),d.subrun.astype(str))]; d['p']=d.arm1.astype(str)+d.arm2.astype(str)
+T=pd.concat([a.groupby(['multi','p']).size().rename('present'),b.groupby(['multi','p']).size().rename('r4')],axis=1); T['ratio']=T.r4/T.present; print(T); T.to_csv('tightattr.csv'); k=['run','subrun','eventId','key1','key2']; m=a[~a.multi].merge(b[~b.multi],on=['run','subrun','eventId','arm1','arm2'],how='outer',indicator=True); print(m._merge.value_counts())

@@ -132,6 +132,9 @@ WALL = os.environ.get('DET_INTRA_WALL', '0') == '1'
 #: pairs, and since the event-mixed pool is drawn from the same triggers, they
 #: also set the null.  Unset: every track (the 2026-09-10 behaviour).
 TOF_MIN_MS = float(os.environ.get('DET_INTRA_TOF_MIN_MS', 'nan'))
+#: stage3_r4 only: drop absorbed X-rays and noise corners (``point_like``, ``corner_fake``); $X17_DROP_POINTS=1.  8 (C) to
+#: 20 % (A) of the late second "tracks" are such points (rerun/ntof/holistic/roles/close).
+DROP_POINTS = os.environ.get('X17_DROP_POINTS', '0') == '1'
 #: Pointing cut, the same 30 mm the campaign chain applies inside
 #: `source_imaging._track_table` -- named here rather than buried.
 DCA_MAX = 30.0
@@ -216,6 +219,10 @@ def tracks(run: str, subruns, src: Path) -> pd.DataFrame:  # noqa: C901
             cols = cols + ['t_since_flash_ns']
         if np.isfinite(TAN_MAX_TRUE):
             cols = cols + ['gated_reco']
+        import pyarrow.parquet as pq
+        have = set(pq.read_schema(p).names)
+        veto = [c for c in ('hv_ok', 'censored_window', 'low_charge', 'd_faint') + (('point_like', 'corner_fake') if DROP_POINTS else ()) if c in have]
+        cols = cols + veto
         d = pd.read_parquet(p, columns=cols).rename(
             columns={f'{f}_{ARM}': f'{f}_A' for f in ('wall', 'plastic', 'coinc')})
         from sept26_prelim_analysis.build_tracks import y_up
@@ -224,6 +231,10 @@ def tracks(run: str, subruns, src: Path) -> pd.DataFrame:  # noqa: C901
         if np.isfinite(TAN_MAX_TRUE):
             g = (d.gated_reco.astype('boolean').fillna(False).astype(bool)
                  & (d.tanx.abs() < TAN_MAX_TRUE) & (d.tany.abs() < TAN_MAX_TRUE))
+        # --tan-max-true rebuilds the gate from gated_reco, so the parts of `gated` that are not an angle cut go in here
+        for c in veto:
+            f = d[c].astype('boolean').fillna(c == 'hv_ok').astype(bool)
+            g = g & (f if c == 'hv_ok' else ~f)
         if np.isfinite(T0_MAX):
             g = g & (d.x_t0 <= T0_MAX) & (d.y_t0 <= T0_MAX)
         if np.isfinite(TOF_MIN_MS):
