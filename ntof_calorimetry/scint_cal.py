@@ -8,7 +8,8 @@
 
 mV = k L / (1 + c L) for the plastics (L = light in MeV of a 1 MeV electron; L/E = 1.012 for electrons of 1.5-4 MeV, 1.001 for gammas), mV = k E for the wall sums (both ends, middle of the bar).
 Amplitudes are digitiser mV (0.0306 mV per ADC count) at the production HV (since 19 July 2026). Not for the B4C runs 224450-454 (other HV). Bar 1 is Geant4's BackScintL on every arm.
-Wall D group 4: the edge moves with the run; give run=."""
+Wall D group 4: the edge moves with the run; give run=.
+Tables of 26 December, second version: the 12B sample has its decay points in the wrap of the capsule at the beam offset (10, 4.5) mm. The first version had them 2 % inside the wrap (edges change by < 3 %)."""
 import os, numpy as np, pandas as pd
 _T = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scint_cal_tables')
 P = pd.read_csv(_T + '/plastic.csv').set_index('bar'); W = pd.read_csv(_T + '/wall.csv').set_index('grp'); ED = pd.read_csv(_T + '/edges.csv').set_index('ch')
