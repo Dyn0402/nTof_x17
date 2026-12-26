@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper II decisions</title>
-<meta name="claude:search" content="A decision page for a detector-physics paper on track reconstruction. It explains twelve open questions from the beginning, with diagrams and a recommendation for each. The reader picks an option, adds a note, and the answers are saved. Also known as a decision log or review form.">
+<meta name="claude:search" content="A decision page for a detector-physics paper on track reconstruction. It explains twelve open questions from the beginning, with diagrams and a recommendation for each. An overview table accepts a recommendation in one click, and the answers are saved with notes. Also known as a decision log or review form.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11161b);--ink:light-dark(#14202b,#e6ebef);--mut:light-dark(#55636f,#9dabb6);
@@ -55,6 +55,10 @@ textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:var(--ink)
 @media(max-width:960px){.cols{display:block}nav>div{position:static;max-height:none}nav{padding-top:26px}}
 @media(max-width:600px){body{font-size:16px}.ans{padding:14px 12px}.stack thead{display:none}.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:1px 0}.stack td:first-child{font-weight:600}.stack td:first-child::before{content:"Chamber "}}
 @media print{nav,.bar{display:none}.cols{display:block}}
+.gl{max-width:none}.gl td:nth-child(2){width:38%}.gl td:last-child{width:104px;padding-right:0;text-align:right}.gl .grp th{padding-top:20px;color:var(--mut);font-weight:500;font-size:15px}
+.gl .set{color:var(--ok);font-weight:600}.gl .q{color:var(--cop);font-weight:600}.gl button[hidden]{display:none}button{min-height:44px}
+table caption{text-align:left;font-size:15px;color:var(--mut);padding-bottom:4px}.num{font-variant-numeric:tabular-nums;min-width:520px}
+@media(max-width:600px){.gl thead{display:none}.gl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.gl td,.gl .grp th{display:block;border:0;padding:2px 0;width:auto!important;text-align:left!important}}
 sub{line-height:0}header>div{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}h1{grid-column:1/-1}@media(max-width:820px){header>div{display:block}}
 </style></head><body>
 <header><div><h1>Paper II decisions</h1>
@@ -67,9 +71,14 @@ that you are done.</p>
 <div class="bar"><div class="wrap"><span><b id="count">0</b> of {{NQ}} answered</span><span id="save" role="status">loading saved answers…</span><button id="copy" type="button">Copy my answers</button></div></div>
 <div id="banner" hidden></div>
 <noscript><p style="padding:12px 16px;margin:0;max-width:none;background:var(--copbg)">Scripts are off in this preview, so answers are not saved here. Please open the page at {{URL}}.</p></noscript>
-<div class="cols"><nav aria-label="Decisions"><div><b>Start here</b><a href="#basics">What you need to know</a>{{NAV}}</div></nav>
+<div class="cols"><nav aria-label="Decisions"><div><b>Start here</b><a href="#glance">All decisions at a glance</a><a href="#basics">What you need to know</a>{{NAV}}</div></nav>
 <main>
-<section id="basics"><h2 style="margin-top:36px">What you need to know first</h2>
+<section id="glance"><h2 style="margin-top:36px">All decisions at a glance</h2>
+<p>The second column is my recommendation until you answer, and your answer after that. If you agree, press Accept. Otherwise open the question and choose
+another option there. You can change every answer later.</p>
+<table class="gl"><thead><tr><th>Question</th><th>Recommendation or answer</th><th></th></tr></thead><tbody>{{GLANCE}}</tbody></table>
+<p><button type="button" id="accall">Accept the recommendation for all unanswered questions</button></p></section>
+<section id="basics"><h2>What you need to know first</h2>
 <h4>The four texts</h4>
 <table class="stack4"><tbody>
 <tr><td><b>Paper I</b></td><td>The chambers and their performance.</td></tr>
@@ -99,7 +108,7 @@ were first measured with cosmic muons on the bench.</p>
 {{CARDS}}
 </main></div>
 <script>{
-const Q={{QJSON}},KEY="paper2-decisions-2026-12-21",$=i=>document.getElementById(i);
+const Q={{QJSON}},KEY="paper2-decisions-2026-12-26",$=i=>document.getElementById(i);
 const st={},dirty=new Set(),pend={},busy=new Set(),timers={};let db=null,loaded=false;
 const say=t=>{$("save").textContent=t};
 const warn=t=>{$("banner").hidden=!t;$("banner").textContent=t||""};
@@ -111,9 +120,10 @@ function draw(){let n=0;for(const q of Q){const s=st[q.id]||{},note=(s.note||"")
   const t=$("note-"+q.id);if(document.activeElement!==t&&!timers[q.id]&&t.value!==(s.note||""))t.value=s.note||"";
   const done=q.opts.length?!!s.choice&&s.choice!=="unclear":!!note;if(done&&q.opts.length)n++;
   $("nav-"+q.id).className=done?"done":(s.choice==="unclear"||note)?"ask":"";
+  if(q.opts.length){const g=$("g-"+q.id);g.textContent=lab(q,s.choice||q.rec);g.className=s.choice==="unclear"?"q":s.choice?"set":"";$("acc-"+q.id).hidden=!!s.choice}
   const c=$("clr-"+q.id);if(c)c.hidden=!s.choice;
   const d=s.at&&new Date(s.at);$("at-"+q.id).textContent=d?"Last change "+d.toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):""}
-  $("count").textContent=n}
+  $("count").textContent=n;$("accall").hidden=!Q.some(q=>q.opts.length&&!(st[q.id]||{}).choice)}
 async function push(id){if(!db||!loaded||busy.has(id))return;busy.add(id);
   try{while(dirty.has(id)){dirty.delete(id);const q=Q.find(x=>x.id===id),s={...st[id]};say("saving…");
     try{const sent=pend[id];await db.doc("decisions/"+id).set({question:q.title,choice:s.choice||"",choiceLabel:lab(q,s.choice),note:s.note||"",at:s.at});if(pend[id]===sent)delete pend[id]}
@@ -127,6 +137,8 @@ for(const q of Q){document.getElementsByName(q.id).forEach(r=>r.addEventListener
   const t=$("note-"+q.id),go=()=>{clearTimeout(timers[q.id]);timers[q.id]=0;if((st[q.id]?.note||"")!==t.value)set(q.id,{note:t.value})};
   t.addEventListener("input",()=>{clearTimeout(timers[q.id]);timers[q.id]=setTimeout(go,800)});t.addEventListener("blur",go);
   $("clr-"+q.id)?.addEventListener("click",()=>set(q.id,{choice:""}))}
+for(const q of Q)$("acc-"+q.id)?.addEventListener("click",()=>set(q.id,{choice:q.rec}));
+$("accall").addEventListener("click",()=>{if(loaded)Q.forEach(q=>{if(q.opts.length&&!(st[q.id]||{}).choice)set(q.id,{choice:q.rec})})});
 $("copy").addEventListener("click",async()=>{const t=Q.map(q=>{const s=st[q.id]||{};return "- "+q.id+": "+(s.choice?lab(q,s.choice)+" ["+s.choice+"]":q.opts.length?"(no answer)":"")+((s.note||"").trim()?"\n  Note: "+s.note.trim():"")}).join("\n");
   try{await navigator.clipboard.writeText("Paper II decisions\n"+t);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy was refused"}setTimeout(()=>{$("copy").textContent="Copy my answers"},2500)});
 draw();

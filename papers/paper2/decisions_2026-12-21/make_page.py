@@ -9,6 +9,7 @@ Proposed text changes: ../review/crosspaper/*.review.json. The answers are in th
 import difflib, html, json, re
 from pathlib import Path
 from content import DECISIONS, GROUPS
+import figs_extra
 
 HERE = Path(__file__).resolve().parent
 UPD = HERE.parent / "update_2026-12-21"
@@ -167,8 +168,27 @@ FIX = [("over the 550 strip", "over the 550 µm strip"), ("486 wide on the 780 p
        ("D_RC", "D_RC"), ("0.25mm", "0.25 mm"), ("0.12mm", "0.12 mm")]
 
 
+def review(fname):
+    """The Paper I files moved on 2026-12-24, when their suggestions became cards on the Writing page."""
+    for d in (HERE.parent / "review/crosspaper", HERE.parents[1] / "paper1_trim/moved_to_writing_page"):
+        if (d / f"{fname}.review.json").exists():
+            return json.loads((d / f"{fname}.review.json").read_text())
+    raise FileNotFoundError(fname)
+
+
+def tiers():
+    """s68 on chamber A from tables/tiers.tex and tables of Section 7, as numbers beside choices 3 and 4."""
+    a = [("Hit line", "2.1", "2.7", "–", "–"), ("Hit-list fit", "1.2", "1.3", "0.9 to 1.0", "0.9 to 1.0"), ("Waveform fit", "1.0", "1.0", "0.71 to 0.73", "0.64 to 0.66")]
+    f = [("A", "0.76", "0.69", "0.99", "0.90"), ("B", "0.80", "0.90", "1.04", "1.13"), ("C", "1.08", "1.35", "1.26", "1.51"), ("D", "1.03", "1.15", "1.18", "1.36"), ("E", "no map", "no map", "2.33", "2.02")]
+    def tab(cap, head, rows):
+        return (f'<div class="scroll"><table class="num"><caption>{cap}</caption><thead><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>"
+                + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>")
+    return (tab("Choice 3. Resolution of chamber A in the main table, in degrees. The hit-list fit with the map is one range for both views and is in the text only.", ["Method", "X, no map", "Y, no map", "X, with map", "Y, with map"], a)
+            + tab("Choice 4. The five chambers in Section 7, in degrees.", ["Chamber", "X, map", "Y, map", "X, bow only", "Y, bow only"], f))
+
+
 def hunk(fname, hid, title=False):
-    d = json.loads((HERE.parent / f"review/crosspaper/{fname}.review.json").read_text())
+    d = review(fname)
     h = next(x for x in d["hunks"] if str(x["id"]) == str(hid))
     a, b = h.get("oldDisplay") or h["old"], h.get("newDisplay") or h["new"]
     for o, n in FIX:
@@ -188,11 +208,11 @@ def hunk(fname, hid, title=False):
 
 
 def hunks(fname):
-    d = json.loads((HERE.parent / f"review/crosspaper/{fname}.review.json").read_text())
+    d = review(fname)
     return "".join(hunk(fname, h["id"], True) for h in d["hunks"])
 
 
-FIGS = dict(basics=basics, duration=duration, conventions=conventions, table=table, footprint=footprint)
+FIGS = dict(basics=basics, duration=duration, conventions=conventions, table=table, footprint=footprint, tiers=tiers, **figs_extra.make(T, L, dbl, fig))
 UNCLEAR = ("unclear", "Not clear yet", "Write in the note what is missing. I will answer it before we change anything.", False)
 
 
@@ -220,16 +240,24 @@ def card(d):
     return o
 
 
-nav = cards = ""
+nav = cards = glance = ""
 for g, gt in GROUPS:
     ds = [d for d in DECISIONS if d["group"] == g]
     nav += f"<b>{gt}</b>" + "".join(f'<a href="#{d["id"]}" id="nav-{d["id"]}"><i></i>{d["nav"]}</a>' for d in ds)
+    if g != "open":
+        glance += f'<tr class="grp"><th colspan="3">{gt}</th></tr>'
+    for d in ds:
+        if d["opts"]:
+            r = next(o for o in d["opts"] if o[3])
+            glance += (f'<tr><td><a href="#{d["id"]}">{d["title"]}</a></td><td><span id="g-{d["id"]}">{esc(r[1])}</span></td>'
+                       f'<td><button type="button" id="acc-{d["id"]}" aria-label="Accept the recommendation: {esc(r[1])}">Accept</button></td></tr>')
     cards += f"<h2>{gt}</h2>" + "".join(map(card, ds))
-qjson = json.dumps([dict(id=d["id"], title=d["title"], opts=[[v, l] for v, l, *_ in (d["opts"] + [UNCLEAR] if d["opts"] else [])]) for d in DECISIONS],
+qjson = json.dumps([dict(id=d["id"], title=d["title"], opts=[[v, l] for v, l, *_ in (d["opts"] + [UNCLEAR] if d["opts"] else [])],
+                         rec=next((o[0] for o in d["opts"] if o[3]), "")) for d in DECISIONS],
                    ensure_ascii=False).replace("<", "\\u003c")
 page = (HERE / "template.html").read_text()
 nq = {11: "eleven", 12: "twelve", 13: "thirteen"}[sum(bool(d["opts"]) for d in DECISIONS)]
-for k, v in dict(NQ=nq, URL=URL, NAV=nav, CARDS=cards, QJSON=qjson).items():
+for k, v in dict(NQ=nq, URL=URL, NAV=nav, GLANCE=glance, CARDS=cards, QJSON=qjson).items():
     page = page.replace("{{" + k + "}}", v)
 page = fill(page)
 assert "{{" not in page, page[page.index("{{"):][:80]

@@ -105,6 +105,7 @@ computing is modest, and the present paragraph that explains the difference coul
 <p>You set the author list of Paper I and of the technical report on 16 December, after your meeting with Stephan. It is
 D. Neff (corresponding author, INFN Legnaro), S. Aune, I. Mandjavidze, T. Dannely-Lamborion and T. Papaevangelou (all CEA
 Saclay). In November you decided that you are first author on both Papers II and III.</p>
+{{fig:authors}}
 <p>The two other papers have not followed.</p>
 <ul>
 <li><b>Paper II</b> says “author list undecided”.</li>
@@ -139,8 +140,8 @@ same time. I calculated the induced signals for the board as it was built, and t
 0.34 mm. The range comes from the part of
 the signal that the ions induce, which we do not know exactly. This is about the size that we measure.</p>
 <h4>Why there is a question</h4>
-<p>Paper II quotes the 0.26 to 0.34 mm, and Paper III quotes a second result of the same calculation (at most 0.8 % of the charge on the
-strip after the neighbor). The method, the inputs and the checks are only in our repository. A reader cannot verify the
+<p>Paper II quotes the 0.26 to 0.34 mm, and Paper III would quote a second result of the same calculation (at most 0.8 % of the main strip's charge on the
+neighbor on the far side of the track). The method, the inputs and the checks are only in our repository. A reader cannot verify the
 number.</p>
 """,
   rec="""I recommend the technical report. It has no length limit, it already describes the board, and Papers II and III can both cite it.""",
@@ -159,6 +160,7 @@ number.</p>
 looks for the origin of this difference. It removes the events with known problems, such as saturated strips, and it studies the
 clean events that remain.</p>
 <p>This works on chambers A and B. The three others do not give a useful answer.</p>
+{{fig:clean}}
 <table class="stack"><thead><tr><th>Chamber</th><th>Why it is not used</th></tr></thead><tbody>
 <tr><td>C</td><td>92 % of its tracks have a saturated strip. Only 213 clean events are left.</td></tr>
 <tr><td>D</td><td>Only 65 clean events are left in the part of the X view that has a map of the drift direction.</td></tr>
@@ -185,6 +187,7 @@ chain. Second, its absolute value (about 0.6) is not the quantity that our model
 meaningful.</p>
 <p>The paper already contains a related result from the final chain. The angular resolution of chamber A stays the same while the
 charge of a track grows by a factor of 13.</p>
+{{fig:gain}}
 """,
   rec="""I recommend leaving it out. The result with the factor of 13 already makes the point, and it uses the final chain.""",
   opts=[
@@ -199,6 +202,7 @@ charge of a track grows by a factor of 13.</p>
   ctx="""
 <p>Paper II calibrates each chamber on a reference tracker. At n_TOF there is no reference tracker. A reader who knows our
 experiment will wonder how the method works there.</p>
+{{fig:ntof}}
 <p>The draft says that the angle constants must then come from a bench calibration of the same chamber. It does not mention n_TOF. We
 do have methods to check the calibration with the n_TOF data themselves, but they are still developing, and the rule for Paper II has been
 to contain no n_TOF analysis.</p>
@@ -212,6 +216,7 @@ to contain no n_TOF analysis.</p>
  dict(id="small-defaults", group="p2", nav="Four small writing choices", title="Are these four small choices fine?",
   short="I made them while rewriting. None of them changes a conclusion.",
   ctx="""
+{{fig:sigma0}}
 <ol>
 <li><b>The footprint value.</b> The text says that the 0.30 mm of the model lies inside the measured range of 0.17 to 0.35 mm. It does not
 give an uncertainty, because the range comes from real differences between chambers and between methods.</li>
@@ -223,6 +228,8 @@ to 1.0° with the map. This is still worse than the 0.64 to 0.73° of the wavefo
 <li><b>The two columns for the five chambers.</b> The resolution table in Section 7 gives each chamber with the map and with the simpler bow
 correction, side by side.</li>
 </ol>
+<p>The numbers for choices 3 and 4 are here.</p>
+{{fig:tiers}}
 """,
   rec="I recommend keeping all four.",
   opts=[
@@ -231,23 +238,25 @@ correction, side by side.</li>
 
  # ------------------------------------------------------------------ cross
  dict(id="p1-footprint", group="cross", nav="Papers I and TR: footprint wording", title="Correct “the footprint of the avalanche” in Paper I and the technical report?",
-  short="Three sentences still blame the avalanche for the prompt footprint. One of them you already decided to delete.",
+  short="Two sentences still blame the avalanche for the prompt footprint. The third one is already gone.",
   ctx="""
 <p>This follows from the footprint explained <a href="#footprint-home">above</a>. The avalanche is about ten times narrower than the footprint, so the
-three sentences are wrong as written.</p>
+sentences are wrong as written.</p>
+{{fig:widths}}
 <p><b>Paper I, Section 3.</b> A change of a few words.</p>
 {{hunk:P1_S03_setup:1}}
 <p><b>Technical report, Section 7.</b> The same correction, with one sentence that names the cause.</p>
 {{hunk:TR_T7_further_detail:1}}
-<p><b>Paper I, Section 2.</b> The same sentence as in the technical report. In your own review of Section 2 you accepted a
-shorter version that no longer contains it. My correction is then not needed there.</p>
+<p><b>Paper I, Section 2.</b> Nothing is left to do. Your shorter version of this paragraph was applied on 24 December, and it no longer
+contains the sentence.</p>
+<p>The change in Paper I is also a card on the Writing page. If you answer here, I will close the card.</p>
 """,
-  rec="""I recommend correcting Section 3 and the technical report, and leaving Section 2 to your own shorter version.""",
+  rec="""I recommend correcting both sentences.""",
   opts=[
-   ("both", "Correct Section 3 and the report; your version for Section 2",
-    "I apply the two changes above and mark my Section 2 proposal as rejected.", True),
-   ("all", "Correct all three",
-    "Section 2 keeps the sentence in its corrected form. Your accepted deletion in that paragraph would have to be changed.", False),
+   ("both", "Correct both sentences",
+    "I apply the two changes above.", True),
+   ("tr", "Correct the technical report only",
+    "Paper I keeps its short wording in Section 3.", False),
    ("none", "Change nothing", "The wrong wording stays in Paper I and the report.", False)]),
 
  dict(id="p1-numbers", group="cross", nav="Paper I: compare like with like", title="Correct the comparison of the two methods in Paper I, Section 4?",
@@ -261,7 +270,9 @@ The statistic is not the same.</p>
 </ul>
 <p>I recomputed our value on the same tracks and with the same definition as the hit analysis. It is 0.64 to 0.73°. The headline resolution of Paper I,
 0.8° and 0.7°, does not change, because it is defined with all tracks.</p>
+{{fig:like}}
 {{hunk:P1_S04_angle:1}}
+<p>This is also a card on the Writing page. If you answer here, I will close the card.</p>
 """,
   rec="I recommend the correction. It makes the sentence true, and it is slightly in our favor.",
   opts=[
@@ -274,7 +285,9 @@ The statistic is not the same.</p>
 <p>Paper I says that part of the resolution has no known origin. In Paper II we now know one piece of it. The pillars that hold the
 mesh absorb the electrons that land on them. A track then loses charge at one point, and this turns the fitted angle a little.
 They explain 18 to 28 % of what was left (in squared resolution).</p>
+{{fig:pillars}}
 {{hunk:P1_S04_angle:2}}
+<p>This is also a card on the Writing page. If you answer here, I will close the card.</p>
 <h4>The connection with the publication block</h4>
 <p>You blocked Paper I because we do not know which mask made the pillars. This result does not use the mask file. It uses the grid and the
 effective diameter that we measured with tracks (4.49 mm, and 1.25 mm for A and 1.43 mm for B). It would still be strange to
@@ -296,10 +309,11 @@ description. Waiting costs nothing, because Paper I cannot be submitted before t
 <li><b>Seven citations are removed.</b> Paper III cites Paper II for analyses that are Paper III’s own. A reader who follows the
 citation would find nothing.</li>
 <li><b>One wrong size is corrected.</b> The resistive strips are 486 µm wide, and not 550 µm.</li>
-<li><b>One estimate is replaced.</b> The old estimate of the charge on the strip after the neighbor was for another strip layout. For our
+<li><b>One estimate is replaced.</b> The old estimate of the charge on the neighbor strip on the far side of the track was for another strip layout. For our
 board the calculation gives at most 0.8 %, and the data show 6 to 7 %. The conclusion of the paragraph becomes stronger.</li>
-<li><b>The titles in the reference lists are updated.</b> This concerns Papers I and II in Paper III, and Paper III in Paper I.</li>
+<li><b>The titles in the reference lists are updated.</b> This concerns Papers I and II in Paper III. The title of Paper III in Paper I was already updated on 24 December.</li>
 </ul>
+{{fig:strip2}}
 <details><summary>Show the nine changes to the text</summary>
 {{hunks:P3_S05_measurements}}
 </details>

@@ -138,7 +138,7 @@ possible for now ... then run any new analysis that is straightforward ... after
 - WS7 (`papers/paper2/update_2026-12-21/ws7_followup/README.md`): far-hit split with script; CO2 settings at the gas D_p; a true Y view of the
   floor simulation (Y remainder A 0.43-0.46, B 0.58-0.62 deg); CPU cost.
 
-**Waiting on Dylan:** he answers on the decision page <https://claude.ai/artifact/39z7pcvRAXYD7bQLFUZobc>, which explains each point from the
+**Waiting on Dylan:** he answers on the decision page <https://claude.ai/artifact/P7cGNkSEPFxiWtdQanKSji> (republished 12-26), which explains each point from the
 beginning. How to read his answers back: `papers/paper2/decisions_2026-12-21/README.md`. The list in short:
 1. D2, the known-angle convention. The text keeps 0.98 (first-draft convention) with "scale uncertainty about 6 %". Recommended: (a).
    Then Paper I §4/App. A3 and Paper III §5 follow together.
