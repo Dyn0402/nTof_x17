@@ -1,0 +1,87 @@
+[
+ {
+  "id": "talks_lipe_floor",
+  "name": "Li-PE floor disc, 2025-26 FLUKA geometry",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 97,
+  "r_out": 600,
+  "h": 220,
+  "pos": [
+   0,
+   -1147.0,
+   0
+  ],
+  "material": "PE_Li",
+  "density": 1.06,
+  "confidence": "fluka",
+  "size_err_mm": null,
+  "pos_err_mm": 100,
+  "source": "https://indico.cern.ch/event/1671883/contributions/7225905/ (A. Allannavar, 2026-10-01, slides 11, 14, 15)",
+  "note": "O.D. 1200 and height 220 from the table on slide 11. Replaces fluka_plug_lipe (O.D. 980, 2022 input). Other n_TOF texts say 100 or 110 mm thick. The drawing shows ~50 mm of it above the surrounding concrete. Top placed at the Li-PE top of parts/fluka.json."
+ },
+ {
+  "id": "talks_lipe_ring",
+  "name": "Li-PE ring round the pipe, on the flange",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 97,
+  "r_out": 157,
+  "h": 100,
+  "pos": [
+   0,
+   -817.0,
+   0
+  ],
+  "material": "PE_Li",
+  "density": 1.06,
+  "confidence": "fluka",
+  "size_err_mm": 5,
+  "pos_err_mm": 100,
+  "source": "https://indico.cern.ch/event/1646011/contributions/6980141/ (A. Allannavar, 2026-03-24, slide 21); 'Addition of LiPE ring', Vienna 2025-12-10 slide 16",
+  "note": "Read off the scaled FLUKA drawing (120 cm Li-PE = scale), +-5 mm. The photos show a white ring there."
+ },
+ {
+  "id": "talks_bpe_half",
+  "name": "5 % borated PE, configuration HalfBPEPb",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 97,
+  "r_out": 600,
+  "h": 250,
+  "pos": [
+   0,
+   -912.0,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 50,
+  "pos_err_mm": 100,
+  "source": "https://indico.cern.ch/event/1671883/contributions/7225905/ (A. Allannavar, 2026-10-01, slides 11, 14, 15)",
+  "note": "EQUIVALENT smooth layer, not the real loose pile. Do not draw together with the bricks and slabs taken from the photos. Height quoted as 20-30 cm; 250 is the middle of that range. O.D. 1200 is the design value for the May 2026 campaign; the real slabs stick out and leave gaps. Part may be 1.5 % borated."
+ },
+ {
+  "id": "talks_pb_half_before",
+  "name": "Lead on the borated PE, before the removal of 4 August",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 97,
+  "r_out": 600,
+  "h": 20,
+  "pos": [
+   0,
+   -777.0,
+   0
+  ],
+  "material": "Pb",
+  "density": 11.34,
+  "confidence": "guess",
+  "size_err_mm": 10,
+  "pos_err_mm": 110,
+  "source": "https://indico.cern.ch/event/1671883/contributions/7225905/ (A. Allannavar, 2026-10-01, slides 11, 14, 15)",
+  "note": "EQUIVALENT smooth layer, not the real loose pile. Do not draw together with the bricks and slabs taken from the photos. The talk quotes ~2 cm mean lead for the 50 cm BPE stack (BPEPb). That the same lead stayed for HalfBPEPb is an assumption. After 4 August four large slabs were gone; the remaining thickness is not known, so there is no 'after' part.",
+  "date_to": "2026-08-04"
+ }
+]

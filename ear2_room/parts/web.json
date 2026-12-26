@@ -1,0 +1,207 @@
+[
+ {
+  "id": "web_wall_north",
+  "name": "Bunker north wall",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   500,
+   5500,
+   7800
+  ],
+  "pos": [
+   2445.0,
+   1410.0,
+   1010.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 30,
+  "pos_err_mm": 100,
+  "source": "INTC Oct 2013 slides p9 (E. Chiaveri), floor plan: /home/dylan/x17/ntof_photos/web_docs/fig/intc_oct2013_p09_floorplan_crop.png",
+  "note": "Room 6000 (N-S) x 6800 (E-W) mm and south wall 1200 mm are printed on the plan. The beam position in the room and the 500 mm walls are read off the plan in pixels (+-100 mm). Compass from the aerial photo (dump on the north, west part of the roof). Concrete density is not given in any open source. DUPLICATES the FLUKA hall: use only one of the two."
+ },
+ {
+  "id": "web_wall_east",
+  "name": "Bunker east wall",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   6000,
+   5500,
+   500
+  ],
+  "pos": [
+   -805.0,
+   1410.0,
+   4660.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 30,
+  "pos_err_mm": 100,
+  "source": "INTC Oct 2013 slides p9 (E. Chiaveri), floor plan: /home/dylan/x17/ntof_photos/web_docs/fig/intc_oct2013_p09_floorplan_crop.png",
+  "note": "Room 6000 (N-S) x 6800 (E-W) mm and south wall 1200 mm are printed on the plan. The beam position in the room and the 500 mm walls are read off the plan in pixels (+-100 mm). Compass from the aerial photo (dump on the north, west part of the roof). Concrete density is not given in any open source. DUPLICATES the FLUKA hall: use only one of the two."
+ },
+ {
+  "id": "web_wall_west",
+  "name": "Bunker west wall",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   6000,
+   5500,
+   500
+  ],
+  "pos": [
+   -805.0,
+   1410.0,
+   -2640.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 30,
+  "pos_err_mm": 100,
+  "source": "INTC Oct 2013 slides p9 (E. Chiaveri), floor plan: /home/dylan/x17/ntof_photos/web_docs/fig/intc_oct2013_p09_floorplan_crop.png",
+  "note": "Room 6000 (N-S) x 6800 (E-W) mm and south wall 1200 mm are printed on the plan. The beam position in the room and the 500 mm walls are read off the plan in pixels (+-100 mm). Compass from the aerial photo (dump on the north, west part of the roof). Concrete density is not given in any open source. DUPLICATES the FLUKA hall: use only one of the two."
+ },
+ {
+  "id": "web_wall_south_main",
+  "name": "Bunker south wall (1.2 m, towards the lab), west of the door",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   1200,
+   5500,
+   5450
+  ],
+  "pos": [
+   -4405.0,
+   1410.0,
+   -165.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 30,
+  "pos_err_mm": 100,
+  "source": "INTC Oct 2013 slides p9 (E. Chiaveri), floor plan: /home/dylan/x17/ntof_photos/web_docs/fig/intc_oct2013_p09_floorplan_crop.png",
+  "note": "Room 6000 (N-S) x 6800 (E-W) mm and south wall 1200 mm are printed on the plan. The beam position in the room and the 500 mm walls are read off the plan in pixels (+-100 mm). Compass from the aerial photo (dump on the north, west part of the roof). Concrete density is not given in any open source. DUPLICATES the FLUKA hall: use only one of the two."
+ },
+ {
+  "id": "web_wall_south_east",
+  "name": "Bunker south wall, strip east of the door",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   1200,
+   5500,
+   656
+  ],
+  "pos": [
+   -4405.0,
+   1410.0,
+   4582.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 30,
+  "pos_err_mm": 100,
+  "source": "INTC Oct 2013 slides p9 (E. Chiaveri), floor plan: /home/dylan/x17/ntof_photos/web_docs/fig/intc_oct2013_p09_floorplan_crop.png",
+  "note": "Room 6000 (N-S) x 6800 (E-W) mm and south wall 1200 mm are printed on the plan. The beam position in the room and the 500 mm walls are read off the plan in pixels (+-100 mm). Compass from the aerial photo (dump on the north, west part of the roof). Concrete density is not given in any open source. DUPLICATES the FLUKA hall: use only one of the two. The lintel above the door is NOT modelled: the opening height (width 1700 mm) was not found."
+ },
+ {
+  "id": "web_roof",
+  "name": "Bunker roof slab",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   7700,
+   800,
+   7800
+  ],
+  "pos": [
+   -1155.0,
+   4560.0,
+   1010.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "fluka",
+  "size_err_mm": 50,
+  "pos_err_mm": 250,
+  "source": "Vlachoudis, n_TOF Winter School 2018, p74 (published picture of the n_TOF FLUKA geometry): /home/dylan/x17/ntof_photos/web_docs/fig/vlachoudis2018_p74_fluka_origin_background.png",
+  "note": "Thickness 0.80 m read off the picture's axis (23.90 to 24.70 m). Weiss gives ceiling 23.66 m and dump at 24.73 m, which leaves 1.07 m. The hole for the beam pipe is not modelled. Height: floor 18.16 m and ceiling 23.66 m (Weiss p6). The published FLUKA picture has both about 0.25 m higher (18.41 / 23.90 m)."
+ },
+ {
+  "id": "web_floor",
+  "name": "Bunker floor slab",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   7700,
+   410,
+   7800
+  ],
+  "pos": [
+   -1155.0,
+   -1545.0,
+   1010.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "fluka",
+  "size_err_mm": 50,
+  "pos_err_mm": 250,
+  "source": "Vlachoudis, n_TOF Winter School 2018, p74 (published picture of the n_TOF FLUKA geometry): /home/dylan/x17/ntof_photos/web_docs/fig/vlachoudis2018_p74_fluka_origin_background.png",
+  "note": "Thickness about 0.41 m scaled from the picture. The shaft hole (inner diameter 800 mm, Weiss p2) under the Li-PE is not modelled. Height: floor 18.16 m and ceiling 23.66 m (Weiss p6). The published FLUKA picture has both about 0.25 m higher (18.41 / 23.90 m)."
+ },
+ {
+  "id": "web_door_block",
+  "name": "Motorised concrete shielding door (19 t), closed",
+  "group": "room",
+  "shape": "box",
+  "size": [
+   1240,
+   2650,
+   2390
+  ],
+  "pos": [
+   -5625.0,
+   -15.0,
+   3445.0
+  ],
+  "material": "concrete",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 150,
+  "pos_err_mm": 150,
+  "source": "INTC Oct 2013 slides p9 (E. Chiaveri), floor plan: /home/dylan/x17/ntof_photos/web_docs/fig/intc_oct2013_p09_floorplan_crop.png",
+  "note": "Plan size 1240 x 2390 mm scaled from the plan; it slides west on rails. Height 2650 mm is NOT on the drawing: it is what 19 t gives at an assumed 2.4 g/cm3. Bottom level assumed at the floor."
+ },
+ {
+  "id": "web_lipe_disc",
+  "name": "Li-PE disc on the floor around the beam pipe (default shielding)",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 80,
+  "r_out": 490,
+  "h": 100,
+  "pos": [
+   0,
+   -1355,
+   0
+  ],
+  "material": "PE_Li",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 100,
+  "pos_err_mm": 60,
+  "source": "Thickness 100 mm: Weiss p4, INTC-P-587-ADD-1 (2023) p11. Radius 490 mm: Tanaka 2025 p3, /home/dylan/x17/ntof_photos/web_docs/tanaka2025_summer_report.pdf. Level: INTC-P-587-ADD-2 p13",
+  "note": "Tanaka's FLUKA disc is 200 mm high, against 100 mm in three other sources. Top drawn about 35 mm above the floor. r_in is a guess (outer edge of the pipe). There is a radial slot for the vacuum line, not modelled. The INTC-P-587-ADD-2 request (Nov 2025) proposed up to 400 mm of 5 % BPE plus 40 mm of Pb on top for 2026: no open source says whether it was in place in July-August 2026."
+ }
+]

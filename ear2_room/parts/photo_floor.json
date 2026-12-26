@@ -1,0 +1,3229 @@
+[
+ {
+  "id": "pf_lipe_disc",
+  "name": "White Li-PE disc in the floor (4 sectors)",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 100,
+  "r_out": 600,
+  "h": 110,
+  "pos": [
+   25,
+   -1500.0,
+   20
+  ],
+  "material": "PE_Li",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 15,
+  "source": "0804_070906233, 0707_164447075; radius: talks",
+  "note": "Top measured (+-8). Radius 600 = design, agrees with the photos. The disc stands 65 mm above the hall floor. Thickness 110 is NOT visible: the sources give 100, 110 and 220. Centre (25, 20) +-15 from its edge in the photos, 43 mm beside the pipe axis. Hole radius 100 is close to FLUKA (97), hidden."
+ },
+ {
+  "id": "pf_pipe_foot",
+  "name": "Pipe below the lowest flange (bellows, valve)",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 50,
+  "r_out": 60,
+  "h": 207,
+  "pos": [
+   0.7,
+   -1406.5,
+   -15.7
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 20,
+  "pos_err_mm": 20,
+  "source": "INTC-P-587-ADD-2 p. 13 (section drawing, scale from its 450 mm dimension)",
+  "note": "Hidden under the pile. Smooth tube with the FLUKA radii in place of the bellows and valve of the drawing."
+ },
+ {
+  "id": "pf_pipe_low_flange",
+  "name": "Lowest pipe flange",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 60,
+  "r_out": 143,
+  "h": 20,
+  "pos": [
+   0.7,
+   -1293.0,
+   -15.7
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 5,
+  "pos_err_mm": 20,
+  "source": "INTC-P-587-ADD-2 p. 13 (section drawing, scale from its 450 mm dimension)",
+  "note": "Hidden. Height = visible joint at -887 minus 406 mm on the drawing."
+ },
+ {
+  "id": "pf_lipe_ring",
+  "name": "White Li-PE ring round the pipe foot",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 106,
+  "r_out": 157.5,
+  "h": 100,
+  "pos": [
+   0.7,
+   -1200.0,
+   -15.7
+  ],
+  "material": "PE_Li",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 20,
+  "source": "0804_070906233, 0804_070913644; size: talks",
+  "note": "Only the front of the white piece is visible, top edge -1147. The size (diameter 315, height 100) comes from the talks. The talks give -1275 to -1175 for it, 25 mm lower. Extra white pieces around it cannot be separated."
+ },
+ {
+  "id": "pf_pipe_low",
+  "name": "Lower beam pipe",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 100.5,
+  "r_out": 104.5,
+  "h": 382,
+  "pos": [
+   0.7,
+   -1092.0,
+   -15.7
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 7,
+  "source": "0707_162848536, 0804_070906233, 0804_070913644 (silhouettes)",
+  "note": "Outer radius 105 +-2 (drawing 100.5, FLUKA 97). Wall 4 mm assumed. Steel inferred from the look; FLUKA has Al. Hidden below -1150. A step in the surface is visible at -1066 and -1113."
+ },
+ {
+  "id": "pf_joint_low",
+  "name": "Flange pair pipe / chamber",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 105,
+  "r_out": 143,
+  "h": 29,
+  "pos": [
+   0.7,
+   -886.5,
+   -15.7
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 3,
+  "pos_err_mm": 6,
+  "source": "joint -887 +-5 from 7 circles"
+ },
+ {
+  "id": "pf_chamber",
+  "name": "Vacuum chamber (beam-monitor chamber)",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 106.5,
+  "r_out": 109.5,
+  "h": 295,
+  "pos": [
+   0.7,
+   -724.5,
+   -15.7
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 3,
+  "pos_err_mm": 7,
+  "source": "INTC-P-587-ADD-2 p. 13 (section drawing, scale from its 450 mm dimension); 0707_162848536",
+  "note": "Outer diameter 219 from the drawing, falls on the photos. Wall 3 mm assumed. Port holes not cut out. The monitor inside is not known."
+ },
+ {
+  "id": "pf_chamber_port_n",
+  "name": "Chamber: large blank port, north",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 86,
+  "r_out": 90,
+  "h": 73.0,
+  "rot": [
+   0.0,
+   0,
+   -90.0
+  ],
+  "pos": [
+   145.5,
+   -722.0,
+   -5.0
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 10,
+  "source": "0707_162848536",
+  "note": "Radius from the drawing."
+ },
+ {
+  "id": "pf_chamber_blank_n",
+  "name": "Chamber: blank flange of the north port",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 0,
+  "r_out": 86,
+  "h": 12.0,
+  "rot": [
+   0.0,
+   0,
+   -90.0
+  ],
+  "pos": [
+   176.0,
+   -722.0,
+   -5.0
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 10,
+  "source": "0707_162848536",
+  "note": "Face at x = 174 to 182. Thickness 12 mm assumed."
+ },
+ {
+  "id": "pf_chamber_port_w",
+  "name": "Chamber: port with claw clamps, west",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 47,
+  "r_out": 57,
+  "h": 75.0,
+  "rot": [
+   -90.0,
+   0,
+   -0.0
+  ],
+  "pos": [
+   0.0,
+   -718.0,
+   -162.5
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 15,
+  "source": "0707_162848536"
+ },
+ {
+  "id": "pf_chamber_port_s",
+  "name": "Chamber: port, south",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 47,
+  "r_out": 57,
+  "h": 75.0,
+  "rot": [
+   0.0,
+   0,
+   90.0
+  ],
+  "pos": [
+   -146.5,
+   -735.0,
+   -16.0
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 20,
+  "source": "0707_164447075"
+ },
+ {
+  "id": "pf_chamber_port_e",
+  "name": "Chamber: small port with cap, east",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 0,
+  "r_out": 28,
+  "h": 51.0,
+  "rot": [
+   90.0,
+   0,
+   -0.0
+  ],
+  "pos": [
+   -13.0,
+   -719.0,
+   119.5
+  ],
+  "material": "SS",
+  "density": 3.0,
+  "confidence": "photo",
+  "size_err_mm": 8,
+  "pos_err_mm": 6,
+  "source": "0707_164447075",
+  "note": "Drawn solid. The inside is not visible."
+ },
+ {
+  "id": "pf_joint_top",
+  "name": "Top flange pair of the chamber",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 82,
+  "r_out": 144,
+  "h": 31,
+  "pos": [
+   0.7,
+   -561.5,
+   -15.7
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 3,
+  "pos_err_mm": 6,
+  "source": "joint -557, upper face -546 +-6",
+  "note": "This is the top flange of the pipe: 963 mm above the hall floor, 345 mm below the aperture of the chambers."
+ },
+ {
+  "id": "pf_window_flange",
+  "name": "Window flange on the top flange",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 33,
+  "r_out": 82,
+  "h": 38,
+  "pos": [
+   0.7,
+   -527.0,
+   -15.7
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 4,
+  "pos_err_mm": 6,
+  "source": "0710_154212949, 0810_072338902; joint -523",
+  "note": "Radius of the hole 33 mm from the photo of 10 July."
+ },
+ {
+  "id": "pf_window",
+  "name": "Exit window (foil)",
+  "group": "beamline",
+  "shape": "cyl",
+  "r": 33,
+  "h": 0.1,
+  "pos": [
+   0.7,
+   -523,
+   -15.7
+  ],
+  "material": "mylar",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": null,
+  "pos_err_mm": 10,
+  "source": "0722_081059546",
+  "note": "A window has to be there, and its material and thickness are not readable. 0.1 mm assumed."
+ },
+ {
+  "id": "pf_cap_green",
+  "name": "Green plastic cap on the window neck ('Protection sample holder')",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 0,
+  "r_out": 40,
+  "h": 33,
+  "pos": [
+   0.7,
+   -491.5,
+   -15.7
+  ],
+  "material": "plastic",
+  "density": 0.35,
+  "confidence": "photo",
+  "size_err_mm": 8,
+  "pos_err_mm": 10,
+  "source": "0701 photos",
+  "date_to": "2026-07-06",
+  "note": "Drawn solid at 1/3 density. Gone on 7 July (only photos of 29 June to 1 July show it)."
+ },
+ {
+  "id": "pf_window_neck",
+  "name": "Raised ring on the window flange, orange film under it",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 28,
+  "r_out": 39,
+  "h": 23,
+  "pos": [
+   0.7,
+   -496.5,
+   -15.7
+  ],
+  "material": "Al",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 5,
+  "pos_err_mm": 10,
+  "source": "0722_081059546, 0810_072338902",
+  "date_from": "2026-07-15",
+  "note": "Absent on 10 July, present on 22 July and 10 August. First day unknown (after the target of 14 July). Height assumed. A small square object is visible inside and is not identified."
+ },
+ {
+  "id": "pf_target_plate",
+  "name": "Dark square plate that holds a round disc, on the window flange",
+  "group": "beamline",
+  "shape": "prism",
+  "poly": [
+   [
+    -9,
+    -105
+   ],
+   [
+    121,
+    -30
+   ],
+   [
+    49,
+    95
+   ],
+   [
+    -81,
+    20
+   ]
+  ],
+  "h": 3,
+  "pos": [
+   0,
+   -473,
+   0
+  ],
+  "material": "carbon_fibre",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 25,
+  "source": "0714_180724002, 0714_180728884",
+  "date_from": "2026-07-14",
+  "date_to": "2026-07-14",
+  "note": "Only on the evening of 14 July. Material from its woven look."
+ },
+ {
+  "id": "pf_target_disc",
+  "name": "Grey disc on the plate (B4C according to the logbook)",
+  "group": "beamline",
+  "shape": "cyl",
+  "r": 60,
+  "h": 3,
+  "pos": [
+   20,
+   -468,
+   -5
+  ],
+  "material": "mixed",
+  "density": 2.5,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 25,
+  "source": "0714_180728884",
+  "date_from": "2026-07-14",
+  "date_to": "2026-07-14",
+  "note": "Diameter 120 from the flange scale, thickness 3 mm assumed. Taken out on 15 July."
+ },
+ {
+  "id": "pf_pb_stack",
+  "name": "Lead collimator in the pipe: 9 blocks of 50 mm",
+  "group": "beamline",
+  "shape": "tube",
+  "r_in": 20,
+  "r_out": 80,
+  "h": 450,
+  "pos": [
+   0.7,
+   -1046.0,
+   -15.7
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "drawing",
+  "size_err_mm": 5,
+  "pos_err_mm": 20,
+  "source": "INTC-P-587-ADD-2 p. 13 (section drawing, scale from its 450 mm dimension)",
+  "note": "NOT visible in any photo. The drawing and the talks have it as the standard set-up. Several loose rings of the same size lie on the pile, so it has to be checked that the stack was complete during our run."
+ },
+ {
+  "id": "pf_bpe_e1",
+  "name": "Green slab E, layer 1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -13,
+    175
+   ],
+   [
+    587,
+    175
+   ],
+   [
+    587,
+    575
+   ],
+   [
+    -13,
+    575
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1445,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 15,
+  "source": "0804_070906233, 0707_164447075, 0707_162848536",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; front edge and south end measured, depth hidden."
+ },
+ {
+  "id": "pf_bpe_e2",
+  "name": "Green slab E, layer 2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    3,
+    193
+   ],
+   [
+    603,
+    193
+   ],
+   [
+    603,
+    593
+   ],
+   [
+    3,
+    593
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1395,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 15,
+  "source": "0804_070906233, 0707_164447075, 0707_162848536",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; front edge and south end measured, depth hidden."
+ },
+ {
+  "id": "pf_bpe_se3",
+  "name": "Green slab SE, layer 3",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -342,
+    658
+   ],
+   [
+    -27,
+    412
+   ],
+   [
+    -396,
+    -61
+   ],
+   [
+    -711,
+    185
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1345,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 20,
+  "source": "0804_070906233",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; two corners measured."
+ },
+ {
+  "id": "pf_bpe_se2",
+  "name": "Green slab SE, layer 2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -440,
+    -72
+   ],
+   [
+    -40,
+    -72
+   ],
+   [
+    -40,
+    528
+   ],
+   [
+    -440,
+    528
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1395,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 40,
+  "source": "0804_070906233",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; only the corner at (-40, 528) measured."
+ },
+ {
+  "id": "pf_bpe_se1",
+  "name": "Green slab SE, layer 1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -460,
+    -90
+   ],
+   [
+    -60,
+    -90
+   ],
+   [
+    -60,
+    510
+   ],
+   [
+    -460,
+    510
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1445,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 60,
+  "source": "0707_164447075",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; mostly hidden. It fills the gap down to the disc."
+ },
+ {
+  "id": "pf_bpe_sw1",
+  "name": "Green slab SW, layer 1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -524,
+    -618
+   ],
+   [
+    -44,
+    -258
+   ],
+   [
+    -298,
+    82
+   ],
+   [
+    -778,
+    -278
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1445,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 25,
+  "source": "0629_154854544",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; west side measured on 29 June."
+ },
+ {
+  "id": "pf_bpe_w1",
+  "name": "Green slab W, layer 1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -180,
+    -700
+   ],
+   [
+    160,
+    -700
+   ],
+   [
+    160,
+    -300
+   ],
+   [
+    -180,
+    -300
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1445,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 80,
+  "source": "0629_154854544, 0804_070913644",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; only a short piece of the edge visible."
+ },
+ {
+  "id": "pf_bpe_w2",
+  "name": "Green slab W, layer 2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -180,
+    -640
+   ],
+   [
+    160,
+    -640
+   ],
+   [
+    160,
+    -240
+   ],
+   [
+    -180,
+    -240
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1395,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 80,
+  "source": "0804_070913644",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; hidden. It carries the plates on the west side."
+ },
+ {
+  "id": "pf_bpe_n1",
+  "name": "Green slab N, layer 1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    165,
+    -485
+   ],
+   [
+    565,
+    -485
+   ],
+   [
+    565,
+    115
+   ],
+   [
+    165,
+    115
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1445,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 50,
+  "source": "0804_070913644, 0707_162848536",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; hidden. The edge at (550, -359) belongs to this layer."
+ },
+ {
+  "id": "pf_bpe_n2",
+  "name": "Green slab N, layer 2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    175,
+    -485
+   ],
+   [
+    575,
+    -485
+   ],
+   [
+    575,
+    115
+   ],
+   [
+    175,
+    115
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1395,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 50,
+  "source": "0804_070913644, 0707_162848536",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; north edge read in August. In July a brown plate covers it."
+ },
+ {
+  "id": "pf_bpe_n3",
+  "name": "Green slab N, layer 3",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    165,
+    -485
+   ],
+   [
+    565,
+    -485
+   ],
+   [
+    565,
+    115
+   ],
+   [
+    165,
+    115
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1345,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 50,
+  "source": "0804_070913644, 0707_162848536",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; north edge read in August. In July a brown plate covers it."
+ },
+ {
+  "id": "pf_bpe_n4",
+  "name": "Green slab N, layer 4, under the brown plate",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    180,
+    -132
+   ],
+   [
+    588,
+    -132
+   ],
+   [
+    588,
+    115
+   ],
+   [
+    180,
+    115
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1295,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 25,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Green = 5 % borated PE (Athens talk, slide 14). Slab taken as 600 x 400 x 50; north edge and height measured, the depth is cut to what the other pieces leave free."
+ },
+ {
+  "id": "pf_c3",
+  "name": "White block marked C3",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    30,
+    455
+   ],
+   [
+    340,
+    455
+   ],
+   [
+    340,
+    557
+   ],
+   [
+    30,
+    557
+   ]
+  ],
+  "h": 62,
+  "pos": [
+   0,
+   -1346,
+   0
+  ],
+  "material": "PE_B5",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 4,
+  "pos_err_mm": 8,
+  "source": "0804_070906233, 0707_164447075, 0810_073846167",
+  "note": "310 x 62 x 101 mm, all sides measured. The boron content is open: 5 % or 1.5 % according to the talks."
+ },
+ {
+  "id": "pf_ring_pin_july",
+  "name": "Loose dark ring pin_july",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   245,
+   -1260.0,
+   494
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 15,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each. It has a pin in one hole."
+ },
+ {
+  "id": "pf_ring_pin_aug",
+  "name": "Loose dark ring pin_aug",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   66,
+   -1260.0,
+   418
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 15,
+  "source": "0804_070906233, 0810_073846167",
+  "date_from": "2026-08-04",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each. It has a pin in one hole. Moved along the C3 block since July."
+ },
+ {
+  "id": "pf_ring_2",
+  "name": "Loose dark ring 2",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   414,
+   -1316.0,
+   512
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 15,
+  "source": "0707_162848536, 0810_073846167, 0804_070906233",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each."
+ },
+ {
+  "id": "pf_ring_3",
+  "name": "Loose dark ring 3",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   571,
+   -1314.0,
+   512
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 20,
+  "source": "0707_162848536, 0810_073846167",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each."
+ },
+ {
+  "id": "pf_ring_n_july",
+  "name": "Loose dark ring n_july",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   310,
+   -1212.0,
+   177
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 15,
+  "source": "0707_162848536, 0707_164447075",
+  "date_to": "2026-08-03",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each."
+ },
+ {
+  "id": "pf_ring_n_aug",
+  "name": "Loose dark ring n_aug",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   326,
+   -1219.0,
+   -6
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 10,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each."
+ },
+ {
+  "id": "pf_ring_s_june",
+  "name": "Loose dark ring s_june",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   -434,
+   -1222.0,
+   -27
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 30,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each. Seen on 29 June, not visible in the July photos."
+ },
+ {
+  "id": "pf_ring_sw_june",
+  "name": "Loose dark ring sw_june",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   -511,
+   -1369.0,
+   -415
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 25,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each. Seen on 29 June, not visible in the July photos."
+ },
+ {
+  "id": "pf_ring_w_june",
+  "name": "Loose dark ring w_june",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   -306,
+   -1269.0,
+   -395
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 40,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each. Tilted, drawn flat. Seen on 29 June, not visible in the July photos."
+ },
+ {
+  "id": "pf_ring_w_aug",
+  "name": "Loose dark ring w_aug",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   -300,
+   -1184.0,
+   -420
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 80,
+  "source": "0804_070921122",
+  "date_from": "2026-08-04",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each. On a white block. Position poor."
+ },
+ {
+  "id": "pf_ring_sw_aug",
+  "name": "Loose dark ring sw_aug",
+  "group": "shielding_floor",
+  "shape": "tube",
+  "r_in": 21.8,
+  "r_out": 81.5,
+  "h": 48,
+  "pos": [
+   -520,
+   -1369.0,
+   -520
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 2,
+  "pos_err_mm": 80,
+  "source": "0804_070921122",
+  "date_from": "2026-08-04",
+  "note": "Outer diameter 163, bore 44, height 48, two tapped holes, engraved 'No 9' and '45' (one ring). Same size as the blocks of the lead collimator, so lead is very likely, but the material is inferred. 10.6 kg each. On the green slab. Position poor."
+ },
+ {
+  "id": "pf_pb_a",
+  "name": "Grey slab A on the C3 block",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -20,
+    172
+   ],
+   [
+    190,
+    172
+   ],
+   [
+    190,
+    545
+   ],
+   [
+    -20,
+    545
+   ]
+  ],
+  "h": 44,
+  "pos": [
+   0,
+   -1284,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 8,
+  "pos_err_mm": 10,
+  "source": "0707_164447075, 0707_073318604, 0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Bare grey slab, lead inferred. Visible on 7 July, gone on 4 August: one of the slabs that were probably taken out. 210 x 373 x 44 measured."
+ },
+ {
+  "id": "pf_pb_b",
+  "name": "Grey slab B in film, under the white brick",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    195,
+    -260
+   ],
+   [
+    405,
+    -260
+   ],
+   [
+    405,
+    113
+   ],
+   [
+    195,
+    113
+   ]
+  ],
+  "h": 40,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 30,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Bare grey slab, lead inferred. Visible on 7 July, gone on 4 August: one of the slabs that were probably taken out. Seen: 320 mm of its north edge. Size of slab A assumed."
+ },
+ {
+  "id": "pf_pb_c",
+  "name": "Grey slab C among the pink bricks",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -120,
+    -560
+   ],
+   [
+    90,
+    -560
+   ],
+   [
+    90,
+    -187
+   ],
+   [
+    -120,
+    -187
+   ]
+  ],
+  "h": 44,
+  "pos": [
+   0,
+   -1284,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 80,
+  "pos_err_mm": 60,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Bare grey slab, lead inferred. Visible on 7 July, gone on 4 August: one of the slabs that were probably taken out. Only 150-200 mm visible. Size of slab A assumed."
+ },
+ {
+  "id": "pf_pb_d",
+  "name": "Grey slab D in film, south of the pipe",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -150,
+    -205
+   ],
+   [
+    -325,
+    124
+   ],
+   [
+    -510,
+    25
+   ],
+   [
+    -335,
+    -304
+   ]
+  ],
+  "h": 40,
+  "pos": [
+   0,
+   -1270,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 80,
+  "pos_err_mm": 50,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "In film, label CR-169409. Seen on 29 June between bricks. Size of slab A assumed. Whether it left on 4 August is not visible."
+ },
+ {
+  "id": "pf_brown_t_july",
+  "name": "Brown plate N, with masking tape",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    646,
+    183
+   ],
+   [
+    685,
+    -223
+   ],
+   [
+    414,
+    -253
+   ],
+   [
+    373,
+    86
+   ]
+  ],
+  "h": 40,
+  "pos": [
+   0,
+   -1280,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 15,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness from the visible edge, wrapping included."
+ },
+ {
+  "id": "pf_brown_t_aug",
+  "name": "Brown plate N, with masking tape",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    210,
+    -105
+   ],
+   [
+    610,
+    -105
+   ],
+   [
+    610,
+    170
+   ],
+   [
+    210,
+    170
+   ]
+  ],
+  "h": 32,
+  "pos": [
+   0,
+   -1245,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 30,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness from the visible edge, wrapping included. South end hidden: length of July (400) kept."
+ },
+ {
+  "id": "pf_brown_m_july",
+  "name": "Brown plate under the isobutane monitor",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    507,
+    472
+   ],
+   [
+    368,
+    471
+   ],
+   [
+    180,
+    440
+   ],
+   [
+    200,
+    175
+   ],
+   [
+    386,
+    157
+   ],
+   [
+    511,
+    188
+   ]
+  ],
+  "h": 30,
+  "pos": [
+   0,
+   -1275,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 20,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness from the visible edge, wrapping included. South part hidden, extent from August."
+ },
+ {
+  "id": "pf_brown_m_aug",
+  "name": "Brown plate under the isobutane monitor",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    202,
+    494
+   ],
+   [
+    462,
+    445
+   ],
+   [
+    440,
+    180
+   ],
+   [
+    185,
+    215
+   ]
+  ],
+  "h": 30,
+  "pos": [
+   0,
+   -1275,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 30,
+  "source": "0804_070906233, 0810_073846167",
+  "date_from": "2026-08-04",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness from the visible edge, wrapping included."
+ },
+ {
+  "id": "pf_brown_se_july",
+  "name": "Brown plate SE, large, no tape",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -635,
+    496
+   ],
+   [
+    -261,
+    621
+   ],
+   [
+    -141,
+    264
+   ],
+   [
+    -482,
+    135
+   ]
+  ],
+  "h": 30,
+  "pos": [
+   0,
+   -1275,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 25,
+  "source": "0707_073318604, 0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness 30 assumed."
+ },
+ {
+  "id": "pf_brown_s_june",
+  "name": "Brown plate S, folded",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -677,
+    167
+   ],
+   [
+    -619,
+    283
+   ],
+   [
+    -500,
+    125
+   ],
+   [
+    -545,
+    -40
+   ]
+  ],
+  "h": 30,
+  "pos": [
+   0,
+   -1292,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 20,
+  "pos_err_mm": 50,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Tilted. Only partly visible."
+ },
+ {
+  "id": "pf_brown_sw_june",
+  "name": "Brown plate SW, with tape",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -650,
+    -292
+   ],
+   [
+    -529,
+    -2
+   ],
+   [
+    -254,
+    -128
+   ],
+   [
+    -400,
+    -392
+   ]
+  ],
+  "h": 30,
+  "pos": [
+   0,
+   -1280,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 40,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness 30 assumed."
+ },
+ {
+  "id": "pf_brown_se1_aug",
+  "name": "Brown plate SE, lower",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -367,
+    414
+   ],
+   [
+    -165,
+    360
+   ],
+   [
+    -250,
+    100
+   ],
+   [
+    -450,
+    155
+   ]
+  ],
+  "h": 33,
+  "pos": [
+   0,
+   -1295,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 25,
+  "source": "0804_070906233",
+  "date_from": "2026-08-04",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness from the visible edge, wrapping included. Back edge hidden."
+ },
+ {
+  "id": "pf_brown_se2_aug",
+  "name": "Brown plate SE, upper",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -370,
+    323
+   ],
+   [
+    -481,
+    65
+   ],
+   [
+    -184,
+    -25
+   ],
+   [
+    -158,
+    269
+   ]
+  ],
+  "h": 33,
+  "pos": [
+   0,
+   -1261,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 20,
+  "source": "0804_070906233",
+  "date_from": "2026-08-04",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. Thickness from the visible edge, wrapping included."
+ },
+ {
+  "id": "pf_brown_w_aug",
+  "name": "Brown plate W, with tape",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    265,
+    -581
+   ],
+   [
+    -60,
+    -610
+   ],
+   [
+    -80,
+    -330
+   ],
+   [
+    245,
+    -300
+   ]
+  ],
+  "h": 40,
+  "pos": [
+   0,
+   -1325,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 60,
+  "source": "0804_070913644, 0804_070921122",
+  "note": "Plate wrapped in brown plastic. Lead inferred from its place in the pile, content not visible. North-west corner measured, size assumed. A plate at the same place is partly visible on 7 July."
+ },
+ {
+  "id": "pf_grey_bar1",
+  "name": "Narrow grey plate with tape 1, SE",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -504,
+    406
+   ],
+   [
+    -468,
+    382
+   ],
+   [
+    -553,
+    64
+   ],
+   [
+    -617,
+    87
+   ]
+  ],
+  "h": 33,
+  "pos": [
+   0,
+   -1295,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 25,
+  "source": "0804_070906233",
+  "date_from": "2026-08-04",
+  "note": "330 x 55-65 mm. Lead inferred from the colour."
+ },
+ {
+  "id": "pf_grey_bar2",
+  "name": "Narrow grey plate with tape 2, SE",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -445,
+    394
+   ],
+   [
+    -382,
+    376
+   ],
+   [
+    -499,
+    51
+   ],
+   [
+    -554,
+    54
+   ]
+  ],
+  "h": 33,
+  "pos": [
+   0,
+   -1295,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 25,
+  "source": "0804_070906233",
+  "date_from": "2026-08-04",
+  "note": "330 x 55-65 mm. Lead inferred from the colour."
+ },
+ {
+  "id": "pf_pink_e1",
+  "name": "Wrapped brick e1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    32,
+    108
+   ],
+   [
+    67,
+    305
+   ],
+   [
+    -32,
+    322
+   ],
+   [
+    -67,
+    125
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0804_070906233, 0707_164447075",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_e2",
+  "name": "Wrapped brick e2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    147,
+    108
+   ],
+   [
+    182,
+    305
+   ],
+   [
+    83,
+    322
+   ],
+   [
+    48,
+    125
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0804_070906233, 0707_164447075",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_e3",
+  "name": "Wrapped brick e3",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -35,
+    141
+   ],
+   [
+    164,
+    159
+   ],
+   [
+    155,
+    259
+   ],
+   [
+    -44,
+    241
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1188,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0804_070906233, 0707_164447075",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_se_aug",
+  "name": "Wrapped brick SE front",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -242,
+    475
+   ],
+   [
+    -43,
+    429
+   ],
+   [
+    -63,
+    321
+   ],
+   [
+    -267,
+    377
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1295,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 10,
+  "source": "0804_070906233",
+  "date_from": "2026-08-04",
+  "note": "All corners measured: 204 x 105 x 50. This supports the standard brick size used for the others. Lead inferred."
+ },
+ {
+  "id": "pf_pink_se_july",
+  "name": "Wrapped brick se_july",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -164,
+    339
+   ],
+   [
+    -35,
+    492
+   ],
+   [
+    -112,
+    557
+   ],
+   [
+    -241,
+    404
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1245,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0707_073318604",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Visible part 90 x 80 mm."
+ },
+ {
+  "id": "pf_pink_n1",
+  "name": "Wrapped brick n1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    118,
+    -68
+   ],
+   [
+    299,
+    -153
+   ],
+   [
+    342,
+    -62
+   ],
+   [
+    161,
+    23
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1200,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_nw1",
+  "name": "Wrapped brick nw1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    14,
+    -217
+   ],
+   [
+    167,
+    -346
+   ],
+   [
+    232,
+    -269
+   ],
+   [
+    79,
+    -140
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_nw2",
+  "name": "Wrapped brick nw2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    23,
+    -462
+   ],
+   [
+    123,
+    -288
+   ],
+   [
+    37,
+    -238
+   ],
+   [
+    -63,
+    -412
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_nw3",
+  "name": "Wrapped brick nw3",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    97,
+    -571
+   ],
+   [
+    115,
+    -372
+   ],
+   [
+    15,
+    -363
+   ],
+   [
+    -3,
+    -562
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_w1",
+  "name": "Wrapped brick w1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    108,
+    -623
+   ],
+   [
+    282,
+    -523
+   ],
+   [
+    232,
+    -437
+   ],
+   [
+    58,
+    -537
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_nw4",
+  "name": "Wrapped brick nw4",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    284,
+    -485
+   ],
+   [
+    336,
+    -291
+   ],
+   [
+    240,
+    -265
+   ],
+   [
+    188,
+    -459
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1200,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Red tape."
+ },
+ {
+  "id": "pf_pink_sw1",
+  "name": "Wrapped brick sw1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -124,
+    -382
+   ],
+   [
+    -192,
+    -194
+   ],
+   [
+    -286,
+    -228
+   ],
+   [
+    -218,
+    -416
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Label."
+ },
+ {
+  "id": "pf_pink_sw2",
+  "name": "Wrapped brick sw2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -63,
+    -525
+   ],
+   [
+    -98,
+    -328
+   ],
+   [
+    -197,
+    -345
+   ],
+   [
+    -162,
+    -542
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_sw3",
+  "name": "Wrapped brick sw3",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -370,
+    -525
+   ],
+   [
+    -170,
+    -525
+   ],
+   [
+    -170,
+    -425
+   ],
+   [
+    -370,
+    -425
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 60,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_sw4",
+  "name": "Wrapped brick sw4",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -358,
+    -500
+   ],
+   [
+    -393,
+    -303
+   ],
+   [
+    -492,
+    -320
+   ],
+   [
+    -457,
+    -517
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 60,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_s1",
+  "name": "Wrapped brick s1",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -185,
+    -165
+   ],
+   [
+    -246,
+    26
+   ],
+   [
+    -341,
+    -5
+   ],
+   [
+    -280,
+    -196
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1230,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_s2",
+  "name": "Wrapped brick s2",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -289,
+    -18
+   ],
+   [
+    -136,
+    111
+   ],
+   [
+    -201,
+    188
+   ],
+   [
+    -354,
+    59
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1240,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 50,
+  "source": "0629_154854544",
+  "date_to": "2026-08-03",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_n2_aug",
+  "name": "Wrapped brick n2_aug",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    278,
+    27
+   ],
+   [
+    466,
+    95
+   ],
+   [
+    432,
+    189
+   ],
+   [
+    244,
+    121
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1213,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 30,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Label with bar code."
+ },
+ {
+  "id": "pf_pink_n3_aug",
+  "name": "Wrapped brick n3_aug",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    224,
+    -276
+   ],
+   [
+    338,
+    -112
+   ],
+   [
+    256,
+    -54
+   ],
+   [
+    142,
+    -218
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1213,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. "
+ },
+ {
+  "id": "pf_pink_stand_aug",
+  "name": "Wrapped brick stand_aug",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -150,
+    297
+   ],
+   [
+    -55,
+    288
+   ],
+   [
+    -50,
+    343
+   ],
+   [
+    -145,
+    352
+   ]
+  ],
+  "h": 130,
+  "pos": [
+   0,
+   -1260,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 30,
+  "source": "0804_070906233",
+  "date_from": "2026-08-04",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Stands on its end beside the metal sheet."
+ },
+ {
+  "id": "pf_pink_sw_lump_aug",
+  "name": "Wrapped brick sw_lump_aug",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -441,
+    -347
+   ],
+   [
+    -293,
+    -321
+   ],
+   [
+    -319,
+    -173
+   ],
+   [
+    -467,
+    -199
+   ]
+  ],
+  "h": 100,
+  "pos": [
+   0,
+   -1220,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 60,
+  "source": "0804_070906233, 0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Lump of about 150 x 150 x 100, probably several bricks."
+ },
+ {
+  "id": "pf_pink_s_stand_aug",
+  "name": "Wrapped brick s_stand_aug",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -232,
+    -240
+   ],
+   [
+    -138,
+    -206
+   ],
+   [
+    -158,
+    -150
+   ],
+   [
+    -252,
+    -184
+   ]
+  ],
+  "h": 150,
+  "pos": [
+   0,
+   -1230,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 60,
+  "source": "0804_070906233",
+  "date_from": "2026-08-04",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Stands on its end."
+ },
+ {
+  "id": "pf_grey_bar3",
+  "name": "Grey bar with tape on the white ring",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    -55,
+    110
+   ],
+   [
+    134,
+    110
+   ],
+   [
+    134,
+    155
+   ],
+   [
+    -55,
+    155
+   ]
+  ],
+  "h": 43,
+  "pos": [
+   0,
+   -1147,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 20,
+  "source": "0804_070906233, 0707_164447075",
+  "note": "190 mm visible, depth 45 assumed. Lead inferred from the colour. Present in July and August."
+ },
+ {
+  "id": "pf_pink_nwcube_aug",
+  "name": "Wrapped brick nwcube_aug",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    315,
+    -391
+   ],
+   [
+    456,
+    -340
+   ],
+   [
+    405,
+    -199
+   ],
+   [
+    264,
+    -250
+   ]
+  ],
+  "h": 100,
+  "pos": [
+   0,
+   -1260,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Brick in pink and brown plastic. Lead inferred (talks: 'Pb bricks'). Size 200 x 100 x 50 is the ASSUMED standard size. Lump of about 150 x 150 x 100, probably several bricks."
+ },
+ {
+  "id": "pf_white_brick_july",
+  "name": "White painted brick",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    421,
+    -110
+   ],
+   [
+    319,
+    -279
+   ],
+   [
+    247,
+    -224
+   ],
+   [
+    346,
+    -56
+   ]
+  ],
+  "h": 55,
+  "pos": [
+   0,
+   -1200,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 8,
+  "pos_err_mm": 15,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Paint only, material not known: lead assumed. 195 x 90 x 55 measured."
+ },
+ {
+  "id": "pf_white_brick_aug",
+  "name": "White painted brick, against the pipe",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    327,
+    -81
+   ],
+   [
+    189,
+    -30
+   ],
+   [
+    119,
+    -234
+   ],
+   [
+    257,
+    -285
+   ]
+  ],
+  "h": 55,
+  "pos": [
+   0,
+   -1155,
+   0
+  ],
+  "material": "Pb",
+  "density": 7.2,
+  "confidence": "photo",
+  "size_err_mm": 20,
+  "pos_err_mm": 40,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Paint only, material not known: lead assumed. Tilted, drawn flat."
+ },
+ {
+  "id": "pf_green_brick_july",
+  "name": "Dark green painted brick, N of the pipe",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    228,
+    -193
+   ],
+   [
+    114,
+    -29
+   ],
+   [
+    32,
+    -87
+   ],
+   [
+    146,
+    -251
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1145,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 40,
+  "pos_err_mm": 40,
+  "source": "0707_162848536",
+  "date_to": "2026-08-03",
+  "note": "Paint only, material not known: lead assumed. Standard size assumed."
+ },
+ {
+  "id": "pf_green_brick_aug",
+  "name": "Dark green painted brick marked 'ISR ES'",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    290,
+    -170
+   ],
+   [
+    484,
+    -222
+   ],
+   [
+    510,
+    -126
+   ],
+   [
+    316,
+    -74
+   ]
+  ],
+  "h": 50,
+  "pos": [
+   0,
+   -1215,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 30,
+  "pos_err_mm": 40,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Paint only, material not known: lead assumed. Standard size assumed."
+ },
+ {
+  "id": "pf_green_box_aug",
+  "name": "Long dark green block, NW",
+  "group": "shielding_floor",
+  "shape": "prism",
+  "poly": [
+   [
+    394,
+    -622
+   ],
+   [
+    434,
+    -395
+   ],
+   [
+    336,
+    -378
+   ],
+   [
+    296,
+    -605
+   ]
+  ],
+  "h": 55,
+  "pos": [
+   0,
+   -1295,
+   0
+  ],
+  "material": "Pb",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 60,
+  "pos_err_mm": 50,
+  "source": "0804_070913644",
+  "date_from": "2026-08-04",
+  "note": "Paint only, material not known: lead assumed. Only one end visible."
+ },
+ {
+  "id": "pf_pump_line",
+  "name": "Pumping line: tee pieces and clamps on the pipe foot",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 17,
+  "r_out": 24,
+  "h": 380.4,
+  "rot": [
+   77.39,
+   0,
+   -67.34
+  ],
+  "pos": [
+   279.5,
+   -1072.0,
+   93.5
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 6,
+  "pos_err_mm": 15,
+  "source": "0804_070906233, 0804_070913644, 0707_162848536",
+  "note": "Clamp positions triangulated. Tube size KF40 assumed, clamps smeared over the length."
+ },
+ {
+  "id": "pf_pump_valve",
+  "name": "Hand valve on the pumping line",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 0,
+  "r_out": 28,
+  "h": 187.1,
+  "rot": [
+   93.08,
+   0,
+   5.52
+  ],
+  "pos": [
+   151.0,
+   -1091.0,
+   141.0
+  ],
+  "material": "SS",
+  "density": 2.5,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 15,
+  "source": "0804_070906233, 0707_164447075, 0707_162848536",
+  "note": "Drawn solid, density assumed."
+ },
+ {
+  "id": "pf_pump_gauge",
+  "name": "Vacuum gauge on the pumping line",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 0,
+  "r_out": 20,
+  "h": 272.0,
+  "rot": [
+   109.78,
+   0,
+   8.67
+  ],
+  "pos": [
+   259.5,
+   -1120.5,
+   221.5
+  ],
+  "material": "SS",
+  "density": 2.5,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 20,
+  "source": "0804_070906233, 0707_164447075",
+  "note": "Drawn solid, density assumed."
+ },
+ {
+  "id": "pf_hose1",
+  "name": "Steel bellows hose to the pump, piece 1",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 24,
+  "r_out": 25.2,
+  "h": 123.1,
+  "rot": [
+   -152.85,
+   0,
+   -69.14
+  ],
+  "pos": [
+   512.5,
+   -1075.5,
+   155.0
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 4,
+  "pos_err_mm": 30,
+  "source": "0707_162848536, 0804_070913644",
+  "note": "Corrugated: 1.2 mm effective wall assumed."
+ },
+ {
+  "id": "pf_hose2",
+  "name": "Steel bellows hose to the pump, piece 2",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 24,
+  "r_out": 25.2,
+  "h": 169.9,
+  "rot": [
+   -163.5,
+   0,
+   -34.01
+  ],
+  "pos": [
+   617.5,
+   -1162.5,
+   125.0
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 4,
+  "pos_err_mm": 30,
+  "source": "0707_162848536, 0804_070913644",
+  "note": "Corrugated: 1.2 mm effective wall assumed."
+ },
+ {
+  "id": "pf_hose3",
+  "name": "Steel bellows hose to the pump, piece 3",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 24,
+  "r_out": 25.2,
+  "h": 185.8,
+  "rot": [
+   -165.17,
+   0,
+   -18.84
+  ],
+  "pos": [
+   695.0,
+   -1315.0,
+   82.5
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 4,
+  "pos_err_mm": 30,
+  "source": "0707_162848536, 0804_070913644",
+  "note": "Corrugated: 1.2 mm effective wall assumed."
+ },
+ {
+  "id": "pf_hose4",
+  "name": "Steel bellows hose to the pump, piece 4",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 24,
+  "r_out": 25.2,
+  "h": 139.4,
+  "rot": [
+   -128.66,
+   0,
+   -23.24
+  ],
+  "pos": [
+   752.5,
+   -1440.0,
+   10.0
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 4,
+  "pos_err_mm": 150,
+  "source": "0707_162848536, 0804_070913644",
+  "note": "Corrugated: 1.2 mm effective wall assumed."
+ },
+ {
+  "id": "pf_hose5",
+  "name": "Steel bellows hose to the pump, piece 5",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 24,
+  "r_out": 25.2,
+  "h": 378.5,
+  "rot": [
+   -90.0,
+   0,
+   -77.8
+  ],
+  "pos": [
+   965.0,
+   -1480.0,
+   -80.0
+  ],
+  "material": "SS",
+  "density": null,
+  "confidence": "guess",
+  "size_err_mm": 4,
+  "pos_err_mm": 150,
+  "source": "0707_162848536, 0804_070913644",
+  "note": "Corrugated: 1.2 mm effective wall assumed. Beyond this the hose leaves towards the north."
+ },
+ {
+  "id": "pf_gasmon_base",
+  "name": "Isobutane monitor SGDGA-01649: Al base plate",
+  "group": "services",
+  "shape": "prism",
+  "poly": [
+   [
+    293,
+    324
+   ],
+   [
+    362,
+    492
+   ],
+   [
+    478,
+    414
+   ],
+   [
+    409,
+    246
+   ]
+  ],
+  "h": 4,
+  "pos": [
+   0,
+   -1235,
+   0
+  ],
+  "material": "Al",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 6,
+  "pos_err_mm": 8,
+  "source": "0804_070906233, 0707_162848536"
+ },
+ {
+  "id": "pf_gasmon_post",
+  "name": "Isobutane monitor: galvanised post",
+  "group": "services",
+  "shape": "box",
+  "size": [
+   45,
+   300,
+   5
+  ],
+  "pos": [
+   390,
+   -1080,
+   375
+  ],
+  "material": "Fe",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 10,
+  "pos_err_mm": 20,
+  "source": "0804_070906233, 0707_162848536",
+  "note": "Angle profile drawn as a flat bar, 5 mm thick (assumed)."
+ },
+ {
+  "id": "pf_gasmon_head",
+  "name": "Isobutane monitor: head",
+  "group": "services",
+  "shape": "tube",
+  "r_in": 0,
+  "r_out": 55,
+  "h": 91.5,
+  "rot": [
+   120.96,
+   0,
+   -55.02
+  ],
+  "pos": [
+   442.5,
+   -998.5,
+   402.5
+  ],
+  "material": "mixed",
+  "density": 1.8,
+  "confidence": "photo",
+  "size_err_mm": 15,
+  "pos_err_mm": 15,
+  "source": "0707_162848536, 0707_164447075",
+  "note": "Density assumed."
+ },
+ {
+  "id": "pf_sheet",
+  "name": "Bent metal sheet beside the pipe, on edge",
+  "group": "structure",
+  "shape": "prism",
+  "poly": [
+   [
+    -83,
+    90
+   ],
+   [
+    -46,
+    420
+   ],
+   [
+    -44,
+    420
+   ],
+   [
+    -81,
+    90
+   ]
+  ],
+  "h": 420,
+  "pos": [
+   0,
+   -1290,
+   0
+  ],
+  "material": "Al",
+  "density": null,
+  "confidence": "photo",
+  "size_err_mm": 60,
+  "pos_err_mm": 25,
+  "source": "0707_164447075, 0804_070906233",
+  "note": "Runs from the frame down to the pile. Al and 2 mm assumed. A second bent part is not drawn."
+ }
+]
