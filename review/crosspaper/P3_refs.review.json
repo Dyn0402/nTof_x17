@@ -12,7 +12,7 @@
    "new": "  title  = {Resistive {Micromegas} {TPCs} for an {X17} search: design, production and performance},",
    "oldDisplay": "title = Resistive-strip Micromegas micro-TPCs for the X17 search at n_TOF: detector and performance,",
    "newDisplay": "title = Resistive Micromegas TPCs for an X17 search: design, production and performance,",
-   "status": "pending"
+   "status": "accepted"
   },
   {
    "id": "2",
@@ -22,7 +22,8 @@
    "new": "  title  = {Reconstructing micro-{TPC} tracks on resistive strips with a waveform forward model},",
    "oldDisplay": "title = Reconstructing micro-TPC tracks on resistive strips: why hit times fail, and a waveform forward model,",
    "newDisplay": "title = Reconstructing micro-TPC tracks on resistive strips with a waveform forward model,",
-   "status": "pending"
+   "status": "accepted"
   }
- ]
+ ],
+ "applied": "2026-12-26 (Dylan, decision page)"
 }
