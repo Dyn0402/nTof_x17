@@ -191,9 +191,12 @@ def nomap(d: pd.DataFrame) -> pd.DataFrame:
     tw = [c[:-6] for c in d.columns if c.endswith('_nomap') and c[:-6] in d.columns]
     if not tw:
         return d
+    keep_b = d['gated'].fillna(False).astype(bool) if 'gated' in tw and {'arm', 'b_quality'} <= set(d.columns) else None
     d = d.drop(columns=tw).rename(columns={c + '_nomap': c for c in tw})
     if 'gated' in tw and 'censored_window' in d.columns:
         d['gated'] = d['gated'].fillna(False).astype(bool) & ~d['censored_window'].fillna(False).astype(bool)
+    if keep_b is not None:                                # stage3_r4: the gate of B does not contain the angle map
+        d['gated'] = d['gated'].fillna(False).astype(bool).where(d['arm'].astype(str) != 'B', keep_b)
     if 'gated' in tw and 'hv_ok' in d.columns:            # stage3_r4: the voltage exclusion is not an angle cut either
         d['gated'] = d['gated'].fillna(False).astype(bool) & d['hv_ok']
     return d
@@ -217,6 +220,10 @@ def hv_ok(t_wall, arm: str):
     return ok
 
 
+#: arm shares of the triggers without a Micromegas hit, from the raw n_TOF pulses (ref_tables 2026-12-26, 13 sub-runs)
+NO_HIT_ARM = dict(A=0.193, B=0.394, C=0.221, D=0.192)
+
+
 def triggers_dir() -> Path:
     env = os.environ.get('X17_TRIGGERS')
     return Path(env) if env else _need('triggers', 'rerun/ntof/pass2/r4/trg.py')
@@ -234,6 +241,20 @@ def read_triggers(columns: Sequence[str] | None = None, runs: Iterable | None = 
         columns=list(columns) if columns is not None else None, filter=filter).to_pandas()
 
 
+def b_usable(ntof_run, bunch):
+    """True for the pulses in which chamber B's cathode was charged (class I-III), the only ones with ``gated`` B tracks in
+    stage3_r4.  Table: ``cal/b_pulses.parquet``, from role bdrift ($X17_B_BUNCHES)."""
+    import numpy as np
+    p = os.environ.get('X17_B_BUNCHES') or R4_CAL / 'b_pulses.parquet'
+    q = pd.read_parquet(p, columns=['run', 'subrun', 'ntof_run', 'bunch', 'quality'])
+    q = q[q.quality.astype(str).isin(['I', 'II', 'III'])]
+    bad = pd.read_csv(R4_CAL / 'b_bad_pulses.csv')         # bunch numbers that occur twice in a sub-run: velocity unknown
+    q = q[~pd.MultiIndex.from_frame(q[['run', 'subrun', 'bunch']].astype({'run': int, 'subrun': str, 'bunch': int})).isin(
+        list(bad.itertuples(index=False, name=None)))]
+    good = np.unique(q.ntof_run.to_numpy('int64') * 100000 + q.bunch.to_numpy('int64'))
+    return np.isin(np.asarray(ntof_run, 'int64') * 100000 + np.asarray(bunch, 'int64'), good)
+
+
 def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Iterable | None = None,
                  intensity_class: str | None = None) -> pd.DataFrame:
     """What to divide by, per slice of time since the flash (1.05-74 ms).
@@ -246,6 +267,11 @@ def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Ite
                      cal/live_fraction.csv); ``w_live`` = n_recorded / n_true
     ``pulses``, ``protons``   delivered pulses with beam and an n_TOF bunch
     ``ms``           pulses x slice width; n_true / ms is a rate
+
+    ``arm='B'`` counts only the pulses with a charged cathode (:func:`b_usable`, 24 % of all), because ``gated`` B tracks exist
+    only there (referee ref_tables, 2026-12-26: without this a rate of B is about 4 times too low).
+    ``n_arm`` misses the triggers without a Micromegas hit.  Their arm shares are A 0.19, B 0.39, C 0.22, D 0.19 (raw n_TOF
+    pulses, 1,106 of them), so after 26 ms n_arm is 3.0 (A), 5.5 (B), 3.2 (C), 2.8 % (D) too small; ``n_arm_all`` corrects this.
 
     With ``arm`` (A, C, D) the times of ``cal/hv_exclude.csv`` are taken out of the triggers AND of the pulses.  Cut the tracks
     the same way (``hv_ok``; ``gated`` of stage3_r4 has it).  ``intensity_class``: 'ded' (>= 6e12 protons), 'par' or None.
@@ -270,6 +296,8 @@ def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Ite
         t = t[t.in_bunch & t.has_beam & (t.intensity_e10 > 50)]
         if arm in ('A', 'C', 'D'):
             t = t[hv_ok(t.t_wall, arm)]
+        if arm == 'B':
+            t = t[b_usable(t.ntof_run, t.bunch)]
         cls = np.where(t.intensity_e10 >= 600, 'ded', 'par')
         if intensity_class:
             t, cls = t[cls == intensity_class], cls[cls == intensity_class]
@@ -293,7 +321,9 @@ def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Ite
         if arm:
             S['n_arm'] += h(s=m & t[f'trig_{arm}'].to_numpy(bool))
     d = pd.DataFrame(dict(lo_ms=E[:-1], hi_ms=E[1:], **S))
-    if not arm:
+    if arm:
+        d['n_arm_all'] = d.n_arm + NO_HIT_ARM[arm] * d.arm_unknown
+    else:
         d = d.drop(columns='n_arm')
     d['w_live'] = d.n_recorded / d.n_true
     d['pulses'], d['protons'] = int(pulses), protons

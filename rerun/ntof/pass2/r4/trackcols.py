@@ -78,6 +78,9 @@ def add_b(d,run,subrun,beam,info):
     if beam:
         b=pd.read_parquet(B_TRACKS,columns=K+list(_B),filters=[('run','==',run),('subrun','==',subrun)]); b['tag']=b.tag.astype(str); assert not b.duplicated(K).any()
         x=d.loc[isb,K].merge(b,on=K,how='left',validate='1:1',indicator=True); hit=(x._merge=='both').to_numpy(); assert hit.sum()==len(b),(run,subrun,int(hit.sum()),len(b))
+        # bdrift keys the state of a pulse on (run, subrun, bunch) without the n_TOF run; where one DREAM sub-run holds the same bunch number twice the velocity is that of another pulse (ref_tables 2026-12-26)
+        bad=_load('b_bad_pulses.csv',pd.read_csv); bad=bad[(bad.run==run)&(bad.subrun==subrun)].bunch; z=d.bunch[isb].isin(bad).to_numpy()
+        if z.any(): x.loc[z,list(_B)]=None; info['b_ambiguous_pulse_rows']=int(z.sum())
         e=d[isb]; fit=(e.x_quality_ok.astype(bool)&e.y_quality_ok.astype(bool)).to_numpy(); tm=e.t_since_flash_ns.notna().to_numpy()
         info.update(b_rows=int(isb.sum()),b_matched=int(hit.sum()),b_unmatched_bad_fit=int((~hit&~fit).sum()),b_unmatched_no_time=int((~hit&fit&~tm).sum()),b_unmatched_other=int((~hit&fit&tm).sum()))
     for c,o in _B.items():
