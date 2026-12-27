@@ -19,7 +19,7 @@ Published without the photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-
 | `SCHEMA.md` | the frame, the part format, the evidence rules. Read it first |
 | `parts/*.json` | the parts by source, each written by the `build_*.py` next to it (`web`, `lxplus` and `shielding_talks` are cross-checks, not drawn) |
 | `edits.json` | **corrections go here**: `set` (by id), `set_prefix`, `drop`, `add`, the dated `epochs`, the floor height |
-| `changes/*.json` | the corrections of the reviews of 26 and 27 December (`r2_*`), one layer per topic, applied before `edits.json` in the order given there (`changes`) |
+| `changes/*.json` | the corrections of the reviews of 26 and 27 December (`r2_*`, and `r3_photos_may.json` from the photos of February to May 2026), one layer per topic, applied before `edits.json` in the order given there (`changes`) |
 | `check_model.py` | overlaps, things without support, dates, masses, arm against arm. `--day 2026-07-20`, `--all`, `--self-test`. Run it after every change |
 | `photo.py` | the parts drawn as wires over a photo (`overlay`), camera position from clicked points (`solve`), a point from two photos (`tri`) |
 | `materials.py` | density, radiation length and colour of each material |
@@ -28,6 +28,17 @@ Published without the photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-
 
 The viewer needs three.js from the `dylan-cern-site` checkout. The photos are in `~/x17/ntof_photos/` on the laptop. The slides in
 `~/x17/ntof_photos/indico/` are internal to n_TOF: do not publish them.
+
+## Round 3 (2026-12-27): 25 photos of November 2025 to May 2026
+
+- Two white "drums" in the north-east corner are solid stacks of white discs, 145 kg each (diameter 630 +- 40 mm, height
+  500 +- 30 mm). Polyethylene is inferred from the look. Boron or lithium content is unknown.
+- The cylinder under the yellow blankets is 490 +- 30 mm in diameter. Its material is NOT known: 260 kg if polyethylene, about
+  2200 kg if steel (length of 1.5 m assumed).
+- The slot in the Li-PE disc is 210 mm wide, not 70 mm. The middle cable tray is almost empty.
+- The lead inside the lower pipe stays unproven: no photo shows the inside of the pipe.
+- The B4C target of 14-15 July: disc 60.5 +- 1.5 mm x 2.40 +- 0.15 mm on a woven carbon plate of 0.95 +- 0.20 mm, about 82 x 82 mm
+  with an opening of 65 mm. The 64 mm of round 2 is superseded.
 
 ## Decisions made in the merge (2026-12-26)
 
