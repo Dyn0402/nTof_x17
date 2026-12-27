@@ -1,5 +1,10 @@
 # How the simulated flash charge changes with the configurations of the earlier tests (Geant4)
 
+> **Correction, 2026-12-27.** One run of the Phase-4 FLUKA dump has 100 000 protons, not 50 000 (checked in n_TOF's own output files).
+> Every number here "with the absolute normalisation of the FLUKA files" is therefore 2 times too high. The numbers scaled to the measured neutron
+> flux (x 0.43) and all shapes and ratios are not affected. On the correct absolute scale the factor to the measured flux is 0.86.
+> See `ntof_gamma_flash/README.md`.
+
 Date: 2026-12-05. Code and tables: this directory (`configs.py`, `run_configs.py`, `reduce_config.py`,
 `analyze.py`, `mip.py`; tables in `results/`). Figures and reduced runs:
 `$WORK_DATA/nTof_x17/gamma_flash/earlier/g4_configs/` (133 MB). Simulation: worktree

@@ -1,5 +1,10 @@
 # The prompt field outside the beam at the chambers (Geant4 model of the EAR2 collimator and hall): findings
 
+> **Correction, 2026-12-27.** One run of the Phase-4 FLUKA dump has 100 000 protons, not 50 000 (checked in n_TOF's own output files).
+> Every number here "with the absolute normalisation of the FLUKA files" is therefore 2 times too high. The numbers scaled to the measured neutron
+> flux (x 0.43) and all shapes and ratios are not affected. On the correct absolute scale the factor to the measured flux is 0.86.
+> See `ntof_gamma_flash/README.md`.
+
 Date: 2026-12-03. Code: this directory (`hall_g4.cc`, `make_source.py`, `run_jobs.py`, `analyze.py`, `report.py`,
 `tables_md.py`, `fluka_pp.py`). Tables: `results/` (all of them in `results/tables.md`). Figures and the station
 phase space: `$WORK_DATA/nTof_x17/gamma_flash/out/hall_g4/`. Runs, sources and the build:

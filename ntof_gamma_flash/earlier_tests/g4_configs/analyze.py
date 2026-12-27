@@ -34,7 +34,7 @@ PS = WD / 'nTof_x17/gamma_flash/g4/hall_ps/station_ps.txt'
 RES = HERE / 'results'
 DZ_EDGES = np.array([0, 0.5, 1, 2, 3.6, 6, 11, 16, 20, 25, 30.01])
 DZC_UP = {0: 0.5, 1: 6, 2: 11, 3: 16, 4: 30.01}       # upper edge of each coarse class
-SCALE = 0.43
+SCALE = 0.43      # for hall-model files made before 2026-12-27 (50 000 protons per run, wrong); 0.86 for newer ones
 SPECIES_ORDER = ['proton', 'electron', 'alpha', 'd/t/3He', 'heavy recoil', 'local (gamma/neutron step)',
                  'muon/pion', 'other']
 # relative charge per unit deposited energy (ionisation yield / electron yield): central, low, high
