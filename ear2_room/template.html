@@ -81,6 +81,12 @@ function geom(p){let g;
  else if(p.shape=="prism"){const s=new THREE.Shape(p.poly.map(q=>new THREE.Vector2(q[0],-q[1])));
   for(const h of p.holes||[])s.holes.push(new THREE.Path(h.map(q=>new THREE.Vector2(q[0],-q[1]))));
   g=new THREE.ExtrudeGeometry(s,{depth:p.h,bevelEnabled:false});g.rotateX(-Math.PI/2)}
+ else if(p.shape=="path"){const n=16,P=p.pts.map(q=>new THREE.Vector3(...q)),T=P.map((q,i)=>P[Math.min(i+1,P.length-1)].clone().sub(P[Math.max(i-1,0)]).normalize());
+  let u=new THREE.Vector3(Math.abs(T[0].y)>.8?1:0,Math.abs(T[0].y)>.8?0:1,0);const v=[],R=[];
+  P.forEach((q,i)=>{u=u.sub(T[i].clone().multiplyScalar(u.dot(T[i]))).normalize();const w=T[i].clone().cross(u);R.push([...Array(n)].map((_,k)=>q.clone().addScaledVector(u,p.r*Math.cos(2*Math.PI*k/n)).addScaledVector(w,p.r*Math.sin(2*Math.PI*k/n))))});
+  const tri=(...a)=>a.forEach(q=>v.push(q.x,q.y,q.z));
+  for(let k=0;k<n;k++){const l=(k+1)%n,e=R.length-1;tri(P[0],R[0][l],R[0][k]);tri(P[e],R[e][k],R[e][l]);for(let i=0;i<e;i++){tri(R[i][k],R[i][l],R[i+1][l]);tri(R[i][k],R[i+1][l],R[i+1][k])}}
+  g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals()}
  return g}
 const root=new THREE.Group();root.scale.setScalar(S);scene.add(root);root.updateMatrixWorld(true);
 const objs=[],byId={};
@@ -135,7 +141,7 @@ R.domElement.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-dow
  const h=rc.intersectObjects(objs.filter(m=>m.visible&&!m.userData._g),false).filter(h=>!clips.length||clip.distanceToPoint(h.point)>0)[0];
  if(rayMode){if(h){const o=O();scan(o,h.point.clone().sub(o),h.point);rayMode=false;$("ray").classList.remove("on")}return}pick(h?h.object.userData:null)});
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const dim=p=>p.shape=="box"?p.size.map(v=>+v.toFixed(1)).join(" × ")+" mm (N–S × height × E–W before turning)":p.shape=="cyl"?`⌀ ${2*p.r} × ${p.h} mm`:p.shape=="tube"?`⌀ ${2*p.r_in} inside, ${2*p.r_out} outside, ${p.h} mm long`:p.shape=="cone"?`⌀ ${2*p.r1} → ${2*p.r2}, ${p.h} mm long`:`outline of ${p.poly.length} points, ${p.h} mm high`;
+const dim=p=>p.shape=="box"?p.size.map(v=>+v.toFixed(1)).join(" × ")+" mm (N–S × height × E–W before turning)":p.shape=="cyl"?`⌀ ${2*p.r} × ${p.h} mm`:p.shape=="tube"?`⌀ ${2*p.r_in} inside, ${2*p.r_out} outside, ${p.h} mm long`:p.shape=="cone"?`⌀ ${2*p.r1} → ${2*p.r2}, ${p.h} mm long`:p.shape=="path"?`⌀ ${2*p.r} mm, ${(p.pts.slice(1).reduce((s,q,i)=>s+Math.hypot(...q.map((v,j)=>v-p.pts[i][j])),0)/1000).toFixed(2)} m long`:`outline of ${p.poly.length} points, ${p.h} mm high`;
 let N={};try{N=JSON.parse(localStorage.ear2notes||"{}")}catch(e){}
 const saveN=()=>{try{localStorage.ear2notes=JSON.stringify(N)}catch(e){}notes()};
 const fkg=m=>m==null?"–":m>=1000?(m/1000).toFixed(1)+" t":m>=10?m.toFixed(0)+" kg":m.toFixed(2)+" kg";

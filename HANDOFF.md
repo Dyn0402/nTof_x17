@@ -10,32 +10,34 @@
 >
 > **Lifted 2026-12-23/25 (Dylan):** Paper I is paused for the CNRS application; the n_TOF library and comparisons go on.
 
-## EAR2 room model (ear2_room/) — updated 2026-12-26 (dylan-Yoga)
+## EAR2 room model (ear2_room/) — updated 2026-12-27 (dylan-Yoga)
 
-**Resume:** Dylan flies through the model and pastes "Copy all notes" into the chat; put the corrections in `ear2_room/edits.json`, rebuild, republish.
+**Resume:** Dylan flies through the model and pastes "Copy all notes" into the chat; put the corrections in `ear2_room/edits.json`, run `build.py` and `check_model.py`, republish.
 
 **Goal:** a 3D model of the EAR2 hall, beam line, floor shielding and MX17 set-up, dated 29 June to 10 August, for the material that makes our background.
 It is the starting point of the Geant4 room.
 
-**Done:** 640 parts from photos, n_TOF's FLUKA input, the 2013 plan and our CAD, checked by overlaying the photos. Live without photos at
-<https://dylan-neff.web.cern.ch/notes/ear2-room-3d.html>, on the X17 board. Dylan confirmed that the brown-wrapped plates and the dark rings are lead.
+**Done:** built 26 December, then reviewed for physical sense and against 50 photos with a known camera position (640 → 1517 parts, corrections in `ear2_room/changes/`).
+Summary, and what is still wrong: `ear2_room/research/review_2026-12-26/README.md`. Live without photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-3d.html>.
 
 **Next steps:**
-1. Apply Dylan's corrections (`edits.json`), then `build.py` and the publish command in `ear2_room/README.md`.
-2. Flight path: the photos put the chamber centre 1.51 ± 0.03 m above the floor, which gives L = 19.67 to 19.91 m with the published floor levels, not 19.5 m.
-   Find where 19.5 m comes from, and check whether neutron resonances in our own data can fix L.
-3. Before Geant4: separate the parts that overlap by 10 to 50 mm (e.g. the Li-PE disc with the floor and the collar), and add cables if they matter.
+1. Apply Dylan's corrections and his answers to the questions below.
+2. `ntof_b4c_target` simulates the B4C disc in place of the capsule, but the photos put it at y = −262 ± 25 mm. Check what that does to its solid angles. Not done.
+3. Flight path: the photos put the chamber centre 1.51 ± 0.03 m above the floor, which gives L = 19.67 to 19.91 m with the published floor levels, not 19.5 m.
+   Check whether neutron resonances in our own data can fix L.
+4. Before Geant4: cut or merge the overlapping cable strands and the pump joints (`check_model.py --all` lists them).
 
-**Open, Dylan does not know:** which collimator was in, and whether its lead stack was complete; the cylinder under yellow mats at the north wall; the white drums;
-which four lead slabs left on 4 August (probably symmetric; the model removes one per side); whether the height was ever taped.
+**Open, only Dylan or n_TOF can answer:** was there lead inside the lower pipe, and which collimator; what the white cap on the window (9 to 14 July) and the 33 mm square
+with a hole in the window neck were; how much liquid went into each cell and whether the bottles were filled; the MArEx target's material; whether the lift held the west
+side of the frame; the cylinder under yellow mats; the white drums; which four lead slabs left on 4 August.
 
 **Gotchas / decisions:**
-- The pile lead, about 640 kg before and 410 kg after 4 August, is good to ±40 %, and much of it is in parts marked "guess".
+- The lead of the pile is 560 ± 120 kg before and 440 ± 90 kg after 4 August from what is visible. The model has 657 and 540 kg, of which 96 kg is the assumed stack in the pipe.
 - The repo is public: photos, n_TOF slides and the built page with photos stay out of it. `parts/` and `*.png` are git-ignored, so new files there need `git add -f`.
 - The photos are only on the laptop, `~/x17/ntof_photos/` (1.2 GB, with the slides and the camera-fit scripts in `fit_scripts/`). Elsewhere build with `--no-photos`.
 - The CERN mail on the lead (3 August) was not read; that needs Dylan's OK.
 
-**Key files & commands:** `ear2_room/README.md` first; `.venv/bin/python ear2_room/build.py`; evidence in `ear2_room/research/`.
+**Key files & commands:** `ear2_room/README.md` first; `.venv/bin/python ear2_room/build.py`; `.venv/bin/python ear2_room/check_model.py --day 2026-07-20`.
 
 ## n_TOF follow-up, round 2 — updated 2026-12-26 evening (dylan-MS-7C84)
 

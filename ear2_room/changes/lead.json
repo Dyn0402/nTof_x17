@@ -1,0 +1,38 @@
+{
+ "drop": [],
+ "add": [],
+ "set": {
+  "fluka_plug_bpe_disk": {
+   "name": "Lead disc on the collimator exit",
+   "material": "Pb",
+   "density": 11.35,
+   "r1": 86,
+   "r2": 86,
+   "confidence": "drawing",
+   "source": "Weiss et al. NIM A 799 (2015) 90; INTC-P-587-ADD-2 p. 13 (Nov 2025); n_TOF FLUKA update (Dec 2025)",
+   "note": "n_TOF's 2022 FLUKA input has borated PE with radius 176 mm here. We do not know which plug was in during our run."
+  },
+  "fluka_plug_bpe_neck": {
+   "name": "Lead plug inside the pipe foot",
+   "material": "Pb",
+   "density": 11.35,
+   "confidence": "drawing",
+   "source": "Weiss et al. NIM A 799 (2015) 90; INTC-P-587-ADD-2 p. 13 (Nov 2025); n_TOF FLUKA update (Dec 2025)",
+   "note": "n_TOF's 2022 FLUKA input has borated PE here. We do not know which plug was in during our run."
+  },
+  "fluka_plug_lead_ring": {
+   "name": "Metal lid of the collimator vessel",
+   "material": "Al",
+   "density": 2.7,
+   "r_in": 86,
+   "confidence": "drawing",
+   "source": "Weiss et al. NIM A 799 (2015) 90; INTC-P-587-ADD-2 p. 13 (Nov 2025); n_TOF FLUKA update (Dec 2025)",
+   "note": "n_TOF's 2022 FLUKA input has lead (167 kg) here. We do not know which plug was in during our run. Aluminium or steel is not settled."
+  }
+ },
+ "why": {
+  "fluka_plug_bpe_disk": "Physics review: 0.12 m of lead right after the collimator exit (Weiss 2015); the plate is the vessel lid in the 2025 drawing.",
+  "fluka_plug_bpe_neck": "Physics review: 0.12 m of lead right after the collimator exit (Weiss 2015); the plate is the vessel lid in the 2025 drawing.",
+  "fluka_plug_lead_ring": "Physics review: 0.12 m of lead right after the collimator exit (Weiss 2015); the plate is the vessel lid in the 2025 drawing."
+ }
+}

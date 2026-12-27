@@ -1,0 +1,328 @@
+{
+ "drop": [],
+ "set": {
+  "photo_stand_new_leg0": {
+   "h": 605,
+   "pos": [
+    -1101.4,
+    -477.5,
+    -1084.3
+   ]
+  },
+  "photo_stand_new_leg1": {
+   "h": 605,
+   "pos": [
+    -1312.2,
+    -477.5,
+    -768.2
+   ]
+  },
+  "photo_stand_new_leg2": {
+   "h": 605,
+   "pos": [
+    -851.8,
+    -477.5,
+    -917.8
+   ]
+  },
+  "photo_stand_new_leg3": {
+   "h": 605,
+   "pos": [
+    -1062.6,
+    -477.5,
+    -601.7
+   ]
+  },
+  "cab_top_supply": {
+   "pos": [
+    -1007.3,
+    -478.25,
+    -332.7
+   ]
+  },
+  "cab_top_meter": {
+   "pos": [
+    -1017.3,
+    -366.25,
+    -333.4
+   ]
+  },
+  "photo_sector_plates": {
+   "pos": [
+    -2400,
+    -910,
+    4395
+   ]
+  },
+  "pile_cap_white": {
+   "date_to": "2026-07-14"
+  },
+  "pile_cap_white_boss": {
+   "date_to": "2026-07-14"
+  },
+  "pf_target_plate": {
+   "date_to": "2026-07-14"
+  },
+  "pile_target_rod": {
+   "date_to": "2026-07-14"
+  },
+  "pile_target_arm": {
+   "date_to": "2026-07-14"
+  },
+  "pf_target_disc": {
+   "pos": [
+    -23,
+    -260.75,
+    22
+   ],
+   "date_to": "2026-07-14"
+  },
+  "room_lift_rod_s": {
+   "pts": [
+    [
+     -72.5,
+     44,
+     -857
+    ],
+    [
+     -60,
+     44,
+     -857
+    ]
+   ]
+  },
+  "room_lift_rod_n": {
+   "pts": [
+    [
+     60,
+     44,
+     -857
+    ],
+    [
+     75.5,
+     44,
+     -857
+    ]
+   ]
+  }
+ },
+ "add": [
+  {
+   "id": "chk_corner_bot_DA",
+   "name": "Corner block, bracket to frame post DA, lower",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    293.1,
+    -239.85,
+    297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "photo",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post."
+  },
+  {
+   "id": "chk_corner_bot_DC",
+   "name": "Corner block, bracket to frame post DC, lower",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    293.1,
+    -239.85,
+    -297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post. Seen at the lower corner DA only. The others are assumed equal."
+  },
+  {
+   "id": "chk_corner_bot_BA",
+   "name": "Corner block, bracket to frame post BA, lower",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    -293.1,
+    -239.85,
+    297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post. Seen at the lower corner DA only. The others are assumed equal."
+  },
+  {
+   "id": "chk_corner_bot_BC",
+   "name": "Corner block, bracket to frame post BC, lower",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    -293.1,
+    -239.85,
+    -297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post. Seen at the lower corner DA only. The others are assumed equal."
+  },
+  {
+   "id": "chk_corner_top_DA",
+   "name": "Corner block, bracket to frame post DA, upper",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    293.1,
+    220.15,
+    297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post. Seen at the lower corner DA only. The others are assumed equal."
+  },
+  {
+   "id": "chk_corner_top_DC",
+   "name": "Corner block, bracket to frame post DC, upper",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    293.1,
+    220.15,
+    -297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post. Seen at the lower corner DA only. The others are assumed equal."
+  },
+  {
+   "id": "chk_corner_top_BA",
+   "name": "Corner block, bracket to frame post BA, upper",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    -293.1,
+    220.15,
+    297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post. Seen at the lower corner DA only. The others are assumed equal."
+  },
+  {
+   "id": "chk_corner_top_BC",
+   "name": "Corner block, bracket to frame post BC, upper",
+   "group": "structure",
+   "shape": "box",
+   "size": [
+    17.8,
+    20,
+    27.2
+   ],
+   "pos": [
+    -293.1,
+    220.15,
+    -297.8
+   ],
+   "material": "Al",
+   "density": 2.7,
+   "date_from": "2026-06-30",
+   "confidence": "guess",
+   "size_err_mm": 6,
+   "pos_err_mm": 8,
+   "source": "0701_094517324",
+   "note": "Metal block with a screw in the notch of the black corner bracket, against the post. Seen at the lower corner DA only. The others are assumed equal."
+  }
+ ],
+ "why": {
+  "photo_stand_new_leg0": "The upper leg ended 25 mm below the top plate (leg top -200, underside of the plate -175). Lengthened to the plate; its foot stays at -780.",
+  "photo_stand_new_leg1": "The upper leg ended 25 mm below the top plate (leg top -200, underside of the plate -175). Lengthened to the plate; its foot stays at -780.",
+  "photo_stand_new_leg2": "The upper leg ended 25 mm below the top plate (leg top -200, underside of the plate -175). Lengthened to the plate; its foot stays at -780.",
+  "photo_stand_new_leg3": "The upper leg ended 25 mm below the top plate (leg top -200, underside of the plate -175). Lengthened to the plate; its foot stays at -780.",
+  "cab_top_supply": "Lowered by 5.2 mm. The supply hung 5.2 mm above the rack lid (top of the lid -543.25), and the meter stands on the supply.",
+  "cab_top_meter": "Lowered by 5.2 mm. The supply hung 5.2 mm above the rack lid (top of the lid -543.25), and the meter stands on the supply.",
+  "photo_sector_plates": "The lower edge was 10 mm above the floor. Lowered to the floor (position error 400 mm).",
+  "pile_cap_white": "15 July is the state after the swap: the B4C went out and the capsule went in on that day, and all parts of the new state start on 15 July. The two states overlapped in space on that day. End date 14 July.",
+  "pile_cap_white_boss": "15 July is the state after the swap: the B4C went out and the capsule went in on that day, and all parts of the new state start on 15 July. The two states overlapped in space on that day. End date 14 July.",
+  "pf_target_plate": "15 July is the state after the swap: the B4C went out and the capsule went in on that day, and all parts of the new state start on 15 July. The two states overlapped in space on that day. End date 14 July.",
+  "pile_target_rod": "15 July is the state after the swap: the B4C went out and the capsule went in on that day, and all parts of the new state start on 15 July. The two states overlapped in space on that day. End date 14 July.",
+  "pile_target_arm": "15 July is the state after the swap: the B4C went out and the capsule went in on that day, and all parts of the new state start on 15 July. The two states overlapped in space on that day. End date 14 July.",
+  "pf_target_disc": "Raised by 1.25 mm so that it lies on the plate (top of the plate -262) and not half inside it. 15 July is the state after the swap: the B4C went out and the capsule went in on that day, and all parts of the new state start on 15 July. The two states overlapped in space on that day. End date 14 July.",
+  "chk_corner_bot_DA": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Photo 0701_094517324 shows this block; 27 mm wide (the notch), about 20 mm high.",
+  "chk_corner_bot_DC": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Block assumed equal to the one at the lower corner DA in 0701_094517324.",
+  "chk_corner_bot_BA": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Block assumed equal to the one at the lower corner DA in 0701_094517324.",
+  "chk_corner_bot_BC": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Block assumed equal to the one at the lower corner DA in 0701_094517324.",
+  "chk_corner_top_DA": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Block assumed equal to the one at the lower corner DA in 0701_094517324.",
+  "chk_corner_top_DC": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Block assumed equal to the one at the lower corner DA in 0701_094517324.",
+  "chk_corner_top_BA": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Block assumed equal to the one at the lower corner DA in 0701_094517324.",
+  "chk_corner_top_BC": "The chambers and SiPM walls (about 45 kg) ended 18 mm from the frame posts. Block assumed equal to the one at the lower corner DA in 0701_094517324.",
+  "room_lift_rod_s": "Moved 11 mm west (position error 50 mm). The rod joins the steel block of the lifting gear to the vertical profile (0717_090034150), but it ended 11 mm in front of the block. This is the only thing that carries the west side of the set-up in the model.",
+  "room_lift_rod_n": "Moved 11 mm west (position error 50 mm). The rod joins the steel block of the lifting gear to the vertical profile (0717_090034150), but it ended 11 mm in front of the block. This is the only thing that carries the west side of the set-up in the model."
+ }
+}

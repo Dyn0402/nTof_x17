@@ -1,0 +1,99 @@
+kind,key,n_parts,match,verdict_and_photos
+object,O01 Spill bins with yellow perforated insert,8,photo_spill_,"WRONG: bin B does not exist; walls and rim missing, insert floats"
+object,O02 Navy and grey ribbon cables of the chambers,0,missing,missing (documented)
+object,"O03 Brown and black coax, SiPM boards, plastics, logic",0,missing,missing (documented)
+object,O04 Red HV cables of the PMTs,0,missing,missing (documented)
+object,O05 Blue thin wires of the SiPMs,0,missing,missing (documented)
+object,"O06 Gas tubes, blue and yellow, with filters, elbows and Legris valves",0,missing,missing (documented)
+object,"O07 INFN gamma-flash boxes of the mesh (PS shallow, PS steep)",0,missing,missing
+object,O08 INFN SiPM boards on Al plates,20,infn_,"WRONG: count per arm, plates too small, lower ones 45-75 mm too low"
+object,O09 Liquid scintillator cells,44,ls_liquid|ls_can|ls_edge|ls_funnel|ls_neck_,confirmed
+object,O10 Foil-wrapped expansion bottles with metal elbow,4,ls_bottle,"WRONG on C (model south of the neck); drawn black, no liquid"
+object,O11 PMT of the liquid cell in a cage of three rods,4,ls_pmt,"partly: glass rod only, 40 mm too long"
+object,O12 White clamp rings and grey bars on the necks,4,ls_neckring,ring confirmed; grey bar missing
+object,O13 Black printed clamps with foam,16,ls_clamp,confirmed
+object,O14 Plastic scintillators with light guide and PMT,32,plastic\d,confirmed; PMT is an empty plastic tube of 60 g
+object,O15 SiPM walls,56,wall_,confirmed
+object,O16 Black printed clamps of the walls on the posts,0,missing,"missing, light"
+object,O17 Four chambers with Al frames,112,mx17_,confirmed; earth braids and HV filters missing
+object,O18 Black corner brackets,8,bracket_,"confirmed, material open"
+object,O19 T-slot frame and outer arms,60,frame_|hold_,confirmed in shape; rails below the bins missing
+object,O20 He-3 capsule,42,capsule_,confirmed
+object,O21 Steel capillary bent into a zig-zag,1,he3_capillary,WRONG shape: model is a straight 413 mm rod
+object,O22 Hexagonal steel body and wire,1,he3_gauge,confirmed
+object,O23 Black cords holding the capillary,0,missing,"missing, about 1 g"
+object,"O24 White cap on the flange, black centre",0,missing,missing (9 to 14 July)
+object,"O25 B4C disc on dark square board, Al arm and rod",3,pf_target_disc|target_b4c|pf_target_plate,DRAWN TWICE on 14 July (y=-468 and y=-530)
+object,"O26 Cross chamber with ports, blank flange, clamps",11,pf_chamber|pf_joint|pf_window,confirmed
+object,"O27 Lower pipe, pumping line, hose, valve, gauge",11,pf_pipe|pf_pump|pf_hose,confirmed
+object,"O28 Shielding pile: green PE slabs, white blocks, grey, brown and pink wrapped pieces, dark rings",72,pf_bpe|pf_c3|pf_ring|pf_pb|pf_brown|pf_grey|pf_pink|pf_white|pf_green|pf_lipe,confirmed in kind
+object,"O29 Bent Al sheets in the pile, at least two",1,pf_sheet,partly: one drawn
+object,O30 Isobutane monitor on foot,3,pf_gasmon,confirmed
+object,O31 DREAM rack,1,photo_rack$,confirmed; drawn as a solid block
+object,O32 Instruments on the rack,1,photo_rack_top,"confirmed, too large"
+object,O33 Stand of black tubes with two crates,9,photo_stand_new|photo_nim,"WRONG: upper crate front face 272 mm wide (model 440), its centre at (-930, 51, -608), 210 mm further south and top 95 mm lower than the model face, turned about 31 deg"
+object,O34 Three columns,9,photo_col,confirmed (NE plate 30-40 px off in 0810_073846167)
+object,"O35 Lifting gear: rusty block, tube, profile 970, hook, chains",4,photo_lift|photo_hoist,"confirmed; hook, chains, bottom plate missing"
+object,O36 Upper pipe and ceiling plate,14,photo_pipe_up|photo_ceiling,confirmed
+object,O37 Pumping hose of the upper pipe,0,missing,missing (only the port stub)
+object,O38 Target gas panel with blue bottle,1,photo_target_panel,"confirmed; KF flange, three thin rods and PE disc missing"
+object,"O39 Red, blue and brown cable falls and patch panel load",2,photo_wire_tray|photo_blue_frame,falls missing
+object,"O40 Cable trays, lamps, duct, crane beam, top frame",15,photo_tray|photo_lamp|photo_duct|photo_crane|photo_top,"confirmed; duct 25 px off, tray bend NW missing"
+object,O41 White rotary pump on pink sheet,1,photo_white_pump,confirmed
+object,"O42 Second, grey scroll pump",0,missing,missing
+object,"O43 Gas panel, regulators, stainless bubbler tray, two flow controllers, gas monitor",2,photo_gas_panel|photo_leak,panel and cart confirmed; tray and controllers missing
+object,O44 Cream cylinder under yellow mats in a steel cradle,1,photo_yellow_cylinder,"present, but mass 0 kg and no cradle"
+object,O45 White conical drums on black pallets,1,photo_white_drums,confirmed
+object,"O46 Sector plates, ring frame, tables, loose profiles",4,photo_sector|photo_ring|photo_table,confirmed
+object,O47 Metal floor sheets,1,photo_floor_sheet,N strip missing
+object,"O48 Wire mesh panel, conduits, switch boxes, camera frames, pendant, telephone",0,missing,"missing, light"
+object,O49 Ladders,0,missing,leave out: during access only
+model,photo_spill_b,2,photo_spill_b_grate photo_spill_b_tub,"contradicted by 0717_090049294, 0810_071929667, 0810_091300525 (3 bins only)"
+model,photo_spill_a|photo_spill_c|photo_spill_d,6,photo_spill_a_grate photo_spill_a_tub photo_spill_c_grate photo_spill_c_tub ...,"place confirmed by 0810_071940926, 0810_073846167; shape contradicted (tub has walls)"
+model,fluka_wall|fluka_floor$|fluka_roof$|fluka_door$,9,fluka_floor fluka_roof fluka_wall_north fluka_wall_west ...,"surface confirmed by 0810_072331838, 0810_073843910, 0629_153439078 (door side); thickness not visible in any photo"
+model,fluka_|plan_,44,fluka_vac_tube_al fluka_balls_low fluka_coll2_fe_core1 fluka_coll2_fe_core2 ...,"not visible in any photo (underground, inside walls, above the roof, next rooms)"
+model,photo_col_,9,photo_col_se_plate photo_col_se_profile photo_col_ne_plate photo_col_ne_profile ...,"confirmed by 0810_072331838, 0810_073843910; NE foot now also seen in 0810_073846167"
+model,photo_top_,3,photo_top_ns photo_top_ew_s photo_top_ew_n,"confirmed by 0810_072331838, 0810_072329293 (overlay within about 20 px)"
+model,photo_lift|photo_hoist,4,photo_lift_block photo_lift_tube photo_lift_profile photo_hoist,"confirmed by 0810_071932041, 0810_071935024, 0810_073848370"
+model,photo_pipe_up_window$,1,photo_pipe_up_window,a brown window with a square frame is visible in 0810_071953439; material unknown
+model,photo_pipe_up|photo_ceiling,13,photo_pipe_up_window_flange photo_pipe_up_wide photo_pipe_up_flange1 photo_pipe_up_flange2 ...,"confirmed by 0810_072331838, 0810_072329293"
+model,photo_target_panel,1,photo_target_panel,"confirmed by 0810_072329293, 0810_091300525; not seen in any photo before 10 August"
+model,photo_crane|photo_duct|photo_tray|photo_lamp|photo_wire,13,photo_crane_beam photo_duct photo_tray_w1 photo_tray_n1 ...,"confirmed by 0810_072331838, 0810_073848370; duct about 25 px off"
+model,photo_gas_panel|photo_blue_frame|photo_leak|photo_white_pump|photo_floor_sheet,5,photo_gas_panel photo_blue_frame photo_leak_detector photo_white_pump ...,"confirmed by 0810_072340927, 0810_072331838, 0708_165112468"
+model,photo_rack,2,photo_rack photo_rack_top,"confirmed by 0810_073843910, 0810_071929667, 0723_080246594; the instruments are smaller than drawn"
+model,photo_stand_old,7,photo_stand_old_top photo_stand_old_mid photo_stand_old_low photo_stand_old_leg0 ...,confirmed by 0629_153439078; last seen there 7 July
+model,photo_stand_new|photo_nim,9,photo_stand_new_top photo_stand_new_mid photo_stand_new_low photo_stand_new_leg0 ...,"contradicted in place and angle by 0810_072331838, 0810_072343175, 0810_072340927"
+model,photo_yellow,1,photo_yellow_cylinder,"confirmed by 0717_090050496, 0810_073843910; mass 0 kg contradicted (large object)"
+model,photo_white_drums|photo_sector,2,photo_white_drums photo_sector_plates,"confirmed by 0810_091300525 (kind and wall, size guessed)"
+model,photo_ring|photo_table,3,photo_ring_frame photo_table_1 photo_table_2,"confirmed by 0629_153439078, 0723_080251836, 0714_142712949"
+model,pf_target_disc|pf_target_plate|target_b4c,3,pf_target_plate pf_target_disc target_b4c,0714_180726382 shows one disc on one board; the model has two discs that day
+model,pf_cap_green,1,pf_cap_green,"confirmed by 0629_153439078, 0701_094514086"
+model,pf_lipe_disc|pf_lipe_ring,2,pf_lipe_disc pf_lipe_ring,"confirmed by 0804_070921122, 0810_073846167"
+model,pf_pb_stack|pf_pipe_foot|pf_pipe_low_flange,3,pf_pipe_foot pf_pipe_low_flange pf_pb_stack,not visible in any photo (inside or below the pipe)
+model,pf_window$,1,pf_window,"a small square object in the opening is visible (0810_072354818), the foil is not"
+model,pf_pipe|pf_joint|pf_chamber|pf_window|pf_pump|pf_hose|pf_gasmon|pf_sheet,23,pf_pipe_low pf_joint_low pf_chamber pf_chamber_port_n ...,"confirmed by 0804_070906233, 0804_070913644, 0707_162848536, 0810_072354818"
+model,pf_.*(june|july),13,pf_ring_pin_july pf_ring_n_july pf_ring_s_june pf_ring_sw_june ...,"confirmed in kind by 0629_154854544, 0707_162848536, 0707_164447075"
+model,pf_,56,pf_bpe_e1 pf_bpe_e2 pf_bpe_se3 pf_bpe_se2 ...,"confirmed in kind by 0804_070906233, 0804_070913644, 0804_070921122"
+model,mx17_(window|flange|gasframe|support|m1|M1|shv|gasfit|m\d),80,mx17_window_A mx17_flange_um_A mx17_flange_up_A mx17_flange_vm_A ...,"confirmed by 0701_094514086, 0810_072354818"
+model,mx17_,32,mx17_cage_um_A mx17_cage_up_A mx17_cage_vm_A mx17_cage_vp_A ...,not visible in any photo (inside the chamber)
+model,wall_al|wall_wrap,44,wall_al_1_A wall_al_2_A wall_al_3_A wall_al_4_A ...,"confirmed by 0701_094514086, 0810_071935024, 0709_141823383"
+model,wall_,12,wall_bars_A wall_sipm_top_A wall_sipm_bot_A wall_bars_B ...,not visible in any photo (inside the black wrap)
+model,plastic\d_(neck|pmt),16,plastic1_neck_A plastic1_pmt_A plastic2_neck_A plastic2_pmt_A ...,"confirmed by 0717_090101882, 0810_071940926; on A about 20 mm too low"
+model,plastic\d_,16,plastic1_bar_A plastic1_taper_A plastic2_bar_A plastic2_taper_A ...,"outline in black wrap seen in 0714_142722875, 0714_142712949"
+model,ls_bottle_C,1,ls_bottle_C,"contradicted by 0810_071935024, 0717_090025653, 0810_072340927 (bottle is north of the neck)"
+model,ls_bottle,3,ls_bottle_A ls_bottle_B ls_bottle_D,"confirmed by 0717_090359234, 0810_071929667, 0810_071940926"
+model,ls_pmt,4,ls_pmt_A ls_pmt_B ls_pmt_C ls_pmt_D,"confirmed by 0717_090101882, 0810_071937856; 40 mm too long on A"
+model,ls_liquid|ls_neck_liquid|ls_funnel_[A-D],12,ls_liquid_A ls_funnel_A ls_neck_liquid_A ls_liquid_B ...,not visible in any photo (inside the cell)
+model,ls_,52,ls_can_f_A ls_can_b_A ls_edge_1_A ls_edge_2_A ...,"confirmed by 0717_090359234, 0810_071940926, 0810_071929667, 0810_071935024"
+model,infn_board_mid_\d_(A|C),4,infn_board_mid_1_A infn_board_mid_2_A infn_board_mid_1_C infn_board_mid_2_C,contradicted by 0717_090103138 (A) and 0810_071935024 (C): one board each
+model,infn_board_mid,4,infn_board_mid_1_B infn_board_mid_2_B infn_board_mid_1_D infn_board_mid_2_D,"count confirmed by 0810_071929667 (B), 0810_071940926 (D); 45 mm too low"
+model,infn_board_top_1_(B|D),2,infn_board_top_1_B infn_board_top_1_D,contradicted in number by 0810_071940926 (D has two) and 0810_072343175 (B has two)
+model,infn_,10,infn_plate_top_A infn_board_top_1_A infn_plate_mid_A infn_plate_top_B ...,"confirmed by 0717_090101882, 0701_094514086; plates 440 x 90-100 mm in the photos, not 400 x 64-71"
+model,bracket_,8,bracket_top_DA bracket_bot_DA bracket_top_DC bracket_bot_DC ...,"confirmed by 0810_072354818, 0701_094514086"
+model,frame_long_E|frame_base,3,frame_base_B frame_base_D frame_long_E,"confirmed by 0810_073846167, 0701_094514086"
+model,frame_long_W,1,frame_long_W,partly visible in 0810_071935024
+model,frame_|hold_,56,hold_w_1_A hold_w_2_A hold_w_3_A hold_w_4_A ...,"confirmed by 0717_090359234, 0810_071943424, 0701_094514086"
+model,capsule_(cfrp),11,capsule_cfrp_1 capsule_cfrp_2 capsule_cfrp_3 capsule_cfrp_4 ...,"confirmed by 0810_071953439, 0722_081100684"
+model,capsule_,31,capsule_al_1 capsule_al_2 capsule_al_3 capsule_al_4 ...,not visible in any photo (inside the wrap)
+model,he3_capillary,1,he3_capillary,"contradicted in shape by 0722_081100684, 0810_072354818 (zig-zag)"
+model,he3_,1,he3_gauge,"confirmed by 0722_081100684, 0810_072331838"

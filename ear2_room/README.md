@@ -19,9 +19,12 @@ Published without the photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-
 | `SCHEMA.md` | the frame, the part format, the evidence rules. Read it first |
 | `parts/*.json` | the parts by source, each written by the `build_*.py` next to it (`web`, `lxplus` and `shielding_talks` are cross-checks, not drawn) |
 | `edits.json` | **corrections go here**: `set` (by id), `set_prefix`, `drop`, `add`, the dated `epochs`, the floor height |
+| `changes/*.json` | the corrections of the review of 26 December, one layer per topic, applied before `edits.json` in the order given there (`changes`) |
+| `check_model.py` | overlaps, things without support, dates, masses, arm against arm. `--day 2026-07-20`, `--all`, `--self-test`. Run it after every change |
+| `photo.py` | the parts drawn as wires over a photo (`overlay`), camera position from clicked points (`solve`), a point from two photos (`tri`) |
 | `materials.py` | density, radiation length and colour of each material |
 | `template.html`, `build.py` | the viewer and its build; `build.py` also writes `out/parts_all.json` with volume and mass per part |
-| `research/*.md` | what each source says, with contradictions and open questions |
+| `research/*.md` | what each source says, with contradictions and open questions. `research/review_2026-12-26/README.md` is the summary of the review |
 
 The viewer needs three.js from the `dylan-cern-site` checkout. The photos are in `~/x17/ntof_photos/` on the laptop. The slides in
 `~/x17/ntof_photos/indico/` are internal to n_TOF: do not publish them.
@@ -31,9 +34,15 @@ The viewer needs three.js from the `dylan-cern-site` checkout. The photos are in
 - **Heights.** The photos put the chamber centre 1.51 m (+-0.03, `PHOTOS_FLOOR.md`) or 1.55 m (+-0.05, `PHOTOS_ROOM.md`) above the floor.
   The model uses 1.51 m and shifts the whole FLUKA hall to it (`L_STATION` in `parts/build_fluka.py`). With the published floor levels
   (18.16, 18.22, 18.40 m) the chamber centre would then be 19.67 to 19.91 m from the target, not 19.5 m. Open.
-- **Ceiling.** 5.50 m above the floor (literature). The photos prefer 5.9 +- 0.15 m. Open.
+  If 19.5 m is a length fitted to the time of flight, both can be right to about 0.1 m (an inference, see `research/review_2026-12-26/`).
+- **Ceiling.** 5.50 m above the floor (literature). The review measured 5.50 to 5.55 m in the photos and excludes the earlier 5.9 m.
 - **West and east walls** from the 2013 plan, which the photos confirm in the west. **The pipe above the floor** from the photos, not from FLUKA.
 - **Lead (Dylan, 26 Dec 2026).** The brown-wrapped plates were lead. The dark rings are definitely lead (he checked the close-up photos). He does not remember which four slabs left on
   4 August, but expects a roughly symmetric choice. The model takes out one bare slab on each side (`pf_pb_a` to `pf_pb_d`).
 - **Unknown to Dylan:** the cylinder under yellow mats, the white drums, which collimator we had, and whether the height above the floor was ever taped.
 - **Public repo.** Dylan agreed to commit this folder. The photos, the slides and the built page (which contains photos) stay out of it.
+
+## The review (26 and 27 December 2026)
+
+The model was checked for physical sense and against 50 photos with a known camera position. It grew from 640 to 1517 parts. The main corrections and what is still
+wrong are in `research/review_2026-12-26/README.md`. The confidence level of every part is shown in the viewer: 287 of the 1517 parts are guesses.
