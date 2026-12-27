@@ -65,7 +65,7 @@ channel. The channels stay usable for the track.
 Until then, do not use D before 26 ms.
 
 ### C. PIXE in Geant4 (decision 6)
-Add it as an option of the physics list (`emp->SetPixe(true)`; patch notes in `roles/close/FINDINGS.txt`, section 5). It takes about 7 times longer.
+Add it as an option of the physics list (`emp->SetPixe(true)`; patch notes in `roles/close/FINDINGS.txt`, section 5). It takes about 7 times longer. **Caution (2026-12-27):** Geant4's own PIXE has no K-shell cross section for GeV muons and gives about 7 times too few X-rays next to beam-off muons; ¹²B electrons are not affected. Vacancy sampling that works for muons: `rerun/bench_xray/geant/` (FINDINGS.txt, g4mod/XrayScorer.hh).
 Use it for samples in which a second track or a small charge in the gas matters: the ¹²B sample first, then pair backgrounds. It is not needed for rates,
 scintillators or neutron transport. Then compare the second tracks again with the points left in, which removes the cut chosen after the fact.
 
