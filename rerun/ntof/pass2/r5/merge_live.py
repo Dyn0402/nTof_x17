@@ -110,7 +110,13 @@ def one(stem, a):
     if new is not None:
         assert list(new.columns) == list(r4.columns), set(new.columns) ^ set(r4.columns)
         t = new.t_since_flash_ns.to_numpy(float) / 1e6; assert ((t >= lo) & (t < hi)).all() and (new.arm == 'D').all()
-        new = new.astype({c: r4[c].dtype for c in r4.columns}); new['live_src'] = np.int8(1); new['ln_gain'] += np.float32(a.live_ln_gain); new['q_rel'] /= np.float32(np.exp(a.live_ln_gain)); parts.append(new)
+        # r4 stores a flag as int64 or bool where every trigger has n_TOF flags; a live track in a trigger without them needs the nullable type, as in the other sub-runs
+        null = {'int64': 'Int64', 'bool': 'boolean'}
+        kind = {c: null.get(str(r4[c].dtype), r4[c].dtype) if new[c].isna().any() else r4[c].dtype for c in r4.columns}
+        for q in parts:
+            for c, k in kind.items():
+                if q[c].dtype != k: q[c] = q[c].astype(k)
+        new = new.astype(kind); new['live_src'] = np.int8(1); new['ln_gain'] += np.float32(a.live_ln_gain); new['q_rel'] /= np.float32(np.exp(a.live_ln_gain)); parts.append(new)
     d = pd.concat(parts[1:]).sort_values(['tag', 'event_id', 'track_id'], kind='stable'); d = pd.concat([parts[0], d], ignore_index=True)
     assert not d.duplicated(KEY).any() and len(d) == len(r4) - drop.sum() + (0 if new is None else len(new))
     live = (d.live_src == 1).to_numpy(); arm = d.arm.astype(str).to_numpy(); ms = d.t_since_flash_ns.to_numpy(float) / 1e6

@@ -1,5 +1,14 @@
 # Analysis view r5: chamber D from 18 to 30 ms with the common mode of the working channels
 
+**The default view of pass 2 since 2026-12-27** (`pass1_tracks.VIEW_OF_PASS`). EOS: `july_beam/Analysis_pass2/stage3_r5` and `triggers`; stage 2 of the new fits: `Analysis_pass2_liveD`.
+
+Result of the full pass (condor 4894187, 3227 of 3227 jobs good; `check_r5.py`, output `check_r5.txt`, all 543 tables):
+- Nothing changes outside chamber D at 18-30 ms.
+- Gated tracks of D without a signal in its wall: 66 -> 7 % at 20-21 ms and 24 -> 3 % at 22-23 ms (dedicated pulses). After 30 ms it is 1.2 %.
+- Tracks of D that point to the source, divided by those of A and relative to 30-74 ms, dedicated / parasitic: 0.28 / 0.49 (20-21 ms), 0.65 / 0.88 (22-23), 0.92 / 0.96 (24-26), 0.99 / 0.97 (28-30).
+  `cal/early_efficiency.csv` holds these numbers as the efficiency of D, with an assumed 3 % for a change of the true D / A with time. **Use it for rates of D before 30 ms**, and not `acc_blocked`.
+- Between 21 and 26 ms D finds 4 to 13 % fewer tracks than the working channels predict. Even and odd runs agree. The cause is open.
+
 After the flash many channels of D are blocked. In pass 2 they spoil the common mode of their chip, and false tracks appear. `ntof_reco.py --ringing live_cm`
 (`rerun/ntof/ringing/live_cm.py`) takes pedestal, noise and common mode from the working channels only and tells the fit which channels are blocked.
 A fit that lies on blocked channels only counts as not plausible (`supported()`).

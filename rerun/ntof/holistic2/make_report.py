@@ -38,14 +38,14 @@ CH = [
     ('A', 'good', 'before 12 ms, correct for blocked channels. At 5–6 ms only 21 % of the tracks after a dedicated pulse lie on working channels, and 96 % after a parasitic pulse (run 145 only)'),
     ('B', 'for finding tracks and pairs', '62 of 272 h are usable, because the cathode was only charged by sparks. The angle scale is verified to about 10 %. Read <code>b_tanx</code> and <code>b_tany</code>'),
     ('C', 'good', 'as A, with a smaller effect (68 against 98 % at 5–6 ms)'),
-    ('D', 'from 26 ms now', 'from 20 ms for single tracks and from 24 ms for rates, once the pass of 18–30 ms is merged (cluster 4894187). Tracks before 20 ms are not in the waveforms'),
+    ('D', 'from 20 ms (single tracks), from 22 ms (rates)', 'The new pass of 18–30 ms is merged. At 20–21 ms in dedicated pulses, 7 % of the gated tracks have no wall signal (66 % before). Rates before 30 ms need the measured efficiency of D. Tracks before 20 ms are mostly not in the waveforms'),
 ]
 OPEN = [
     ('¹²B: 1.9 times the prediction (95 %: 1.2–3.1)', 'A heavier wrap, a larger cross section or a larger fast flux give the same result. The mass of the wrap is the largest error (12 %). A data sheet or a weight of the capsule would help most.'),
     ('Second tracks: 1.24 and 1.32 times the simulation', 'A wrap 1.6 times heavier gives 7 % more pairs where the data ask for 30 %. One common factor describes the shape as well as extra electrons from the air. The data therefore do not single out a material.'),
     ('Fewer X-ray points than simulated', 'The simulation with K X-rays makes 2.5 times too many point-like tracks in A. The second-track ratios scale this part to the data; without that they are about 1.18 and 1.27.'),
     ('Slow activity after the beam (half-life 107–186 min)', '⁴¹Ar is refuted (150 times too little). ⁵⁶Mn from about 1 % of manganese in the aluminium is a candidate, but its spectrum fits badly.'),
-    ('Chamber D at 20–24 ms', '16 % fewer tracks than expected after the correction for blocked channels.'),
+    ('Chamber D at 21–26 ms', '4 to 13 % fewer tracks than the working channels predict, in both pulse types. The measured efficiency contains this loss.'),
     ('B–D lines at one velocity setting', 'slope 0.90 ± 0.02. The data cannot decide the cause.'),
 ]
 DEC = [
@@ -66,7 +66,7 @@ There is no sign of X17 and none was expected, because the data hold about 4·10
 {fig('redo/fig_two_chambers.png', 'Pairs with one track in each of two chambers, for all six combinations, against the expected background.')}
 {fig('syst/fig_pulls.png', 'All results that have a second measurement. Of the 38 independent ones, five differ by more than two standard deviations. The others have an rms of 0.92. Values are those before the last second-track numbers.')}
 <h2>Which chamber can be used when</h2>{table(('Chamber', 'Status', 'Conditions'), CH)}
-<p>Track tables <code>stage3_r4</code> are selected with <code>X17_PASS1_VIEW=stage3_r4</code>. They become the default when the new tracks of D are merged (<code>stage3_r5</code>).</p>
+<p>The track tables <code>stage3_r5</code> are the default since 27 December. The results of this report were made with <code>stage3_r4</code>, which differs only in chamber D at 18–30 ms.</p>
 {fig('dwave/fig_recovery_map.png', 'Chamber D: when each channel starts to work again after the flash.')}
 <h2>Times before 12 ms</h2>
 <p>After the flash, many readout channels are blocked for some milliseconds. The recovery time belongs to the channel, and it repeats from run to run. It becomes longer with more protons and with a higher voltage: in dedicated pulses, a typical x strip of chamber A needs 5.4 ms at 540 V and 14.9 ms at 560 V.</p>

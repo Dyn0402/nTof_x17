@@ -25,7 +25,11 @@ Both derived directories are regenerable from EOS; neither is archived.
 
 ``stage3_r4/``  the analysis view of 2026-12-26 (``rerun/ntof/pass2/r4/``): every column of ``stage3_vt`` plus the
                 rebuilt coincidence flags, ``hv_ok`` (in ``gated``), gain-corrected charge, arrival time, point-like
-                flag and more (docs/PARAMETERS.md).  Select it with ``X17_PASS1_VIEW=stage3_r4`` (or a full path).
+                flag and more (docs/PARAMETERS.md).
+``stage3_r5/``  **the analysis view of pass 2 since 2026-12-27** (``rerun/ntof/pass2/r5/``): stage3_r4 with the tracks of
+                chamber D between 18 and 30 ms from the ``live_cm`` reconstruction, plus ``live_src``, ``d_shape_ok`` (in
+                ``gated``), ``acc_blocked``.  EOS ``Analysis_pass2/stage3_r5``.  ``$X17_PASS1_VIEW`` (a directory name
+                or a full path) selects another view, e.g. ``stage3_vt`` for the tables before 2026-12-26.
 ``triggers/``   every trigger DREAM recorded, with and without a Micromegas hit (``read_triggers``); use
                 ``denominators`` for rates per trigger, per pulse or per proton.  ``$X17_TRIGGERS`` overrides.
 
@@ -63,6 +67,10 @@ SOURCE_XZ_MM = tuple(float(v) for v in os.environ.get('X17_SOURCE_XZ', '-10.9,-4
 PRE_ACCESS_RUNS = ('run_79', 'run_81')
 
 
+#: the analysis view of each pass (any other pass: stage3_vt)
+VIEW_OF_PASS = {'ntof_pass2': 'stage3_r5'}
+
+
 def base() -> Path:
     env = os.environ.get('X17_PASS1')
     cands = [Path(env).expanduser()] if env else []
@@ -88,7 +96,10 @@ def stage3_dir(view: str = 'vt') -> Path:
     """``view='vt'`` the analysis view (default), ``'raw'`` the stage 3 as on EOS."""
     if view == 'raw':
         return check_distance(_need('stage3', f'a copy of {EOS_STAGE3}'))
-    return check_distance(_need(os.environ.get('X17_PASS1_VIEW', 'stage3_vt'), 'rerun/ntof/stage3/vt_view.py (+ map_view.py)'))
+    default = VIEW_OF_PASS.get(base().resolve().name, 'stage3_vt')
+    name = os.environ.get('X17_PASS1_VIEW', default)
+    how = f'a copy of {EOS_PASS}/stage3_r5' if name == 'stage3_r5' else 'rerun/ntof/stage3/vt_view.py (+ map_view.py)'
+    return check_distance(_need(name, how))
 
 
 _CHECKED = set()
@@ -199,6 +210,8 @@ def nomap(d: pd.DataFrame) -> pd.DataFrame:
         d['gated'] = d['gated'].fillna(False).astype(bool).where(d['arm'].astype(str) != 'B', keep_b)
     if 'gated' in tw and 'hv_ok' in d.columns:            # stage3_r4: the voltage exclusion is not an angle cut either
         d['gated'] = d['gated'].fillna(False).astype(bool) & d['hv_ok']
+    if 'gated' in tw and 'd_shape_ok' in d.columns:       # stage3_r5: nor is the shape cut of D before 30 ms
+        d['gated'] = d['gated'].fillna(False).astype(bool) & d['d_shape_ok']
     return d
 
 
@@ -334,7 +347,7 @@ def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Ite
 def _main():
     b = base()
     print(f'{PASS} base {b}')
-    for n in ('stage3', 'stage3_vt', 'stage3_r4', 'reco_tree'):
+    for n in ('stage3', 'stage3_vt', 'stage3_r4', 'stage3_r5', 'reco_tree'):
         p = b / n
         k = len(list(p.glob('tracks_run_*.parquet'))) if n.startswith('stage3') else \
             len(list(p.glob('run_*'))) if p.is_dir() else 0
