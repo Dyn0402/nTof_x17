@@ -20,7 +20,8 @@ The corrections are in `../../changes/r2_he3.json`, `r2_bottles.json` and `r2_le
   between the four chambers. It is turned like the chambers in every photo. It is no longer in the model.
 
 - **Two lifts** (Dylan). One holds the helium-3 bottle and its line, east of the upper pipe. The other is at the west column, on the side of the gas and HV panels, and moves
-  the structure of the experiment up and down. Therefore the west side of the frame hung on that lift, as the model has it. The two lifts are separate, so the height of the
-  capsule relative to the chambers depended on both. On 29 June the west carriage hung about 0.4 m higher than in the model.
+  the structure of the experiment up and down. Therefore the west side of the frame hung on that lift, as the model has it.
+  Both lifts were set when the helium-3 target went in and were not moved after that (Dylan), so one fixed height is right for the helium-3 run.
+  On 29 June, before that, the west carriage hung about 0.4 m higher. This has no effect on the helium-3 data.
 
 Still open: the inside of the lower pipe (lead, which collimator), the material and thickness of the MArEx target, the metal of the thin helium tube (aluminium is assumed; steel would give 12 g instead of 4 g within 20 cm of the capsule).
