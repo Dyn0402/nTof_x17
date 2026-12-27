@@ -18,18 +18,20 @@
 It is the starting point of the Geant4 room.
 
 **Done:** built 26 December, then reviewed for physical sense and against 50 photos with a known camera position (640 → 1517 parts, corrections in `ear2_room/changes/`).
+Round 2 (27 December, 1736 parts): helium line and panel, expansion bottles, mesh boxes, B4C target: `ear2_room/research/round2_2026-12-27/README.md`.
 Summary, and what is still wrong: `ear2_room/research/review_2026-12-26/README.md`. Live without photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-3d.html>.
 
 **Next steps:**
 1. Apply Dylan's corrections and his answers to the questions below.
-2. `ntof_b4c_target` simulates the B4C disc in place of the capsule, but the photos put it at y = −262 ± 25 mm. Check what that does to its solid angles. Not done.
+2. Nothing to move in `ntof_b4c_target`: the earlier claim that the B4C disc stood 0.26 m too low was wrong. It stood at the capsule height (y = −15 ± 25 mm).
+   The disc is 64 ± 3 mm across; the simulation has 50 and 100 mm.
 3. Flight path: the photos put the chamber centre 1.51 ± 0.03 m above the floor, which gives L = 19.67 to 19.91 m with the published floor levels, not 19.5 m.
    Check whether neutron resonances in our own data can fix L.
 4. Before Geant4: cut or merge the overlapping cable strands and the pump joints (`check_model.py --all` lists them).
 
-**Open, only Dylan or n_TOF can answer:** was there lead inside the lower pipe, and which collimator; what the white cap on the window (9 to 14 July) and the 33 mm square
-with a hole in the window neck were; how much liquid went into each cell and whether the bottles were filled; the MArEx target's material; whether the lift held the west
-side of the frame; the cylinder under yellow mats; the white drums; which four lead slabs left on 4 August.
+**Open, only Dylan or n_TOF can answer:** was there lead inside the lower pipe, and which collimator; the MArEx target's material and thickness
+(both on Dylan's list to ask, with the request for more pictures); whether the lift held the west side of the frame; aluminium or steel for the helium tube; whether the blue
+bottle held the ³He; how much liquid went into each cell; the cylinder under yellow mats; the white drums; which four lead slabs left on 4 August.
 
 **Gotchas / decisions:**
 - The lead of the pile is 560 ± 120 kg before and 440 ± 90 kg after 4 August from what is visible. The model has 657 and 540 kg, of which 96 kg is the assumed stack in the pipe.

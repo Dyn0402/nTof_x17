@@ -42,7 +42,7 @@ LOOSE = r"pf_(bpe|c3|ring|pb_[a-z]|brown|grey|pink|white|green|lipe|gasmon_base|
 # Mass of the whole object (kg): what such things weigh. Common knowledge, wide on purpose; not a source for a number.
 WEIGH = [(r"^photo_rack$|cab_rack$", 60, 250, "19-inch rack with crates"), (r"photo_nim_\w+$", 8, 45, "NIM crate with modules"),
          (r"photo_white_pump$", 10, 80, "scroll or diaphragm pump"), (r"photo_leak", 30, 130, "pump cart or leak detector"),
-         (r"photo_col_\w+?_(?=pl|pr|ba)", 60, 400, "one Al column of 3.9 m"), (r"ls_(?!bottle)", 5, 14, "liquid cell with 5 to 7 L"),
+         (r"photo_col_\w+?_(?=pl|pr|ba)", 60, 400, "one Al column of 3.9 m"), (r"b2_cell", 5, 14, "liquid cell with 5 to 7 L"),
          (r"wall_", 3, 10, "SiPM wall"), (r"mx17_", 3, 8, "chamber (module 4.5 kg in the CAD)"), (r"plastic\d_", 1, 4, "plastic paddle"),
          (r"photo_spill_[a-d]_|bin_[a-d]_", 1, 15, "plastic spill tray"), (r"pf_pink|pf_white_brick|pf_green_brick", 2, 30, "lead brick (5x10x20 cm: 11.4 kg)"),
          (r"pf_ring", 3, 15, "lead ring"), (r"pf_brown|pf_pb_[a-d]|pf_grey", 1, 60, "lead plate that people laid by hand or crane"),
@@ -372,7 +372,7 @@ def check_support(P, C, days, tol, n, res):
 
 def check_setup_stands(P, C, days, tol, res):
     """the frame with all that hangs on it as one body: is its centre of mass between the places that carry it?"""
-    own = re.compile(r"frame_|bin_|hold_|bracket_|chk_corner|mx17_|wall_|plastic|ls_|arm_|infn_|capsule"); res["setup"] = {}
+    own = re.compile(r"b2_|vs_wallclamp|vs_pmt|fin_spacer|frame_|bin_|hold_|bracket_|chk_corner|mx17_|wall_|plastic|ls_|arm_|infn_|capsule"); res["setup"] = {}
     for day in days:
         on = {i for i, p in enumerate(P) if p.on(day)}; body = [i for i in on if own.match(P[i].id)]
         if not any(P[i].id.startswith("frame_post") for i in body): continue

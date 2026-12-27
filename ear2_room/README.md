@@ -19,7 +19,7 @@ Published without the photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-
 | `SCHEMA.md` | the frame, the part format, the evidence rules. Read it first |
 | `parts/*.json` | the parts by source, each written by the `build_*.py` next to it (`web`, `lxplus` and `shielding_talks` are cross-checks, not drawn) |
 | `edits.json` | **corrections go here**: `set` (by id), `set_prefix`, `drop`, `add`, the dated `epochs`, the floor height |
-| `changes/*.json` | the corrections of the review of 26 December, one layer per topic, applied before `edits.json` in the order given there (`changes`) |
+| `changes/*.json` | the corrections of the reviews of 26 and 27 December (`r2_*`), one layer per topic, applied before `edits.json` in the order given there (`changes`) |
 | `check_model.py` | overlaps, things without support, dates, masses, arm against arm. `--day 2026-07-20`, `--all`, `--self-test`. Run it after every change |
 | `photo.py` | the parts drawn as wires over a photo (`overlay`), camera position from clicked points (`solve`), a point from two photos (`tri`) |
 | `materials.py` | density, radiation length and colour of each material |
@@ -44,5 +44,6 @@ The viewer needs three.js from the `dylan-cern-site` checkout. The photos are in
 
 ## The review (26 and 27 December 2026)
 
-The model was checked for physical sense and against 50 photos with a known camera position. It grew from 640 to 1517 parts. The main corrections and what is still
-wrong are in `research/review_2026-12-26/README.md`. The confidence level of every part is shown in the viewer: 287 of the 1517 parts are guesses.
+The model was checked for physical sense and against 50 photos with a known camera position. It grew from 640 to 1517 parts, and to 1736 after a second round on 27 December
+(helium line, expansion bottles, mesh boxes, B4C target: `research/round2_2026-12-27/README.md`). The main corrections and what is still
+wrong are in `research/review_2026-12-26/README.md`. The confidence level of every part is shown in the viewer: 425 of the 1736 parts are guesses.

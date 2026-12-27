@@ -241,6 +241,9 @@
   "checks.json",
   "v_room.json",
   "v_setup.json",
-  "final.json"
+  "final.json",
+  "r2_he3.json",
+  "r2_bottles.json",
+  "r2_lead.json"
  ]
 }

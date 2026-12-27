@@ -16,7 +16,7 @@ Pierfrancesco. The dataset is final, so nothing here can be measured again on th
 | neck | Ø50 mm outer, Ø44.8 mm bore, 129.7 mm long | STEP | good |
 | PMT | inserted halfway into the neck, window wetted by the liquid | STEP, MX17 model | the depth is a guess (`ntof_pmt_insert = 0.5`) |
 | PMT model | about 1.5", envelope Ø44 mm | fits the bore | **unknown** model; photocathode Ø34 mm assumed. The handling procedure says "2-inch PMT, plastic housing, 2 per stack", which does not fit a Ø44.8 mm bore |
-| fill | 6.5 L per cell | MX17 model, run report | how it was measured is **unknown**. The handling procedure specifies "≈ 4 L (± 0.25 L), i.e. the internal volume of the cell", plus an expansion volume filled halfway. So either the cells took 2.5 L more than designed (the bulge), or the 6.5 L includes the expansion volume and spills |
+| fill | 6.5 L per cell | MX17 model, run report | how it was measured is **unknown**. The handling procedure specifies "≈ 4 L (± 0.25 L), i.e. the internal volume of the cell" (it does not mention the expansion volume; corrected 2026-12-27). So either the cells took 2.5 L more than designed (the bulge), or the 6.5 L includes the expansion volume and spills |
 | bulge | the faces swelled; 12.5 mm per face if the 6.5 L is exact | run report ("swelled transversely"), volume arithmetic | the shape of the bulge is **unknown** (modelled as two half-ellipsoids) |
 | liquid thickness | 16 mm at the edges, ~41 mm at the centre (if bulged as modelled) | above | the C4 study assumed 18 mm everywhere |
 

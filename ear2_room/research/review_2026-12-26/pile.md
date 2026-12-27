@@ -1,5 +1,7 @@
 # Pile, lower pipe, chamber: findings (role `pile`)
 
+> **Corrected on 27 December:** the height y = -262 mm of the B4C target below is wrong. The target stood at the height of the capsule, y = -15 +- 25 mm, and the white cap was not in the beam. See `../round2_2026-12-27/README.md`.
+
 Files: `changes.json` (13 dropped, 76 set, 46 added), `views.png` (plan and side views before and after 4 August), `overlay_*.jpg` (8 photos), `masses.txt`, `physcheck.py` (support and overlap test), `../poses/pile.json` (3 new poses).
 
 ## What I compared

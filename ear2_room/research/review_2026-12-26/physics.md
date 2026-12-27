@@ -1,5 +1,7 @@
 # Physics review of the EAR2 room model
 
+> **Corrected on 27 December:** the height y = -262 mm of the B4C target below is wrong. The target stood at the height of the capsule, y = -15 +- 25 mm, and the white cap was not in the beam. See `../round2_2026-12-27/README.md`.
+
 Scripts: `ray.py` (exact ray through parts), `beam.py` (rays near the axis), `budget.py` (material from the capsule, output `budget_as_is.txt`, 20 July,
 4000 directions), `hang.py` (four-photo fit). `changes.json` holds material, density and note changes only (21 parts).
 `proposals.json` holds geometry changes for the owners. Neither has been applied. Both build together (639 parts).

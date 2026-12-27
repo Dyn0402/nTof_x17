@@ -16,7 +16,8 @@ one, so a number in an early report can be out of date. `out/parts_all.json` is 
 - **Helium gauge.** It was a solid steel block on the beam axis. It is 60 to 70 mm beside the axis.
 - **Detectors.** Liquids and plastics had another arrangement until the evening of 14 July, which now has its own dated parts. PMTs, expansion
   bottles, clamps, flash boxes, SiPM boards and the chamber mesh were corrected or added.
-- **B4C target (14 July).** It stood on a rod at y = -262 +- 25 mm, that is about 0.26 m below the detector centre, not at the height of the capsule.
+- **B4C target (14 July).** It stood on a rod. The height given here at first (0.26 m below the centre) was wrong: it stood at the height of the capsule, see
+  `../round2_2026-12-27/README.md`.
 - **Lead of the pile.** 560 +- 120 kg before 4 August and 440 +- 90 kg after, from the visible pieces. The lead stack inside the lower pipe
   (96 kg in the model) is not seen in any photo and is labelled as assumed.
 - **Plug above the collimator** is lead (Weiss 2015, INTC-P-587-ADD-2). n_TOF's FLUKA input of 2022 has polyethylene there.
@@ -25,7 +26,7 @@ one, so a number in an early report can be out of date. `out/parts_all.json` is 
 
 ## State after the merge
 
-1517 parts. `check_model.py` finds no overlap that is an error, and the set-up stands as one body on all days. Known remaining problems:
+1517 parts (1736 after round 2). `check_model.py` finds no overlap that is an error, and the set-up stands as one body on all days. Known remaining problems:
 
 - 31 pieces of the pile rest badly (a gap or a tilt of up to 10 cm under them), so heights in the pile are good to a few cm only.
 - The lower rack profile is 34 mm inside a green slab, within the stated errors. 243 pairs of loose cable strands overlap.
