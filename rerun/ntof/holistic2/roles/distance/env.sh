@@ -1,0 +1,1 @@
+cd /home/dylan/PycharmProjects/nTof_x17; export WORK_DATA=/media/ucla/work X17_W_STRIP=35.1 X17_G4_W_MESH=35.1 PYTHONPATH=. OMP_NUM_THREADS=2; export D=/media/ucla/work/ntof_pass2/holistic2/distance PY=.venv/bin/python

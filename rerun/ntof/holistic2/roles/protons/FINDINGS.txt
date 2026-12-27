@@ -1,0 +1,78 @@
+ROLE protons -- HOW WELL IS THE NUMBER OF PROTONS OF A PULSE KNOWN                      2026-12-27
+Folder: /media/ucla/work/ntof_pass2/holistic2/protons/    "per 7e12" = per 7e12 recorded protons. PI = PulseIntensity. BCT477 = the beam transformer FTN.BCT.477 before the target.
+
+(1) ANSWER
+ 1. PI is the BCT477 value of the CERN logging, unchanged, in all digits. The absolute number of protons is known to about 2 %. Our recorded number is 1.2 % above the PS ring value, so it is more likely too high than too low.
+ 2. Most of this error cancels. Our flux file (arXiv:2505.00042) was measured in August-September 2021 with the present target and the small collimator, per 7e12 recorded protons. That PI in 2021 also was BCT477 is inferred, not shown.
+ 3. What does not cancel is a change of the transformer since 2021. BCT477 reads 1.4 to 4 % more in 2026 against three other transformers. We take 2 +-1 %. The predictions go DOWN by 2 %.
+ 4. The silicon monitor counts 9-10 % fewer neutrons per recorded proton than in the flux run. Most of this is probably its own acceptance: it was remounted, and a second monitor (micromegas) rose by 1-4 % when the silicon monitor fell by 5 %. Therefore we add 5 % for a change that nobody monitored.
+ 5. Inside our campaign PI is good to 0.3 %. It has no memory of earlier pulses. It does not make the 4-5 % rise nor the 5 % per unit of earlier charge.
+ 6. Errors to use. Per recorded proton, relative: 0.3 %. Absolute protons: 2 %. Neutrons per recorded proton: 7 % at 10-100 meV, 6 % at 0.1 eV - 10 keV, 8 % at 13-50 MeV.
+ 7. 12B: the ratio measured / predicted goes from 1.93 to 1.97 (68 %: 1.56-2.48). These terms cannot explain any part of the factor 1.9. They make it slightly larger. Taking the silicon monitor at face value gives 2.1.
+ 8. The 12B budget does not count these terms twice. It lacks the 5 % term. The prediction error grows from 19 to 20 %.
+
+(2) TABLE   what | size +- error | status | consequence | script
+ A1 PI = FTN.BCT.477:TOTAL_INTENSITY | equal in all digits, 468 pulses of run 224566 | established | the source is known; no factor or pedestal in the processing | b372.py, look1.py
+ A2 Empty and wrong values | 4563 of 285,794 pulses with PI < 1e11, none of them with beam; 37 pulses with the pick-up off by > 5 % | established | no loss of protons above 1e-4 | mem.py
+ A3 Pick-up area / PI | dedicated - parasitic -0.13 % at equal earlier charge; pulse to pulse 0.3 % | established | PI is linear to 0.2 % between 4e12 and 8.5e12 | mem.py
+ A4 Offset of PI at zero | 0.011e12 from the pick-up, 0.066e12 from the silicon monitor (0.3 and 1.6 % of a parasitic pulse) | likely | both fits have bad chi2 (5400/6, 27/6); the silicon value is an upper limit, dead time gives the same sign (not tested) | mem.py
+ A5 Pick-up / PI per unit of earlier charge i8 | +0.012 +-0.011 % (even 0.010, odd 0.014) | established | the 12B triggers rise by +5.0 +-0.2 %: not the protons | mem.py
+ A6 Silicon monitor / PI per unit of i8 | +0.52 +-0.17 % (even 0.56, odd 0.48); not linear, stays at +0.5 % | established | one tenth of the 12B effect: not the slow neutrons | mem.py
+ A7 Silicon monitor / PI by period | 0.998, 1.001, 1.001, 1.000, 1.000 (22-25, 26-27, 28-31 July, 1-6, 7-10 Aug), +-0.0002 stat; run scatter 0.2-0.5 % | established | the steps of 28 July and 7 Aug are not in the slow beam; confirms role yield | drift.py
+ A8 Pick-up / PI by period | 1.007 (early July) -> 0.988 (7-10 Aug), smooth | established | the pick-up drifts, not PI: silicon monitor and ring say so | drift.py, ring.py
+ A9 BCT477 / PS ring in the campaign | 1.012, scatter 0.2 %, change -0.3 % from 23 July to 9 Aug | established | independent limit on a drift of PI | ring.py
+ B1 BCT477 / PS ring, dedicated | flux run 0.993 +-0.007 (9 days), 2026 1.012 | established | change +1.9 % | ring.py
+ B2 BCT477 / F16.BCT203 | 0.999 -> 1.013 | established | change +1.4 % | ring.py
+ B3 BCT477 / F16.BCT372 | 0.989 -> 1.030 | established | change +4 %; BCT372 changed too, so the three do not agree | ring.py
+ B4 Ratio above 1 to a monitor upstream | 1.012 to the ring | established | impossible for real protons; one scale is wrong by at least 1.2 % | ring.py
+ B5 Spread of four transformers relative to the ring in 2026 | 1.6 % rms (BCT477 +1.2, BCT126 +2.1, BCT203 -0.1, BCT372 -1.7) | established | with the published 1.2-2.7 % gives 2 % on absolute protons (inferred) | ring.py
+ C1 Silicon monitor per 7e12, 2026 / flux run | 0.895 (10-100 meV), 0.911 (0.1-1 eV), 0.920 (1-100 eV), 0.921 (0.1-10 keV); run scatter 0.3-1 % | established | includes acceptance of the monitor | years.py, final.py
+ C2 Same, late 2021 / 2022 / 2023 / 2024 | 0.944 / 0.964 / 0.960 / 0.980 (0.1-1 eV) | established | the monitor is stable to ~4 % between years, not better. 2025 not used: one pad had lost half of its peaks | years.py
+ C3 Sept to Nov 2021: silicon -4.7 % (pads -1 to -7 %); micromegas +1.4 % (235U) and +3.6 % (10B) at 0.1-1 eV | measured | established | the silicon drop is acceptance, not flux. The micromegas gain also changed, so its rise is not proven | lx_mon.py
+ C4 Reversible +1.9 % on 7-10 Sept 2021, all four pads, all energies, also micromegas; pick-up unchanged | established | the real neutron yield per proton can move by 2 %; cause unknown | years.py, lx_mon.py
+ C5 Thermal against 0.1-1 eV, 2026 / flux run | 0.982 +-0.003 | established | free of the acceptance. The thermal flux is 2 % lower than in the file | final.py
+ C6 Absolute: silicon counts / (evaluated flux x 6Li(n,t) x 78.8 ug/cm2 6LiF x 9.2 %) | flux run 0.98, 1.03, 1.01, 1.01; 2026 0.876, 0.940, 0.932, 0.933 (four regions of C1) | likely, +-5 % | confirms flux file and proton normalisation of 2021 to 5 %. Foil read as 6LiF: inferred | absol.py
+ C7 Shape: evaluated flux at 10-100 meV against 0.1-1 eV is 4-5 % higher than what the silicon monitor saw in 2021 | likely | 4 % added to the thermal error | absol.py
+ C8 Runs 224470, 224471, 224473, 224474 (16-17 July) have 0.49 of the neutrons per proton in all pads and energies | established | before the production period; cause not looked for. Do not use them per proton | years.py
+
+ PROPAGATION (budget_protons.csv)
+ 3He captures      prediction x 0.96 +-7 %. If normalised to our own measured captures, nothing changes.
+ 12B               prediction x 0.98 +-8 % from flux and protons together (6.3 % of it already in the budget). 504 -> 494; ratio 1.97 (1.56-2.48).
+                   The EAR1 cross section (68.5 +-4.8 per 7e12) used EAR1 flux and protons of the same experiment: its proton scale cancels there (inferred). Its 7 % stays, once.
+                   "Statistics and protons 1.5 %" on the measured side is the relative term. It is enough. Do not add the 2 % of the absolute protons anywhere.
+ 28Al              prediction x 0.96 +-7 % (thermal). Measured rise +1.8 +-2.1 % stays compatible with zero.
+ X17, internal pairs  scale with the captures: x 0.96 +-7 % from the flux file, no change if taken relative to measured captures.
+ Yields quoted "per 7e12 protons on target" as an absolute physics number carry the extra 2 %.
+
+(3) FIGURES
+ fig_years.png   Silicon monitor counts per recorded proton, relative to the flux run of 2021 (grey band), in three energy regions.
+                 Triangles show the change expected from the transformer calibration alone. The jumps between years are larger than that.
+ fig_memory.png  Silicon monitor and pick-up per recorded proton against the charge of earlier pulses, odd runs of 22 July - 10 August.
+                 The line shows the rise of the 12B triggers. Neither beam monitor follows it.
+ fig_ring.png    BCT477 divided by three other proton transformers, dedicated pulses, one point per day of 12 hours (axis is not linear in time).
+                 The scale moved by up to 4 % between years and is stable to 0.3 % inside our campaign.
+
+(4) WHAT REMAINS OPEN
+ - Real flux per proton at the capsule in 2026. No absolute monitor was running. Cannot be answered with the data we have to better than ~5 %.
+ - Fast neutrons (13-50 MeV): the silicon monitor does not see them. The 2 % and 5 % terms are carried over from slow neutrons (assumed).
+ - Absolute test with 28Al: not meaningful. It needs the aluminium mass and the scattered neutrons, both less well known than the flux.
+ - Absolute test with the 3He depletion shape: not meaningful. A shape has no scale; it measures the gas column, not the number of neutrons.
+ - Published uncertainties. MOPD66 (2011): calibration 2.7 % before, 1.2 % after its upgrade. WEPF03 (2014): 16 transformer cards spread by 1.1 %. No n_TOF paper that we could open states an error of the proton number.
+
+ QUESTIONS FOR n_TOF
+ 1. Was the transformer behind PulseIntensity in August-September 2021 BCT477, and was BCT477 recalibrated between June 2024 and October 2025? (We see +2 % against the ring.)
+ 2. Was the SiMon2 foil or its holder changed or moved after 14 September 2021 and before 2026, and which efficiency (we use 9.2 %) belongs to the 2026 position?
+ 3. Is there any later EAR2 flux check (gold foil, PPACMon) with the 2025-2026 set-up, above all above 10 MeV?
+ A person can also read: CERN-PS-BD-Note-2001-003 (calibration of the n_TOF transformer, cds 2870587) and n_TOF-PUB-2013-001 (cds 1514680). The site blocks automatic access.
+
+(5) TABLES AND REBUILD
+ budget_protons.csv (use this), sili_years.csv, years.csv (per run), ring.csv, drift.csv, mem.csv, lin.csv, mon21.csv, absol.csv, per_run.csv, bunch.parquet.
+ cd here; PY=/home/dylan/PycharmProjects/nTof_x17/.venv/bin/python; $PY ana.py; $PY mem.py; $PY drift.py; $PY years.py; $PY ring.py; $PY absol.py; $PY final.py
+ Inputs were made on lxplus with lx_red.py, lx_red21.py, lx_red21b.py (n_TOF ROOT files -> red/, red21/), lx_mon.py and lx_nx4.py (logging -> nxo/). No patch: no code of the repo has to change. The factor 0.98 / 0.96 is a decision.
+
+(6) WHAT I DID NOT DO
+ - I did not compare day by day; the ring ratio uses 9 days of the flux run and 8 of the campaign.
+ - I expected 1.00 +-0.03 for the silicon monitor 2026 / 2021 and found 0.91. The reading as acceptance came after I saw it.
+ - I did not test the dead time of the silicon monitor, and not the micromegas thresholds behind C3.
+ - I started a recall of 50 files from the n_TOF tape archive before I found the same runs on disk. I cancelled the recall.
+ - Looks: about 40 ratios in time, energy, class and earlier charge.
