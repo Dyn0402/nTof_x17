@@ -1,0 +1,79 @@
+FINDINGS of role eblock: which strips work after the gamma flash, chambers A, C and D.   2026-12-27
+Data: decoded waveforms of 20 acquisitions (runs 79-162) + voltage scans 161 and 76; recovery fits of 292 acquisitions in 36 runs; track tables stage3_r4. "ded" / "par" = 8.4e12 / 4.1e12 protons.
+
+(1) ANSWER IN TEN LINES
+ 1. The final all-run table is acc_blocked_all.csv, in the format of r5/cal/acc_blocked.csv. It replaces both tables posted earlier. Half of the tracks lie on working strips from 6.3 ms (A) and 4.8 ms (C) after dedicated pulses, and from 2.4 ms and ~1.3 ms after parasitic pulses. 95 % are reached at 10.2, 8.3, 4.8 and 3.3 ms (same order).
+ 2. A strip counts as working from half of its late pick-up on. Below about 40 % it gives little or no signal. The earlier tables used 25 % and were too high before 5 ms.
+ 3. The recovery time belongs to the strip. Its pattern repeats between runs (correlation .95-.995). One factor per run and chamber is enough (rms 8 % in A and C, 1.5 % in D).
+ 4. It grows with the charge of the flash: with protons (T ~ I^1.2-1.6 in A and C) and with voltage (A 540 -> 560 V: 5.4 -> 14.9 ms). The drift voltage does not matter.
+ 5. D is slow mostly because it behaves like A at 550-570 V (its gas gain is higher). This is inferred, and it does not explain the fast strips of D.
+ 6. acceptance() describes strips, NOT the efficiency of pass 2. From 9 ms pass-2 tracks follow it within 3 %. Before 8 ms they do not (0.64-1.19).
+ 7. Reason found for part of this: before 8 ms after dedicated pulses pass 2 makes false tracks perpendicular to the chamber (|tan x| < .04), in A and in C. In front of the capsule they pass the pointing cut.
+ 8. live_cm_ac against pass 2, 9 acquisitions of A and of C: real tracks do not change in A (+1 +- 2 % at 8-14 ms, -2 +- 10 % at 4-8 ms ded). In C one slice of six rises, 4-8 ms ded, +21 +- 9 %.
+ 9. It removes 39 % (A) of the ded tracks without wall signal at 4-8 ms and halves the perpendicular ones, but adds such tracks before 4 ms and in C after 8 ms. My expectation (a factor 2 fewer, 5-20 % more real tracks) failed.
+10. I do not recommend a pass for A and C. eeff and ephys were rerun with the new table, and no conclusion changes.
+
+(2) TABLE   M = measured, I = inferred
+what | size | status | consequence | script
+M a blocked strip | noise 1.8 +- 0.3 ADC, no pick-up, no signal; below ~40 % of its late pick-up a strip gives little or no signal (run 104, 9 files per chamber) | established | a strip "works" from half of its late pick-up on | partial.py, partial_sum.py
+M share of tracks on working strips in both views, dedicated, 5-5.5 / 6-6.5 / 8-9 / 10-11 ms | A .20+-.06 / .50+-.08 / .87+-.03 / .96+-.01; C .61+-.06 / .80+-.05 / .96+-.01 / 1.00 | established | acc_blocked_all.csv replaces the run-145 table | table1.py, closure.py, mkacc.py
+M the same, parasitic, 2-2.5 / 3-3.5 / 5-5.5 ms | A .42+-.14 / .79+-.05 / .96+-.01; C .83+-.06 / .95+-.02 / .99 | likely before 2.5 ms, established after | parasitic pulses from ~3 ms | same
+M D, dedicated / parasitic, 20-22 and 22-24 ms | .34 / .70 +-.045 and .84 / .98 +-.035/.02 | established | lower than the table of the D merge | same
+M pattern of the recovery time over the strips, between runs | correlation .95-.995; residual per strip 1-8 % | established | one table of strips is enough for the campaign | model1.py
+M common scale per run (292 acquisitions, 36 runs) | rms 7.6 % (A), 8.1 % (C), 1.5 % (D); extremes 0.83-1.24; A and C move together (correlation .99) | established | one number per run and chamber: run_scale.csv | mktable.py, figacc.py
+M scale against gas gain of the acquisition | correlation .64-.74 (A, C), slope d ln T / d ln gain 1.3-1.8 | likely | the flash charge drives the recovery | end of figacc step
+M scale against intensity inside one pulse class | correlation -.05 and -.19; the class is only 1.5 % wide | no information | -
+M dedicated against parasitic (x2.07 protons), exponent of T | A 1.33 (x), 1.19 (y); C 1.6 (x, 11 strips), 1.44 (y); D .51 (x), .34 (y) | established for strips above 1.7 ms | no single power law | model1.py
+M voltage of A, median x strip, ded / par, drift 700 V | 530 V 3.0 / 1.0, 540 V 5.4 / 2.0, 550 V 9.4 / 4.4, 560 V 14.9 / 8.5, 570 V 18.5 / 13.5 ms; C (not changed) 3.3-3.7 / 1.0-1.1 | established (run 161) | +10 V of A costs 4 ms | figs1.py, voltage_scan.csv
+M drift voltage 500, 600, 700 V | 5.5 / 5.5 / 5.4 ms | established | the charge in the drift gap is not collected differently enough to matter | same
+I why D is slower | D lies near the curve T(ded) against T(par) of A at 550-570 V (above ~5 ms), and D has the larger gas gain (ln gain 8.6 against 8.05) | likely for the slow strips; REFUTED as the only cause, because fast D strips lie up to 40 % below the curve | nothing to correct; D behaves like A at a higher gain | collapse.py, fig_model.png
+M position | A slow at y > +80 mm (10-15 ms) and at the x edges; C at y > +100 mm; D fast in the middle in x, slow at |x| > 100 mm | established | the early sample is taken below y = +90 mm | figs1.py
+M dedicated / parasitic pass-2 tracks against acceptance(), even (odd) runs | A 5-6: 1.19 (1.02), 6-7: .88 (.71), 7-8: .84 (.70), 8-9: 1.00 (.93); C 4-5: .66 (.64), 5-6: .81 (.65), 6-7: .92 (.79), 7-8: .86 (.89), 8-9: 1.01 (.99); all .98-1.03 from 9 ms | established | acceptance() is not the efficiency of pass 2 before 8 ms | valmap.py, valratio.csv
+M position maps, odd runs, 3-9 ms, sum of the shape chi2 with / without the function | A y 253 / 833, C y 136 / 476, C x 113 / 258, A x 559 / 542 | y of both and x of C pass; the x map of A FAILS | false pass-2 tracks at x = 0-25 mm suspected | same
+M eeff final.py with the new table | parasitic A 2-3 ms .54 -> .48, 3-4 .80 -> .76; C 1-2 .51 -> .44, 2-3 .83 -> .79; later < .02 | - | crossing electrons agree better | rerun/run_eeff.sh
+M ephys with the new table | captures data / Geant4: at most -.07 at 3-12 ms; pairs and reach unchanged | - | no conclusion changes | rerun/run_ephys.sh
+M injected late tracks found again, live_cm_ac against pass 2 (run 145, 720 per chamber) | 7-14 ms: 19 won, 1 lost of 360; 3.5-7 ms: 35 won, 20 lost of 360; before 3.5 ms: 36 won, 37 lost of 540 | established after 7 ms (+5 %), one acquisition | - | inj.py, injan.py
+M dedicated / parasitic tracks before 6 ms, all pointings | A 4.5-6 ms: |tanx| < .04: .75-2.9, |tanx| > .08: .30-.54; C 3.5-5 ms: .49-2.3 and .20-.57 | established | in dedicated pulses before 8 ms do not use |tanx| < .04 without subtraction | pileup2.py, pileup2C.py
+M live_cm_ac / pass 2, pointing tracks with wall signal | A ded 4-8: 60 -> 59, 8-14: 368 -> 372; par 84 -> 85, 177 -> 184. C ded 4-8: 90 -> 109 (40 won, 21 lost), 8-14: 312 -> 315; par 98 -> 99, 195 -> 193 | A: no gain established; C 4-8 open (2.4 sigma, 12 slices were looked at) | no pass | ev_ac.py, judge_ac.py
+M the same, tracks without wall signal | A ded 1-4: 22 -> 74, 4-8: 105 -> 64, 8-14: 139 -> 110; C ded 76 -> 64 and 97 -> 130; C par 8-14: 35 -> 49 | likely | not better everywhere | same
+M plain live_cm (no refit), fewer acquisitions | A 8-14 ded 148 -> 153; tracks without wall 1-4 ded 6 -> 36 | likely | the refit does not change the verdict | judge_live.py
+M original state test of live_cm | calls 5 % of late C x strips blocked (whole triggers with weak pick-up) | established | fixed in live_cm_ac (limit scaled with the pick-up of the trigger); late false share 0.000 | statelib.py
+
+CAN DEFLECT AND LIVE BE COMBINED? The deflection was not applied on top of live_cm. live_cm_ac refits the coupling to the common mode in every event, which is the part of deflect that matters while strips are blocked. A true combination was not tested.
+
+(3) FIGURES
+fig_acceptance.png     Share of tracks on working strips against time, with the run-145 table (dotted).
+                       The open squares are the independent crossing electrons of eeff; they agree with the new parasitic values.
+fig_recovery_strips.png  Recovery time of each strip. (Limit 0.25; the final limit gives 0.3-1 ms more.)
+                       A and C recover last at the top (y > 80-100 mm), D at |x| > 100 mm.
+fig_model.png          Recovery after dedicated against parasitic pulses for strips and voltages, and recovery against the voltage of A.
+                       Slow strips of all chambers lie near one curve; fast strips of D lie below it.
+fig_runs.png           Recovery time per run relative to the campaign. A and C move together.
+                       Run 145 is 10 % slow, which is why the old table was too low for A.
+fig_validation.png     Dedicated tracks of odd runs, parasitic tracks, and parasitic tracks x acceptance().
+                       The y maps agree in shape; the x map of A shows the false tracks at 0-25 mm.
+fig_perpendicular.png  Dedicated / parasitic tracks against x, for perpendicular and inclined tracks.
+                       The perpendicular excess covers the whole chamber.
+fig_judge.png          live_cm_ac / pass 2 for pointing tracks with wall signal and for tracks without.
+                       Real tracks stay at one, except C dedicated at 4-8 ms.
+
+(4) OPEN, AND WHICH EXISTING DATA DECIDE
+- D at 22-24 ms: the new table is .72-.88 where the D merge uses .82-.94. It could explain the 10 % deficit of D / A. The full D pass decides.
+- C dedicated 4-8 ms: +21 +- 9 %. The prepared pass (condor/SUBMIT.txt) decides, at ~4,000 core-hours.
+- Losses of 15-35 % beyond blocked strips in dedicated pulses at 6-8 ms (A) and 4-6 ms (C). Not explained; live_cm_ac does not recover them in A.
+- Odd runs lie below even runs in this test by 10-15 % at 6-8 ms. Not explained.
+- Before 2.5 ms the table rests on the definition of a working strip (errors up to .16), and acceptance() itself fails after dedicated pulses before 3 ms. Use the csv there.
+- Intensities between the two classes do not exist in the data, so the dependence on protons rests on two points.
+
+(5) PATCH AND TABLES
+live_cm_ac.patch   git apply --check is clean on 60526755, 5 tests pass. It adds --ringing live_cm_ac and leaves the present modes unchanged. Not needed for the table.
+acc_blocked_all.csv, recovery_table.csv, run_scale.csv, accept.py: put them into rerun/ntof/pass2/r5/cal/ and r5/. D changes too, so rebuild the D merge with it.
+Rebuild:  . ./env.sh; bash pullcamp.sh; $PY recov2.py; $PY mktable.py; $PY closure.py; $PY mkacc.py; $PY val_cache.py; $PY valmap.py; $PY figacc.py
+Reruns:   bash /media/dylan/data/x17/holistic2/eblock/rerun/run_ephys.sh <table> <out>;  run_eeff.sh <table> <out>
+condor/camp_job2.py is the lean form of the campaign job: 0.5 GB instead of 3 GB, same fits (15 of 12288 differ, all D strips without information).
+
+(6) NOT DONE
+- Run 79 of the reconstruction test: two jobs were still running at the end, so the verdict has no run before the access.
+- Injection used one acquisition (run 145), and both modes seeded from the waveform. The production of pass 2 seeds from hits.
+- No size measured for the 4-8 ms window. No merge step for A and C.
+- The perpendicular false tracks were found after the prediction for x = 0-25 mm had been written; that prediction itself could not be decided (3 tracks -> 2).

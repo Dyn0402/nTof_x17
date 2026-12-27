@@ -9,13 +9,15 @@ A fit that lies on blocked channels only counts as not plausible (`supported()`)
 3. `merge_live.py --live STAGE2_LIVE --out OUT`: D rows inside the window from live_cm, everything else from `stage3_r4`. The calibrations of pass 2 are used unchanged.
    Column meanings are at the top of the script. Select the result with `X17_PASS1_VIEW=<OUT>`.
 4. `cal/acc_blocked.csv`: expected share of tracks on working channels for A, C and D, by pulse class (`ded` = 6e12 protons and more) and time.
-   It was measured on run 145 (A, C) and runs 145 and 104 (D).
+   Since 27 December it holds the campaign average: 20 acquisitions of runs 79-162, scaled to 292 acquisitions (role `eblock`, `rerun/ntof/holistic2/roles/eblock/`).
+   A strip counts as working from half of its late pick-up on. D is given in steps of 0.5 ms from 14 to 26 ms (`finer_d.py`). Before 8 ms the table describes the strips and not the
+   efficiency of pass 2 (observed/predicted 0.64-1.19). For A and C use the efficiency of role `eeff` there.
 
 Closure test of step 3: fed with the pass-2 stage 2 and the pass-2 medians of chi2/dof (`--chi2-median`), it gives back `stage3_r4` exactly.
 Limit: `pass1_tracks.read` with the unmapped or frozen angles rebuilds `gated` from the r4 rules only; apply `d_shape_ok` there yourself.
 
 Measured on test acquisitions of runs 104 and 145 (2026-12-26):
 - One job takes 1.9 h (longest 2.2 h), 1 core and 1.2 GB. The 3227 beam acquisitions take about 6,000 core-hours.
-- From 24 ms on, D / A divided by `acc_blocked` agrees with its value after 30 ms. At 20-24 ms it is 0.84 +- 0.05 of it, so rates there need this extra factor.
+- (With the first table, runs 104 and 145 only.) From 24 ms on, D / A divided by `acc_blocked` agrees with its value after 30 ms. At 20-24 ms it is 0.84 +- 0.05 of it, so rates there need this extra factor.
 - At 30 ms the rate has a step of -0.9 +- 0.5 % (live_cm +2.3 %, `d_shape_ok` -3.1 %), the charge -5.4 % (corrected in `q_rel`, not in `q_total`), and the angle none (< 0.001).
 - The fits depend on the type of worker node: the same acquisition gives another p0 (> 0.5 mm) in 1-2 % of the paired views on another type.

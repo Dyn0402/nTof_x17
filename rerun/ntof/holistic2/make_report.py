@@ -68,6 +68,19 @@ There is no sign of X17 and none was expected, because the data hold about 4·10
 <h2>Which chamber can be used when</h2>{table(('Chamber', 'Status', 'Conditions'), CH)}
 <p>Track tables <code>stage3_r4</code> are selected with <code>X17_PASS1_VIEW=stage3_r4</code>. They become the default when the new tracks of D are merged (<code>stage3_r5</code>).</p>
 {fig('dwave/fig_recovery_map.png', 'Chamber D: when each channel starts to work again after the flash.')}
+<h2>Times before 12 ms</h2>
+<p>After the flash, many readout channels are blocked for some milliseconds. The recovery time belongs to the channel, and it repeats from run to run. It becomes longer with more protons and with a higher voltage: in dedicated pulses, a typical x strip of chamber A needs 5.4 ms at 540 V and 14.9 ms at 560 V.</p>
+{table(('Chamber and pulse type', '50 % of tracks on working channels', '95 %', 'Single tracks from', 'Corrected rates from'), [
+ ('A, parasitic', '2.4 ms', '4.8 ms', '3 ms', '4 ms'), ('C, parasitic', '1.3 ms', '3.3 ms', '2 ms', '4 ms'),
+ ('A, dedicated', '6.3 ms', '10.2 ms', '7 ms', '7 ms'), ('C, dedicated', '4.8 ms', '8.3 ms', '6 ms', '6 ms')])}
+{fig('eblock/fig_acceptance.png', 'Share of tracks on working channels against time, for the average of the campaign.')}
+{fig('eeff/fig_efficiency.png', 'Measured tracking efficiency relative to late tracks (made with the first channel table; the final one changes it by at most 0.011). Electrons that cross both chambers give the points.')}
+{fig('ephys/fig_rate.png', 'Tracks per proton in dedicated pulses divided by those in parasitic pulses. After the corrections the ratio must be 1. It is within about 6 % from 8 ms.')}
+<ul><li>At 3–12 ms, 77 % (A) and 65 % (C) of the capsule tracks are ¹²B electrons. The captures in the capsule agree with the simulation: 0.89 ± 0.20 (A) and 0.87 ± 0.18 (C). Therefore the early captures that the simulation misses happen outside the capsule.</li>
+<li>There is no excess of pairs. In A–C we see 20 and expect 23.1 ± 2.9.</li>
+<li>94 % of the ³He captures happen before 12 ms. With them we expect only 0.015 internal pairs in one chamber. The reach for pairs does not change.</li>
+<li>Below about 6 ms in dedicated pulses, A and C contain false tracks perpendicular to the chamber.</li>
+<li>The new common-mode method does not find more real tracks in A. In C it finds 21 ± 9 % more at 4–8 ms in dedicated pulses, in one of twelve slices. A new pass is not worth it.</li></ul>
 <h2>Errors found and corrected</h2><ul>
 <li>Same-chamber pairs: the selection had lost four quality cuts. At all times together, A had 42,751 pairs and has 19,295 now, and C had 80,716 and has 17,580 now. After 12 ms the vertex pairs do not change, and after 25 ms the correlated fraction does not change.</li>
 <li>Coincidence flag of arm A: 17 % of the late triggers were missed. The rebuilt flag finds all of them.</li>

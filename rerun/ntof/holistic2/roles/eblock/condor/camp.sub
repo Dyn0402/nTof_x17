@@ -1,0 +1,12 @@
+executable     = $ENV(HOME)/x17rerun/ntof/eblock/camp/camp.sh
+arguments      = $(ProcId)
+output         = log/$(Cluster).$(ProcId).out
+error          = log/$(Cluster).$(ProcId).err
+log            = log/camp.log
+request_cpus   = 1
+request_memory = 3000
+request_disk   = 4 GB
++JobFlavour    = "workday"
+max_retries    = 2
+should_transfer_files = NO
+queue 20

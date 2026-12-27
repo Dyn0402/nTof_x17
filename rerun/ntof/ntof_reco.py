@@ -74,11 +74,12 @@ def main():
                          'rerun/ntof/pass2/r5/trigger_times.py)')
     ap.add_argument('--recipe', choices=sorted(NR.RECIPES), default=NR.DEFAULT,
                     help='the pass configuration of the chamber (rerun/ntof/ntof_recipe.py); pass1 = every switch off')
-    ap.add_argument('--ringing', choices=('recipe', 'none', 'deflect_hits', 'live_cm'), default='recipe',
+    ap.add_argument('--ringing', choices=('recipe', 'none', 'deflect_hits', 'live_cm', 'live_cm_ac'), default='recipe',
                     help='roadmap 4.10: deflect_hits = the gated A/C ringing correction of the waveforms '
                          '(rerun/ntof/ringing/deflect.py) and the hits it no longer supports dropped. '
                          'live_cm = common mode, pedestal and noise from the working channels, blocked channels censored '
                          'per event (rerun/ntof/ringing/live_cm.py; made for D, in no recipe). '
+                         'live_cm_ac = live_cm for A and C: state limit scaled with the pick-up of the event, coupling to the common mode refitted in every event. '
                          'Default: the recipe\'s value for the chamber')
     ap.add_argument('--headon-rescue', action=argparse.BooleanOptionalAction, default=None,
                     help='roadmap 4.5: wft_beam.HEADON_RESCUE_BEAM (2-strip seeds and the whole-plane rescue window). '
@@ -130,8 +131,9 @@ def main():
             raise SystemExit('--ringing deflect_hits is for A and C (rerun/ntof/ringing/README.md: not on D)')
         extra['phase4']['ringing_stats'] = DF.install('gated')
         DF.install_hits_filter(wb, cfg)
-    if ringing == 'live_cm':
+    if ringing in ('live_cm', 'live_cm_ac'):
         from rerun.ntof.ringing import live_cm
+        live_cm.AC = ringing == 'live_cm_ac'
         live_cm.install_beam(wb, cfg, sidecar=a.out.replace('.parquet', '.channels.npz'))
         extra['phase4']['live_cm'] = live_cm.settings()
     allow = None

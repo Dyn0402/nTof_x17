@@ -1,0 +1,29 @@
+# chambers A and C with live_cm (+ refitted coupling) in a time window; one (acquisition, arm) per job, 1 core
+#   condor_submit ac_window.sub code=$HOME/x17rerun/code_eblock1226 jobfile=jobs_ac.txt logdir=log_ac
+if ! defined window
+  window = 1 14
+endif
+if ! defined ringing
+  ringing = live_cm_refit
+endif
+if ! defined flavour
+  flavour = workday
+endif
+if ! defined maxmat
+  maxmat = 600
+endif
+executable     = $ENV(HOME)/x17rerun/ntof/eblock/ac_window.sh
+arguments      = $(code) $(args)
+output         = $(logdir)/$(Cluster).$(ProcId).out
+error          = $(logdir)/$(Cluster).$(ProcId).err
+log            = $(logdir)/ac.log
+request_cpus   = 1
+request_memory = 2000
+request_disk   = 4 GB
+environment    = "NTOF_JOBS=1 PYTHONDONTWRITEBYTECODE=1 RINGING=$(ringing) LIVE_WINDOW='$(window)' LIVE_TIMES=/eos/experiment/ntof/data/x17/dwave_test_2026-12-26/trigger_times"
++JobFlavour    = "$(flavour)"
+max_retries    = 2
+should_transfer_files = NO
+requirements   = (Machine != "b9g42p2031.cern.ch")
+max_materialize = $(maxmat)
+queue args from $(jobfile)

@@ -32,6 +32,20 @@ def test_short_runs():
     assert L.short_runs(b, np.arange(512.)) == [10, 11, 12]
 
 
+def test_ac():
+    r = np.random.default_rng(1); A, blk, beta = make(seed=1); t = np.arange(20) * 60.
+    c = 150 * np.sin(2 * np.pi * t / 370)[:, None]; b2 = beta + .5 * np.sin(np.arange(512) / 15.)     # another coupling, smooth along the channels, in one event
+    X = (300 + r.normal(0, 12, (20, 512)) + c * b2).astype(np.float32); pulse = np.zeros((20, 512), np.float32); pulse[8:14, 400:405] = 200
+    W0 = L.Ref(A).correct(X)[0]; weak = 300 + .15 * c * beta.clip(.5) + r.normal(0, 2, (20, 512))      # the last: an event with weak pick-up
+    try:
+        L.AC = True; R = L.Ref(A); assert not R.correct(weak.astype(np.float32))[1].any() and (R.correct(A[0])[1] == blk[0]).mean() > .995
+        W = R.correct(X)[0]; Wp = R.correct(X + pulse)[0]; q = R.correct(A[1])[0]
+    finally: L.AC = False
+    assert W0.std() > 30 and W.std() < 15                 # rest of the wave: 0.5 x 106 / sqrt 2 = 37 without the refit
+    assert abs((Wp - W)[8:14, 400:405].mean() - 200) < 15
+    assert np.abs(q - L.Ref(A).correct(A[1])[0]).max() < 1 # nothing rings: unchanged
+
+
 def test_supported():
     from types import SimpleNamespace as N
     pos = np.arange(40) * .78; W = np.zeros((40, 20)); nz = np.full(40, 10.); miss = np.zeros((40, 20), bool); miss[:20] = True

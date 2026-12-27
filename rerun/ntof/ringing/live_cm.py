@@ -13,6 +13,8 @@ install() makes every FeuReader
      with fewer than NMIN working channels;
   4. remove two further waveforms shared by the ~50 noisy channels of a view (median over the group of residual / fixed pattern);
      their noise falls from 60-80 to ~15 ADC, that of the other channels;
+  4b. (AC = True, --ringing live_cm_ac, for A and C) refit the coupling to the common mode in every event, see refit().  The limit of step 1 is
+     then scaled with the pick-up of the event: the pick-up of C x is weak in 5-7 % of the triggers and the fixed limit calls them blocked;
   3b. subtract beta x common mode (beta is fixed per file, so no charge of the event enters it) and set blocked channels to 0.
 The blocked channels of each event are kept in rdr.blocked[eventId] (bool 512).  blocked_windows() marks them 'missing' in the fit
 windows, so that the fit censors them (unknown charge, not zero charge)."""
@@ -20,13 +22,36 @@ from __future__ import annotations
 import numpy as np
 CNS, NMIN, N_REF, RATIO, FLOOR, LOW = 64, 8, 1500, 0.2, 3.5, 3.0
 GRP, NTMPL, NGRP = 1.6, 2, 7
+AC = False                                        # the variant for A and C, --ringing live_cm_ac: state limit scaled with the pick-up of the event, refit(), no template from < NGRP channels
+AC_F, AC_FLOOR = 0.25, 3.2                        # AC: blocked below max(AC_F x pick-up of the event x working noise, AC_FLOOR ADC); a blocked channel has 1.8 +- 0.3 ADC
+AC_GATE, AC_NB = 3, 4                             # only in a view with at least 3 channels below -5 sigma; neighbours used for a channel with signal
 NFULL = 25                                        # events with a working plane that the reference needs (test: 30 are enough, 15 are not)
 def dnoise(X): return np.diff(X,2,axis=-2).std(axis=-2)/np.sqrt(6)
+def refit(W,c,bad,noise):
+    """The ringing of A and C couples to each channel with a factor that differs a little from pulse to pulse, so beta of the file leaves a rest.
+    Per block, the rest is fitted to the common mode c (n_sample, n_block) in the working channels and subtracted, as deflect.py does.  A channel
+    that may carry signal (above 5 sigma, and its neighbours) takes the median of the clean channels within AC_NB instead of its own fit."""
+    z=W/noise
+    if ((z.min(0)<-5)&~bad).sum()<AC_GATE: return W
+    W=W.copy()
+    for k in range(W.shape[1]//CNS):
+        sl=slice(k*CNS,(k+1)*CNS); ok=~bad[sl]; q=c[:,k]; cc=float(q@q)
+        if ok.sum()<NMIN or cc<1e-6: continue
+        w=W[:,sl]; nz=noise[sl]; d=q@w/cc; r=(w-np.outer(q,d))/nz; zz=w/nz; f=(r.max(0)>5)|((zz.max(0)>5)&(zz.min(0)>-3))
+        g=f.copy(); g[1:]|=f[:-1]; g[:-1]|=f[1:]; clean=np.flatnonzero(~g&ok)
+        for ch in np.flatnonzero(g&ok):
+            if len(clean)<NMIN: d[ch]=0; continue
+            n=clean[np.abs(clean-ch)<=AC_NB]; d[ch]=np.median(d[n if len(n)>=2 else clean[np.argsort(np.abs(clean-ch))[:4]]])
+        W[:,sl]=np.where(ok,w-np.outer(q,d),w)
+    return W
 class Ref:
     def __init__(s,A):
         """A (n_event, n_sample, 512) raw samples"""
         N,ns,nc=A.shape; nb=nc//CNS; wn=dnoise(A); s.ref=np.percentile(wn,80,axis=0); s.thr=np.maximum(RATIO*s.ref,FLOOR); s.never=s.ref<5.0
-        L=wn>s.thr; full=L[:,~s.never].mean(1)>.97; s.nfull=int(full.sum())
+        L=wn>s.thr; full=L[:,~s.never].mean(1)>.97; s.wmed=None
+        if AC and full.sum()>=NFULL:                          # limit scaled with the pick-up of the event: s.wmed = working noise of the channel
+            for _ in range(2): s.wmed=np.median(wn[full],0); full=s.low(wn)[:,~s.never].mean(1)<.03
+        s.nfull=int(full.sum())
         if s.nfull<NFULL: raise RuntimeError(f'live_cm: only {s.nfull} events with a working plane (need {NFULL}); keep the pass-2 result of this acquisition and drop D before 26 ms')
         X=A[full].astype(np.float32); s.ped=np.median(X,(0,1)); X-=s.ped
         s.beta=np.ones(nc,np.float32)
@@ -40,12 +65,17 @@ class Ref:
             Y=R[:,:,s.G].copy()
             for _ in range(NTMPL):
                 n=1.4826*np.median(np.abs(Y),(0,1)); _,_,vt=np.linalg.svd((np.clip(Y,-5*n,5*n)/n).reshape(-1,len(s.G))[:40000],full_matrices=False)
-                V=(vt[0]*n).astype(np.float32); k=np.abs(vt[0])>.4*np.abs(vt[0]).max(); s.tmpl.append((V,k)); Y-=np.median(Y[:,:,k]/V[k],2)[...,None]*V
+                V=(vt[0]*n).astype(np.float32); k=np.abs(vt[0])>.4*np.abs(vt[0]).max()
+                if AC and k.sum()<2*NGRP: break               # one or two channels: no common pattern
+                s.tmpl.append((V,k)); Y-=np.median(Y[:,:,k]/V[k],2)[...,None]*V
             s.noise[s.G]=np.maximum(1.4826*np.median(np.abs(Y),(0,1)),1e-3)
         q=c.reshape(-1,nb); q=q[np.abs(q).max(1)<1000]; s.mu=np.median(q,0); s.cov=np.cov(q.T)
+    def low(s,w):
+        """AC state test: True where the noise w (..., 512) says blocked"""
+        a=np.clip(np.percentile(w[...,~s.never]/s.wmed[~s.never],95,axis=-1),0,1)[...,None]; return w<np.maximum(AC_F*a*s.wmed,AC_FLOOR)
     def correct(s,raw):
         """raw (n_sample,512) -> (W, blocked mask)"""
-        X=raw.astype(np.float32)-s.ped; ns,nc=X.shape; nb=nc//CNS; w=dnoise(X); bad=~(w>s.thr); blocked=bad&~s.never
+        X=raw.astype(np.float32)-s.ped; ns,nc=X.shape; nb=nc//CNS; w=dnoise(X); bad=~(w>s.thr) if s.wmed is None else s.low(w)|s.never; blocked=bad&~s.never
         B=X.reshape(ns,nb,CNS); c=np.median(B,2)
         if blocked.any():
             lb=(~bad).reshape(nb,CNS); bl=blocked.reshape(nb,CNS); have=np.zeros(nb,bool)
@@ -63,6 +93,7 @@ class Ref:
                 if j.sum()<NGRP: blocked[s.G]|=g; break        # too few working channels to measure the template: censored
                 Y=Y-np.median(Y[:,j]/V[j],1)[:,None]*V
             W[:,s.G]=Y
+        if AC: W=refit(W,c,bad,s.noise)
         if blocked.any(): blocked|=~bad&(np.median(W,0)<-LOW*s.noise)      # just released, baseline still low: censored as well
         W[:,blocked]=0
         return W,blocked
@@ -131,7 +162,7 @@ def short_runs(b,pos,n=GAP_BRIDGE):
     if not len(f): return []
     return [int(c) for g in np.split(f,np.flatnonzero(np.diff(f)>1)+1) if len(g)<=n for c in o[g]]
 def settings():
-    return dict(nsig=NSIG,nsig_neighbour=NSIG_NB,ratio=RATIO,floor=FLOOR,low=LOW,bridge=GAP_BRIDGE,n_ref=N_REF,nmin=NMIN,nfull=NFULL,support=SUPPORT,group=GRP,templates=NTMPL,group_min=NGRP)
+    return dict(nsig=NSIG,nsig_neighbour=NSIG_NB,ratio=RATIO,floor=FLOOR,low=LOW,bridge=GAP_BRIDGE,n_ref=N_REF,nmin=NMIN,nfull=NFULL,support=SUPPORT,group=GRP,templates=NTMPL,group_min=NGRP,ac=AC,ac_f=AC_F,ac_floor=AC_FLOOR)
 def install_beam(wb,cfg,sidecar=None):
     """live_cm in the beam driver: hits, seeds and windows of every event know its blocked channels.
     sidecar: npz file with the working channels of EVERY trigger, for efficiencies (keys <tag>_<x|y>_event_id and _working =

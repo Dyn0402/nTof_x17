@@ -1,0 +1,6 @@
+# NOT RECOMMENDED by eblock (no gain in A, +21 +- 9 % in one slice of C). Prepared in case the lead wants the C slice. Nothing has been submitted.
+# Chamber C, 4-8 ms, live_cm_ac, 3227 beam acquisitions. Everything is on lxplus; size record of test 4894231 is OK.
+ssh lxplus 'cd ~/x17rerun/ntof/eblock && mkdir -p log_C && condor_submit ac_window.sub code=$HOME/x17rerun/code_eblock1226b jobfile=jobs_C.txt logdir=log_C "window=4 8" ringing=live_cm_ac maxmat=200'
+# 1 core, 2000 MB, workday. condor_budget counts 12,800 core-hours (time of the 1-14 ms test); 4-8 ms holds 30 % of the fitted events, so ~4,000 are expected (estimate, this window was not timed).
+# Do not use the 1-14 ms window with "workday": C jobs took up to 6.5 h and the limit is 8 h.
+# Output: /eos/experiment/ntof/data/x17/july_beam/Analysis_pass2_liveAC/stage2/ (does not exist yet). There is no merge script for A / C; r5/merge_live.py handles D only.
