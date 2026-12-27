@@ -1,0 +1,7 @@
+quantity,factor on today's prediction,error percent,made of,status
+relative: per recorded proton inside 22 Jul - 10 Aug 2026,1.00,0.3,silicon monitor epochs 0.998-1.001,measured
+relative: dedicated against parasitic,1.00,0.7,silicon monitor -0.7 % and pick-up -0.13 %,measured
+absolute protons (true / recorded),0.99,2,PS ring transformer 1.2 % lower; four transformers spread 1.6 % rms; published calibration 1.2-2.7 %,measured spread; ring assumed right
+neutrons per recorded proton 10-100 meV,0.96,7,flux 2.2; shape 4; calibration 1; real yield 2; unmonitored change 5,inferred
+neutrons per recorded proton 0.1 eV - 10 keV,0.98,6,flux 2.2; calibration 1; real yield 2; unmonitored change 5,inferred
+neutrons per recorded proton 13-50 MeV,0.98,8,flux 6.3; calibration 1; real yield 2; unmonitored change 5,inferred; no monitor in this range

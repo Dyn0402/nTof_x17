@@ -214,6 +214,8 @@ from the control-room browser with no file-system access.
 - **SPS gas:** the CO₂ epoch (runs 53–58 and run 59's beam data) is the ATLAS NSW mixture Ar/CO₂/iC₄H₁₀ **93/5/2**, never 95/3/2; the CF₄
   epoch is 88/10/2; `run_config.json`'s `Ar/Iso 95/5` is stale. Evidence and what still carries 95/3/2:
   `docs/GAS_MIXTURES.md`.
+- **Absolute n_TOF predictions use `ear2_beam/flux.py`** (Dylan, 2026-12-27): the 2021 flux file × 0.96 (thermal) or × 0.98 (above 0.1 eV). Not for predictions
+  normalised to our own captures, and never twice.
 - Anything calibrated (kernel, template, v, gap map) is per detector **and** per
   run condition. A bundle used outside its conditions is a silent error.
 - **Dead channels: one treatment everywhere** (closed 2026-10-26). A bundle's `dead` list (census dead + shorts,

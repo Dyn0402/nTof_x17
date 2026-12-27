@@ -27,7 +27,7 @@ MAIN = [
     ('Beam axis from the capsule axis, towards D and A', '10.9 ± 1.7 and 7.0 ± 1.5 mm', 'tracks and arm rates agree', 'ok', 'ref_yield, geant'),
     ('Pairs in two chambers from the capsule axis', '146', '157.7 ± 13.1 (p = 0.45)', 'ok', 'redo'),
     ('The same at 109–150°', '9', '5.6; away from the capsule the model also gives too few (19 seen, 10.1 expected)', 'mid', 'redo'),
-    ('¹²B decays in the capsule per nominal pulse', '970 ± 100', '504 (410–617)', 'no', 'ref_yield'),
+    ('¹²B decays in the capsule per nominal pulse', '970 ± 100', '494 (400–610)', 'no', 'ref_yield, protons'),
     ('Second tracks in chamber A after 25 ms, data / simulation', '1.24 ± 0.08', '1', 'no', 'geant, csecond'),
     ('Second tracks in chamber C after 25 ms, data / simulation', '1.32 ± 0.07', '1', 'no', 'geant, csecond'),
     ('Point-like tracks (absorbed X-rays), data / simulation, A', '0.40 ± 0.09', '1', 'no', 'geant'),
@@ -41,7 +41,7 @@ CH = [
     ('D', 'from 20 ms (single tracks), from 22 ms (rates)', 'The new pass of 18–30 ms is merged. At 20–21 ms in dedicated pulses, 7 % of the gated tracks have no wall signal (66 % before). Rates before 30 ms need the measured efficiency of D. Tracks before 20 ms are mostly not in the waveforms'),
 ]
 OPEN = [
-    ('¹²B: 1.9 times the prediction (95 %: 1.2–3.1)', 'A heavier wrap, a larger cross section or a larger fast flux give the same result. The mass of the wrap is the largest error (12 %). A data sheet or a weight of the capsule would help most.'),
+    ('¹²B: 1.97 times the prediction (68 %: 1.56–2.48)', 'The prediction uses the neutron flux corrected to 2026 (0.98 for fast neutrons, 0.96 for thermal ones). The proton number does not explain the excess. A heavier wrap, a larger cross section or a larger fast flux give the same result. The mass of the wrap is the largest error (12 %). A data sheet or a weight of the capsule would help most.'),
     ('Second tracks: 1.24 and 1.32 times the simulation', 'A wrap 1.6 times heavier gives 7 % more pairs where the data ask for 30 %. One common factor describes the shape as well as extra electrons from the air. The data therefore do not single out a material.'),
     ('Fewer X-ray points than simulated', 'The simulation with K X-rays makes 2.5 times too many point-like tracks in A. The second-track ratios scale this part to the data; without that they are about 1.18 and 1.27.'),
     ('Slow activity after the beam (half-life 107–186 min)', '⁴¹Ar is refuted (150 times too little). ⁵⁶Mn from about 1 % of manganese in the aluminium is a candidate, but its spectrum fits badly.'),
@@ -49,16 +49,15 @@ OPEN = [
     ('B–D lines at one velocity setting', 'slope 0.90 ± 0.02. The data cannot decide the cause.'),
 ]
 DEC = [
-    '¹²B half-life in the paper: 20.45 ± 0.21 ms, with the sentence that the analysis was not blind?',
-    'Publish the ¹²B yield as "1.9 times the prediction, cause open"?',
-    'Is there a data sheet or a weight for the carbon wrap of the capsule? The drawing says 0.9 mm.',
-    'Which uncertainty do we quote for the chamber distance (239.6 / 239.1 mm) and for the proton calibration? We found no source and assumed 1 mm for the distance.',
-    'Which aluminium alloys are the plates, posts, frames and the capsule? Less than 0.3 % manganese everywhere would exclude ⁵⁶Mn.',
+    'Answered: the ¹²B half-life is published as 20.45 ± 0.21 ms, "not blind". The ¹²B yield is not published as "cause open"; we investigate further.',
+    'Answered: the chamber distance is 239.6 / 239.1 mm with an error of 0.7 mm, and the neutron flux is corrected (roles distance and protons).',
+    'For Pierfrancesco after New Year: is there a data sheet or a weight for the carbon wrap of the capsule? The drawing says 0.9 mm.',
+    'For Pierfrancesco after New Year: which aluminium alloys are the plates, posts, frames and the capsule? Less than 0.3 % manganese everywhere would exclude ⁵⁶Mn.',
 ]
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>n_TOF X17 follow-up, round 2</title><style>{CSS}</style></head><body>
-<h1>n_TOF X17 follow-up, round 2</h1><p>26 December 2026. This page answers the open items of the wide check (<a href="../holistic/report.html">first round</a>). Referees repeated the main results with their own code.</p>
+<h1>n_TOF X17 follow-up, round 2</h1><p>27 December 2026. This page answers the open items of the wide check (<a href="../holistic/report.html">first round</a>). Referees repeated the main results with their own code.</p>
 <div class="verdict"><p>After 25 ms the triggers are ¹²B decays and cosmic muons, and the decay time, the energy and the pairs between two chambers agree with this. Two numbers do not agree with the simulation:
-the capsule makes about 1.9 times more ¹²B than predicted, and chambers A and C both see about 1.3 times more second tracks. We do not know the cause of either.
+the capsule makes about 2.0 times more ¹²B than predicted, and chambers A and C both see about 1.3 times more second tracks. We do not know the cause of either.
 There is no sign of X17 and none was expected, because the data hold about 4·10⁻⁴ such events.</p></div>
 <h2>Main results</h2>{table(('Quantity', 'Measured', 'Expected', 'Verdict', 'Source'), MAIN)}
 {fig('lifetime/fig_b12_decay.png', 'Late triggers against the time since the flash, with the fit. The mean life in time alone is 29.70 ± 0.28 ms, and in energy and time 29.35 ± 0.35 ms.')}
@@ -76,7 +75,7 @@ There is no sign of X17 and none was expected, because the data hold about 4·10
 {fig('eblock/fig_acceptance.png', 'Share of tracks on working channels against time, for the average of the campaign.')}
 {fig('eeff/fig_efficiency.png', 'Measured tracking efficiency relative to late tracks (made with the first channel table; the final one changes it by at most 0.011). Electrons that cross both chambers give the points.')}
 {fig('ephys/fig_rate.png', 'Tracks per proton in dedicated pulses divided by those in parasitic pulses. After the corrections the ratio must be 1. It is within about 6 % from 8 ms.')}
-<ul><li>At 3–12 ms, 77 % (A) and 65 % (C) of the capsule tracks are ¹²B electrons. The captures in the capsule agree with the simulation: 0.89 ± 0.20 (A) and 0.87 ± 0.18 (C). Therefore the early captures that the simulation misses happen outside the capsule.</li>
+<ul><li>At 3–12 ms, 77 % (A) and 65 % (C) of the capsule tracks are ¹²B electrons. The captures in the capsule agree with the simulation: 0.93 ± 0.21 (A) and 0.91 ± 0.19 (C). Therefore the early captures that the simulation misses happen outside the capsule.</li>
 <li>There is no excess of pairs. In A–C we see 20 and expect 23.1 ± 2.9.</li>
 <li>94 % of the ³He captures happen before 12 ms. With them we expect only 0.015 internal pairs in one chamber. The reach for pairs does not change.</li>
 <li>Below about 6 ms in dedicated pulses, A and C contain false tracks perpendicular to the chamber.</li>
@@ -89,8 +88,8 @@ There is no sign of X17 and none was expected, because the data hold about 4·10
 <li>"Chamber A agrees with the simulation and C does not" was accidental. Two corrections were missing.</li>
 <li>Expected two-chamber pairs: the first value, 147.1 ± 4.1, treated the common 25 % error of the ¹²B simulation as independent in each bin. At the measured beam place we expect 157.7 ± 13.1.</li></ul>
 <h2>Open</h2>{table(('Question', 'What we know'), OPEN)}
-<h2>Questions for Dylan</h2><ol>{''.join(f'<li>{d}</li>' for d in DEC)}</ol>
-<h2>What this does not rule out</h2><p>The room, the holders and the B₄C disc are not in the simulation yet. The early captures, 270 per pulse against 28 simulated, were not studied in this round.
+<h2>Questions and answers</h2><ol>{''.join(f'<li>{d}</li>' for d in DEC)}</ol>
+<h2>What this does not rule out</h2><p>The room, the holders and the B₄C disc are not in the simulation yet. The early captures, 270 per pulse against 27 simulated, were not studied in this round.
 Tracks alone cannot separate the width of the beam from its position: a beam 1.2 times wider would move the offset to about (15, 10) mm.
 The two-chamber model was changed twice after the first look, so its agreement is a consistency check and not a search result.</p></body></html>'''
 (HERE / 'report.html').write_text(html); print(len(html))

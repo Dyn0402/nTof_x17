@@ -41,22 +41,34 @@ bottle held the ³He; how much liquid went into each cell; the cylinder under ye
 
 **Key files & commands:** `ear2_room/README.md` first; `.venv/bin/python ear2_room/build.py`; `.venv/bin/python ear2_room/check_model.py --day 2026-07-20`.
 
-## n_TOF follow-up, round 2 — finished 2026-12-27 morning (dylan-MS-7C84)
+## n_TOF follow-up, round 2 — updated 2026-12-27 (dylan-MS-7C84)
 
-**Resume:** read `rerun/ntof/holistic2/report.html`. Nothing is running. The next work: the study of the two uncertainties, the ¹²B yield, and the room items (part D of
-`rerun/ntof/holistic/PLAN_NEXT.md`; `ear2_room/` is the starting point).
+**Resume:** read `rerun/ntof/holistic2/report.html`; next is the cause of the ¹²B excess (1.97×) and of the second tracks.
+
+**Goal:** close the open questions of the wide check of the n_TOF data. Nothing is running and everything is committed.
+
+**Next steps:**
+1. ¹²B yield: what is left is the carbon wrap (mass, 12 % error) and the cross section of ¹²C(n,p)¹²B between 14 and 50 MeV. Start from `roles/yield/FINDINGS.txt` and `roles/ref_yield/FINDINGS.txt`.
+2. Second tracks, 1.24 (A) and 1.32 (C) times the simulation: `roles/csecond`, `roles/geant`.
+3. Room, holders and early captures, once Dylan gives the word (part D of `rerun/ntof/holistic/PLAN_NEXT.md`; `ear2_room/` is the starting point).
+4. After New Year: the questions to Pierfrancesco and n_TOF below.
 
 **Dylan's answers (2026-12-27):** the ¹²B half-life may be published as "not blind". The ¹²B yield (1.9 times the prediction) is **not** to be published as "cause open": we investigate
 further. The capsule wrap (data sheet, weight) and the aluminium alloys (plates, posts, frames, capsule): ask Pierfrancesco after New Year. The uncertainties of the chamber distance and
-of the proton number get a full study (`rerun/ntof/holistic2/`, roles `distance` and `protons`).
+of the proton number get a full study (`rerun/ntof/holistic2/`, roles `distance` and `protons`). Both are done (roles folder). Distance: 239.6 / 239.1 mm stay, error 0.7 mm (0.3 % on angles). Protons: absolute 2 %;
+what matters is the neutrons per recorded proton, 13–50 MeV: 0.98 ± 8 %, thermal 0.96 ± 7 %. ¹²B measured over predicted 1.97 (1.56–2.48), so neither explains the factor 1.9.
+The flux factors are applied (Dylan, 2026-12-27). Every absolute prediction uses `ear2_beam/flux.py`; the report is updated.
+**Questions for n_TOF, for later (Dylan: no email now):** (1) Was BCT477 the proton monitor of the 2021 flux, and was it recalibrated in 2024–25? (2) Was the silicon monitor moved since 2021, and what is
+its efficiency now? (3) Is there a later check of the flux, above all above 10 MeV? Details: `roles/protons/FINDINGS.txt`. **For Pierfrancesco after New Year:** carbon wrap (data sheet, weight), aluminium alloys.
 
 **Done:** parts A, B, C, E, F of `PLAN_NEXT.md`, and the times before 12 ms. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
-capsule axis. ¹²B 1.9 times the prediction (1.2–3.1), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 157.7 ± 13.1 expected.
+capsule axis. ¹²B 1.97 times the corrected prediction (68 %: 1.56–2.48), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 157.7 ± 13.1 expected.
 Chamber D is repaired at 18–30 ms. **`stage3_r5` is the default view** (also on EOS, `Analysis_pass2/stage3_r5` and `triggers`); the downstream chain ran on it, output `$WORK_DATA/ntof_pass2/ana_r5`
 (the old `ana/` is kept). Early captures that Geant4 misses happen outside the capsule.
 
 **Gotchas:** the laptop needs `stage3_r5` from EOS (or `X17_PASS1_VIEW=stage3_vt`). Rates before 20 ms (A, C) and 30 ms (D) need `rerun/ntof/pass2/r5/cal/early_efficiency.csv`, never together with
 `acc_blocked`. B is read through `b_tanx`, `b_tany`. The steps `scintillators` and `chamber_b` need run_145 slims, which are only on EOS: fetch them and set `X17_RUNS`.
+The archived roles and the MPGD rate scripts (`mpgd26/make_x17_rate*.py`) do not contain the flux factors. Small turns of A, C and D are taken out by the angle map; B has none (`roles/distance/ANSWERS_DYLAN.md`).
 The pose fits of the chain were not rerun (old Geant4 chamber; use `geant/pose/emufit.py` of holistic2). Same-chamber pair counts before 25 ms made before `ae9cee38` are too high.
 The track QA page on the CERN site still shows the old tables. Moved work folders: `/media/dylan/data/x17/holistic2/moved/` (links at the old places).
 

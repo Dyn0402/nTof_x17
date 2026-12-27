@@ -1,0 +1,98 @@
+FINDINGS, role distance, 27 December 2026.   Folder D = /media/ucla/work/ntof_pass2/holistic2/distance/
+M = measured, I = inferred, A = assumed. "Strip plane" = plane to which the reconstructed positions refer; the mesh is 0.15 mm in front of it.
+
+(1) ANSWER
+ 1. Best values from everything: strip plane A and C at 239.8 mm, B and D at 238.6 mm, formal error 0.4 mm. I recommend to quote +-0.7 mm, because the errors of the tape and of the photos are my assumptions.
+ 2. The values in use (239.6, 239.1 mm) are 0.2 mm low and 0.5 mm high. This is within the error. Keep them.
+ 3. The survey is of 30 June, not July: a whiteboard photo with four corner steps and the two spans 40.8 and 40.9 cm. No precision, method or author is recorded.
+ 4. NEW: the survey checks itself. The chambers touch at the corners, and their frames are 440 mm wide (CAD). Span = 440 - corner step gives 407.3, 405.4 (B-D; tape 408) and 409.0, 408.5 mm (A-C; tape 409).
+ 5. NEW: photos from above of 2 July, 10 July and 10 August give the span with the 440 x 30 mm frames as the only scale: B-D 407.0, 406.8, 408.5 and A-C 410.3, 411.1, 410.3 mm (each +-0.8).
+    They also show the 5 mm window flange in front of the 30 mm frame. A window lying on the cathode (old 234.6 / 234.1 mm) is therefore excluded without any track.
+ 6. NEW: tracks CAN measure the B-D distance. Two strip points alone do not (they always make a line). The ratio tan_x/tan_y inside A or C does. It is free of the drift velocity.
+    About 17,000 beam-off muons cross two neighbouring chambers. Result: strip planes B-D 475.5 +-2.5 mm (in use 478.2; old geometry 468.2, 2.9 sigma away). The error is the angle map, not statistics (0.5 mm).
+ 7. A-C is not measured usefully by tracks: chamber D as reference gives between -10 and -2 mm with +-4 to 5 mm. A-C rests on documents and photos.
+ 8. No chamber moved: the fitted distances are constant from 27 July to 9 August (chi2 1.0-1.9 for 4), and the photos before and after all accesses agree within 1.7 mm.
+ 9. Effects are small. 1 mm on both chambers of a pair changes angles by 0.42 %, X17 opening angles by 0.10 degrees, the 12B yield by 0.4 %. For +-0.7 mm: 0.3 %, 0.07 degrees, 0.3 %. The 35 mm height, x and z do not move.
+10. My expectations for the time of flight failed (see T2). My expectation for the muons was too optimistic in the systematic error (1-2 mm expected, 2.5 mm found).
+
+(2) TABLES
+ A. ERROR BUDGET FROM DOCUMENTS AND PHOTOS (per chamber unless stated)
+ item | value | error | source and how | kind
+ window-window B-D | 408 mm (span) | 1 mm A | whiteboard photo 30 June 12:09 local (PXL_20260630_100936126); instrument and points not recorded | pair
+ window-window A-C | 409 mm (span) | 1 mm A | same | pair
+ the same from corner steps 3.10 D, 3.15 B, 3.27 A, 3.46 C cm | 406.4 (B-D), 408.8 mm (A-C) | 1 mm A | 440 mm frame (CAD) minus step; photos show the contact at all four corners (M) | pair
+ the same from photos | 407.4 (B-D), 410.6 mm (A-C) | 0.9 mm: clicks 0.45 M, flange and lens 0.7 A | photo_fit.py, homography of the frame tops, 5 mm flange subtracted (CAD) | pair, partly common
+ combined span | 407.3 and 409.5 mm | 0.6 mm, chi2 1.4 and 2.2 for 2 | combine.py | pair
+ window face to readout | 35.01 mm = 5 flange + 30 frame + 0.01 | 0.3 mm A (machining, glue) | CAD v1.3 of 5 June 2026 | common
+ window bulge | does not enter if the flanges were measured | 0 | a bulged window (up to 8 mm each at 3 mbar) would give a span near 393 mm; steps and photos, which use only metal, agree with the tape (M) | -
+ centring in the box | 0 by definition: the origin is the middle of the box | - | the capsule position is measured in this frame (x -12, z -6 mm), so it does not add | per chamber
+ sideways place (pinwheel) | photos agree with the configuration to 1.4 mm (B, D) and 4 +-2.5 mm (A, C) | ~1 mm I | photo_fit.log | per chamber
+ tilt about the vertical | opposite faces not parallel by 0-4 mm over 440 mm, each +-1.5, no fixed sign | < 5 mrad I | photo_fit.log | per chamber
+ tilt about the horizontal | no trend of the distance with height within ~4 mm | weak | t1_tilt.log | per chamber
+ changes at accesses | < 1.7 mm (photos 2 July, 10 July, 10 August); < ~1 mm after 27 July (muons on B) | M | 22 and 27 July have no direct measurement in between; the start and end values agree | common
+ drift gap shorter in D (26.7 mm) | no effect on the mesh distance | - | the cathode moves, not the mesh | -
+
+ B. HANDLES IN THE DATA
+ handle | free of the angle scale? | sensitivity expected -> found | result | status
+ T1 muons through neighbouring chambers, direction from A or C | YES, only the ratio of the two views enters, and the A-C lines calibrate it without the distance | 0.5 stat, 1-2 syst -> 0.5 stat, 2.5 mm syst on the sum | d_B + d_D = 475.5 +-2.5 mm (from A 474.0, from C 476.9). d_D 238.8, d_B 236.7, each +-2-3 mm | likely
+   matched muons in 57.6 h beam-off: A-B 8577, C-B 4509, A-D 1906, C-D 1994 (before angle cuts; used in the base fit 3653, 2014, 374, 554)
+ T1b same, direction from D (gives A and C) | yes | - -> 4-5 mm | d_A + d_C between -10 and -2 mm of 479.2 after closure | open, too weak
+ T2 time of flight between opposite walls, 2579 (A-C) and 2656 (B-D) muons | yes | 3 mm stat -> stat 5-6 mm, bias ~50-80 mm | A-C 581-614 mm against 664 surveyed; the B-D fit is unstable (0.49-0.92 of the survey) | refuted as a ruler: the fit model is wrong by ~10 %, I did not find the reason
+ T3 photos | yes | 5 mm -> 0.9 mm | see A | established
+ T4 wall and plastic edges behind A and C (earlier work, wall_joint.py) | yes, but needs the depth of the wall | 3.5 mm from 5 mm of wall depth | 234-246 mm by selection | not repeated; does not add
+ capsule image, crossing point, focus | NO | none | the scale of the picture cancels exactly: 5 mm moves the crossing by 0.03-0.04 mm and the 68 % width by 0.1 mm or less (existing tables) | cannot measure it
+ straight lines A-C or B-D alone | NO | none | the lines define the angle scale | cannot measure it
+ pairs of crossing electrons | same principle as T1, with scattering | worse than muons | not done |
+
+ C. T1 IN DETAIL
+ closure | synthetic angles with the production map, shifts (0,0), (+3,-3), (-5,-5): returned minus true, sum d_B+d_D: A +0.5 to +1.4, C -1.3 to -1.7 mm | corrected in the result | t1_more.py closure
+ variants of the map model | sum moves with rms 2.6 (A) and 1.3 mm (C); extremes -9.7 and +1.1 mm with one common scale field, which fits the lines slightly worse | this sets the 2.5 mm | t1_joint.csv
+ d_D - d_B | -0.6 mm seen from A, +4.9 mm seen from C | open: a sideways error of C by ~2 mm would do it, but the capsule crossing of A and C agrees to 0.3 mm; the map of C near its edge is the other candidate
+ plane of the position | in digitised muons the position refers to the mesh within 0.4 mm, also for steep tracks, for A and C (pass 2) | established (simulation); A with the older is2 bundle shows 1.6-2.0 mm in x, which is not used | cplane.py
+   B has no uniform drift field, so its plane is A. This can bias d_B by a few mm. d_D is free of it.
+
+ D. VALUE, ERROR, CORRELATION
+ pair | documents + photos | with muons | per chamber | in use
+ B-D strips | 477.3 +-0.8 | 477.1 +-0.8 | 238.6 +-0.4 | 239.1
+ A-C strips | 479.5 +-0.8 | - | 239.8 +-0.4 | 239.6
+ Two chambers of a pair: correlation 1 (only the sum is measured, the middle is the origin). Between the pairs: about 0.5 (module depth, flange, lens), I.
+ Quoted error: +-0.7 mm, because the 1 mm of the tape and of the steps and the 0.7 mm of the photos are assumptions. Documents and data do not disagree (muons -0.7 sigma).
+
+ E. EFFECT ON RESULTS (effects.py: straight lines, no scattering; kappa refitted as in the chain; both chambers of a pair move together)
+ result | per +1 mm (true distance larger than assumed) | for +-0.7 mm
+ angles (tangents) of all tracks | read 0.42 % too steep | 0.3 % (0.09 deg at tan 0.5)
+ opening angle, X17 pairs in A and C | -0.10 deg, spread 0.05 | 0.07 deg
+ opening angle, X17 pairs in neighbouring chambers | +0.09 deg | 0.06 deg
+ beam position, capsule x, y (35 mm height) | 0 (image scale cancels; tables at 234.6 and 239.6 agree to 0.04 mm in x; y from the toy < 0.02 mm) | 0
+ capsule z from A, C and x from B, D | 0 if both move together; 1 mm per mm only if the middle of the pair is off, which the frame definition excludes | 0
+ pointing within 15 mm | -0.1 % | 0.07 %
+ tracks per trigger | A 0, C -0.2 % | 0.15 %
+ 12B yield (acceptance) | -0.4 % if the whole arm moves with the window, 0 if only the strip plane moves | 0.3 % (total error 10 %)
+ second-track fraction | only through tracks per trigger, < 0.2 % (I) | negligible against 6 %
+ two-chamber pairs, X17 acceptance | -0.2 % if the arms move, 0 if only the strips move | 0.15 %
+ drift gaps at n_TOF | +0.42 % of the gap (0.12 mm) (scales with the angle calibration) | 0.08 mm
+ `syst` assumed 1 mm = 0.4 % on angles. This was a fair guess. The error can now be 0.7 mm = 0.3 %.
+
+(3) FIGURES
+ fig_distance.png   Distance between opposite strip planes from each source. Green: combination. Solid line: value in use. Dashed: old geometry, excluded by all sources.
+ fig_stability.png  Fitted distances of B and D in five periods. They do not change. The offsets between the series are systematic errors of the angle maps. Errors are statistical.
+
+(4) OPEN
+ - T1 is limited by the angle map at the chamber edges. The beam-window muons in production exist and were not counted. They would reduce only the statistical error, so they do not help B and D; for D as reference they could help A-C.
+ - Why C sees d_D - d_B = +5 mm. A map fitted together with the neighbouring-chamber muons could decide it.
+ - Why the time of flight is 10 % short.
+ Three questions for the person who made the survey (A: 30 June, whiteboard) and the CAD (Timote Dannely-Lamborion):
+  a) Were 40.8 and 40.9 cm measured with a tape between the aluminium flanges at the top edge, or between the windows in the middle, and was gas flowing?
+  b) Did the chambers touch each other at the four corners when they were clamped (no shim), and were they loosened on 22 or 27 July?
+  c) Was the module built with the 5 mm window flange and the 30 mm frame directly on the readout board, without extra glue thickness or gasket?
+
+(5) DELIVERED: no patch needed (values stay). combined.csv, t1_result.csv, t1_joint.csv. A useful by-product: the muons through neighbouring chambers are lines with slopes at the edges that the A-C lines never have. They can improve the angle maps.
+ Rebuild: cd D; . ./env.sh; for s in t1_build t1_pairs t1_look t1_fit t1_fit2 t1_joint "t1_more closure" "t1_more closure D" "t1_more period" "t1_more D" t1_tilt cplane photo_fit t2_tof effects combine: $PY $D/<script>.py [args]   (t1_fit2 must run before t1_joint; combine reads the csv and t1_period.log).
+ photo_fit.py holds the clicked pixels. The photos are on EOS july_beam/pictures (not public). Only small crops stay in D/photos.
+
+(6) NOT DONE, AND LIMITS
+ - Production muons and crossing electrons not counted. Wall and plastic edges not refitted.
+ - The pixels were clicked by me once per photo; lens distortion is ignored and covered by the 0.7 mm.
+ - Even/odd rule: not applied. T1 has no cut tuned on the result; 12 map variants and 2 selections were looked at, all listed. The 2.5 mm is my judgement from their spread.
+ - The first simple fits (t1_fit.py) with the production map gave B -1 to -4 and D -2 to -5 mm. Without the map they scatter from -13 to +11 mm. Therefore never use this handle with uncorrected angles.
+ - Effects come from a toy and from two existing table sets; I did not rebuild stage 3 at a shifted distance.
