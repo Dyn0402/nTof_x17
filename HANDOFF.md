@@ -39,18 +39,20 @@ side of the frame; the cylinder under yellow mats; the white drums; which four l
 
 **Key files & commands:** `ear2_room/README.md` first; `.venv/bin/python ear2_room/build.py`; `.venv/bin/python ear2_room/check_model.py --day 2026-07-20`.
 
-## n_TOF follow-up, round 2 — updated 2026-12-26 evening (dylan-MS-7C84)
+## n_TOF follow-up, round 2 — finished 2026-12-27 morning (dylan-MS-7C84)
 
-**Resume:** read `rerun/ntof/holistic2/report.html`. Then finish chamber D: condor cluster 4894187 (3,227 jobs, `lxops show ntof/ntof/liveD`), then the merge in
-`rerun/ntof/pass2/r5/README.md` → `stage3_r5`, compare with `stage3_r4`, make it the default view in `pass1_tracks.py`, rerun `rerun/ntof/pass2/DOWNSTREAM.sh`, back up to EOS.
+**Resume:** read `rerun/ntof/holistic2/report.html`. Nothing is running. The next work needs Dylan: the five questions at the end of the report, and the room items (part D of
+`rerun/ntof/holistic/PLAN_NEXT.md`; `ear2_room/` is the starting point).
 
-**Done:** parts A, B, C, E, F of `rerun/ntof/holistic/PLAN_NEXT.md`. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
+**Done:** parts A, B, C, E, F of `PLAN_NEXT.md`, and the times before 12 ms. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
 capsule axis. ¹²B 1.9 times the prediction (1.2–3.1), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 157.7 ± 13.1 expected.
+Chamber D is repaired at 18–30 ms. **`stage3_r5` is the default view** (also on EOS, `Analysis_pass2/stage3_r5` and `triggers`); the downstream chain ran on it, output `$WORK_DATA/ntof_pass2/ana_r5`
+(the old `ana/` is kept). Early captures that Geant4 misses happen outside the capsule.
 
-**Waits for Dylan:** the five questions at the end of the report. Room and holders: `ear2_room/` (another session) is the starting point.
-
-**Gotchas:** select r4 with `X17_PASS1_VIEW=stage3_r4`; B is read through `b_tanx`, `b_tany`; early rates of A and C need `acc_blocked` (pulse type matters);
-same-chamber pair counts before 25 ms made before `ae9cee38` are too high; quote FINDINGS, never the boards.
+**Gotchas:** the laptop needs `stage3_r5` from EOS (or `X17_PASS1_VIEW=stage3_vt`). Rates before 20 ms (A, C) and 30 ms (D) need `rerun/ntof/pass2/r5/cal/early_efficiency.csv`, never together with
+`acc_blocked`. B is read through `b_tanx`, `b_tany`. The steps `scintillators` and `chamber_b` need run_145 slims, which are only on EOS: fetch them and set `X17_RUNS`.
+The pose fits of the chain were not rerun (old Geant4 chamber; use `geant/pose/emufit.py` of holistic2). Same-chamber pair counts before 25 ms made before `ae9cee38` are too high.
+The track QA page on the CERN site still shows the old tables. Moved work folders: `/media/dylan/data/x17/holistic2/moved/` (links at the old places).
 
 ## Wide check of the n_TOF data — first round, 2026-12-26 (dylan-MS-7C84)
 
