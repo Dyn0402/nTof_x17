@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A week of n_TOF analysis: 20 to 27 December 2026</title>
+<meta name="description" content="What we learned from the n_TOF data between 20 and 27 December 2026: late tracks are ¹²B electrons, the capsule sits 35 mm low, chambers B and D are partly recovered, and which numbers are still open.">
+<style>
+:root{color-scheme:light;--bg:#f6f6f3;--card:#fff;--ink:#191919;--ink2:#5c5c5c;--ink3:#8a8a8a;--rule:#dfdfda;--grid:#ebebe6;--A:#257de0;--C:#f47230;--D:#00a383;--B:#c98a00;--b12:#6a4ce2;--cap:#008a17;--cross:#e0609a;--unrel:#f2a600;--cosm:#a3a39d;--good:#0b7a2a;--open:#b3420a;--simfill:rgba(90,90,90,.16)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111213;--card:#191919;--ink:#efefef;--ink2:#acacac;--ink3:#7f7f7f;--rule:#333;--grid:#282828;--A:#338ced;--C:#e76624;--D:#00a888;--B:#d28e05;--b12:#9887ef;--cap:#0aac23;--cross:#e24d8b;--unrel:#d28e05;--cosm:#77776f;--good:#4cc66b;--open:#ff9561;--simfill:rgba(200,200,200,.2)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:48px 20px 90px}
+.kick{color:var(--ink2);font-size:15px;margin:0 0 6px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+h2{font-size:27px;line-height:1.22;letter-spacing:-.012em;margin:68px 0 12px;scroll-margin-top:16px;text-wrap:balance}
+h3{font-size:19px;margin:34px 0 6px}
+p{margin:0 0 15px;max-width:74ch}ul{max-width:74ch;padding-left:22px}li{margin:0 0 8px}
+a{color:var(--A)}code{font:.87em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.lead{font-size:19.5px;line-height:1.55}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;border-block:1px solid var(--rule);padding:11px 0;margin:26px 0 0;font-size:15px}
+nav a{color:var(--ink2);text-decoration:none}nav a:hover{color:var(--ink);text-decoration:underline}
+figure{margin:26px 0 30px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 18px 14px}
+figure h4{margin:0 0 2px;font-size:16.5px;line-height:1.35}
+.sub{color:var(--ink2);font-size:14.5px;margin:0 0 10px}
+figcaption{color:var(--ink2);font-size:15px;line-height:1.55;margin-top:10px;max-width:80ch}
+figure img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2);margin:0 0 6px}
+.lg span{display:inline-flex;align-items:center;gap:7px}.lg i{width:18px;height:0;border-top:3px solid;display:inline-block}.lg i.dot{width:9px;height:9px;border:0;border-radius:50%}.lg i.box{width:13px;height:13px;border:0;border-radius:3px}.lg i.dash{border-top-style:dashed;border-top-width:2px}
+.chart{position:relative}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+svg{display:block;width:100%;overflow:visible}svg text{font:12.5px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}svg text{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}svg text.k{fill:var(--ink);font-weight:600}
+#tip{position:fixed;z-index:9;pointer-events:none;opacity:0;background:var(--ink);color:var(--bg);border-radius:7px;padding:8px 11px;font-size:13.5px;line-height:1.45;max-width:300px;white-space:pre-line;font-variant-numeric:tabular-nums}
+#tip.on{opacity:1}
+.scroll{overflow-x:auto;margin:18px 0 28px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--rule)}th{font-weight:600;color:var(--ink2);font-size:14px}td.n,th.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ba td:first-child{font-weight:600;min-width:120px}.ba td:nth-child(2){color:var(--ink2);min-width:180px}.ba td:nth-child(3){min-width:220px}
+details{margin-top:8px;font-size:14px;color:var(--ink2)}summary{cursor:pointer}details table{font-size:13px;font-variant-numeric:tabular-nums}details td,details th{padding:3px 14px 3px 0}
+.days{list-style:none;padding:0;margin:20px 0 0;max-width:none}.days li{display:grid;grid-template-columns:74px 1fr;gap:16px;padding:13px 0;margin:0;border-top:1px solid var(--rule)}.days b.d{font-variant-numeric:tabular-nums;white-space:nowrap}.days p{margin:0}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:2px 0 10px}.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink2);padding:6px 13px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.st{font-weight:600;white-space:nowrap}.ok{color:var(--good)}.op{color:var(--open)}
+.foot{color:var(--ink2);font-size:14.5px;border-top:1px solid var(--rule);margin-top:60px;padding-top:16px}
+@media(max-width:640px){.ba thead{display:none}.ba tr,.ba td{display:block;border:0;padding:0}.ba tr{border-bottom:1px solid var(--rule);padding:12px 0}.ba td:nth-child(2)::before{content:"20 Dec: ";font-weight:600}.ba td:nth-child(3)::before{content:"27 Dec: ";font-weight:600}.ba td+td{margin-top:5px}}
+</style></head><body><main>
+
+<p class="kick">X17 at n_TOF EAR2 · internal working note · 27 December 2026</p>
+<h1>A week of n_TOF analysis: what we learned from 20 to 27 December</h1>
+<p class="lead">We now know what we measure late after the neutron pulse. About 94 % of the triggers after 25 ms are electrons from the beta decay of ¹²B, and not neutron captures as we thought. This one finding explains the missing pairs, it moved the ³He capsule by 35 mm in our picture of the set-up, and it gave us a source of electrons with a known energy spectrum.</p>
+<p class="lead">In the same week the analysis moved to new track tables, chamber D was repaired from 20 ms on, and chamber B was partly recovered. Three results still disagree with the simulation. There is no sign of the X17, and with this data set none can be expected.</p>
+<nav><a href="#picture">The picture</a><a href="#score">Scoreboard</a><a href="#changed">What changed</a><a href="#b12">¹²B</a><a href="#pairs">Second tracks</a><a href="#capsule">Capsule</a><a href="#chambers">Chambers</a><a href="#early">Early times</a><a href="#x17">X17 reach</a><a href="#open">Open</a><a href="#days">Day by day</a><a href="#next">Next</a></nav>
+
+<h2 id="picture">The whole week in one plot</h2>
+<p>Each proton pulse starts with a γ flash. After the flash, neutrons of lower and lower energy arrive at the capsule over tens of milliseconds. The figure below shows how many triggers we get per millisecond at each time after the flash. A trigger means that a SiPM wall and a plastic scintillator of the same arm fired together.</p>
+<figure><h4>Late triggers are ¹²B decays, early triggers are captures</h4><p class="sub">Triggers per ms and per nominal pulse of 7 × 10¹² protons, against the time since the γ flash. Both axes are logarithmic.</p>
+<div class="lg"><span><i class="dot" style="background:var(--ink)"></i>data</span><span><i style="color:var(--b12)"></i>¹²B decays (fit)</span><span><i style="color:var(--cap)"></i>neutron captures (fit)</span><span><i class="dash" style="color:var(--cap)"></i>captures in Geant4</span><span><i style="color:var(--cosm)"></i>cosmic muons (measured, beam off)</span></div>
+<div class="chart" id="c-rate"></div>
+<figcaption>The ¹²B curve falls with the lifetime of ¹²B, which is 29 ms. The captures fall much faster, because the slow neutrons run out. The two curves cross at about 15 ms. The dashed curve shows that Geant4 gives about ten times fewer captures than we see. This is one of the open questions below.</figcaption></figure>
+
+<h2 id="score">Scoreboard: data divided by expectation</h2>
+<p>The next figure collects the main results. Each point is a measured number divided by the number that we expect, from the simulation or from the literature. A point on the line at 1 means agreement.</p>
+<figure><h4>The half-life and the pairs agree, three results do not</h4><p class="sub">Data / expectation, on a logarithmic axis.</p>
+<div class="chart" id="c-score"></div>
+<figcaption>The ¹²B half-life, the pairs in two chambers and the captures inside the capsule agree. The second tracks, the X-ray points and the early triggers do not agree. The early triggers have no error bar here, because we do not have a full error for the simulated number.</figcaption></figure>
+
+<h2 id="changed">What we thought before, and what we know now</h2>
+<div class="scroll"><table class="ba"><thead><tr><th>Subject</th><th>On 20 December</th><th>On 27 December</th></tr></thead><tbody>
+<tr><td>Tracks after 25 ms</td><td>Electrons from neutron captures in the aluminium of the capsule.</td><td>About 94 % come from ¹²B decays in the carbon wrap of the capsule. Their time cannot be converted to a neutron energy.</td></tr>
+<tr><td>Same-chamber pairs</td><td>Five times fewer than Geant4 predicts, with no explanation.</td><td>We had compared ¹²B data with a simulation of captures. Against simulated ¹²B, the data have about 1.3 times <em>more</em> second tracks.</td></tr>
+<tr><td>Extra pairs from the capsule</td><td>82 extra pairs in chamber A and 210 in chamber C.</td><td>There are none. The chance background was made with early fake tracks, and it was too small.</td></tr>
+<tr><td>Capsule height</td><td>As drawn, within about 5 mm.</td><td>30 to 40 mm lower than drawn, with a lean of about 7°.</td></tr>
+<tr><td>Chamber distance from the beam</td><td>234.6 mm (A and C), 234.1 mm (B and D).</td><td>239.6 mm (A and C) and 239.1 mm (B and D), with an error of 0.7 mm.</td></tr>
+<tr><td>Chamber D</td><td>False tracks before 26 ms.</td><td>Usable from 20 ms for tracks, and from 22 ms for rates.</td></tr>
+<tr><td>Chamber B</td><td>Not used, because its drift field was not under control.</td><td>62 of its 272 hours of beam are usable for finding tracks and pairs.</td></tr>
+<tr><td>Wall and plastic flag of arm A</td><td>Assumed to be complete.</td><td>It missed 17 % of the late triggers. The rebuilt flag finds all of them.</td></tr>
+</tbody></table></div>
+
+<h2 id="b12">The late tracks are ¹²B electrons</h2>
+<p>The γ flash also brings fast neutrons. They hit the carbon-fibre wrap of the ³He capsule and turn a small part of the carbon into ¹²B. This nucleus then decays and emits one electron with up to 13.4 MeV. Four observations support this.</p>
+<ul>
+<li><strong>The lifetime.</strong> The measured half-life is 20.45 ± 0.21 ms. The evaluated value for ¹²B is 20.20 ± 0.02 ms. This was not a blind analysis, since some choices were made after values had been seen.</li>
+<li><strong>The energy.</strong> We see electrons above 7.7 MeV. A capture in aluminium cannot give more than that, but ¹²B can.</li>
+<li><strong>The spectrum.</strong> The energy in all eight plastic bars agrees with simulated ¹²B decays. The ¹²B therefore calibrates the plastics in the beam to about 5 %.</li>
+<li><strong>The target.</strong> Without the capsule the ¹²B falls to 15 %. About 16 % of the late triggers come from ¹²B made outside the capsule, most likely in our own plastic scintillators.</li>
+</ul>
+<p>We had rejected ¹²B in October. That fit did not include the dead time of the DAQ, and the dead time changes the shape of the decay curve.</p>
+<p>The same method found other known activities in our set-up. Their half-lives agree with the literature, which is a good check of the time measurement.</p>
+<div class="scroll"><table><thead><tr><th>Nucleus</th><th class="n">Measured half-life</th><th class="n">Known value</th></tr></thead><tbody>
+<tr><td>¹²B</td><td class="n">20.45 ± 0.21 ms</td><td class="n">20.20 ms</td></tr><tr><td>⁸Li</td><td class="n">0.86 ± 0.5 s</td><td class="n">0.839 s</td></tr><tr><td>¹⁶N (likely)</td><td class="n">7.4 ± 2.0 s</td><td class="n">7.13 s</td></tr><tr><td>²⁸Al</td><td class="n">2.32 ± 0.33 min</td><td class="n">2.245 min</td></tr></tbody></table></div>
+
+<h2 id="pairs">Second tracks in one chamber</h2>
+<p>An event with two tracks in the same chamber could be an electron–positron pair, so we count these events carefully. A capture in aluminium emits high-energy gammas that make such pairs. A ¹²B decay emits only one electron. A second track then appears only when this electron knocks out another electron on its way. The figure below shows the change from one source to the other.</p>
+<figure><h4>The share of events with a second track falls as ¹²B takes over</h4><p class="sub">Events with a second track in the same chamber, in % of the events with a track. Accidental pairs are not subtracted.</p>
+<div class="lg"><span><i class="dot" style="background:var(--A)"></i>chamber A</span><span><i class="dot" style="background:var(--C)"></i>chamber C</span></div><div class="chart" id="c-frac"></div>
+<figcaption>The share falls from about 1.6 % at 9 ms to about 0.5 % after 25 ms, and then it stays almost constant. A part of the early excess is accidental pairs, because the rate is higher there.</figcaption></figure>
+<p>The comparison with the simulation changed several times during the week. Each step corrected something real. It is worth following the steps, because older pages still show the older ratios.</p>
+<figure><h4>Data / simulation for second tracks, step by step</h4><p class="sub">Late events. The line at 1 means agreement.</p>
+<div class="lg"><span><i class="dot" style="background:var(--A)"></i>chamber A</span><span><i class="dot" style="background:var(--C)"></i>chamber C</span></div><div class="chart" id="c-hist"></div>
+<figcaption>Chamber A agreed with the simulation for one day. This was accidental, because two corrections were still missing. The final values are 1.24 ± 0.08 in A and 1.32 ± 0.07 in C. The two chambers now agree with each other.</figcaption></figure>
+<h3>Some second tracks are X-rays</h3>
+<p>Many close second tracks do not look like tracks at all. The charge arrives on a few strips and in a short time, as if it came from one point. The first display below shows an example. When an electron passes through the material, it can remove an inner electron of an atom. The atom then emits an X-ray, and the gas absorbs the X-ray at one point a few centimetres away.</p>
+<figure><img src="@@DISPLAYS@@" alt="Three event displays: an electron next to a point-like X-ray deposit, two separate electrons, and two electrons that start close together and form a V"><figcaption>Three late events in chamber A. Darker cells have more charge, and the lines are the fitted tracks. The X-ray in the first display is a short vertical column, and an electron crosses the full time range.</figcaption></figure>
+<figure><h4>The energies of these points match known X-ray lines</h4><p class="sub">Point-like second tracks per 0.25 keV. The energy scale comes from single tracks and was not adjusted.</p>
+<div class="two"><div class="chart" id="c-ptA"></div><div class="chart" id="c-ptC"></div></div>
+<figcaption>The argon peak is clear in both chambers. The broad peak above 5 keV contains the lines of the steel mesh and of the copper. Our normal Geant4 setting leaves out these X-rays. With them switched on, Geant4 makes 2.5 times too many points in chamber A.</figcaption></figure>
+<h3>What is left</h3>
+<figure><h4>The excess is spread over nearly all distances</h4><p class="sub">Second tracks per 100,000 events with a track, per 20 mm of distance between the two tracks.</p>
+<div class="lg"><span><i class="dot" style="background:var(--ink)"></i>data</span><span><i class="box" style="background:var(--simfill);border:1px solid var(--ink3)"></i>¹²B simulation with its error</span></div>
+<div class="two"><div class="chart" id="c-sepA"></div><div class="chart" id="c-sepC"></div></div>
+<figcaption>One common factor of 1.3 describes both chambers. More electrons knocked out of the air in front of the chambers would describe the shape equally well. The data therefore do not tell us the cause. A capsule wrap that is 1.6 times heavier would explain only about a quarter of the excess.</figcaption></figure>
+
+<h2 id="capsule">The capsule sits 35 mm lower than drawn</h2>
+<p>The ¹²B is made along the whole carbon wrap. The late electrons therefore show us an image of the capsule itself. We trace the tracks of three chambers back to the beam axis and obtain the height profile of the source.</p>
+<figure><h4>The source has the length of the capsule, but it lies lower</h4><p class="sub">Share of the ¹²B decays per 10 mm of height, for tracks after 40 ms. The capsule as drawn is centred near zero, and up is to the right.</p>
+<div class="lg"><span><i class="box" style="background:var(--simfill);border:1px solid var(--ink3)"></i>capsule as drawn (simulated)</span><span><i style="color:var(--A)"></i>chamber A</span><span><i style="color:var(--C)"></i>chamber C</span><span><i style="color:var(--D)"></i>chamber D</span></div><div class="chart" id="c-height"></div>
+<figcaption>Three chambers agree on the lower position. The wrap gives 30 to 32 mm, and the early captures at the bottom of the capsule give 38 to 40 mm. We therefore quote 30 to 40 mm. The ends of the plastic bars exclude that the chambers themselves are 35 mm off.</figcaption></figure>
+<p>We also found that the beam does not pass through the middle of the capsule. The beam axis is 10.9 ± 1.7 mm away from the capsule axis towards chamber D, and 7.0 ± 1.5 mm towards chamber A. The tracks and the rates of the four arms agree on this.</p>
+<p>Our large Geant4 samples still have the capsule at the drawn position. The share of pairs does not depend on this position, which we tested. However, the acceptance and the amount of beam on the ³He do depend on it. Numbers of this kind from the old samples are not final.</p>
+
+<h2 id="chambers">The chambers: which data can be used</h2>
+<p>The analysis now reads the second full reconstruction of the n_TOF data, called pass 2. It covers 543 sub-runs. The current tables are named <code>stage3_r5</code>, and they are the default since 27 December.</p>
+<p>The γ flash blocks many readout channels for some milliseconds. They recover one after the other. We measured this recovery for the whole campaign, so we can now correct the rates at early times. The recovery takes longer after a dedicated pulse, which has about twice as many protons as a parasitic pulse.</p>
+<figure><h4>Tracking efficiency after the flash</h4><p class="sub">Efficiency compared with late times, against the time since the flash.</p>
+<div class="seg" role="group" aria-label="Pulse type"><button data-c="ded" aria-pressed="true">Dedicated pulses</button><button data-c="par" aria-pressed="false">Parasitic pulses</button></div>
+<div class="lg"><span><i style="color:var(--A)"></i>chamber A</span><span><i style="color:var(--C)"></i>chamber C</span><span><i style="color:var(--D)"></i>chamber D</span></div><div class="chart" id="c-eff"></div>
+<figcaption>Chamber D recovers much later than A and C. Its curve starts at 18 ms, where the repaired data begin.</figcaption></figure>
+<div class="scroll"><table style="min-width:600px"><thead><tr><th>Chamber</th><th>Tracks from</th><th>Rates from</th><th>What was done this week</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td class="n">7 ms (3 ms)</td><td class="n">7 ms (4 ms)</td><td>The flag was rebuilt. One period of 10 minutes with the drift voltage off was removed.</td></tr>
+<tr><td><strong>C</strong></td><td class="n">6 ms (2 ms)</td><td class="n">6 ms (4 ms)</td><td>The recovery of its channels was measured.</td></tr>
+<tr><td><strong>D</strong></td><td class="n">20 ms</td><td class="n">22 ms</td><td>The data from 18 to 30 ms were reconstructed again without the blocked channels. At 20–21 ms after dedicated pulses, tracks without a wall signal fell from 66 % to 7&nbsp;%.</td></tr>
+<tr><td><strong>B</strong></td><td colspan="2">62 of 272 hours</td><td>Its cathode had an open contact and was charged only by sparks, 666 times in total. We now know its voltage pulse by pulse. The angle scale is checked to about 10 %.</td></tr></tbody></table></div>
+<p style="color:var(--ink2);font-size:15px">The times in brackets are for parasitic pulses.</p>
+<h3>The drift gap of chamber D is smaller than on the bench</h3>
+<figure><h4>Drift gap on the cosmic bench and at n_TOF</h4><p class="sub">In mm. The errors are statistical, and the systematic error is 0.6 to 1 mm.</p>
+<div class="lg"><span><i class="dot" style="background:none;border:2px solid var(--ink2)"></i>cosmic bench</span><span><i class="dot" style="background:var(--ink)"></i>n_TOF</span></div><div class="chart" id="c-gap"></div>
+<figcaption>Chamber D has lost 2.9 mm, while A and C are close to their bench values. The best explanation is that the cathode foil of D sits closer to the mesh. This is an inference, since we have no direct record of the foil. The gap of chamber B cannot be measured at n_TOF.</figcaption></figure>
+
+<h2 id="early">Early times: the missing captures are outside the capsule</h2>
+<p>Before about 15 ms most triggers are neutron captures. We count about 270 of them per nominal pulse, but Geant4 gives only 28. The floor, the walls and the roof of the hall are already included, and they add only 3.</p>
+<p>The tracks tell us where the captures happen. Between 3 and 12 ms, the captures that point back to the capsule agree with Geant4: the ratio is 0.93 ± 0.21 in chamber A and 0.91 ± 0.19 in chamber C. Therefore the missing captures happen somewhere else. Even at these early times, 77 % (A) and 65 % (C) of the tracks from the capsule are ¹²B electrons. We also see 3.3 times more signals from captures on hydrogen than Geant4 gives. The best idea so far is material with much hydrogen near the detectors, such as cables, plastic holders or foam. This is not established. The activity of ²⁸Al is not higher than predicted, and that does not fit this idea well.</p>
+<p>For this reason we started a 3D model of the experimental hall, built from photos and drawings. It will be the basis of a new Geant4 geometry.</p>
+<figure><a href="ear2-room-3d.html"><img src="@@ROOM@@" alt="3D model of the EAR2 hall with the beam pipe, the ventilation ducts, cable trays, detector set-up, racks and shielding"></a><figcaption>The model of the EAR2 hall with our set-up on 20 July. It has more than 1700 parts, and each part records how certain it is. <a href="ear2-room-3d.html">Open the 3D model</a>.</figcaption></figure>
+
+<h2 id="x17">Pairs in two chambers, and the reach for the X17</h2>
+<p>An X17 decay would give two tracks with a large opening angle, mostly in two different chambers. We therefore looked at all pairs of chambers and predicted the background from known sources.</p>
+<figure><h4>Pairs in two chambers: 146 seen, 157.7 ± 13.1 expected</h4><p class="sub">Pairs from the capsule axis per 10° of opening angle, for all combinations of chambers, 8 to 76 ms.</p>
+<div class="lg"><span><i class="dot" style="background:var(--ink)"></i>data</span><span><i class="box" style="background:var(--cross)"></i>one electron that crosses both chambers</span><span><i class="box" style="background:var(--b12)"></i>two electrons of one ¹²B decay</span><span><i class="box" style="background:var(--cosm)"></i>cosmic muons</span><span><i class="box" style="background:var(--unrel)"></i>unrelated tracks</span></div>
+<div class="chart" id="c-open"></div>
+<figcaption>The known sources describe the data. For the chambers A and C, between 110° and 150°, we see 9 pairs and expect 5.6. The same model also gives too few pairs away from the capsule, where no signal can be (19 seen, 10.1 expected). The model is therefore too low in this region, and we do not read the difference as a signal.</figcaption></figure>
+<p>We also calculated how many X17 decays this data set can contain. While the DAQ was recording, the ³He made only about 0.05 X17. After the acceptance of the detector about 0.0004 remain.</p>
+<figure><h4>Why no X17 can be expected in this data set</h4><p class="sub">Number of decays in the whole campaign, on a logarithmic axis.</p><div class="chart" id="c-reach"></div>
+<figcaption>Internal pairs are ordinary e⁺e⁻ pairs from the same capture. They are the background from the ³He itself, and even they are out of reach. The X17 number uses the published ratio and is an assumption, not a measurement. The early times that we recovered this week do not change this conclusion.</figcaption></figure>
+
+<h2 id="open">What is still open</h2>
+<ul>
+<li><strong>The ¹²B yield.</strong> We still investigate how much ¹²B the capsule makes compared with the prediction. We therefore give no number on this page.</li>
+<li><strong>The second tracks.</strong> The factor of about 1.3 is common to chambers A and C, and its cause is unknown.</li>
+<li><strong>The early captures.</strong> About 230 of the 270 triggers per pulse have no known source. Faster neutrons can explain 13 of them, and Geant4 gives 28.</li>
+<li><strong>A slow activity after the beam stops.</strong> Its half-life is between 107 and 186 minutes. ⁴¹Ar is excluded. Manganese in the aluminium could give ⁵⁶Mn, but the spectrum fits badly.</li>
+<li><strong>Chamber D at 21 to 26 ms.</strong> It finds 4 to 13 % fewer tracks than its working channels predict. The measured efficiency corrects for this.</li>
+</ul>
+<h3>Do our numbers agree with each other?</h3>
+<p>For 37 results we have a second, independent measurement or a reference value. The figure below shows how far the two values are apart, in standard deviations.</p>
+<figure><h4>33 of 37 checks agree within two standard deviations</h4><p class="sub">Each dot is one check. Hover or tap to see which one.</p><div class="chart" id="c-pulls"></div>
+<figcaption>The four checks outside the grey band are the second tracks in C and A, the drift gap of D and the x angle scale of A. The other 33 have a spread of 0.92, which means that our errors have the right size. The values are from 26 December, before the last update of the second tracks. The amount of ¹²B is not shown, because it is still under study.</figcaption></figure>
+
+<h2 id="days">Day by day</h2>
+<ol class="days">
+<li><b class="d">20 Dec</b><p>The new track tables were built for all 543 sub-runs. In chamber A, 38 % of the tracks before 20 ms disappeared, and we showed that they were fakes made by the flash.</p></li>
+<li><b class="d">21 Dec</b><p>The analysis moved to these tables and to the new chamber distance. The position of the source in x moved by 0.2 mm or less.</p></li>
+<li><b class="d">23 Dec</b><p>The extra pairs from the capsule turned out to be an error of the chance background. The drift gaps were measured again, and only D is clearly smaller. A Geant4 sample with 5 billion neutrons was started.</p></li>
+<li><b class="d">24 Dec</b><p>The new sample still gave five times more pairs than the data. A closer look at the time and the energy then showed that the late triggers are ¹²B. We also found that Geant4 makes the strongest aluminium gamma about three times too often.</p></li>
+<li><b class="d">25 Dec</b><p>The ¹²B electrons gave the new position of the capsule. A wide check of all aspects of the data began. The X-ray points were found in the evening.</p></li>
+<li><b class="d">26 Dec</b><p>The wide check was finished, and the plan for the repairs was decided. The track tables were rebuilt with a correct flag for arm A, a gain correction, a better arrival time and a flag for X-rays. The first version of the 3D hall was made.</p></li>
+<li><b class="d">27 Dec</b><p>The repaired data of chamber D were merged. The efficiency at early times, the error of the chamber distance and the change of the neutron flux since 2021 were determined. The second round of the check was closed.</p></li>
+</ol>
+
+<h2 id="next">What comes next</h2>
+<ol>
+<li>Finish the study of the amount of ¹²B. It needs the mass of the wrap and the cross section of carbon between 14 and 50 MeV.</li>
+<li>Look for the cause of the common factor in the second tracks.</li>
+<li>Put the hall and the material near the detectors into Geant4, and compare the early captures again.</li>
+<li>After New Year, ask for the data sheet of the carbon wrap, for the aluminium alloys, and for a later check of the neutron flux.</li>
+</ol>
+<h3>Rules for using the data from now on</h3>
+<ul>
+<li>Do not compare tracks from the capsule with simulated captures alone. The ¹²B must be included at all times. Do not give a track after 20 ms a neutron energy.</li>
+<li>Correct early rates with the table <code>rerun/ntof/pass2/r5/cal/early_efficiency.csv</code>.</li>
+<li>Remove the X-ray points before you count pairs or use arrival times.</li>
+<li>Use <code>ear2_beam/flux.py</code> for every absolute prediction. It contains the change of the flux since 2021 (0.98 for fast neutrons and 0.96 for thermal ones).</li>
+<li>Check the list <code>rerun/ntof/pass2/pair_deficit/AFFECTED.md</code> before you reuse an older result.</li>
+</ul>
+<h3>Where to read more</h3>
+<div class="scroll"><table><thead><tr><th>Subject</th><th>Place</th></tr></thead><tbody>
+<tr><td>Final results, second round</td><td><code>rerun/ntof/holistic2/report.html</code></td></tr>
+<tr><td>Wide check, first round</td><td><code>rerun/ntof/holistic/report.html</code> (some ratios are replaced by the second round)</td></tr>
+<tr><td>Discovery of the ¹²B</td><td><code>rerun/ntof/pass2/pair_deficit/report.html</code></td></tr>
+<tr><td>Chance background of the pairs</td><td><code>rerun/ntof/pass2/pair_excess/report.html</code></td></tr>
+<tr><td>Drift gaps</td><td><code>rerun/ntof/pass2/gaps/report.html</code></td></tr>
+<tr><td>3D hall</td><td><a href="ear2-room-3d.html">3D model</a>, <code>ear2_room/README.md</code></td></tr>
+<tr><td>Status and decisions</td><td><a href="../x17/analysis.html">X17 analysis board</a></td></tr></tbody></table></div>
+<p class="foot">This is an internal working note with preliminary results. It is not for citation. The paths are in the nTof_x17 repository. The page is made by <code>rerun/ntof/overview_2026-12-27/make_page.py</code> from the tables of the analysis.</p>
+</main><div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),tip=$("tip"),draws=[];
+const f=(v,n=3)=>v==null?"–":(Math.abs(v)>=1000?Math.round(v).toLocaleString("en"):String(+v.toPrecision(n)));
+function el(p,t,a={},s){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.append(e);return e}
+function show(ev,t){tip.textContent=t;tip.classList.add("on");const r=tip.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY-r.height-12;if(x+r.width>innerWidth-8)x=Math.max(8,ev.clientX-r.width-14);if(y<8)y=ev.clientY+18;tip.style.left=x+"px";tip.style.top=y+"px"}
+const hide=()=>tip.classList.remove("on");addEventListener("scroll",hide,{passive:true});
+function hov(e,t){e.addEventListener("pointermove",v=>show(v,t));e.addEventListener("pointerdown",v=>show(v,t));e.addEventListener("pointerleave",hide)}
+// frame: margins, scales, grid, axis labels
+function plot(id,o){const box=$(id);box.querySelector("svg")?.remove();const W=box.clientWidth,H=o.h||340,m=Object.assign({l:52,r:14,t:14,b:44},o.m),s=document.createElementNS(NS,"svg");s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.setAttribute("height",H);s.setAttribute("role","img");s.setAttribute("aria-label",o.aria||"");box.prepend(s);
+ const sc=(d,a,b,lg)=>{const g=lg?Math.log10:x=>x,p=g(d[0]),q=g(d[1]);return v=>a+(g(Math.max(v,lg?1e-12:-1e12))-p)/(q-p)*(b-a)};const x=sc(o.x,m.l,W-m.r,o.lx),y=sc(o.y,H-m.b,m.t,o.ly);
+ for(const t of o.yt||[]){el(s,"line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:"var(--grid)"});el(s,"text",{x:m.l-8,y:y(t)+4,"text-anchor":"end"},o.yf?o.yf(t):t)}
+ for(const t of o.xt||[]){if(o.xg)el(s,"line",{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:"var(--grid)"});el(s,"text",{x:x(t),y:H-m.b+18,"text-anchor":"middle"},o.xf?o.xf(t):t)}
+ el(s,"line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:"var(--ink3)"});if(o.xl)el(s,"text",{x:(m.l+W-m.r)/2,y:H-6,"text-anchor":"middle"},o.xl);return{s,x,y,W,H,m}}
+const path=(p,X,Y,c,a={})=>el(p.s,"path",{d:X.map((v,i)=>(i?"L":"M")+p.x(v).toFixed(1)+","+p.y(Y[i]).toFixed(1)).join(""),fill:"none",stroke:c,"stroke-width":2,"stroke-linejoin":"round",...a});
+function clip(p){const i="k"+Math.random().toString(36).slice(2),d=el(p.s,"clipPath",{id:i});el(d,"rect",{x:p.m.l,y:p.m.t,width:p.W-p.m.l-p.m.r,height:p.H-p.m.t-p.m.b});return{"clip-path":`url(#${i})`}}
+function dot(p,X,Y,e,c,t,r=4){if(e)el(p.s,"line",{x1:p.x(X),x2:p.x(X),y1:p.y(Y-e),y2:p.y(Y+e),stroke:c,"stroke-width":1.5});el(p.s,"circle",{cx:p.x(X),cy:p.y(Y),r,fill:c,stroke:"var(--card)","stroke-width":e?0:1.5});if(t){const h=el(p.s,"circle",{cx:p.x(X),cy:p.y(Y),r:13,fill:"transparent"});hov(h,t)}}
+function cross(p,X,txt){const l=el(p.s,"line",{y1:p.m.t,y2:p.H-p.m.b,stroke:"var(--ink3)","stroke-dasharray":"3 3",opacity:0}),r=el(p.s,"rect",{x:p.m.l,y:p.m.t,width:p.W-p.m.l-p.m.r,height:p.H-p.m.t-p.m.b,fill:"transparent"});const go=v=>{const b=p.s.getBoundingClientRect(),q=v.clientX-b.left;let i=0;X.forEach((t,j)=>{if(Math.abs(p.x(t)-q)<Math.abs(p.x(X[i])-q))i=j});l.setAttribute("x1",p.x(X[i]));l.setAttribute("x2",p.x(X[i]));l.setAttribute("opacity",1);show(v,txt(i))};r.addEventListener("pointermove",go);r.addEventListener("pointerdown",go);r.addEventListener("pointerleave",()=>{hide();l.setAttribute("opacity",0)})}
+function tab(id,h,rows){const d=document.createElement("details"),s=document.createElement("summary"),w=document.createElement("div"),t=document.createElement("table");s.textContent="Show the numbers";w.className="scroll";w.style.margin="8px 0 0";for(const[r,k]of[[h,"th"],...rows.map(r=>[r,"td"])]){const R=t.insertRow();for(const c of r){const e=document.createElement(k);e.textContent=c;R.append(e)}}w.append(t);d.append(s,w);$(id).closest("figure").append(d)}
+const reg=g=>{draws.push(g);g()};
+// horizontal interval rows on a shared axis
+function rows(id,R,o){const w=$(id).clientWidth,nar=w<560,L=nar?12:o.lab||250,rh=nar?52:o.rh||36,h=R.length*rh+(o.top||10)+46,p=plot(id,{...o,h,y:[0,1],m:{l:L,r:o.r||20,t:o.top||10,b:44},xg:1});
+ if(o.ref!=null)el(p.s,"line",{x1:p.x(o.ref),x2:p.x(o.ref),y1:p.m.t,y2:h-44,stroke:"var(--ink)","stroke-width":1.5});
+ R.forEach((r,i)=>{const y=p.m.t+rh*(i+.5)+(nar?10:0),c=r.c||"var(--ink)";el(p.s,"text",{x:nar?L:L-14,y:nar?y-16:y+4,"text-anchor":nar?"start":"end",class:"k"},r.n);
+  if(r.lo!=null)el(p.s,"line",{x1:p.x(r.lo),x2:p.x(r.hi),y1:y,y2:y,stroke:c,"stroke-width":2.5});el(p.s,"circle",{cx:p.x(r.v),cy:y,r:5.5,fill:c});
+  const e=p.x(r.hi??r.v)+11;if(r.l)el(p.s,"text",{x:r.left?p.x(r.lo??r.v)-11:e,y:y+4,"text-anchor":r.left?"end":"start"},r.l);if(r.t)hov(el(p.s,"rect",{x:p.m.l,y:y-rh/2,width:p.W-p.m.l-p.m.r,height:rh,fill:"transparent"}),r.t)});return p}
+
+reg(()=>{const r=D.rate,p=plot("c-rate",{h:430,x:[1,80],y:[.015,70],lx:1,ly:1,xt:[1,2,5,10,20,50],yt:[.1,1,10],xg:1,xl:"time since the γ flash [ms]",aria:"Trigger rate against time with the fitted parts"}),c=clip(p);
+ path(p,r.t,r.cos,"var(--cosm)",c);path(p,r.t,r.g4cap,"var(--cap)",{...c,"stroke-dasharray":"6 5"});path(p,r.t,r.cap,"var(--cap)",c);path(p,r.t,r.b12,"var(--b12)",{...c,"stroke-width":2.5});r.t.forEach((t,i)=>dot(p,t,r.data[i],0,"var(--ink)",null,3.6));
+ const n=p.W<560;el(p.s,"text",{x:p.x(n?17:22),y:p.y(n?6:3.6),class:"k"},"after 25 ms: ¹²B");el(p.s,"text",{x:p.x(1.3),y:p.y(12),class:"k"},"captures");el(p.s,"text",{x:p.x(1.3),y:p.y(.5),class:"k"},"Geant4 captures");
+ cross(p,r.t,i=>`${f(r.t[i])} ms\ndata ${f(r.data[i])}\n¹²B ${f(r.b12[i])} (${Math.round(100*r.b12[i]/(r.b12[i]+r.cap[i]+r.cos[i]))} %)\ncaptures ${f(r.cap[i])}\ncosmic muons ${f(r.cos[i])}\nGeant4 captures ${f(r.g4cap[i])}`)});
+{const r=D.rate;tab("c-rate",["time [ms]","data","¹²B","captures","cosmics","Geant4 captures"],r.t.map((t,i)=>[f(t),f(r.data[i]),f(r.b12[i]),f(r.cap[i]),f(r.cos[i]),f(r.g4cap[i])]))}
+
+const G="var(--good)",P="var(--open)",SC=[["¹²B half-life",1.012,1.002,1.023,"✓ 1.01 ± 0.01",G,"20.45 ± 0.21 ms measured, 20.20 ms known"],["Pairs in two chambers",.926,.817,1.035,"✓ 0.93 ± 0.11",G,"146 pairs seen, 157.7 ± 13.1 expected"],["Captures in the capsule, A",.93,.72,1.14,"✓ 0.93 ± 0.21",G,"3 to 12 ms, tracks that point at the capsule"],["Captures in the capsule, C",.91,.72,1.10,"✓ 0.91 ± 0.19",G,"3 to 12 ms, tracks that point at the capsule"],["Second tracks, A",1.24,1.16,1.32,"✕ 1.24 ± 0.08",P,"after 25 ms, against simulated ¹²B"],["Second tracks, C",1.32,1.25,1.39,"✕ 1.32 ± 0.07",P,"after 25 ms, against simulated ¹²B"],["X-ray points, A",.40,.31,.49,"✕ 0.40 ± 0.09",P,"point-like second tracks, against Geant4 with X-rays switched on"],["Early capture triggers",9.6,null,null,"✕ about 10",P,"about 270 per nominal pulse, Geant4 gives 28"]];
+reg(()=>rows("c-score",SC.map(r=>({n:r[0],v:r[1],lo:r[2],hi:r[3],l:r[4],c:r[5],t:r[0]+"\n"+r[6]})),{x:[.28,26],lx:1,xt:[.3,.5,1,2,5,10,20],ref:1,lab:218,xl:"data / expectation   (✓ agrees, ✕ does not agree)",aria:"Ratios of data to expectation"}));
+tab("c-score",["quantity","data / expectation","numbers"],SC.map(r=>[r[0],r[4].slice(2),r[6]]));
+
+reg(()=>{const S=D.secondfrac,p=plot("c-frac",{h:310,x:[7,75],y:[0,1.9],xt:[10,20,30,40,50,60,70],yt:[0,.5,1,1.5],yf:v=>v+" %",xl:"time since the γ flash [ms]",aria:"Share of events with a second track against time"});for(const[a,o]of[["A",-.2],["C",.2]]){const q=S[a];q.lo.forEach((l,i)=>dot(p,(l+q.hi[i])/2+o,q.f[i],q.e[i],`var(--${a})`,`Chamber ${a}, ${l} to ${q.hi[i]} ms\n${q.f[i].toFixed(2)} ± ${q.e[i].toFixed(2)} %\n¹²B share of the triggers: ${Math.round(100*q.b12[i])} %`))}});
+{const S=D.secondfrac;tab("c-frac",["time [ms]","A [%]","C [%]"],S.A.lo.map((l,i)=>[`${l}–${S.A.hi[i]}`,`${S.A.f[i].toFixed(2)} ± ${S.A.e[i].toFixed(2)}`,`${S.C.f[i].toFixed(2)} ± ${S.C.e[i].toFixed(2)}`]))}
+
+const HI=[["24 Dec","against captures","wrong source",.20,.02,.21,.02],["25 Dec","against ¹²B","right source",1.4,.1,1.7,.2],["25 Dec, night","unrelated","tracks subtracted",1.11,.10,1.29,.13],["26 Dec","X-ray points","removed",1.01,.08,1.37,.12],["27 Dec","measured beam","place, final",1.24,.08,1.32,.07]];
+reg(()=>{const n=$("c-hist").clientWidth<560,p=plot("c-hist",{h:n?330:320,x:[-.5,4.5],y:[0,2],yt:[0,.5,1,1.5,2],m:{b:n?54:66,l:38},aria:"Data over simulation for second tracks at five steps"});el(p.s,"line",{x1:p.m.l,x2:p.W-p.m.r,y1:p.y(1),y2:p.y(1),stroke:"var(--ink)","stroke-width":1.5});HI.forEach((r,i)=>{const X=p.x(i),B=p.H-p.m.b;el(p.s,"text",{x:X,y:B+18,"text-anchor":"middle",class:"k"},n?["24","25","25 night","26","27"][i]:r[0]);if(!n){el(p.s,"text",{x:X,y:B+36,"text-anchor":"middle"},r[1]);el(p.s,"text",{x:X,y:B+52,"text-anchor":"middle"},r[2])}dot(p,i-.09,r[3],r[4],"var(--A)",`${r[0]}: ${r[1]} ${r[2]}\nA ${r[3]} ± ${r[4]}`,5.5);dot(p,i+.09,r[5],r[6],"var(--C)",`${r[0]}: ${r[1]} ${r[2]}\nC ${r[5]} ± ${r[6]}`,5.5)});if(n)el(p.s,"text",{x:p.W/2,y:p.H-8,"text-anchor":"middle"},"December (steps in the table below)")});
+tab("c-hist",["date","step","A","C"],HI.map(r=>[r[0],r[1]+" "+r[2],`${r[3]} ± ${r[4]}`,`${r[5]} ± ${r[6]}`]));
+
+const LN=[[2.96,2.96,"argon"],[5.4,7.5,"steel"],[8.05,8.05,"copper"]];
+for(const a of"AC")reg(()=>{const e=D.points.edges,n=D.points[a],M=Math.max(...n),p=plot("c-pt"+a,{h:260,x:[1.5,14],y:[0,M*1.32],xt:[2,4,6,8,10,12,14],yt:a=="A"?[0,20,40,60]:[0,5,10,15,20],m:{l:34,t:22},xl:"energy [keV]",aria:"Energy of point-like second tracks in chamber "+a});el(p.s,"text",{x:p.m.l,y:12,class:"k"},"Chamber "+a);
+ for(const[l,h,t]of LN){const x0=p.x(l)-(l==h?1:0);el(p.s,"rect",{x:x0,y:p.y(M*1.18),width:Math.max(2,p.x(h)-p.x(l)),height:p.y(0)-p.y(M*1.18),fill:"var(--simfill)"});el(p.s,"text",{x:(p.x(l)+p.x(h))/2+(t=="copper"?9:0),y:p.y(M*1.22),"text-anchor":t=="copper"?"start":"middle"},t)}
+ n.forEach((v,i)=>{const w=p.x(e[i+1])-p.x(e[i]);const b=el(p.s,"rect",{x:p.x(e[i])+.5,y:p.y(v),width:Math.max(1,w-1),height:p.y(0)-p.y(v),fill:`var(--${a})`});hov(b,`${e[i]} to ${e[i+1]} keV\n${v} points`)})});
+tab("c-ptA",["energy [keV]","A","C"],D.points.A.map((v,i)=>[D.points.edges[i]+"–"+D.points.edges[i+1],v,D.points.C[i]]));
+
+for(const a of"AC")reg(()=>{const q=D.separation[a],p=plot("c-sep"+a,{h:280,x:[0,300],y:[0,56],xt:[0,100,200,300],yt:[0,20,40],m:{l:34,t:22},xl:"distance between the tracks [mm]",aria:"Second tracks against distance in chamber "+a});el(p.s,"text",{x:p.m.l,y:12,class:"k"},"Chamber "+a);
+ q.lo.forEach((l,i)=>{const h=Math.min(q.hi[i],300),w=(q.hi[i]-l)/20,E=q.expected[i]/w,s=q.exp_err[i]/w,v=q.data[i]/w,d=q.data_err[i]/w;el(p.s,"rect",{x:p.x(l),width:p.x(h)-p.x(l),y:p.y(E+s),height:p.y(E-s)-p.y(E+s),fill:"var(--simfill)"});el(p.s,"line",{x1:p.x(l),x2:p.x(h),y1:p.y(E),y2:p.y(E),stroke:"var(--ink3)","stroke-width":2});dot(p,(l+h)/2,v,d,'var(--ink)',`${l} to ${q.hi[i]} mm\ndata ${f(v)} ± ${f(d,2)}\nsimulation ${f(E)} ± ${f(s,2)}\nratio ${(v/E).toFixed(2)}`,4.5)})});
+tab("c-sepA",["distance [mm]","A data","A simulation","C data","C simulation"],D.separation.A.lo.map((l,i)=>{const g=a=>{const q=D.separation[a],w=(q.hi[i]-l)/20;return[`${f(q.data[i]/w)} ± ${f(q.data_err[i]/w,2)}`,`${f(q.expected[i]/w)} ± ${f(q.exp_err[i]/w,2)}`]};return[`${l}–${D.separation.A.hi[i]}`,...g("A"),...g("C")]}));
+
+const HT=(a,w)=>D.height.rows.find(r=>r.arm==a&&r.window==w).s.map(v=>100*v);
+reg(()=>{const Y=D.height.y,p=plot("c-height",{h:340,x:[-100,70],y:[0,18.5],xt:[-80,-60,-40,-20,0,20,40,60],yt:[0,5,10,15],yf:v=>v+" %",xl:"height relative to the drawing [mm]",aria:"Height profile of the late track source"}),c=clip(p),d=HT("A","closure: whole wrap");
+ let s=`M${p.x(-100)},${p.y(0)}`;Y.forEach((y,i)=>{if(y>=-100&&y<=70)s+=`L${p.x(y-5)},${p.y(d[i])}L${p.x(y+5)},${p.y(d[i])}`});el(p.s,"path",{d:s+`L${p.x(70)},${p.y(0)}Z`,fill:"var(--simfill)",stroke:"var(--ink3)",...c});
+ for(const a of"ACD")path(p,Y,HT(a,"40-75"),`var(--${a})`,{...c,"stroke-width":2.4});const yy=p.y(17);el(p.s,"line",{x1:p.x(6.7),x2:p.x(-27)+7,y1:yy,y2:yy,stroke:"var(--ink)","stroke-width":1.5});el(p.s,"path",{d:`M${p.x(-27)},${yy}l9,-4.5v9z`,fill:"var(--ink)"});el(p.s,"text",{x:p.x(-27)-8,y:yy+4,"text-anchor":"end",class:"k"},"about 35 mm lower");
+ cross(p,Y,i=>`height ${Y[i]} mm\ndrawn ${d[i].toFixed(1)} %\n`+[..."ACD"].map(a=>`${a} ${HT(a,"40-75")[i].toFixed(1)} %`).join("\n"))});
+tab("c-height",["height [mm]","drawn [%]","A [%]","C [%]","D [%]"],D.height.y.map((y,i)=>[y,HT("A","closure: whole wrap")[i].toFixed(1),..."ACD"].map((v,k)=>k<2?v:HT(v,"40-75")[i].toFixed(1))));
+
+let cls="ded";const eff=()=>{const p=plot("c-eff",{h:320,x:[0,30],y:[0,1.1],xt:[0,5,10,15,20,25,30],yt:[0,.25,.5,.75,1],yf:v=>Math.round(100*v)+" %",xl:"time since the γ flash [ms]",aria:"Tracking efficiency against time"});for(const a of"ACD"){const q=D.efficiency[a+"_"+cls];path(p,q.lo.map((l,i)=>(l+q.hi[i])/2),q.eff,`var(--${a})`);q.lo.forEach((l,i)=>dot(p,(l+q.hi[i])/2,q.eff[i],q.err[i],`var(--${a})`,`Chamber ${a}, ${l} to ${q.hi[i]} ms\nefficiency ${Math.round(100*q.eff[i])} ± ${Math.round(100*q.err[i])} %`,3.8))}};reg(eff);
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{cls=b.dataset.c;document.querySelectorAll(".seg button").forEach(c=>c.setAttribute("aria-pressed",c==b));eff()});
+tab("c-eff",["chamber","time [ms]","dedicated [%]","parasitic [%]"],[..."ACD"].flatMap(a=>D.efficiency[a+"_ded"].lo.map((l,i)=>{const g=c=>{const q=D.efficiency[a+"_"+c];return`${(100*q.eff[i]).toFixed(1)} ± ${(100*q.err[i]).toFixed(1)}`};return[a,`${l}–${D.efficiency[a+"_ded"].hi[i]}`,g("ded"),g("par")]})));
+
+const GP=D.gaps.filter(g=>g.part=="all");
+reg(()=>{const p=plot("c-gap",{h:200,x:[26,30.4],y:[0,3],xt:[26,27,28,29,30],xg:1,m:{l:88,r:16,t:8,b:44},xl:"drift gap [mm]",aria:"Drift gaps on the bench and at n_TOF"});GP.forEach((g,i)=>{const y=p.y(2.5-i),c=`var(--${g.arm})`,a=p.x(g.bench),b=p.x(g.ntof);el(p.s,"text",{x:0,y:y+4,class:"k"},"Chamber "+g.arm);el(p.s,"line",{x1:a,x2:b,y1:y,y2:y,stroke:c,"stroke-width":3});el(p.s,"circle",{cx:a,cy:y,r:6,fill:"var(--card)",stroke:c,"stroke-width":2.5});el(p.s,"circle",{cx:b,cy:y,r:6.5,fill:c});el(p.s,"text",{x:(a+b)/2,y:y-11,"text-anchor":"middle"},(g.diff>0?"+":"−")+Math.abs(g.diff).toFixed(1)+" mm");hov(el(p.s,"rect",{x:p.m.l,y:y-24,width:p.W-p.m.l,height:48,fill:"transparent"}),`Chamber ${g.arm}\nbench ${g.bench.toFixed(1)} ± ${g.bench_err.toFixed(1)} mm\nn_TOF ${g.ntof.toFixed(1)} ± ${g.ntof_err.toFixed(1)} mm`)})});
+tab("c-gap",["chamber","bench [mm]","n_TOF [mm]"],GP.map(g=>[g.arm,`${g.bench.toFixed(1)} ± ${g.bench_err.toFixed(1)}`,`${g.ntof.toFixed(1)} ± ${g.ntof_err.toFixed(1)}`]));
+
+const KO=[["crossing","var(--cross)","crossing electron"],["two_e","var(--b12)","two ¹²B electrons"],["cosmic","var(--cosm)","cosmic muons"],["displaced","var(--unrel)","unrelated"]];
+reg(()=>{const o=D.opening,p=plot("c-open",{h:360,x:[30,180],y:[0,62],xt:[30,60,90,120,150,180],xf:v=>v+"°",yt:[0,20,40,60],xl:"opening angle",aria:"Opening angle of two-chamber pairs"});o.lo.forEach((l,i)=>{let b=0;const x0=p.x(l)+1,w=p.x(l+10)-p.x(l)-2;for(const[k,c]of KO){const v=o[k][i];if(v>0)el(p.s,"rect",{x:x0,width:w,y:p.y(b+v),height:Math.max(0,p.y(b)-p.y(b+v)),fill:c});b+=v}const n=o.data[i],e=Math.sqrt(n);dot(p,l+5,n,0,"var(--ink)",null,4.5);if(n)el(p.s,"line",{x1:p.x(l+5),x2:p.x(l+5),y1:p.y(Math.max(0,n-e)),y2:p.y(n+e),stroke:"var(--ink)","stroke-width":1.5});hov(el(p.s,"rect",{x:x0,width:w,y:p.m.t,height:p.H-p.m.t-p.m.b,fill:"transparent"}),`${l}° to ${l+10}°\nseen ${n}\nexpected ${b.toFixed(1)} ± ${o.e[i].toFixed(1)}\n`+KO.map(([k,,t])=>`${t} ${o[k][i].toFixed(1)}`).join("\n"))})});
+{const o=D.opening;tab("c-open",["angle","seen","expected",...KO.map(k=>k[2])],o.lo.map((l,i)=>[`${l}–${l+10}°`,o.data[i],`${o.exp[i].toFixed(1)} ± ${o.e[i].toFixed(1)}`,...KO.map(k=>o[k[0]][i].toFixed(1))]))}
+
+const RE=[["Internal pairs made",4,"about 4"],["X17 made",.05,"about 0.05"],["Internal pairs found",.05,"about 0.05"],["X17 found",4e-4,"about 0.0004"]];
+reg(()=>rows("c-reach",RE.map(r=>({n:r[0],v:r[1],l:r[2],left:r[1]>1,c:r[0][0]=="X"?"var(--open)":"var(--ink)"})),{x:[1e-4,12],lx:1,xt:[1e-4,1e-3,.01,.1,1,10],ref:1,lab:180,r:24,xl:"decays in the whole campaign   (black line: one event)",aria:"Expected number of internal pairs and X17"}));
+
+reg(()=>{const L=[...D.pulls].sort((a,b)=>a.p-b.p),h=190,p=plot("c-pulls",{h,x:[-4.3,4.3],y:[0,1],xt:[-4,-3,-2,-1,0,1,2,3,4],m:{l:14,r:14,b:44},xl:"difference [standard deviations]",aria:"Pulls of 37 independent checks"});el(p.s,"rect",{x:p.x(-2),width:p.x(2)-p.x(-2),y:p.m.t,height:h-44-p.m.t,fill:"var(--simfill)"});const st=[];const R=p.W<560?5:7;for(const q of L){const x=p.x(q.p);let k=0;while(st.some(s=>s.k==k&&Math.abs(s.x-x)<2*R+1))k++;st.push({x,k});const y=h-44-R-3-k*(2*R+1);const c=el(p.s,"circle",{cx:x,cy:y,r:R,fill:Math.abs(q.p)>2?"var(--open)":"var(--A)"});hov(c,`${q.q}\n${q.p>0?"+":"−"}${Math.abs(q.p).toFixed(1)} standard deviations`)}});
+tab("c-pulls",["check","standard deviations"],[...D.pulls].sort((a,b)=>Math.abs(b.p)-Math.abs(a.p)).map(q=>[q.q,q.p.toFixed(1)]));
+let w0=innerWidth,tm;addEventListener("resize",()=>{if(innerWidth==w0)return;w0=innerWidth;clearTimeout(tm);tm=setTimeout(()=>draws.forEach(g=>g()),120)});
+</script></body></html>
