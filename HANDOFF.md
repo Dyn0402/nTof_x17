@@ -48,7 +48,9 @@ side of the frame; the cylinder under yellow mats; the white drums; which four l
 further. The capsule wrap (data sheet, weight) and the aluminium alloys (plates, posts, frames, capsule): ask Pierfrancesco after New Year. The uncertainties of the chamber distance and
 of the proton number get a full study (`rerun/ntof/holistic2/`, roles `distance` and `protons`). Both are done (roles folder). Distance: 239.6 / 239.1 mm stay, error 0.7 mm (0.3 % on angles). Protons: absolute 2 %;
 what matters is the neutrons per recorded proton, 13–50 MeV: 0.98 ± 8 %, thermal 0.96 ± 7 %. ¹²B measured over predicted 1.97 (1.56–2.48), so neither explains the factor 1.9.
-Questions for n_TOF are in `roles/protons/FINDINGS.txt`.
+Proposed, Dylan has not answered yet: predictions get these factors the next time they are remade.
+**Questions for n_TOF, for later (Dylan: no email now):** (1) Was BCT477 the proton monitor of the 2021 flux, and was it recalibrated in 2024–25? (2) Was the silicon monitor moved since 2021, and what is
+its efficiency now? (3) Is there a later check of the flux, above all above 10 MeV? Details: `roles/protons/FINDINGS.txt`. **For Pierfrancesco after New Year:** carbon wrap (data sheet, weight), aluminium alloys.
 
 **Done:** parts A, B, C, E, F of `PLAN_NEXT.md`, and the times before 12 ms. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
 capsule axis. ¹²B 1.9 times the prediction (1.2–3.1), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 157.7 ± 13.1 expected.
