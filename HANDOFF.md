@@ -41,8 +41,12 @@ side of the frame; the cylinder under yellow mats; the white drums; which four l
 
 ## n_TOF follow-up, round 2 — finished 2026-12-27 morning (dylan-MS-7C84)
 
-**Resume:** read `rerun/ntof/holistic2/report.html`. Nothing is running. The next work needs Dylan: the five questions at the end of the report, and the room items (part D of
+**Resume:** read `rerun/ntof/holistic2/report.html`. Nothing is running. The next work: the study of the two uncertainties, the ¹²B yield, and the room items (part D of
 `rerun/ntof/holistic/PLAN_NEXT.md`; `ear2_room/` is the starting point).
+
+**Dylan's answers (2026-12-27):** the ¹²B half-life may be published as "not blind". The ¹²B yield (1.9 times the prediction) is **not** to be published as "cause open": we investigate
+further. The capsule wrap (data sheet, weight) and the aluminium alloys (plates, posts, frames, capsule): ask Pierfrancesco after New Year. The uncertainties of the chamber distance and
+of the proton number get a full study (`rerun/ntof/holistic2/`, roles `distance` and `protons`).
 
 **Done:** parts A, B, C, E, F of `PLAN_NEXT.md`, and the times before 12 ms. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
 capsule axis. ¹²B 1.9 times the prediction (1.2–3.1), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 157.7 ± 13.1 expected.
