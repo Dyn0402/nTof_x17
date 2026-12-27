@@ -41,8 +41,8 @@ details{margin-top:8px;font-size:14px;color:var(--ink2)}summary{cursor:pointer}d
 <p class="kick">X17 at n_TOF EAR2 · internal working note · 27 December 2026</p>
 <h1>A week of n_TOF analysis: what we learned from 20 to 27 December</h1>
 <p class="lead">We now know what we measure late after the neutron pulse. About 94 % of the triggers after 25 ms are electrons from the beta decay of ¹²B, and not neutron captures as we thought. This one finding explains the missing pairs, it moved the ³He capsule by 35 mm in our picture of the set-up, and it gave us a source of electrons with a known energy spectrum.</p>
-<p class="lead">In the same week the analysis moved to new track tables, chamber D was repaired from 20 ms on, and chamber B was partly recovered. Three results still disagree with the simulation. There is no sign of the X17, and with this data set none can be expected.</p>
-<nav><a href="#picture">The picture</a><a href="#score">Scoreboard</a><a href="#changed">What changed</a><a href="#b12">¹²B</a><a href="#pairs">Second tracks</a><a href="#capsule">Capsule</a><a href="#chambers">Chambers</a><a href="#early">Early times</a><a href="#x17">X17 reach</a><a href="#open">Open</a><a href="#days">Day by day</a><a href="#next">Next</a></nav>
+<p class="lead">In the same week the analysis moved to new track tables, chamber D was repaired from 20 ms on, and chamber B was partly recovered. Four results still disagree with the simulation. There is no sign of the X17, and with this data set none can be expected.</p>
+<nav><a href="#picture">The picture</a><a href="#score">Scoreboard</a><a href="#changed">What changed</a><a href="#b12">¹²B</a><a href="#pairs">Second tracks</a><a href="#capsule">Capsule</a><a href="#chambers">Chambers</a><a href="#early">Early times</a><a href="#x17">X17 reach</a><a href="#open">Open</a><a href="#more">More results</a><a href="#days">Day by day</a><a href="#next">Next</a></nav>
 
 <h2 id="picture">The whole week in one plot</h2>
 <p>Each proton pulse starts with a γ flash. After the flash, neutrons of lower and lower energy arrive at the capsule over tens of milliseconds. The figure below shows how many triggers we get per millisecond at each time after the flash. A trigger means that a SiPM wall and a plastic scintillator of the same arm fired together.</p>
@@ -53,9 +53,9 @@ details{margin-top:8px;font-size:14px;color:var(--ink2)}summary{cursor:pointer}d
 
 <h2 id="score">Scoreboard: data divided by expectation</h2>
 <p>The next figure collects the main results. Each point is a measured number divided by the number that we expect, from the simulation or from the literature. A point on the line at 1 means agreement.</p>
-<figure><h4>The half-life and the pairs agree, three results do not</h4><p class="sub">Data / expectation, on a logarithmic axis.</p>
+<figure><h4>The half-life and the pairs agree, four results do not</h4><p class="sub">Data / expectation, on a logarithmic axis.</p>
 <div class="chart" id="c-score"></div>
-<figcaption>The ¹²B half-life, the pairs in two chambers and the captures inside the capsule agree. The second tracks, the X-ray points and the early triggers do not agree. The early triggers have no error bar here, because we do not have a full error for the simulated number.</figcaption></figure>
+<figcaption>The ¹²B half-life, the pairs in two chambers and the captures inside the capsule agree. The amount of ¹²B, the second tracks, the X-ray points and the early triggers do not agree. The early triggers have no error bar here, because we do not have a full error for the simulated number.</figcaption></figure>
 
 <h2 id="changed">What we thought before, and what we know now</h2>
 <div class="scroll"><table class="ba"><thead><tr><th>Subject</th><th>On 20 December</th><th>On 27 December</th></tr></thead><tbody>
@@ -146,17 +146,59 @@ details{margin-top:8px;font-size:14px;color:var(--ink2)}summary{cursor:pointer}d
 <figcaption>Internal pairs are ordinary e⁺e⁻ pairs from the same capture. They are the background from the ³He itself, and even they are out of reach. The X17 number uses the published ratio and is an assumption, not a measurement. The early times that we recovered this week do not change this conclusion.</figcaption></figure>
 
 <h2 id="open">What is still open</h2>
+<figure><h4>The capsule makes twice as much ¹²B as predicted</h4><p class="sub">¹²B decays in the capsule per nominal pulse. The bars show the 68 % range.</p><div class="chart" id="c-yield"></div>
+<figcaption>We measure 970 ± 100 decays and predict 494, with a range of 400 to 610. The ratio is 1.97, with a 68 % range of 1.56 to 2.48. The number of protons does not explain it. A heavier wrap, a larger cross section or more fast neutrons would all give the same result.</figcaption></figure>
 <ul>
-<li><strong>The ¹²B yield.</strong> We still investigate how much ¹²B the capsule makes compared with the prediction. We therefore give no number on this page.</li>
+<li><strong>The ¹²B yield.</strong> The mass of the wrap is the largest error of the prediction (12 %). The cross section of carbon between 14 and 50 MeV is the other candidate. You decided on 27 December that we investigate further, and that we do not publish the yield with an open cause.</li>
 <li><strong>The second tracks.</strong> The factor of about 1.3 is common to chambers A and C, and its cause is unknown.</li>
 <li><strong>The early captures.</strong> About 230 of the 270 triggers per pulse have no known source. Faster neutrons can explain 13 of them, and Geant4 gives 28.</li>
 <li><strong>A slow activity after the beam stops.</strong> Its half-life is between 107 and 186 minutes. ⁴¹Ar is excluded. Manganese in the aluminium could give ⁵⁶Mn, but the spectrum fits badly.</li>
+<li><strong>Tracks far from the capsule.</strong> Between 1.3 and 1.9 % of the late tracks pass more than 160 mm from the capsule. Scattering in Geant4 gives only 0.10 %.</li>
+<li><strong>The lines between chambers B and D.</strong> Their slope is 0.90 ± 0.02 instead of 1 with one velocity setting. The data cannot decide the cause.</li>
 <li><strong>Chamber D at 21 to 26 ms.</strong> It finds 4 to 13 % fewer tracks than its working channels predict. The measured efficiency corrects for this.</li>
 </ul>
 <h3>Do our numbers agree with each other?</h3>
-<p>For 37 results we have a second, independent measurement or a reference value. The figure below shows how far the two values are apart, in standard deviations.</p>
-<figure><h4>33 of 37 checks agree within two standard deviations</h4><p class="sub">Each dot is one check. Hover or tap to see which one.</p><div class="chart" id="c-pulls"></div>
-<figcaption>The four checks outside the grey band are the second tracks in C and A, the drift gap of D and the x angle scale of A. The other 33 have a spread of 0.92, which means that our errors have the right size. The values are from 26 December, before the last update of the second tracks. The amount of ¹²B is not shown, because it is still under study.</figcaption></figure>
+<p>For 38 results we have a second, independent measurement or a reference value. The figure below shows how far the two values are apart, in standard deviations.</p>
+<figure><h4>33 of 38 checks agree within two standard deviations</h4><p class="sub">Each dot is one check. Hover or tap to see which one.</p><div class="chart" id="c-pulls"></div>
+<figcaption>The five checks outside the grey band are the second tracks in C and A, the ¹²B prediction, the drift gap of D and the x angle scale of A. The other 33 have a spread of 0.92, which means that our errors have the right size. The values are from 26 December, before the last update of the second tracks.</figcaption></figure>
+
+<h2 id="more">More results from the week</h2>
+<h3>Quality of the new track tables</h3>
+<p>The table below compares pass 2 and the rebuilt tables with what we had before.</p>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th>Quantity</th><th>Before</th><th>Now</th></tr></thead><tbody>
+<tr><td>Late tracks, pass 2 against pass 1</td><td>–</td><td>+4.5 % (A), +8.2 % (C)</td></tr>
+<tr><td>Angle resolution in x near normal incidence</td><td>–</td><td>14 to 31 % better</td></tr>
+<tr><td>Arrival-time resolution, A</td><td class="n">116 ns</td><td class="n">38 ns</td></tr>
+<tr><td>Arrival-time resolution, C</td><td class="n">169 ns</td><td class="n">about 58 ns</td></tr>
+<tr><td>Relative width of the charge, A</td><td class="n">0.395</td><td class="n">0.357</td></tr>
+<tr><td>Relative width of the charge, C</td><td class="n">0.469</td><td class="n">0.373</td></tr>
+<tr><td>Relative width of the charge, D</td><td class="n">0.87</td><td class="n">0.42</td></tr>
+<tr><td>Triggers without any hit in the list</td><td>missing</td><td>291,328 added</td></tr></tbody></table></div>
+<h3>Errors that we found and corrected</h3>
+<ul>
+<li><strong>Selection of same-chamber pairs.</strong> It had lost four quality cuts. At all times together, chamber A had 42,751 pairs and has 19,295 now. Chamber C had 80,716 and has 17,580 now. The late results do not change.</li>
+<li><strong>Pairs between A and C at 109° to 150°.</strong> The first look gave 65 pairs with 35 expected. The time window for unrelated tracks was too narrow, and the correct expectation is 56 ± 8.</li>
+<li><strong>Expected pairs in two chambers.</strong> The first value was 147.1 ± 4.1. Its error was too small, because a common error of 25 % was treated as independent in each bin. The value is now 157.7 ± 13.1.</li>
+<li><strong>Predicted ¹²B yield.</strong> The first round used 860 decays per pulse. It assumed a centred beam and no attenuation. The agreement that we quoted then is no longer valid.</li>
+<li><strong>Rates of chamber B.</strong> They were 4.4 times too low for a few hours on 26 December, because all pulses were counted.</li>
+<li><strong>Scintillators.</strong> The bars of the C plastic were mirrored in the comparison with Geant4, and the assignment of the ends of wall D was wrong. Both are corrected.</li>
+<li><strong>γ-flash simulation.</strong> Each FLUKA run has 100,000 protons and not 50,000. The absolute numbers were therefore 2 times too high.</li>
+</ul>
+<h3>Other measurements</h3>
+<ul>
+<li><strong>Early pairs.</strong> Between 1 and 12 ms we see 20 pairs between A and C and expect 23.1 ± 2.9. About 94 % of the ³He captures happen before 12 ms. Even with them we expect only 0.015 internal pairs in one chamber.</li>
+<li><strong>False tracks.</strong> Below about 6 ms after dedicated pulses, A and C contain false tracks that are perpendicular to the chamber.</li>
+<li><strong>Recovery and voltage.</strong> After a dedicated pulse, a typical x strip of chamber A needs 5.4 ms at 540 V and 14.9 ms at 560 V.</li>
+<li><strong>Energy scale of the X-ray points.</strong> It is 0.984 ± 0.013 in A and 1.017 ± 0.036 in C. The Geant4 cross section for these X-rays is not valid for muons.</li>
+<li><strong>X-rays next to cosmic muons.</strong> The cosmic bench data also show point-like deposits next to muons. Their spectrum has a peak at 0.46 ± 0.01 of the median muon charge, and we expect 0.52 for argon. Iron and copper are not resolved. The argon rate at 490 V is low. Geant4 is about 7 times too low for GeV muons.</li>
+<li><strong>A new Geant4 sample.</strong> It uses the measured gammas of aluminium and plates of 2 mm. The standard Geant4 emits the 7.72 MeV gamma in 66 % of the captures, and the evaluated value is 21 to 27 %.</li>
+</ul>
+<h3>What the results do not rule out</h3>
+<ul>
+<li>The holders, the B₄C disc and the material in the hall are not in the simulation yet.</li>
+<li>Tracks alone cannot separate the width of the beam from its position. A beam that is 1.2 times wider would move the offset from (10.9, 7.0) to about (15, 10) mm.</li>
+<li>The model for pairs in two chambers was changed twice after the first look. Its agreement is a consistency check, and not a search result.</li>
+</ul>
 
 <h2 id="days">Day by day</h2>
 <ol class="days">
@@ -171,10 +213,10 @@ details{margin-top:8px;font-size:14px;color:var(--ink2)}summary{cursor:pointer}d
 
 <h2 id="next">What comes next</h2>
 <ol>
-<li>Finish the study of the amount of ¹²B. It needs the mass of the wrap and the cross section of carbon between 14 and 50 MeV.</li>
+<li>Look for the cause of the ¹²B excess. The wrap mass and the cross section of carbon between 14 and 50 MeV are the main candidates that are left.</li>
 <li>Look for the cause of the common factor in the second tracks.</li>
 <li>Put the hall and the material near the detectors into Geant4, and compare the early captures again.</li>
-<li>After New Year, ask for the data sheet of the carbon wrap, for the aluminium alloys, and for a later check of the neutron flux.</li>
+<li>After New Year, ask Pierfrancesco for the data sheet or the weight of the carbon wrap (the drawing says 0.9 mm), and for the alloys of the plates, posts, frames and capsule. Less than 0.3 % manganese everywhere would exclude ⁵⁶Mn. Ask n_TOF for a later check of the flux, above all above 10 MeV.</li>
 </ol>
 <h3>Rules for using the data from now on</h3>
 <ul>
@@ -228,7 +270,7 @@ reg(()=>{const r=D.rate,p=plot("c-rate",{h:430,x:[1,80],y:[.015,70],lx:1,ly:1,xt
  cross(p,r.t,i=>`${f(r.t[i])} ms\ndata ${f(r.data[i])}\n¹²B ${f(r.b12[i])} (${Math.round(100*r.b12[i]/(r.b12[i]+r.cap[i]+r.cos[i]))} %)\ncaptures ${f(r.cap[i])}\ncosmic muons ${f(r.cos[i])}\nGeant4 captures ${f(r.g4cap[i])}`)});
 {const r=D.rate;tab("c-rate",["time [ms]","data","¹²B","captures","cosmics","Geant4 captures"],r.t.map((t,i)=>[f(t),f(r.data[i]),f(r.b12[i]),f(r.cap[i]),f(r.cos[i]),f(r.g4cap[i])]))}
 
-const G="var(--good)",P="var(--open)",SC=[["¹²B half-life",1.012,1.002,1.023,"✓ 1.01 ± 0.01",G,"20.45 ± 0.21 ms measured, 20.20 ms known"],["Pairs in two chambers",.926,.817,1.035,"✓ 0.93 ± 0.11",G,"146 pairs seen, 157.7 ± 13.1 expected"],["Captures in the capsule, A",.93,.72,1.14,"✓ 0.93 ± 0.21",G,"3 to 12 ms, tracks that point at the capsule"],["Captures in the capsule, C",.91,.72,1.10,"✓ 0.91 ± 0.19",G,"3 to 12 ms, tracks that point at the capsule"],["Second tracks, A",1.24,1.16,1.32,"✕ 1.24 ± 0.08",P,"after 25 ms, against simulated ¹²B"],["Second tracks, C",1.32,1.25,1.39,"✕ 1.32 ± 0.07",P,"after 25 ms, against simulated ¹²B"],["X-ray points, A",.40,.31,.49,"✕ 0.40 ± 0.09",P,"point-like second tracks, against Geant4 with X-rays switched on"],["Early capture triggers",9.6,null,null,"✕ about 10",P,"about 270 per nominal pulse, Geant4 gives 28"]];
+const G="var(--good)",P="var(--open)",SC=[["¹²B half-life",1.012,1.002,1.023,"✓ 1.01 ± 0.01",G,"20.45 ± 0.21 ms measured, 20.20 ms known"],["Pairs in two chambers",.926,.817,1.035,"✓ 0.93 ± 0.11",G,"146 pairs seen, 157.7 ± 13.1 expected"],["Captures in the capsule, A",.93,.72,1.14,"✓ 0.93 ± 0.21",G,"3 to 12 ms, tracks that point at the capsule"],["Captures in the capsule, C",.91,.72,1.10,"✓ 0.91 ± 0.19",G,"3 to 12 ms, tracks that point at the capsule"],["Second tracks, A",1.24,1.16,1.32,"✕ 1.24 ± 0.08",P,"after 25 ms, against simulated ¹²B"],["Second tracks, C",1.32,1.25,1.39,"✕ 1.32 ± 0.07",P,"after 25 ms, against simulated ¹²B"],["¹²B made in the capsule",1.97,1.56,2.48,"✕ 1.97 (1.56–2.48)",P,"970 decays per nominal pulse, 494 expected"],["X-ray points, A",.40,.31,.49,"✕ 0.40 ± 0.09",P,"point-like second tracks, against Geant4 with X-rays switched on"],["Early capture triggers",9.6,null,null,"✕ about 10",P,"about 270 per nominal pulse, Geant4 gives 28"]];
 reg(()=>rows("c-score",SC.map(r=>({n:r[0],v:r[1],lo:r[2],hi:r[3],l:r[4],c:r[5],t:r[0]+"\n"+r[6]})),{x:[.28,26],lx:1,xt:[.3,.5,1,2,5,10,20],ref:1,lab:218,xl:"data / expectation   (✓ agrees, ✕ does not agree)",aria:"Ratios of data to expectation"}));
 tab("c-score",["quantity","data / expectation","numbers"],SC.map(r=>[r[0],r[4].slice(2),r[6]]));
 
@@ -271,7 +313,9 @@ reg(()=>{const o=D.opening,p=plot("c-open",{h:360,x:[30,180],y:[0,62],xt:[30,60,
 const RE=[["Internal pairs made",4,"about 4"],["X17 made",.05,"about 0.05"],["Internal pairs found",.05,"about 0.05"],["X17 found",4e-4,"about 0.0004"]];
 reg(()=>rows("c-reach",RE.map(r=>({n:r[0],v:r[1],l:r[2],left:r[1]>1,c:r[0][0]=="X"?"var(--open)":"var(--ink)"})),{x:[1e-4,12],lx:1,xt:[1e-4,1e-3,.01,.1,1,10],ref:1,lab:180,r:24,xl:"decays in the whole campaign   (black line: one event)",aria:"Expected number of internal pairs and X17"}));
 
-reg(()=>{const L=[...D.pulls].sort((a,b)=>a.p-b.p),h=190,p=plot("c-pulls",{h,x:[-4.3,4.3],y:[0,1],xt:[-4,-3,-2,-1,0,1,2,3,4],m:{l:14,r:14,b:44},xl:"difference [standard deviations]",aria:"Pulls of 37 independent checks"});el(p.s,"rect",{x:p.x(-2),width:p.x(2)-p.x(-2),y:p.m.t,height:h-44-p.m.t,fill:"var(--simfill)"});const st=[];const R=p.W<560?5:7;for(const q of L){const x=p.x(q.p);let k=0;while(st.some(s=>s.k==k&&Math.abs(s.x-x)<2*R+1))k++;st.push({x,k});const y=h-44-R-3-k*(2*R+1);const c=el(p.s,"circle",{cx:x,cy:y,r:R,fill:Math.abs(q.p)>2?"var(--open)":"var(--A)"});hov(c,`${q.q}\n${q.p>0?"+":"−"}${Math.abs(q.p).toFixed(1)} standard deviations`)}});
+const YI=[["Measured",970,870,1070,"970 ± 100"],["Predicted",494,400,610,"494 (400–610)"]];
+reg(()=>rows("c-yield",YI.map(r=>({n:r[0],v:r[1],lo:r[2],hi:r[3],l:r[4],c:r[0]=="Measured"?"var(--b12)":"var(--ink3)"})),{x:[0,1300],xt:[0,250,500,750,1000,1250],lab:110,r:20,xl:"¹²B decays per 7 × 10¹² protons",aria:"Measured and predicted yield of boron 12"}));
+reg(()=>{const L=[...D.pulls].sort((a,b)=>a.p-b.p),h=190,p=plot("c-pulls",{h,x:[-4.3,4.3],y:[0,1],xt:[-4,-3,-2,-1,0,1,2,3,4],m:{l:14,r:14,b:44},xl:"difference [standard deviations]",aria:"Pulls of 38 independent checks"});el(p.s,"rect",{x:p.x(-2),width:p.x(2)-p.x(-2),y:p.m.t,height:h-44-p.m.t,fill:"var(--simfill)"});const st=[];const R=p.W<560?5:7;for(const q of L){const x=p.x(q.p);let k=0;while(st.some(s=>s.k==k&&Math.abs(s.x-x)<2*R+1))k++;st.push({x,k});const y=h-44-R-3-k*(2*R+1);const c=el(p.s,"circle",{cx:x,cy:y,r:R,fill:Math.abs(q.p)>2?"var(--open)":"var(--A)"});hov(c,`${q.q}\n${q.p>0?"+":"−"}${Math.abs(q.p).toFixed(1)} standard deviations`)}});
 tab("c-pulls",["check","standard deviations"],[...D.pulls].sort((a,b)=>Math.abs(b.p)-Math.abs(a.p)).map(q=>[q.q,q.p.toFixed(1)]));
 let w0=innerWidth,tm;addEventListener("resize",()=>{if(innerWidth==w0)return;w0=innerWidth;clearTimeout(tm);tm=setTimeout(()=>draws.forEach(g=>g()),120)});
 </script></body></html>
