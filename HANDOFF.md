@@ -30,8 +30,7 @@ Summary, and what is still wrong: `ear2_room/research/review_2026-12-26/README.m
 4. Before Geant4: cut or merge the overlapping cable strands and the pump joints (`check_model.py --all` lists them).
 
 **Open, only Dylan or n_TOF can answer:** was there lead inside the lower pipe, and which collimator; the MArEx target's material and thickness
-(both on Dylan's list to ask, with the request for more pictures); whether the lift held the west side of the frame; aluminium or steel for the helium tube; whether the blue
-bottle held the ³He; how much liquid went into each cell; the cylinder under yellow mats; the white drums; which four lead slabs left on 4 August.
+(both on Dylan's list to ask, with the request for more pictures); aluminium or steel for the helium tube (on the list too); how much liquid went into each cell; the cylinder under yellow mats; the white drums; which four lead slabs left on 4 August.
 
 **Gotchas / decisions:**
 - The lead of the pile is 560 ± 120 kg before and 440 ± 90 kg after 4 August from what is visible. The model has 657 and 540 kg, of which 96 kg is the assumed stack in the pipe.

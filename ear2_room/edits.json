@@ -44,6 +44,28 @@
   "fluka_wall_east": {
    "confidence": "drawing",
    "source": "2013 floor plan (INTC, Oct 2013, slide 9); thickness as in n_TOF's FLUKA input"
+  },
+  "h3_bottle": {
+   "note": "Dylan confirms that this is the He-3 bottle (27 Dec 2026). Blue bottle on the helium panel. The label has the green diamond for a compressed gas that does not burn; the number looks like UN 1046 (helium) but is blurred. That it holds the He-3 is an inference: same panel, same line. Diameter 68 mm in the hanging photos (its south side is hidden by the plate), up to 90 mm in the floor photo. Wall of 6 mm aluminium is a guess; a steel bottle would weigh more.",
+   "name": "Blue gas bottle on the helium panel: the He-3 bottle"
+  },
+  "h3_nut_body": {
+   "note": "Dylan confirms that this is the thick nut (27 Dec 2026). The print reads SITEC; the article number is not readable. Fit of the hexagon in three photos: 23.5 +- 0.8 mm across flats, 36 +- 1.3 mm long. The catalogue body is 24 mm x 40 mm in stainless 1.4571, and it is drawn with the catalogue size. Cavity of the lower nut and bore are left out as a hole of 6 mm (assumed)."
+  },
+  "h3_coil": {
+   "note": "Aluminium is assumed; it could be steel (to ask). Centre line fitted in five photos of 22 July (1-2 px, +-4 to 6 mm per axis). About 3.5 flat turns, 794 mm of tube, not six turns. Outer diameter 3.2 mm (reads 3.0 mm; 1/8 inch). Bore 1.6 mm assumed, taken into account in the density. Aluminium follows Dylan's note; the photos cannot tell it from steel. In steel it would weigh three times more. The lowest 340 mm are shifted by up to 9 mm so that the end meets the capsule at its position from the tracks."
+  },
+  "h3_hanger": {
+   "note": "Part of the lift that holds the He-3 bottle and its line (Dylan, 27 Dec 2026). Steel chain from a pulley under the ceiling plate, with a hook at the plate. Straight and vertical here; effective density for the links. A second, loose chain on the north side is not drawn here."
+  },
+  "photo_hoist": {
+   "note": "Lift that moves the structure of the experiment up and down (Dylan, 27 Dec 2026). On 29 June its carriage hung about 0.4 m higher than drawn. Yellow hand-chain hoist, y 2210 to 2400 in 0810_072331838. Depth and density assumed. Two Al channel pieces on the column above and below carry it, not drawn."
+  },
+  "photo_lift_block": {
+   "note": "Lift that moves the structure of the experiment up and down (Dylan, 27 Dec 2026).  116 mm (z) x 120 mm (y, with the cap plate) measured, x assumed equal. Rusty steel. Drawn solid (11.8 kg). No photo shows a bore apart from the guide tube, so solid is an assumption. It dominates the direction B-C corner seen from the capsule. Ask Dylan."
+  },
+  "room_lift_hookblock": {
+   "note": "Lift that moves the structure of the experiment up and down (Dylan, 27 Dec 2026).  Size from the block next to it. Density reduced for the gaps."
   }
  },
  "add": [],
