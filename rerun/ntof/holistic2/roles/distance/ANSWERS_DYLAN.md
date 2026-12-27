@@ -17,3 +17,14 @@ It fits for three reasons. The photos of 2 July show this pinwheel. The frame is
 The spans could therefore have been calculated or checked from the overhangs, so the tape may not be an independent measurement. Without it, overhangs and photos give 407.0 and 409.8 mm,
 and strip planes at 238.5 and 239.9 mm. The values in use and the error of 0.7 mm do not change.
 Half of each overhang is the sideways shift of the chamber in the analysis (16.35, 15.75, 17.3, 15.5 mm), so these numbers were already used.
+
+## Chambers that are not exactly at 90 degrees (Dylan's question, 2026-12-27)
+
+The geometry (`ntof_tracking/reco/geometry.py`) puts every chamber at exactly 0, 90, 180 or 270 degrees. The turn is corrected in A, C and D by the angle map, which is fitted on muon lines through two
+opposite chambers and contains a tilt that is free at every place of the chamber. A turn of the chamber is a uniform tilt, so the map takes it out.
+- Size of the turns: overhangs give B against D 4.5 mrad (0.26 degrees) and A against C 1.2 mrad (0.07 degrees); photos give up to 0-4 mm over 440 mm, that is up to 9 mrad (0.5 degrees).
+- Toy (`yaw_toy.py`): a turn of 5 mrad gives 5.0 mrad without the map and 0.25 mrad with it. The image of the capsule moves by less than 0.1 mm.
+- Not removed: a sideways shift of one chamber. 1 mm turns the A-C pair by 2 mrad (0.12 degrees) against B and D. It cancels for pairs in one chamber and for A-C pairs.
+- Chamber B has no angle map, so its turn is not corrected (a few mrad; its angle scale is known to 10 % only).
+- Check with muons through neighbouring chambers (`yaw.py`, expectation 0 +- 4 mrad fixed before): turn A +11, C -5, D -1 mrad. The two sides differ by 18 to 36 mrad, because these muons cross the edges,
+  where the map is badly known. The test therefore only excludes a turn above about 10-15 mrad (my judgement). It is not a precise confirmation.
