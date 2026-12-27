@@ -12,7 +12,7 @@
 
 ## EAR2 room model (ear2_room/) — updated 2026-12-27 (dylan-Yoga)
 
-**Resume:** Dylan flies through the model and pastes "Copy all notes" into the chat; put the corrections in `ear2_room/edits.json`, run `build.py` and `check_model.py`, republish.
+**Resume:** room model is up to date with Dylan's remarks; next is preparing it for Geant4, plus the answers and pictures from Pierfrancesco and Riccardo.
 
 **Goal:** a 3D model of the EAR2 hall, beam line, floor shielding and MX17 set-up, dated 29 June to 10 August, for the material that makes our background.
 It is the starting point of the Geant4 room.
@@ -22,7 +22,7 @@ Round 2 (27 December, 1736 parts): helium line and panel, expansion bottles, mes
 Summary, and what is still wrong: `ear2_room/research/review_2026-12-26/README.md`. Live without photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-3d.html>.
 
 **Next steps:**
-1. Apply Dylan's corrections and his answers to the questions below.
+1. When pictures or answers arrive (requests are on the hub note of 27 December), put corrections in `ear2_room/edits.json`, run `build.py` and `check_model.py`, republish (README).
 2. Nothing to move in `ntof_b4c_target`: the earlier claim that the B4C disc stood 0.26 m too low was wrong. It stood at the capsule height (y = −15 ± 25 mm).
    The disc is 64 ± 3 mm across; the simulation has 50 and 100 mm.
 3. Flight path: the photos put the chamber centre 1.51 ± 0.03 m above the floor, which gives L = 19.67 to 19.91 m with the published floor levels, not 19.5 m.
@@ -36,6 +36,10 @@ Summary, and what is still wrong: `ear2_room/research/review_2026-12-26/README.m
 - The lead of the pile is 560 ± 120 kg before and 440 ± 90 kg after 4 August from what is visible. The model has 657 and 540 kg, of which 96 kg is the assumed stack in the pipe.
 - The repo is public: photos, n_TOF slides and the built page with photos stay out of it. `parts/` and `*.png` are git-ignored, so new files there need `git add -f`.
 - The photos are only on the laptop, `~/x17/ntof_photos/` (1.2 GB, with the slides and the camera-fit scripts in `fit_scripts/`). Elsewhere build with `--no-photos`.
+- Round 1 put the B4C target 0.26 m too low, from photos taken almost at the same place. The chamber windows are curved mirrors (they bulge ~10 mm) and can be used as a second view.
+- Both lifts (He-3 line; experiment frame, west) were set when the He-3 target went in and not moved after. One fixed height is right (Dylan).
+- Assumed: aluminium helium tube, bottles B, C, D half full, size of the liquid-cell swelling, start date (15 July) of the helium panel. Mesh boxes B and D off after 21 July is probable.
+- Photo crops for Dylan: `~/x17/ntof_photos/review_crops/` (laptop only).
 - The CERN mail on the lead (3 August) was not read; that needs Dylan's OK.
 
 **Key files & commands:** `ear2_room/README.md` first; `.venv/bin/python ear2_room/build.py`; `.venv/bin/python ear2_room/check_model.py --day 2026-07-20`.
