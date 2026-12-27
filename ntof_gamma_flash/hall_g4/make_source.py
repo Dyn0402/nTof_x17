@@ -37,7 +37,7 @@ DT = np.dtype([('x', '<f4'), ('y', '<f4'), ('z', '<f4'), ('vx', '<f4'), ('vy', '
 OUT_DT = np.dtype([('x', '<f4'), ('y', '<f4'), ('z', '<f4'), ('ux', '<f4'), ('uy', '<f4'), ('uz', '<f4'),
                    ('E', '<f4'), ('t', '<f4'), ('w', '<f4'), ('rdisk', '<f4'), ('type', '<i4'), ('idx', '<i4')])
 X0, Z0 = -10.8, 9.86
-PROTONS_PER_RUN = 5.0e4
+PROTONS_PER_RUN = 1.0e5         # was 5e4 (wrong) until 2026-12-27: with files made since then the scale to the measured flux is 0.86, not 0.43
 PULSE = 8.5e12
 COS5 = np.cos(np.radians(5.0))
 OMEGA_CONE = 2 * np.pi * (1 - COS5)

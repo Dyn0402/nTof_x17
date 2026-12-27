@@ -28,7 +28,7 @@ WORK = Path('/media/ucla/work/nTof_x17/gamma_flash/g4/hall_ps')
 RES = Path(__file__).resolve().parent / 'results'
 FIG = Path('/media/ucla/work/nTof_x17/gamma_flash/out/g4')
 W_EV = 26.0
-SCALE = 0.43
+SCALE = 0.43      # for hall-model files made before 2026-12-27 (50 000 protons per run, wrong); 0.86 for newer ones
 CFGS = ['none', 'capsule']
 TBANDS = ['<50 ns (incl. <0)', '50-200 ns', '200-1000 ns', '1-10 us', '10-100 us', '>=100 us']
 META = json.load(open(WORK / 'station_ps_meta.json'))

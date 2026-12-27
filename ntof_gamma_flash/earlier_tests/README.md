@@ -1,5 +1,10 @@
 # earlier_tests — what the November 2025, February 2026 and May 2026 tests add to the γ-flash study
 
+> **Correction, 2026-12-27.** One run of the Phase-4 FLUKA dump has 100 000 protons, not 50 000 (checked in n_TOF's own output files).
+> Every number here "with the absolute normalisation of the FLUKA files" is therefore 2 times too high. The numbers scaled to the measured neutron
+> flux (x 0.43) and all shapes and ratios are not affected. On the correct absolute scale the factor to the measured flux is 0.86.
+> See `ntof_gamma_flash/README.md`.
+
 Study of 2026-12-04/05. It extends the July–August γ-flash study of this directory's parent (`../README.md`). The
 report is built by `make_report.py`. It goes to `$WORK_DATA/nTof_x17/gamma_flash/earlier/report/report.html`, with a copy
 on EOS at `/eos/experiment/ntof/data/x17/july_beam/analysis/gamma_flash/earlier/`.

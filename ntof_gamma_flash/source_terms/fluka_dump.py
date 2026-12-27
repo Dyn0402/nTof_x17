@@ -4,7 +4,7 @@
 What this does
 --------------
 n_TOF's phase-4 FLUKA simulation of the third-generation spallation target
-(`/eos/experiment/ntof/simul/phase4/data_fluka_4.5.1`, 50 000 protons of 20 GeV/c
+(`/eos/experiment/ntof/simul/phase4/data_fluka_4.5.1`, 100 000 protons of 20 GeV/c
 per run) writes every particle that leaves the target-moderator assembly upward
 within 5 degrees of the EAR2 line and inside the 16 cm tube (`EAR2.bin`). The
 electromagnetic cascade is transported (`EMF_HI`: electrons above 300 keV,
@@ -55,7 +55,7 @@ from ear2_beam.optical_transport import COLLIMATION, DT, X0, Z0  # noqa: E402
 
 C_M_NS = 0.299792458            # m/ns
 M_N = 939.565e6                 # eV
-PROTONS_PER_RUN = 5.0e4         # START 50000. in ntof.inp
+PROTONS_PER_RUN = 1.0e5         # 'Total number of primaries run: 100000' in every ntof001.out (was 5e4 until 2026-12-27, README)
 PULSE = 8.5e12                  # protons in a dedicated pulse
 COS5 = 0.996194698091746        # the dump keeps direction cosines above this
 OMEGA_CONE = 2 * np.pi * (1 - COS5)

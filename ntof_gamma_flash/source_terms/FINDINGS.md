@@ -1,5 +1,10 @@
 # What is in the beam at the station per proton pulse: findings
 
+> **Correction, 2026-12-27.** One run of the Phase-4 FLUKA dump has 100 000 protons, not 50 000 (checked in n_TOF's own output files).
+> Every number here "with the absolute normalisation of the FLUKA files" is therefore 2 times too high. The numbers scaled to the measured neutron
+> flux (x 0.43) and all shapes and ratios are not affected. On the correct absolute scale the factor to the measured flux is 0.86.
+> See `ntof_gamma_flash/README.md`.
+
 Date: 2026-12-03. Code: `fluka_dump.py`. Tables: `results/`. Input: n_TOF's phase-4 FLUKA phase space of the
 third-generation target, 559 runs of 50 000 protons (2.8e7 protons), copied from
 `/eos/experiment/ntof/simul/phase4/data_fluka_4.5.1/` to `$WORK_DATA/nTof_x17/gamma_flash/fluka/ph4/`.

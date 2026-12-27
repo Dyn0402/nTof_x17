@@ -14,6 +14,18 @@ notes site (https://dylan-neff.web.cern.ch/notes/ntof-gamma-flash.html), built f
 - Not affected: the conclusion that fast-neutron secondaries deposit the charge, since it rests on timing, the size of the deposits and the lead test. The gas gain and the charge per flash.
 - Ledger: `docs/detector_spec/CHANGES_2026-12-14.md`.
 
+## Correction of 2026-12-27: 100 000 protons per FLUKA run, not 50 000
+
+The scripts divided the Phase-4 FLUKA dump by 50 000 protons per run. n_TOF's output files say 100 000. All numbers "with the
+absolute normalisation of the FLUKA files" were 2 times too high. With the right number our transport agrees with n_TOF's own simulated
+flux to 1–6 % from 0.1 eV to 200 MeV (`$WORK_DATA/ntof_pass2/holistic3/beamsim/FINDINGS.txt`).
+
+- Not affected: numbers scaled to the measured neutron flux (× 0.43), shapes, ratios, gains, and the conclusion that fast neutrons make the flash.
+- Affected: the upper ends of the simulated charge. The earlier statement that simulation and measurement overlap is withdrawn.
+- The constants are corrected in `source_terms/fluka_dump.py` and `hall_g4/make_source.py`. The files on disk were not made again and keep the old
+  scale, so `SCALE = 0.43` stays right for them. New files need 0.86.
+- Not yet corrected: the text and the budget figure of `report.html` (`make_report.py`) and the published site note.
+
 ## The question
 
 At every proton pulse each Micromegas chamber at n_TOF receives a large prompt burst of ionisation, which we call
@@ -38,8 +50,9 @@ The dataset is final. Every answer comes from existing data, simulation and the 
   at 540 V and 2.3e4 in C at 525 V (first absolute gain of these chambers, from cosmic muons).
 - The evidence for neutrons: 72 % of the charge arrives 50–400 ns after the photons; the individual deposits are
   2e3–9e3 electrons (10–30 muon crossings each); 20 mm of lead in the beam lowers the charge to 0.79 only.
-- The simulation chain (FLUKA target → Geant4 collimator and hall → Geant4 chambers) gives 1.7e7–3.9e7 electrons
-  with the capsule (measured 3.5e7) and 0.7e7–1.6e7 with no target (measured 2.3e7).
+- The simulation chain (FLUKA target → Geant4 collimator and hall → Geant4 chambers) gives 1.7e7–1.9e7 electrons
+  with the capsule (measured 3.5e7) and 0.7e7–0.8e7 with no target (measured 2.3e7, 1.5e7–3.4e7). The simulation is
+  therefore too low by about 1.8–2.1 and 2.8–3.3 (corrected on 2026-12-27, see below).
 - Each DREAM channel receives about 120 pC, 200 times its range. The amplifier removes charge at tens of nA, so
   the channel is blind for 4 ms (parasitic pulse) to 10 ms (dedicated pulse). The charge on the resistive anode
   lowers the gain by a few percent for tens of ms.
