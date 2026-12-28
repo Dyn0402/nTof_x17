@@ -1,0 +1,23 @@
+# test2: 8 jobs, EAR2 room model in Geant4 (nTof_x17 holistic3/room)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/run_room.sh
+arguments  = $(tag) $(n) $(seed) $(emin) $(emax) $(target) $(room) /eos/experiment/ntof/data/x17/full_sim/room_1227/test2 $(opt)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/test2/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/test2/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/test2/logs/test2.log
++JobFlavour = "tomorrow"
+request_cpus = 1
+request_memory = 2800
+max_materialize = 20
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,n,seed,emin,emax,target,room,opt from (
+  rn_no_ins 150000 1227101 0.001 2e9 none room_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_no_nopb 150000 1227102 0.001 2e9 none room_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack
+  rn_he_ins 150000 1227103 0.001 2e9 3he room_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rg_no_ins 1500000 1227104 1e4 2e9 none room_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--halo-type@g
+  bg_no_ins 1500000 1227105 1e4 2e9 none room_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+  bg_he_ins 1500000 1227106 1e4 2e9 3he room_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+  b4n_th 600000 1227107 0.001 2 b4c room_0801_b4c.txt none
+  o3_th 3000000 1227108 0.001 2 3he none none
+)

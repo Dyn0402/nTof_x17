@@ -1,0 +1,32 @@
+ROLE holder -- THE B4C DISC AND ITS HOLDER                                                     2026-12-27
+(M) measured on photos, (I) inferred, (A) assumed.
+
+ANSWER
+ 1. Disc: diameter 60.5 +- 1.5 mm (M), thickness 2.40 +- 0.15 mm (M, Nov and May), so the 2.5 mm disc of the logbook. Mass 18.1 g with 2.52 g/cm3 (A). 90 and 120 mm are excluded.
+ 2. Holder: ONE carbon-fibre plate, about 82 x 82 mm with cut corners, round opening 65 +- 1.5 mm, narrowest web 6-7 mm. Same piece in Nov, Feb, May and July (same slit, same pair of holes, same broken corner).
+ 3. Plate thickness 0.95 +- 0.20 mm (M, visible edge). 1.5 mm is disfavoured (2.7 sigma), 2 and 3 mm are excluded. Mass 3.6 +- 0.8 g, carbon 0.135 +- 0.029 g/cm2 (material values A).
+ 4. The "coppery ring" is an orange polyimide-like film under the plate (I, from colour and transparency in July), not copper. Inside it a clear plastic ring with small tabs holds the disc.
+ 5. July: the plate is clamped by a 20 mm washer on a 20 mm aluminium bar. The bar sits on an upright M8 rod on a bolt of the pipe flange. Rod and bar are the "two metal sticks" (I). They are outside r = 22 mm.
+ 6. Position in the photo of 14 July 18:07: disc centre 21 +- 5 mm from the flange axis, towards chamber B, 509 +- 15 mm above the flange.
+ 7. The 478 keV share 0.42 +- 0.06 needs 31.4 +- 1.3 mm for this diameter. The photo gives a share of 0.78 (0.58-0.92). This is a tension of about 2 sigma.
+ 8. Carbon seen by the fast beam (beam average, mg/cm2): photo position disc 119, plate 12; at 32 mm disc 73, plate 45. The disc is therefore the larger carbon target in both cases.
+
+HOW
+ Diameter. (a) Joint fit of 4 direct views and 2 mirror images in window A (mirror.py): 61.5 +- 0.6 stat; variants 60.1 to 62.1. Fixed 75.6 mm costs +490 in chi2, 90.7 mm +2160 (dof 227, chi2/dof 1.8).
+   (b) Hardware at the same depth: 20 mm bar and 20 mm washer by automatic edges 58.2 and 58.6; washer and bar by eye 60; M8 nut 61. The 25 and 30 mm hardware families fit the same ratios (D 75 and 91), and only (a) excludes them.
+   The earlier 64 +- 3 agrees. The ~120 mm of PHOTOS_FLOOR.md took the disc to lie on the flange; it hangs 0.5 m above it, nearer to the camera.
+ Thickness of the plate. Dark cut edge, half-level width: Nov 1.02 and 0.81, May 0.70 and 0.81, Feb 1.05 (by eye) mm. Check on the disc rim with the same scale: 2.44 and 2.36 mm.
+ Mechanics (mech.py; beam estimate, handbook values A). Woven plate, 0.95 mm: sag under the disc 0.12 mm (fibres along) to 0.5 mm (45 deg), hand force to break 24-72 N at a bend radius of ~4 cm.
+   0.5 mm sags 0.8-3 mm; 2 mm sags 0.01-0.05 mm and needs 100-320 N. "Bends a bit, snaps with a hard bend" allows ~0.4-1.2 mm woven. One-directional fibre across the bend would break with a few N, so that is unlikely.
+   This argument is weak (a memory, unknown lay-up, existing cracks). It supports the edge measurement and speaks against 2 mm or more; alone it does not separate 0.6 from 1.2 mm.
+
+TABLES: share.csv (share against offset and diameter), mass.csv (masses in r < 22 mm and beam averages), mech.csv. FIGURE: fig_holder.png (outline with the beam; edge thicknesses).
+
+WHAT COULD STILL BE WRONG
+ - The photo was taken before the white cap came off and before the beam (about 20:00). The arm may have been turned or bumped. The photo offset is not proven for the run; the 478 keV offset is measured during the run.
+ - The beam is assumed to be on the flange axis. In May the disc was found off the beam, "aligned on the reflected laser" (logbook).
+ - Offset variants of the fit range from 18 to 24 mm; the direction between hall x -14 to -28 and z -12 to +11. The corners of the window frame fit only to 20-45 px, so I use 5 mm and not the 1.9 mm of the fit.
+ - July thickness of plate and disc is not visible from above. Same plate (M); the 2.5 mm disc is from the logbook.
+ - Resin fraction, density, film thickness and mass of the clear ring are assumed. A clear film below the disc cannot be excluded (50 um would be 7 mg/cm2).
+ - Boron: a disc of 1.9 x 2.5 mm (fastdata, open point 3) is excluded by the rim. That excess needs another cause.
+NOT DONE: no Geant4, no 12B yield (as asked); no finite-element model of the plate.

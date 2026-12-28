@@ -1,0 +1,2 @@
+cd /media/ucla/work/ntof_pass2/holistic3/fastdata/trk; PY=/home/dylan/PycharmProjects/nTof_x17/.venv/bin/python; export WFT_REPO=/tmp/fd_repo PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RERUN_CODE_COMMIT=d8edff1b
+fit(){ $PY /tmp/fd_repo/rerun/ntof/ntof_reco.py --run $1 --subrun $2 --arm $3 --bundle /media/ucla/work/ntof_pass1/bundles/pf/$3_E1_beam --base $PWD/runs/ --out out/$1_$2_$3.parquet --events events_$1_$2.txt --jobs 1 --seed waveform; }

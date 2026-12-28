@@ -1,0 +1,117 @@
+ROLE xs -- 12B yield: carbon wrap, cross section, Geant4.  28 December 2026, geometry WITHOUT the rear 2 mm Al sheet of the SiPM walls.  All yields per 7e12 protons.
+Every earlier table was made with the sheet and is superseded (copy: nosheet/FINDINGS_with_sheet_superseded.txt; it had C 1.96, A1 1.29, A2 0.97, B1 1.39, B2 1.29).
+
+ANSWER
+ 1 Without the sheet one 12B decay in the capsule gives 1.30 times more hardware triggers (simulated, Geant4 11.4.3, same points and numbers as before). The energy scale of the plastics was refitted without the sheet and stays the same within 0.2 % on average (1.2 % for single bars).
+ 2 The share of the triggers that comes from 12B outside the capsule was fitted again. The constraints do not all agree. Tracks, pairs of arms and tracked triggers give .15-.17, the runs without target .19-.22, P(wall | plastic) .22-.27. I do not average them. I carry .15-.26 as an explicit error.
+ 3 Measured: 699 decays for the drawn capsule (747 at a share of .15, 652 at .26), against 970 before. For A2 755, B2 715, A1 736, B1 705.
+ 4 Measured / predicted, 68 % (95 %). The share is flat between .15 and .26. The last column is the ratio at its two ends, with nothing else changed:
+     C   everything as drawn, 6.8 g                             1.42  1.14-1.77 (0.94-2.21)   1.6 sigma   1.51 ... 1.32
+     A1  drawn liner, ends as drawn, 12.5 g                     0.90  0.72-1.12 (0.58-1.41)  -0.5         0.96 ... 0.83
+     A2  drawn liner, ends as thick as the barrel, 17.0 g       0.67  0.53-0.86 (0.42-1.11)  -1.6         0.72 ... 0.63
+     B1  published liner, ends as published, 10.8 g             0.99  0.79-1.26 (0.63-1.60)   0.0         1.06 ... 0.92
+     B2  published liner, ends as thick as the barrel, 12.0 g   0.91  0.70-1.20 (0.55-1.59)  -0.4         0.97 ... 0.84
+ 5 The prediction equals the measurement at 10-11 g of fibre (9.2-11.8 g for shares .26 to .15 and four ways to add the fibre). Before it was 16-17 g. This is 3-4 g more than drawn.
+ 6 The liner: 12B does not choose it. All five shapes contain 1 in their 95 % range, also the drawn one. The drawn liner under a thick wrap (A2) is now 1.6 sigma low, and the drawn capsule (C) is 1.6 sigma high. Neither is excluded.
+ 7 The case to quote was chosen before, for reasons that do not use 12B, and I keep it: B2, 0.91 (0.70-1.20). The published build is the only documented one that fits the measured barrel. A2 stays the alternative, 0.67, because the only drawing with dimensions has the 21.2 mm liner. Both with equal weight: 0.78 (0.58-1.06; 95 % 0.45-1.45).
+ 8 So there is no longer a 12B excess for a capsule with the measured outside diameter. The old excess was mostly the sheet (factor 1.30), then the outside share (1.06).
+ 9 The yield no longer rises with the cut: 0 to +4 % between the hardware edges (2.4 MeV) and 4 MeV, and tracked triggers agree within 3 %. But it now falls by 3-7 % at 5 MeV and by 16-25 % at 6 MeV. A scale error of 1 % at 5 and 4 % at 6 MeV would do this; the scale is known to 2-3 % there. The cause is not established.
+10 The cross section moves every ratio by +15 % (0.87 +- 0.11 in the prediction) if the newest data are used: C 1.63, A1 1.03, A2 0.77, B1 1.14, B2 1.04. Pores or pure resin raise it by about 10 % (assumed), the cover by 2-3 % (contained).
+
+THE CAPSULE (unchanged, role ref3): barrel 25.3 +- 0.5 mm instead of 23.0, neck 11.8 +- 0.6 mm instead of 8.8 on the photos of 22 July. Liner, nose tip and length are not visible, so the amount of fibre is INFERRED.
+
+THE OUTSIDE SHARE (nosheet/shares.csv, fig_share.png; share of hardware-edge triggers, all arms)
+ constraint                              | plastic + liquid + vessel | all places        | status    | script
+ far tracks, refitted without the sheet  | .093                      | .157 (.150-.170)  | measured with Geant4 | far/fit.py, far/sysfit.py; chi2 109.5 -> 31.0 for 23
+ opposite arms / adjacent arms           | .102+-.011 / .099+-.015   | .17 with wall and chambers from the tracks | measured with Geant4 | twoarm.py; data from calo
+ hardware = tracked triggers in A and C  | -                         | .17 +- .02        | measured with Geant4 | meas.py; +-2 % on the track efficiency assumed
+ runs without target, six bars           | -                         | .186 +- .014; up to .22 with neutrons scattered by the target | measured, data only | targets.py
+ P(wall | plastic 3-9 MeV)               | .18                       | .22-.23; .27 with the chambers of the track fit | measured with Geant4 | pwall_data.py, pwall_fit.py
+ floor field of beamsim + scattered      | .13 (TENDL .07)           | .16 (TENDL .10)   | predicted, good to ~1.5-2 | halo.py
+ - Where they agree: the two pairs of arms now agree with each other. With the sheet Geant4 had opposite / adjacent .71 / .30 % for the plastics; without it 1.27 / 1.01 %; data .128 / .084 % of all triggers. So the data prefer the geometry without the sheet also here and in the far tracks.
+ - Where they disagree: 12B in plastics, liquids and vessels makes .09-.10 of the triggers from tracks and pairs, but .18 from P(wall). With the places of the track fit Geant4 gives P = .72, the data .573 (.561-.581 for the part that decays with 12B). Data then have about 1.9 times more plastic pulses without a wall pulse.
+ - P(wall) itself is consistent: with a share of .21 and a carbon-weighted field five bands between 3 and 7 MeV agree within 4 %. At .154 P is 11-14 % too low, at .25 it is 3-10 % too high.
+ - Possible reading, NOT TESTED: 12B in carbon behind the plastics that the model does not have. It makes plastic pulses without a wall pulse and few triggers. P(wall) would then be an upper limit. A loss of ~11 % of the wall pulses would do the same.
+ - The old .154 used one gain per arm and only arms A and C. With ref3's gain of each bar six bars give .186 (chi2 13.4 for 5, error scaled). A alone gives .16, C .21.
+
+THE FUNCTION, for any other profile (nosheet/fin/fibre_fn.py, fibre_fn.csv). V = fibre volume in cm3 at 1.55 g/cm3; parts by height above the capsule's centre: nose < -20 mm, barrel +-20, shoulder 20-35, neck > 35.
+ atoms per 7e12 p = sum of a V - b V^2      | nose 106.8, 0.81 | barrel 111.8, 1.64 | shoulder 120.9, 2.15 | neck 149.0, 8.04     (within 3 % of the ray sum; unchanged)
+ hardware triggers per 1000 decays and arm  | nose 25.5 | barrel 30.4 | shoulder 27.8 | neck 28.7 for the drawn volumes 0.73, 2.50, 0.76, 0.37; change per cm3 -0.22, -0.75, -1.64, -1.10
+ Atoms by part (nose / barrel / shoulder / neck): C 78 / 275 / 96 / 55 = 505;  A1 79 / 634 / 92 / 54 = 859;  A2 186 / 628 / 213 / 153 = 1179;  B1 110 / 432 / 128 / 78 = 749;  B2 124 / 432 / 145 / 140 = 840.
+
+ACCEPTANCE. Geant4 11.4.3, same seeds, points and numbers as with the sheet (drawn 6e5, others 3e5), mechanics table of MX17_Full_Geant main. Every log: 214 parts, "left out 30 that overlap", all 30 are brackets, no plate_out.
+ triggers per 1000 decays and arm at the hardware edges: drawn 28.96 (22.26 with the sheet, x1.30), A2 26.83 (19.89, x1.35), B2 28.3 (21.27, x1.33), published 25.0 mm 28.7 (21.93, x1.31).
+ against the drawn capsule (+-0.007): A2 0.926, B2 0.978, published 0.992. The function gives 0.932, 0.967, 0.980.
+ decays with the cut, share .186: drawn 716 (hw), 726 (3.3), 724 (4), 669 (5), 557 (6 MeV), 734 (tracked); A2 770, 792, 799, 742, 637, 791; B2 730, 745, 749, 693, 591, 748.
+ The four arms scatter by 12 % rms (drawn), 9 % (A2), 10 % (B2). A and D stay 20 % above B and C.
+ One mistake was found and repaired: my first runs of B2 and "published" had the drawn liner (wrap 16.6 instead of 12.0 g in the log). They are in nosheet/sim_wrongliner and not used.
+
+ERRORS of the ratio in % (A2 / B2): barrel diameter +-0.5 mm 10 / 16; nose fibre +-40 % (assumed, not visible) 6 / 6; beam offset 9 / 9; beam width 6 / 6; EAR1 11; cross-section shape 4; OUTSIDE SHARE 4 (flat .15-.26, so at most +-7); rest of the measured decays 9.4 (scale 5, arms 5, cut 4, transport 3, others 3); density and carbon 5; EAR2 flux 5; protons 2026 5.
+
+[line left out: it quotes an internal document]
+
+TABLE  what | size | status | consequence | source
+ prediction, drawn wrap, axis offset (10.9, 7.0) mm | 505 at 19.65 m (513 at 19.475 m) | calculated | ratio 1.39 with 699 decays, without the error sampling | new/prof12.py, new/final12.csv
+ uniform wrap needed on the drawn liner (WITH the sheet, superseded) | 2.0 mm (1.55-2.9) | inferred | 16 g | wrap.py, wrap_need.csv, fig_wrap.png
+ feedback of the wrap on the measured decays (WITH the sheet, superseded) | +0.135 per unit of relative wrap mass | simulated by role yield | 970 -> 1150 at 2.0 mm | holistic2/yield/poses.log
+ OD, 3 top photos of 10 August (not used before) | 25.9 +- 0.7 mm | measured | scale from chambers above and 285 mm flange below | aug10.py, bundle.py, bundle.csv
+ OD, 3 photos of 22 July | 25.2 +- 0.5 mm | measured | same fit | bundle.csv
+ common scale error of these six | +- 0.6 mm | estimated | the flange size left free comes out within 3 % of 285 mm | bundle.py
+ OD, capsule and 24 mm steel body on one tube, 10 August | 23.6 +- 1.0 mm | measured | equal horizontal distance is ASSUMED (+-80 mm) | nutcap.py
+ edge check: 17 mm gland under the steel body, same photo and method | 16.8 mm (17.0-18.4 expected, its rotation is unclear) | measured | blur does not widen edges; +-1 px on each side is +-0.3 mm on the wrap in the top photos | nutcap.py, read from nutcap.png
+ combination of the installed capsule | replaced by ref3: 25.3 +- 0.5 mm (22 July) | measured | drawn 23.0 disfavoured at 4.6 sigma of that error | ref3/FINDINGS.txt
+ neck OD | 10-12 mm, drawn 8.8 | measured | about twice the drawn fibre there; +20 % 12B if 1.85 mm on the neck only | wrap.py
+ [line left out: it quotes an internal document]
+ fibre for a burst at 1000 bar | 0.74 / 1.14 / 1.85 mm | calculated with three published burst results as calibration | no decision | budget.py, vessel.csv
+ EAR2 atoms per EAR1 atom | 0.87-1.08 of the mean at 14-100 MeV (read at 13 energies; single flux bins scatter by +-10 %, up to 1.16) | calculated | bounds every smooth shape | shapes.py, fig_sens.png
+ fold, EAR1 + data without Rimmer | 0.87 +- 0.11 (95 %: 0.66-1.07) | calculated, depends on a smoothness prior | prediction rather lower | xs_scan.csv, fig_xs.png
+ fold, data alone, no EAR1 | 0.67 (0.56-0.84) | calculated; above 28 MeV only one point at 90 MeV | the data expect 48 EAR1 atoms, EAR1 measured 68.5 | xs_scan.csv
+ fold, EAR1 alone, free shape | 0.99 +- 0.11 | calculated | | xs_scan.csv
+ EAR1 normalisation error | 10.6 % (7 % yield, 8 % weighting function) | read, 1604.05749 Sect. 5.4 | the 8 % was missing in the old budget | budget.py
+ EAR1 paper's TALYS-1.6 | 72 mb peak | digitised | above all 12B data at 19-25 MeV | xs_eval.csv
+ atoms of others at 0.9 mm | 8Li 65, 16N 26, 12B from oxygen 3, 9Li 1.4-2.6, 11Be 2-3, 8B 0.7-5, 12N 0.1 | calculated (ENDF or Geant4) | 8Li (0.84 s) looks flat in time | other_sources.csv
+ pi-, mu- capture | below ~5 atoms even without the sweeping magnet | estimated from role beamsim's 9e3 pi-, 1e3 mu-; capture shares from memory | negligible | BOARD, beamsim (3)
+
+DATA THAT FAVOUR A LARGER 12B CROSS SECTION: EAR1 activation; Kreger 1959 and Bobyr 1973 (2-2.5 x Rimmer at 16.5-18 MeV); Pillon 2017 and Wantz 2026 (35 mb, 2 x ENDF at 18-20 MeV); ENDF/B-VIII.0 above 20 MeV.
+DATA THAT FAVOUR A SMALLER ONE: Rimmer 1968, and with it ENDF/B-VIII.0 below 20 MeV, JENDL/HE and TENDL-2010; Wantz 2026 and Pillon 2017 against TALYS-1.6.
+NOT 12B: the n_TOF DE-E points (2507.11227) count all protons. Above 17.3 MeV they contain (n,pn) and must not be compared (2611.16075 says so too).
+
+GEANT4. The prediction multiplies an evaluated shape, scaled to EAR1, with the flux file and the ray-traced wrap (holistic2/yield/fold.py, ref_yield/fold_own.py). The simulation only places 12B decays and follows the electrons (--ion 5:12). No Geant4 cross section is used.
+ The EAR1 paper's Geant4 curves give 0.78 (Binary), 0.37 (Bertini), 0.42 (INCL++) of our EAR2 fold; version 11.4.3 gives 0.45 and 0.26. Any 12B that Geant4 makes itself (counters, room) is therefore too small by about 2-4. INCL++ of 11.4.3 was too slow to scan.
+ [line left out: it quotes an internal document]
+
+WHAT ELSE COULD WEIGH THE WRAP
+ (with the sheet, not repeated) electron absorption per arm: a wrap of 1.6 x the mass makes the arms agree better (rms 13 -> 10 % at 10 MeV, 8 -> 6.5 % at 12 MeV). It favours a heavier wrap weakly and excludes nothing.
+ B4C / capsule 12B ratio: see fastdata/FINDINGS.txt section 1b (1.05 without the sheet).  Older text: it decides nothing. The carbon in the frame of the disc is unknown, and the fast part / prediction runs from 0.98 to 4.9 with the frame assumed (fastdata/FINDINGS.txt). An earlier preference of ~2 sigma for flux x cross section is withdrawn by that role.
+ 28Al / 12B, scattering of 12B tracks, thermal scattering by the hydrogen of the wrap: I did not test them. 28Al would weigh the liner and the wrap together with a slow-to-fast flux ratio.
+ Two arms of the question stay open with the photos: the bore (20 mm) and the liner (0.6 mm) are from the drawing only.
+
+ERRORS I MADE AND CORRECTED: my board posts of 15:55 and 16:20 gave 25.0 +- 0.5 mm. The error was too small, because all photos shared the scale of the chambers.
+
+THE SAME CAPSULE? The photos of 22 July and of 10 August 09:23 show it in place, with the same tube and tape. Production ran from 15 July to 10 August. No photo of 15-21 July shows it.
+
+OPEN, with the test on existing material
+ 0) why P(wall) asks for twice the 12B in the counters that tracks and pairs of arms give. Test: plastic pulses without a wall pulse in the runs without target, per bar and with 12B timing; and one Geant4 run with 12B in light guides and holders.
+ 0b) why the yield falls above 5 MeV. Test: escale's 12B spectrum above 5 MeV, bar by bar, with the scale left free and the outside share fixed.
+ a) which wrap: Dylan or the makers (INFN Legnaro, Compositex) can say how many layers the installed capsule has, its mass, and whether tape or resin was added. This one number decides.
+ b) 28Al / 12B: not tested. 24Na, which would test the fast flux without carbon, is not measurable: -1300 +- 2800 atoms against 1550 expected (role fastdata).
+ c) B4C could be used again only if a document or person gives the carbon of the disc's frame.
+ d) liner diameter, nose and length of the 3He capsule, and the kind of cover on it: no photo shows them.
+
+NOT DONE: JEFF, TENDL-2023 and ENDF/B-VIII.1 were not opened (2611.16075 states VIII.1 is unchanged). Wantz 2026 total is read from the figure by eye (+-0.6 mb).  Tapes, glue and beam windows were not folded one by one.
+VARIANTS TRIED without the sheet: 2 energy scales, 5 shares, 5 cuts and tracked triggers, 13 far-track fits, 5 time fits of P(wall), 3 mixtures of places, 4 cuts without target.
+VARIANTS TRIED before: 8 cross-section fits, 2 wrap shapes, 3 photo sets, 12 capsule shapes, 7 of them in Geant4, 3 strength calibrations.
+
+FIGURES
+ fig_share.png   Left: outside share from each constraint; the grey band is the range carried. Right: decays against the energy cut without the sheet for two shares, and with the sheet.
+ fig_wrap.png  With the sheet, superseded: predicted and measured 12B against the wrap thickness.
+ fig_od.png    My earlier diameters from the photos and the documents. Superseded by ref3; kept for the record.
+ fig_xs.png    12C(n,p)12B data, evaluations and Geant4 models. The band is what EAR1 and the data allow together.
+ fig_sens.png  Share of 12B made below each energy in EAR1 and EAR2, and their ratio.
+ fig_budget.png  Measured / predicted for the five capsules. Filled: EAR1 with the TALYS shape. Open: EAR1 and modern data. Bars 68 %, thin lines 95 %.
+ fig_profile12.png  Top: outside of the five capsules, with the diameters from the photos. Bottom: predicted 12B by part.
+ fig_budget_uniform.png  The earlier budget with uniform wraps (superseded).
+SCRIPTS without the sheet (nosheet/): run.sh, run_pub.sh, jobs.txt, targets.py, escale/, pwall_data.py, pwall_fit.py, pwall_bands.py, halo.py, twoarm.py, far/, shares.py, meas.py, final.sh, fin/, figshare.py.
+NOT DONE without the sheet: the wall energy scale was not refitted; the pose of the capsule was not fitted again; the 12B classes were simulated with the drawn capsule only.
+SCRIPTS with the sheet (new/): prof12.py, mkvert.py, run12b.sh, run12c.sh, decays12.py, fibre_fn.py, final12.py; Geant4 change DetectorConstruction_xs.cc.
+INTERNAL, not for the repo or the public: zip/, ph/, am/, indico_txt/, and every crop, corner, cap, cell and mask picture (photos and slides).

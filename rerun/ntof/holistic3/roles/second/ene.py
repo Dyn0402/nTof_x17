@@ -1,0 +1,11 @@
+"""ene.py -- energy of the event: pairs per tracked event in 7 quantile bins of the plastic amplitude and of the wall amplitude, data (randoms scaled to 1 total) against truth pairs > 24 mm of geant's 12B sample (response assumed not to depend on them) -> ene.csv"""
+from lib2 import *; import glob,os; G=W2+'holistic2/geant/'; T=pd.read_parquet(G+'dig/truth_normal.parquet'); F=sorted(glob.glob(G+'sim/prod/*_arms.parquet')); A=[]
+for j,f in enumerate(F): x=pd.read_parquet(f,columns=['event','arm','g0','g1','g2','g3','pL','pR']); x=x[x.arm>=2]; x['job']=j; A.append(x)
+T=T.merge(pd.concat(A),on=['job','event','arm'],how='left'); assert os.path.basename(F[0])[:-13]==T[T.job==0].tag.iloc[0]; T['pl']=T.pL+T.pR; T['wa']=T[['g0','g1','g2','g3']].sum(axis=1); T['p2']=(T.kind=='pair')&(T.s>24); w='w_10.9_7'
+b=pd.read_parquet(S+'trk_beam.parquet',columns=['arm','trig_this_arm','tag','event_id','plastic_mv_this_arm','wall_mv_this_arm']); b=b[b.trig_this_arm.fillna(False).astype(bool)].drop_duplicates(['arm','tag','event_id']); D=pd.read_parquet(S+'pairs_beam.parquet'); D=D[D.kept&(D.sep>24)]; O=pd.read_csv(S+'norm.csv').set_index(['arm','half']); R=[]
+for a in 'AC':
+    t=T[(T.arm==G4[a])]; e=b[b.arm==a].set_index(['tag','event_id']); d=D[D.arm==a].set_index(['tag','event_id']); two=e.index.isin(d.index); rn={'A':.83,'C':.74}[a]*O.rand[a,'all']+.005*O.per1e5[a,'off']
+    for v,s in (('plastic_mv_this_arm','pl'),('wall_mv_this_arm','wa')):
+        qs=np.linspace(0,1,8); x=e[v].astype(float); q=x.quantile(qs).to_numpy(); q[-1]+=1; k=np.histogram(x[two],q)[0]; n=np.histogram(x,q)[0]; o=t.sort_values(s); cw=o[w].cumsum()/o[w].sum(); bn=np.clip((cw*7).astype(int),0,6); m=1e5*o[w][o.p2].groupby(bn[o.p2]).sum()/(o[w].groupby(bn).sum()); em=1e5*np.sqrt((o[w][o.p2]**2).groupby(bn[o.p2]).sum())/(o[w].groupby(bn).sum()); y=1e5*k/n-rn; ey=1e5*k**.5/n; c=(y/m.to_numpy()); print(a,v,'data',y.round(0),'+-',ey.round(0),'truth',m.round(0).tolist(),'ratio/mean',(c/np.average(y.sum()/m.sum())).round(2),'+-',(c/(y.sum()/m.sum())*np.hypot(ey/y,em/m)).round(2).tolist())
+        for i in range(7): R.append(dict(arm=a,var=v,bin=i,data=y[i],err=ey[i],truth=m.iloc[i],truth_err=em.iloc[i]))
+pd.DataFrame(R).to_csv(S+'ene.csv',index=False)

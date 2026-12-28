@@ -5,8 +5,9 @@ the **material budget around the detectors for the background analysis**.
 
 ## Frame (mm), the same as `COORDINATES.md`
 - +y is the beam direction, up. +x is north. +z is east. The frame is right-handed.
-- The origin is the station centre (the nominal capsule position), on the beam axis. The flight path there is 19.5 m
-  in our code, so a FLUKA/transport height L (m from the spallation target) maps to y = (L - 19.5) * 1000, to be checked.
+- The origin is the station centre (the nominal capsule position), on the beam axis. It is 19.685 m above the
+  centre of the spallation target (28 Dec 2026, resonances of Br and Al, `rerun/ntof/holistic3/roles/flight/`), so a FLUKA/transport height L maps to
+  y = (L - 19.685) * 1000. The floor is at 18.17 +- 0.04 m, the capsule in the beam at 19.65 +- 0.03 m. The 19.5 m of the code is a time-of-flight length.
 - Arms: A at +z (east), B at -x (south), C at -z (west), D at +x (north).
 - Dates are ISO (2026-07-14). Photo names carry **UTC**; local time at CERN was UTC+2.
 

@@ -1,0 +1,168 @@
+FINDINGS, role ref3 (independent referee), 27 December 2026.   Folder F = /media/ucla/work/ntof_pass2/holistic3/ref3/
+
+UPDATE 2 (night): THE PIECES SEPARATED.  Valid for the 3He capsule is ONLY this part (and parts B and C at the end).
+Three objects: (a) the piece of March and May, (b) the target of 10-14 July ("MArEx"), (c) the 3He capsule, 15 July - 10 August, photos of 22 July and 10 August.
+WITHDRAWN: all averages of May and July: 24.6 +- 0.6 mm, 24.1/25.0/25.1/12.6 mm, length 99.4 mm, 33.5 cm3, 17.6 +- 3.1 g, "extra 11 +- 3 g", and "same piece, very probably".
+M = measured, I = inferred, A = assumed.
+
+1. THE 3He CAPSULE ALONE (new2/julonly.py; the four photos of 22 July, all from above. Two camera fits are used. The third one, with fixed principal points, fits badly, rms 7 px, and is not used.)
+   Barrel, mean over 42 mm of height     25.3 +- 0.5 mm (M) (25.5, 25.3; earlier with four heights 25.2)
+   Profile (M, +-0.5 common, +-0.3 each) nose-end bulge 26.4, waist 24.5, shoulder 26.0 mm
+   Neck where visible (M)                11.8 +- 0.6 mm (drawn 8.8)
+   Outside volume of the visible 60 mm   29.9 +- 1.3 cm3 (M)
+   UNKNOWN: the nose tip (hidden behind the bulge from above; in 0810_071953439 it lies inside the outline), so the whole length, the shape of the nose, the total volume and the fibre in the nose. The upper end of the neck is seen but not measured well.
+   My sentence "the nose is a blunt cone" holds for the March/May piece only.
+   The lower ~2/3 of this capsule carries a smooth, partly clear cover with wrinkles (0810_071953439, fig_3he_22july.png). It looks like tape or film (I). Its thickness is not known and is contained in the 25.3 mm. So the fibre below is an upper value.
+   Fibre (I), 1.5 g/cm3 (A), the same thickness all over (A; the neck gives 2.4 mm on the drawn neck, so this is plausible there)
+                                          | drawn liner, 21.2 mm | published: 0.5 mm Al + 1.2 mm fibre, 25 mm taken as the outside, liner 22.6 mm (A)
+     wrap on the barrel                   | 2.05 +- 0.25 mm      | 1.35 +- 0.25 mm (published 1.2)
+     fibre section over the drawn one     | 2.4 +- 0.3           | 1.6 +- 0.3
+     mass on the 40 mm barrel             | 9.0 +- 1.3 g         | 6.1 +- 1.3 g   (drawn 3.75 g)
+     whole outside volume                 | 32.9 +- 1.5 cm3      | 32.2 +- 1.5 cm3
+     whole fibre mass                     | 16.6 +- 2.4 g        | 11 +- 2.3 g    (drawn 6.5 g)
+     extra over the drawing               | 10 +- 2.5 g          | 4.5 +- 2.3 g
+   The errors do not contain the unknown nose. If 25 mm in the paper were the liner, the outside would be 27.4 mm. That is excluded at 4 sigma.
+
+2. THE TARGET OF 10 JULY IS NOT THE PIECE OF MARCH/MAY (M). It is a round, dark object of 46 +- 3 mm diameter (new2/m3.py, two photos with the 16 mm lens; ear2_room has 43 mm). It hangs from strings on a thin metal tube with a pale joint; a paper tag with a bar code is on the tube.
+   The March/May piece is 24 mm thick and 97 mm long. Seen from its end it would be 24 mm wide.
+   The published MArEX vessel is a SPHERE of 40 mm inner diameter with 0.6 mm alloy and 1.2 mm fibre in the middle, so 43.6 mm outside (arXiv:2601.01168, Table 1 and Fig. 6, read through a web tool). This agrees with the object of 10 July.
+   [line left out: it quotes an internal document]
+   One first estimate gave 36 mm. It used the wrong lens and is void.
+
+3. IS THE 3He CAPSULE THE PIECE OF MARCH/MAY?  THE PICTURES CANNOT DECIDE. Likelihood ratio about 3 : 1 for two pieces, range 1 - 10 (I, my judgement on the priors below).
+   Size: July is 5.3-6.0 % larger. The errors are 2.0 % (July) and 1.5 % (May), so 2.2 sigma. If two hand-wound pieces scatter by 4 % (A), this alone favours two pieces by 3 : 1.
+   Shape with free scale: the May profile fits July as well as a free profile (1.6-1.75 against 1.2-1.6 px rms; the same waist of ~5 %). It also fits the outline of 10 August to 1.9 px. This favours one piece only weakly (2-3 : 1), because the same mould and winding give the same shape.
+     The photos do not fix the length: stretching the May shape by 5 to 30 % along the axis fits equally well.
+   Tube: May 2.5 +- 0.2 mm, July 2.9 +- 0.25 mm. Both pale metal. 1.3 sigma, no information.
+   Neck: July 11.8 +- 0.6, May 11.9 at the same place. No information.
+   Surface: the May piece is rough all over and has no cover; the 3He capsule has one. A cover can have been put on between May and July, so this favours two pieces by ~2 : 1 at most (A). A cover would also explain part of the larger diameter.
+   Outside the pictures: the May logbook says "the carbon capsule will be full of He3 in July". That favours one piece. It is a plan, not a record.
+
+[line left out: it quotes an internal document]
+
+Figures: fig_3he_22july.png, fig_10july_target.png. fig_profile_may.png and fig_views_may_slide.png show the March/May piece.
+OPEN: nose and length of the 3He capsule; the cover (material, thickness; whether it holds the bromine is a guess that nothing here tests); liner and layers (makers).
+
+==================== UPDATE 1 (evening): measurements of the MARCH/MAY PIECE only. Its columns "May and July", the masses made from them, and item 1 "same piece" are WITHDRAWN ====================
+
+[line left out: it quotes an internal document]
+M = measured, I = inferred, A = assumed. Photos are not public.
+
+METHOD (M). Two photos of 15 May, 2 s apart (0515_155315127 = A, 0515_155317332 = B), seen from 0.55 and 0.7 m, cameras ~0.3 m apart. The scale is the 440 mm gas frame behind the capsule: 16 and 16 of its screws (55 mm pitch,
+ pattern read from 0301_121418926, where the whole frame is visible). Poses, focal length, principal points and the capsule as a body of revolution are fitted together (new/joint.py). Screws fit to 1.5 and 2.0 px, outline to 1.4 and 1.8 px (0.3-0.4 mm).
+ The fitted focal length is 3132 px, EXIF gives 3145. The other five photos are used for the shape only (width over length, new/ratio.py, new/sil7.py).
+ First version (new/prof.py, poses fixed from the screws alone): barrel 24.4 mm, but the two outlines were shifted by 2.5 mm along the axis. The joint fit removes this. Ten variants of the joint fit give 24.05-24.30 mm.
+
+1. SAME PIECE?  Yes, very probably (I). The July outlines (4 photos) are fitted by the May profile with one free scale factor as well as by a free profile (rms 1.6-1.75 px against 1.6-2.0): waist, thicker shoulder and nose end are the same (new/july.py).
+   The factor is 1.055 (1.053, 1.060), not 1. So July reads 5 % larger, 1.8-2 sigma of the two errors. I take this as a scale error of one or both sets, not as a change of the piece.
+   The logbook of May says that the carbon capsule will be filled with 3He in July. Single lumps could NOT be matched: July shows the piece from below and with other light.
+   My earlier "rounded end" was an effect of the view from below. The nose is a blunt cone.
+
+2. OUTSIDE DIAMETER (M), mm          | May, joint fit | May and July together (x 1.022)
+   5 / 10 mm from the nose tip       | 11.8 / 18.9    | 12.1 / 19.3
+   nose end of the barrel (17-23 mm) | 24.5           | 25.1
+   waist (30-46 mm)                  | 23.5           | 24.1
+   shoulder (53-63 mm)               | 24.5           | 25.0
+   barrel, mean (17-62 mm)           | 24.1 +- 0.4    | 24.6 +- 0.6
+   neck (79-92 mm)                   | 12.4 +- 0.5    | 12.6 (drawn 8.8)
+   whole length                      | 97.3 +- 1.5    | 99.4 +- 2 (drawn 86.9)
+   Errors: clicks 0.2 (30 random repeats), scale and frame 1 % (0.25), choice of edge 0.2. The 0.6 covers the difference between the two sets.
+   Round the piece: A and B, seen from different sides, differ by 0.3-0.5 mm in the barrel, by up to 2 mm at the nose end (23.5 / 25.4 at 25 mm) and ~1 mm at the neck. Lumps along the outline are 0.3-0.4 mm.
+   The earlier 25.2 +- 0.5 mm (July alone) should be replaced by 24.6 +- 0.6 mm. 23.0 mm for the barrel is disfavoured by 2.7 sigma in each reading, but the waist (23.5 in May) is only 0.5 mm above the drawing.
+
+3. FIBRE (I; needs the drawn liner, 21.2 mm, 86 mm long, 21.8 cm3)
+                                     | drawn | May          | May and July
+   outside volume, cm3               | 26.2  | 31.4 +- 1.5  | 33.5 +- 2.1
+   wrap volume, cm3                  | 4.4   | 9.6 +- 1.6   | 11.7 +- 2.1
+     of this on the 40 mm barrel     | 2.5   | 4.1 +- 0.6   | 4.9 +- 0.8
+     nose, shoulder and neck         | 1.9   | 5.5          | 6.8
+   mass at 1.5 g/cm3, g              | 6.5   | 14.4 +- 2.4  | 17.6 +- 3.1
+   extra mass, g                     | -     | 8 +- 2.5     | 11 +- 3
+   The barrel has 1.6-2 times the drawn wrap (mean 1.45 and 1.7 mm thick, 1.15-1.4 mm at the waist), the ends have ~3-3.5 times. The extra ~10-12 mm of length is fibre or resin beyond the nose and round the tube joint.
+   How it divides between nose and tube end cannot be seen, because the liner is hidden. Placing the liner 5-6 mm behind the tip fits the shoulder.
+   So the total mass of the uniform 2.0 mm wrap (16 g) is about right, but it sits differently: less on the barrel, more at the ends. The beam runs along the axis, so nose fibre is in the beam.
+   Limits: 1.5 g/cm3 is the density of the drawn wrap (A); pores or pure resin lower the mass by perhaps 10-20 %. A larger liner lowers the wrap: with 1.2 mm of fibre on the barrel the liner would be 21.7-22.2 mm and the wrap 8.6-9.6 cm3 (13-14 g).
+   So even then the fibre is ~2 times the drawn mass, because of the ends. This makes the conclusion "about twice the drawn fibre" less dependent on the liner than I said before.
+   The 12B prediction was not recomputed for this shape.
+
+[line left out: it quotes an internal document]
+   [line left out: it quotes an internal document]
+   [line left out: it quotes an internal document]
+   [line left out: it quotes an internal document]
+   [line left out: it quotes an internal document]
+
+[line left out: it quotes an internal document]
+OPEN: liner diameter and layers of the installed piece (makers); why July reads 5 % larger than May; nose against tube end.
+
+==================== EARLIER PART (afternoon) ====================
+M = measured by me, S = simulated, I = inferred, A = assumed, R = read in a document I opened.
+Order of work: capsule diameter measured before xs/FINDINGS.txt and the board were opened. For the height I had read flight's result and code before my own fit
+(the task text gives 19.65 m), so that check is independent in run, data reduction, cross-section handling and fit, but not blind.
+
+VERDICTS
+ A  Outside diameter: CONFIRMED, with a slightly larger value. Mine 25.2 +- 0.5 mm (xs: 24.8 +- 0.7; its 22 July photos alone 25.2 +- 0.5). 23.0 mm is excluded (> 4 sigma by the budget below; I would say < 1 % with room for a blunder).
+    "The wrap is therefore ~2 mm" is only INFERRED: it needs the drawn liner of 21.2 mm. The photos see the outer surface, nothing else.
+ B  Height 19.65 m: CONFIRMED. Mine 19.657 +- 0.004 (fit) +- 0.03 m (system) in run 224600, which flight did not use. The element is bromine. Using 19.65 m for the beam size and 19.5 m for the energy is legitimate.
+ C  Bromine cannot weigh the wrap. It is not known what fraction of the resin is bromine. The amount itself is less certain than quoted: Br/Al = 0.011 +- 0.004, not 0.007 +- 0.002.
+
+A. DIAMETER
+ Method (M). Structure from motion on four photos of 22 July (about 1600-1700 matched points, mirror images in the Mylar removed, principal point free, one focal length). Scale from the aluminium gas frames (440 mm bars).
+ The capsule is fitted as a body of revolution: every edge ray must touch it. So the depth comes from the capsule itself, seen from four sides. (sfm3.py, ba5.py, ba6.py, capfit.py, capsum.py)
+ height y (mm)      | -52        | -42        | -32        | -22        | mean
+ OD, 2 camera fits  | 25.8       | 24.85      | 24.6       | 25.55      | 25.2   (80 variants: 25.0-25.4)
+ by photo, left + right width: 25.7, 25.3, 25.5, 24.95 (perphoto.py). They do not depend on the fitted sideways position.
+ A diameter of 23.0 mm would need every edge to be wrong by 4.5 px on each side; the edge finder repeats to < 1 px. See fig_capsule_od.png.
+ Error budget: scale 1 % (0.25), edge +-0.5 px a side (0.3), camera fit 0.15, choice of points 0.2 -> 0.45, quoted 0.5.
+ VALIDATION on a known object: the SITEC steel body hangs on the same tube, about 0.5 m above. Same cameras, corner edges clicked by eye: 23.8 +- 0.25 mm across flats, catalogue 24. (nutfit.py) Its catalogue size was itself identified from photos (role r2_he3; next sizes are 22 and 27).
+ [line left out: it quotes an internal document]
+ Weak points: my first bundle fits, with mirror images and a fixed principal point, missed the known corners by 30-60 px. Two frame corners near the lower image edge still miss by up to 35 px and are left out in one of the two camera fits.
+   The rolling-shutter fit did not converge and is not used. The photo in the fifth position (081103294) and those of 10 August were not used.
+ Is the surface carbon? It is a mottled, matt dark surface that runs without a step over barrel, shoulder and neck; the lower end is smooth. I see no reflection at the measured edges. Tape or a thick resin skin CANNOT be excluded from the pictures.
+ WAIST (M): both shoulders are ~1 mm thicker than the middle. (I) This is the pattern of more layers at the ends. The MArEX vessel of the same group has it by design: 4 layers (1.2 mm) in the middle, 6 (1.8 mm) at both ends (R, arXiv:2601.01168, Sect. 4).
+
+ What it means for the wrap (I)
+   liner 21.2 mm as drawn       | barrel mean 2.0 +- 0.25 mm; middle ~1.75, shoulders ~2.25; fibre cross-section 2.3 +- 0.35 times the drawn one
+   liner larger than drawn      | arXiv:2601.01168 p. 3 describes the X17 vessel as "25 mm diameter and 85 mm length ... 0.5 mm of Al-Sc alloy and 1.2 mm" fibre, still "under designing and testing". If 25 mm is the outside, the bore is 21.6 mm and the wrap only 1.2 mm.
+   So the photo fits BOTH "2 mm on the drawn liner" and "1.2 mm on a larger liner". xs lists this paper but not this consequence. It is the main hole in the argument.
+ 12B with xs's own scan (wrap_scan.csv) x 0.98 for the height, and yield's feedback on the decays: measured/predicted 1.04 at 2.0 mm (0.94-1.15 for the diameter alone; ~0.8-1.35 with the other errors, I). At 1.2 mm about 1.5. I did not recompute the 12B prediction.
+ [line left out: it quotes an internal document]
+   [line left out: it quotes an internal document]
+   No photo of our bare liner and no document on the installed piece was found.
+ On xs's combination: the 23.6 +- 1.0 mm (10 August, capsule and nut assumed at one distance) pulls its mean down. I would drop it.
+
+B. HEIGHT
+ Own reduction of the official file of run 224600 (3494 pulses, plastics of all four arms; flash time = median per bunch and tree, spread 4 ns). (red.py -> h_224600_*.npz)
+ 1. Identification, scan over ~485 single isotopes and natural Br, Ag, Sb, height free between 18.3 and 20.6 m, one amplitude each (scan.py, arm A):
+      65-300 us              : Br gains 4923 in chi2 at 19.66 m; best other single isotope 108Pd 3664 (at 18.90 m). Most of its gain is the one strong peak.
+      74-203 us, 35.8 eV peak left out: Br again first, 805, again at 19.66 m; 81Br alone 622 at 19.66 m; best other 198Pt 477 at 19.14 m.
+    Both isotopes agree on the same height. No other element does this. Elements were tested as single isotopes, not as natural mixtures, except Br, Ag and Sb.
+    Energies used (G4NDL 4.7.1): 79Br 35.8, 53.7, 238.9, 318.6 eV; 81Br 101.2, 135.6 eV.
+ 2. Height, four arms together (height.py, fig_bromine.png): 19.661, 19.663, 19.662, 19.650, 19.645, 19.661 m. Common 19.657 +- 0.004, rms 0.007 m. By arm A 19.655, B 19.659, C 19.669, D 19.655.
+ 3. Time zero free: 53 +- 76 ns, height 19.665 +- 0.013 m. A 0.1 us error is 0.8 cm at 35.8 eV and 2.5 cm at 319 eV.
+ 4. Moderation length: the sign is right. The neutron leaves the moderator face 0.36 m above the target centre and needs only the equivalent of ~0.08-0.1 m to get out, so v x t is 0.28 m (most probable) SHORTER than the height.
+    n_TOF's Lambda2D file gives the same 0.1 m (I read it separately). The whole height rests on FLUKA for these 0.28 m; the +-0.02-0.03 m is a judgement, not a measurement.
+ 5. Path from capsule to counters: gammas, < 0.7 m, 2 ns, < 0.1 mm equivalent for 35.8 eV. Negligible.
+ 6. Is the bromine at the capsule? (I, strong) A scattered path to the chambers (+0.24 m) would put the capsule at 19.41 m; the silicon chain gives 19.59 +- 0.06. The Br peaks are absent with Marex (35.8 eV: 0.02 +- 0.06 per pulse against 10.8-11.6) and without target (0.05 +- 0.03).
+ 7. Silicon monitor: my fit of flight's 210-run histogram gives 18.91 m (Mn) and 18.98 m (Al) (flight 18.895, 18.949). With the drawing (0.18 +- 0.02) and photos (0.546) the capsule is at 19.59-19.62 +- 0.06 m. It SUPPORTS 19.65 at 0.5-1 sigma and disfavours 19.5 m only by ~1.5-2 sigma. It is not a second precise measurement, and it shares the FLUKA length.
+ Two lengths: legitimate. 19.65 m is geometry (n_TOF's collimator file counts from the target centre). For the energy the effective length is 19.37 m (1 eV-1 keV) and 19.45 m (thermal, median). So 19.5 m gives energies 1.3 % and ~0.5 % too high. Harmless here; write both names in the code.
+ The error to avoid is to use 19.65 m as time-of-flight length: energies would be ~3 % too high.
+
+C. BROMINE AS A SCALE FOR THE WRAP: not feasible
+ 1. Amount. Br/Al by 3 resonances against Al 5.9 keV, > 25 mV: run 224600 0.013 +- 0.003, 224570 0.007 +- 0.001, 224672 0.021 +- 0.009. The Br peak is stable (10.7, 11.5, 13.1 per pulse); the Al peak is not (0.94 +- 0.15, 0.33 +- 0.15, 0.60 +- 0.14; chi2 ~9 for 2). flight used the run with the largest Al peak.
+    Together 0.011 +- 0.004 (error scaled). Its "+20 % thermal captures" becomes +20-45 %. (bral.py)
+ 2. For 13.3 g of aluminium this is ~0.4 g of bromine (0.3-0.6), if it sits where the aluminium sits. A resin content of 35 % (A) gives 2.3 g resin in the drawn wrap and ~5.6 g in a 2 mm wrap. The bromine would be ~19 % or ~8 % of the resin.
+    Both are possible contents of brominated epoxies (A, from memory). The factor 2 in question is smaller than the unknown content.
+ 3. The Marex target has Al and Mn peaks, so it is in the beam, but no bromine: Br/Al at least ~50 times lower than in our capsule. IF it is the MArEX vessel, wrapped with prepreg by the same company, then ordinary prepreg of this maker has no bromine,
+    and our capsule carries something else: another prepreg, an extra resin or a tape. This is a hint for an added layer, not a proof. The identity of our "Marex" target is not documented in the repo.
+ 4. What would be needed: the bromine content of the prepreg or tape (a data sheet or the maker), and the Br/Al ratio to 15 %. More runs can give the second; ~10-20 3He runs would do. Nothing in our data gives the first.
+ 5. Decays. Calculated captures per pulse for 0.007 Br/Al and 4.5 mm Al (A): 1.2e4 in 79Br, 3.9e3 in 81Br, against 2.3e4 in Al (bract.py). Most of the Br captures are above 0.5 eV.
+    80Br (17.7 min, 2 MeV electrons) may be visible in the wall singles in the pauses; it lies between 27Mg (9.5 min) and 56Mn (2.6 h), and 80mBr (4.4 h) feeds it. 82Br (35 h, soft electrons and gammas) is probably lost in the constant background, as 24Na was.
+    A positive result would confirm the amount of bromine again. It would NOT weigh the wrap. I therefore did not run it.
+ Better handles on the wrap: a word from the makers (layers, mass, liner diameter), and the outside diameter of the liner. The latter decides between the two cases of part A.
+
+OPEN
+ - Liner diameter and number of layers of the installed piece: person to ask, INFN Legnaro (Mastinu) or Compositex. No data of ours fix it.
+ - Whether the +1 mm at the shoulders is fibre or resin.
+ - The Al 5.9 keV peak differs between 3He runs by ~2.5 sigma. Not explained; statistics or the background shape.
+NOT DONE: 10 August photos, own FLUKA transport of the moderator, 12B refold, the pauses, natural mixtures of all elements.
+FIGURES  fig_capsule_od.png: edges (white), fit (cyan) and 23.0 mm (red) on four photos (internal: photos). fig_bromine.png: six Br peaks of run 224600, fit at the free height (blue) and at 19.5 m (red).

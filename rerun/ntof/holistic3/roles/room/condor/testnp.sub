@@ -1,0 +1,19 @@
+# testnp: 4 jobs, EAR2 room model in Geant4 (nTof_x17 holistic3/room)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/run_room.sh
+arguments  = $(tag) $(n) $(seed) $(emin) $(emax) $(target) $(room) /eos/experiment/ntof/data/x17/full_sim/room_1227/testnp $(opt)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/testnp/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/testnp/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/testnp/logs/testnp.log
++JobFlavour = "tomorrow"
+request_cpus = 1
+request_memory = 2800
+max_materialize = 4
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,n,seed,emin,emax,target,room,opt from (
+  tph_th_000 200000 1234901 0.001 2 3he room_0801_np.txt --wrap-mm@2.0@--mechanics@%L/model/mech_noplate.csv
+  tph_e5_000 200000 1234902 100000.0 1000000.0 3he room_0801_np.txt --wrap-mm@2.0@--mechanics@%L/model/mech_noplate.csv
+  tpn_th_000 200000 1234903 0.001 2 none room_0709_np.txt --no-ls@--july@10.25,4,-2@--mechanics@%L/model/mech_noplate.csv
+  tpn_e5_000 200000 1234904 100000.0 1000000.0 none room_0709_np.txt --no-ls@--july@10.25,4,-2@--mechanics@%L/model/mech_noplate.csv
+)

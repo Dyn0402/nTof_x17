@@ -1,0 +1,84 @@
+FINDINGS, role room, 28 December 2026, evening. FINAL.  BASELINE: no rear aluminium sheet. Clusters 4895118 (3He, no target) and 4895631 (B4C) are complete.
+Question: does the EAR2 room explain problem P2, the lack of early (1-20 ms) counts in Geant4?
+Counts per nominal pulse (7e12 protons), 1.008-19.95 ms, 8 plastic bars, own 12B and constant part removed. Soft = 1-1.75 MeV, hard = 3-7 MeV.
+P = share of plastic pulses of 3-8 MeV with a pulse in the wall of the same arm. P and triggers use six bars (not B1 and D2, whose 35 mV cut is too high without a target).
+"Triggers" are counted offline: wall pulse above its edge and plastic pulse above the production edge (2.0-2.9 MeV). They are not the recorded trigger rate.
+Errors of ratios: Geant4 counting, then 5 % energy scale. The common flux error (7 %) is not included.
+
+ANSWER
+ 1. The room explains a part of P2. It does not explain all of it for any target.
+ 2. The rule for the missing sheet, written before the runs (P data / P Geant4 within 0.85-1.15 for 3He AND no target), is PASSED: 0.92 +- .06 without target and 0.87 +- .05 with 3He. The 3He value lies only half an error above the limit.
+ 3. B4C was not part of the rule. It gives 0.84 +- .06, just below the range.
+ 4. With the sheet these ratios were 2.4-2.8. So the wrong sheet caused the large lack of wall pulses.
+ 5. The lack of plastic pulses stays. Data / Geant4 soft, hard: none 1.43, 2.08; B4C 1.54, 2.47; 3He (2.0 mm wrap) 1.28, 2.29.
+ 6. Triggers: data / Geant4 = 1.94 +- .11 (none), 2.08 +- .12 (B4C), 1.97 +- .09 (3He). They were about 5 with the sheet.
+ 7. The factor 2 of the triggers comes from the plastic singles alone. Above the trigger edge P agrees: 0.98 +- .06, 0.91 +- .05, 0.97 +- .04.
+ 8. The beam-edge neutrons with lead in the lower pipe lower the ratios to 1.04 / 1.40 / triggers 1.38 (none), 1.26 / 1.78 / 1.64 (B4C) and 1.21 / 2.06 / 1.83 (3He). The lead is not proven. Even with it a lack of hard pulses remains for every target.
+ 9. The missing hard pulses have P = 0.12-0.14. This is close to the average of the simulated captures (0.15-0.18), so they do not come from a special place such as the wall front.
+10. The lack of hard pulses is larger at early times: 3.1, 2.2, 1.5 without target and 2.6, 2.6, 1.85 with 3He (1-4, 4-7, 7-20 ms). A constant error of the energy scale or of the efficiency cannot do this. A gain that changes with time was not tested here.
+
+STATEMENT OF THE LIMIT
+Size: with the room, the baseline geometry and the corrected scale, the data have 2.1 (none), 2.5 (B4C) and 2.3 (3He) times the hard pulses of Geant4, and 1.4, 1.5 and 1.3 times the soft pulses. The scale error is 7-9 % on the hard and 2-3 % on the soft ratio, and the flux error of 7 % is common. With the edge source and lead the hard ratios are 1.4, 1.8 and 2.1. In triggers the lack is a factor 1.9-2.1, or 1.4-1.8 with edge source and lead.
+Excluded as the whole cause:
+ - the rear sheet: without it the hard lack is the same or slightly larger;
+ - the wall or its threshold: P agrees within 3-9 % above the trigger edge;
+ - accidental wall pulses: they are 3 % of the 3He triggers;
+ - a constant energy scale error: 5 % changes the hard ratio by 9 % at most, and the calibration lines allow 1.00-1.08;
+ - the photon spectra of the captures: at most 10 % on the hard counts (role xs);
+ - the overall thermal flux at the counters: hydrogen captures are right to 10-20 % (ref3, made with the sheet);
+ - the 30 left-out brackets (0.54 kg);
+ - something that belongs to the 3He capsule alone: the lack is there without a target too.
+Open: which element captures the missing neutrons and where; whether the lead in the lower pipe exists; chlorine, which the model does not have; why the lack falls with time. The plastics alone cannot decide the element or the place.
+Consequence: an early capture count from this Geant4 model must carry a factor of 1.3-1.5 (soft) or about 2 (hard, triggers) as an uncertainty. The model must not be used to subtract early captures absolutely.
+
+TABLE 1, BASELINE WITHOUT THE SHEET (base.py, table.py -> table.csv). G4 count, then data / Geant4 +- counting +- scale
+target | edge source | soft                  | hard                  | P(wall)               | triggers               | G4 share with a track
+none   | none        | 345  1.43 +-.02 +-.02 | 127  2.08 +-.05 +-.14 | .145  0.92 +-.06 +-.01 | 18.8  1.94 +-.11 +-.15 | .09 +- .02
+none   | no lead     | 391  1.27 +-.02 +-.02 | 149  1.78 +-.05 +-.12 | .132  1.02 +-.08 +-.01 | 20.2  1.80 +-.13 +-.15 | .10 +- .02
+none   | lead        | 476  1.04 +-.02 +-.02 | 189  1.40 +-.04 +-.10 | .140  0.96 +-.11 +-.01 | 26.4  1.38 +-.13 +-.12 | .13 +- .04
+B4C    | none        | 579  1.54 +-.02 +-.03 | 157  2.47 +-.06 +-.21 | .173  0.84 +-.06 +-.01 | 27.8  2.08 +-.12 +-.15 | .15 +- .02
+B4C    | no lead     | 625  1.43 +-.02 +-.03 | 178  2.17 +-.06 +-.18 | .159  0.92 +-.07 +-.01 | 29.2  1.98 +-.13 +-.15 | .15 +- .02
+B4C    | lead        | 710  1.26 +-.02 +-.03 | 219  1.78 +-.05 +-.15 | .160  0.91 +-.09 +-.01 | 35.4  1.64 +-.13 +-.13 | .16 +- .03
+3He 2.0| none        | 2425 1.28 +-.01 +-.04 | 501  2.29 +-.04 +-.20 | .178  0.87 +-.05 +-.01 | 92.2  1.97 +-.09 +-.15 | .14 +- .01
+3He 2.0| no lead     | 2471 1.26 +-.01 +-.04 | 523  2.20 +-.04 +-.19 | .173  0.90 +-.05 +-.01 | 93.6  1.94 +-.09 +-.15 | .14 +- .01
+3He 2.0| lead        | 2578 1.21 +-.01 +-.03 | 558  2.06 +-.04 +-.18 | .171  0.92 +-.05 +-.01 | 99.2  1.83 +-.09 +-.15 | .13 +- .01
+Data (measured): none 494 / 265 / .134 / 36.5; B4C 892 / 388 / .146 / 57.9; 3He 3112 / 1149 / .156 / 181.5.
+Edge source: scaled from the runs with the sheet. Photons born in the sheet are 0-4 % of its pulses (edgescale.py). Its P and triggers take the ratio of the no-target runs, which is an assumption. "No lead" was only run without target, and I use it for all targets. The B4C rows use the no-target edge runs.
+
+TABLE 2, TRIGGERS SPLIT (split.py -> split.csv). data / Geant4 = singles 3-8 MeV x shape between the edge and 3 MeV x P above the edge
+none 1.94 = 2.07 x 0.96 x 0.98 | B4C 2.08 = 2.40 x 0.96 x 0.91 | 3He 1.97 = 2.20 x 0.92 x 0.97.  A scale of 0.95 / 1.05 gives triggers 2.13 / 1.84 for 3He and P above the edge 0.92 / 1.03.
+
+TABLE 3, FIBRE MASS OF THE 3He CAPSULE (figbase.py). My wrap of 2.0 mm on the drawn liner has 16.4 g. xs now prefers about 12 g (published liner).
+12 g, inferred: soft 2145 -> 1.45, hard 455 -> 2.53, triggers 87 -> 2.10 (no edge source). So 3He gets 6-13 % worse, and it becomes like B4C (1.54, 2.47, 2.08). P does not change.
+This is a linear interpolation in mass between 0.9 mm (6.7 g) and 2.0 mm (16.4 g), both simulated with the sheet, corrected with the 2.0 mm run without it. The published liner itself was not simulated here.
+
+SIGN OF THE WALL SHARE, EARLY AGAINST LATE
+- Late 12B (role second): data .574, Geant4 .683, ratio .84 (.79-.89) above 3 MeV. Early: .92, .84, .87, weighted mean .88 +- .03. The sign and the size agree: without the sheet Geant4 has slightly too many wall pulses at both times.
+- Above the trigger edges my early mean is .95 +- .03, so the effect is small for triggers.
+- One common cause is possible, for example a wall that sees 5-12 % fewer electrons, or plastic pulses from material behind the wall that the model lacks. It is not established. xs brings the late ratio to 1 with a larger share of 12B outside the capsule (.21-.23), and tracks and pairs of arms do not support that share.
+- Track share, A and C, 4-7 ms: data .10-.14 (reconstructed, role second); Geant4 3He .17 +- .03 for true tracks, about .14-.15 after reconstruction losses. They agree.
+
+CHECKS
+- 587 of 587 and 421 of 421 jobs ended with value 0. No hold, eviction or restart. All files are readable, all seeds differ, all nine energy decades are present (complete.py).
+- Rear sheet: no volume of either copy (Mech plate_out, wall_al_6_A/B/C, wall_al_7_D) in any of the 1008 tallies. Every log says 214 mechanics parts placed and 30 corner brackets left out.
+- The rule was fixed before the runs. The data side was corrected after that (scale 1.2 -> 1.0, gains, resolution), but before I saw complete results. With a scale of 0.95-1.05 P moves by 1 %, so the outcome does not hang on it within this range.
+- If the bars B1 and D2 are included, 3He gives .87 as well.
+
+EXPECTED BEFORE / FOUND (the expected values used the old scale)
+3He: hard 365-410 / 501, P .12-.14 / .178, triggers (8 bars) 85-115 / 134.  none: soft 340-370 / 345, hard 95-110 / 127.  B4C: soft 540-600 / 579, hard 115-130 / 157, P .11-.14 / .173, triggers x1.3-1.6 / x2.6 +- .4.
+So soft was right, and P and the triggers rose more than I expected. The hard singles fell by 6 % (3He), not by 20-25 % as ref3 and second expected.
+
+METHOD
+- Plastic scale 1.0, gains of ref3/room2/gains_c.csv, resolution of role escale for plastics and walls, capture weights of role xs per element and deposit. Counts of ref3 reproduced to 0.2 %.
+- Pairs: plastic and wall within 12 ns of the peak, side bands at 60 ns subtracted (role early's pulse lists). Neutrons through ear2_beam/flux.py once. Geant4 11.2.1 (LCG_106).
+- Variants: scale 0.95 / 1.00 / 1.05, with and without the xs weights (soft -3 to -5 %, hard +4 to +9 %), three time windows, six or eight bars.
+
+OPEN POINTS
+- The factor of about 2 for hard pulses. ref3: hydrogen is right to 10-20 %, other captures need about x2, element and place are not decidable. This is a stated limit. ref3's factors were made with the sheet; its fit can be repeated on eos/nplate and eos/b4n with existing files.
+- The time dependence (answer 10) is a new handle on existing data. It suggests that the missing source is faster than the simulated field. First the gain of the plastics against time must be checked with the pulses we have.
+- Lead in the lower pipe: only a drawing or a person at n_TOF can settle it.
+- The model has no chlorine.
+NOT DONE: published liner in the room geometry; edge source without the sheet; "no lead" edge source with 3He and B4C.
+
+FIGURE fig_base.png  Left: share of plastic pulses above 3 MeV with a wall pulse, data, and Geant4 with and without the sheet. Middle: data / Geant4 without the sheet for soft, hard and triggers, full points without and open triangles with the edge source and lead; bars contain the scale error. Right: data / Geant4 of the hard pulses in three time windows, no edge source.
+Older figures (fig_final.png, fig_interim.png) and FINDINGS_superseded_*.txt, FINDINGS_provisional_*.txt contain the sheet or the old scale. Their ratios must not be used.

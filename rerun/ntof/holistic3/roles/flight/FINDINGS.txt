@@ -1,0 +1,78 @@
+FINDINGS, role flight, 27 December 2026.      Folder F = /media/ucla/work/ntof_pass2/holistic3/flight/
+Height = distance above the centre of the spallation target, the frame of n_TOF's collimator file. Length = effective time-of-flight length, v x (time since the gamma flash + light time).
+M = measured, S = simulated, I = inferred, A = assumed. Runs: 3He 224570 and 224672 (3050 and 2694 pulses), Marex 224355, 224363, 224367, 224401, no target 224345, 224347, 224353.
+
+(1) ANSWER
+ 1. The capsule is 19.65 +- 0.03 m above the target centre (M, with the moderation length of n_TOF's FLUKA files). Our 19.5 m is wrong as a height by 0.15 m. It is right as a time-of-flight length to 1 %.
+ 2. Capture resonances are clearly visible in our own singles. In two 3He runs six bromine resonances (35.8-318 eV) give 19.63 to 19.69 m, with the same mean in both runs (19.651, 19.654 m) and in all four arms (19.64-19.67 m).
+    The aluminium of the capsule (5.9 keV) gives 19.75 +- 0.03 m. Aluminium reads ~0.05 m high in the silicon monitor too, so bromine sets the value.
+ 3. The target "Marex" contains aluminium and manganese. Their peaks put it at 19.70 +- 0.01 (Al) and 19.74 +- 0.05 m (Mn). The chamber centre is at 19.685 m, 35 mm above the capsule. The aluminium peaks cannot resolve these 35 mm. Without a target neither peak is there.
+ 4. Independent check: aluminium and manganese in the beam line make dips in the silicon monitor. They put its foil at 18.90 +- 0.04 m. With the photos and n_TOF's drawing the capsule follows at 19.59 +- 0.06 m, without any floor level.
+ 5. The hall floor is then at 18.17 +- 0.04 m. This is Weiss 2015 (18.16 m). The 18.40 m of the FLUKA model is excluded, the 2017 survey (18.223 m) is 1.3 sigma away.
+ 6. Height and length differ because a slow neutron leaves the moderator face, 0.36 m above the target centre, after only ~0.08 m of moderation. The length is 0.28 m (mode) or 0.29-0.26 m (median, 1-500 eV) SHORTER than the height. Do not mix them.
+ 7. "19.5 m" came in with the first commit of the repository (0434c282, 9 December 2025) as "EAR2 example". No document is named, there or later. n_TOF's own lengths (19.07, 19.525 m) appear to be time-of-flight lengths.
+ 8. Beam at 19.65 m: share on a centred 20 mm bore 0.42 instead of 0.46. The capsule is ~13 mm off the axis, so its own factors are small: 3He bore 0.98, aluminium and wrap 0.97, 12B prediction 0.98 (0.95-0.99 over the fitted offsets).
+ 9. So the height explains nothing of the factor 1.97 of 12B (it becomes 2.01) and nothing of the missing early captures.
+10. By-products: bromine at the capsule (about +20 % captures at thermal energy, I), and silver in the lead of the lower pipe, seen as a broad peak at 575 us in all runs.
+
+(2) TABLE   what | size +- error | status | consequence | script
+ A. HEIGHT
+ A1 Br 35.8, 53.7, 101, 135.5, 239, 318 eV in 224570, plastics | 19.641, 19.644, 19.683, 19.659, 19.673, 19.625 m (+-0.003-0.012 stat) | established | rms 0.021 m between resonances, larger than statistics (chi2 61 for 5): the error is systematic | brfit.py
+ A2 per arm, plastics A / B / C / D | 19.652 / 19.669 / 19.641 / 19.643; walls 19.653 | established | source is common to all arms, not in one chamber | brfit.py
+ A1b second run 224672, plastics | 19.645, 19.650, 19.668, 19.669, 19.663, 19.686 m; common 19.654 | established | replication, decided before it was seen | br_224672.txt, br_224570.txt
+ A3 free time zero | -0.03 to -0.37 us by arm, height 19.62-19.64 | likely | time zero of the plastics is right to ~0.3 us; at 35.8 eV 0.1 us is only 0.8 cm | brfit.py
+ A4 Al 5.9 keV in 224570 and 224672 | 19.685 +- 0.041 and 19.756 +- 0.044, together 19.746 +- 0.030 (plastics) | established | +0.09 m from bromine; ~0.05 of it is seen in the monitor as well (Al - Mn). Bromine in the chambers would need a capsule at <= 19.4 m, which this excludes | pk.py, peakfit.py
+ A5 Marex target, 4 runs | Al 19.696 +- 0.010 (runs 19.66-19.76), Mn 19.739 +- 0.049 | established | target hung at the chamber centre | mx.py, mx.txt
+ A6 systematic error of A1 | 0.02 (between resonances), 0.02 (moderation length, moderator face; assumed), 0.01 (flash, 30 ns; resonance energies) | A | +-0.03 m in all | -
+ B. SILICON MONITOR AND PHOTOS
+ B1 dips, sum of 210 runs (224500-224715) | Mn 337 eV 18.895 +- 0.012, Al 5.9 keV 18.949 +- 0.014, Al 35 keV 18.81 +- 0.02, Mn 2.4 keV 18.70 +- 0.15 m | established | 0.1 us moves them by 0.025, 0.11, 0.26 m: the Mn dip is the one to use. 18.90 +- 0.04 adopted | silifit.py
+ B2 the material in the beam | 2.4e-2 Al and 1.0e-4 Mn atoms/b, i.e. 4.1 mm of aluminium with 0.9 % manganese by weight | M | ordinary Al-Mg-Mn alloy | silifit.py
+ [line left out: it quotes an internal document]
+ B4 top flange to chamber centre | 0.546 +- 0.006 m (photos, ear2_room/research/PHOTOS_FLOOR.md) | M | chamber centre 19.63, capsule 19.59 +- 0.06 m | -
+ C. HEIGHT AGAINST LENGTH
+ C1 v t - y from 1.26e6 neutrons of n_TOF's phase-4 FLUKA dumps | mode -0.28 m at 10 meV-1 keV; median -0.29 (1 eV), -0.26 (300 eV), -0.19 (thermal); mean about -0.21 (1-10 eV), -0.17 (300 eV), ~0 (thermal, long tail) | S | length at the capsule: 19.36-19.38 m (1-500 eV, median), 19.44 (25 meV, median), 19.64 (25 meV, mean) | lam.py, lam.txt, rf.py
+ C2 same from transport.cc | lambda = t v - (L - 0.372 m); the axis of Lambda2D is in metres although its title says cm (I, from the comparison with C1) | established | lambda must not be ADDED to a height without subtracting 0.37 m | tcc.txt
+ C3 NMX paper, arXiv:2507.20756, sect. 6 | geometric "about 19.4 m", fitted 19.17-19.18 m (19.21 with n_TOF's energies) | M (theirs) | difference -0.2 m, as C1 | -
+ [line left out: it quotes an internal document]
+ C5 arXiv:2505.00042, sect. 4.1 | the flight path is fitted until resonances, or the dips of the Al windows, match; it is an "effective flight path" | I | their 19.95 m could be effective, i.e. a height of ~20.2 m. But our transport at a height of 19.95 m gives their measured interception (0.351 against 0.355), and at 20.2 m it would give ~0.30. This favours a height | ear2_beam/README.md
+ C6 silicon monitor 18.42 m in Sabate-Gilarte 2017, p. 4 | ours 18.90 m height, 18.62 m length | - | not the same place; moved or defined differently since then. OPEN | -
+ D. FACTORS FROM 19.5 TO 19.65 m (beam/, lscan.py, lscan.csv; own run of ear2_beam's transport, 1.26e6 source neutrons)
+ D1 share of the beam, 19.65 / 19.5 m (S) | centred beam | adopted offset (10.9, 7.0) | range over (6,0), (10,4.5), (12,6)
+   20 mm bore, slow neutrons: 3He absorption        | 0.422/0.461 = 0.92 | 0.221/0.225 = 0.98 | 0.93, 0.96, 0.99
+   ring r 10-11.5 mm, slow: Al and CFRP captures     | -                  | 0.062/0.065 = 0.97 | 0.96, 0.97, 0.97
+   12B in the 0.9 mm wrap (code of ref_yield)        | -                  | 524/534 = 0.98     | 0.95, 0.98, 0.98
+   Error of the height, +-0.03 m: +-1.6 % on the centred bore, +-0.5 % on the others. B4C and Marex targets: not calculated, their places are not recorded.
+ D2 energy from time (effective length) | E computed with 19.5 m is 1.2-1.5 % too high at 1-340 eV (median), and between +0.6 (median) and -1.4 % (mean) at 25 meV | S | keep 19.5 m in the time-to-energy conversion. Captures per time bin change by < 1 % | rf.py
+ E. BY-PRODUCTS
+ E1 bromine at the capsule | +18 % (plastics) and more in the walls at 235 us; absent with no target and Marex | established that it is Br and that its path is that of the capsule to ~0.1 m (A4) | carrier not known: resin of the wrap or tape (I) | brfit.py
+ E2 bromine / aluminium atoms on the beam | 0.007 +- 0.002, equal from three amplitude cuts and four resonances; equal gamma efficiency per capture assumed | likely | thermal captures of the capsule aluminium +20 % (6.9 b against 0.23 b). Not enough for the factor 3-6 of early captures | bramount.py
+ [line left out: it quotes an internal document]
+ E4 flash time of the WALLS in Marex runs | 11.42-11.45 us (224363) and 11.41-11.94 us, mixed (224367) instead of 11.62 | established | do not use wall times below ~50 us in these runs; plastics are right (11.627-11.636) | f_*.npz
+
+(3) FIGURES
+ fig_height.png   Bromine peaks in a 3He run, Al and Mn peaks of the Marex target, and all heights. The grey band is 19.65 +- 0.03 m, the dotted line is 19.5 m.
+ fig_silicon.png  Dips of manganese and aluminium in the silicon monitor with the fitted transmission. The Mn dip fixes the height of the monitor.
+ fig_steps.png    Triggers per proton, run by run, with 28 July, 4 August and 7 August marked.
+
+(4) STEPS IN THE RATES (short, existing logs only)
+ - 3He pressure: a log exists (ntof_run_report/data/he3_pressure_5min.csv); role yield did not find it. It falls smoothly from 498.2 (22 July) to 496.9 (28 July), 495.2 (7 August) and 493.9 bar (10 August). There is no step, and the sign is wrong. Refuted as a cause.
+ - 4 August, ~150 kg of lead removed: captures +0.4 to +0.8 %, 12B +0.3 to +0.6 %, both without significance (delta chi2 <= 2.5). No effect.
+ - 7 August: without run 162 a step at the best of 28 dates improves chi2 by 4.5 (captures) and 6.1 (12B, and there the best date is 28 July). With a scatter of 1.2 % per run this is not significant. I would call it scatter plus run 162, not a step.
+ - 28 July (+3.6 % captures, +1.6 % 12B, role yield): still unexplained. The sources on the plastics that day remain the only known change.
+
+(5) OPEN, AND THE TEST ON EXISTING MATERIAL
+ 1. What carries the bromine. Test: the Br peaks in the earliest 3He runs (224455-224467) and behind the lead filter; 80Br (17.7 min) and 82Br (35 h) in the pauses. Room should add it to the capsule.
+ 2. Whether the 19.95 m of the beam-profile paper is a height (C5). Question for the authors. If it is a length, the calculated beam is too wide at a given height and the share on the bore at 19.65 m is higher than 0.42.
+ 3. The offset (10.9, 7.0) mm was fitted with the 19.5 m profile. It should be refitted at 19.65 m; I expect a change below 1 mm.
+
+(6) FIXES PROPOSED (nothing in the repo was changed)
+ - Two constants instead of one: H_CAPSULE = 19.65 m for beam size and gun (ear2_beam/beam.py L_DEFAULT; Geant4 gun table for a plane 0.2 m below), L_TOF = 19.4-19.5 m for energies (leave 19.5).
+ - ear2_room/SCHEMA.md: L = 19.685 m at the station centre, and the floor at 18.17 m. README lines 36-37 can be closed.
+
+(7) NOT DONE, LIMITS
+ - My expectation was a contrast of 1-20 % and a systematic error of tens of cm from scattering. The contrast held. The scattering problem did not appear, because the strong peaks are captures in the target itself.
+ - Tried: 13 resonances listed before looking; bromine was in the task list. Seen: Br, Al, Mn, Ag. Not seen: In, Au, Sb, Cd, Co, W. No limits were set for them.
+ - Cadmium, the thermal peak and the 3He shape were not used: they have no sharp feature.
+ - The 177 eV resonance of bromine is not visible and was dropped. Fits use thin samples, G4NDL 4.7.1 cross sections and Doppler broadening at 300 K for bromine only.
+ - Some earlier fits had several minima (coarse time bins). They are replaced; the first board entry for Marex (19.51 and 19.64 m) is void.
+ Rebuild: lxplus: drv.sh with lx_fine.py and lx_sili.py -> d/; getdump.py -> ps/EAR2.bin; then lam.py, silifit.py, brfit.py, pk.py, mx.py, bramount.py, silver.py, lscan.py, steps.py, figs.py with the repo's .venv.

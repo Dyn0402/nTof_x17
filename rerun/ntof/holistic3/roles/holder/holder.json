@@ -1,0 +1,313 @@
+{
+ "frame": "hall x,z in mm (A at +z, B at -x), origin = axis of the top pipe flange, height from chamber centre",
+ "disc": {
+  "material": "B4C, density 2.52 g/cm3 ASSUMED",
+  "diameter_mm": [
+   60.5,
+   1.5,
+   "measured; 60 mm nominal is likely"
+  ],
+  "thickness_mm": [
+   2.5,
+   0.15,
+   "2.40+-0.15 measured on the photos of Nov and May; logbook 2.5 in July; 2.0 is 3 sigma off for Nov/May"
+  ],
+  "mass_g": [
+   18.1,
+   1.4
+  ],
+  "areal_g_cm2": 0.63,
+  "carbon_areal_g_cm2": 0.137
+ },
+ "plate": {
+  "material": "carbon-fibre laminate, woven surface (seen); 1.55 g/cm3, 70 wt% fibre, carbon 91.6 wt% ASSUMED",
+  "outline_xz": [
+   [
+    7.3,
+    31.2
+   ],
+   [
+    3.9,
+    37.4
+   ],
+   [
+    -0.1,
+    40.5
+   ],
+   [
+    -21.5,
+    46.1
+   ],
+   [
+    -52.5,
+    31.8
+   ],
+   [
+    -69.7,
+    17.7
+   ],
+   [
+    -71.8,
+    11.0
+   ],
+   [
+    -53.8,
+    -30.6
+   ],
+   [
+    -40.2,
+    -40.5
+   ],
+   [
+    -35.5,
+    -35.4
+   ],
+   [
+    -31.8,
+    -44.3
+   ],
+   [
+    -23.9,
+    -41.6
+   ],
+   [
+    17.3,
+    -24.2
+   ],
+   [
+    22.0,
+    -6.3
+   ]
+  ],
+  "opening_centre_xz": [
+   -24.1,
+   1.3
+  ],
+  "opening_diameter_mm": [
+   65,
+   1.5
+  ],
+  "web_narrowest_mm": [
+   6.5,
+   1
+  ],
+  "thickness_mm": [
+   0.95,
+   0.2,
+   "measured edge, Nov/Feb/May; not visible in July, same piece"
+  ],
+  "areal_g_cm2": [
+   0.147,
+   0.031
+  ],
+  "carbon_areal_g_cm2": [
+   0.135,
+   0.029
+  ],
+  "mass_g": [
+   3.6,
+   0.8
+  ]
+ },
+ "film": {
+  "material": "orange polyimide-like film under the plate, visible in the gap, the slit and small holes; NOT copper (transparent orange in July). Not seen across the middle of the opening",
+  "thickness_mm": [
+   0.06,
+   null,
+   "assumed 0.05-0.10"
+  ]
+ },
+ "ring": {
+  "material": "clear plastic ring with about 8 small tabs, stands on the film inside the opening and centres the disc",
+  "outer_diameter_mm": [
+   63,
+   2
+  ],
+  "mass_g": [
+   1,
+   0.5,
+   "guess"
+  ]
+ },
+ "arm": {
+  "material": "aluminium bar 20 mm wide, 5-8 mm thick",
+  "outline_xz": [
+   [
+    35.7,
+    78.9
+   ],
+   [
+    -28.7,
+    44.4
+   ],
+   [
+    -19.0,
+    26.2
+   ],
+   [
+    45.7,
+    61.2
+   ],
+   [
+    47.5,
+    66.3
+   ],
+   [
+    42.4,
+    77.2
+   ]
+  ],
+  "note": "under one plate corner; just outside r = 22 mm"
+ },
+ "washer": {
+  "material": "steel",
+  "diameter_mm": 20,
+  "centre_xz": [
+   -10.8,
+   41.6
+  ],
+  "screw": "M5"
+ },
+ "rod": {
+  "material": "steel, M8, two pieces with a nut",
+  "note": "stands on one inner bolt of the flange (PCD 148.5 mm), about 74 mm from the axis"
+ },
+ "position": {
+  "height_above_flange_mm": [
+   509,
+   15
+  ],
+  "y_from_chamber_centre_mm": [
+   -45,
+   25
+  ],
+  "disc_centre_xz": [
+   [
+    -21,
+    6
+   ],
+   [
+    2,
+    7
+   ]
+  ],
+  "offset_from_flange_axis_mm": [
+   21,
+   5
+  ],
+  "note": "photo of 14 July 18:07, beam from about 20:00; the white cap was removed in between"
+ },
+ "offset_for_slow_share_042": {
+  "D58": [
+   30.1,
+   1.3
+  ],
+  "D60_5": [
+   31.4,
+   1.3
+  ],
+  "D63": [
+   32.7,
+   1.3
+  ],
+  "D64": [
+   33.2,
+   1.3
+  ],
+  "D75_6": [
+   39.1,
+   1.3
+  ],
+  "D90": [
+   46.5,
+   1.3
+  ]
+ },
+ "beam_cases": [
+  {
+   "case": "photo",
+   "x": -23.2222,
+   "z": 1.1942,
+   "plate_g_r22": 0.6406,
+   "plateC_g_r22": 0.5868,
+   "disc_g_r22": 5.8978,
+   "discC_g_r22": 1.2798,
+   "arm_g_r22": 0.0,
+   "f_plate_fast": 0.0863,
+   "f_plate_slow": 0.1633,
+   "f_disc_fast": 0.8716,
+   "f_disc_slow": 0.7743,
+   "f_arm_fast": 0.0,
+   "C_plate_mg": 11.6344,
+   "C_disc_mg": 119.1519
+  },
+  {
+   "case": "photo, axis -5",
+   "x": -18.2222,
+   "z": 1.1942,
+   "plate_g_r22": 0.4144,
+   "plateC_g_r22": 0.3796,
+   "disc_g_r22": 7.2788,
+   "discC_g_r22": 1.5795,
+   "arm_g_r22": 0.0,
+   "f_plate_fast": 0.0258,
+   "f_plate_slow": 0.0502,
+   "f_disc_fast": 0.9579,
+   "f_disc_slow": 0.9187,
+   "f_arm_fast": 0.0,
+   "C_plate_mg": 3.4768,
+   "C_disc_mg": 130.9511
+  },
+  {
+   "case": "photo, axis +5",
+   "x": -28.2222,
+   "z": 1.1942,
+   "plate_g_r22": 0.7287,
+   "plateC_g_r22": 0.6675,
+   "disc_g_r22": 4.5511,
+   "discC_g_r22": 0.9876,
+   "arm_g_r22": 0.0,
+   "f_plate_fast": 0.2101,
+   "f_plate_slow": 0.3177,
+   "f_disc_fast": 0.7038,
+   "f_disc_slow": 0.5646,
+   "f_arm_fast": 0.0,
+   "C_plate_mg": 28.335,
+   "C_disc_mg": 96.2185
+  },
+  {
+   "case": "32 mm (478 keV), same direction",
+   "x": -31.9578,
+   "z": 1.6435,
+   "plate_g_r22": 0.7476,
+   "plateC_g_r22": 0.6848,
+   "disc_g_r22": 3.5834,
+   "discC_g_r22": 0.7776,
+   "arm_g_r22": 0.0,
+   "f_plate_fast": 0.3369,
+   "f_plate_slow": 0.4241,
+   "f_disc_fast": 0.5353,
+   "f_disc_slow": 0.3914,
+   "f_arm_fast": 0.0,
+   "C_plate_mg": 45.4412,
+   "C_disc_mg": 73.1866
+  },
+  {
+   "case": "centred",
+   "x": 0.0,
+   "z": 0.0,
+   "plate_g_r22": 0.0,
+   "plateC_g_r22": 0.0,
+   "disc_g_r22": 9.5488,
+   "discC_g_r22": 2.0721,
+   "arm_g_r22": 0.0,
+   "f_plate_fast": 0.0,
+   "f_plate_slow": 0.0,
+   "f_disc_fast": 1.0,
+   "f_disc_slow": 1.0,
+   "f_arm_fast": 0.0,
+   "C_plate_mg": 0.0,
+   "C_disc_mg": 136.71
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+roomcheck, 27 December 2026: ear2_room against the 25 photos of November 2025 to May 2026
+
+ANSWER
+1. The columns, the pipe flanges, the vacuum chamber, the cable trays, the Li-PE disc and the Li-PE ring agree with the new photos within the errors of 10 to 50 mm.
+2. One error matters for neutrons. The two white "drums" in the north-east corner are solid stacks of white plastic discs. They weigh about 290 kg together. The model had 11 kg. Together with the pallet and the cylinder, the correction adds 330 kg of polyethylene.
+3. The cylinder under the yellow blankets has a diameter of 490 +- 30 mm, not 430 mm. Its material is not known. It is 260 kg of polyethylene or about 2200 kg of steel (for the assumed 1.5 m).
+4. The slot in the Li-PE disc is 210 +- 30 mm wide, not 70 mm. This removes 8.5 kg. A vacuum valve lay in it in May.
+5. The gas panel is 410 mm high, not 460 mm. The metal tray below it hangs 42 to 78 mm higher than drawn. Both are light.
+6. The middle cable tray is almost empty. The cable mass there falls from 33 kg to about 7 kg.
+7. Nothing is visible inside the lower pipe or at the last collimator. The lead insert at 18.50-18.95 m and the 96 kg of lead in the pipe stay unproven.
+8. The pile of July was not there on 15 May. There were only about ten wrapped or painted bricks. This is a change of the set-up and not an error.
+9. Only 2 of the 25 photos have a solved camera position. The others were used by eye.
+10. The correction file is ready. The model check finds no new unclear overlap.
+
+TABLE (all deviations: deviations.csv; permanent or period: classes.csv; masses: mass_change.csv)
+what | size +- error | status | consequence | source
+white stacks | d 630 +- 40, h 500 +- 30 mm; 145 kg +- 15 % each | size measured; polyethylene and "solid" inferred from the look | +280 kg PE, 3.7 m from the axis | 0515_081914503, stack.py; also seen in 0222_163245319, 0517_154341600, 0810_091300525
+position of the stacks | (1165, -1110, 3468) and (1165, -1110, 4094) +- 120 mm | measured in one photo; second stack partly hidden | small | same
+cylinder diameter | 490 +- 30 mm; bore at the end face 82 +- 6 mm | measured | 207 -> 261 kg if PE | m19.py
+cylinder position | end face z 2467, x 1900, +- 100 mm | two photos agree on z of the cradle to 30 mm and differ in x by 125 mm; 0717_090050496 gives z 2235, x 1835 | small | joint.py
+blankets on the cylinder | "... M2" printed on them | lead inferred, 58 -> 67 kg from the new diameter | open | 0515_081914503, 0810_073843910
+slot in the Li-PE disc | 210 +- 30 mm wide, z -35 to 175 | width measured; depth 110 mm assumed | -8.5 kg Li-PE | slot.py
+valve in the slot | about 5 kg | assumed mass; not visible in July (covered by the green slabs) | small | 0515_081914503
+gas panel height | 409 and 412 mm (two photos), +- 15 | measured | -1.3 kg | joint.py
+metal tray under it | upper edge -457 and -459 mm (two photos), +- 15 | measured | small | joint.py
+base plate, column NE | 482 x 490 +- 30 mm (model 530 x 475) | measured | -0.8 kg Al | m19.py
+south port of the chamber | radius 86 mm, as the north port (model 57) | by eye | -0.3 kg | 0515_071212505, 0213_173659990
+
+THE LARGEST GUESSED MASSES
+crane hoist, 186 kg iron | open. The hook and chain are seen in May, the hoist body is not. The hook hangs at a different place, so the crane was moved.
+crane beam brackets, 27 kg | one is seen in 0810_072331838, the mass stays a guess.
+duct bend, 20 kg | the duct is seen in February. The mass stays a guess.
+lower lift block, 13 kg | open. No photo shows whether it is hollow.
+cylinder, 207 kg polyethylene | changed to 261 kg, material open (see 3).
+pallets 24 kg and drums 11 kg | changed: one pallet, 22 kg (assumed), and two solid stacks, 290 kg.
+cables, 188 kg | middle tray changed to 7 kg. The lowest and highest trays do carry a continuous layer; its thickness is not visible. The wire basket holds a bundle 45 mm high (drawn 40 mm).
+lead in the pile, 133 kg | open. The new photos are older than this pile.
+lead in the lower pipe, 96 kg | open. The pipe is closed and the foil of the window reflects like a mirror.
+
+NOT IN THE MODEL
+In May: ladder, power supply and flow meter on the floor, Al sheets. In February: a pallet jack. All are movable, and we have no evidence that they stood there in July and August. Nothing heavy and permanent was found besides the stacks.
+
+FIGURES
+fig_cylinder_stacks.png  Cylinder and stacks on 15 May, without and with the corrected model.
+fig_cylinder_july.png    The cylinder on 17 July with the old and the corrected model. Neither fits exactly; the corrected one is closer.
+fig_disc_slot.png        The uncovered Li-PE disc on 15 May with the slot and the valve.
+fig_feb_overlay.png      The corrected model on the photo of 11 February.
+
+OPEN POINTS, and what existing material could decide
+- Material of the stacks (boron or lithium) and of the cylinder. The photos cannot decide. n_TOF's lists of stored equipment or a question to the n_TOF team would. A run of the room simulation with each variant shows whether it matters.
+- Position of the cylinder: a joint fit of the July photos with lens distortion.
+- Depth of the slot and of the disc.
+
+LIMITS
+- Camera positions: 0211_095657292 (rms 4.5 px) and 0515_081914503 (rms 6.4 px, +- 50 mm). Three pose variants were used for the stacks.
+- 0515_071218591 was tried in 14 variants and did not converge (rms 22 px in the last full fit). It is not used for numbers.
+- The error ranges in m02.txt move the camera but do not turn it. They are too small for distant objects.
+- 0515_071212505, 0515_071300261, 0213_173659990 and 0222_163245319 were used by eye only.
+- The tray brackets were moved by 100 to 200 mm from one photo with an assumed distance.
+- In check_new_0720.txt the nearest contact of the hanging crane control is now the cylinder, 166 mm away. This has no consequence.
+
+FILES
+changes_roomcheck.json  drop 4, set 21, add 4, with reasons. Tested in model/ (check_base_0720.txt, check_new_0720.txt).
+mkchanges.py, check.sh, rsolve.py, clicks/, poses.json, meas.py, m02.py, m19.py, stack.py, slot.py, joint.py, figs.py
+photo.py in model/ has an added distortion term k1. It is a private copy; the repo is unchanged.

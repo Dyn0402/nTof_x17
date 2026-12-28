@@ -1,0 +1,166 @@
+# july: 151 jobs, EAR2 room model in Geant4 (nTof_x17 holistic3/room)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/run_room.sh
+arguments  = $(tag) $(n) $(seed) $(emin) $(emax) $(target) $(room) /eos/experiment/ntof/data/x17/full_sim/room_1227/july $(opt)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/july/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/july/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/july/logs/july.log
++JobFlavour = "tomorrow"
+request_cpus = 1
+request_memory = 2800
+max_materialize = 60
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,n,seed,emin,emax,target,room,opt from (
+  jn_th_000 1000000 1260001 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_001 1000000 1260002 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_002 1000000 1260003 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_003 1000000 1260004 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_004 1000000 1260005 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_005 1000000 1260006 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_006 1000000 1260007 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_007 1000000 1260008 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_008 1000000 1260009 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_009 1000000 1260010 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_010 1000000 1260011 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_011 1000000 1260012 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_012 1000000 1260013 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_013 1000000 1260014 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_014 1000000 1260015 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_015 1000000 1260016 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_016 1000000 1260017 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_017 1000000 1260018 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_018 1000000 1260019 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_019 1000000 1260020 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_020 1000000 1260021 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_021 1000000 1260022 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_022 1000000 1260023 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_023 1000000 1260024 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_024 1000000 1260025 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_025 1000000 1260026 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_026 1000000 1260027 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_027 1000000 1260028 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_028 1000000 1260029 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_029 1000000 1260030 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_030 1000000 1260031 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_031 1000000 1260032 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_032 1000000 1260033 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_033 1000000 1260034 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_034 1000000 1260035 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_035 1000000 1260036 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_036 1000000 1260037 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_037 1000000 1260038 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_038 1000000 1260039 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_th_039 1000000 1260040 0.001 2 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_000 1000000 1260041 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_001 1000000 1260042 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_002 1000000 1260043 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_003 1000000 1260044 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_004 1000000 1260045 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_005 1000000 1260046 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_006 1000000 1260047 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e0_007 1000000 1260048 2 100 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_000 1000000 1260049 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_001 1000000 1260050 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_002 1000000 1260051 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_003 1000000 1260052 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_004 1000000 1260053 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_005 1000000 1260054 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_006 1000000 1260055 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e2_007 1000000 1260056 100 1000 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_000 1000000 1260057 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_001 1000000 1260058 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_002 1000000 1260059 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_003 1000000 1260060 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_004 1000000 1260061 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_005 1000000 1260062 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_006 1000000 1260063 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e3_007 1000000 1260064 1000 10000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_000 1000000 1260065 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_001 1000000 1260066 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_002 1000000 1260067 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_003 1000000 1260068 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_004 1000000 1260069 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_005 1000000 1260070 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_006 1000000 1260071 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_007 1000000 1260072 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_008 1000000 1260073 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e4_009 1000000 1260074 10000.0 100000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_000 1000000 1260075 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_001 1000000 1260076 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_002 1000000 1260077 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_003 1000000 1260078 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_004 1000000 1260079 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_005 1000000 1260080 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_006 1000000 1260081 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_007 1000000 1260082 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_008 1000000 1260083 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_009 1000000 1260084 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_010 1000000 1260085 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_011 1000000 1260086 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_012 1000000 1260087 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_013 1000000 1260088 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_014 1000000 1260089 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_015 1000000 1260090 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_016 1000000 1260091 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_017 1000000 1260092 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_018 1000000 1260093 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_019 1000000 1260094 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_020 1000000 1260095 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_021 1000000 1260096 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_022 1000000 1260097 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_023 1000000 1260098 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_024 1000000 1260099 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_025 1000000 1260100 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_026 1000000 1260101 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_027 1000000 1260102 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_028 1000000 1260103 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e5_029 1000000 1260104 100000.0 1000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_000 500000 1260105 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_001 500000 1260106 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_002 500000 1260107 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_003 500000 1260108 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_004 500000 1260109 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_005 500000 1260110 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_006 500000 1260111 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_007 500000 1260112 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_008 500000 1260113 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_009 500000 1260114 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_010 500000 1260115 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e6_011 500000 1260116 1000000.0 10000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_000 250000 1260117 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_001 250000 1260118 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_002 250000 1260119 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_003 250000 1260120 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_004 250000 1260121 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_005 250000 1260122 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_006 250000 1260123 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_007 250000 1260124 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_008 250000 1260125 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e7_009 250000 1260126 10000000.0 100000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_000 90000 1260127 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_001 90000 1260128 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_002 90000 1260129 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_003 90000 1260130 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_004 90000 1260131 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_005 90000 1260132 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_006 90000 1260133 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  jn_e8_007 90000 1260134 100000000.0 1000000000.0 none room_0709.txt --no-ls@--july@10.25,4,-2
+  ojn_th_000 6000000 1260135 0.001 2 none none --no-ls@--july@10.25,4,-2
+  ojn_th_001 6000000 1260136 0.001 2 none none --no-ls@--july@10.25,4,-2
+  ojn_th_002 6000000 1260137 0.001 2 none none --no-ls@--july@10.25,4,-2
+  ojn_th_003 6000000 1260138 0.001 2 none none --no-ls@--july@10.25,4,-2
+  ojn_th_004 6000000 1260139 0.001 2 none none --no-ls@--july@10.25,4,-2
+  ojn_e5_000 6000000 1260140 100000.0 1000000.0 none none --no-ls@--july@10.25,4,-2
+  ojn_e5_001 6000000 1260141 100000.0 1000000.0 none none --no-ls@--july@10.25,4,-2
+  jn440_th_000 1000000 1260142 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_001 1000000 1260143 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_002 1000000 1260144 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_003 1000000 1260145 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_004 1000000 1260146 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_005 1000000 1260147 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_006 1000000 1260148 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_007 1000000 1260149 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_008 1000000 1260150 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+  jn440_th_009 1000000 1260151 0.001 2 none room_0709.txt --no-ls@--july@8.05,4,-2
+)

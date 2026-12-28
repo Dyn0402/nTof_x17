@@ -1,0 +1,2 @@
+cd /media/ucla/work/ntof_pass2/holistic3/fastdata/trk; . ./env.sh; export WFT_DIAG='reco.TWO_TRACK=0'; A=$1
+for g in 0 1 2 3; do nice $PY /tmp/fd_repo/rerun/ntof/ntof_reco.py --run 40 --subrun scint_dr800_A545_00_00 --arm $A --bundle /media/ucla/work/ntof_pass1/bundles/pf/${A}_E1_beam --base $PWD/runs/ --out outf/40_scint_dr800_A545_00_00+${g}_$A.parquet --events chf_$g.txt --jobs 1 --seed waveform --recipe pass1 > outf/log_${g}_$A.txt 2>&1; echo $A $g $? $(date +%T); done

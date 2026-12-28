@@ -1,0 +1,2 @@
+cd /media/ucla/work/ntof_pass2/holistic3/fastdata/trk; . ./env.sh; export WFT_DIAG='reco.TWO_TRACK=0'; A=$1; mkdir -p outg
+for rs in ${@:2}; do R=${rs%%/*}; S=${rs#*/}; nice $PY presel.py $A $R $S; nice $PY /tmp/fd_repo/rerun/ntof/ntof_reco.py --run $R --subrun $S --arm $A --bundle $PWD/bun/${A}_${R}_$S --base $PWD/runs/ --out outg/${R}_${S}_$A.parquet --events sel_${R}_${S}_$A.txt --jobs 1 --seed waveform --recipe pass1 > outg/log_${R}_${S}_$A.txt 2>&1; echo $A $rs $? $(date +%T); done

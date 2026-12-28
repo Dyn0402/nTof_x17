@@ -50,7 +50,8 @@ spacers and the foils that hold the bars are not in the model. The check needs `
 
 - **Heights.** The photos put the chamber centre 1.51 m (+-0.03, `PHOTOS_FLOOR.md`) or 1.55 m (+-0.05, `PHOTOS_ROOM.md`) above the floor.
   The model uses 1.51 m and shifts the whole FLUKA hall to it (`L_STATION` in `parts/build_fluka.py`). With the published floor levels
-  (18.16, 18.22, 18.40 m) the chamber centre would then be 19.67 to 19.91 m from the target, not 19.5 m. Open.
+  (18.16, 18.22, 18.40 m) the chamber centre would then be 19.67 to 19.91 m from the target, not 19.5 m. **Closed 2026-12-28:** 19.685 m, floor at 18.17 +- 0.04 m
+  (`rerun/ntof/holistic3/roles/flight/`).
   If 19.5 m is a length fitted to the time of flight, both can be right to about 0.1 m (an inference, see `research/review_2026-12-26/`).
 - **Ceiling.** 5.50 m above the floor (literature). The review measured 5.50 to 5.55 m in the photos and excludes the earlier 5.9 m.
 - **West and east walls** from the 2013 plan, which the photos confirm in the west. **The pipe above the floor** from the photos, not from FLUKA.

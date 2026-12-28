@@ -1,0 +1,4 @@
+#!/bin/bash
+# roomsrc.sh <tag> <points csv> <seed> <n> <options>: the same source in role room's build (Geant4 11.4.3, --score) -> /tmp/second_g4/run/<tag>_clu.root
+export SECOND_PROMPT=1; source ~/Software/geant4-11.4.3/bin/geant4.sh; export LD_LIBRARY_PATH=$HOME/Software/root_6_40/lib:$LD_LIBRARY_PATH; S=~/CLionProjects/MX17_Full_Geant_room; cd /tmp/second_g4/run; t=$1; P=$2; SD=$3; N=$4; shift 4
+timeout 1500 ${EXE:-/tmp/second_room/build/mx17_full_sim} -t 1 -n $N -o ./$t -s $SD -g ArIso9010 "$@" --pair-vertex-lib /tmp/second_g4/src/data/geometry/$P --pair-vertex-vol "${VOLN:-}" --capsule-pose ${POSE:--12.2,-35,-5.7,-0.082,0.097} --score --mechanics ${MECH:-$S/data/geometry/ntof_mechanics_g4.csv} --drift-gaps 26.7,31.4,27.7,29.1 --gas-pressure-torr 720.8 > $t.log 2>&1; echo $t $? $(date +%H:%M:%S); cp ${t}_clu.root /media/ucla/work/ntof_pass2/holistic3/second/wall/sim/; echo $N > /media/ucla/work/ntof_pass2/holistic3/second/wall/sim/${t}_n.txt

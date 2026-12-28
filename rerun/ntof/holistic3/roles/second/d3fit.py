@@ -1,0 +1,7 @@
+"""d3fit.py -- D3: pairs per 1e5 (randoms from the same run subtracted on average) = c0 + c1 (r/<r> - 1), r = rate of silent-arm triggers with a candidate but no gated track.  Noise as the whole excess predicts c1 = excess.  Runs and, finer, groups of file tags sorted by r"""
+from lib2 import *; R=pd.read_csv(S+'ratio_base.csv').set_index(['arm','half']); T=pd.read_csv(S+'d3_tag.csv'); O=[]
+for a in 'AC':
+    ex=R.data[a,'all']-R.expected[a,'all']; t=T[(T.arm==a)&(T.silent>0)]
+    for nm,g in (('runs',t.groupby('nrun')[['silent','cand','good','ntrk','pairs']].sum()),('runs, half split',t.assign(h=t.groupby('nrun').cumcount()//40).groupby(['nrun','h'])[['silent','cand','good','ntrk','pairs']].sum())):
+        g=g[(g.silent>300)&(g.pairs>5)]; r=g.cand/g.silent; x=r/np.average(r,weights=g.ntrk)-1; y=1e5*g.pairs/g.ntrk; m=1e5*g.pairs.sum()/g.ntrk.sum(); s=1e5*np.sqrt(m/1e5*g.ntrk)/g.ntrk; w=1/s**2; xm=(w*x).sum()/w.sum(); c1=(w*(x-xm)*y).sum()/(w*(x-xm)**2).sum(); e=((w*(x-xm)**2).sum())**-.5; att=1-np.average(1/g.cand.clip(lower=1),weights=w)/np.average((x-xm)**2,weights=w); print(f'{a} {nm}: n {len(g)}, candidate rate {r.min():.3f}-{r.max():.3f}, rms of x {np.sqrt(np.average((x-xm)**2,weights=w)):.2f}; slope {c1:.0f} +- {e:.0f} per 1e5 per 100 % change (noise as the whole excess: {ex:.0f}); attenuation by counting {att:.2f}'); O.append(dict(arm=a,set=nm,n=len(g),slope=c1,err=e,noise_pred=ex,att=att))
+pd.DataFrame(O).to_csv(S+'d3fit.csv',index=False)

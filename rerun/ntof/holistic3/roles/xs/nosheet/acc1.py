@@ -1,0 +1,2 @@
+import sys; sys.argv=['meas.py','.186','ns','old']; exec(open('meas.py').read().split("if __name__")[0]); a=sim('drawn_1'.replace('_1',''),HERE+'nosheet/sim/'); b=sim('drawn',HERE+'new/sim/'); D=data()
+for ec in CUT: print(ec,'acc without/with',{x:round(a[x,ec]/b[x,ec],3) for x in ARM},'mean',round(sum(a[x,ec] for x in ARM)/sum(b[x,ec] for x in ARM),3),'| all-place decays with',round(np.mean([D[x,ec]/b[x,ec] for x in ARM])),'without',round(np.mean([D[x,ec]/a[x,ec] for x in ARM])))

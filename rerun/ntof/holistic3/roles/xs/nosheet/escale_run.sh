@@ -1,0 +1,4 @@
+#!/bin/bash
+# escale_run.sh -- escale's 12B samples r1-r4 (pose 10,4.5) again with escale's own binary, points and seeds, but without the rear sheets -> escale/simns/r*_light.f32
+source ~/Software/geant4/install/bin/geant4.sh; export LD_LIBRARY_PATH=$HOME/Software/root_6_40/lib:$LD_LIBRARY_PATH ESCALE=1; cd /media/ucla/work/ntof_pass2/holistic3/xs/nosheet/escale/simns
+for i in 1 2 3 4; do timeout 4000 nice /tmp/escale_build/mx17_full_sim -t 1 -n 170000 -o ./r$i -s 50$i -g ArIso9010 --ion 5:12 --pair-vertex-lib /media/ucla/work/ntof_pass2/holistic2/geant/b12/b12_cfrp_ear2_pose1226.csv --pair-vertex-vol He3Cap_CFRP --capsule-pose -15.2,-35,-8.1,-0.020,0.111 --mechanics /tmp/xs_g4/mech_nosheet.csv --drift-gaps 26.7,31.4,27.7,29.1 --gas-pressure-torr 720.8 --compact > r$i.log 2>&1; echo 170000 > r${i}_n.txt; rm -f r${i}_t0.root r${i}_t-*.root; echo "r$i $(grep 'that overlap' r$i.log) plate_out: $(grep -c plate_out r$i.log)"; done; echo ESCALE_DONE

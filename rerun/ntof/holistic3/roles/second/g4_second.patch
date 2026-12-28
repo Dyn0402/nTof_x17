@@ -1,0 +1,143 @@
+diff -ru -x '*.csv' -x build -x '*.png' -x '*.pdf' ../../holistic2/geant/g4/MX17_Full_Geant/include/SimConfig.hh g4src/include/SimConfig.hh
+--- ../../holistic2/geant/g4/MX17_Full_Geant/include/SimConfig.hh	2026-12-26 03:12:35.396834800 +0100
++++ g4src/include/SimConfig.hh	2026-12-27 17:50:27.790564700 +0100
+@@ -210,6 +210,8 @@
+     // --fast-field <sigma.csv> <K_out> <K_caps>: with --neutron, no decays: write 12C(n,p)12B points to <out>_np.csv.  Every neutron step in
+     // carbon gives Poisson(K n_C L sigma(E)) points; K_caps applies inside the capsule.  Only neutrons above the threshold are followed.
+     double cfrpScale = 1.;                 // --cfrp-scale: density factor of the CAPSULE's CFRP wrap; shape unchanged, so 12B vertex lists stay valid (liquid vessel not scaled)
++    bool        pub_capsule = false; // --pub-capsule
++    double      wrap_mm   = 0.9;   // --wrap-mm
+     std::string fastFieldFile; double fastFieldK = 100., fastFieldKcaps = 5.;
+     // --skim <wall MeV>:<plastic MeV>: write only events in which some arm has a wall bar and a plastic bar above these deposits
+     double skimWall_MeV = 0., skimPlas_MeV = 0.;
+diff -ru -x '*.csv' -x build -x '*.png' -x '*.pdf' ../../holistic2/geant/g4/MX17_Full_Geant/mx17_full_sim.cc g4src/mx17_full_sim.cc
+--- ../../holistic2/geant/g4/MX17_Full_Geant/mx17_full_sim.cc	2026-12-26 03:13:22.907046400 +0100
++++ g4src/mx17_full_sim.cc	2026-12-27 17:50:27.790564700 +0100
+@@ -232,7 +232,7 @@
+         else if (a == "--exit-dist"   && i+1<argc) config.illExitDist_mm   = std::stod(argv[++i]);
+         else if (a == "--vertical-axis" && i+1<argc) {
+             std::string ax = argv[++i];
+-            if (ax != "x" && ax != "z") { std::cerr << "--vertical-axis must be x or z\n"; return 1; }
++            if (ax != "x" && ax != "z" && ax != "y") { std::cerr << "--vertical-axis must be x or z\n"; return 1; }
+             config.illVerticalAxis = ax[0];
+         }
+         else if (a == "--lambda" && i+1<argc) config.illLambdaFixed_A   = std::stod(argv[++i]);
+@@ -318,6 +318,8 @@
+         else if (a == "--fast-field" && i+3<argc) {
+             config.fastFieldFile = argv[++i]; config.fastFieldK = std::stod(argv[++i]); config.fastFieldKcaps = std::stod(argv[++i]);
+         }
++        else if (a == "--pub-capsule") config.pub_capsule = true;
++        else if (a == "--wrap-mm" && i+1<argc) config.wrap_mm = std::stod(argv[++i]);
+         else if (a == "--cfrp-scale" && i+1<argc) config.cfrpScale = std::stod(argv[++i]);
+         else if (a == "--skim" && i+1<argc) {
+             const std::string s = argv[++i]; const auto c = s.find(':');
+diff -ru -x '*.csv' -x build -x '*.png' -x '*.pdf' ../../holistic2/geant/g4/MX17_Full_Geant/scripts/make_b12_vertex_lib.py g4src/scripts/make_b12_vertex_lib.py
+--- ../../holistic2/geant/g4/MX17_Full_Geant/scripts/make_b12_vertex_lib.py	2026-12-26 00:51:54.977332400 +0100
++++ g4src/scripts/make_b12_vertex_lib.py	2026-12-27 17:50:27.790564700 +0100
+@@ -13,10 +13,10 @@
+ D = Path(__file__).resolve().parents[1] / 'data'; 
+ import argparse
+ A = argparse.ArgumentParser(); A.add_argument('out'); A.add_argument('n', nargs='?', type=int, default=200000); f5 = lambda t: [float(v) for v in t.split(',')]
+-A.add_argument('--pose', type=f5, default=[0.] * 5); A.add_argument('--beam-offset', type=f5, default=[0., 0.]); A = A.parse_args(); out, N, POSE, OFF = A.out, A.n, A.pose, A.beam_offset; MOVED = any(POSE + OFF)
++A.add_argument('--pose', type=f5, default=[0.] * 5); A.add_argument('--beam-offset', type=f5, default=[0., 0.]); A.add_argument('--liner', type=float, default=21.2); A.add_argument('--wrap', type=float, default=.9); A = A.parse_args(); WR = A.wrap; out, N, POSE, OFF = A.out, A.n, A.pose, A.beam_offset; MOVED = any(POSE + OFF)
+ AX = np.array([POSE[3], 1., POSE[4]]); AX /= np.linalg.norm(AX); rng = np.random.default_rng(12)
+ yA = np.array([-35, -34, -33, -31, -29, -27, -25, -23, -21, -20, 20, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 40, 51.])
+-rA = np.array([0, 3.803, 5.287, 7.206, 8.48, 9.375, 9.994, 10.386, 10.6, 10.6, 10.6, 10.6, 10.386, 9.994, 9.375, 8.48, 7.206, 5.747, 4.708, 4.015, 3.621, 3.5, 3.5]); rC = rA + np.where(rA > 0, .9, 0.)
++rA = np.array([0, 3.803, 5.287, 7.206, 8.48, 9.375, 9.994, 10.386, 10.6, 10.6, 10.6, 10.6, 10.386, 9.994, 9.375, 8.48, 7.206, 5.747, 4.708, 4.015, 3.621, 3.5, 3.5]); rA = rA * A.liner / 21.2; rC = rA + np.where(rA > 0, WR, 0.)
+ f = uproot.open(D / 'ear2_profile_july2021_L19.3.root'); b = f['bands'].arrays(library='np'); v, e = uproot.open(D / 'Final_evaluated_flux_Phase4_EAR2.root')['h_flux_ear2'].to_numpy(); c = np.sqrt(np.maximum(e[1:] * e[:-1], 1e-30)); du = np.log(e[1:] / np.maximum(e[:-1], 1e-9))
+ XZ = []
+ for i, lo, hi in zip(b['band'], b['e_lo'], b['e_hi']):
+diff -ru -x '*.csv' -x build -x '*.png' -x '*.pdf' ../../holistic2/geant/g4/MX17_Full_Geant/src/DetectorConstruction.cc g4src/src/DetectorConstruction.cc
+--- ../../holistic2/geant/g4/MX17_Full_Geant/src/DetectorConstruction.cc	2026-12-26 03:12:35.398102500 +0100
++++ g4src/src/DetectorConstruction.cc	2026-12-27 17:50:27.789564600 +0100
+@@ -433,7 +433,9 @@
+         0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.
+     };
+ 
+-    auto* he3Solid = new G4Polycone("He3Gas", 0, 360.*deg, nGas, zGas, riGas, roGas);
++    // role second: --pub-capsule = published build (arXiv:2601.01168 p.3): 25 mm outside, 1.2 mm fibre (--wrap-mm 1.2), 0.5 mm Al -> bore 21.6, liner 22.6 mm; radii of the drawn profile scaled, lengths kept (ASSUMED)
++    G4double rgP[nGas]; for (G4int i = 0; i < nGas; ++i) rgP[i] = roGas[i] * (fConfig.pub_capsule ? 1.08 : 1.);
++    auto* he3Solid = new G4Polycone("He3Gas", 0, 360.*deg, nGas, zGas, riGas, rgP);
+     auto* he3LV    = new G4LogicalVolume(he3Solid, GetMat("He3Gas"), "He3Gas");
+     fHe3GasLV = he3LV;   // remembered for the nCapture cross-section biasing
+     he3LV->SetVisAttributes(new G4VisAttributes(G4Color(0.6, 0.9, 1.0, 0.4)));
+@@ -468,7 +470,8 @@
+     G4Material* matVessel = fConfig.disableAlCapsule
+                                 ? nist->FindOrBuildMaterial("G4_Galactic")
+                                 : matAl;
+-    auto* alSolid = new G4Polycone("He3Cap_Al", 0, 360.*deg, nAl, zVessel, riAl, roAl);
++    G4double raP[nAl]; for (G4int i = 0; i < nAl; ++i) raP[i] = roAl[i] * (fConfig.pub_capsule ? 11.3/10.6 : 1.);
++    auto* alSolid = new G4Polycone("He3Cap_Al", 0, 360.*deg, nAl, zVessel, riAl, raP);
+     auto* alLV    = new G4LogicalVolume(alSolid, matVessel, "He3Cap_Al");
+     fCapsuleAlLV  = alLV;   // --bias-capsule host
+     alLV->SetVisAttributes(new G4VisAttributes(G4Color(0.7, 0.7, 0.7, 0.8)));
+@@ -488,12 +491,16 @@
+     };
+ 
+     G4Material* wrapMat = GetMat("CFRP");
++    G4double roWrap[nAl];                                          // role second: --wrap-mm
++    for (G4int i = 0; i < nAl; ++i) roWrap[i] = roCFRP[i] > 0. ? raP[i] + fConfig.wrap_mm*mm : 0.;
++    if (fConfig.wrap_mm != 0.9 || fConfig.pub_capsule) G4cout << "  liner " << 2*raP[10]/mm << " bore " << 2*rgP[6]/mm << " mm;" << G4endl;
++    if (fConfig.wrap_mm != 0.9) G4cout << "  --wrap-mm: capsule wrap " << fConfig.wrap_mm << " mm, barrel diameter " << 2*roWrap[10]/mm << " mm" << G4endl;
+     if (fConfig.cfrpScale != 1.) {
+         auto* m = new G4Material("CFRPWrapScaled", wrapMat->GetDensity() * fConfig.cfrpScale, 1);
+         m->AddMaterial(wrapMat, 1.); wrapMat = m;
+         G4cout << "  --cfrp-scale: capsule wrap density " << m->GetDensity() / (g/cm3) << " g/cm3" << G4endl;
+     }
+-    auto* cfrpSolid = new G4Polycone("He3Cap_CFRP", 0, 360.*deg, nAl, zVessel, riCFRP, roCFRP);
++    auto* cfrpSolid = new G4Polycone("He3Cap_CFRP", 0, 360.*deg, nAl, zVessel, riCFRP, roWrap);
+     auto* cfrpLV    = new G4LogicalVolume(cfrpSolid, wrapMat, "He3Cap_CFRP");
+     cfrpLV->SetVisAttributes(new G4VisAttributes(G4Color(0.15, 0.15, 0.15, 0.9)));
+ 
+diff -ru -x '*.csv' -x build -x '*.png' -x '*.pdf' ../../holistic2/geant/g4/MX17_Full_Geant/src/SteppingAction.cc g4src/src/SteppingAction.cc
+--- ../../holistic2/geant/g4/MX17_Full_Geant/src/SteppingAction.cc	2026-12-26 00:56:28.299121800 +0100
++++ g4src/src/SteppingAction.cc	2026-12-27 14:36:51.926655900 +0100
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ // SteppingAction.cc
+ // Fires for every step. Records one HitData entry per step in a scored volume.
+ // The armID is the physical volume's copy number (set at placement time).
+@@ -58,6 +59,10 @@
+         EventData& ed = fEventAction->GetEventData(); const auto* lv = step->GetTrack()->GetLogicalVolumeAtVertex();
+         ed.capture_vol = lv ? lv->GetName() : "OutOfWorld"; ed.capture_proc = "birth";
+     }
++    // role second: SECOND_KILL_BD=1 stops everything that leaves the target towards B, D, up or down (only A and C are studied)
++    static const bool killBD = std::getenv("SECOND_KILL_BD") != nullptr;
++    if (killBD) { const G4ThreeVector q = step->GetPostStepPoint()->GetPosition(); const G4double m = std::max(std::abs(q.x()), std::abs(q.y()));
++        if (m > 100.*CLHEP::mm && std::abs(q.z()) < 204.*CLHEP::mm && m > 1.1*std::abs(q.z())) { step->GetTrack()->SetTrackStatus(fStopAndKill); return; } }
+     // ── Trajectory dump for event displays (--trajdump) ──────────────────
+     if (fConfig.trajDump) DumpTrajectoryStep(step);
+ 
+diff -ru -x '*.csv' -x build -x '*.png' -x '*.pdf' ../../holistic2/geant/g4/MX17_Full_Geant/src/X17PrimaryGenerator.cc g4src/src/X17PrimaryGenerator.cc
+--- ../../holistic2/geant/g4/MX17_Full_Geant/src/X17PrimaryGenerator.cc	2026-12-26 00:51:55.009341500 +0100
++++ g4src/src/X17PrimaryGenerator.cc	2026-12-27 14:24:12.544023400 +0100
+@@ -780,7 +780,19 @@
+     const double b = (G4UniformRand() - 0.5) * c.cosmicPlane_mm;
+     const double da = st * std::cos(ph), db = st * std::sin(ph), dw = -ct;
+     G4ThreeVector pos, dir;
+-    if (c.illVerticalAxis == 'x') {          // up = +x; horizontal plane (y, z)
++    double pScale = 1.0;
++    if (c.illVerticalAxis == 'y') {          // n_TOF: up = +y; muons aimed at the gap of chamber A (+z) or C (-z), |tan| < 0.8 in both views
++        // flux cos^3(th) I_V(p cos th): integrated over p cos^2(th); crossing rate of the plane x |n.d|
++        const double sz = G4UniformRand() < 0.5 ? 1. : -1.;
++        const double pu = (G4UniformRand() - 0.5) * 440., pv = (G4UniformRand() - 0.5) * 440.;
++        double tu, tv, cz;
++        do { tu = (G4UniformRand() - 0.5) * 1.6; tv = G4UniformRand() * 0.8; const double n2 = 1 + tu*tu + tv*tv; cz = tv / std::sqrt(n2);
++             if (G4UniformRand() * 0.35 < cz * cz / (n2 * n2)) break; } while (true);   // dOmega |n.d| = du dv / n^4
++        const double sd = G4UniformRand() < 0.5 ? 1. : -1.;                             // flies toward +z or -z, always down
++        dir = G4ThreeVector(tu, -tv, sd).unit();
++        pos = (G4ThreeVector(-sz * 16., 0., sz * 225.) + G4ThreeVector(pu, pv, 0.) - dir * 1450.) * mm;
++        pScale = 1. / std::max(cz, 0.05);
++    } else if (c.illVerticalAxis == 'x') {          // up = +x; horizontal plane (y, z)
+         pos = G4ThreeVector(c.cosmicHeight_mm, a, b) * mm;
+         dir = G4ThreeVector(dw, da, db);
+     } else {                                 // up = +z; horizontal plane (x, y)
+@@ -790,7 +802,7 @@
+     const bool plus = G4UniformRand() < 1.27 / 2.27;
+     G4ParticleDefinition* mu = plus ? fMuPlus : fMuMinus;
+     const double m = mu->GetPDGMass();
+-    const double pp = p_GeV * GeV;
++    const double pp = p_GeV * pScale * GeV;
+     fGun->SetParticleDefinition(mu);
+     fGun->SetParticlePosition(pos);
+     fGun->SetParticleMomentumDirection(dir);

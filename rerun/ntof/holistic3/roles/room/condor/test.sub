@@ -1,0 +1,33 @@
+# test: 18 jobs, EAR2 room model in Geant4 (nTof_x17 holistic3/room)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/run_room.sh
+arguments  = $(tag) $(n) $(seed) $(emin) $(emax) $(target) $(room) /eos/experiment/ntof/data/x17/full_sim/room_1227/test $(opt)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/test/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/test/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/test/logs/test.log
++JobFlavour = "tomorrow"
+request_cpus = 1
+request_memory = 2800
+max_materialize = 20
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,n,seed,emin,emax,target,room,opt from (
+  he_th 600000 1227001 0.001 2 3he room_0801.txt none
+  he_e0 500000 1227002 2 100 3he room_0801.txt none
+  he_e2 500000 1227003 100 1000 3he room_0801.txt none
+  he_e3 500000 1227004 1000 1e4 3he room_0801.txt none
+  he_e4 500000 1227005 1e4 1e5 3he room_0801.txt none
+  he_e5 400000 1227006 1e5 1e6 3he room_0801.txt none
+  he_e6 200000 1227007 1e6 1e7 3he room_0801.txt none
+  he_e7 100000 1227008 1e7 1e8 3he room_0801.txt none
+  he_e8 35000 1227009 1e8 1e9 3he room_0801.txt none
+  no_th 600000 1227010 0.001 2 none room_0801.txt none
+  no_e5 400000 1227011 1e5 1e6 none room_0801.txt none
+  b4_th 600000 1227012 0.001 2 b4c room_0801.txt none
+  b4_e5 400000 1227013 1e5 1e6 b4c room_0801.txt none
+  wr_th 600000 1227014 0.001 2 3he room_0801.txt --wrap-mm@1.9
+  pv_th 600000 1227015 0.001 2 3he room_0801.txt --room-cable@pvc
+  ol_th 3000000 1227016 0.001 2 3he none none
+  ol_e4 2000000 1227017 1e4 1e5 3he none none
+  ol_e6 1000000 1227018 1e6 1e7 3he none none
+)

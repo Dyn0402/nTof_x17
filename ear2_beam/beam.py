@@ -23,8 +23,11 @@ import numpy as np
 import pandas as pd
 
 OUT = Path('/media/dylan/data/x17/ear2_beam')
-#: the station height the rest of the repo assumes (flight path, m)
+#: time-of-flight length, which the rest of the repo uses to turn time into energy (m)
 L_DEFAULT = 19.5
+#: geometric height of the capsule above the target centre, +-0.03 m (resonances of Br and Al, rerun/ntof/holistic3/roles/flight).
+#: Pass L=H_CAPSULE for a beam SIZE. The default of sample() and profile() stays 19.5, so that older results can be repeated.
+H_CAPSULE = 19.65
 
 
 @lru_cache(maxsize=None)

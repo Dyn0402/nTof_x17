@@ -1,0 +1,4 @@
+"""perbar.py -- no target: counts of early's own histograms and gains per bar, next to mine"""
+import sys; sys.path.insert(0,'/media/ucla/work/ntof_pass2/holistic/early'); from times import *; import pandas as pd
+X={c:load(G[c]) for c in('none','3He prod')}; g=gains(X,X['3He prod'],list(MV),MV); TE,AE=X['none'][3:5]; i,j=np.searchsorted(TE,[.99,19.9]); m=pd.read_csv('ratio.csv'); m=m[m.per=='none'].set_index(['w','bar']); gc=pd.read_csv('gains_c.csv'); gc=gc[gc.per=='none'].set_index('bar').H
+for k in MV: print(k,'gain early %.3f (fit chi2 %.0f) mine %.3f'%(g['none',k][1],g['none',k][0],gc[k[3:]]),'counts early (SCL 1.2)',[round(float(np.diff(cum(X['none'][1][k][:,i:j].sum((0,1)),AE/(MV[k]*1.2*g['none',k][1]),np.array(w)))[0]/X['none'][2].sum()),1) for w in((1,1.75),(3,7))],'mine at x1.2',[round(m.loc[(w,k[3:]),'d1_1.2'],1) for w in('soft','hard')],'mine',[round(m.loc[(w,k[3:]),'d1_1.0'],1) for w in('soft','hard')])

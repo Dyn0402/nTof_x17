@@ -1,0 +1,145 @@
+REF3 - CHECK OF ROOM'S DATA / GEANT4 COMPARISON AT 1-20 ms (P2)                                28 December 2026
+UPDATE 28 December, follow-up: WHICH ELEMENT AND WHERE? The first report follows below, unchanged.
+Counts per 7e12 protons, 8 bars. Hard = 3-7 MeV here, 3-8 MeV in the region fits. Figure: ../ref3/fig_place.png. Scripts in room2/: build.py, dm.py, elem.py, place2.py, robust.py, cand2.py, cand3.py, mass.py, edge.py.
+
+ANSWER
+ 1. No region and no element stands out with a physically possible size. The lack should be written down as a stated limit.
+ 2. Hydrogen is right: the fit gives 1.01 +- 0.09 (no target), 1.23 +- 0.08 (B4C), 0.98 +- 0.03 (3He). Most of these captures are inside the plastics and liquids. So the thermal flux at the counters is right to about 10 % for no target and 3He, and 20 % for B4C.
+ 3. All other captures together need x1.90 +- 0.08, x2.33 +- 0.11 and x2.10 +- 0.05 (fit errors; the 5 % scale adds about 0.2). The spectrum fits well for no target and B4C (chi2 7 and 10 for 17) and moderately for 3He (33).
+ 4. A part of the lack without target is explained by neutrons that pass beside the beam at the last collimator, if the lead in the lower pipe exists. Room simulated them, but did not put them in the table.
+    With them data / Geant4 (soft, hard 3-8 MeV) is 1.03, 1.30 (no target), 1.29, 1.70 (B4C), 1.20, 1.92 (3He). A free amplitude gives 0.8-1.6 times room's prediction with lead.
+ 5. What is left grows with the target: 61, 157 and 560 hard counts. It follows the neutrons that the target scatters.
+ 6. The formally best region is the SiPM wall with its plates (chi2 74 for 71, factor 8.4). This is not possible as missing mass: it would need about 90 kg of aluminium more, and the region has 19 kg in the model.
+ 7. The spectrum of what is left does not look like Al, Fe, Cu or Ni. It looks like photons of 3.5-5 MeV (C or Si). This was not expected, and I have no material that could supply them.
+
+1. ELEMENT (elem.py; xs weights, measured resolution)
+ - Eight free elements cannot be separated. With 3He, Al is 0.6 +- 1.0, Fe+Cr+Ni 0.1 +- 4.6, Cu 5 +- 5, Si 3.5 +- 6.5. With Al fixed to 1 the others are as uncertain (errors 2-17).
+ - Only two sums are measured: hydrogen, and all the rest. Al + Fe + Cr + Ni + Cu against Si + B + N + Ar + others is not stable: with 3He it is 1.5 / 4.6 at the nominal scale, 3.0 / 0.0 at -5 % and 0.2 / 8.5 at +5 %.
+ - B is excluded as the only cause.
+ - Clean one-element spectra (xs) fitted to the rest after the beam-edge source, with the scale free inside 5 % (cand2.py, cand3.py). Sum of chi2 of the three targets, about 50 degrees:
+     C 59, Si 83, Geant4's own mixture 94, Ca 151, Mn 161, N 185, Cl 219, Al 232, Fe 587, Cu 598, Cr 656, Ni 664.
+   Fe, Cu, Cr and Ni alone are disfavoured, because the lack disappears above 7 MeV. These spectra are for a source behind 2 mm of Al. Scattered photons would be softer, so Al and Fe from far away or behind material are not excluded.
+   Cd, Gd and In are not in the table and were not tested.
+ - Carbon as such is not possible: Geant4 has 0.017 carbon captures per hydrogen capture in the plastics region (with tape and tubes); pure scintillator should give 0.010. So Geant4 has no lack of carbon there, and hydrogen is right.
+
+2. PLACE (place2.py; one factor for all three targets, captures other than hydrogen; 4 energies x 4 times + hard counts of 8 bars, 71 degrees; beam-edge source at 1; assumed errors 10 % per bin and 10 % per target)
+ region | factor | chi2 | without the edge source
+ nothing              | 1          | 155 | 228
+ target               | 7.3 +- 1.1 |  94 | 158
+ chamber              | 4.4 +- 0.6 |  96 | 168
+ wall and its plates  | 8.4 +- 1.3 |  74 | 137
+ plastics, PMTs       | 15 +- 3    |  83 | 130
+ liquids, trays       | 23 +- 5    | 119 | 164
+ frame                | 5.1 +- 0.8 | 101 | 134
+ floor and pile       | 4.5 +- 0.7 |  96 | 150
+ hall                 | 2.3 +- 0.2 |  89 | 119
+ set-up together      | 2.8 +- 0.3 |  87 | 146
+ all places           | 1.7 +- 0.1 |  82 | 130
+ - With 5 % per bin instead of 10 % no region fits (chi2 133-199). The absolute chi2 is therefore set by my assumed error. Only the differences carry information.
+ - The order is not stable. Without the 3He data the floor (44), the frame and the hall (48) are close to the wall (38). Without the B4C data the plastics and liquids (51) are better than the wall (59).
+ - The target alone and the liquids alone are excluded by the no-target data, because they do not exist there.
+ - Bars: data / Geant4 of the hard counts is 1.3-2.2 (no target), 2.0-3.0 (B4C), 1.7-2.5 (3He), errors 0.1-0.4. Arm A is lowest for no target and 3He. This does not point to one side.
+ - Differences between targets, hard: 3He - none 892 (data) against 399 (Geant4); B4C - none 120 against 21. Geant4 predicts nearly no hard increase from B4C outside the disc and wall; the data see one. The liquid cells came between these two periods, so B4C - none is not a pure target difference.
+ - Time, with the edge source: hard 1.07 1.28 1.42 1.21 (no target), 1.19 1.55 1.88 1.85 (B4C), 2.12 2.01 2.20 1.44 (3He) at 1-1.6, 1.6-3.2, 3.2-8, 8-20 ms.
+   For 3He the lack is smallest at the latest time. A missing absorber in a thermal flux would not do this by itself (inferred).
+
+3. SIZE NEEDED AGAINST THE MODEL (mass.py)
+ - Near the set-up, 3He gives about 480 Al captures per kg and pulse (1.97e4 in 41 kg of mechanics).
+ - 560 hard counts need 4e4 to 1.3e5 more Al captures, depending on the place. That is 90-280 kg of aluminium. The model has 41 kg of mechanics.
+ - The same number of captures needs about 17-50 kg of iron, 13-40 kg of copper, 3-10 kg of manganese or 0.8-2.5 kg of chlorine (3-8 kg of PVC with 30 % Cl). Ratios from thermal cross sections, typed from memory.
+ - Known omissions are far too small. The 30 dropped brackets weigh 0.54 kg. PMT glass, mu-metal, bases, trays, bottles, clamps and cables ARE in the model (mu-metal 0.03 kg per tube).
+ - Chlorine is absent from the runs: they have not one chlorine capture. room's code has a PVC option for cables that was not used, and the tape on the bars is Mylar. This is a real gap. It can give a part, but Cl alone fits the spectrum badly (219 against 59-94).
+ - A missing thermal flux near the set-up is excluded by hydrogen (point 2 of the answer).
+ - The hall x2.3 would need 3.1e6 more captures per pulse with 3He. The beam brings 5.1e6 neutrons at 1-20 ms, and 1.5e6 of them end in the 3He and 2.4e6 in boron already. A factor of 2.3 is therefore not credible.
+
+4. WHAT THE DATA CANNOT DECIDE
+ - Which element: the resolution gives only hydrogen and the sum of the rest.
+ - Which place: seven of ten hypotheses lie within chi2 74-96, with an assumed error.
+ - Whether the lead in the lower pipe existed. The no-target data prefer it (chi2 155 against 228), which is support and not a proof.
+ - If the hard photons are extra captures at all. The size, the 3.5-5 MeV shape and the correct hydrogen together do not fit any missing material I can name.
+
+STATED LIMIT (proposed text): "At 1-20 ms our Geant4 model gives the hydrogen captures in the counters to 10-20 %. It gives too few pulses at 3-8 MeV, by a factor 1.3 without target, 1.7 with B4C and 1.9 with 3He
+ (2.0, 2.5 and 2.2 without the neutrons beside the beam), with an error of about 10 %. The missing photons have about 3-6 MeV. Neither their element nor their place could be determined from the data."
+
+5. EXPECTATIONS: (1) held; even two groups inside the rest are not stable. (2) failed in part: a single region (wall) reaches chi2 / ndf of 1.0, but with factor 8 and with assumed errors. (3) held. (4) held for 3He only; the early lack without target comes from the beam-edge source.
+ CORRECTION of my first report: the hydrogen factors 0.72, 1.04, 0.85 become 1.01, 1.23, 0.98 with xs's weights, finer bins and without the lower edge at 1.1 MeV. The factor of the rest stays 1.9-2.3. My sentence on too much hydrogen in the room is withdrawn.
+ VARIANTS: 3 scales, 10 elements alone and 7 pairs, 13 regions or groups, 3 amplitudes of the edge source, 2 bin errors, 3 subsets of targets. The edge source was added AFTER the first region fit had failed in time. For B4C I used the no-target sample of the edge source (assumed).
+
+========================================================================================================
+FIRST REPORT
+Scripts: /media/ucla/work/ntof_pass2/holistic3/ref3/room2/. Counts are per 7e12 protons, sum of 8 bars. Soft = 1.0-1.75 MeV, hard = 3-7 MeV.
+
+ANSWER
+ 1. The published ratios must not be used. There are two errors on the data side and one on the simulation side.
+ 2. ERROR A, energy scale. early/tcomp.py and room/datamc.py multiply the plastics scale by 1.2. escale's second version withdrew this factor. My own line fits give 1.00-1.08 in place of 1.2.
+ 3. ERROR B, no target. The gain fit of early failed for bars B1 and D2. It returned 1.40, the limit of its scan. The right gains are 0.13 and 0.15. Both bars therefore counted ZERO, so the no-target data were 6 bars against 8 simulated bars.
+ 4. ERROR C, resolution. Geant4 was smeared with 6 %/sqrt(E). The measured resolution is 20-33 %/sqrt(E). This changes the simulated windows by only 0-3 %.
+ 5. Corrected data / Geant4 (soft, hard): no target 1.33, 2.02; B4C 1.51, 2.49; 3He with 2.0 mm wrap 1.23, 2.25.
+ 6. The statement "the room explains the captures without a target" (1.02, 1.12) is therefore refuted. No target lacks as much as the two targets.
+ 7. A flux factor is excluded. It would have to be 1.4 and leaves hard / soft wrong by 1.5-1.7 in all three targets. The 478 keV line of B4C also gives the predicted rate within about 10 %.
+ 8. A scale factor is excluded. It would have to be 1.26, the lines allow 1.00 +- 0.05, and the soft ratios stay at 1.3-1.6.
+ 9. One number does describe all three targets: captures in nuclei OTHER than hydrogen x 2.2, hydrogen unchanged. This needs a 10 % error per target for the set-up, which I assume. Without that error no one- or two-number hypothesis fits.
+10. I cannot say if this is missing material or a wrong photon spectrum in Geant4. Extra captures spread like the captures in the room fit equally well.
+
+TABLE 1, corrected comparison (ratio.py, common.py)
+target | data soft | G4 soft | ratio | data hard | G4 hard | ratio | what room quotes
+no target (224345)     |  495 |  372 +- 7  | 1.33 +- 0.04 |  265 | 131 +- 5 | 2.02 +- 0.17 | 1.02, 1.12
+B4C (224450)           |  892 |  590 +- 13 | 1.51 +- 0.05 |  388 | 155 +- 7 | 2.49 +- 0.26 | 1.60, 1.74
+3He, 2.0 mm (224457)   | 3111 | 2521 +- 18 | 1.23 +- 0.03 | 1148 | 509 +- 9 | 2.25 +- 0.23 | 1.36, 1.77
+3He production (224570)| 3167 | 2493 +- 18 | 1.27         | 1169 | 513 +- 10| 2.28         | -
+Errors: line scale 2 %, linearity up to the hard window 5 %, counting, 2 % for pile-up and window. The flux error of 7 % is common to all and not included.
+Arms A and C alone: 1.31, 1.85 / 1.54, 2.43 / 1.24, 2.18. The result does not come from the two repaired bars.
+If the lead in the lower pipe exists, room's floor source (129, 58 without target; 157, 53 with 3He) gives no target 0.99, 1.40 and 3He 1.16, 2.04. The hard lack remains.
+
+1. DATA (red3.py, repro.py, perbar.py)
+ - Same energy scale as early (x1.2): 3He 3323 / 791 against 3331 / 862; B4C 937 / 270 against 930 / 277. Soft agrees to 1 %, hard to 3-8 %.
+ - No target at x1.2: 507 / 197 against 375 / 141. The difference of 35-40 % is error B. The six other bars agree with early to about 5 % (soft) and 15 % (hard).
+ - Repeat runs: 224353 against 224345 503 / 275 and 500 / 274; 224452 against 224450 902 / 407 and 905 / 407 (before the 12B subtraction).
+ - Time zero: tflash is stable within +-20 ns in each run. The proton sum is taken from PulseIntensity over the bunches really read.
+ - Pulses above 1 MeV come at < 0.01 per us and bar, so their dead time is negligible. B4C has 2-9 small pulses per us at 1-1.5 ms. Their pile-up on the hard window is estimated by hand at a few %, not measured.
+ - The gain is 4 % (3He, production) to 6 % (B4C) higher at 1-1.6 ms and 2 % lower at 8-20 ms. No baseline shift larger than this is seen.
+ - The early runs end at 20 ms, so their 12B and constant part come from production run 224570. This part is < 2 % (soft) and < 6 % (hard).
+
+2. ENERGY SCALE PER PERIOD (specfit2.py, specfit3.py, scale2.py), relative to escale's curve
+ period | gains of the 8 bars A1 A2 B1 B2 C1 C2 D1 D2 | error
+ no target, 9 July | .42 .61 .13 .36 .44 .25 .32 .15 | 3 %
+ B4C, 14-15 July   | 1.04 1.03 .34 .77 .99 .53 .73 .28 | 2 %; the 478 keV step agrees within 5 % in 7 bars (D2 is below threshold)
+ 3He, 15 July      | 1.03 1.03 .34 .77 1.02 .54 .75 .28 | 2 %
+ 3He production    | 1.08 1.03 1.05 1.05 1.04 .98 1.07 1.02 | 2 %
+ - The line is 2.223 MeV simulated as a pure line by escale, not the room simulation. The room's own templates move it by 0-3 %.
+ - The hard end (4-9 MeV, shape only) gives 0.92-0.99 of the line scale with 4-13 % spread between bars. The fits are poor, because Geant4 has another hard shape.
+ - Effect on the ratios: +5 % in mV per MeV moves soft by +2-3 % and hard by -7 to -8 %.
+ - NOT possible: 12B end point and muons for no target, B4C and early 3He, because these runs have no data after 20 ms. For production I take escale's result (12B 1.014, muons 0.996).
+
+3. SIMULATION (sim.py, tally.py, cap.py, hand.py, hand2.py, b478.py)
+ - Room's sums are reproduced with my own reader and weights: 373 / 130, 582 / 159, 2495 / 505 without smearing correction. flux.per_pulse is applied once.
+ - Captures per pulse at 1-20 ms, Geant4 against a hand estimate (straight neutrons; range = with and without scattering out, beam table 19.0-19.5 m):
+     3He gas        1.51e6 against 1.25-1.64e6      agrees
+     B4C disc       4.13e6 against 4.30-4.62e6      4-11 % lower in Geant4
+     capsule Al     6.8e3  against 8.2-12.6e3       about 20 % or more lower in Geant4, open; it is small against 3.7e4 Al captures in the whole set-up
+     wrap hydrogen  5.1e3  against 4.2-13.4e3       agrees
+ - Captures in the chambers and the frame were not estimated by hand.
+ - 478 keV, absolute: data / prediction = 0.91 before self-absorption in the disc (7 bars, 0.84-0.96). My hand estimate of the self-absorption is 0.8-0.95, so the result is about 0.95-1.15. This tests flux, beam on the disc and counter efficiency together.
+ - 2.223 MeV: one photon per capture (printed photons on the board, not repeated by me). The yields for Al, Fe, Cu and Si were NOT checked.
+
+4. ONE COMMON NUMBER? (common.py; six ratios, logarithms, correlated scale errors)
+ hypothesis | value | chi2 / ndf | with 10 % per target (assumed) | verdict
+ flux factor                               | 1.39-1.41 | 63 / 5 | 33 / 5  | excluded
+ scale factor                              | 1.26-1.27 | 53 / 5 | 18 / 5  | excluded, and against the lines
+ flux and scale together                   | 1.42, 1.28| 29 / 4 | -       | excluded, needs the same wrong scale
+ non-hydrogen captures x p                 | 2.2       | 40 / 5 | 4.0 / 5 | allowed only with the 10 %
+ extra captures spread as in the room      | 0.5, 0.5  | 31 / 4 | 3.4 / 4 | allowed only with the 10 %
+ extra captures only in the set-up         | -         | 68 / 4 | -       | excluded
+ The 10 % stands for the unknown wrap and holder. Room's wrap test (1808 to 2442) shows that such an error is not too large.
+ Independent support (parts.py): the full spectrum 1.1-8 MeV gives hydrogen x 0.72, 1.04, 0.85 and other nuclei x 2.03, 2.43, 2.21 (no target, B4C, 3He). The fits are poor (chi2 32, 60, 142 for 16), so the real error is about 0.3.
+ The lack is largest at 4.5-6.5 MeV deposited (x2.5-3) and smaller above 7 MeV. A pure lack of Al (7.7 MeV) or Fe (7.6 MeV) would not look like this (inferred).
+ The hard ratio falls with time without target (3.1, 2.8, 2.2, 1.5 for 1-1.6, 1.6-3.2, 3.2-8, 8-20 ms) and with 3He (2.7, 2.8, 2.4, 1.7). With B4C it does not (1.8, 2.7, 2.6, 2.5).
+
+5. EXPECTATIONS: (1) failed for no target, held for the others. (2) held, and the no-target step is better than I expected. (3) held for 3He gas, wrap and B4C, not for the capsule aluminium. (4) held for flux and scale.
+VARIANTS: 3 versions of the line fit (the first fell into wrong minima, start values were then set by eye from room2/spec.png), 2 saturation models, 4 scales, 2 arm choices, 12 hypotheses. The non-hydrogen hypothesis was formed AFTER I saw the spectrum fit.
+
+OPEN
+ - Photon energies per capture for Al, Si, Fe, Cu in Geant4 against tables. This decides between wrong photons and missing material.
+ - The wall probability and trigger numbers of room use the same factor 1.2 in the plastic cuts. I did not redo them.
+ - Without the outer wall plate the simulated hard counts fall by 20-25 % (second), so the hard lack would grow to about 2.6-3.2.
+ - The hydrogen factor below 1 without target (0.72) can mean too much hydrogen or concrete in the room model. It depends on the other template.

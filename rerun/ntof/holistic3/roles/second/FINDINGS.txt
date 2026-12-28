@@ -1,0 +1,200 @@
+FINDINGS, role second, 27 December 2026.  Problem P3: too many second tracks in late events (12B electrons, 25-76 ms).
+All rates are second tracks per 100,000 tracked events with the chamber's own trigger.  Beam axis (10.9, 7) mm, tables stage3_r5.
+
+UPDATE, 28 December, 14:30.  GEOMETRY WITHOUT THE REAR 2 mm Al SHEET of the SiPM walls (it was not mounted in July-August; docs/SIPM_WALL_ALUMINIUM.md).
+This block replaces every data / simulation ratio below.  Everything below the line 'OLD, WITH THE SHEET' is kept for the methods and for the tests that use data only.
+Copy of the whole old file: FINDINGS_with_sheet_superseded.txt.
+
+ANSWER
+ 1. The 20 % excess of second tracks is no longer established.  Data / simulation is 1.09 +- 0.07 for the published 25 mm capsule and 1.13 +- 0.07 for the drawn one.  That is 1.2 and 1.8 sigma above 1.
+ 2. The sheet explains about half of the old excess.  Without it each trigger with a track has 14.5 +- 2.9 % more second tracks (mean of four samples, chi2 0.8 for 3).  My expectation, -5 to +8 %, was WRONG.
+    The probable reason: the added triggers are events in which two electrons can fire the plastic.  This is inferred, not tested.
+ 3. What is left, 9 +- 7 % and 13 +- 7 %, needs no cause.  It also does not exclude an excess of 10-20 %.  Material before the chamber window is no longer required.
+ 4. Late 12B, P(wall | plastic 3-9 MeV): data .574 +- .002, Geant4 .683 at an outside share of 15.4 %, so data / Geant4 = .84 (.79-.89).  With the sheet it was 1.04.  See part B.
+ 5. The spectrum of the late pairs in the plastics fits better without the sheet at scale 1.0: chi2 285 -> 130 for 28 degrees.  It is still not a good fit.
+
+FINAL TABLE, second tracks, data / simulation (nosheet_final.csv, fig_nosheet.png; 6.5 million decays per capsule)
+ capsule build                              |              | A            | C            | both
+ drawn, 0.6 mm Al + 0.9 mm fibre, 23.0 mm    | no sheet     | 1.20 +- 0.08 | 1.09 +- 0.07 | 1.13 +- 0.07
+                                            | old, sheet   | 1.31 +- 0.09 | 1.22 +- 0.07 | 1.26 +- 0.07
+ published, 0.5 mm Al + 1.2 mm fibre, 25.0  | no sheet     | 1.12 +- 0.08 | 1.06 +- 0.06 | 1.09 +- 0.07
+                                            | old, sheet   | 1.23 +- 0.09 | 1.18 +- 0.08 | 1.20 +- 0.08
+ 1.9 mm fibre on the drawn liner            | not repeated | old numbers 1.18, 1.21, 1.20 are void
+ Remaining second tracks per 1e5 events: drawn A 50 +- 18, C 28 +- 20; published A 33 +- 19, C 20 +- 20.
+ The error of 'both' contains 5 % common to the two chambers (assumed).
+ True pairs > 24 mm per 1e5: drawn 333 +- 13 / 502 +- 17, published 369 +- 14 / 519 +- 17 (A / C).
+ Triggers with a track per decay, no sheet / sheet: A x1.31, C x1.34 (+- .002).  Published relative to drawn, both without the sheet: 0.988 (A), 0.967 (C).
+
+HOW, AND LIMITS
+ - Same decay points, seeds and programme as before; only the mechanics table changed (214 parts placed in all 26 runs, no plate left out).
+ - The simulated trigger was drawn with 10 random seeds and averaged, because one seed moves the result by 1-2 %.  With one seed the first look gave 1.08-1.13 for the drawn and 1.09-1.10 for the published capsule.
+ - Two estimates: the new runs alone (table), and the old number times new / old.  The second gives 1.10 and 1.09 (+- .08).
+ - The new pairs were not digitised.  I folded them with the efficiency by distance of the old digitised sample.  The added electrons are softer, and their efficiency was not checked.
+ - The data tests on wall pulses, lifetime and noise stay valid.  The comparisons with Geant4 in variables (distance, energy, wall, gain) were made with the sheet and were not repeated.
+
+PART B, LATE 12B IN THE PLASTICS (wall/mclate3.py, wall/late3.csv; 5e5 capsule decays; escale's curves, the withdrawn factor 1.2 was never in this chain)
+ P(wall | plastic 3-9 MeV)     | with sheet | without
+ 12B in the capsule            | .955       | .964
+ in the plastics               | .091       | .173
+ in the liquids / vessel       | .097 / .152 | .212 / .274
+ in the wall / chamber         | .600 / .953 | .616 / .959
+ all, outside share 12.4 %     | .599       | .724
+                    15.4 %     | .549       | .683
+                    18.4 %     | .507       | .646
+ data                          | .574 +- .002 (A .581 B .529 C .572 D .608)
+ share fitted to the pulses without a wall pulse | 13.6 % | 24.8 % (that fit is poor, chi2 244 with the sheet absent, 188 with it)
+ Spectrum of the pairs, chi2 for 28 degrees at 15.4 %: scale 0.97 167 / 123, 0.98 177 / 97, 1.00 285 / 130 (with / without).  Best scale 0.97 -> 0.98-0.99.
+ The old agreement of P was a coincidence of the wrong geometry.  Role xs finds the same tension: tracks and pairs of arms want 15-17 % outside share, P wants 22-27 %.
+ Hardware triggers per 12B decay in the capsule: x1.31 (11.57 / 8.82 per 100 decays).  The x1.24 given before was for pairs above 2.5 MeV in another build.
+
+---------------------------------------------------------------------
+OLD, WITH THE SHEET.  All data / simulation ratios from here on are SUPERSEDED.
+---------------------------------------------------------------------
+UPDATE, evening of 27 December.  The version of 17:55 said that false tracks from noise explain a third to a half of the excess.  THAT WAS WRONG and is withdrawn (see S9).
+
+ANSWER IN TEN LINES
+ 1. The excess is real.  Data / 12B simulation with the drawn capsule and without any new term is 1.31 +- 0.08 (A) and 1.32 +- 0.07 (C), that is 71 +- 16 and 84 +- 15 second tracks.
+ 2. My first false-track term was a mistake.  5-7 % of the overlay triggers of run_145 were triggers of the chamber's own arm.  Their 'noise' was the partly seen electron of that trigger.
+    With triggers of arms B or D alone, from runs 116, 145 and 156, the term is 0 (+5) in A (no false track beside 6714 electrons) and 22 +- 8 in C (12 beside 2457).
+ 3. The data say the same.  The second tracks of the excess have a wall pulse in front of them, as simulated electrons do.  They are real particles that reach the wall.
+ 4. FINAL TABLE below: both chambers together 1.26 +- 0.07 (drawn capsule), 1.20 +- 0.08 (published build), 1.20 +- 0.08 (1.9 mm fibre on the drawn liner).
+ 5. So no capsule build closes the gap.  Any 25 mm capsule takes about 6 points of it, and the two builds can not be told apart with second tracks.
+ 6. The rest is 20 % (2.6 sigma) for a 25 mm capsule and 26 % (3.5 sigma) for the drawn one.  I can not name its cause.
+ 7. The rest behaves like ordinary 12B second electrons: 12B lifetime, same dependence on the energy of the event, same distances and slopes, no preferred meeting place, wall pulse.
+ 8. Excluded as main cause: noise, random overlap, split tracks, events that are not 12B, backscattering from wall or plates, decay branches of 12B.  Muons give no sign of a missing efficiency (0.74 +- 0.09, 0.61 +- 0.07).
+ 9. Still on the list: light material between capsule and chamber (35-70 mg/cm2 needed, nothing of this kind is known), and errors of the simulated second electrons themselves above the 5 % that was tested.
+10. For role xs: tracked triggers per 12B decay relative to the drawn capsule: published build 0.985 +- 0.004 (A), 0.963 +- 0.004 (C); 1.9 mm fibre 0.943 +- 0.004 (A), 0.893 +- 0.004 (C).
+
+FINAL TABLE, data / simulation (ratio.csv, fig_builds.png)
+ capsule build                                   | A            | C            | both         | C without the noise term
+ drawn, 0.6 mm Al + 0.9 mm fibre, 23.0 mm        | 1.31 +- 0.09 | 1.22 +- 0.07 | 1.26 +- 0.07 | 1.32
+ published, 0.5 mm Al + 1.2 mm fibre, 25.0 mm    | 1.23 +- 0.09 | 1.18 +- 0.08 | 1.20 +- 0.08 | 1.27
+ photo, drawn 0.6 mm Al + 1.9 mm fibre, 25.0 mm  | 1.18 +- 0.09 | 1.21 +- 0.08 | 1.20 +- 0.08 | 1.32
+ true pairs > 24 mm per 1e5 (6.5 million decays each): drawn 294 +- 15 / 426 +- 18, published 331 +- 16 / 458 +- 19, 1.9 mm 346 +- 17 / 443 +- 20 (A / C).
+ The error of 'both' contains 5 % common to the two chambers (assumed, from the test of the physics options).
+ The noise term of C may be too large by up to a factor 2: some candidates in B/D triggers are real particles that belong to that trigger, and these do not occur beside a 12B electron by chance.
+
+TABLE
+what | size +- error | status | consequence | script, source
+ data, second tracks after randoms and cosmics | A 301.6 +- 9.8, C 350.6 +- 8.5 | measured | - | d2.py, ratio.py, norm.csv
+ 12B simulation, own denominators | A 230.6 +- 12.2, C 266.3 +- 12.5 | simulated | ratio 1.31, 1.32; even runs 1.30, 1.32; odd 1.33, 1.28 | ratio.py, ratio.csv
+ response real / digitised, overlays | A 0.93-1.05, C 0.86-0.93 by distance | measured on overlays | included | ratio.py, bench_own.csv
+ S3 random overlap | |dt| > 240 ns: A 45.2 +- 1.8, predicted 45.4 +- 1.0; C 50.5 +- 2.1, predicted 29.7 | measured | closed in A.  In C the 21 more are badly timed true pairs; beam-off pairs of C show the same share (8 %) | d2.py
+ S8 events that are not 12B | flat part in time: events 10.0 +- 0.3 % (A), 9.0 +- 0.4 % (C); pairs -1 +- 3 %, 3 +- 3 % | measured | excluded for sources that are flat in time | time.py
+ S1 split tracks | excess below 24 mm: 3.5 +- 2.8 (A), 3.3 +- 2.5 (C) | measured | < 10 of 71-84 | comp.py, comp_0/1.csv
+ S9 electron + leftover noise, NEW | A 0 (+4.6, 90 % limit 11), C 22.3 +- 7.7 | simulated on real triggers of B or D alone, any number of hits, runs 116, 145, 156 | expected 5-15 before the run; not the cause | ovsil.py, s9dig.py, s9ana.py, s9.csv
+   double counting | overlay triggers that hold a good track are removed; exactly these tracks are the random subtraction, so the two terms do not overlap | by construction | the double counting was elsewhere: own-arm triggers | ovtrig.py
+   old version (own-arm triggers inside) | C 38 +- 10, A 21 +- 11; 24 of 29 and 3 of 4 false tracks came from own-arm triggers | WITHDRAWN | - | fdigi.py, fana.py, ovtrig.py
+ D1 wall pulse of the second track, other wall group than the first | excess with / without pulse: A 56 +- 6 / -10 +- 4, C 36 +- 7 / +10 +- 4; chance 4 % | measured - simulated | noise refuted as the cause; C leaves room for ~10-20 noise tracks, as S9 finds | d1.py, d1.csv
+ D2 arrival time | flat part minus randoms: A -46 +- 5, C -18 +- 7 | measured, true pairs taken from muons | no extra flat part.  The negative values show that the muon shape has a tail of its own, so this is only a limit | d2t.py, d2t.csv
+ D3 rate from run to run against the rate of noise candidates | A slope 102 +- 29 per +100 %; pairs with a wall pulse 77 +- 17, without -3 +- 11; real silent-arm tracks 335 +- 20.  C 57 +- 80 | measured | the slope of A follows real particles, not noise.  C has no information (rate varies by 8 % only) | d3.py, d3fit.py, d3b.py
+ published capsule | A +6.7 +- 4.0 %, C +3.4 +- 3.7 % more second tracks than drawn | simulated.  Radii scaled, lengths kept (assumed) | my expectation (0-10 % fewer) was wrong | wraprun2.sh, builds.py, builds_raw.csv
+ faint second tracks of C (< 0.7 of the local median) | excess 47 +- 6 (A: 23 +- 5) | measured | they have wall pulses too (22 +- 4 with, 8 +- 2 without), so most are real particles | comp.py, d1.py
+ S2 efficiency of the simulation too low | muons, all pairs: data 2298 +- 40 / 2166 +- 42, simulated 2121 +- 136 / 1703 +- 109; pairs that meet at 120-1000 mm depth: 0.74 +- 0.09, 0.61 +- 0.07 | measured / simulated | not supported, wrong sign | murun.sh, mured.py, mudigi.py, muratio.py, musum.py
+   muon pairs farther than 120 mm | data / simulated 2.2 +- 0.2 | measured / simulated | expected: showers from the ceiling are not simulated (inferred) | musum.py
+ S4 backscatter, board, plates, wall | excess with a meeting point deeper than 260 mm: 4.9 +- 1.6 (A), 3.2 +- 1.9 (C) | measured | < 10 of 71-84 | comp.py
+ S5 light material before the window | A 35-55, C 59-71 mg/cm2 (+- 12-22) for the rest of the three builds | inferred from the simulated yield of 28 mg/cm2 of air | ear2_room lists only the helium capillary and tape above the capsule there | ratio.csv, sim_pairs
+ S6 thresholds of delta rays in window and cathode | the chamber gives 9.6 (A), 5.7 (C) found tracks in all | simulated | even a factor 2 is < 10 | budget.py
+ S7 decay branches: 4.44 MeV gamma (1.18 %), 7.65 MeV state (0.54 %, in the file z5.a12) , internal bremsstrahlung | together < 5 | estimate by hand (inferred) | the first two are in Geant4, internal bremsstrahlung is not | -
+ wrap 1.9 mm | A +10.7 +- 4.2 %, C +0.0 +- 3.8 % | simulated, thickness NOT confirmed | see lines 4, 5 and 10 | wraprun.sh, builds.py, builds_raw.csv
+   closure of the short simulation, drawn capsule, 6.5 million decays | A -2 +- 4 %, C -4 +- 4 % against the full sample | simulated | closes | builds.py
+ tracked triggers per decay, relative to drawn | published 0.985 / 0.963, 1.9 mm 0.943 / 0.893 (A / C, +- 0.004) | simulated | for role xs | builds_raw.csv
+ dependence on the energy of the event | 7 bins of plastic amplitude, ratio constant within 6-9 % per bin | measured / simulated | no special energy | ene.py, ene.csv
+ confirmation by the wall | events with the largest wall signal (two particles): relative ratio 0.99 +- 0.04 (A), 0.85 +- 0.03 (C) | measured / simulated | the extra tracks do not reach the wall more often than the ordinary ones | ene.py
+ dependence on run and drift speed | runs p = 0.02 (A), 0.86 (C); drift speed p = 0.67, 0.08 | measured | none seen | dep.py
+ dependence on the local gain | ratio 1.2 in low-gain cells, 1.4-1.5 in high-gain cells, both chambers | measured / simulated, ~2 sigma each | small loss of real pairs at low gain, so it can not make the excess | legpos.py, legpos.csv
+ second tracks that miss the capsule by > 150 mm | ratio 1.7 +- 0.3 (A), 2.2 +- 0.3 (C) | measured / simulated | only 31 of the 155 excess tracks (A + C). | comp.py
+ pairs with BOTH tracks faint | ratio 2.3 (A), 2.9 (C) | measured / simulated | not a class of its own.  Pairs in the data carry 4-6 % less charge than simulated; this shift alone gives 0.112 / 0.122 against 0.119 / 0.128 in the data | qcorr.py
+
+HOW IT WAS DONE
+ The list of 13 comparisons and S1-S7 with sizes were on the board before I looked.  I searched with one half of the runs and confirmed with the other: one common scale fits distance, slope, miss, wall group and depth in both halves.
+ In C charge, pointing and y position do not fit one scale, in both halves.  S8 and S9 came during the work; each was posted before its test.
+ The first analysis of the charges used a wrong normalisation (twice); I corrected both before any conclusion.  Looking at pairs with both tracks faint was not on the list.
+ The muon class 'lines meet at the set-up' was announced before the test; the other classes of musum.py were chosen afterwards.
+ Muons: about 122,000, aimed at chambers A and C, flux ~ cos2, no ceiling and no showers.  I assume 20 % for the flux and spectrum.  So the muon test speaks against a missing efficiency of 25 %, but it does not measure the efficiency to better than ~20 %.
+ Digitised: 1332 + 1341 muon events; false tracks 7,400 lone electrons (A) and 3,200 (C).  I stopped A at 7,400 instead of 10,000, when one false track weighed less than 5 per 1e5.
+ 12B: 6.5 million decays for each of the three capsules.  D1-D3 were written on the board before I looked.  The splits of d3b.py came after the slope of A was seen.
+
+FIGURES
+ fig_builds.png      Data / simulation for the three capsule builds, with the noise term in C.  No build reaches 1.
+ fig_separation.png  Second tracks against the distance of the two tracks.  The data (points) follow the 12B simulation multiplied by one factor (dotted).
+ fig_classes.png     Data / simulation in six variables.  The dotted line is 1.31.  Only faint tracks and tracks that miss the capsule are clearly higher.
+ fig_energy.png      Second tracks against the plastic amplitude.  The simulation, scaled by one factor per chamber, has the same shape.
+ fig_muons.png       The control with cosmic muons.  Below 120 mm the simulation is not lower than the data.  Above, the showers are missing in it.
+
+OPEN, and the test on EXISTING material
+ - The rest of 20-26 %.  The extra electrons reach the wall.  Test: the wall energy of the second track (pulse size, not only yes / no) and its angle to the first, against Geant4 with another model for hard delta electrons.
+ - Which candidates in B/D triggers are real particles.  Test: split s9 by the wall and time of the trigger's own arm.  It moves C by at most 22 per 1e5 (8 %).
+ - The random subtraction of A (81 per 1e5) may be too large: D1 leaves -10 +- 4 pairs without a wall pulse and D2 -46 +- 5 flat pairs.  The time sideband closes (45.2 against 45.4), so I keep it.  A smaller subtraction would RAISE the excess of A.
+NOT DONE
+ - Simulated soft second electrons on real single-track events.  The muon control replaces it.
+ - The two 25 mm samples were not digitised.  I folded their true pairs with the efficiency by distance of the drawn sample.
+ - Internal bremsstrahlung was estimated by hand only.  The capsule was run in the full detector geometry, without the room.
+SOURCES: g4src/ is the complete private Geant4 copy (175 MB), g4_second.patch the changes against role geant.  New options: --pub-capsule, --wrap-mm, --vertical-axis y, SECOND_KILL_BD.
+FILES outside my folder: the build in /tmp/second_g4, and entries on the BOARD.
+
+
+=====================================================================
+WALL PULSE IN FRONT OF A HARD PLASTIC PULSE (28 Dec 2026)      fig_wall.png, scripts in wall/
+=====================================================================
+P = plastic pulses of 3-7 MeV that have a wall pulse within 12 ns / all plastic pulses of 3-7 MeV.  Side bands and 12B subtracted.
+NOTE 28 December: the sheet was NOT mounted (confirmed by a person).  Section 1 (late 12B) and the factor 1.24 are replaced by PART B at the top.  Section 4 keeps the early estimate; role room repeats it with neutrons.
+
+ANSWER
+ The lack is real.  It is not the wall threshold, the light, the gaps between bars or the matching.  It is in the early photons and in the
+ material next to the wall bars.  The strongest lever I found is the outer 2 mm aluminium plate (0.54 g/cm2 in Geant4),
+ which stands between the bars and the plastics in Geant4.  Without it the simulated P rises from 0.071 to 0.12-0.14 (data 0.133).
+ STATUS: candidate, NOT established.  The share of pairs with a chamber track then gets worse, and no photo or document I have shows the real plate.
+
+1. LATE 12B, >= 45 ms (at 25 ms captures still contribute)
+   Data P(3-9 MeV) = 0.574 +- 0.002; A .581 B .529 C .572 D .608 (measured).
+   Geant4: electrons from the capsule 0.955 (A .975 B .981 C .980 D .892), from the chamber 0.96, born in plastics 0.09, liquids 0.10 (simulated).
+   With 15.4 +- 3 % of the triggers from outside the capsule (role yield) Geant4 gives 0.55 (0.51-0.60).  Data / Geant4 = 1.05 (0.96-1.14).
+   This replaces 1.21 of my interim post, which lacked the 12B born in chamber and wall.
+   So an electron that crosses the wall is seen in >= 95 % of the cases.  This excludes a wall fault of a factor 2.
+   Limit: the outside share is itself adjusted to trigger data, so the last 10 % are not an independent test.
+2. EARLY, 3He production, 1.2-20 ms
+   Data / Geant4 is about 2 at all energies up to 5 MeV, larger above (too few events, and resolution).  P is nearly constant in time.  Arms: .144 .135 .137 .123.
+   July without target (kept apart): data .142 (3-4 MeV, A and C only have a safe scale), Geant4 .058 +- .008 (3-7.2 MeV).
+   Wall energy spectrum and pattern of the bars agree in shape.  Only the number differs.
+   Only 10-14 % of the early pairs of A and C have a chamber track (4-7 ms, measured), against 64-75 % for late 12B.  So most extra electrons
+   start behind the drift gap: board, frames, wall.  They are not electrons from the capsule.
+3. DEFINITIONS.  Arm mapping, scorer and two builds (11.3.2 / 11.4.3) agree.  The four unread bars are absent in Geant4.
+   The resolution of room (6 %/sqrt E) is too narrow; the measured one does not remove the factor.  Wall light x1.3 gives +5-13 %.
+4. WHAT RAISES P (simulated, 4e5 photons each; P for 3-7 MeV)
+                          plate behind   plate removed   plate in front of the bars
+     board  7.7 MeV        .142+-.006     .269+-.010      .416+-.011
+     board  6.1            .079+-.005     .188+-.008      .293+-.009
+     near   7.7            .167           .296            .451
+     capsule 7.7           .218           .357            .488
+     wall front 7.7        .113           .216            .261
+   Full mixture (room's clusters by place x these ratios; the range is for sources far away unchanged / as the front):
+     standard        P .071        singles x1         tracks in .19 of the pairs
+     plate removed   P .119-.140   singles x.75-.80   tracks .24
+     plate in front  P .164-.190   singles x.93-.97   tracks .08-.09
+     data            P .133                           tracks .10-.14 (reconstructed; the Geant4 share is for true tracks, about 10-20 % lower after reconstruction)
+   Late 12B spectrum of the pairs, chi2 for 28 degrees: standard 170, removed 111, in front 193, extra sheet of 0.25/0.5/1.0 g/cm2 210/369/664.
+   With the data energy x0.97: 98 / 78 / 98.  With x0.94: 219 / 263 / 196.  So 'removed' is preferred only mildly, because a 3 % energy scale does as much.  None fits well.
+   P of the 12B electrons itself does not change (.990-.996).  This is why the late test cannot see the plate.
+5. SIDE EFFECTS if the plate is not there (simulated)
+   12B pairs per decay above 2.5 MeV x1.24.  The measured 12B yield excess would fall by the same factor.
+   Hard singles fall by 20-25 %, so the lack of hard singles in role room would grow from about 1.33 to about 1.7.
+6. LINK TO THE 20 % EXCESS OF SECOND TRACKS: no common number.
+   The second tracks need 35-70 mg/cm2 between capsule and chamber window.  The wall factor needs a change of about 0.5 g/cm2 behind the chamber.
+   Material there cannot make a second track in the chamber, except by backscatter, which I did not test (inferred).
+7. REFUTED: internal pair creation in the capsule (adds 2 % pairs).  Wall threshold and light (see 3).
+
+ERROR I MADE, important for others who use --mechanics
+   My first 'plate in front' runs gave exactly the expected factor (x1.65-2.4).  They were wrong.  Geant4 left out all four plates because they
+   overlapped another part, and says so only in the log.  They were 'plate removed' runs (sim/DROPPED_M_front_*).  The expectation I had written for
+   'removed' was x1.1-1.3, so that expectation FAILED, and 'removed' became a candidate only after the result was known.
+   The valid front runs fill the window of the inner frame (mech_win.csv, 218 parts placed, no plate left out; win.sh rejects a run that loses a plate).
+   The runs with an extra sheet lost 42 corner brackets besides, so they are not a pure change of one thing.
+VARIANTS TRIED: 10 (pair creation, wall light, resolution, gamma energies, sheets of 0.25, 0.5, 1.0 g/cm2, plate removed, plate in front, plate dropped by mistake).
+
+OPEN
+ - Is the outer plate ('piastra2', 2 mm, full; CAD of Oct 2025) mounted, on which side, and does it have a window?  In the CAD of the +X arm it is missing and
+   was copied from the other arms.  The photos show black foil on both sides and cannot decide.  A person must say (Pierfrancesco made the CAD).
+ - A part of the answer can be the photon energies or more material behind the drift gap.  A mixture was not fitted: two numbers cannot fix it.
+ - The mixture is an estimate from two photon energies and four places, not a neutron run.  A neutron run without the plate needs role room.
+DEVIATION: for a few minutes three processes ran instead of two.  Private builds: /tmp/second_room, /tmp/second_g4 (not in my folder).

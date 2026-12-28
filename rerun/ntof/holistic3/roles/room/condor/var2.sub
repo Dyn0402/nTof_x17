@@ -1,0 +1,120 @@
+# var2: 105 jobs, EAR2 room model in Geant4 (nTof_x17 holistic3/room)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/run_room.sh
+arguments  = $(tag) $(n) $(seed) $(emin) $(emax) $(target) $(room) /eos/experiment/ntof/data/x17/full_sim/room_1227/var2 $(opt)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/var2/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/var2/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/var2/logs/var2.log
++JobFlavour = "tomorrow"
+request_cpus = 1
+request_memory = 2800
+max_materialize = 105
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,n,seed,emin,emax,target,room,opt from (
+  b4h_th_000 1000000 1232001 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_001 1000000 1232002 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_002 1000000 1232003 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_003 1000000 1232004 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_004 1000000 1232005 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_005 1000000 1232006 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_006 1000000 1232007 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_007 1000000 1232008 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_008 1000000 1232009 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_009 1000000 1232010 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_010 1000000 1232011 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_011 1000000 1232012 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_012 1000000 1232013 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_013 1000000 1232014 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_014 1000000 1232015 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_015 1000000 1232016 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_016 1000000 1232017 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_017 1000000 1232018 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_018 1000000 1232019 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_019 1000000 1232020 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_020 1000000 1232021 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_021 1000000 1232022 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_022 1000000 1232023 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_023 1000000 1232024 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_th_024 1000000 1232025 0.001 2 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e0_000 1000000 1232026 2 100 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e0_001 1000000 1232027 2 100 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e0_002 1000000 1232028 2 100 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e0_003 1000000 1232029 2 100 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e0_004 1000000 1232030 2 100 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e2_000 1000000 1232031 100 1000 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e2_001 1000000 1232032 100 1000 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e2_002 1000000 1232033 100 1000 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e2_003 1000000 1232034 100 1000 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e3_000 1000000 1232035 1000 10000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e3_001 1000000 1232036 1000 10000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e3_002 1000000 1232037 1000 10000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e3_003 1000000 1232038 1000 10000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e4_000 1000000 1232039 10000.0 100000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e4_001 1000000 1232040 10000.0 100000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e4_002 1000000 1232041 10000.0 100000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e4_003 1000000 1232042 10000.0 100000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e4_004 1000000 1232043 10000.0 100000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_000 1000000 1232044 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_001 1000000 1232045 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_002 1000000 1232046 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_003 1000000 1232047 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_004 1000000 1232048 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_005 1000000 1232049 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_006 1000000 1232050 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_007 1000000 1232051 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_008 1000000 1232052 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_009 1000000 1232053 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_010 1000000 1232054 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e5_011 1000000 1232055 100000.0 1000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_000 500000 1232056 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_001 500000 1232057 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_002 500000 1232058 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_003 500000 1232059 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_004 500000 1232060 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_005 500000 1232061 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_006 500000 1232062 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  b4h_e6_007 500000 1232063 1000000.0 10000000.0 b4c r3_b4h.txt --slab-radius@30.25@--slab-pos@-22,-35,1.3
+  cov_th_000 1000000 1232064 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_001 1000000 1232065 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_002 1000000 1232066 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_003 1000000 1232067 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_004 1000000 1232068 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_005 1000000 1232069 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_006 1000000 1232070 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_007 1000000 1232071 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_008 1000000 1232072 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_009 1000000 1232073 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_010 1000000 1232074 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_011 1000000 1232075 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_012 1000000 1232076 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_013 1000000 1232077 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_014 1000000 1232078 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_015 1000000 1232079 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_016 1000000 1232080 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_017 1000000 1232081 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_018 1000000 1232082 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_019 1000000 1232083 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_020 1000000 1232084 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_021 1000000 1232085 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_022 1000000 1232086 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_023 1000000 1232087 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_th_024 1000000 1232088 0.001 2 3he r3_cov.txt --wrap-mm@2.0
+  cov_e0_000 1000000 1232089 2 100 3he r3_cov.txt --wrap-mm@2.0
+  cov_e0_001 1000000 1232090 2 100 3he r3_cov.txt --wrap-mm@2.0
+  cov_e0_002 1000000 1232091 2 100 3he r3_cov.txt --wrap-mm@2.0
+  cov_e0_003 1000000 1232092 2 100 3he r3_cov.txt --wrap-mm@2.0
+  cov_e0_004 1000000 1232093 2 100 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_000 1000000 1232094 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_001 1000000 1232095 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_002 1000000 1232096 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_003 1000000 1232097 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_004 1000000 1232098 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_005 1000000 1232099 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_006 1000000 1232100 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_007 1000000 1232101 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_008 1000000 1232102 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_009 1000000 1232103 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_010 1000000 1232104 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+  cov_e5_011 1000000 1232105 100000.0 1000000.0 3he r3_cov.txt --wrap-mm@2.0
+)

@@ -1,0 +1,72 @@
+DOES GEANT4 EMIT THE RIGHT PHOTONS AFTER SLOW-NEUTRON CAPTURE?   role xs, 28 Dec 2026
+=====================================================================================
+ANSWER
+ 1. No, not for most elements. However, the errors nearly cancel in our set-up and do not explain ref3's lack.
+ 2. With the right photons the Geant4 counts at 3-7 MeV rise by a factor 1.10 (no target), 1.09 (B4C), 1.07 (3He, 2.0 mm wrap). The variants give 1.05 to 1.11. Needed are 2.02 +- 0.17, 2.49 +- 0.26 and 2.25 +- 0.23.
+ 3. At 1.0-1.75 MeV the counts change by 0.95, 0.96 and 0.97 (variants to 1.00). Needed are 1.33, 1.51 and 1.23, so this goes slightly the wrong way.
+ 4. After the correction data / Geant4 is still 1.8, 2.3 and 2.1 (hard) and 1.40, 1.57 and 1.27 (soft).
+ 5. The reason is aluminium. It makes 54-64 % of the simulated hard counts, and production already uses the measured cascade (--al-cascade). If only the other elements were wrong, they would need factors 3.3, 4.3 and 4.5. The largest factor of any important element is 1.6 (Cu) and 1.5 (Fe).
+ 6. Wrong capture photons are therefore excluded as the main cause. The number or place of the captures, or another source, is still open. This work does not decide between them.
+ 7. Production does NOT run Geant4 11.2.p02. Its binary loads Geant4 11.2.1 with G4NDL4.7 from LCG_106, because setup_lxplus.sh sources ROOT's view after Geant4.
+ 8. 11.2.1 and 11.4.3 emit different photons. 11.2.1 does not conserve energy on average: the sum is 0.72 Q in Fe, 0.76 in K, 0.74 in Mn, 0.92 in Cu, but 1.24 in Si, 1.25 in N, 1.35 in C. 11.4.3 has the right sum for most elements but nearly no strong primary lines (Fe 7.6 MeV: 0.4 per 100 captures instead of 50).
+ 9. RoomScorer stores the capturing nucleus (kind, Z, A). A table of weights per element and deposited energy is ready. The energy of the photon is not stored, so the correction is approximate.
+10. Applied to the stored clusters, the weights change hard counts by 1.05-1.09, soft counts by 0.95-0.97, and pairs above 3 MeV by 1.01-1.11. P(wall | plastic > 3 MeV) stays the same within the statistics. The lack of pairs is not explained either.
+
+My expectation on the board: total factor 1.0 +- 0.1 was right (the 1.10 lies at its edge). "Energy within 5 % of Q" and "both versions equal to 2 %" were wrong.
+
+TABLE 1  mean photon energy per thermal capture / Q, and counts per capture CapGam / Geant4 11.2.1 (simulated; cap/cmp.py, cap/fold.py; cmp.csv, factors.csv)
+ element  share of hard counts (3He)  sum/Q 11.2.1  sum/Q 11.4.3  sum/Q CapGam   soft   hard
+ Al (own cascade)   64 %                 1.00          1.00          0.97        1.03   0.95   -> weight 1 used: data and cascade agree
+ Si                 10 %                 1.24          1.00          1.01        1.09   0.95
+ Cu                  7 %                 0.92          0.97          1.00        0.32   1.62
+ Fe                  6 %                 0.72          1.00          1.02        0.92   1.47
+ C                   6 %                 1.35          1.00          1.00        1.03   0.70
+ N                   2 %                 1.25          1.00          1.00        1.07   0.98
+ K                   1 %                 0.76          0.96          1.01        1.04   1.77
+ Ca                  1 %                 0.83          1.00          0.92        0.84   1.74
+ H                   1 %                 1.00          1.00          1.00        1.00   1.00   71 % of the soft counts
+ Cr, Mn, Na, Ni    < 1 % each            0.79 0.74 0.69 0.80 | 0.88 1.00 0.95 1.01 | 0.89 1.02 1.02 1.00 | soft 0.43 0.70 1.44 0.67 | hard 0.90 1.96 1.93 1.47
+ B                 only (n,gamma)        1.16          0.43          1.03        1.34   1.45   (the 478 keV photon of 10B(n,alpha) is not part of this)
+ F, Cl, Ar     no visible share          1.17 1.18 0.83 | 1.00 0.92 0.99 | 1.00 1.00 0.92 | soft 1.03 1.09 0.60 | hard 0.80 0.90 3.49
+ Pb                < 1 %                 0.97          0.72          none        weight 1 used: CapGam has no 206Pb and 207Pb, ENDF/B-VIII.0 gives only 0.63 Q
+ Energy by band (0-1, 1-2, 2-3, 3-5, 5-8, above 8 MeV) is in cmp.csv for all sources, the strongest lines are in lines.csv.
+ Examples, per 100 captures, CapGam / 11.2.1 / 11.4.3: Fe 7.6 MeV 50 / 27 / 0.4;  Cu 7.9 MeV 27 / 0.0 / 0.2;  Si 4.9 MeV 62 / 54 / 1.5;  N 10.8 MeV 14 / 47 / 40;  Al 7.7 MeV 26.8 / 26.9 / 26.9.
+ Without --al-cascade 11.2.1 gives Al 1.27 Q and too many hard photons. Every older sample without this option carries that error.
+
+TABLE 2  totals (cap/fold.py -> totals.csv): needed factor, factor from the right photons, what is left
+ target        window     needed          photons   range of 4 variants   left
+ no target     1.0-1.75   1.33 +- 0.04    0.95      0.95-1.00             1.40
+ no target     3-7        2.02 +- 0.17    1.10      1.10-1.11             1.84
+ B4C           1.0-1.75   1.51 +- 0.05    0.96      0.96-1.00             1.57
+ B4C           3-7        2.49 +- 0.26    1.09      1.08-1.09             2.29
+ 3He 2.0 mm    1.0-1.75   1.23 +- 0.03    0.97      0.97-1.00             1.27
+ 3He 2.0 mm    3-7        2.25 +- 0.23    1.07      1.07-1.09             2.11
+ Largest changes, hard counts, 3He: Cu +22, Fe +15, C -9 of 508. Soft: Cu -78 of 2516.
+ Direct reweighting of the clusters (cap/apply.py) gives hard 1.09, 1.06, 1.05. The range over both methods is therefore 1.05-1.11.
+ Variants: CapGam as given; scaled to the full Q; ENDF/B-VIII.0 instead of CapGam; photons filtered by 40 g/cm2 (absorption only, water-like). The needed factors and their errors are ref3's (measured / simulated).
+ Production with 11.4.3 instead of 11.2.1 would change the totals by 1.04, 0.99, 1.03 (hard) and 1.11, 1.07, 1.05 (soft), but its spectrum is not better.
+
+FIGURE  fig_capture.png
+ Top left: photon energy per capture over Q. Top right: iron, energy per capture against photon energy; 11.2.1 has half of the 7.6 MeV line, 11.4.3 has none.
+ Bottom left: factor on plastic counts per element. Bottom right: factor needed (dots) and factor from the photons (squares).
+
+METHOD
+ capg.cc: room's PhysicsList in an own program, neutrons of 0.0253 eV in large blocks of the pure natural element (not thin targets: with elastic scattering off, every neutron is captured and photons are read at birth, so thickness does not matter). 100 000 captures in 11.4.3, 50 000 in 11.2.1.
+ Reference: CapGam (ENSDF) intensities per 100 captures, isotopes weighted with abundance x thermal cross section. These cross sections and Q values were typed in by me and not checked line by line against a source: status assumed.
+ Response: resp.cc, single photons on 5 cm plastic behind 2 mm Al, room's PhysicsList; escale's measured resolution of the eight bars. Weights are applied to room's counts per element (captures.csv, counts_G4.csv), so position and shielding are included.
+
+WEIGHTS FOR ROOM  cap/reweight_capture.csv: columns Z, Edep_lo, Edep_hi, weight. Use for kind = 1, with the true deposit of the bar before smearing. H, Al and Pb have weight 1. Example: cap/apply.py. It is a correction of 5-10 %; new production for this alone is not needed.
+ Triggers and wall pairing: the same photons make the electron for wall and plastic. Pairs change by 0.98-1.05 (> 1.5 MeV) and 1.01-1.11 (> 3 MeV). The change of P(wall) with photon energy inside one deposit bin is not in the weights.
+
+LIMITS
+ - The simple response gives a hard / soft ratio 1.2 to 2 times larger than room's full simulation, because it has no photons scattered in the material. Al, Si, Fe, Cu, C, N, K and Ca shift in the same direction. The factors are ratios, so a large part cancels; I did not measure the rest.
+ - CapGam sums are 0.89-0.92 Q for Cr, Ca and Ar. ENDF disagrees with CapGam for Ca (0.65 Q) and for soft Cu and Ni. No target depends on this by more than 5 %.
+ - The spectra are for thermal capture. Resonance capture up to about keV can have other line strengths. No reference was compared. Changing this for the elements other than Al would have to give a factor above 3.
+ - Statistics of the simulated wall pairs is small (B4C: 11 pairs above 3 MeV per 7e12 protons).
+ - EGAF was not opened: its page asks for a bot check, and I did not go around it. The reason inside Geant4 for the difference between the versions was not examined.
+
+OPEN POINTS, with existing material
+ 1. The lack itself: number and place of captures. Al makes most hard counts, so captures in aluminium (parts missing or too thin in the model, thermal flux at the parts) are the first thing to check. Test: shape of the data at 5-8 MeV, where Al, Fe and Cu lines differ.
+ 2. A single full-simulation run with the CapGam cascades for Fe, Cu, Si and C would replace the approximate weights. It is worth it only if a 5 % effect matters.
+
+SCRIPTS (cap/): src/capg.cc, src/resp.cc, src/run.sh, spectra.py (Geant4, CapGam, ENDF readers), cmp.py, lines.py, fold.py, apply.py, figcap.py, captab.py. Raw captures: cap/spectra_g4/. Downloads: cap/dl/.

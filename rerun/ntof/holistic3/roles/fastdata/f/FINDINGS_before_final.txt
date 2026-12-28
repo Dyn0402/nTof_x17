@@ -1,0 +1,55 @@
+ROLE fastdata -- IS THERE A SECOND MEASUREMENT OF THE FAST NEUTRONS IN OUR DATA?                2026-12-27
+Labels: (M) measured, (S) simulated, (I) inferred, (A) assumed. Numbers are per nominal pulse of 7e12 protons.
+
+1. ANSWER IN TEN LINES
+ 1. No. Our data hold no independent measurement of the neutrons above 13 MeV that is good enough to explain or exclude the factor 1.97 of the 12B yield.
+ 2. B4C, the best candidate, gives 330 +-60 decays of 12B per pulse (M, with simulated acceptance). It does not decide, because the target was not where we thought.
+ 3. The boron line at 478 keV shows that the disc absorbed only 0.42 +-0.06 of the slow beam (M/S). The disc stood ~33 mm from the beam axis (I).
+ 4. Most of the carbon in the fast beam was therefore the frame. Its thickness is not known. With 1.5 mm the fast part is 1.6 to 2.2 times the prediction. With 3 mm it is 1.0. With no carbon in the frame it is 4.9.
+ 5. New: B4C also makes 12B with SLOW neutrons, by 11B(n,g). This is ~35 decays here, and ~75-80 if the whole beam hits the disc. The earlier estimate of role ref_yield did not have it.
+ 6. 24Na from aluminium would be a clean test without carbon, but it is not measurable: -1300 +-2800 atoms per pulse, where ~1550 (or ~3000 at x 1.97) are expected.
+ 7. Plastics, walls and liquids are blind or piled up in the first microsecond. This covers all neutrons above ~2 MeV.
+ 8. The silicon monitor records pulses from 20 MeV downwards in 2026. Above 0.6 MeV they are 5 to 40 times too many for 6Li(n,t). In 2021 it was blind above ~5 MeV. So it gives no flux and no comparison there.
+ 9. At 0.1-0.6 MeV the monitor agrees with the flux file: 1.02 in 2021 and 1.24 in 2026, relative to the slow neutrons. The cause of the 1.24 is open.
+10. The charge of the flash minus the charge without target is 1.2 times the simulation, but the range is 0.1 to 2.0. It excludes nothing.
+
+2. TABLE: what | expected | measured | ratio | status | what it says | script
+ B4C, 12B decays of disc and frame | 150-235 if only the wrap is heavier; 290-425 at x 1.97, both with a 1.5 mm frame (A) | 330 +-60 at 3.3-4 MeV | see next line | measured; acceptance S | not decisive | split.py, accept.py, ndisc2.py
+ B4C, fast part / prediction, by frame (A) | 1 or 1.97 | none 4.9 (3.3-7.8); 1.5 mm x 8 mm 2.2 (1.7-2.7); 1.5 mm wide 1.6 (1.3-2.0); 3 mm wide 0.98 (0.75-1.27) | - | inferred | the frame decides, not the data | final.py
+ B4C, share of the slow beam absorbed | 1 if centred | 0.44 (minus no target), 0.40 (minus 3He), median of 32 wall channels | 0.42 +-0.06 | likely | off centre by ~33 mm | step478.py, f478.py, overlap.py
+ 11B(n,g)12B in the disc, whole beam | - | 75.5 with sigma = 9.09 +-0.10 mb (EXFOR 31768017); 49 with ENDF | - | inferred | must be in every B4C prediction | b11ng.py, slowtime.py
+ 24Na, pause of 6 Aug | ~1550 (ENDF to 20 MeV x flux.py x 5 mm Al) | -1300 +-2800 | - | not measurable | nothing | al24na.py, alcol.py, na24.py
+ 27Mg | ~3 Bq an hour after the beam, from 3 mm Al | not tried further; lifetime could not show it | - | open | nothing | al24na.py
+ Silicon, 0.1-0.6 MeV | flux file x 6Li(n,t), slow = 1 | 2021 1.02, 2026 1.24 (no target 1.23, B4C 1.29) | - | measured | no factor 2 below 0.6 MeV | sfast.py, sabs.py
+ Silicon, above 0.6 MeV | same | 5 to 40 times | - | not usable | recovery after the flash or reactions in silicon | sabs.py
+ Flash charge, chamber A, capsule minus no target | 1.0e7 electrons (S, scaled to the measured beam) | 1.2e7 (0.1-2.0e7) | 1.2 (0.1-2.0) | inferred | excludes nothing | numbers of ntof_gamma_flash/README.md
+ Flash charge, no target | 0.7e7 (S) | 2.3e7 (1.5-3.4e7) | 3.3 (2.1-4.9) | inferred | the wide field is larger than simulated | same
+ 8Li | 82 at most (role lifetime) | 221 +-25 | 2.7 | from role lifetime | uses the carbon of the wrap, so it is not independent; cross section uncertain | -
+ 12B in the plastic | - | ~8 times what the capsule can scatter (role far) | - | from role far | a wide fast field exists at the counters; it is not the flux on the capsule | -
+ 16N in the walls | not calculated for the hall | 20.7 +-3.0 Hz (role lifetime) | - | open | the oxygen is mostly in the hall | -
+
+ Beam-flux factor of beamsim (100,000 primaries per run): it does not change the flash lines above, because the simulation was already scaled to the measured beam. Only the reading of that scale changes (0.43 becomes 0.86).
+
+ Slow against fast flux from the same data: B4C gives slow 0.42 of the beam and the fast ratio of line 2. Because of the frame, slow/fast cannot be given better than a factor of ~2.
+
+ HYPOTHESES. "Wrap heavier": neither supported nor excluded by B4C. "Fast flux or cross section larger": the same. "Beam wider": not tested here. A factor 2 in the flux below 0.6 MeV is excluded by the silicon monitor.
+
+3. FIGURES
+ fig_b4c.png   12B decays per pulse in the B4C runs against the plastic energy cut. The bands are the two predictions FOR A 1.5 mm FRAME; a 3 mm frame moves the lower band up to the data.
+ fig_478.png   Share of the beam absorbed by the boron, against neutron energy, with the curves for 0.42 and for the whole beam on a 2.5 mm disc. Uses the wall scale of the production runs; the channel fits with a free scale (step478.py) give the same plateau.
+ fig_sili.png  Counts of the silicon monitor over flux file x 6Li(n,t), 2021 and 2026. Only the two points below 0.6 MeV can be read as a flux.
+
+4. OPEN POINTS, AND THE TEST ON EXISTING MATERIAL
+ 1. Thickness and width of the frame of the B4C disc. This decides the B4C test. Look for a side view in the photos of 9-17 July, or ask the person who built the holder.
+ 2. The 12B yield rises with the energy cut: 358 +-39 (3.3 MeV), 411 +-68 (5), 523 +-99 (6), 684 +-195 (7). Each step is 1-2 sigma. I quote the lowest cuts, because they depend least on the July gain. This choice was made after seeing the numbers.
+ 3. Between 5 and 140 eV the boron absorbs more than a 2.5 mm disc: the fit wants 1.9 +-0.1 times the thickness. Scattering in the disc is not in the curve. If the disc is really thicker, its carbon grows too and the ratios of line 2 fall. Test: the early Geant4 run extended to 200 eV.
+ 4. The no-target part is half of the 12B signal in the B4C runs. It was measured with arms A and C only.
+ 5. My capsule normalisation gives 1135 decays, not 970. I took the mean of the absolute and the relative result.
+
+5. WHAT WENT WRONG AND WHAT WAS NOT DONE
+ - Two board entries were wrong. 14:36 assumed that the disc covered the beam. 14:39 claimed a 2 sigma preference for the flux. Both are corrected on the board.
+ - ndisc.py has a wrong frame normalisation and is replaced by ndisc2.py. The first version of step478.py let half of the fits run to meaningless scales; the scale is now bounded, and a few channels still fit badly (A2.1, D4.1).
+ - The joint fit of both pauses in na24.py returns 4884 +-345 atoms. Do not use it: its chi2 is 1153 for 711, its bands disagree, and the wall scale changed between the pauses.
+ - Not blind. Variants tried for B4C: 7 energy cuts, 3 start times, 2 references, 5 places of the disc in Geant4. The frame was given 4 thicknesses.
+ - Assumed, not measured: frame material (seen as a weave on a photo), B4C density 2.52 g/cm3, isotropic detection in the silicon monitor.
+ - Not done: lead isomers in the lead runs (hint of beamdoc), 9Li and 11Be as separate signals, a room calculation for 16N, MArEx.

@@ -1,0 +1,141 @@
+# mains2: 126 jobs, EAR2 room model in Geant4 (nTof_x17 holistic3/room)
+executable = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/run_room.sh
+arguments  = $(tag) $(n) $(seed) $(emin) $(emax) $(target) $(room) /eos/experiment/ntof/data/x17/full_sim/room_1227/mains2 $(opt)
+output     = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/mains2/logs/$(tag).out
+error      = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/mains2/logs/$(tag).err
+log        = /afs/cern.ch/user/d/dneff/condor/ntof/ROOM1227/mains2/logs/mains2.log
++JobFlavour = "tomorrow"
+request_cpus = 1
+request_memory = 2800
+max_materialize = 40
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+queue tag,n,seed,emin,emax,target,room,opt from (
+  rn_no_ins_000 200000 1228666 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_001 200000 1228667 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_002 200000 1228668 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_003 200000 1228669 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_004 200000 1228670 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_005 200000 1228671 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_006 200000 1228672 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_007 200000 1228673 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_008 200000 1228674 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_009 200000 1228675 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_010 200000 1228676 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_011 200000 1228677 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_012 200000 1228678 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_013 200000 1228679 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_014 200000 1228680 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_015 200000 1228681 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_016 200000 1228682 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_017 200000 1228683 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_018 200000 1228684 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_019 200000 1228685 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_020 200000 1228686 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_021 200000 1228687 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_022 200000 1228688 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_023 200000 1228689 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_024 200000 1228690 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_025 200000 1228691 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_026 200000 1228692 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_027 200000 1228693 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_028 200000 1228694 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_029 200000 1228695 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_030 200000 1228696 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_031 200000 1228697 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_032 200000 1228698 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_033 200000 1228699 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_034 200000 1228700 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_035 200000 1228701 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_036 200000 1228702 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_037 200000 1228703 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_038 200000 1228704 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_ins_039 200000 1228705 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_000 200000 1228706 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_001 200000 1228707 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_002 200000 1228708 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_003 200000 1228709 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_004 200000 1228710 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_005 200000 1228711 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_006 200000 1228712 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_007 200000 1228713 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_008 200000 1228714 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_009 200000 1228715 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_010 200000 1228716 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_011 200000 1228717 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_012 200000 1228718 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_013 200000 1228719 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_014 200000 1228720 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_015 200000 1228721 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_016 200000 1228722 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_017 200000 1228723 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_018 200000 1228724 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_019 200000 1228725 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_020 200000 1228726 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_021 200000 1228727 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_022 200000 1228728 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_023 200000 1228729 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_024 200000 1228730 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_025 200000 1228731 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_026 200000 1228732 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_027 200000 1228733 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_028 200000 1228734 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_029 200000 1228735 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_030 200000 1228736 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_031 200000 1228737 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_032 200000 1228738 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_033 200000 1228739 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_034 200000 1228740 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_035 200000 1228741 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_036 200000 1228742 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_037 200000 1228743 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_038 200000 1228744 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_no_nopb_039 200000 1228745 0.001 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--room-drop@stack@--no-ls@--july@10.25,4,-2
+  rn_he_ins_000 200000 1228746 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_001 200000 1228747 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_002 200000 1228748 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_003 200000 1228749 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_004 200000 1228750 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_005 200000 1228751 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_006 200000 1228752 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_007 200000 1228753 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_008 200000 1228754 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_009 200000 1228755 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_010 200000 1228756 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_011 200000 1228757 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_012 200000 1228758 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_013 200000 1228759 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_014 200000 1228760 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_015 200000 1228761 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_016 200000 1228762 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_017 200000 1228763 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_018 200000 1228764 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_019 200000 1228765 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_020 200000 1228766 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_021 200000 1228767 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_022 200000 1228768 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_023 200000 1228769 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_024 200000 1228770 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_025 200000 1228771 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_026 200000 1228772 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_027 200000 1228773 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_028 200000 1228774 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rn_he_ins_029 200000 1228775 0.001 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5
+  rg_no_ins_000 2000000 1228776 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  rg_no_ins_001 2000000 1228777 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  rg_no_ins_002 2000000 1228778 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  rg_no_ins_003 2000000 1228779 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_rest.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  bg_no_ins_000 2000000 1228780 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  bg_no_ins_001 2000000 1228781 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  bg_no_ins_002 2000000 1228782 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  bg_no_ins_003 2000000 1228783 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  bg_no_ins_004 2000000 1228784 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  bg_no_ins_005 2000000 1228785 10000.0 2000000000.0 none r3_0709_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g@--no-ls@--july@10.25,4,-2
+  bg_he_ins_000 2000000 1228786 10000.0 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+  bg_he_ins_001 2000000 1228787 10000.0 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+  bg_he_ins_002 2000000 1228788 10000.0 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+  bg_he_ins_003 2000000 1228789 10000.0 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+  bg_he_ins_004 2000000 1228790 10000.0 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+  bg_he_ins_005 2000000 1228791 10000.0 2000000000.0 3he r3_0801_ins.txt --halo@%L/src/S2_beam.npy@--gun-start-cm@-126.5@--halo-type@g
+)

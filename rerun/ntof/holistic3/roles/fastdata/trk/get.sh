@@ -1,0 +1,3 @@
+cd /media/ucla/work/ntof_pass2/holistic3/fastdata/trk; B=/eos/experiment/ntof/data/x17/july_beam/runs
+for rs in 40/scint_dr800_A545_00_01 40/scint_dr800_A545_00_02 40/scint_dr800_A545_00_03 40/scint_dr800_A545_00_04 39/scint_dr800_A540_02_00 39/scint_dr800_A540_02_01 39/scint_dr800_A540_02_02 39/scint_dr800_A550_01_00 39/scint_dr800_A550_01_01 39/scint_dr800_A550_01_02; do
+ d=runs/run_$rs; mkdir -p $d/decoded_root $d/combined_hits_root; timeout 900 scp -q -o BatchMode=yes "lxplus:$B/run_$rs/decoded_root/*_0[3478].root" $d/decoded_root/ ; timeout 300 scp -q -o BatchMode=yes "lxplus:$B/run_$rs/combined_hits_root/*.root" $d/combined_hits_root/; echo $rs $? $(ls $d/*/*.root | wc -l); done
