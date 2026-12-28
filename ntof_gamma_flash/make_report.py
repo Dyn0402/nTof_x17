@@ -188,11 +188,13 @@ def build(out: Path):
         f'predicts {sci(cap_s)} to {sci(cap_a)} primary electrons with the capsule in the beam, against '
         f'{sci(n["Ne_A"])} measured, and {sci(non_s)} to {sci(non_a)} with no target, against '
         f'{sci(n["Ne_A_notarget"])} measured. The two numbers of each prediction are two normalisations of the '
-        'neutron flux. The simulation reproduces what the capsule adds. It is short by a factor of about 1.4 to 3 '
-        'for the part that needs no target, and it predicts a fall of the charge with height that the data do not '
+        'neutron flux. The simulation gives about half of the measured charge with the capsule. It reproduces what '
+        'the capsule adds. It is short by a factor of about 3 for the part that needs no target, and it predicts a fall of the charge with height that the data do not '
         'show. These two points are open.')
     d.add('</div>')
 
+    d.p('<b>Corrected on 28 December 2026.</b> One run of the FLUKA simulation has 100,000 protons, not 50,000. The numbers '
+        'with the FLUKA normalisation were 2 times too high until then.')
     d.add('<!--TOC-->')
 
     # ------------------------------------------------------------------ headline numbers
@@ -246,7 +248,7 @@ def build(out: Path):
          'how the charge changes with the target, with 20 mm Pb in the beam, and with the lead shielding'],
         ['<code>gain_recovery</code>', '46.7 M tracks of n_TOF pass 1 with the intensity of their pulse',
          'the gain and the readout against the time since the flash'],
-        ['<code>source_terms</code>', "n_TOF's FLUKA simulation of the target (2.8 × 10⁷ protons)",
+        ['<code>source_terms</code>', "n_TOF's FLUKA simulation of the target (5.6 × 10⁷ protons)",
          'what is in the beam at 19.5 m: species, energy, arrival time'],
         ['<code>g4</code>', 'Geant4 model of our setup (<code>MX17_Full_Geant</code>, branch '
          '<code>gamma-flash</code>)', 'primary electrons in a chamber per photon, neutron or charged particle'],
@@ -425,9 +427,9 @@ def build(out: Path):
 
     # ------------------------------------------------------------------ 6 sources
     d.h2('sources', '6. Where the particles come from: simulation and the charge budget')
-    d.p("<b>What is in the beam.</b> n_TOF's FLUKA simulation of the target writes every particle that leaves the "
-        'target toward EAR2. In 2.8 × 10⁷ simulated protons these are neutrons and photons only. No charged particle '
-        'leaves the target toward EAR2, and a sweeping magnet would remove it if one did. At 19.5 m the beam '
+    d.p("<b>What is in the beam.</b> n_TOF's FLUKA simulation of the target writes the neutrons and photons that leave the "
+        'target toward EAR2. The files hold no charged particles, because the routine does not write '
+        'them. The sweeping magnet removes the ones that leave the target. At 19.5 m the beam '
         'carries, per dedicated pulse, about 2 × 10⁶ neutrons of 10–100 MeV, 6 × 10⁵ of 100–200 MeV and about '
         '10⁶ prompt photons with a mean energy of 1.7 MeV. The neutrons above 10 MeV carry about 50 times more '
         'energy than the prompt photons.',
@@ -443,9 +445,9 @@ def build(out: Path):
         '<b>The field with no target.</b> The second Geant4 model starts the FLUKA particles below the last '
         "collimator and follows them through the collimator, the floor plug, the pipe and the hall, with n_TOF's own "
         'geometry. It reproduces the beam at 19.5 m (size and spectrum), and its neutron fluence outside the beam '
-        'is within a factor two of the published FLUKA value. At the chambers it predicts, in the first '
-        'microsecond, about 120 neutrons above 10 MeV per cm², 56 photons per cm² and 2 protons per cm² (with the '
-        'absolute normalisation of the FLUKA files; 0.43 times these numbers after normalisation to the measured '
+        'agrees with the published FLUKA value (75–79 against about 80 neutrons per cm²). At the chambers it predicts, in the first '
+        'microsecond, about 58 neutrons above 10 MeV per cm², 28 photons per cm² and 1 proton per cm² (with the '
+        'absolute normalisation of the FLUKA files; 0.86 times these numbers after normalisation to the measured '
         'neutron flux). '
         'This field is made by neutrons above 20 MeV (92 %) that graze the walls of the collimator aperture, the '
         'floor plug and the lower pipe, or interact in the air. It goes upward. The walls, the roof and the beam '
@@ -478,7 +480,7 @@ def build(out: Path):
     f9 = d.fig('synthesis/budget.png',
                'Primary electrons in chamber A per dedicated pulse: measured (grey) and simulated (colours), with '
                'the capsule in the beam and with no target. The coloured bar is the simulation normalised to the '
-               'measured neutron flux in the beam (factor 0.43). The error bar reaches the absolute normalisation of '
+               'measured neutron flux in the beam (factor 0.86). The error bar reaches the normalisation of '
                'the FLUKA files.')
     d.table(['chamber A, per dedicated pulse', 'primary electrons', 'simulation / measurement'], [
         ['measured, capsule in the beam', sci(n['Ne_A']), ''],
@@ -491,12 +493,13 @@ def build(out: Path):
         ['simulated, what the capsule adds', f'{sci(add_s)} to {sci(cap_a - non_a)}', ''],
     ], num_cols=(1, 2))
     d.p(f'Figure {f9} and the table give the budget. The lower number of each prediction is normalised to the '
-        'measured neutron flux in the beam, and the higher number uses the FLUKA files as they are. With the capsule '
-        'the measurement lies between the two. What the capsule adds agrees with the lower normalisation. With no '
+        'measured neutron flux in the beam, and the higher number uses the FLUKA files as they are. The two '
+        f'differ by 16 % only. With the capsule the simulation gives {cap_s / n["Ne_A"] * 100:.0f} to {cap_a / n["Ne_A"] * 100:.0f} % of '
+        'the measurement. What the capsule adds agrees with the measurement within the errors. With no '
         f'target the simulation gives {non_s / n["Ne_A_notarget"] * 100:.0f} to '
         f'{non_a / n["Ne_A_notarget"] * 100:.0f} % of the measurement. The field outside the beam would have to be '
-        'about three times stronger than the model with the lower normalisation, or the lower normalisation does not '
-        'apply to the field outside the beam.',
+        'about three times stronger than in the model. The scale of the measured charge is uncertain by about 35 %, '
+        'which does not cover this factor.',
         'The response-table fold is a cross-check of the full chain: the field of the hall model folded with the '
         f'response tables gives {sci(n["hall_a"])} electrons, and the full chain gives {sci(dn["A_hall_abs"])} for '
         'the same field.')

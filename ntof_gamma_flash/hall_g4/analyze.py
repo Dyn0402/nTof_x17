@@ -36,6 +36,7 @@ XS = WORK / 'hall_g4/tables/pb_xs.txt'
 OPTICAL = HERE.parent / 'source_terms/results'
 
 PULSE = 8.5e12
+OLD_WEIGHTS = 0.5   # the source files of 2026-12-03 were weighted with 50 000 protons per FLUKA run; it is 100 000. Set to 1 for files made since 2026-12-27
 TBANDS = [(0, 50), (50, 200), (200, 1000), (1000, 10000), (10000, 100000)]          # ns after the first photon
 TB_LAB = ['0-50 ns', '50-200 ns', '200-1000 ns', '1-10 us', '10-100 us']
 CELL_R = [10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70]
@@ -99,7 +100,7 @@ def load_tag(tag: str):
             ia, inn = [k for k, v in CLASS_OF_IDX.items() if v == ac][0], [k for k, v in CLASS_OF_IDX.items() if v == nc][0]
             rec_fac[cls_id == ia] *= (1 - al)
             rec_fac[(cls_id == inn) & (d['rdisk'] < R_AP)] *= al
-    out = dict(d=d, cls=cls_id, W=d['w'].astype(np.float64) * rec_fac, nev=nev, f=f_cls, vols=vols, procs=procs,
+    out = dict(d=d, cls=cls_id, W=d['w'].astype(np.float64) * rec_fac * OLD_WEIGHTS, nev=nev, f=f_cls, vols=vols, procs=procs,
                tag=tag, alpha=alpha)
     out['trel'] = d['t'].astype(np.float64) - d['z'].astype(np.float64) / C_CM_NS
     out['r'] = np.hypot(d['x'], d['y']).astype(np.float64)

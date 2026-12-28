@@ -8,7 +8,7 @@ import numpy as np
 
 import analyze as A
 
-MEAS = dict(total=2.2e7 * 8.5 / 7, e10_100=1.66e6 * 8.5 / 7, e100_200=4.6e5 * 8.5 / 7)   # in beam per 8.5e12 (Pavon-Rodriguez 2025)
+MEAS = dict(total=3.38e7 * 8.5 / 7, e10_100=1.66e6 * 8.5 / 7, e100_200=4.6e5 * 8.5 / 7)   # in beam per 8.5e12 (Pavon-Rodriguez 2025; total = sum of the published flux file, was 2.2e7 until 2026-12-28)
 OPT_BANDS_EV = [(1e3, 1e5), (1e5, 1e6), (1e6, 1e7), (1e7, 1e8), (1e8, 2e8), (2e8, 1e11)]
 R_BEAM = 4.5     # cm, radius of the in-beam disk (as the optical transport)
 

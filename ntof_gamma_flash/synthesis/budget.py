@@ -124,8 +124,8 @@ def main():
     res['hall'] = hall
     ph = json.load(open(ROOT / 'source_terms/results/fluka_dump_summary.json'))['photon']
     n_prompt = ph['t_0_50_ns']['n'] + ph['t_50_200_ns']['n']
-    res['inbeam_photons_capsule'] = dict(n_prompt_optical=n_prompt, electrons_upper=n_prompt * 2.0 * 0.5,
-                                         note='<= 2 e per photon (1-10 MeV, capsule); optical number halved for the flux rescale')
+    res['inbeam_photons_capsule'] = dict(n_prompt_optical=n_prompt, electrons_upper=n_prompt * 2.0,
+                                         note='<= 2 e per photon (1-10 MeV, capsule)')
     ref = hall['ours_shielding']
     res['predicted'] = dict(capsule_inbeam_neutrons=cap, air_inbeam_neutrons_no_hall=air,
                             hall_field_scaled=ref['total_prompt_scaled'], hall_field_abs=ref['total_prompt_abs'],

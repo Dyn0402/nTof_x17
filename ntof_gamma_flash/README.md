@@ -22,9 +22,13 @@ flux to 1–6 % from 0.1 eV to 200 MeV (`$WORK_DATA/ntof_pass2/holistic3/beamsim
 
 - Not affected: numbers scaled to the measured neutron flux (× 0.43), shapes, ratios, gains, and the conclusion that fast neutrons make the flash.
 - Affected: the upper ends of the simulated charge. The earlier statement that simulation and measurement overlap is withdrawn.
-- The constants are corrected in `source_terms/fluka_dump.py` and `hall_g4/make_source.py`. The files on disk were not made again and keep the old
-  scale, so `SCALE = 0.43` stays right for them. New files need 0.86.
-- Not yet corrected: the text and the budget figure of `report.html` (`make_report.py`) and the published site note.
+- The constants are corrected in `source_terms/fluka_dump.py` and `hall_g4/make_source.py`. The Geant4 phase-space files of 3 December keep their old weights;
+  the loaders in `hall_g4/analyze.py` and `g4/hall_ps_reduce.py` multiply them by `OLD_WEIGHTS = 0.5`. Set it to 1 if those files are ever made again.
+- **Done on 2026-12-28:** all result tables, figures, `report.html` and the published note were made again. The factor to the measured flux is 0.86. Simulated charge
+  over measured charge: 0.47 to 0.55 with the capsule, 0.31 to 0.36 with no target. The field outside the beam (75-79 neutrons per cm2) agrees with the published 80.
+- The measured flux adds up to 4.1e7 neutrons per dedicated pulse (sum of the published file). The 2.7e7 used before was wrong.
+- The FLUKA routine writes only neutrons and photons, so the files cannot show that no charged particle leaves the target. The sweeping magnet removes them (phase-3 files, traced).
+- Not redone: `earlier_tests/g4_configs` (old scale, banner in its FINDINGS).
 
 ## The question
 
@@ -56,7 +60,7 @@ The dataset is final. Every answer comes from existing data, simulation and the 
 - Each DREAM channel receives about 120 pC, 200 times its range. The amplifier removes charge at tens of nA, so
   the channel is blind for 4 ms (parasitic pulse) to 10 ms (dedicated pulse). The charge on the resistive anode
   lowers the gain by a few percent for tens of ms.
-- Open: the no-target part is short by a factor 1.4–3 in the simulation; the simulated charge falls with height
+- Open: the no-target part is short by a factor of about 3 in the simulation; the simulated charge falls with height
   while the data are flat; the simulation has 15 % of the charge in the first 40 ns and the data less than 2 %; the
   single strip on the n_TOF digitiser carries 4.2 times the average charge.
 

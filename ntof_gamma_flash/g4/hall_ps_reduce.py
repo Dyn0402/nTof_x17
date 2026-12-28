@@ -28,7 +28,8 @@ WORK = Path('/media/ucla/work/nTof_x17/gamma_flash/g4/hall_ps')
 RES = Path(__file__).resolve().parent / 'results'
 FIG = Path('/media/ucla/work/nTof_x17/gamma_flash/out/g4')
 W_EV = 26.0
-SCALE = 0.43      # for hall-model files made before 2026-12-27 (50 000 protons per run, wrong); 0.86 for newer ones
+SCALE = 0.86      # FLUKA normalisation -> measured in-beam neutron flux
+OLD_WEIGHTS = 0.5  # the phase space of 2026-12-03 was weighted with 50 000 protons per FLUKA run; it is 100 000. Set to 1 for newer files
 CFGS = ['none', 'capsule']
 TBANDS = ['<50 ns (incl. <0)', '50-200 ns', '200-1000 ns', '1-10 us', '10-100 us', '>=100 us']
 META = json.load(open(WORK / 'station_ps_meta.json'))
@@ -54,7 +55,7 @@ def load(cfg):
         with uproot.open(f) as r:
             run = r['FlashRun'].arrays(library='np')
             n, a, b = int(run['nEvents'][0]), int(run['ps_first'][0]), int(run['ps_last'][0])
-            L = n / (b - a)
+            L = n / (b - a) / OLD_WEIGHTS
             nrec += b - a
             e = r['FlashEvt'].arrays(library='np')
             df = pd.DataFrame({'eventID': e['eventID'], 'rec': e['ps_rec'], 'w': e['ps_w'] / L,
@@ -143,9 +144,9 @@ def main():
         ch = {}
         for i, nm in enumerate(ARM):
             v, e = est(ev['w'] * ev[f'q{i}'], ev['rec'])
-            ch[nm] = dict(e=v, err=e, e_x043=v * SCALE, err_x043=e * SCALE)
+            ch[nm] = dict(e=v, err=e, e_scaled=v * SCALE, err_scaled=e * SCALE)
         v, e = est(ev['w'] * ev['qm'], ev['rec'])
-        ch['mean'] = dict(e=v, err=e, e_x043=v * SCALE, err_x043=e * SCALE)
+        ch['mean'] = dict(e=v, err=e, e_scaled=v * SCALE, err_scaled=e * SCALE)
         for nm in ARM:
             # ratio error from records: linearise r = Xi/Xm
             xi = ev['w'] * ev[f'q{ARM.index(nm)}']
@@ -226,9 +227,9 @@ def main():
                     q2_over_q_median=float(np.median(q2[m] / q[m])),
                     n_eff_per_strip=float(np.median(q[m] ** 2 / q2[m])),
                     n_eff_from_sums=float(q[m].mean() / (q2[m].sum() / q[m].sum())),
-                    mean_q_per_strip_x043=float(q[m].mean() * SCALE),
-                    n_eff_per_strip_x043=float(np.median(q[m] ** 2 / q2[m]) * SCALE),
-                    n_eff_from_sums_x043=float(q[m].mean() / (q2[m].sum() / q[m].sum()) * SCALE),
+                    mean_q_per_strip_scaled=float(q[m].mean() * SCALE),
+                    n_eff_per_strip_scaled=float(np.median(q[m] ** 2 / q2[m]) * SCALE),
+                    n_eff_from_sums_scaled=float(q[m].mean() / (q2[m].sum() / q[m].sum()) * SCALE),
                     edge_ratio=edge_ratio(q, edges))
         # time histograms (mean chamber and A)
         tf = [np.array(H[f'hTfine_{i}']) for i in range(4)]
