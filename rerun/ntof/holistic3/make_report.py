@@ -22,7 +22,6 @@ rows2 = [(n, f'{r.with_sheet:.2f} ± {r.with_err:.2f}', f'<b>{r.ratio:.2f} ± {r
 rt = pd.read_csv(R / 'room/table.csv'); rt = rt[rt.sheet == 'no']; pm = lambda v, a, b: f'{v:.2f} ± {(a*a+b*b)**.5:.2f}'
 T = {'none': 'no target, 9–10 July', 'B4C': 'B4C, 14–15 July', '3He': '³He, wrap of 2.0 mm'}; ED = {'no edge': 'none', 'edge, no lead': 'without lead', 'edge + lead': 'with lead'}
 rowsr = [(T[r.target], ED[r.edge], pm(r.R_soft, r.st_soft, r.sc_soft), pm(r.R_hard, r.st_hard, r.sc_hard), pm(r.R_P, r.st_P, r.sc_P), pm(r.R_trig, r.st_trig, r.sc_trig)) for r in rt.itertuples()]
-gain = (H / 'gain_check.html').read_text() if (H / 'gain_check.html').exists() else ''
 b2 = f12.loc['B2']; pub = s2.iloc[1]
 
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>n_TOF X17 follow-up, round 3</title><style>{CSS}</style></head><body>
@@ -56,7 +55,8 @@ The second tracks are <b>{pub.ratio:.2f} ± {pub.err:.2f}</b> times the simulati
 <li><b>Hydrogen is right to 10–20 %.</b> Its captures happen mostly inside the counters, so the number of slow neutrons there is right.</li>
 <li><b>Hard pulses are about 2 times too few</b> for all three targets. The triggers follow them.</li>
 <li><b>Lead in the lower beam pipe</b> would explain a part, mostly without a target. We do not know if it was there.</li></ul>
-<p>Not the only cause, each by its own test: the neutron flux, the energy scale, the photon energies of Geant4 after a capture (at most 10 %), accidental coincidences (3 %), and any property of the ³He capsule alone. The plastics cannot tell which element or which place is missing.</p>{gain}
+<p>Not the only cause, each by its own test: the neutron flux, the energy scale, the photon energies of Geant4 after a capture (at most 10 %), accidental coincidences (3 %), a gain of the plastics that drifts after the flash together with pile-up (at most 7 % of the missing pulses), and any property of the ³He capsule alone. The plastics cannot tell which element or which place is missing.</p>
+<p>The lack becomes smaller with time: 3.3 at 1–4 ms and 1.6 at 7–20 ms without a target, 2.8 and 1.9 with ³He (values of the referee, 4–7 % above the table). The drift of the gain explains 2 % of this fall without a target and 18 % with ³He. We do not know the rest.</p>
 <p><b>Consequence:</b> an early count from this model has an uncertainty of a factor 1.3–1.5 (soft) or about 2 (hard, triggers). It must not be used to subtract early captures absolutely.</p>
 {fig('room/fig_base.png', 'Left: share of plastic pulses with a wall pulse, with and without the sheet. Middle: data over Geant4 for the three targets. Right: the hard ratio against time.')}
 

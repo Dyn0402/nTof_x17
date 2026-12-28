@@ -1,3 +1,45 @@
+UPDATE 2, 28 December: GAIN DRIFT AFTER THE FLASH AND PILE-UP. Do they make the missing hard pulses? NO.
+Scripts in room2/: drift.py (-> drift.csv), drift2.py, hardend.py. Geant4 is room's baseline without the rear sheet (npn, nph, b4n), my reader, escale's resolution, no photon weights of xs, no edge source.
+With this choice the hard ratios are 2.20, 2.63, 2.38 (none, B4C, 3He). They lie 4-7 % above room's 2.08, 2.47, 2.29. I did not trace the difference; the missing photon weights would act in this direction.
+
+1. SCALE AGAINST TIME (2.223 MeV line, mean of 8 bars relative to the constant scale used so far; error from the spread of the bars)
+ period    | 1-2 ms       | 2-4          | 4-7          | 7-12         | 12-20 ms     | 20-32 ms
+ no target | 1.011 +-.005 | 0.997 +-.004 | 1.000 +-.002 | 0.995 +-.003 | 1.001 +-.008 | no data
+ B4C       | 1.047 +-.010 | 1.008 +-.009 | 0.997 +-.006 | 0.973 +-.009 | 0.965 +-.011 | no data
+ 3He       | 1.035 +-.003 | 1.005 +-.002 | 0.997 +-.001 | 0.986 +-.002 | 0.973 +-.006 | no data
+ 3He production, relative to 7-12 ms: 1.043, 1.015, 1.008, 1, 0.988, 0.980 +-.010. The drift goes on slowly after 20 ms.
+ - 478 keV with B4C (7 bars), relative to 7-12 ms: 0.96, 0.99, 0.99, 1, 0.97, +-0.02 each. It does not confirm the rise at 1-2 ms seen by the 2.2 MeV line.
+ - Baseline, from a fit of scale and shift together against the same bar at 7-12 ms: |mean shift| < 0.06 MeV in all bins, below 0.03 MeV before 7 ms. Scatter per bar 0.02-0.08 MeV.
+ - The upper end (4.5-9 MeV) moves the other way: 0.96-0.99 at 1-2 ms and 1.03-1.06 at 12-20 ms against 7-12 ms. The mixture of elements can change with time, so this is no clean scale. It gives no support for a gain that is too high early in the hard window.
+
+2. DATA / GEANT4 WITH THE TIME-DEPENDENT SCALE (1-4, 4-7, 7-20 ms, then all)
+ target    | window | constant scale          | measured drift          | limit (steepest drift + 0.03 MeV)
+ no target | hard   | 3.29 2.34 1.58 | 2.20  | 3.27 2.34 1.59 | 2.20  | 3.04 2.27 1.66 | 2.16
+ B4C       | hard   | 2.61 3.05 2.34 | 2.63  | 2.49 3.07 2.46 | 2.64  | 2.37 2.95 2.48 | 2.57
+ 3He       | hard   | 2.76 2.64 1.93 | 2.38  | 2.67 2.66 1.99 | 2.39  | 2.50 2.55 2.06 | 2.33
+ no target | soft   | 1.85 1.38 1.01 | 1.35  | 1.85 1.38 1.01 | 1.35  | 1.85 1.36 0.98 | 1.33
+ B4C       | soft   | 1.44 1.63 1.42 | 1.49  | 1.46 1.63 1.40 | 1.49  | 1.45 1.62 1.37 | 1.47
+ 3He       | soft   | 1.28 1.35 1.12 | 1.25  | 1.30 1.34 1.11 | 1.25  | 1.30 1.34 1.08 | 1.24
+ Counting errors of Geant4: 3-7 % (hard, none), 3-5 % (B4C), 2-4 % (3He), 1-3 % (soft).
+ "Limit" takes for every period the largest drift of any period plus 2 sigma early, and the smallest minus 2 sigma late.
+
+3. PILE-UP (measured rate per bar, spectrum convolved with itself, pulses lost from the window subtracted)
+ target    | rate per bar, 1-2 / 4-7 ms | share of hard pulses, window 20 ns: 1-2 ms, all | window 50 ns: 1-2 ms, all
+ no target | 0.16 / 0.29 per us         | 0.1 %, 0.1 %                                    | 0.3 %, 0.3 %
+ B4C       | 4.2 / 3.3 per us           | 1.5 %, 0.8 %                                    | 3.7 %, 2.0 %
+ 3He       | 0.95 / 0.68 per us         | 1.0 %, 0.5 %                                    | 2.4 %, 1.3 %
+ 20 ns is my nominal value, because pulses 10-20 ns apart are recorded separately. 50 ns is the upper limit (assumed). Pulses below the recording threshold are not included.
+
+4. VERDICT
+ - The total lack does not change with the measured drift (< 1 %). Drift, baseline and pile-up at their limits together explain at most 4 % (no target), 7 % (B4C) and 6 % (3He) of the missing hard pulses.
+ - The fall with time without target stays: 3.29 to 1.58 becomes 3.27 to 1.59, and 3.04 to 1.66 at the limit. This is 2 % of the fall (logarithm), at most 17 %.
+ - With 3He 18 % of the fall is explained, at most about half (2.50 to 2.06). The B4C ratio has no steady fall, so nothing is to be explained there.
+ - The edge source does more: with it the hard ratios without target are 1.56, 1.71, 1.29 and do not fall steadily. The lead it needs is not proven.
+ - Expectation: drift and baseline as expected for 3He and B4C, not for no target (smaller). The effect on the hard ratio was smaller than expected (-3 to -5 % early instead of -8 %). Pile-up as expected.
+   "Below 15 % of the fall" held without target and failed for 3He (18 %).
+ - Variants: 3 estimators of the drift, 3 corrections, 2 pile-up windows.
+
+========================================================================================================
 REF3 - CHECK OF ROOM'S DATA / GEANT4 COMPARISON AT 1-20 ms (P2)                                28 December 2026
 UPDATE 28 December, follow-up: WHICH ELEMENT AND WHERE? The first report follows below, unchanged.
 Counts per 7e12 protons, 8 bars. Hard = 3-7 MeV here, 3-8 MeV in the region fits. Figure: ../ref3/fig_place.png. Scripts in room2/: build.py, dm.py, elem.py, place2.py, robust.py, cand2.py, cand3.py, mass.py, edge.py.
