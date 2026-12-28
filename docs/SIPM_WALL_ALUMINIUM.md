@@ -43,16 +43,22 @@ dropped in `ear2_room/edits.json`. A run with the room and a table made before t
 
 ## What changes in the results
 
-The simulated effects come from the holistic3 work of 28 December (`/media/ucla/work/ntof_pass2/holistic3/second/FINDINGS.txt`). They are estimates
-until the new samples are used.
+New Geant4 samples without the sheet, 28 December 2026 (`/media/ucla/work/ntof_pass2/holistic3/`, roles `xs`, `fastdata` and `second`).
+The early-capture row still waits for the neutron runs without the sheet.
 
 | quantity | with the sheet | without the sheet |
 |---|---|---|
-| ¹²B wall + plastic triggers per decay | 1 | 1.24 |
-| ¹²B yield, data over prediction | 1.97 (1.56–2.48) | about 1.6: the excess gets smaller but does not go away |
+| ¹²B wall + plastic triggers per decay (hardware thresholds, drawn capsule) | 1 | 1.30-1.31 (the first estimate of 1.24 was for pairs above 2.5 MeV) |
+| ¹²B yield, data over prediction, capsule as drawn (6.8 g of fibre) | 1.97 (1.56-2.48) | 1.42 (1.14-1.77) |
+| ¹²B yield, measured capsule shape, published liner (12 g) | 1.29 (0.99-1.69) | **0.91 (0.70-1.20)** |
+| ¹²B yield, measured capsule shape, drawn liner (17 g) | 0.97 (0.76-1.24) | 0.67 (0.53-0.86) |
+| ¹²B yield, B4C disc of 14-15 July | 1.54 (1.15-2.02) | **1.05 (0.77-1.40)** |
+| second tracks, data over simulation, published capsule | 1.20 ± 0.08 | 1.09 ± 0.07 |
+| second tracks, data over simulation, drawn capsule | 1.26 ± 0.07 | 1.13 ± 0.07 |
+| late ¹²B: plastic pulses of 3-9 MeV with a wall pulse (data 0.574) | 0.549 | 0.683 at an outside share of 15.4 %: open |
 | capture triggers per 10⁷ neutrons, old cascade (`rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`; all the mechanics, not the sheet alone) | 147 ± 4 | 211 without any mechanics |
-| plastic pulses of 3–7 MeV with a wall pulse (data 0.133) | 0.071 | 0.119–0.140 |
-| hard plastic singles, data over simulation | about 2.2 | about 2.6–3.2: this gets worse |
+
+The ¹²B rows without the sheet carry the share of triggers from ¹²B made outside the capsule as an error (15-26 %).
 
 The reconstruction of the tracks does not use the sheet. Positions, angles, the ¹²B half-life and all numbers that come from data only do not change.
 
