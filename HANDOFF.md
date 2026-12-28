@@ -50,6 +50,9 @@ Summary, and what is still wrong: `ear2_room/research/review_2026-12-26/README.m
 
 **Goal:** close the open questions of the wide check of the n_TOF data. Nothing is running and everything is committed.
 
+**New fact (2026-12-28):** the rear 2 mm aluminium sheet was not on the SiPM walls in July (`docs/SIPM_WALL_ALUMINIUM.md`). The Geant4 samples of this section contain it. Without it the ¹²B yield
+is about 1.6 times the prediction instead of 1.97, and the results that use simulated wall + plastic triggers must be redone.
+
 **Next steps:**
 1. ¹²B yield: what is left is the carbon wrap (mass, 12 % error) and the cross section of ¹²C(n,p)¹²B between 14 and 50 MeV. Start from `roles/yield/FINDINGS.txt` and `roles/ref_yield/FINDINGS.txt`.
 2. Second tracks, 1.24 (A) and 1.32 (C) times the simulation: `roles/csecond`, `roles/geant`.

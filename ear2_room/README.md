@@ -29,6 +29,12 @@ Published without the photos at <https://dylan-neff.web.cern.ch/notes/ear2-room-
 The viewer needs three.js from the `dylan-cern-site` checkout. The photos are in `~/x17/ntof_photos/` on the laptop. The slides in
 `~/x17/ntof_photos/indico/` are internal to n_TOF: do not publish them.
 
+## The rear sheets of the SiPM walls are out (2026-12-28)
+
+The 2 mm aluminium sheets behind the bars were removed before July (`../docs/SIPM_WALL_ALUMINIUM.md`), so `edits.json` drops `wall_al_6_A`, `wall_al_6_B`,
+`wall_al_6_C` and `wall_al_7_D`. `check_model.py` now reports one missing carrier for the bars and their SiPM boards. This is expected: the plastic
+spacers and the foils that hold the bars are not in the model. The check needs `shapely` (`~/.venvs/user-tools/bin/python`). The public page is not rebuilt yet.
+
 ## Round 3 (2026-12-27): 25 photos of November 2025 to May 2026
 
 - Two white "drums" in the north-east corner are solid stacks of white discs, 145 kg each (diameter 630 +- 40 mm, height

@@ -43,7 +43,8 @@ The mesh draws the readout board 1.70 mm thick. The real board has 0.53 mm, and 
 | depth of plastics and liquids | notebook of 17 July, `PXL_20260717_164630425.jpg` | measured |
 | U and V of the liquids | notebook of 17 July, `PXL_20260717_164624282.jpg` | measured |
 | module | CAD v1.3, detector ledger of 17 December | drawing |
-| wall plates, bars and SiPM boards | CAD of October 2025 (`lnl_x17/mechanics/ntof_mechanics.json`) | drawing |
+| wall front frames, bars and SiPM boards | CAD of October 2025 (`lnl_x17/mechanics/ntof_mechanics.json`) | drawing |
+| wall rear sheets (2 mm Al) | removed before July, so dropped in `edits.json` (`docs/SIPM_WALL_ALUMINIUM.md`) | Riccardo Mucciola, 28 December 2026 |
 | plastic paddle | `paletta_e_supportoPM.pdf` and `.stp` | drawing |
 | liquid cell | `LS X17.step`, through `SimConfig.hh` | drawing for the shape |
 | clamps | `assembly of scintillators.stp`: 60 × 61.5 × 50 mm, 83.5 cm³ | drawing for the size, photo for the place |

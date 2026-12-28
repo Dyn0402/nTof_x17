@@ -18,7 +18,11 @@
  ],
  "drop": [
   "fluka_window_low",
-  "fluka_window_up"
+  "fluka_window_up",
+  "wall_al_6_A",
+  "wall_al_6_B",
+  "wall_al_6_C",
+  "wall_al_7_D"
  ],
  "drop_prefix": [
   "fluka_pipe_low",

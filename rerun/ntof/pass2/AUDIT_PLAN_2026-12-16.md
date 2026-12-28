@@ -145,6 +145,6 @@ useful next, feel free to use our empty lxplus queue"). We take this as lifting 
     `MX17_Geant/scripts/condor/ntof_library2/`, lxplus `~/condor/ntof/G4LIB1224/` (`prod.sub`: 500 × 1e7 neutrons, 765 core-hours, ~800 GB, binary `3163d6b_he055e49`).
     It has the measured Al cascade (`--al-cascade`), the Al mechanics (`--mechanics`) and a separate ¹²B sample (`--ion 5:12`, 1e7 decays, EOS `b12_cfrp_ear2_g3163d6b_m2`).
     Triggers per 1e7 neutrons (1e8 each, trigger 0.5 MIP): old 211; cascade only 158 ± 4; mechanics only 147 ± 4; both 95 ± 3. The mechanics act through the full 2 mm Al plate
-    behind each SiPM wall (−17 % on ¹²B triggers, more on softer capture electrons). These tests had the plates at 1.7 mm (D 1.4); the table is corrected to 2 mm for the ¹²B sample and the production.
+    behind each SiPM wall (−17 % on ¹²B triggers, more on softer capture electrons). These tests had the plates at 1.7 mm (D 1.4); the table is corrected to 2 mm for the ¹²B sample and the production. **2026-12-28: the plates were not on the walls in July (`docs/SIPM_WALL_ALUMINIUM.md`), so these samples have 2 mm of Al too much.**
     Captures at 12–25 ms, data / simulation (`pair_deficit/lead/abs_newlib.py`): triggers 1.4 → 3.0; events with a track A 0.4 → 1.1, C 0.6 → 1.6
     (±5 % on the ¹²B subtraction moves the data by 50 % / 28 %). The excess early triggers have no track and are not explained (captures elsewhere in the hall are not simulated).

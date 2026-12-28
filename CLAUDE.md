@@ -211,6 +211,9 @@ from the control-room browser with no file-system access.
   none of it. Every Geant4 sample, response kernel and field map made before that date carries an older chamber. Before
   quoting a simulated number, or working in a folder that uses one, read `docs/detector_spec/CHANGES_2026-12-14.md`: it
   says which simulation has which chamber, what is redone and what is still to do, folder by folder.
+- **The rear 2 mm aluminium sheet of the SiPM walls was on in May and OFF on all four walls in July–August 2026** (Riccardo Mucciola, 2026-12-28; only black
+  foils stay). The front frame stays in the model. Geant4 samples made with `--mechanics` before 2026-12-28 (library `g3163d6b`, the ¹²B samples) contain the sheet and
+  are wrong for July. Facts, other aluminium not to confuse it with, and effects: `docs/SIPM_WALL_ALUMINIUM.md`.
 - **SPS gas:** the CO₂ epoch (runs 53–58 and run 59's beam data) is the ATLAS NSW mixture Ar/CO₂/iC₄H₁₀ **93/5/2**, never 95/3/2; the CF₄
   epoch is 88/10/2; `run_config.json`'s `Ar/Iso 95/5` is stale. Evidence and what still carries 95/3/2:
   `docs/GAS_MIXTURES.md`.

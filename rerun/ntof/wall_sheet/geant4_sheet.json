@@ -1,0 +1,3 @@
+{"what":"fraction of wall pulses (0.7-1.6 MIP, two middle groups) with > 1.2 MeV in the plastic, Geant4 gammas from the capsule and the set-up, with and without the rear sheet",
+ "source":"gamma runs L_* (with) and M_noout_* (without) of the holistic3 work, /media/ucla/work/ntof_pass2/holistic3/second/wall/sim, smeared with sm.py; 2026-12-28",
+ "rows":[["capsule","6.1",0.280,0.015,0.382,0.017],["capsule","7.7",0.342,0.016,0.398,0.017],["readout board","6.1",0.228,0.014,0.347,0.018],["readout board","7.7",0.291,0.016,0.386,0.019],["material near the capsule","7.7",0.333,0.019,0.387,0.020],["front frame of the wall","7.7",0.239,0.014,0.347,0.018]]}

@@ -10,7 +10,7 @@ Your folder: /media/ucla/work/ntof_pass2/holistic/<role>/   Shared board: ../BOA
 
 WHAT WE KNOW (from earlier sessions; check anything you lean on, these are not axioms)
 - EAR2 neutron beam on a 3He capsule (Al nose/walls, CFRP wrap). Four arms A,B,C,D: Micromegas TPC chamber (~30 mm drift, x-y strips),
-  then SiPM wall (8 ch: 4 groups, top+bottom), 2 mm Al plate, 2 plastic bars (20 mm), liquid scintillator. NO MAGNETIC FIELD.
+  then SiPM wall (8 ch: 4 groups, top+bottom), 2 mm Al plate (CORRECTION 2026-12-28: not there in July, see docs/SIPM_WALL_ALUMINIUM.md), 2 plastic bars (20 mm), liquid scintillator. NO MAGNETIC FIELD.
 - Trigger ("singles"): in one arm, a wall GROUP analogue sum AND one plastic bar, OR over arms, gate ~1-76 ms after the gamma flash. Edges in
   data: wall 26/35/38/37 mV, plastic 112/136/151/130 mV (A/B/C/D). See rerun/ntof/pass2/pair_deficit/team/trigger/FINDINGS.md.
 - Time since flash = neutron TOF for captures (19.5 m). Triggers >= 25 ms are ~94 % 12B beta decays (tau 29.14 ms, endpoint 13.4 MeV), made by

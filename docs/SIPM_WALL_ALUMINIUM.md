@@ -1,0 +1,68 @@
+# The rear aluminium sheet of the SiPM walls: on in May, OFF in July 2026
+
+**This page is the reference. The rear 2 mm aluminium sheet was not on any of the four SiPM walls during the July–August 2026 n_TOF
+campaign, and it is not on them now.**
+
+## What we know, and from whom
+
+| statement | source |
+|---|---|
+| The aluminium was removed from the back of **all** walls. Only the black foils were left, on both sides. The sheet was not structural. | Riccardo Mucciola, e-mail to Dylan, 28 December 2026, in answer to "was the 2 mm sheet mounted in July?" |
+| The walls were not modified after the dismounting. They are at CERN and easy to access. | the same exchange |
+| In May 2026 the sheet was on the one wall that was used (behind Det-3 = chamber A). An Sr-90 test at the end of May showed that it stops electrons of 1–2 MeV, and the plan was to remove it or to replace it with foil. | May logbook and status document |
+| Size: 620 × 569 × 2 mm, 0.54 g/cm² ("piastra2" in the CAD, `plate_out` in our tables). | CAD |
+
+**Not known:** the exact day of the removal (between the end of May and the July installation).
+**Not covered by the e-mail, so we keep it in the model:** the front plate ("piastra1", `plate_in`), which is only a frame around a large window,
+and the small plates that carry the SiPM boards.
+
+Some notes say "about 1 mm" or "1.7 mm" for this sheet. Both are wrong. The 1.7 mm was an error of our CAD conversion, corrected on 24 December 2026.
+
+## Do not confuse it with other aluminium
+
+| piece | when | where |
+|---|---|---|
+| **rear sheet of the SiPM wall** (this page) | on in May, off in July–August | between the bars and the plastic scintillators |
+| 2 mm plate on Micromegas detector 4 | from 12 May | on the chamber, a γ-flash test |
+| aluminium behind Micromegas detector 3 | about 13 to 15 May | between the chamber and the wall |
+| 2 mm front frame of the wall | always | in front of the bars, with a large window |
+
+## Which of our simulations have the sheet (wrong for July)
+
+Every Geant4 sample made with `--mechanics data/geometry/ntof_mechanics_g4.csv` before 28 December 2026 has the four sheets. Among them are:
+
+- the neutron library `neutrons_thermal_ear2_g3163d6b` (24 December);
+- the ¹²B samples `b12_cfrp_ear2_g3163d6b_m2` and `b12_cfrp_ear2_pose1225`, and everything built on them (`rerun/ntof/holistic*`);
+- the Geant4 side of the wall and plastic closure (`scint_cal`).
+
+Samples without `--mechanics` never had the sheet. They also lack the rest of the frame.
+
+The table without the sheets is now the standard file in MX17_Full_Geant. The old one is kept as `ntof_mechanics_g4_with_rear_sheet.csv`, for May only.
+**Trap:** the room table of `ear2_room` contains the same sheets again (`wall_al_6_A`, `wall_al_6_B`, `wall_al_6_C`, `wall_al_7_D`). They are now
+dropped in `ear2_room/edits.json`. A run with the room and a table made before that has them back.
+
+## What changes in the results
+
+The simulated effects come from the holistic3 work of 28 December (`/media/ucla/work/ntof_pass2/holistic3/second/FINDINGS.txt`). They are estimates
+until the new samples are used.
+
+| quantity | with the sheet | without the sheet |
+|---|---|---|
+| ¹²B wall + plastic triggers per decay | 1 | 1.24 |
+| ¹²B yield, data over prediction | 1.97 (1.56–2.48) | about 1.6: the excess gets smaller but does not go away |
+| capture triggers per 10⁷ neutrons, old cascade (`rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`; all the mechanics, not the sheet alone) | 147 ± 4 | 211 without any mechanics |
+| plastic pulses of 3–7 MeV with a wall pulse (data 0.133) | 0.071 | 0.119–0.140 |
+| hard plastic singles, data over simulation | about 2.2 | about 2.6–3.2: this gets worse |
+
+The reconstruction of the tracks does not use the sheet. Positions, angles, the ¹²B half-life and all numbers that come from data only do not change.
+
+## Can we see it in the data?
+
+In part. A wall pulse is followed by a pulse in the scintillator behind it 0.53 to 0.60 times as often in May as in July. Geant4 predicts 0.66 to
+0.86 for the sheet alone. The May scintillator was a different one, so this supports the removal but does not prove it: `rerun/ntof/wall_sheet/report.html`.
+
+## LNL
+
+The walls come to LNL without the sheet, so nothing has to be asked or removed. The energy sum with the 5 cm plates is then the case that was called
+`flatNP`: a width of 1.9 MeV (5 in PMTs) or 2.4 MeV (2 in PMTs) at 17.6 MeV, and an X17 peak at 15.7 MeV instead of 14.1 MeV
+(`lnl_x17/energy_resolution/ESUM_RESOLUTION.md` §7.4). The black foils must stay, because they keep the light out.
