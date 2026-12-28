@@ -1,5 +1,26 @@
 # Handoff
 
+## SiPM wall rear aluminium sheet — updated 2026-12-28 (dylan-MS-7C84)
+
+**Resume:** when cluster 4895118 (Geant4 without the sheet) is done, replace the estimates in `docs/SIPM_WALL_ALUMINIUM.md`.
+
+**Goal:** make sure that every simulation and plan uses the walls as they were in July 2026: without the rear 2 mm aluminium sheet.
+
+**Done:**
+- Riccardo Mucciola confirmed the removal from all four walls (28 December). Reference page: `docs/SIPM_WALL_ALUMINIUM.md`.
+- Corrected: MX17_Full_Geant `main` (mechanics table), `ear2_room`, `lnl_x17`, `x17_facility_search`, `MX17_Documentation`, the public pages and the X17 board.
+- May against July in the data: `rerun/ntof/wall_sheet/report.html`. The fraction in May is 0.53 to 0.60 of July; Geant4 expects 0.66 to 0.86 for the sheet alone. It supports the removal, it is not a proof.
+- The question to Cisbani is not needed. The three e-mail drafts are in the Trash.
+
+**Next steps:**
+1. The holistic3 session runs the neutron library without the sheet. Then update the ¹²B yield (about 1.6 is an estimate), the hard singles and the capture pairs, here and on the week overview page.
+2. LNL: run R22 (task R24 in `lnl_x17/planning/plan.py`) repeats the calorimeter simulations without the sheet, in the liquid scintillator session.
+
+**Gotchas / decisions:**
+- The front frame stays in the model, because the e-mail does not mention it. The removal date is not known.
+- The branches `lnl_cell`, `lnl_eres` and `lnl_layers` of MX17_Full_Geant still have the old table.
+- The reduced pulses of the May/July test are in `/media/ucla/work/claude-jobs/ce9f8b5c/` (can be deleted; `reduce_raw.py` makes them again from the raw files on EOS).
+
 > **PRIORITY (Dylan, 2026-12-17 afternoon): "for today I only want to run simulations analysis on things that will
 > affect Paper I. DO NOT START ON N_TOF ANALYSIS. We need to finish Paper I first."** No n_TOF analysis, no stage 3 of
 > pass 2, no n_TOF Geant4 library until Paper I is finished.
