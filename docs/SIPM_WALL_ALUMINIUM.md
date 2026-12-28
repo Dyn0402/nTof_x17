@@ -43,8 +43,7 @@ dropped in `ear2_room/edits.json`. A run with the room and a table made before t
 
 ## What changes in the results
 
-New Geant4 samples without the sheet, 28 December 2026 (`/media/ucla/work/ntof_pass2/holistic3/`, roles `xs`, `fastdata` and `second`).
-The early-capture row still waits for the neutron runs without the sheet.
+New Geant4 samples without the sheet, 28 December 2026 (`rerun/ntof/holistic3/report.html`, roles `xs`, `fastdata`, `second` and `room`).
 
 | quantity | with the sheet | without the sheet |
 |---|---|---|
@@ -56,6 +55,9 @@ The early-capture row still waits for the neutron runs without the sheet.
 | second tracks, data over simulation, published capsule | 1.20 ± 0.08 | 1.09 ± 0.07 |
 | second tracks, data over simulation, drawn capsule | 1.26 ± 0.07 | 1.13 ± 0.07 |
 | late ¹²B: plastic pulses of 3-9 MeV with a wall pulse (data 0.574) | 0.549 | 0.683 at an outside share of 15.4 %: open |
+| early captures (1–20 ms, ³He): share of plastic pulses above 3 MeV with a wall pulse, data over Geant4 | 2.45 ± 0.26 | **0.87 ± 0.05** |
+| early captures (1–20 ms, ³He): plastic pulses of 3–7 MeV, data over Geant4 | 2.17 ± 0.19 | 2.29 ± 0.20: a stated limit |
+| early captures (1–20 ms, ³He): triggers, data over Geant4 | 5.1 ± 0.6 | 1.97 ± 0.17, from the missing plastic pulses |
 | capture triggers per 10⁷ neutrons, old cascade (`rerun/ntof/pass2/AUDIT_PLAN_2026-12-16.md`; all the mechanics, not the sheet alone) | 147 ± 4 | 211 without any mechanics |
 
 The ¹²B rows without the sheet carry the share of triggers from ¹²B made outside the capsule as an error (15-26 %).

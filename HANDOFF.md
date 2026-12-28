@@ -1,8 +1,29 @@
 # Handoff
 
+## n_TOF follow-up, round 3: ¹²B, second tracks, early captures — updated 2026-12-28 (dylan-MS-7C84)
+
+**Resume:** read `rerun/ntof/holistic3/report.html`. No jobs are running. Next is step 1 below, or the answers of Pierfrancesco and Riccardo after New Year.
+
+**Goal:** explain the three problems left by round 2.
+
+**Done:**
+- ¹²B, measured over predicted: ³He capsule 0.91 (0.70–1.20), B4C disc 1.05 (0.77–1.40). Two wrong inputs made the old 1.97: the rear aluminium sheet and too little carbon fibre.
+- Second tracks: 1.09 ± 0.07 times the simulation (1.13 with the drawn capsule).
+- Early captures: the room is in Geant4. The wall share agrees (test passed). Hard plastic pulses are still 2.1–2.5 times too few for every target. This is a stated limit.
+- Capsule 19.65 ± 0.03 m above the target centre (`ear2_beam.beam.H_CAPSULE`). The 19.5 m stay for time → energy.
+
+**Next steps:**
+1. `ntof_gamma_flash/make_report.py`, its report and the public note give absolute numbers 2 times too high (100,000 protons per FLUKA run, not 50,000). Waits for Dylan's yes.
+2. Decide whether the neutron library is remade without the sheet. It is needed for the capture pairs and the early angle distributions.
+3. After New Year: liner diameter, weight and layers of the capsule (Pierfrancesco); lead in the lower pipe, the white stacks and the yellow cylinder (Riccardo). In the daily note.
+4. The room code for Geant4 is in `~/CLionProjects/MX17_Full_Geant_room` (not committed).
+
+**Gotchas:** see "Traps" in `rerun/ntof/holistic3/README.md` (Geant4 11.3.2 on the desktop, capture photons, overlapping parts that Geant4 leaves out).
+Do not use the early model for an absolute subtraction. Photographs and internal n_TOF documents stay in `/media/ucla/work/ntof_pass2/holistic3/`, never in this public repo.
+
 ## SiPM wall rear aluminium sheet — updated 2026-12-28 (dylan-MS-7C84)
 
-**Resume:** when cluster 4895118 (Geant4 without the sheet) is done, replace the estimates in `docs/SIPM_WALL_ALUMINIUM.md`.
+**Resume:** nothing left for n_TOF; the numbers without the sheet are in `docs/SIPM_WALL_ALUMINIUM.md`. LNL continues in its own repo (step 2).
 
 **Goal:** make sure that every simulation and plan uses the walls as they were in July 2026: without the rear 2 mm aluminium sheet.
 
@@ -13,7 +34,7 @@
 - The question to Cisbani is not needed. The three e-mail drafts are in the Trash.
 
 **Next steps:**
-1. The holistic3 session runs the neutron library without the sheet. Then update the ¹²B yield (about 1.6 is an estimate), the hard singles and the capture pairs, here and on the week overview page.
+1. Done 2026-12-28 (`rerun/ntof/holistic3/`), except the capture pairs: the neutron library `g3163d6b` was not remade without the sheet.
 2. LNL: run R22 (task R24 in `lnl_x17/planning/plan.py`) repeats the calorimeter simulations without the sheet, in the liquid scintillator session.
 
 **Gotchas / decisions:**
@@ -72,7 +93,7 @@ Summary, and what is still wrong: `ear2_room/research/review_2026-12-26/README.m
 **Goal:** close the open questions of the wide check of the n_TOF data. Nothing is running and everything is committed.
 
 **New fact (2026-12-28):** the rear 2 mm aluminium sheet was not on the SiPM walls in July (`docs/SIPM_WALL_ALUMINIUM.md`). The Geant4 samples of this section contain it. Without it the ¹²B yield
-is about 1.6 times the prediction instead of 1.97, and the results that use simulated wall + plastic triggers must be redone.
+is 0.91 (0.70–1.20) times the prediction instead of 1.97. **Steps 1 to 3 below are closed by round 3**, see the section above.
 
 **Next steps:**
 1. ¹²B yield: what is left is the carbon wrap (mass, 12 % error) and the cross section of ¹²C(n,p)¹²B between 14 and 50 MeV. Start from `roles/yield/FINDINGS.txt` and `roles/ref_yield/FINDINGS.txt`.
