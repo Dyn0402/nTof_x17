@@ -9,14 +9,14 @@
 **Done:**
 - ¹²B, measured over predicted: ³He capsule 0.91 (0.70–1.20), B4C disc 1.05 (0.77–1.40). Two wrong inputs made the old 1.97: the rear aluminium sheet and too little carbon fibre.
 - Second tracks: 1.09 ± 0.07 times the simulation (1.13 with the drawn capsule).
-- Early captures: the room is in Geant4. The wall share agrees (test passed). Hard plastic pulses are still 2.1–2.5 times too few for every target. This is a stated limit.
+- Early captures: the room is in Geant4 (condor run ntof/ROOM1227, finished). The wall share agrees (test passed). Hard plastic pulses are still 2.1–2.5 times too few for every target. This is a stated limit.
 - Capsule 19.65 ± 0.03 m above the target centre (`ear2_beam.beam.H_CAPSULE`). The 19.5 m stay for time → energy.
 
 **Next steps:**
 1. `ntof_gamma_flash/make_report.py`, its report and the public note give absolute numbers 2 times too high (100,000 protons per FLUKA run, not 50,000). Waits for Dylan's yes.
 2. Decide whether the neutron library is remade without the sheet. It is needed for the capture pairs and the early angle distributions.
 3. After New Year: liner diameter, weight and layers of the capsule (Pierfrancesco); lead in the lower pipe, the white stacks and the yellow cylinder (Riccardo). In the daily note.
-4. The room code for Geant4 is in `~/CLionProjects/MX17_Full_Geant_room` (not committed).
+4. The room code for Geant4 is on branch `room` of MX17_Full_Geant (`~/CLionProjects/MX17_Full_Geant_room`), not merged into main.
 
 **Gotchas:** see "Traps" in `rerun/ntof/holistic3/README.md` (Geant4 11.3.2 on the desktop, capture photons, overlapping parts that Geant4 leaves out).
 Do not use the early model for an absolute subtraction. Photographs and internal n_TOF documents stay in `/media/ucla/work/ntof_pass2/holistic3/`, never in this public repo.
