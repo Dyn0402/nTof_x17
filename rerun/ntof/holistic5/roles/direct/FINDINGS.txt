@@ -1,0 +1,91 @@
+ROLE direct -- are prompt neutrons missing near the set-up, or hard photons?                         29 December 2026
+ Order none / B4C / 3He. "low" = plastic pulses of 1-2.5 MeV, "hard" = 3-7 MeV, per 7e12 protons, 8 bars. "Direct" = less than 1 ms after the arrival of the beam neutron.
+P = factor on all direct captures (more neutrons). W = common factor on wandered neutrons. H = extra factor on all captures that are NOT on hydrogen (more photons). L = size of the edge source.
+
+ANSWER
+ 1. The lead's reading is refuted. P alone does not describe the hard pulses, for no target. H = 1 costs at least 43 / 132 / 271 in chi2 in each of 24 fits of low and hard pulses.
+ 2. The equality "1.58 / 2.08 = P 1.6 / 2.2" compared two different things. P acts only on the direct part, which is 40 % of the simulated hard pulses without target. 1.58 is over everything.
+ 3. New: ONE common H describes all three targets. H = 2.4 +- .1 (iron, copper or Geant4's mixture as spectrum), 3.4 +- .2 (chlorine). A separate H per target improves chi2 by 0-4 with lead and 3-8 without.
+    It repeats in the arms A+C (2.3) and B+D (2.5) and in each target fitted alone (2.2 / 2.3 / 2.7).
+ 4. So hard photons are lacking, by the same factor per neutron with every target. The different ratios 1.58 / 2.08 / 2.19 come from the number of neutrons and from the edge.
+ 5. The low excess is largely made of these photons too. The 2.2 MeV edge gives for hydrogen P = 1.2 / 1.85 / 1.3 (iron), .8 / 1.25 / .95 (chlorine), not 1.6 / 2.2 / 1.5.
+ 6. B4C does have too many prompt neutrons, by 1.45-1.5 against the other two targets, for every spectrum. Most of it has a cause: the disc is probably 4 mm further off the axis than in Geant4.
+    The 478 keV rate (.81 +- .14 of Geant4) asks for this. A Geant4 run with the shifted disc gives x 1.30 +- .07 direct hydrogen captures in the bars and x .84 for the disc. The test was fixed before the run.
+ 7. For none and 3He no missing neutrons are shown. P is 1 within the +-25 % that the unknown photon spectrum leaves. The scatterers by hand agree with Geant4.
+ 8. moder's point 8 ("< 10 % more scattering") was too strict. Up to ~1.35 (none, 3He) and ~1.9 (B4C) is allowed. But more neutrons carry only -2 / 35 / 40 of the 113 / 218 / 697 missing hard pulses.
+ 9. A larger beam edge is not the common cause. The fit wants L = 1.5 +- .2 with lead and 3.1 +- .4 without (chi2 111 against 153 for 208), and P and H of the targets stay as they are.
+10. The source of the extra photons is not found. It must be common to all three periods, and it does not scale with the target. Round 4's limits on metal and chlorine stay.
+
+TABLE 1, JOINT FIT, spectrum x time, 1-7 MeV in .5 MeV steps, 3.6-20 ms, 216 numbers, edge with lead 1 +- .15 (fit3.py, fit3b.py; measured / simulated)
+ model | chi2 with iron / copper / chlorine / mixture as extra spectrum
+ P per target + W, H = 1 (the lead's reading) | 810 in all
+ + one common H | 116 / 121 / 132 / 260
+ + H per target | 116 / 119 / 128 / 260
+ P = 1 for none and 3He, common H | 313 / 386 / 169 / 333 (H on direct captures only: 218 / 259 / 179 / 300)
+ the same and W = 1 | 506 / 509 / 657 / 629
+ without lead: + one common H | 182 / 186 / 211 / 358 ; H = 1: 977
+ numbers of the second model | P none, B4C, 3He | H | W
+  iron | 1.22 +- .05, 1.85 +- .04, 1.30 +- .02 | 2.43 +- .07 | .26 +- .04
+  copper | 1.28, 1.93, 1.34 | 2.32 +- .06 | .30
+  chlorine | .78, 1.25, .94 | 3.38 +- .16 | .11
+  mixture | 1.07, 1.67, 1.19 | 2.36 +- .08 | .23
+  iron, H on direct captures only | 1.16, 1.77, 1.25 | 2.62 +- .08 | .43 +- .06, equally good (115)
+ These errors are statistical plus 3 % per bin. The spread between the spectra is the real error: P +-25 %, H 2.2-3.6, W .1-.5. Energy scale 2.5 %, bend 1.5 % and width 15 % are free in the fit.
+
+TABLE 2, ANCHORS AND HAND CALCULATION
+ what | size +- error | kind | consequence | script
+ 478 keV photons, 3.6-11 ms, data / Geant4 | .81 +- .10 (spread of 5 bars) +- .05 (scale 2.5 %) +- .08 (background, by judgement) | measured / simulated | the beam is not larger than the file, 1.5 times is excluded; single bars .5-1.5, so the anchor is weak | eff478.py
+ disc 20.9 mm from the axis (model) | takes .84 of the beam, fibre plate .10 | calculated | - | hand.py
+[line left out: it quotes an internal document]
+ the same in Geant4, 1.5e6 neutrons | bars x 1.30 +- .07, liquid 1.35 +- .07, other captures 1.30 +- .05, disc .837 | simulated | explains 1.3 of 1.45-1.5 | shift.py
+ with the error of the 478 keV rate | x 1.0-1.6 | inferred | likely, not established: a flux 16 % too large would explain the rate as well |
+ scatterers, B4C, per beam neutron | air .029, window .013, plate .011, disc .011 -> .034 .013 .022 .009 | simulated | sum .063 -> .077 | shift.py
+ scatterers, none | air .066, window .013 | simulated, air by hand within 15 % | nothing else is in the beam; P = 1 expected | moder, slow
+ capsule fibre | 16.0 g in the model scatters .193; 11.7 g .154 | calculated | with the documented 12 g P(3He) would RISE by ~1.17 | hand.py
+ capsule offset +-3 mm | fibre .225 / .153, Al .0175 / .0095 | calculated | +-18 % on neutrons, +-30 % on Al captures of the capsule | hand.py
+ capsule tracks 5-12 ms (captrk) | 1.55 +- .27 | measured / simulated | fits P 1.2-1.5 or a 3 mm shift; an H of 2.4 for the capsule's own aluminium is disfavoured (~3 sigma). So H belongs to the surroundings, not to aluminium captures in general (inferred) |
+ where the direct hard pulses start in Geant4 | Al 43 of 67 / 47 of 77 / 210 of 284 ; Cu 7 / 8 / 31, Fe 4 / 3 / 8 | simulated | frames, supports, chambers | where2.py
+ thermal scattering | the law is on for hydrogen only; C and Al are a free gas in 11.4.3 (log of the run) | simulated | < 10 % (slow), Al .992 +- .009 (photons); production uses the same flag, log not checked |
+ 11.2.1 against 11.4.3, 3He, old room | direct soft 1541 / 1632 +- 85, step 885 / 948 +- 65, hard 264 / 246 +- 37 | simulated | same | slow/roomcmp.csv
+ distance or hydrogen of the counters | would change hydrogen and photons together or hydrogen alone | inferred | cannot make H; positions not measured again |
+
+TABLE 3, WHAT CARRIES THE LACK, 1-20 ms (budget.py; mean of 8 forms, range in brackets; fitted, not predicted)
+ low pulses | none | B4C | 3He
+ lack, with lead (without) | 132 (267) | 459 (594) | 988 (1164)
+ more photons, H | 151 (95 to 241) | 269 (169 to 439) | 885 (539 to 1463)
+ more direct neutrons, P | -10 (-87 to 46) | 259 (90 to 373) | 402 (-198 to 811)
+ fewer wandered neutrons, W | -87 (-125 to -63) | -152 (-219 to -109) | -513 (-738 to -368)
+ edge x 1.2-1.5 | 82 | 82 | 98
+ hard pulses | none | B4C | 3He
+ lack, with lead (without) | 113 (153) | 218 (258) | 697 (733)
+ more photons, H | 91 (75 to 106) | 162 (138 to 178) | 524 (444 to 588)
+ more direct neutrons, P | -2 (-17 to 9) | 35 (12 to 50) | 40 (-20 to 81)
+ fewer wandered neutrons, W | -24 | -33 | -103
+ edge x 1.2-1.5 | 25 | 25 | 23
+ not described (mostly before 3.6 ms) | 24 | 29 | 212
+ Without lead the edge carries 218 low and 67 hard pulses for each target, the other lines change little.
+ Named causes so far: B4C, disc position, ~140 low and ~20-45 hard pulses (inferred from x 1.30). Nothing named for H, W or the edge size.
+
+VERDICT ON ref5a's P AND W
+ ref5a's numbers are right as a description of the low pulses. They are not numbers of neutrons, because the low window holds the photons of other captures as well.
+ "Two causes" becomes four: photons (common, unknown), wandered neutrons (common, unknown), disc position (B4C only, likely), size of the edge (lead question).
+
+NEW WORDING OF THE LIMIT
+ "Between 1 and 20 ms after the flash, the plastic counters record more pulses of 3-7 MeV than our Geant4 simulation predicts. The ratio of data to simulation is 1.6 without target, 2.1 with the B4C disc and 2.2 with the 3He capsule.
+ We fitted the energy spectrum and the arrival time of the pulses for the three targets together. The captures on hydrogen, which are seen through their 2.2 MeV photons, show that the number of neutrons that reach the counters directly is right to about 30 % without target and with 3He. With B4C it is too small in the simulation, and a disc that sat about 4 mm further from the beam axis would explain most of this.
+ The photons from all other captures are too few in the simulation. The missing factor is the same for the three targets within the errors. It is 2.4 if the additional photons have the spectrum of iron or copper, and 3.4 if they have the spectrum of chlorine. The simulation also has too many neutrons that return late from the hall. We do not know the cause of either effect.
+ We therefore state this as a limit of the simulation. The simulation describes the slow neutrons near the detector to about 30 %, but it lacks more than half of the hard photons that they produce in the material around it. This limit does not concern the pulses after 25 ms, which come from the decay of 12B."
+
+LIMITS
+ - Only the rule "H = 1 or not" was fixed before the look. The common H was noticed afterwards. The halves of the arms repeat it with other counts but the same model.
+ - H = 1 means Geant4's photon spectra as weighted by role xs. A wrong spectrum at 1-2.5 MeV would move P, not remove H.
+ - The hard pulses before 3.6 ms are not described by any of these models. The 3He mixture fit is poor.
+ - "Direct" is a cut at 1 ms. The absolute size of the beam rests on the flux file; the 478 keV anchor is good to ~15 %.
+ - MISTAKE, corrected: my first fits let the simulation error grow with the factors, which gave absurd edges (x 37). All fits were redone with a frozen error. The verdict on H = 1 did not change.
+WRONG EXPECTATIONS: H 1.2 / 1.1 / 1.8 (found 2.4 for all in the consistent form, 1.7 / 1.8 / 2.0 if H acts on the hard window only); P = 1 for none and 3He would cost < 15 (it costs 37-265).
+NOT DONE: 3He(n,p) rate from tracks; penumbra on flanges beyond the edge source; new check of counter positions; full pulse run with the shifted disc (captures only); shifted disc put into the library.
+ A full B4C run with the shifted disc would need about as many neutrons as the round 3 B4C set; it cannot change H, so I do not ask for it.
+VARIANTS: 24 fits (fit1), 48 (fit2), 84 (fit3), 96 (fit3b), 96 (edge4), 12 on halves; each of the first three run twice (error corrected). 3 Geant4 runs of 5e5, one geometry.
+FIGURE: fig_direct.png. Left P, right H, for four spectra of the extra photons. H is the same for the three targets. The bar marks what the shifted disc gives.
+NOTE: the three scatter logs sim/sh*.scatlog (60 MB) were deleted after shift.csv was written; shift.py needs g4.sh to be run again (seeds 7301-7303, SX=-27, SCAT=1).
+SCRIPTS: fit1, cube2, fit2, fit3, fit3b, edge4, budget, hand, eff478, where2, shift, fig (.py), g4.sh, shift_b4n.txt.

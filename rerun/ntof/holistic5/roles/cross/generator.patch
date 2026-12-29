@@ -1,0 +1,666 @@
+diff --git a/include/KXrayProcess.hh b/include/KXrayProcess.hh
+new file mode 100644
+index 0000000..ea6adc2
+--- /dev/null
++++ b/include/KXrayProcess.hh
+@@ -0,0 +1,27 @@
++#pragma once
++// KXrayProcess.hh -- characteristic K X-rays after ionisation by electrons and positrons (--pixe k).
++//
++// Why not Geant4's PIXE (--pixe full): the two agree (nTof_x17 rerun/ntof holistic2/geant/pixe/slab.csv: Cu 9 um to 1 mm, steel, Al, chamber
++// gas; 0.94-1.02 of n sigma_K omega_K L; in argon the full option is 9 +- 3 % above this process), but Geant4 samples nine shells of every element in every step and takes 20 x the CPU time in the n_TOF set-up (12B electrons; this process +4 %).
++//
++// What: a discrete process with 1/lambda = sum_Z n_Z sigma_K,Z(E) omega_K,Z for Z = 13-30.  sigma_K is the relativistic distorted-wave
++// result in the analytic form of Bote, Salvat, Jablonski and Powell, At. Data Nucl. Data Tables 95 (2009) 871 (threshold to 1 GeV);
++// omega_K and the line energies are Geant4's (EADL).  The photon's energy is taken from the electron.  No Auger electrons: their
++// energy is already part of the continuous loss.  Lines below 1.4 keV and L lines are not made.
++#include "G4VDiscreteProcess.hh"
++#include <vector>
++
++class KXrayProcess : public G4VDiscreteProcess {
++public:
++    KXrayProcess();
++    G4bool IsApplicable(const G4ParticleDefinition& p) override;
++    void BuildPhysicsTable(const G4ParticleDefinition&) override;
++    G4double GetMeanFreePath(const G4Track&, G4double, G4ForceCondition*) override;
++    G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&) override;
++    static G4double SigmaK(G4int Z, G4double ekin);      // Bote et al. 2009, electrons
++private:
++    struct Mat { std::vector<int> Z; std::vector<double> n; std::vector<float> inv; };   // inv: 1/lambda on the log grid
++    G4double InvLambda(const Mat& m, G4double ekin) const;
++    std::vector<Mat> fMat;                                // by material index
++    G4double fOmega[31] = {};
++};
+diff --git a/include/PhysicsList.hh b/include/PhysicsList.hh
+index 5f96fad..aa36d92 100644
+--- a/include/PhysicsList.hh
++++ b/include/PhysicsList.hh
+@@ -6,6 +6,7 @@
+ // + G4RadioactiveDecay + G4StepLimiterPhysics
+ 
+ #include "G4VModularPhysicsList.hh"
++#include <string>
+ 
+ class PhysicsList : public G4VModularPhysicsList {
+ public:
+@@ -15,12 +16,14 @@ public:
+     // gammaCut_um overrides the gamma production-cut set in SetCuts (default 100 um).
+     // thermalScattering registers G4ThermalNeutrons (S(α,β) for solids).
+     explicit PhysicsList(double biasNCaptureFactor = 1.0, double gammaCut_um = 100.0,
+-                         bool thermalScattering = false, bool alCascade = false);
++                         bool thermalScattering = false, bool alCascade = false,
++                         const std::string& pixe = "off");
+     ~PhysicsList() override = default;
+     void ConstructProcess() override;   // + PAI in the gas region
+     void SetCuts() override;
+ 
+ private:
+     double fGammaCut_um;
++    std::string fPixe;                  // --pixe
+     bool   fAlCascade;                  // measured 27Al(n,gamma) cascade (AlCaptureCascade.hh)
+ };
+diff --git a/include/RunAction.hh b/include/RunAction.hh
+index 15421ec..384232c 100644
+--- a/include/RunAction.hh
++++ b/include/RunAction.hh
+@@ -33,4 +33,5 @@ private:
+ 
+     long fTotalEvents = 0;
+     long fTotalHits   = 0;
++    long fKept        = 0;   // --skim
+ };
+diff --git a/include/SimConfig.hh b/include/SimConfig.hh
+index ab58d4a..c76e26c 100644
+--- a/include/SimConfig.hh
++++ b/include/SimConfig.hh
+@@ -204,6 +204,17 @@ struct SimConfig {
+     // --al-cascade: energy-conserving 27Al(n,gamma) cascade from the measured primaries (AlCaptureCascade.hh)
+     // instead of G4NeutronHP's, which emits the 7.72 MeV gamma 2.5 times too often.  Default off.
+     bool alCascade = false;
++    // --pixe off|k|full: K X-rays after ionisation by electrons.  k = KXrayProcess (Z 13-30, no time cost), full = Geant4's PIXE
++    // (all shells, ~20 x slower, K rates equal within 10 %).  X-rays after photoabsorption are always on.
++    std::string pixe = "off";
++    // --fast-field <sigma.csv> <K_out> <K_caps>: with --neutron, no decays: write 12C(n,p)12B points to <out>_np.csv.  Every neutron step in
++    // carbon gives Poisson(K n_C L sigma(E)) points; K_caps applies inside the capsule.  Only neutrons above the threshold are followed.
++    double cfrpScale = 1.;                 // --cfrp-scale: density factor of the CAPSULE's CFRP wrap; shape unchanged, so 12B vertex lists stay valid (liquid vessel not scaled)
++    bool        pub_capsule = false; // --pub-capsule
++    double      wrap_mm   = 0.9;   // --wrap-mm
++    std::string fastFieldFile; double fastFieldK = 100., fastFieldKcaps = 5.;
++    // --skim <wall MeV>:<plastic MeV>: write only events in which some arm has a wall bar and a plastic bar above these deposits
++    double skimWall_MeV = 0., skimPlas_MeV = 0.;
+     // --ion Z:A: the primary is an ion at rest at a --pair-vertex-lib point, decayed by G4RadioactiveDecay (event_type 5).
+     // n_TOF: --ion 5:12 with CFRP vertices = the 12B of the flash (12C(n,p)), which makes the late triggers.
+     int ionZ = 0, ionA = 0;
+diff --git a/include/SteppingAction.hh b/include/SteppingAction.hh
+index e4fdb43..be8fe5a 100644
+--- a/include/SteppingAction.hh
++++ b/include/SteppingAction.hh
+@@ -33,6 +33,8 @@ private:
+     // event's convPairs.  Neutron mode only (Al capture-γ background).
+     void RecordConvPair(const G4Step* step);
+ 
++    void FastField(const G4Step* step);     // --fast-field
++
+     const SimConfig&                    fConfig;
+     EventAction*                        fEventAction;
+     const std::array<ArmAxes, 4>&       fArmAxes;
+diff --git a/mx17_full_sim.cc b/mx17_full_sim.cc
+index d11a3c4..71037c6 100644
+--- a/mx17_full_sim.cc
++++ b/mx17_full_sim.cc
+@@ -117,6 +117,10 @@ static void PrintUsage() {
+               << "  --flange <Mat:mm> (Al:5)  --dump <Mat:mm|none> (Ta:2)  --dump-dist <mm> (250)\n"
+               << "  --spot-sigma <mm>    Gaussian beam spot for pair / gamma vertices (default 2)\n"
+               << "  --al-cascade      measured, energy-conserving 27Al(n,g) cascade instead of G4NeutronHP's\n"
++              << "  --pixe off|k|full K X-rays after ionisation: k = own process (Z 13-30, no time cost), full = Geant4 PIXE\n"
++              << "  --cfrp-scale <f>  density factor of the capsule's CFRP wrap (default 1; shape and 12B vertex lists unchanged)\n"
++              << "  --skim <w>:<p>    write only events with a wall bar >= w MeV and a plastic bar >= p MeV in one arm\n"
++              << "  --fast-field <sigma.csv> <K> <K_caps>  with --neutron: 12C(n,p)12B points in all carbon -> <out>_np.csv\n"
+               << "  --ion Z:A         ion at rest at a --pair-vertex-lib point, decays (5:12 = 12B)\n"
+               << "  --gamma-lines <E:w,E:w,...>\n"
+               << "                   one isotropic γ per event from the pair vertices, line ∝ w\n"
+@@ -228,7 +232,7 @@ int main(int argc, char** argv) {
+         else if (a == "--exit-dist"   && i+1<argc) config.illExitDist_mm   = std::stod(argv[++i]);
+         else if (a == "--vertical-axis" && i+1<argc) {
+             std::string ax = argv[++i];
+-            if (ax != "x" && ax != "z") { std::cerr << "--vertical-axis must be x or z\n"; return 1; }
++            if (ax != "x" && ax != "z" && ax != "y") { std::cerr << "--vertical-axis must be x or z\n"; return 1; }
+             config.illVerticalAxis = ax[0];
+         }
+         else if (a == "--lambda" && i+1<argc) config.illLambdaFixed_A   = std::stod(argv[++i]);
+@@ -307,6 +311,20 @@ int main(int argc, char** argv) {
+         else if (a == "--spot-sigma"  && i+1<argc) config.liSpotSigma_mm = std::stod(argv[++i]);
+         else if (a == "--gamma-lines" && i+1<argc) config.gammaLines = argv[++i];
+         else if (a == "--al-cascade") config.alCascade = true;
++        else if (a == "--pixe" && i+1<argc) {
++            config.pixe = argv[++i];
++            if (config.pixe != "off" && config.pixe != "k" && config.pixe != "full") { std::cerr << "--pixe must be off, k or full\n"; return 1; }
++        }
++        else if (a == "--fast-field" && i+3<argc) {
++            config.fastFieldFile = argv[++i]; config.fastFieldK = std::stod(argv[++i]); config.fastFieldKcaps = std::stod(argv[++i]);
++        }
++        else if (a == "--pub-capsule") config.pub_capsule = true;
++        else if (a == "--wrap-mm" && i+1<argc) config.wrap_mm = std::stod(argv[++i]);
++        else if (a == "--cfrp-scale" && i+1<argc) config.cfrpScale = std::stod(argv[++i]);
++        else if (a == "--skim" && i+1<argc) {
++            const std::string s = argv[++i]; const auto c = s.find(':');
++            config.skimWall_MeV = std::stod(s.substr(0, c)); config.skimPlas_MeV = std::stod(s.substr(c + 1));
++        }
+         else if (a == "--ion" && i+1<argc) {
+             const std::string s = argv[++i]; const auto c = s.find(':');
+             config.ionZ = std::stoi(s.substr(0, c)); config.ionA = std::stoi(s.substr(c + 1));
+@@ -330,6 +348,7 @@ int main(int argc, char** argv) {
+               << "  Threads  : " << config.nThreads << "\n"
+               << "  Al vessel: " << (config.disableAlCapsule ? "DISABLED (vacuum)" : "enabled") << "\n"
+               << "  Gamma cut: " << config.gammaCut_um << " um\n"
++              << "  PIXE     : " << config.pixe << "\n"
+               << "  Therm.sc.: " << (config.thermalScattering ? "on" : "off") << "\n";
+     if (config.cellTarget)
+         std::cout << "  Target   : 3He cell " << config.cellPressure_bar << " bar, L="
+@@ -404,7 +423,7 @@ int main(int argc, char** argv) {
+         std::max({config.biasNCaptureFactor, config.biasWallFactor, config.biasAirFactor,
+                   config.biasThickFactor, config.biasCapsuleFactor, config.biasSlabFactor}),
+         config.gammaCut_um,
+-                                                      config.thermalScattering == 1, config.alCascade));
++                                                      config.thermalScattering == 1, config.alCascade, config.pixe));
+     runManager->SetUserInitialization(new ActionInitialization(config, detCon));
+     runManager->Initialize();
+ 
+diff --git a/scripts/make_b12_vertex_lib.py b/scripts/make_b12_vertex_lib.py
+index 602376b..f2e0b26 100644
+--- a/scripts/make_b12_vertex_lib.py
++++ b/scripts/make_b12_vertex_lib.py
+@@ -13,10 +13,10 @@ import uproot
+ D = Path(__file__).resolve().parents[1] / 'data'; 
+ import argparse
+ A = argparse.ArgumentParser(); A.add_argument('out'); A.add_argument('n', nargs='?', type=int, default=200000); f5 = lambda t: [float(v) for v in t.split(',')]
+-A.add_argument('--pose', type=f5, default=[0.] * 5); A.add_argument('--beam-offset', type=f5, default=[0., 0.]); A = A.parse_args(); out, N, POSE, OFF = A.out, A.n, A.pose, A.beam_offset; MOVED = any(POSE + OFF)
++A.add_argument('--pose', type=f5, default=[0.] * 5); A.add_argument('--beam-offset', type=f5, default=[0., 0.]); A.add_argument('--liner', type=float, default=21.2); A.add_argument('--wrap', type=float, default=.9); A = A.parse_args(); WR = A.wrap; out, N, POSE, OFF = A.out, A.n, A.pose, A.beam_offset; MOVED = any(POSE + OFF)
+ AX = np.array([POSE[3], 1., POSE[4]]); AX /= np.linalg.norm(AX); rng = np.random.default_rng(12)
+ yA = np.array([-35, -34, -33, -31, -29, -27, -25, -23, -21, -20, 20, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 40, 51.])
+-rA = np.array([0, 3.803, 5.287, 7.206, 8.48, 9.375, 9.994, 10.386, 10.6, 10.6, 10.6, 10.6, 10.386, 9.994, 9.375, 8.48, 7.206, 5.747, 4.708, 4.015, 3.621, 3.5, 3.5]); rC = rA + np.where(rA > 0, .9, 0.)
++rA = np.array([0, 3.803, 5.287, 7.206, 8.48, 9.375, 9.994, 10.386, 10.6, 10.6, 10.6, 10.6, 10.386, 9.994, 9.375, 8.48, 7.206, 5.747, 4.708, 4.015, 3.621, 3.5, 3.5]); rA = rA * A.liner / 21.2; rC = rA + np.where(rA > 0, WR, 0.)
+ f = uproot.open(D / 'ear2_profile_july2021_L19.3.root'); b = f['bands'].arrays(library='np'); v, e = uproot.open(D / 'Final_evaluated_flux_Phase4_EAR2.root')['h_flux_ear2'].to_numpy(); c = np.sqrt(np.maximum(e[1:] * e[:-1], 1e-30)); du = np.log(e[1:] / np.maximum(e[:-1], 1e-9))
+ XZ = []
+ for i, lo, hi in zip(b['band'], b['e_lo'], b['e_hi']):
+diff --git a/src/DetectorConstruction.cc b/src/DetectorConstruction.cc
+index f7b1b00..2199705 100644
+--- a/src/DetectorConstruction.cc
++++ b/src/DetectorConstruction.cc
+@@ -433,7 +433,9 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+         0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.
+     };
+ 
+-    auto* he3Solid = new G4Polycone("He3Gas", 0, 360.*deg, nGas, zGas, riGas, roGas);
++    // role second: --pub-capsule = published build (arXiv:2601.01168 p.3): 25 mm outside, 1.2 mm fibre (--wrap-mm 1.2), 0.5 mm Al -> bore 21.6, liner 22.6 mm; radii of the drawn profile scaled, lengths kept (ASSUMED)
++    G4double rgP[nGas]; for (G4int i = 0; i < nGas; ++i) rgP[i] = roGas[i] * (fConfig.pub_capsule ? 1.08 : 1.);
++    auto* he3Solid = new G4Polycone("He3Gas", 0, 360.*deg, nGas, zGas, riGas, rgP);
+     auto* he3LV    = new G4LogicalVolume(he3Solid, GetMat("He3Gas"), "He3Gas");
+     fHe3GasLV = he3LV;   // remembered for the nCapture cross-section biasing
+     he3LV->SetVisAttributes(new G4VisAttributes(G4Color(0.6, 0.9, 1.0, 0.4)));
+@@ -468,7 +470,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+     G4Material* matVessel = fConfig.disableAlCapsule
+                                 ? nist->FindOrBuildMaterial("G4_Galactic")
+                                 : matAl;
+-    auto* alSolid = new G4Polycone("He3Cap_Al", 0, 360.*deg, nAl, zVessel, riAl, roAl);
++    G4double raP[nAl]; for (G4int i = 0; i < nAl; ++i) raP[i] = roAl[i] * (fConfig.pub_capsule ? 11.3/10.6 : 1.);
++    auto* alSolid = new G4Polycone("He3Cap_Al", 0, 360.*deg, nAl, zVessel, riAl, raP);
+     auto* alLV    = new G4LogicalVolume(alSolid, matVessel, "He3Cap_Al");
+     fCapsuleAlLV  = alLV;   // --bias-capsule host
+     alLV->SetVisAttributes(new G4VisAttributes(G4Color(0.7, 0.7, 0.7, 0.8)));
+@@ -487,8 +490,25 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+         0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.
+     };
+ 
+-    auto* cfrpSolid = new G4Polycone("He3Cap_CFRP", 0, 360.*deg, nAl, zVessel, riCFRP, roCFRP);
+-    auto* cfrpLV    = new G4LogicalVolume(cfrpSolid, GetMat("CFRP"), "He3Cap_CFRP");
++    G4Material* wrapMat = GetMat("CFRP");
++    G4double roWrap[nAl];                                          // role second: --wrap-mm
++    for (G4int i = 0; i < nAl; ++i) roWrap[i] = roCFRP[i] > 0. ? raP[i] + fConfig.wrap_mm*mm : 0.;
++    if (fConfig.wrap_mm != 0.9 || fConfig.pub_capsule) G4cout << "  liner " << 2*raP[10]/mm << " bore " << 2*rgP[6]/mm << " mm;" << G4endl;
++    if (fConfig.wrap_mm != 0.9) G4cout << "  --wrap-mm: capsule wrap " << fConfig.wrap_mm << " mm, barrel diameter " << 2*roWrap[10]/mm << " mm" << G4endl;
++    if (fConfig.cfrpScale != 1.) {
++        auto* m = new G4Material("CFRPWrapScaled", wrapMat->GetDensity() * fConfig.cfrpScale, 1);
++        m->AddMaterial(wrapMat, 1.); wrapMat = m;
++        G4cout << "  --cfrp-scale: capsule wrap density " << m->GetDensity() / (g/cm3) << " g/cm3" << G4endl;
++    }
++    // role xs: XS_PROFILE = text file "z r" [mm] of the wrap's outer surface, measured shape (ref3); may extend beyond the liner
++    std::vector<G4double> xz, xr, xi;
++    if (const char* pf = std::getenv("XS_PROFILE")) {
++        std::ifstream in(pf); double a, b; while (in >> a >> b) { xz.push_back(a*mm); xr.push_back(b*mm); xi.push_back(0.); }
++        G4cout << "  XS_PROFILE: " << xz.size() << " planes, z " << xz.front() << " to " << xz.back() << " mm" << G4endl;
++    } else for (G4int i = 0; i < nAl; ++i) { xz.push_back(zVessel[i]); xr.push_back(roWrap[i]); xi.push_back(0.); }
++    auto* cfrpSolid = new G4Polycone("He3Cap_CFRP", 0, 360.*deg, (G4int)xz.size(), xz.data(), xi.data(), xr.data());
++    G4cout << "  wrap mass " << (cfrpSolid->GetCubicVolume() - alSolid->GetCubicVolume()) * wrapMat->GetDensity() / g << " g" << G4endl;
++    auto* cfrpLV    = new G4LogicalVolume(cfrpSolid, wrapMat, "He3Cap_CFRP");
+     cfrpLV->SetVisAttributes(new G4VisAttributes(G4Color(0.15, 0.15, 0.15, 0.9)));
+ 
+     // Place: CFRP in world, Al inside CFRP, gas inside Al
+diff --git a/src/KXrayProcess.cc b/src/KXrayProcess.cc
+new file mode 100644
+index 0000000..e817c9e
+--- /dev/null
++++ b/src/KXrayProcess.cc
+@@ -0,0 +1,112 @@
++// KXrayProcess.cc -- see KXrayProcess.hh
++#include "KXrayProcess.hh"
++
++#include "G4AtomicTransitionManager.hh"
++#include "G4Electron.hh"
++#include "G4Positron.hh"
++#include "G4Gamma.hh"
++#include "G4Material.hh"
++#include "G4RandomDirection.hh"
++#include "G4SystemOfUnits.hh"
++#include "G4PhysicalConstants.hh"
++#include "Randomize.hh"
++#include <algorithm>
++#include <cmath>
++
++namespace {
++// K shell: Z, edge [eV], Be, Anlj, G[4] (overvoltage > 16), A[5] (<= 16)
++struct K { int z; double B, Be, An, G[4], A[5]; };
++const K kBote[] = {
++    {13, 1.54992E+3, 1.15, 4.51e-7, {0.0551, 7.23, -0.183, 0.0897}, {0.0185, 0.000119, -0.0241, 0.0242, -0.0266}},
++    {14, 1.82850E+3, 1.14, 3.74e-7, {0.0621, 7.14, -0.207, 0.0953}, {0.0156, 0.000106, -0.0201, 0.0202, -0.0225}},
++    {15, 2.13045E+3, 1.13, 3.16e-7, {0.0722, 7.06, -0.243, 0.111}, {0.0133, 9.58e-5, -0.0169, 0.0166, -0.0173}},
++    {16, 2.45590E+3, 1.11, 2.7e-7, {0.0804, 6.98, -0.272, 0.117}, {0.0115, 8.74e-5, -0.0145, 0.0142, -0.0151}},
++    {17, 2.80494E+3, 1.09, 2.33e-7, {0.0871, 6.9, -0.298, 0.119}, {0.01, 8.12e-5, -0.0125, 0.012, -0.0123}},
++    {18, 3.17764E+3, 1.08, 2.03e-7, {0.103, 6.83, -0.357, 0.149}, {0.0088, 7.58e-5, -0.0109, 0.0104, -0.0105}},
++    {19, 3.58338E+3, 1.05, 1.77e-7, {0.109, 6.76, -0.371, 0.143}, {0.00778, 7.1e-5, -0.00958, 0.00923, -0.00927}},
++    {20, 4.01514E+3, 1.03, 1.56e-7, {0.129, 6.71, -0.44, 0.182}, {0.00692, 6.73e-5, -0.00845, 0.0082, -0.00864}},
++    {21, 4.46595E+3, 1.01, 1.39e-7, {0.146, 6.66, -0.503, 0.211}, {0.0062, 6.36e-5, -0.00756, 0.00769, -0.00905}},
++    {22, 4.94073E+3, 0.979, 1.24e-7, {0.147, 6.59, -0.507, 0.19}, {0.00558, 6.14e-5, -0.00672, 0.00647, -0.00679}},
++    {23, 5.43970E+3, 0.953, 1.12e-7, {0.165, 6.54, -0.573, 0.222}, {0.00505, 5.91e-5, -0.00604, 0.00581, -0.00611}},
++    {24, 5.96304E+3, 0.924, 1.01e-7, {0.182, 6.49, -0.63, 0.246}, {0.00459, 5.71e-5, -0.00546, 0.00523, -0.0055}},
++    {25, 6.51094E+3, 0.894, 9.18e-8, {0.203, 6.44, -0.698, 0.28}, {0.00418, 5.53e-5, -0.00495, 0.00471, -0.00493}},
++    {26, 7.08348E+3, 0.863, 8.37e-8, {0.225, 6.39, -0.77, 0.317}, {0.00383, 5.38e-5, -0.00451, 0.00429, -0.00451}},
++    {27, 7.68079E+3, 0.832, 7.67e-8, {0.248, 6.35, -0.85, 0.358}, {0.00352, 5.24e-5, -0.00412, 0.00392, -0.00413}},
++    {28, 8.30301E+3, 0.799, 7.04e-8, {0.273, 6.3, -0.931, 0.401}, {0.00325, 5.11e-5, -0.00378, 0.00363, -0.00399}},
++    {29, 8.95025E+3, 0.765, 6.49e-8, {0.302, 6.26, -1.02, 0.454}, {0.003, 5.0e-5, -0.00348, 0.00334, -0.00368}},
++    {30, 9.62267E+3, 0.73, 6.0e-8, {0.335, 6.22, -1.13, 0.517}, {0.00278, 4.91e-5, -0.0032, 0.003, -0.00311}},
++};
++const double kEmin = 1.5*keV, kEmax = 1.*GeV; const int kN = 600; const double kStep = std::log(kEmax / kEmin) / (kN - 1);
++}
++
++KXrayProcess::KXrayProcess() : G4VDiscreteProcess("kXray", fElectromagnetic) { SetProcessSubType(100); }
++
++G4bool KXrayProcess::IsApplicable(const G4ParticleDefinition& p) {
++    return &p == G4Electron::Definition() || &p == G4Positron::Definition();
++}
++
++G4double KXrayProcess::SigmaK(G4int Z, G4double ekin) {
++    if (Z < 13 || Z > 30) return 0.;
++    const K& k = kBote[Z - 13]; const double E = ekin / eV, V = E / k.B, R = 5.10998918e5;
++    if (V <= 1.) return 0.;
++    double x;
++    if (V <= 16.) {
++        const double o = 1. / (1. + V), f = k.A[0] + k.A[1]*V + o*(k.A[2] + o*o*(k.A[3] + o*o*k.A[4]));
++        x = (V - 1.) * (f / V) * (f / V);
++    } else {
++        const double b2 = E*(E + 2*R) / ((E + R)*(E + R)), p = std::sqrt(E*(E + 2*R)) / R;
++        const double f = (2*std::log(p) - b2)*(1. + k.G[0]/p) + k.G[1] + k.G[2]*std::sqrt(R/(E + R)) + k.G[3]/p;
++        x = k.An / b2 * V / (V + k.Be) * f;
++    }
++    return 4*pi * 5.291772108e-9*5.291772108e-9 * x * cm2;
++}
++
++void KXrayProcess::BuildPhysicsTable(const G4ParticleDefinition& p) {
++    auto* tm = G4AtomicTransitionManager::Instance(); tm->Initialise();
++    for (int z = 13; z <= 30; ++z) fOmega[z] = tm->TotalRadiativeTransitionProbability(z, 0);
++    const auto* tab = G4Material::GetMaterialTable(); fMat.assign(tab->size(), {});
++    for (const auto* m : *tab) {
++        Mat q; const auto* n = m->GetVecNbOfAtomsPerVolume();
++        for (size_t i = 0; i < m->GetNumberOfElements(); ++i) {
++            const int z = m->GetElement(i)->GetZasInt();
++            if (z >= 13 && z <= 30 && n[i] > 0.) { q.Z.push_back(z); q.n.push_back(n[i]); }
++        }
++        if (!q.Z.empty()) for (int k = 0; k < kN; ++k) {
++            double s = 0.; for (size_t i = 0; i < q.Z.size(); ++i) s += q.n[i] * fOmega[q.Z[i]] * SigmaK(q.Z[i], kEmin * std::exp(k * kStep));
++            q.inv.push_back((float)(s * mm));
++        }
++        fMat[m->GetIndex()] = std::move(q);
++    }
++    if (&p == G4Electron::Definition())
++        G4cout << "KXrayProcess: K X-rays of Z 13-30 after ionisation (sigma_K Bote et al. 2009); Cu at 6 MeV "
++               << SigmaK(29, 6*MeV)/barn << " b, omega_K " << fOmega[29] << G4endl;
++}
++
++G4double KXrayProcess::InvLambda(const Mat& m, G4double e) const {
++    if (m.inv.empty() || e <= kEmin) return 0.;
++    const double x = std::log(e / kEmin) / kStep; const int i = std::min(int(x), kN - 2); const double f = std::min(x - i, 1.);
++    return (m.inv[i]*(1. - f) + m.inv[i + 1]*f) / mm;
++}
++
++G4double KXrayProcess::GetMeanFreePath(const G4Track& t, G4double, G4ForceCondition* c) {
++    *c = NotForced; const double s = InvLambda(fMat[t.GetMaterial()->GetIndex()], t.GetKineticEnergy());
++    return s > 0. ? 1. / s : DBL_MAX;
++}
++
++G4VParticleChange* KXrayProcess::PostStepDoIt(const G4Track& t, const G4Step&) {
++    aParticleChange.Initialize(t); ClearNumberOfInteractionLengthLeft();
++    const Mat& m = fMat[t.GetMaterial()->GetIndex()]; const double e = t.GetKineticEnergy();
++    std::vector<double> c; double s = 0.;
++    for (size_t i = 0; i < m.Z.size(); ++i) { s += m.n[i] * fOmega[m.Z[i]] * SigmaK(m.Z[i], e); c.push_back(s); }
++    if (s <= 0.) return &aParticleChange;
++    const double r = G4UniformRand() * s; size_t i = 0; while (i + 1 < c.size() && c[i] < r) ++i;
++    const auto* sh = G4AtomicTransitionManager::Instance()->ReachableShell(m.Z[i], 0);
++    double u = G4UniformRand() * fOmega[m.Z[i]]; size_t k = 0; const size_t nk = sh->TransitionProbabilities().size();
++    while (k + 1 < nk && (u -= sh->TransitionProbability((G4int)k)) > 0.) ++k;
++    const double eg = sh->TransitionEnergy((G4int)k);
++    if (eg < 1.4*keV || eg >= e) return &aParticleChange;
++    aParticleChange.ProposeEnergy(e - eg);
++    aParticleChange.SetNumberOfSecondaries(1);
++    aParticleChange.AddSecondary(new G4DynamicParticle(G4Gamma::Gamma(), G4RandomDirection(), eg));
++    return &aParticleChange;
++}
+diff --git a/src/PhysicsList.cc b/src/PhysicsList.cc
+index d895789..9a5cb20 100644
+--- a/src/PhysicsList.cc
++++ b/src/PhysicsList.cc
+@@ -9,6 +9,7 @@
+ 
+ #include "PhysicsList.hh"
+ #include "AlCaptureCascade.hh"
++#include "KXrayProcess.hh"
+ 
+ // Modular physics components
+ #include "FTFP_BERT.hh"
+@@ -27,14 +28,15 @@
+ #include "G4EmConfigurator.hh"
+ #include "G4PAIModel.hh"
+ #include "G4ParticleTable.hh"
++#include "G4ProcessManager.hh"
+ #include "G4RegionStore.hh"
+ #include "G4ProductionCuts.hh"
+ 
+ #include "DetectorConstruction.hh"   // kGasRegionName
+ 
+ PhysicsList::PhysicsList(double biasNCaptureFactor, double gammaCut_um,
+-                         bool thermalScattering, bool alCascade)
+-    : G4VModularPhysicsList(), fGammaCut_um(gammaCut_um), fAlCascade(alCascade) {
++                         bool thermalScattering, bool alCascade, const std::string& pixe)
++    : G4VModularPhysicsList(), fGammaCut_um(gammaCut_um), fPixe(pixe), fAlCascade(alCascade) {
+     SetVerboseLevel(0);
+ 
+     // EM physics: option4 uses Livermore models below 100 keV for e-/gamma
+@@ -91,11 +93,17 @@ PhysicsList::PhysicsList(double biasNCaptureFactor, double gammaCut_um,
+     emp->SetFluo(true);
+     emp->SetAuger(true);
+     emp->SetDeexcitationIgnoreCut(true);
++    emp->SetPixe(fPixe == "full");      // k: KXrayProcess, see ConstructProcess
+ }
+ 
+ void PhysicsList::ConstructProcess() {
+     G4VModularPhysicsList::ConstructProcess();
+ 
++    if (fPixe != "off") G4cout << "PhysicsList: --pixe " << fPixe << G4endl;
++    if (fPixe == "k")
++        for (auto* p : {G4ParticleTable::GetParticleTable()->FindParticle("e-"), G4ParticleTable::GetParticleTable()->FindParticle("e+")})
++            p->GetProcessManager()->AddDiscreteProcess(new KXrayProcess());
++
+     if (fAlCascade) {
+         const int n = AlCaptureCascade::Install();
+         G4cout << "PhysicsList: --al-cascade: measured 27Al(n,gamma) cascade in " << n << " capture model(s)" << G4endl;
+diff --git a/src/RunAction.cc b/src/RunAction.cc
+index 960cc86..6f3fb8c 100644
+--- a/src/RunAction.cc
++++ b/src/RunAction.cc
+@@ -1,9 +1,19 @@
++#include <cstdlib>
+ // RunAction.cc
+ // Per-worker-thread ROOT output:
+ //   HitTree  — one entry per hit in a sensitive volume
+ //   EventTree — one entry per event (generated pair kinematics)
+ // Merge files with: hadd merged.root x17_output_t*.root
+ 
++#include "G4LogicalVolume.hh"
++#include "G4VPhysicalVolume.hh"
++#include "G4Material.hh"
++#include "G4SystemOfUnits.hh"
++#include "G4TransportationManager.hh"
++#include "G4Navigator.hh"
++#include <functional>
++#include <fstream>
++#include <map>
+ #include "RunAction.hh"
+ #include "G4Run.hh"
+ #include "G4Threading.hh"
+@@ -13,6 +23,9 @@
+ #include <iomanip>
+ #include <sstream>
+ #include <cstdio>
++#include <cmath>
++#include <algorithm>
++#include <fstream>
+ 
+ #ifdef USE_ROOT
+ #include "TFile.h"
+@@ -88,8 +101,19 @@ RunAction::~RunAction() = default;
+ 
+ // ─────────────────────────────────────────────────────────────────────────────
+ void RunAction::BeginOfRunAction(const G4Run*) {
+-    fTotalEvents = fTotalHits = 0;
++    fTotalEvents = fTotalHits = fKept = 0;
+     if (fIsMaster) return;
++    if (!fConfig.fastFieldFile.empty()) {                       // <out>_carbon.csv: grams of carbon per logical volume (own material, all placements)
++        std::map<std::string, double> C;
++        std::function<void(const G4VPhysicalVolume*, double)> walk = [&](const G4VPhysicalVolume* pv, double n) {
++            auto* lv = pv->GetLogicalVolume(); auto* m = lv->GetMaterial(); n *= pv->GetMultiplicity(); double f = 0;
++            for (size_t i = 0; i < m->GetNumberOfElements(); ++i) if (m->GetElement(i)->GetZasInt() == 6) f += m->GetFractionVector()[i];
++            if (f > 0) C[lv->GetName()] += n * f * lv->GetMass(false, false) / g;
++            for (size_t i = 0; i < lv->GetNoDaughters(); ++i) walk(lv->GetDaughter(i), n);
++        };
++        walk(G4TransportationManager::GetTransportationManager()->GetNavigatorForTracking()->GetWorldVolume(), 1.);
++        std::ofstream o(fConfig.outFile + "_carbon.csv"); o << "volume,carbon_g\n"; for (auto& kv : C) o << kv.first << "," << kv.second << "\n";
++    }
+ 
+     std::ostringstream ss;
+     ss << fConfig.outFile;
+@@ -227,6 +251,10 @@ void RunAction::EndOfRunAction(const G4Run* run) {
+ 
+     // Worker threads print their own per-thread summary.
+     // Master prints the G4Run total (which aggregates across all workers in MT).
++    if (!fIsMaster && fConfig.skimPlas_MeV > 0.) {
++        std::ofstream o(fConfig.outFile + "_skim.csv"); o << "events,kept\n" << fTotalEvents << ',' << fKept << '\n';
++        G4cout << "--skim: kept " << fKept << " of " << fTotalEvents << " events" << G4endl;
++    }
+     if (!fIsMaster) {
+ #ifdef USE_ROOT
+         if (fTotalEvents > 0)
+@@ -250,6 +278,23 @@ void RunAction::RecordEvent(const EventData& data) {
+     ++fTotalEvents;
+     fTotalHits += static_cast<long>(data.hits.size());
+ 
++    if (!fConfig.fastFieldFile.empty()) return;
++    if (fConfig.skimPlas_MeV > 0. || fConfig.skimWall_MeV > 0.) {      // --skim
++        double w[4][20] = {}, p[4][2] = {}; bool keep = false;
++        for (const auto& h : data.hits) {
++            const std::string d = h.detType;
++            if (d == "PlasticScint") w[h.armID][std::clamp((int)std::floor((h.u + 250.) / 25.), 0, 19)] += h.edep;
++            else if (d == "BackScintL" || d == "BackScintR") p[h.armID][d == "BackScintR"] += h.edep;
++        }
++        for (int a = 0; a < 4; ++a)
++            keep |= *std::max_element(w[a], w[a] + 20) >= fConfig.skimWall_MeV * 1e6 && std::max(p[a][0], p[a][1]) >= fConfig.skimPlas_MeV * 1e6;
++        // role pairs2: PAIRS_SKIM2=<MeV>: a second arm must have a wall bar above this
++        static const double two = std::getenv("PAIRS_SKIM2") ? std::atof(std::getenv("PAIRS_SKIM2")) : 0.;
++        if (two > 0.) { int n = 0; for (int a = 0; a < 4; ++a) n += *std::max_element(w[a], w[a] + 20) >= two * 1e6; if (n < 2) keep = false; }
++        if (!keep) return;
++        ++fKept;
++    }
++
+ #ifdef USE_ROOT
+     if (!fImpl->evtTree) return;
+ 
+diff --git a/src/SteppingAction.cc b/src/SteppingAction.cc
+index fe5fdcc..22377d9 100644
+--- a/src/SteppingAction.cc
++++ b/src/SteppingAction.cc
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ // SteppingAction.cc
+ // Fires for every step. Records one HitData entry per step in a scored volume.
+ // The armID is the physical volume's copy number (set at placement time).
+@@ -23,6 +24,9 @@
+ #include <cmath>
+ #include <algorithm>
+ #include <vector>
++#include "G4Material.hh"
++#include "G4Poisson.hh"
++#include "Randomize.hh"
+ 
+ // Volumes scored — any step with edep > 0 in these gets a HitData entry
+ const std::map<std::string, bool> SteppingAction::kScoredVolumes = {
+@@ -49,6 +53,20 @@ SteppingAction::SteppingAction(const SimConfig& cfg, EventAction* eventAction,
+       fEventAction(eventAction), fArmAxes(armAxes) {}
+ 
+ void SteppingAction::UserSteppingAction(const G4Step* step) {
++    if (!fConfig.fastFieldFile.empty()) { FastField(step); return; }
++    // --ion: where the ion was born (EventTree capture_vol = logical volume, capture_proc = "birth")
++    if (fConfig.ionA > 0 && step->GetTrack()->GetTrackID() == 1 && fEventAction->GetEventData().capture_vol.empty()) {
++        EventData& ed = fEventAction->GetEventData(); const auto* lv = step->GetTrack()->GetLogicalVolumeAtVertex();
++        ed.capture_vol = lv ? lv->GetName() : "OutOfWorld"; ed.capture_proc = "birth";
++    }
++    // role second: SECOND_KILL_BD=1 stops everything that leaves the target towards B, D, up or down (only A and C are studied)
++    static const bool killBD = std::getenv("SECOND_KILL_BD") != nullptr;
++    if (killBD) { const G4ThreeVector q = step->GetPostStepPoint()->GetPosition(); const G4double m = std::max(std::abs(q.x()), std::abs(q.y()));
++        if (m > 100.*CLHEP::mm && std::abs(q.z()) < 204.*CLHEP::mm && m > 1.1*std::abs(q.z())) { step->GetTrack()->SetTrackStatus(fStopAndKill); return; } }
++    // role pairs2: PAIRS_KILL=<z_max mm> stops what leaves the target up or down (cannot reach a chamber) and what passes behind the plastics
++    static const double zKill = std::getenv("PAIRS_KILL") ? std::atof(std::getenv("PAIRS_KILL")) : 0.;
++    if (zKill > 0.) { const G4ThreeVector q = step->GetPostStepPoint()->GetPosition(); const G4double m = std::max(std::abs(q.x()), std::abs(q.z())), y = std::abs(q.y());
++        if ((m > zKill) || (y > 110. && m < 204. && y > 1.15*m)) { step->GetTrack()->SetTrackStatus(fStopAndKill); return; } }
+     // ── Trajectory dump for event displays (--trajdump) ──────────────────
+     if (fConfig.trajDump) DumpTrajectoryStep(step);
+ 
+@@ -191,6 +209,37 @@ void SteppingAction::UserSteppingAction(const G4Step* step) {
+     fEventAction->GetEventData().hits.push_back(h);
+ }
+ 
++// ─────────────────────────────────────────────────────────────────────────────
++// --fast-field: points of 12C(n,p)12B along the neutron tracks (track-length estimator), no other particle is followed.
++void SteppingAction::FastField(const G4Step* step) {
++    static thread_local std::vector<double> E, S; static thread_local std::ofstream out; static thread_local std::vector<double> nC;
++    if (E.empty()) {
++        std::ifstream f(fConfig.fastFieldFile); std::string l; std::getline(f, l);
++        while (std::getline(f, l)) { const auto c = l.find(','); E.push_back(std::stod(l.substr(0, c))); S.push_back(std::stod(l.substr(c + 1))); }
++        if (E.size() < 2) G4Exception("SteppingAction", "FastField", FatalException, ("cannot read " + fConfig.fastFieldFile).c_str());
++        out.open(fConfig.outFile + "_np.csv"); out << "volume,arm,x_mm,y_mm,z_mm,E_MeV,scattered,weight\n";
++        for (const auto* m : *G4Material::GetMaterialTable()) {
++            double s = 0; for (size_t i = 0; i < m->GetNumberOfElements(); ++i) if (m->GetElement(i)->GetZasInt() == 6) s += m->GetVecNbOfAtomsPerVolume()[i];
++            nC.push_back(s);
++        }
++    }
++    G4Track* t = step->GetTrack(); const double e = step->GetPreStepPoint()->GetKineticEnergy() / MeV;
++    if (t->GetDefinition()->GetParticleName() != "neutron" || e < E.front()) { t->SetTrackStatus(fStopAndKill); return; }
++    const double n = nC[step->GetPreStepPoint()->GetMaterial()->GetIndex()]; if (n <= 0.) return;
++    const size_t i = std::min<size_t>(std::max<size_t>(std::upper_bound(E.begin(), E.end(), e) - E.begin(), 1), E.size() - 1);
++    const double s = e >= E.back() ? S.back() : S[i-1] + (S[i] - S[i-1]) * (e - E[i-1]) / (E[i] - E[i-1]);
++    const auto* pre = step->GetPreStepPoint(); const std::string vol = pre->GetPhysicalVolume()->GetLogicalVolume()->GetName();
++    const double K = vol == "He3Cap_CFRP" ? fConfig.fastFieldKcaps : fConfig.fastFieldK;
++    const int np = (int)G4Poisson(K * n * step->GetStepLength() * s * 1e-3 * barn); if (!np) return;
++    const G4ThreeVector a = pre->GetPosition(), d = step->GetPostStepPoint()->GetPosition() - a;
++    const bool sc = t->GetTrackID() != 1 || (t->GetMomentumDirection() - t->GetVertexMomentumDirection()).mag() > 1e-6;
++    for (int k = 0; k < np; ++k) {
++        const G4ThreeVector p = a + G4UniformRand() * d; int arm = -1;
++        if (std::max(std::abs(p.x()), std::abs(p.z())) > 200.) arm = std::abs(p.x()) > std::abs(p.z()) ? (p.x() > 0 ? 0 : 1) : (p.z() > 0 ? 2 : 3);
++        out << vol << ',' << arm << ',' << p.x()/mm << ',' << p.y()/mm << ',' << p.z()/mm << ',' << e << ',' << sc << ',' << 1./K << '\n';
++    }
++}
++
+ // ─────────────────────────────────────────────────────────────────────────────
+ // One CSV row per step of a followed particle, for the first
+ // trajDumpMaxEvents events.  Segment endpoints (pre→post) are written
+diff --git a/src/X17PrimaryGenerator.cc b/src/X17PrimaryGenerator.cc
+index efb6431..622e6d8 100644
+--- a/src/X17PrimaryGenerator.cc
++++ b/src/X17PrimaryGenerator.cc
+@@ -66,6 +66,8 @@ X17PrimaryGenerator::X17PrimaryGenerator(const SimConfig& cfg)
+ }
+ 
+ // ─────────────────────────────────────────────────────────────────────────────
++static thread_local double fAcsWeight = 0., fAcsT = 0.;
++static void GenerateAcs(const SimConfig& cfg, G4ParticleGun* gun, G4ParticleDefinition* pd, G4Event* event);
+ void X17PrimaryGenerator::GeneratePrimaries(G4Event* event) {
+     // EventTypeInfo is carried on the G4Event so EndOfEventAction can read it
+     // without depending on a cross-action pointer (fragile in Geant4 MT).
+@@ -91,7 +93,8 @@ void X17PrimaryGenerator::GeneratePrimaries(G4Event* event) {
+         info->inv_mass_MeV = GenerateGammaSource(event);
+     } else if (fConfig.singleParticle) {
+         info->event_type = -1;
+-        GenerateSingle(event);
++        if (std::getenv("ACSRC")) { GenerateAcs(fConfig, fGun.get(), fElectron, event); info->neutron_E_eV = std::floor(fAcsWeight*1e6)*100. + fAcsT; }
++        else GenerateSingle(event);
+     } else if (G4UniformRand() < fConfig.ipc_fraction) {
+         info->event_type   = 1;
+         info->inv_mass_MeV = GenerateIPC(event);
+@@ -108,6 +111,7 @@ void X17PrimaryGenerator::GeneratePrimaries(G4Event* event) {
+ // Pair-vertex library (thermal self-shielding): He3Gas capture positions from
+ // a neutron run (make_capture_library.py --gas-lib).  When configured, pair
+ // vertices are drawn from these rows instead of uniformly in the gas.
++#include <cstdlib>
+ namespace {
+ std::vector<std::array<double, 3>> gPairVtxLib;   // [mm]
+ std::once_flag gPairVtxOnce;
+@@ -780,7 +784,19 @@ G4double X17PrimaryGenerator::GenerateCosmic(G4Event* event) {
+     const double b = (G4UniformRand() - 0.5) * c.cosmicPlane_mm;
+     const double da = st * std::cos(ph), db = st * std::sin(ph), dw = -ct;
+     G4ThreeVector pos, dir;
+-    if (c.illVerticalAxis == 'x') {          // up = +x; horizontal plane (y, z)
++    double pScale = 1.0;
++    if (c.illVerticalAxis == 'y') {          // n_TOF: up = +y; muons aimed at the gap of chamber A (+z) or C (-z), |tan| < 0.8 in both views
++        // flux cos^3(th) I_V(p cos th): integrated over p cos^2(th); crossing rate of the plane x |n.d|
++        const double sz = G4UniformRand() < 0.5 ? 1. : -1.;
++        const double pu = (G4UniformRand() - 0.5) * 440., pv = (G4UniformRand() - 0.5) * 440.;
++        double tu, tv, cz;
++        do { tu = (G4UniformRand() - 0.5) * 1.6; tv = G4UniformRand() * 0.8; const double n2 = 1 + tu*tu + tv*tv; cz = tv / std::sqrt(n2);
++             if (G4UniformRand() * 0.35 < cz * cz / (n2 * n2)) break; } while (true);   // dOmega |n.d| = du dv / n^4
++        const double sd = G4UniformRand() < 0.5 ? 1. : -1.;                             // flies toward +z or -z, always down
++        dir = G4ThreeVector(tu, -tv, sd).unit();
++        pos = (G4ThreeVector(-sz * 16., 0., sz * 225.) + G4ThreeVector(pu, pv, 0.) - dir * 1450.) * mm;
++        pScale = 1. / std::max(cz, 0.05);
++    } else if (c.illVerticalAxis == 'x') {          // up = +x; horizontal plane (y, z)
+         pos = G4ThreeVector(c.cosmicHeight_mm, a, b) * mm;
+         dir = G4ThreeVector(dw, da, db);
+     } else {                                 // up = +z; horizontal plane (x, y)
+@@ -790,7 +806,7 @@ G4double X17PrimaryGenerator::GenerateCosmic(G4Event* event) {
+     const bool plus = G4UniformRand() < 1.27 / 2.27;
+     G4ParticleDefinition* mu = plus ? fMuPlus : fMuMinus;
+     const double m = mu->GetPDGMass();
+-    const double pp = p_GeV * GeV;
++    const double pp = p_GeV * pScale * GeV;
+     fGun->SetParticleDefinition(mu);
+     fGun->SetParticlePosition(pos);
+     fGun->SetParticleMomentumDirection(dir);
+@@ -957,6 +973,32 @@ G4double X17PrimaryGenerator::GenerateGammaLines(G4Event* event) {
+ }
+ 
+ // ─────────────────────────────────────────────────────────────────────────────
++// role pairs2 (2026-12-29), ACSRC=1: e- born in a counter of arm A or C (vertex library), 12B beta spectrum above ACS_EMIN (3.5) MeV, aimed at a
++// rectangle +-100 (x) x +-90 (y) mm in the plane of the capsule axis; weight = solid angle of an isotropic birth; T and weight packed in neutron_E_eV
++static void GenerateAcs(const SimConfig& cfg, G4ParticleGun* gun, G4ParticleDefinition* pd, G4Event* event) {
++    std::call_once(gPairVtxOnce, LoadPairVertexLib, std::cref(cfg));
++    static const double E0 = std::getenv("ACS_EMIN") ? std::atof(std::getenv("ACS_EMIN")) : 3.5;
++    const auto& r = gPairVtxLib[(size_t)(G4UniformRand()*gPairVtxLib.size()) % gPairVtxLib.size()];
++    // role cross: ACS_MODE box = target in +-ACS_HX x +-ACS_HY outside the inner +-100 x +-90 box; iso = all directions outside +-ACS_HX x +-ACS_HY; unset = inner box as before.
++    // weight = solid angle / 3.6 sr-units, so that the mean over events of the three samples adds up to the isotropic source
++    static const std::string mode = std::getenv("ACS_MODE") ? std::getenv("ACS_MODE") : "";
++    static const double HX = std::getenv("ACS_HX") ? std::atof(std::getenv("ACS_HX")) : 100., HY = std::getenv("ACS_HY") ? std::atof(std::getenv("ACS_HY")) : 90.;
++    const G4ThreeVector v(r[0], r[1], r[2]); G4ThreeVector L; const double Q = 13.369, me = 0.511; bool skip = false;
++    if (mode == "iso") {
++        const double c = 2*G4UniformRand()-1, p = CLHEP::twopi*G4UniformRand(), q = std::sqrt(1-c*c); L.set(q*std::cos(p), q*std::sin(p), c);
++        const double k = (-9.5 - v.z())/L.z(); if (k > 0 && std::abs(v.x()+k*L.x()+14.8) < HX && std::abs(v.y()+k*L.y()+35.) < HY) skip = true;
++        fAcsWeight = 4*CLHEP::pi/3.6;
++    } else {
++        const G4ThreeVector t(-14.8 + 2*HX*(G4UniformRand()-.5), -35. + 2*HY*(G4UniformRand()-.5), -9.5); L = t - v;
++        if (mode == "box" && std::abs(t.x()+14.8) < 100. && std::abs(t.y()+35.) < 90.) skip = true;
++        fAcsWeight = std::abs(L.z())/L.mag()/L.mag2()*4*HX*HY/3.6;
++    }
++    double T; do { T = E0 + (Q-E0)*G4UniformRand(); } while (G4UniformRand()*2320. > std::sqrt(T*T+2*T*me)*(T+me)*(Q-T)*(Q-T));
++    if (skip) { fAcsWeight = 0.; T = 0.001; }
++    fAcsT = T;
++    gun->SetParticlePosition(v*mm); gun->SetParticleDefinition(pd); gun->SetParticleEnergy(T*MeV);
++    gun->SetParticleMomentumDirection(L.unit()); gun->GeneratePrimaryVertex(event);
++}
+ void X17PrimaryGenerator::GenerateSingle(G4Event* event) {
+     G4ParticleTable* pt = G4ParticleTable::GetParticleTable();
+     G4ParticleDefinition* pd = pt->FindParticle(fConfig.singleParticleName);

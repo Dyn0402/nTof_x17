@@ -1,3 +1,4 @@
+[29 December 2026: point d3 is withdrawn, its simulated crossers were aimed at the capsule. See ../../../holistic5/roles/cross/FINDINGS.txt]
 FINDINGS, role far, 2026-12-26 (night).  STATUS: FINAL.
 Cuts unless stated: production runs >= 84, 25-74 ms after the flash (D from 27 ms), gated tracks, own-arm trigger. Halves are run blocks (run//2)%2.
 s = horizontal miss of the capsule axis at the measured pose (-12.2, -35, -5.7 mm). "Far" = |s| > 60 mm.

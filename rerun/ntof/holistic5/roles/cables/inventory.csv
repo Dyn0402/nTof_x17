@@ -1,0 +1,43 @@
+item,place,per,kg_low,kg,kg_high,cap_per_kg,hard_per_1e3,hard_low,hard,hard_high,status
+"Tasker C3025 supply cables of the SiPM boards, 24 (8-48) m",sig,none,0.07,0.21,0.45,7106.966363898328,1.7574999999999996,0.8743345369185918,2.6230036107557746,5.620722023048089,type read on photo; PVC from sister types; length inferred
+black tape on the edges of the four SiPM walls,wrap,none,0.0,0.1,0.3,13857.86799114018,5.035833333333333,0.0,6.978591355871675,20.93577406761502,seen on photo; PVC inferred from the look
+black tape on the light guides and necks of the 8 paddles,flare,none,0.0,0.06,0.2,7816.924438610208,6.484444444444445,0.0,3.041304734915278,10.137682449717595,seen on photo; PVC inferred from the look
+"black leads of the liquid PMTs, banana leads, cable markers",sig,none,0.0,0.03,0.1,7106.966363898328,1.7574999999999996,0.0,0.37471480153653924,1.2490493384551309,seen on photo; material assumed
+"DREAM ribbon cables, 64",ribbon,none,0.0,0.0,0.05,14648.103012940976,2.1166666666666667,0.0,0.0,1.5502575688695868,"blue: Samtec label (HDR-...) on photo of 12 May, FEP and THV; grey: woven textile sleeve on photo of 15 May"
+blue leads of the SiPMs,sipm,none,0.0,0.0,0.05,12486.582687843318,5.035833333333333,0.0,0.0,3.1440174659432154,material unknown
+"brown signal coax, arms and east",sig,none,0.0,0.0,0.14,7106.966363898328,1.7574999999999996,0.0,0.0,1.7486690738371835,"CERN type, halogen-free by rule; not read"
+"brown signal coax, patch, rack and stand",patch,none,0.0,0.0,0.0,0.0,0.3549999999999999,0.0,0.0,0.0,"CERN type, halogen-free by rule; not read"
+red high-voltage cables,sig,none,0.0,0.0,0.0,7106.966363898328,1.7574999999999996,0.0,0.0,0.0,"documented without halogen (Prysmian CEH50, CBH50)"
+gas tubes,gas,none,0.0,0.0,0.08,10030.704689738688,2.1166666666666667,0.0,0.0,1.6985326607957512,material unknown; PU or PE usual with push-in fittings
+network cables at the rack,net,none,0.0,0.05,0.35,3107.8001360945254,0.3549999999999999,0.0,0.05516345241567782,0.3861441669097447,material unknown
+mains cables,mains,none,0.0,0.0,0.0,0.0,0.3549999999999999,0.0,0.0,0.0,material unknown; far away
+earth wire insulation,earth,none,0.0,0.01,0.02,8107.08920484448,1.7574999999999996,0.0,0.14248209277514173,0.28496418555028347,assumed PVC
+chlorine in epoxy and flux,ribbon,none,0.001,0.003,0.01,14648.103012940976,2.1166666666666667,0.031005151377391734,0.0930154541321752,0.3100515137739173,assumed .1 % of 2.9 kg FR4
+"Tasker C3025 supply cables of the SiPM boards, 24 (8-48) m",sig,B4C,0.07,0.21,0.45,8369.101125674659,1.7711111111111113,1.0375825595586428,3.112747678675928,6.670173597162703,type read on photo; PVC from sister types; length inferred
+black tape on the edges of the four SiPM walls,wrap,B4C,0.0,0.1,0.3,15651.23914293479,6.69861111111111,0.0,10.484156442552013,31.452469327656033,seen on photo; PVC inferred from the look
+black tape on the light guides and necks of the 8 paddles,flare,B4C,0.0,0.06,0.2,8827.73363325808,6.0150000000000015,0.0,3.185929068242842,10.619763560809474,seen on photo; PVC inferred from the look
+"black leads of the liquid PMTs, banana leads, cable markers",sig,B4C,0.0,0.03,0.1,8369.101125674659,1.7711111111111113,0.0,0.44467823981084686,1.4822607993694898,seen on photo; material assumed
+"DREAM ribbon cables, 64",ribbon,B4C,0.0,0.0,0.05,17574.410924308275,2.186111111111111,0.0,0.0,1.9209807496431404,"blue: Samtec label (HDR-...) on photo of 12 May, FEP and THV; grey: woven textile sleeve on photo of 15 May"
+blue leads of the SiPMs,sipm,B4C,0.0,0.0,0.05,13781.589605356212,6.69861111111111,0.0,0.0,4.615875462960625,material unknown
+"brown signal coax, arms and east",sig,B4C,0.0,0.0,0.14,8369.101125674659,1.7711111111111113,0.0,0.0,2.0751651191172855,"CERN type, halogen-free by rule; not read"
+"brown signal coax, patch, rack and stand",patch,B4C,0.0,0.0,0.43,4812.202701153331,0.3549999999999999,0.0,0.0,0.7345827423310558,"CERN type, halogen-free by rule; not read"
+red high-voltage cables,sig,B4C,0.0,0.0,0.0,8369.101125674659,1.7711111111111113,0.0,0.0,0.0,"documented without halogen (Prysmian CEH50, CBH50)"
+gas tubes,gas,B4C,0.0,0.0,0.08,11341.314201143612,2.186111111111111,0.0,0.0,1.9834698391777827,material unknown; PU or PE usual with push-in fittings
+network cables at the rack,net,B4C,0.0,0.05,0.35,3785.445706667378,0.3549999999999999,0.0,0.06719166129334594,0.47034162905342153,material unknown
+mains cables,mains,B4C,0.0,0.08,0.16,4710.627777612697,0.3549999999999999,0.0,0.13378182888420057,0.26756365776840113,material unknown; far away
+earth wire insulation,earth,B4C,0.0,0.01,0.02,21953.588828995667,1.7711111111111113,0.0,0.38882245103798996,0.7776449020759799,assumed PVC
+chlorine in epoxy and flux,ribbon,B4C,0.001,0.003,0.01,17574.410924308275,2.186111111111111,0.038419614992862804,0.11525884497858842,0.38419614992862805,assumed .1 % of 2.9 kg FR4
+"Tasker C3025 supply cables of the SiPM boards, 24 (8-48) m",sig,3He,0.07,0.21,0.45,26837.970524814493,1.7711111111111113,3.327311945732002,9.981935837196005,21.389862508277155,type read on photo; PVC from sister types; length inferred
+black tape on the edges of the four SiPM walls,wrap,3He,0.0,0.1,0.3,71571.81233071222,6.560666666666667,0.0,46.9558803431026,140.86764102930778,seen on photo; PVC inferred from the look
+black tape on the light guides and necks of the 8 paddles,flare,3He,0.0,0.06,0.2,39623.720430196576,6.0150000000000015,0.0,14.300200703257946,47.667335677526495,seen on photo; PVC inferred from the look
+"black leads of the liquid PMTs, banana leads, cable markers",sig,3He,0.0,0.03,0.1,26837.970524814493,1.7711111111111113,0.0,1.4259908338851435,4.753302779617146,seen on photo; material assumed
+"DREAM ribbon cables, 64",ribbon,3He,0.0,0.0,0.05,50018.47073973211,2.186111111111111,0.0,0.0,5.4672967322457175,"blue: Samtec label (HDR-...) on photo of 12 May, FEP and THV; grey: woven textile sleeve on photo of 15 May"
+blue leads of the SiPMs,sipm,3He,0.0,0.0,0.05,43145.83967816928,6.560666666666667,0.0,0.0,14.153273609095463,material unknown
+"brown signal coax, arms and east",sig,3He,0.0,0.0,0.14,26837.970524814493,1.7711111111111113,0.0,0.0,6.654623891464004,"CERN type, halogen-free by rule; not read"
+"brown signal coax, patch, rack and stand",patch,3He,0.0,0.0,0.43,12080.055377658808,0.3549999999999999,0.0,0.0,1.8440204533996167,"CERN type, halogen-free by rule; not read"
+red high-voltage cables,sig,3He,0.0,0.0,0.0,26837.970524814493,1.7711111111111113,0.0,0.0,0.0,"documented without halogen (Prysmian CEH50, CBH50)"
+gas tubes,gas,3He,0.0,0.0,0.08,40812.088802592116,2.186111111111111,0.0,0.0,7.137580863919999,material unknown; PU or PE usual with push-in fittings
+network cables at the rack,net,3He,0.0,0.05,0.35,9524.31266404694,0.3549999999999999,0.0,0.16905654978683315,1.183395848507832,material unknown
+mains cables,mains,3He,0.0,0.08,0.16,11426.977995645699,0.3549999999999999,0.0,0.32452617507633774,0.6490523501526755,material unknown; far away
+earth wire insulation,earth,3He,0.0,0.01,0.02,60594.1644269048,1.7711111111111113,0.0,1.0731899788498473,2.1463799576996947,assumed PVC
+chlorine in epoxy and flux,ribbon,3He,0.001,0.003,0.01,50018.47073973211,2.186111111111111,0.10934593464491435,0.3280378039347431,1.0934593464491436,assumed .1 % of 2.9 kg FR4

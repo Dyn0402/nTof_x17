@@ -1,0 +1,4 @@
+"""overlayDn.py -- overlay for D that represents ordinary empty triggers: run_145 stat090_0000 tag 000, >= 26 ms, <= 20 hits per view (97 % of the D-empty triggers; the usual cut <= 4 keeps only 69 %), and no gated D track in stage3_r5 -> dig/overlay_Dn.pkl"""
+from dgD import *; import pickle
+f=pd.read_parquet(P+f'/holistic/match/flags3/{RUN}_{SUB}.parquet',columns=['eventId','t_ns']).set_index('eventId').t_ns/1e6; t=pd.read_parquet(P+'/stage3_r5/tracks_run_145_stat090_0000.parquet',columns=['event_id','tag','arm','gated']); t=set(t[(t.tag.astype(str)==TAG)&(t.arm=='D')&t.gated.astype('boolean').fillna(False)].event_id)
+ov=DG.Overlay('D',RUN,SUB,TAG,n_max=10**6,max_hits=20); E=[e for e in ov.events if f.get(e['eid'],0)>=26 and e['eid'] not in t]; pickle.dump(dict(events=E,state=ov.state()),open(H5+'dig/overlay_Dn.pkl','wb')); print('quiet <= 20 hits',len(ov.events),'late, no gated D track',len(E))

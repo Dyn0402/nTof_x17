@@ -1,0 +1,92 @@
+ROLE slow -- is the slow neutron field of Geant4 wrong in shape?                                     29 December 2026
+ Order of numbers: none / B4C / 3He unless said otherwise. Pulses per 7e12 protons, 8 bars, 1.008-19.95 ms.
+Words: "direct" = pulse less than 1 ms after the direct arrival of its beam neutron. "Wandered" = more than 1 ms later (neutron came back from the hall, or was
+captured in it). P and W = factors on the direct and on the wandered part that the data ask for.
+
+ANSWER
+ 1. The excess of late captures in Geant4 is real with 3He: hydrogen data/Geant4 is .75 +- .04 at 11-20 ms against .98 +- .02 at 3.6-11 ms. With B4C there is no
+    late hydrogen excess (1.06 +- .09). Without target Geant4 is 30-40 % too high at ALL times, and half of that is the material of the exit window (point 5).
+ 2. It is not a property of hydrogen. Soft, hydrogen, hard and other captures all fall against Geant4, by factors .46-.72 from 5-7 to 14-20 ms.
+ 3. The slow BEAM is right in shape. The 478 keV photons of the B4C disc fall against Geant4 by only 3 +- 3 % from 5-9 to 14-20 ms (tested to 7 meV).
+ 4. What is wrong is the old part of the field. 40-60 % of the simulated late pulses come from wandered neutrons, and the data want only W = .2-.5 of them, with
+    P = 1.4-1.9. An independent look at 20-40 ms (3He) agrees: data/Geant4 = .74, .59, .46 at 20-25, 25-30, 30-40 ms.
+ 5. Its CAUSE IS NOT FOUND. Twice the hydrogen in the concrete changes nothing, .05 % boron gives .61, and even perfectly black walls give .46 +- .07.
+    S(alpha,beta), gravity, air, flux file, moderation time and clock are each too small or have the wrong sign.
+ 6. Pipe corrections: aluminium is negligible. The Kapton window matters: captures x .84 / .83 / .97. All data/Geant4 ratios without target and with B4C rise.
+ 7. Hard pulses: 1.43 / 1.80 / 2.11 become 1.58 / 2.08 / 2.19 with the corrections, and 1.88 / 2.37 / 3.05 if the wandered part is also reduced to W.
+    So a corrected field makes the lack of hard pulses LARGER. It does not explain it.
+ 8. Capsule tracks: their neutrons are all direct (wandered share 0-1 %). A corrected hall does not change 1.55 -> .97. The similar fall is a coincidence or has another cause.
+ 9. The B4C disc scatters as it should: .0133 by hand with the cross sections that Geant4 uses. The old hand value used bound atoms.
+ 10. By-product: without target the time shape fits the beam edge WITH lead at its simulated size, and not the edge without lead.
+
+TABLE 1, HYDROGEN (own fit of 1-4 MeV: h x hydrogen + n x other captures + edge with lead, scale free to 1 %; statistical errors; hfit.py)
+ target | arms | 1-3.6 ms | 3.6-11 ms | 11-20 ms
+ none | all | .68 +- .14 | .70 +- .06 | .57 +- .10
+ none | A B C D | .54 .63 1.08 .37 (+-.27) | .71 .67 .87 .54 (+-.12) | .57 .67 .72 .33 (+-.19)
+ B4C | all | .78 +- .08 | 1.10 +- .05 | 1.06 +- .09
+ B4C | A B C D | .65 .81 1.00 .63 (+-.15) | 1.02 .99 1.26 1.10 (+-.09) | 1.04 1.03 1.31 .83 (+-.18)
+ 3He | all | .78 +- .05 | .98 +- .02 | .75 +- .04
+ 3He | A B C D | .83 .59 .92 .69 (+-.10) | .89 .90 1.14 1.01 (+-.04) | .69 .70 .79 .78 (+-.08)
+ A second form with a free smooth tail gives 3He late .71 +- .08, B4C .96 +- .16, none .39 +- .22. The late fall with 3He is seen in all four arms.
+ 3He and B4C are also low BEFORE 3.6 ms. The factor n of the other captures falls from about 2.2 to 1.3.
+ With the Kapton window (table 3) divide by .84 / .85 / .97: none .81 .84 .68, B4C .92 1.30 1.25, 3He .80 1.01 .77.
+
+TABLE 2, WHERE THE TIME SHAPE GOES WRONG
+ what | size +- error | kind | consequence | script
+ 478 keV data/Geant4, 3.6-20 ms, seven bins | .87 .85 .84 .83 .83 .81 .84 (+-.01-.04) | measured / simulated | beam shape right; size .78-.84 of the file, depending on the continuum | mon2.py
+ wandered share of simulated pulses at 14-20 ms (cut 2 ms) | 40-60 % (none, B4C), 35-40 % (3He) | simulated | the hall matters late and before 3.6 ms, little at 5-7 ms | delay.py
+ W, soft and hydrogen | .39 .31 / .51 .52 / .21 .34 (+-.08-.10) | measured | the return of the hall is 2-5 times too large | wfit.py
+ P, soft and hydrogen | 1.41 1.53 / 1.83 1.86 / 1.53 1.60 (+-.03-.07) | measured | direct captures are too FEW in Geant4 | wfit.py
+ chi2 for 7 (one common factor for 8) | 11 10 / 7 4 / 39 77  (60 59 / 68 47 / 148 122) | - | good for none and B4C; 3He improves but is not described | wfit.py
+ hard pulses, same model | W .5 / 1.1 / 1.4, chi2 46 / 32 / 187 | - | NOT described: hard needs a direct part falling as t^-.3 to t^-.5 | rival.py
+ captures 1-2.5 MeV, 3He, 20-25, 25-30, 30-40 ms | .74 +- .03, .59 +- .05, .46 +- .06 | measured / simulated | independent of the fit; W = 1 refuted | latehall.py
+ same method on the same run at 14-20 ms | .90 | check | the other 3He run gives .83 | latehall_check.csv
+ hydrogen in concrete x 2 | wandered pulses x .89 +- .10 (rerun of the old model .88 +- .10) | simulated | no effect | hallcmp.py
+ boron .05 % / 2 % in all concrete | x .61 +- .08 / x .46 +- .07; direct x .96, 1.01 +- .04 | simulated | even black walls only reach the upper part of what is asked | hallcmp.py
+ one extra death rate for old neutrons | .20 (.15-.27) /ms without target, 1.0 (.74-1.3) with 3He | measured | they differ, so this simple form is refuted | decay.py
+
+CANDIDATES BY HAND (none of them can give 25-40 % less late)
+ S(alpha,beta) | used for polyethylene, scintillators, liquid, resin and CFRP (polyethylene law) and for concrete (water law); log of the run checked. Bound/free hydrogen is 1.5 at 10-25 meV.
+   Kapton, resin and scintillator have no own law in G4NDL. C, Al, O, N are free gas: < 10 % on their scattering. Free gas against bound: C 4.9 / 5.55 b.
+ gravity | < .1 % (vertical beam) .  air | 3 % scattering, humidity negligible .  moderation time | .1-.2 ms, makes data LATER, wrong sign
+ clock | Geant4 uses 19.50 m instead of 19.66 m; late Geant4 counts are 3 % too LOW, wrong sign
+ flux file below 10 meV | excluded by the 478 keV photons down to 7 meV; below that (after 20 ms) not tested
+ boron in the borated polyethylene | 6 % in the model, black already .  absorption in the beam pipe | cannot matter: the beam at the target is measured by the disc
+ capsule fibre, 12 g instead of 16.4 g | 3He soft -12 %, hard -9 % (inferred, from the scattering); no change with time
+[line left out: it quotes an internal document]
+
+TABLE 3, PULSES WITH THE CORRECTED ROOM (model/pipe_*.txt: aluminium foot, lowest flange, lower pipe and flange; Kapton for both windows; final.py)
+ window scatter .031 -> .013 per neutron. Captures new/old from the share of neutrons that scattered first in the window: bars' hydrogen .84 / .85 / .97, rest of the
+ set-up .86 / .81 / .96 (+-.01-.02). Direct comparison of runs: .82 / .82 / .98 (+-.05, .05, .02) and .80 / .79 / .96 (+-.03, .02, .01). 1e6 neutrons each, .003-.6 eV.
+ class | target | data | old model lead (no lead) | data/G4 | corrected | data/G4 | corrected + W | data/G4
+ soft 1-1.75 | none | 492 | 479 (394) | 1.03 (1.25) | 423 (338) | 1.16 (1.45) | 359 (287) | 1.37 (1.72)
+             | B4C  | 880 | 711 (626) | 1.24 (1.41) | 618 (534) | 1.42 (1.65) | 547 (531) | 1.61 (1.66)
+             | 3He  | 3037 | 2596 (2487) | 1.17 (1.22) | 2526 (2417) | 1.20 (1.26) | 2060 (2060) | 1.47 (1.47)
+ hydrogen 1.75-2.5 | none | 304 | 288 (234) | 1.06 (1.30) | 254 (201) | 1.19 (1.51) | 217 (170) | 1.40 (1.78)
+             | B4C  | 535 | 421 (367) | 1.27 (1.46) | 367 (313) | 1.46 (1.71) | 325 (311) | 1.64 (1.72)
+             | 3He  | 1914 | 1525 (1454) | 1.26 (1.32) | 1484 (1413) | 1.29 (1.35) | 1205 (1198) | 1.59 (1.60)
+ hard 3-7    | none | 277 | 194 (155) | 1.43 (1.79) | 176 (137) | 1.58 (2.02) | 147 (114) | 1.88 (2.44)
+             | B4C  | 404 | 224 (185) | 1.80 (2.18) | 195 (156) | 2.08 (2.59) | 171 (155) | 2.37 (2.61)
+             | 3He  | 1224 | 581 (543) | 2.11 (2.26) | 559 (521) | 2.19 (2.35) | 402 (400) | 3.05 (3.06)
+ Errors of the ratios 3-7 % (data 2 %, statistics, 15 % on the edge). W used: .43 / .63 / .27 with lead, .54 / .98 / .44 without, from soft and hydrogen.
+ Missing hard pulses with lead: 84 / 180 / 644 old, 101 / 210 / 665 corrected, 130 / 234 / 823 with W. Without lead 123 / 219 / 682, 140 / 249 / 703, 164 / 250 / 824.
+ Hard ratio divided by soft ratio (with lead): 1.38 / 1.45 / 1.80 old, 1.37 / 1.47 / 2.07 with W. So the lack relative to soft pulses stays.
+ If the soft factor P is also put on the direct hard part, 91 / 162 / 663 are still missing.
+
+LEAD IN THE LOWER PIPE (edgefit.py; a look, not a prediction). Soft without target, chi2 for 7: 11 with the edge with lead, 126 with the edge without lead. Hydrogen 10 and 86.
+ With a free edge the size is 1.3 (1.2) with lead, but 3.9 (4.0) without. Another edge source of that size and shape would do the same, so this is a hint for lead and not a proof.
+
+NOT ESTABLISHED / NOT DONE
+ 1 WHY the direct part is too small (P 1.4-1.9) and the old part too large. The two could have one cause. The definition with a 1 ms cut is mine; with 2 ms B4C is badly described.
+ 2 With a free edge size W is .3-.65 without target and with B4C, and 0 with 3He, where the edge would have to be 2.5-3.5 times larger. In no fit with free W is it compatible with 1.
+   B4C separates least: W = 1 costs only 4-10 in chi2.
+ 3 The window share is corrected in the direct beam runs, not in the edge source. Thickness of the window (.1 mm) is assumed.
+ 4 Hall variants were run with 3He only, 1e6 neutrons each. Per-arm hall variants, the dump and the pile as absorbers were not varied.
+ 5 The late test (20-40 ms) exists for one production run with 3He only. It takes 12B and a constant from 50-79 ms and assumes no captures there.
+ 6 The fall of the capsule tracks (1.55 +- .16 to .97 +- .16, errors that vary with time) stays without explanation from the slow field.
+
+VARIANTS TRIED: hydrogen fit 2 forms x 24 samples x 3 targets; W fit 2 cuts, 3 sets of arms, 4 windows; 5 rival forms; 6 edge forms; 14 death rates; monitor 3 continuum
+ ratios; late test 4 windows (first background window was wrong, because the record ends at 79 ms; corrected); hall 3 variants and a rerun. Expectations and outcomes are on
+ BOARD.txt. Wrong expectations: "478 keV falls" (it does not), "boron .05 % gives .4" (.61), "one death rate for all" (refuted), "window -8 % with B4C" (-17 %).
+SCRIPTS here: hfit, mon2, perneut, delay, wfit, rival, edgefit, decay, latehall, where, roomcmp, hallcmp, talcmp, pipecmp, final, fig (.py, each with its .csv), g4.sh, q1.sh, q2.sh.
+ final_before.csv = old model, final.csv = corrected. Figure: fig_slow.png. Build: ~/.claude/jobs/22d6414e/tmp/slow/ (Geant4 11.4.3; new: material kapton, env ROOM_BORON, ROOM_PTHR).

@@ -1,0 +1,57 @@
+ROLE cables, round 5, 29 December 2026. Unit: hard pulses (3-7 MeV) per 7e12 protons in 8 plastic bars, 1-20 ms. Order: none / B4C / 3He.
+
+ANSWER IN TEN LINES
+1. Chlorine does not explain the missing hard pulses. My best value is 13 / 18 / 75 pulses. This is 18 / 11 / 13 % of the lack with lead in the lower pipe and 12 / 9 / 12 % without.
+2. The range is 3 / 4 / 13 (the black tape holds no chlorine) to 31 / 42 / 175 (97.5 % of my prior on the masses). The upper value is 41 / 25 / 30 % of the lack with lead, 28 / 21 / 29 % without.
+3. The large cable bundles hold no PVC jacket as far as documents and photos show. The red high-voltage cables are halogen-free (data sheet). The blue ribbons carry a Samtec-style label, and a sister type is listed with FEP and THV. The grey ribbons have a woven textile sleeve.
+4. PVC near the detector does exist: the black supply cables of the SiPM boards are Tasker "C302?" (read on a photo, most likely C3025). Sister types have a PVC sheath. They give only 3 / 3 / 10 pulses.
+5. Most of the chlorine value comes from the black tape on the wall edges and light guides, not from cables: 10 / 14 / 61. That this tape is PVC is inferred from its look.
+6. If every cable jacket were PVC, my cascades give 40-55 / 50-70 / 145-201 pulses. This agrees with role hard (37 / 41 / 154). Finding 3 speaks against this case.
+7. The spectrum alone sets no upper limit on chlorine: a chlorine share from 0 to 100 % fits when the gain is free inside its error. The mass that would supply the whole lack is 1.1 / 1.6 / 1.3 kg on the walls, 1.5 / 3.2 / 2.5 kg on the light guides or 6 / 11 / 12 kg in the cables of the arms. My inventory has .5 kg in all, 1.8 / 2.3 / 2.3 kg if every item is at its high value.
+8. Other elements in small parts (Ni, Cr, Mn, Ti, Zn, Br, Cu of plugs and cards) add 2 / 2 / 7 pulses, at most 6 / 8 / 25. This is 1-4 % of the lack for B4C and 3He.
+9. The boards of all four chambers are in Geant4 with their copper and glass fibre, also the 16 M1 cards and the 12 boards of the SiPM walls. Plugs are missing, and the copper of the cards is probably too low. Both effects are small.
+10. All cables, tapes and small parts together leave at least ~60 % of the lack open with B4C and 3He. "PVC cables" can leave the list of main candidates.
+
+TABLE
+quantity | none | B4C | 3He | status
+missing hard pulses, lead / no lead | 75 / 110 | 168 / 203 | 589 / 610 | from round 4
+chlorine, best | 13 | 18 | 75 | captures simulated, masses inferred
+ of it wall-edge tape, .10 kg Cl (0-.30) | 7 (0-21) | 11 (0-32) | 47 (0-141) | tape seen, PVC inferred
+ of it tape on light guides, .06 kg Cl (0-.20) | 3 (0-10) | 3 (0-11) | 14 (0-48) | tape seen, PVC inferred
+ of it Tasker cables, .21 kg Cl (.07-.45) | 3 (1-6) | 3 (1-7) | 10 (3-21) | print read, length and PVC inferred
+chlorine, all lows / all highs added | 1 / 47 | 1 / 63 | 3 / 255 | bound, not an estimate
+soft pulses (1-1.75 MeV) of the best value | +28 | +37 | +152 | simulated x inferred
+wall share of the hard pulses, 3He | | | .112 +- .01 (missing part .148 +- .009) | simulated
+second bar of the same arm | | | 1.7 +- .3 % (missing part 1.45 +- .17 %) | simulated
+other arm | | | .68 +- .2 % (missing part .48 +- .08 %) | simulated
+other elements, best (all highs) | 2 (6) | 2 (8) | 7 (25) | masses assumed
+hard pulses per 1000 Cl captures (3He): walls 6.56 +- .16, light guides 6.02 +- .17, ribbons 2.19 +- .09, arm cables 1.77 +- .08, stand and patch .36 +- .04 | | | | simulated (places.csv)
+
+EFFECT ON OTHER OBSERVABLES
+- Hydrogen line: the best chlorine value adds about 5 % to the soft window for 3He. The fitted hydrogen has to fall by a similar amount. The ribbons in the model hold polyethylene, but the real ones hold fluoropolymer, so the model has too many hydrogen captures there.
+- Coincidences and wall share: at 13 % of the lack chlorine changes them by less than their errors. Chlorine alone on the walls would give a wall share about 3 sigma too low.
+- Time shape: chlorine is a 1/v absorber. It follows the thermal field at its place, like copper and iron there. I made no separate run for it.
+
+CERN RULES
+The rule SSI-FS-2-1 (8 December 2021, replaces IS 23) asks for halogen-free insulation, sheath, tape and filler. It covers cables bought by CERN and cables that others bring to the site, so also INFN and CEA cables. It has exceptions for CE-marked equipment and for small amounts in short cables. The Tasker cable has fire class Eca, the rule asks for at least Dca. So the rule is no proof that a cable of a visiting group is halogen-free.
+https://project-cms-rpc-endcap.web.cern.ch/RPC/Services/Safety/SafetyAspects/New2021/SSI-FS-2-1_EN_08122021_final.docx.pdf
+Data sheets: Prysmian CEH50 (hf41e), CBH50 (hf43e); Samtec EQCD product page ("Contains FEP and THV"); Tasker C3025: https://www.tme.eu/en/details/tas-c3025/multicore-cables-shielded/tasker/c3025/ (5 mm, 42.5 g gross, read through a search result only)
+
+COMPLETENESS OF GEANT4
+- In: 4 boards with copper 28/30/17/17/30 um, pads, vias and strips; cathode copper; field cage with 3 copper rings; 16 M1 cards and 12 SiPM boards as FR4 parts of the room; SiPM strips.
+- Not in: about 200 plugs (~1 kg brass), PMT magnetic shields as nickel alloy (modelled as steel), components on the cards, tape and spacers. The FR4 of the set-up has no bromine (<1 pulse). The FR4 of the room has 2 % copper, a card with full layers would have more (+1 / 1 / 2 pulses).
+- Gas tubes are modelled as cable mix with 44 % copper. This is wrong and gives too many captures there (311 per pulse for 3He, of ~19000 in cables).
+
+WHERE I WAS WRONG
+- I expected 5-15 % of the lack for 3He with a range 0-25 %. The best value is inside, the upper value (30 %) is not.
+- I expected the ribbons to carry the largest risk. The photos of May removed it. I also expected 10-25 pulses from the Tasker cables and found 10.
+- My test on the board (upper value below 50 % in 3He and B4C) is passed. It could have failed.
+
+NOT DONE / LIMITS
+- No print on ribbons, brown coax or tape is legible. The part number on the Samtec-style label is not found on the web. The PVC content of the tape (28 % Cl) and of the cable (31 %) is taken from general knowledge. The ribbon photos are from May; I assume the same cables in July.
+- Masses are inferred. The tape is placed on the whole wall face in the cascade run, not only at the edge. The bodies of the paddles look like a matte cover, not tape; 0.2 mm PVC on all bars would give 150 pulses for 3He (role hard, no room).
+- Chlorine captures come from hydrogen or copper captures in the same volume (both 1/v). No neutron run with chlorine. For B4C only the walls were run; the other places use 3He.
+- The laptop did not answer, so its photos were not seen. Photos that would help: roll of black tape or wall assembly, ribbon ends with labels, print on brown coax, supply end of the SiPM boards.
+
+VARIANTS: 11 cascade runs (all used) and one short test; 4 companions of chlorine x 2 energy ranges x gain free/fixed in the spectrum fit; 1 inventory with low/best/high. The ribbon high value was lowered from .15 to .05 kg after the May photos and before the first total.
+FILES: cables.csv (types, g/m, status, source), inventory.csv (kg x captures x response), result.csv, small.csv, places.csv, spec.csv, fam.csv, vol.csv, fig_cables.png + .txt; scripts fam.py gam.sh runs.sh places.py total.py spec.py; img/ (internal crops)

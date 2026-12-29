@@ -1,0 +1,73 @@
+ROLE ref5a -- referee of role slow (late captures)                                              29 December 2026
+ Order none / B4C / 3He. "low" = plastic pulses of 1-2.5 MeV (soft + hydrogen), "hard" = 3-7 MeV. Corrected Kapton window, edge with lead, per 7e12 protons.
+P, W = factors the data ask for on Geant4's direct (< 1 ms after arrival) and wandered (later) pulses.
+
+ANSWER
+ 1. The claim survives between 5 and 20 ms, but weaker. The fall of data/Geant4 from 5-7 to 14-20 ms is .67 / .72 / .66 (low) and .58 / .60 / .49 (hard) after two corrections.
+ 2. The independent look at 20-40 ms contained a mistake. 12B was subtracted from the data but left in Geant4 (decays, kind 3, in the edge source and in the 3He sample).
+    Low pulses at 20-25, 25-30, 30-40 ms: .80 +- .04, .77 +- .06, .67 +- .09 (slow: .74, .59, .46). Hard pulses there: 1.0 +- .15, 1.0 +- .3, .9 +- .5, so no lack and no excess.
+ 3. The steady level does not contain the wandered neutrons. Geant4 has almost none after 50 ms, and a second level taken from the bunch size agrees.
+ 4. W is not .2-.5. One common hall factor W = .62-.66 fits the low pulses of all three targets if the beam follows my own 478 keV curve (chi2 30.7 / 23 and 19.6 / 14).
+    With a flat beam it is .37-.46 with a worse chi2 (49 / 23, 24 / 14). P = 1.6-1.7 / 2.2-2.3 / 1.5.
+ 5. The simulation is sound in weights and statistics. The largest weight is 1-3 % of a bin, and 700-1100 independent neutrons make each late bin.
+ 6. No single cause was found. A missing scatterer upstream explains P without target and with B4C, not with 3He. Nothing of a possible size gives W.
+ 7. The correction for the exit window is right: .84 / .83 / .97 by hand too.
+ 8. A hall factor of .6 is still not explained. Black walls (.46) would now be MORE than needed; boron .05 % in the concrete gives the right size (.61) but is 10 times or more above ordinary concrete (from memory).
+
+TABLE
+ what | size +- error | kind | consequence | script
+ level after 50 ms, share of captures | set-up captures 363 / 47 / 3.5 at 32-42 / 42-56 / 56-75 ms, tau 6 ms | simulated | the level eats < 1-2 % of the 30-40 ms bin | tail in the log of this role (tal.parquet)
+ steady level, 1-2.5 MeV, per bunch and ms | .245 +- .014 (from bunch size), .219 +- .017 per 7e12 (fit of slow's kind); same at 28-44, 44-60, 60-79 ms | measured | two methods agree | stream.py, late.py
+ captures 20-25, 25-30, 30-40, 40-52 ms with the level from bunches | 34.2, 12.4, 7.1, 1.3 (fit: 33.6, 11.9, 6.4, .8) | measured | the method moves the ratio by .01-.07 | late.py
+ decays left in Geant4 there | 1.7, 3.3, 2.8, 2.1 low; 4.6, 3.1, 6.8, 5.1 hard | simulated | the mistake of point 2 | k3.py, late_final.csv
+ the same at 14-20 ms | low 2 % (3He); hard 7-11 % | simulated | included in point 1 | k3.py, refit.py
+ 12B taken from 32-79 ms in cube.npz | holds captures of 32-50 ms; removes 14.2 instead of 9.8 of 161 at 14-20 ms (3He) | measured | 3He late +3 % | refit.py
+ data/Geant4 low, 1-1.6 ... 14-20 ms | none 1.16 1.19 1.18 1.27 1.33 1.22 1.05 .98 .89; B4C 1.25 1.29 1.25 1.54 1.72 1.66 1.53 1.48 1.24; 3He 1.19 1.22 1.20 1.37 1.38 1.27 1.17 1.03 .90 | meas./sim. | - | refit.log
+ dedicated / parasitic per proton | soft .97-.99, hydrogen 1.06 -> 1.00, hard 1.03 -> .99 (3He), flat within 2 % from 5 to 17 ms | measured | no memory of the previous bunch, no pile-up effect on the fall | raw.py, raw.log
+   only sign of a steady part: soft without target .92 +- .02 at 17-20 ms | consistent with the level above | measured | 5-8 % of that bin | raw.py
+ pulse separations | rates .01-1.5 MHz. Splits within 50 ns ~5 % (A1, 3He), the same share early and late. No visible gap at 50-100 ns | measured | cancels in the fall | rates.csv
+ gain after the flash (C2, D1, D2) | not redone; a sag lowers the EARLY data, so it has the wrong sign | inferred | - | -
+ beam shape, 478 keV per beam neutron, 5-9 to 14-20 ms | -12 % (minus run without target), -6 % (minus side band), rms between bars 5 % | measured | slow quotes -3 +- 3 %. This alone takes a fifth to a third of the fall | fl.py
+ 3He/none and B4C/none, data over Geant4, 14-20 against 5-7 ms | .95 +- .06, 1.04 +- .08 | measured / simulated | see test 3 | joint.py
+ W at 20-25, 25-30, 30-40 ms with P = 1 | .62, .60, .40 (+- ~.1) | meas./sim. | with P = 1.6: .18, .21, -.09; with direct x .5: .99, .92, .81. The beam below ~6 meV is untested, so this window cannot fix W | k3.py
+
+TEST 3, RATIOS BETWEEN TARGETS
+ A hall factor of .5 predicts that 3He/none rises by 1.07 from 5-7 to 14-20 ms, a factor .3 predicts 1.12. A wrong subtraction would show mostly without target. Seen .95 +- .06.
+ So there is no sign of a wrong subtraction. The test hardly separates hall factors: W = .6 is 2 sigma away, W = .3 nearly 3.
+ A free common function of time, not linked to the hall, fits the low pulses as well as one W: chi2 12.7 / 10 from 3.6 ms, 36 / 16 from 1 ms (uncorrected data).
+ So "too many wandered neutrons" is the simplest reading, not a proof. The common fall itself is measured.
+ My expectations that failed: level effect 5-15 % (it is < 2 %); 3He/none must rise by 1.15-1.25 (the model gives only 1.07-1.12).
+
+SIMULATION SIDE
+ - Neutrons later than 100 ms are stopped (tkill_ms); the population dies with 6 ms, so no effect. Live time is the same: clusters are binned in absolute time as the data.
+ - Clock: 19.50 against 19.66 m is corrected in slow's P/W fit, not in the late test and not in my late table (3 % there, wrong sign).
+ - Energy of the beam neutrons behind wandered pulses at 14-20 ms: below .1 eV 73 / 45 / 60 %, above 100 eV 14 / 42 / 32 %. Before 3.6 ms 70-90 % come from above 100 eV.
+   So the wandered part is two populations, and the second depends on the fast beam, which no monitor of ours checks. One factor W for both is an assumption.
+ - Absorptions at 13-24 ms: concrete .27 / .35 / .51, dump .60 / .14 / .20, set-up .04 / .40 / .13, cables + iron + electronics .05-.11. Lead pile and detector plastics below .01.
+ - The flux factor .96 / .98 is applied once. The 478 keV photons give .84 of the file. If that is the beam, P becomes 1.9 / 2.6 / 1.8 and W .7-.8. W/P stays at .3-.4.
+ - Edge source: 20 % of the low pulses without target, 3-5 % with 3He. It cannot make the fall with 3He.
+
+POINT 4, BY HAND
+ Hall: neutrons in the hall ~ b/(1-b) with return b = .67. W = .6 needs b = .55, i.e. ~18 % of all surfaces black: ~55 of ~300 m2 (surface estimated from the model walls).
+ Absorber shell round the set-up with transmission .6: ~2 mm of polyethylene with 5 % boron on a closed sphere of 1 m, 13 m2, ~25 kg. None is documented, and it would not raise P.
+ More hydrogen at the counters raises captures of direct AND wandered neutrons alike. It cannot raise P and lower W.
+ Missing scatterer in the beam below the target: air .069 (1.6 m) + window .013 = .08 per neutron now. P = 1.6 without target needs +.05, about .4 mm more plastic.
+   B4C: .058 now, +.05 gives 1.9 (needs 2.2). 3He: +.05 gives only 1.08 (needs 1.5). REFUTED as the single cause. Hard pulses have too little signal to be helped by it (hydrogen scatter, no metal).
+ So P and W need at least two causes, and P with 3He needs one tied to the capsule or its surroundings.
+
+POINT 5, EXIT WINDOW BY HAND (.1 mm, 14.2 mg/cm2)
+ old "plastic" (ABS-like, guessed in RoomBuilder.cc): H 7.2e20 /cm2, scattering .032 (Geant4 .031). Kapton C22H10N2O5: H 2.2e20 /cm2, .0124 (Geant4 .0128). Hydrogen x .31, scattering x .39.
+ With the share of captures that scattered first in the window (.135 / .126 / .021) this gives .84 / .85 / .97 for hydrogen in the bars, and .81 for the rest with B4C. Agrees.
+ Direct runs .82 / .82 / .98 (+-.05). Limit: thickness .1 mm is documented for 2017 and 2025, not for our run. .125 mm would give +3 % without target, .2 mm +14 %.
+ Kapton hydrogen uses the polyethylene law; with 25 b instead of 40 b per H the scattering is .009 and the factor without target .80 (inferred).
+
+WHAT CHANGES IN slow/FINDINGS.txt
+ - point 4 and the row "captures 1-2.5 MeV, 20-40 ms": use .80 / .77 / .67, and drop "independent": it depends on the cold beam below ~6 meV.
+ - W .2-.5 becomes W ~ .6 (range .4-.75); "3He improves but is not described" no longer holds once the beam shape is included.
+ - table 3, columns "+ W": the lack of hard pulses 1.88 / 2.37 / 3.05 used W .43 / .63 / .27. With ~.6 for all it is smaller for none and 3He. Not recomputed here.
+ - hard pulses still do not follow direct + wandered (chi2 110-190 / 23 from 1 ms, 28-56 / 12-14 from 3.6 ms).
+
+NOT DONE: no new Geant4 run. Raw lists read: 224345, 224450, 224457 (whole lists of role hard) and 224570 (first 40e6 pulses per arm, from EOS). Energy scale of role response taken over.
+ The gain sag was not measured again. The joint fit was changed after I had seen the flat double ratio, so it is not blind. The late table has no per-arm split.
+VARIANTS: 6 forms x 3 windows x 3 targets (pw.py), 6 models x 2 beams x 2 ranges (joint.py), 2 models repeated after the corrections (refit.py), 1 free time function, 3 direct sizes.
+SCRIPTS: raw, prod, stream, late, k3, mc, fl, dr, pw, joint, ff, refit (.py) with .csv / .log. ff.py's late table used guessed edges and is replaced by late_final.csv.

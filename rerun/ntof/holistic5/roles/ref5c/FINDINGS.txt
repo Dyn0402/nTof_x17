@@ -1,0 +1,50 @@
+ref5c, referee of cross, round 5, 29 December 2026. No statement here is a claim of a signal.
+
+VERDICT: the repair is right and the number holds (35.9 +- 3.7 here, cross 34.9 +- 3.6, 28 seen). Two sentences of cross must be changed: "outside the capsule all is described" and the status of the early slice.
+
+1 GENERATOR: CONFIRMED.
+  By reading: box weight |Lz| A / |L|^3 and 4 pi with a veto of the same box are correct and add up; T and weight sit in a double; the rejection maximum 2320 is above the true 2313.
+  Own sample: 14.7e6 12B IONS at rest with Geant4's own decay (does not use GenerateAcs), all directions, births even in height drawn by me, all four classes (cross had closed only plastic and wall).
+   weight at 20-200 mm, weighted / own plain: plastic 327.6 +- 4.2 / 326.7 +- 5.6; wall 77.7 +- 1.2 / 78.0 +- 1.7; liquid 53.3 +- 2.7 / 58.1 +- 3.1; vessel 57.5 +- 2.0 / 56.1 +- 2.3; all 520 +- 6 / 518 +- 7.
+   kink x, y (68 %, 20-200 mm) 144, 140 / 144, 140 mrad; line distance 14.4, 14.4 / 14.3, 13.9 mm; trigger on the entry side .304 / .299; exit plastic silent .144 / .146; entry .375 / .389; energy at the exit 5.60 / 5.52 MeV.
+   pairs per side-band pair: region 5.30 +- .58 / 5.71 +- .92 %, height-only 2.05 / 2.52, doca-only 2.64 / 2.48.
+  Left out: births in the plastics of B and D (1 pair in 8e5 births, 6000 times rarer than A, C), and electrons below 3.5 MeV (share < .001 of the pairs). Both negligible.
+  Largest weight in the A-C region 4 % of it; effective number of events 138.
+2 "NOTHING ADJUSTED": true for the pairs inside 20 mm, not true as a general sentence.
+   input | chosen with | moves the region (34.9)
+   even height | late crossing lines (round 2, 0-200 mm), then 20-200 mm | +3.3 with births as used
+   class weights | carbon mass, afterwards supported by late plastic energies | 0 to +2
+   photon share .62 / .27 | early and late rate at 20-200 mm (lifetime, live time) | +1.4 without photons
+   photon spectrum 3.5-7.7 MeV flat | ASSUMED | +-.2
+  Own test of the height at 60-200 mm, where no pair class lies: births as used chi2 266 (late), 155 (early); even 15.8 and 9.6 for 8; best slope of ln(top/bottom fifth) -.2 +- .1 and +.1 +- .1. Across x also even (I did not see this tested before): chi2 11.8 and 11.0.
+  So it is a measured property of the field and not a tuning on the tested pairs. It needs a wide fast-neutron field, which the simulation of our set-up does not contain: physical reason INFERRED, source not simulated.
+3 COUNTS AND NORMALISATION: my own geometry code gives all data counts exactly.
+  The side band (30-60 mm, > 150 deg, 291 + 319 pairs) contains none of the classes inside 20 mm. But 503 of the 590 pairs of "ring 20-60 mm, > 164.5 deg" ARE the side band. 590 on 587 is therefore no test. The independent part, 20-30 mm, has 87 on 85.5: good.
+   class < 20 mm | seen 8-26 / 26-76 | expected, both samples together (+- simulation, +- side band)
+   region        |  7 / 21 | 18.9 +- 1.0 +- .9 / 17.0 +- 1.0 +- 1.0
+   > 164.5 deg   | 41 / 40 | 27.1 +- 1.1 +- 1.5 / 33.4 +- 1.0 +- 1.7
+   height region | 12 / 12 | 7.4 +- .9 / 6.3 +- .6
+   height > 164.5| 31 / 37 | 35.3 +- 1.4 +- 2.1 / 39.3 +- 1.3 +- 2.2      (not in cross's list)
+   doca region   |  6 / 6  | 10.8 +- .6 / 8.5 +- .6
+   doca > 164.5  | 16 / 9  | 11.6 +- .7 / 10.5 +- .5                      (not in cross's list)
+   100-150 deg side band | 9 / 10 | 11.0 +- 1.0 / 6.6 +- .6
+  Other bands (60-200 mm, 20-200 mm, region ring) give 36.1 to 40.1 for the region against 37.7 with the side band (weighted sample alone). The two-electron terms are taken from cross.
+  NOT DESCRIBED, and not in FINDINGS of cross although in pred_open.csv: 20-60 mm, all angles above 129.1 deg:
+   doca-only 381 seen, 317 (cross) / 307 +- 18 +- 18 (own): 2.5 to 2.9 sigma high. 15 mrad extra angle error gives 332, 25 mrad 350.
+   height-only 619 seen, 695 / 693 +- 26 +- 40: 1.5-1.8 sigma low; the old aim-box model had 623, so this class got worse.
+   So 0 mrad is not established. An extra angle error of 15-25 mrad is still allowed and moves the region by < 1.
+4 SIGNIFICANCE, 4e5 toys with common errors (side band 6 % per slice, transfer 8 %, photon part, simulation):
+   all 12 cells inside 20 mm (238 seen, 226 expected): p = .027 (cross's numbers .033). Total normal, p .70 for a lower count. The region over all times: p = .15.
+   the six cells that cross tested: p = .013, but this set leaves out the three classes above 164.5 deg.
+   early A-C region alone: p = .005. Smallest of 12 cells + 6 time sums, two-sided: p = .11 (.14 with cross's numbers). The choice among six chamber pairs and time cuts before that would raise it further.
+  My rule (written first: anomaly only if global p < .01) is not met. The 8-26 ms slice does NOT survive as an anomaly. Direct comparison early / late without model: Fisher p .027 against > 164.5 deg, .014 against the ring; both were chosen after the look.
+  The pairs need no new explanation. What is left is a 2-sigma tension in the split between classes, and line-distance tails that are ~20 % too small in the simulation.
+5 EARLIER RESULTS
+   second tracks 1.09: capsule decays only, two tracks in one chamber: not affected (read, not rerun).
+   12B yield: outside share 15.4 % from targets, 14.3 % from two-arm triggers, 18 % from isotropic decays: none uses the aimed sample: not affected.
+   efficiency: early table and captrk use data ratios: not affected.
+   X17 acceptance: no crossing electrons in it, but the 43 mrad was. 1.03 per 1000 decays with 0, 1.01 with 12, .97 with 17 mrad (+-.08, acc.csv of pairs3). Use 1.0 +- .1 in A-C and 3.8-4.1 in all pairs instead of .71 and 2.83.
+   AFFECTED: holistic2/far, point d3 (kinksim.py used acscat's aimed sample): "crossers scatter more than Geant4, 73-79 against 59 mrad, so the excess is made in or near the chambers". The comparison is biased in the same direction and the conclusion must be withdrawn until it is redone. xsim0.py (preliminary) too. pairs2 and pairs3 crossing terms as cross says.
+NOT DONE: two-electron terms and the wall-pulse lists not rebuilt; no other geometry; neighbours (35 on ~55) not repeated.
+VARIANTS: 8 of the inputs, 5 normalisation bands, 1 set of toys on 3 predictions.
+FILES: run.sh, lib.py, sim/ (own Geant4), ion.py/csv (samples), slope.py (births), cnt.py (counts), pred.py, pred2.py, pred_*.csv (expectations), toys.py (significance), side.py.

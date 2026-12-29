@@ -1,0 +1,58 @@
+ROLE lead -- was the lead (96 kg) inside the lower beam pipe in July-August 2026? Can our own data decide it?          29 December 2026
+ Counts per 7e12 protons, 8 plastic bars, if not said otherwise. "Stack" = this lead. "Edge source" = all that comes up outside the beam.
+
+ANSWER
+ 1. No. Our data cannot decide whether the stack was in the pipe. The answer must come from n_TOF.
+ 2. Signals of the lead itself are too small. The stack hides its own photons: 2e-4 pulses per 7 MeV photon born in it. This excludes the lead resonances, the isomers and silver as a test.
+ 3. The only visible effect are the neutrons that the stack makes. They raise the early pulses without target. This is a question of absolute size, and Geant4 is wrong by 1.2 to 4 there.
+ 4. Blind window .12-1.3 ms: likelihood ratio lead : no lead = 37 (hard) and 5 (soft) with Geant4 as it is, but 1/20 (hard) and 2.6 (soft) if Geant4 is first corrected with the 3He runs.
+    The sign depends on the correction. By the rule fixed before the look this is "cannot be decided".
+ 5. The statement "Geant4 without target agrees better with lead" (flashlink, conditional there) is therefore no evidence for lead.
+ 6. The silver peak at 575 us is no evidence for lead in the pipe either, against role flight (round 3). It is 3.1 +- .5 times larger with the Marex target than without. The stack would need > 1 % of silver.
+ 7. One thing is decided: the state did not change between 26 July and 5 August. The time shape of the hard pulses is equal to .5 +- .2 %; putting the stack in or taking it out would change it by 3.7 %.
+ 8. The access of 27-28 July and the lead removal of 4 August lie in between. So one answer from n_TOF holds for both sides of these dates.
+ 9. For 15 to 26 July the bars scatter too much (3.8 %) for my rule. Seven of eight bars show no change. The no-target (9-10 July) and B4C (14-15 July) periods cannot be connected, because the set-up changed too.
+10. Needed for a decision at a likelihood ratio of ~100: size of the edge source and Geant4 together right to ~14 %. Today they are uncertain by at least 40-50 %.
+
+TABLE 1, OBSERVABLES (expected before the look; 17,700 nominal pulses without target exist)
+ observable | expected from the stack | sensitivity or background | same signature from other lead | verdict
+ 207Pb 3.06 keV, 206Pb 3.36 keV capture, 7.37 and 6.74 MeV, ~23-24 us | ~24 captures, ~.003 pulses | .007 (1 sigma) | dump disc, exit disc, pile; time would separate them | too small, not tested
+ 205mPb, 5.5 ms, 987 keV | ~800 made, ~.03 pulses at 1-12 ms | 1500 pulses, .3 (1 sigma) | pile makes ~1000 with less shielding, exit disc 1e4 | too small, and not unique
+ 207mPb, .8 s, 570 and 1064 keV | ~2e4 made, ~.2 pulses in 80 ms | not measurable below the steady rate | pile, exit disc | too small
+ silver 5.19 eV, 575 us | 1.2 captures per ppm of Ag, 3.8e-4 pulses per ppm | ~1 pulse | pile | tested: not the stack
+ fast part of the flash (neutrons > 10 MeV) | change -2 +- 5 % (flashlink) | flash itself wrong by 2-3 | - | no use
+ early pulses without target, .12-1.3 ms | hard 85 / 47, soft 223 / 147 (lead / no lead) | Geant4 wrong by 1.2-4 | - | tested: undecided
+ their time and energy shape only | chi2 3-17, mostly noise of the samples | 10-20 % model error per bin | - | no use
+ lower against upper detector parts | not calculated: photons do not get out, and the neutrons are captured all round | - | - | not tested
+ runs with the 20 mm lead filter | the filter is far upstream; not calculated | - | - | not tested
+ beam-off time after a pulse | only the isomers above | - | - | too small
+ change during the 3He run, hard pulses .6-4 ms over 4-20 ms | +-3.7 % | .2 % | removal of floor lead on 4 August not simulated | tested: no change
+
+TABLE 2, RESULTS
+ what | size +- error | status | script
+ plastic or wall pulse per photon born in the stack, 7 MeV / 988 keV ; per silver cascade | 56 / 14 ; 96 in 3e5 | simulated | gam.sh, logs/p_stack.log, logs/i_stack.log
+ neutron path in lead at 2-100 eV per unit of ln E: stack / exit disc / pile / dump disc | 4.1e4 / 4.2e5 / 2.8e4 / 6.2e6 cm | simulated | g4l.sh, rd.py
+ peak at 575 us, 10-721 mV: plastics none / Marex | 4.2 +- .7 / 12.1 +- 1.5 | measured | ag.py
+ same, walls | 6.9 +- 1.3 / 24.8 +- 2.5 (smooth rate rises by 5.3 and 4.4) | measured | ag.py
+ hard pulses .12-1.3 ms without target | 127 ; Geant4 lead 85, no lead 47 | measured / simulated | kk.py, kk.csv
+ soft pulses, same | 262 ; 223, 147 | measured / simulated | kk.py
+ factor K that Geant4 lacks, from 3He minus none (from B4C minus none) | hard 3.9 (3.1), soft 1.15 (1.06) | inferred | lr.py
+ LR lead : no lead, hard, K = 1 / 3He / B4C | 37 / .05 / .12 ; with a factor 2 on the edge size 6 / .16 / .28 | inferred | lr.py, lr.csv
+ LR, soft | 5.2 / 2.6 / 3.9 ; 2.5 / 1.7 / 2.1 | inferred | lr.py
+ seen window 1.3-20 ms, all cases | LR .09 to 4 | inferred, not blind | lr.csv
+ double ratio 224672 (5 Aug) / 224570 (26 July), > 66 mV | .9946 +- .0020 ; > 107 mV .9965 +- .0023 ; > 173 mV .9917 +- .0050 | measured | dr.py
+ expected for lead put in / taken out | 1.037 / .964 (Geant4, counting error ~.008) | simulated | kk.csv
+ 224570 / 224457 (15 July), > 66 mV | 1.000 +- .014 ; bar D2 1.10, the others .98-1.00 | measured, rule not met | dr.py
+
+LIMITS
+ - The likelihood ratios use an assumed error model (25 % on Geant4, factor 1.5 on the edge size), fixed before the look. Hard and soft share it, so they must not be multiplied.
+ - K from 3He assumes that Geant4 lacks the same factor without target. This is not shown. It is as arbitrary as K = 1, and this is the reason for "undecided".
+ - The numbers of line 7 use the simulated size of the edge source. If the true effect were 5 times smaller (.7 %), it could not be excluded. The step was half blind: I had seen the plain sums of both runs.
+ - Two runs only stand for "before" and "after". The > 66 mV row was added after the first look; the 107 and 173 mV rows were in the first version, the 107 one with a wrong label.
+ - The lead disc at the collimator exit is itself assumed. The bore of the stack (28-38 mm) is taken from the drawing; the loose rings have 44 mm.
+ - Isomer yields use 1 b typed from memory, a guess good to a factor 2-3. The verdict has a margin of 10 or more.
+ - Silver efficiency: 96 pulses in 3e5 captures, with three assumed cascades of silver (logs/a_stack.log). The full peak (11 per pulse, plastics and walls) would then need ~3 % of silver.
+ - With 3He the silver peak cannot be measured, because bromine lines spoil the side bands.
+VARIANTS: 1 peak estimator x 4 bands x 3 counters; 2 classes x 2 windows x 3 K x 3 error models; 3 thresholds x 2 run pairs.
+NOT DONE: Pb filter runs, top/bottom asymmetry of the walls, runs 224346-224354 in fine bins (stopped, because the expected signals were too small). No condor, no repo change, nobody contacted.
+FOR THE LEAD: withdraw "supports lead in the pipe" from flight's silver peak (holistic3/roles/flight, E3 and answer 10). Where that silver sits is open.

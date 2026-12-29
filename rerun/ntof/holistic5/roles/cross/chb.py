@@ -1,0 +1,6 @@
+"""chb.py -- do 12B born in the chamber material or in the plastic wrap give A-C lines with a wall pulse in BOTH arms? Per decay relative to plastic births (role geant's isotropic decays, old geometry with the sheet: ratio only). -> chb.csv"""
+import pandas as pd,numpy as np; T='/media/ucla/work/ntof_pass2/holistic2/geant/tables/'; c=pd.read_csv(T+'classes.csv'); print(c.to_string()[:1500]); O=[]
+for k in ('plastic','wall','liquid','lsvessel','chamber','wrap','caps'):
+    a=pd.read_parquet(T+f'arms_{k}.parquet'); t=pd.read_parquet(T+f'tracks_{k}.parquet'); key=[x for x in ('job','file','stem','run') if x in a.columns]+['event']; t=t[t.full&(t.tu.abs()<.5)&(t.tv.abs()<.5)&(t.arm>1)]; t=t.sort_values('ke',ascending=False).drop_duplicates(key+['arm']); a=a[a.arm>1]
+    m=a.merge(t[key+['arm','gx','gy','gz','px','py','pz','track']],on=key+['arm']); x=m[m.arm==2].merge(m[m.arm==3],on=key,suffixes=('1','2')); tg=lambda i:(x['wall_max'+i]>.3)&(x['plas_max'+i]>2.6); w=lambda i:x['wall_max'+i]>.13; O.append(dict(cls=k,lines=len(x),same_track=int((x.track1==x.track2).sum()),trig_and_both_walls=int(((tg('1')&w('2'))|(tg('2')&w('1'))).sum()),trig_any=int((tg('1')|tg('2')).sum())))
+O=pd.DataFrame(O); O.to_csv('chb.csv',index=False); print(O.to_string())

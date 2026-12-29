@@ -1,0 +1,136 @@
+pairs3, round 5, FOLLOW-UP (29 December, evening): is a wrong capsule axis or height the reason for the odd pair counts?
+(The first report follows below, unchanged except where this block corrects it.)
+
+ANSWER
+ 1. No. The capsule pose is not the reason. Moving the capsule by 8 mm or leaning it by 3 degrees changes the neighbours under 20 mm from 54 to 47-60 (seen 35), and moves none of the other classes to its seen value.
+ 2. The pose was measured from single 12B tracks after 26 ms. It agrees with the simulated capsule: x +1.5 +- 1.1, z +0.7 +- 1.1, height -0.7 +- 0.6 mm, lean within about 1.5 degrees.
+ 3. With this pose, and no tuning, the pairs do not improve: neighbours 35 seen on 56, height-only 24 on 12, doca-only 12 on 23.5, A-C region 28 on 44.
+ 4. A shift or rotation of A against C is excluded. Beam-off muons give less than 1 mrad and 0.2 mm; 5 mm or 20 mrad would move each class by less than 3 counts.
+ 5. The 43 mrad are NOT an angle error of the chambers. Single 12B electrons have the simulated width (stretch 1.01 +- 0.02, scatter +-0.03).
+ 6. The extra width belongs to the crossing electrons only. All their simulated scattering made 1.30 to 1.35 times larger describes the distance and the kink of the lines together (chi2 about 15 for 8 widths); 43 mrad describes the distance but not the kink (chi2 about 41).
+ 7. The likely reason is electrons that are softer than simulated. This is inferred. No birth class of the simulation gives it, unless its share is wrong by a large factor.
+ 8. The larger scattering makes the pair counts worse: 54 to 57 expected in the A-C region (28 seen), 27 to 31 doca-only (12 seen). So no single cause fits the four numbers.
+ 9. Together the three A-C classes in the region have 64 seen on 79 expected. The sum is a mild lack; the odd part is how the pairs are split between the three classes (p = .001, classes chosen after the first look).
+10. The aluminium sample is complete (25 runs, 2.0e8 captures). A-C region at 8-26 ms: 7 seen, 22.8 +- 2.3 expected. At 26-76 ms: 21 seen, 20.2 +- 1.4 expected. All regions: 39 seen, 64.9 +- 5.5 expected.
+STOP HERE: the remaining differences are stated limits.
+
+TABLE
+number                                             | value                              | kind
+neighbours < 20 mm, base -> 8 mm / 3 deg moves     | 54.1 -> 46.6 to 59.8               | simulated (pose1.csv)
+height-only, same moves                            | 12.5 -> 12.2 to 14.0               | simulated
+doca-only, same moves                              | 22.7 -> 19.9 to 23.0               | simulated; doca does not contain the capsule
+A-C region, same moves                             | 43.9 -> 40.2 to 45.7               | simulated
+source against simulated capsule, x                | A +0.9, C +2.0 -> +1.5 +- 1.1 mm   | measured, single tracks (single3.csv; closure returns .9 of a shift, corrected)
+  z                                                | D +0.7 +- 1.1; B +4.5 +- 1.7 mm    | measured; B has no beam-off sample here, so its background shape is assumed
+  height                                           | A -0.5, C -0.8, D -0.8, B +0.4; mean -0.7 +- 0.6 mm | measured
+  lean (tan)                                       | A .016 +- .022, C -.04 +- .05, D .023 +- .020 | measured (lean.csv)
+  source nearer to each chamber                    | A 6 +- 5, C 12 +- 6, D 6 +- 3 mm   | measured; same sign in all, so an angle scale 2-5 % too steep and not a pose
+  even / odd runs                                  | A +.9 / +.9, C +2.3 / -1.3, D +.5 / +4.2 mm (+-.6 / +-1.3-2.2) | measured
+pairs with that pose: neighbours < 20 / 20-60 mm   | 35 / 143 seen on 56.1 / 143.9      | not tuned; p = .015 for the first
+  height-only / doca-only / A-C region             | 24 / 12.1, 12 / 23.5, 28 / 43.8    | p .005, .024 for the first two
+selection moved to the axis of the wrap itself     | 33 / 59.5, 19 / 12.3, 12 / 23.3, 29 / 44.6 | height excess smaller, rest unchanged (axis.csv)
+rotation C - A, beam-off muons (5379)              | -0.3 +- 0.4 (x), +0.8 +- 0.4 (y) mrad | measured (align.csv)
+shift C - A in the middle plane                    | -0.17 +- 0.08, +0.10 +- 0.09 mm    | measured
+crossing electrons, distance of the lines (68 %)   | 24.1 / 24.6 +- .7 early, 23.4 / 23.2 +- .6 late mm | measured, 20-60 mm (ok.csv); simulated 19.8 / 19.7, with 43 mrad 23.9 / 23.8
+crossing electrons, kink (68 %)                    | 126 / 137 +- 3, 123 / 122 +- 4 mrad | measured; simulated 100 / 106, with 43 mrad 115 / 124
+single 12B electrons, width data / simulation      | A 1.06, 1.11; C .96, .91; D .93, 1.05 (+-.03-.05) | measured (stretch.csv); 45 mrad extra is worse by dlnL 40, 141, 49 (horizontal views)
+scattering x 1.25 / 1.30 / 1.35, no extra angle error | distance 22.8 / 23.3 / 23.8 mm; kink 119, 125 / 123, 130 / 125, 133 mrad | simulated (ok_stretch.csv)
+birth class, kink width against all                | plastic 1.01, wall .94, liquid 1.4, vessel 1.1; born < 6 MeV 1.3 | simulated (ok_cls.csv); liquid + vessel are 8 % of the electrons
+A-C region with scattering x 1.15 / 1.25 / 1.35    | 50.8 / 53.7 / 56.9 (28 seen)       | simulated (pose2.csv)
+  height-only / doca-only at x 1.25 (1.35)         | 13.5 (16.3), 24 seen / 26.7 (30.8), 12 seen | simulated
+A-C region 8-26 ms, final aluminium sample          | 7 seen, 22.8 +- 2.3 expected       | simulated (log/fin_final.log, 25 of 25 runs; interim value 22.5 +- 2.1)
+  26-76 ms / A-C in all                            | 21 seen, 20.2 +- 1.4 / 28 seen, 43.0 +- 2.7 |
+  neighbour regions / all regions                  | 10 seen, 19.4 +- 4.7 / 39 seen, 64.9 +- 5.5 |
+  aluminium part of it in A-C                      | 2.9; about half of this if the 86 direct pairs are used instead of mixed singles (share .015 +- .007 against .030) | simulated (aldirect.csv)
+
+CORRECTIONS TO MY FIRST REPORT
+- Open point 3 (origin of 43 mrad): answered as far as the data go, see 5-7. The model with 43 mrad stays the better description of the pair counts (A-C, all 12 classes: deviance 35 against 61 to 81 with scattering x 1.25 to 1.35). It is an effective width, not a measured cause.
+- With scattering x 1.25 to 1.35 instead of 43 mrad the lack in the A-C region would be larger. The model error of the crossing term there is therefore about +10 to +13 of 44 pairs, larger than the +-2 to 3 quoted, and one-sided.
+
+VARIANTS TRIED
+25 cases of the sensitivity table; 3 forms of the single-track fit (the first two rejected for bad chi2, so the pose is not blind), each with even / odd / 40 ms / +20 mrad; 1 other selection axis; 1 plastic split (no power, my premise was wrong); 11 widths in ok.py; 5 angle errors and 1 stretch in stretch.py; 3 scattering factors in the pairs, 6 in the widths. That a larger scattering fits was found after seeing the widths (first estimated by hand as 1.25, the simulation then gave 1.30 to 1.35); its test on single electrons was written down before.
+One mistake found and corrected: the first run of pose2.py stretched the sample several times.
+
+NOT DECIDED (limits)
+- Neighbours < 20 mm: 35 on 56, p = .015, one of several rings and classes. No cause found among pose, efficiency by energy and place, and angle error.
+- Height-only and doca-only: 24 on 12 and 12 on 23.5, no cause found. Both are tails of the vertex, where the simulated crossing sample changes by 50 % with the assumed width.
+- Whether crossing electrons are softer because of their birth place or their energy: the second plastic does not separate energies (7.0 and 6.0 MeV), so this cannot be tested here.
+- Data and simulation in the ring 129-164.5 deg cannot be used to claim or exclude anything below about 15 pairs.
+
+FILES (this folder): pose1.py/csv, single3.py/csv (single.py, single2.py: rejected forms), single_closure.csv, lean.py/csv, axis.py/csv, tail2.py/csv, align.csv, ok.py/csv, okcls.py, ok_cls.csv, okstretch.py, ok_stretch.csv, stretch.py/csv, pose2.py/csv, fin.py, log/fin_final.log. New simulation: dig/s1, dig/s2 (500,000 12B decays, 17 min of one core).
+
+=====================================================================================================
+pairs3 -- the lack of A-C pairs at 129-164.5 deg, and chamber D. 29 December 2026, round 5. Nothing here is a claim of a signal.
+
+ANSWER
+ 1. The lack does not repeat in data outside the standard selection. The three early samples together have 20 pairs, expected 22.3 +- 1.9. A lack as large as in the standard cuts (7 on 22.1) would give 7.1.
+ 2. By the rule written on the board first (N >= 16 refutes), a lack of this size is not a general property of early crossing electrons.
+ 3. Only the 3-8 ms part was blind: 2 seen, 3.75 +- .65 expected. It cannot decide alone. The totals of the other two samples were known from pairs2, without the upper limits of the cuts.
+ 4. No detector effect narrows the early angles. At 20-60 mm from the axis the share of large kinks is .218 +- .023 early and .211 +- .023 late (model .218 and .215). At 20-200 mm early is slightly WIDER.
+ 5. No physical reason was found. Birth energy and birth place move the share inside 20 mm between .36 and .44 (.58 for the few electrons born in the liquid). The data have .13 +- .05 early and .38 +- .07 late.
+ 6. What remains is a fluctuation as the simplest reading. It is not proven: the standard sample keeps p = .0004, and standard and test samples differ from each other by p = .019. The slice was chosen after the look.
+ 7. The bundle for D existed already (23 December, gap study). I added D electrons and D overlay triggers. D finds .630 +- .028 of own-trigger electrons; the data-driven value in the model is .616.
+ 8. Second electrons are found in D as often as own-trigger electrons: 1.006 +- .036. The shortfall of D (.79) is not caused by their energy.
+ 9. The place on the chamber matters. With efficiencies by place and energy in A, C and D, neighbours with D at 20-60 mm are .85 +- .09 (data) +- .07 (simulation) of the model. This is no longer a clear shortfall. All neighbours there: .99 +- .08 +- .06.
+10. CORRECTION to pairs2: the extra 43 mrad for 12B, Al and X17 electrons is not supported. It came from events with an X-ray in the gap. The X17 acceptance in A-C is .97-1.03 per 1000 decays, not .71.
+
+TEST OF THE LACK (t1.py, t1_pred.csv before, t1_open.csv after; fig_test.png). A-C, vertex < 20 mm, 129.1-164.5 deg
+ sample | seen | expected | status
+ 3-8 ms, all cuts | 2 | 3.75 +- .65 | blind
+ 8-26 ms, only the height fails (45-90 mm) | 12 | 6.9 +- .7 | total without upper limit known (22)
+ 8-26 ms, only the doca fails (20-40 mm) | 6 | 11.7 +- 1.1 | total without upper limit known (14)
+ sum | 20 | 22.3 +- 1.9 | p(>= 20) = .00008 if the lack (factor .32) were real
+ control 26-76 ms: height / doca | 12 / 6 | 6.4 / 10.2 | sum 18 on 16.7
+ standard cuts 8-26 ms | 7 | 22.1 +- 1.8 | known before
+ standard + test, early | 27 | 44.4 +- 3.6 | p(<=) = .009
+ 1-3 ms: 0 pairs in the region, 1 above. No efficiency table there, not used.
+ Weak point: "height fails" is high and "doca fails" is low, early AND late (24 on 13.3 and 12 on 21.9). The model shares kinked pairs wrongly between these two classes. The sum rests on a cancellation. The late data show the same pattern, and early / late agrees with the model in both classes.
+ Not used: pairs that fail the wall time. They are mostly unrelated tracks.
+
+WIDTH EARLY AND LATE (width2.py, width2.csv; fig_share.png), cosmics and displaced-time pairs subtracted
+ ring [mm] | share of kinks 15.5-50.9 deg, 8-26 ms | 26-76 ms | model
+ 0-20 | .134 +- .054 | .375 +- .069 | .40
+ 20-60 | .218 +- .023 | .211 +- .023 | .22
+ 60-100 | .200 +- .016 | .195 +- .016 | not simulated
+ 100-150 | .194 +- .013 | .174 +- .013 | not simulated
+ 150-200 | .206 +- .015 | .156 +- .014 | not simulated
+ 20-200 | .202 +- .008 | .179 +- .008 | shape p = .003, share p = .03
+ So "the shape does not depend on time" is not exactly true. The early excess width sits at 8-12 ms (.234 +- .018), and the early electrons leave less energy in the second plastic. This would raise the early expectation, not lower it.
+ Without the cosmic subtraction the difference looks far more significant. That first version (width.py) is wrong and must not be used.
+
+CHAMBER D (dgD.py, overlayDn.py, digi12.py, ana12.py). Single 12B electrons, July geometry, 120,000 decays for D, 60,000 for A and C
+ arm | found, own trigger | second / own | angle error s68 x / y, second electrons [mrad]
+ A | .889 +- .011 | .963 +- .011 | 22 / 20
+ C | .854 +- .012 | .974 +- .011 | 21 / 20
+ D | .630 +- .028 | 1.006 +- .036 | 24 / 19
+ - 31 % of the empty D triggers have more than 4 hits in a view (A 4 %, C 2 %). The usual "quiet" overlay leaves them out and gives D .79 instead of .63 (103 events). The numbers above use triggers with up to 20 hits (97 %).
+ - D by place: about .77 at x -100 to 0 mm, .48 at 0-50 mm, .35 at 100-150 mm.
+ - The digitiser is an ideal chamber. Its angle errors for D are a lower limit; the model keeps the measured ones. With the digitised errors the ratio is .82.
+
+NEIGHBOUR PAIRS (nb3.py, nb3_n_s0.015.csv), seen minus unrelated / model (12B + Al)
+ ring | pairs2 efficiencies | digitised efficiencies
+ 20-60, with D | .77 +- .08 +- .06 | .85 +- .09 +- .07
+ 20-60, without D | 1.25 +- .17 +- .05 | 1.32 +- .18 +- .05
+ 20-60, all | .90 +- .08 +- .05 | .99 +- .08 +- .06
+ < 20, all | .62 +- .11 +- .05 | .63 +- .11 +- .05     35 seen, 52 + 2 expected
+ The common 25 % error of the 12B normalisation is not included. New and open: inside 20 mm the neighbours are short by a third, while 20-60 mm agrees. Not explained. The 12B are born in the wrap at about 25 mm, so the capsule position is one candidate; not tested.
+
+ALUMINIUM RUN: 20 of 25 runs were complete when I stopped (1.6e8 captures). Not disturbed. log/final_al12.log does not exist yet.
+ Interim, with an extra angle error of 15 mrad for 12B and Al electrons: A-C region 8-26 ms 22.5 +- 2.1 (7 seen), 26-76 ms 20.2 +- 1.4 (21), all pairs in the regions 64.6 +- 5.4 (39).
+ At 1.44e8 captures there were 64 direct opposite pairs. The mixed-singles shape is tested for the first time: share in the region .018 +- .009 direct, .029 mixed (aldirect.py). It agrees, but the direct share is lower. The test samples above still use the old Al sample; the change is about +1 pair.
+ Note: final12.sh will use the 43 mrad for the Al term. fin.py al=12 s12=.015 edges=region gives the corrected version.
+
+THE 43 MRAD (kindcheck.py, acc.py)
+ pairs2's fu_digi.py measured the angle error on events of which 97 % have an X-ray in the gap, and on the nearest candidate of any quality.
+ Lone electrons with the data's cuts: 13 / 12 mrad (A, 30 events), 18 / 8 (C, 13). My larger samples: 18-22 mrad, against 14-20 mrad for real muons.
+ X17 acceptance per 1000 decays, 4.9 ps, extra error 0 / 12 / 17 / 43 mrad: A-C 1.03 / 1.01 / .97 / .71, all pairs 4.06 / 3.94 / 3.83 / 2.83.
+ The crossing electrons still need 43 mrad to describe their own side band. The reason is unknown. Until it is, .71 stays the lower edge of a one-sided error.
+
+OPEN, ranked
+ 1. Neighbours short inside 20 mm. Test on existing material: distance from the axis in 5 mm steps, with the capsule position moved in the model.
+ 2. Why crossing electrons are 43 mrad wider than muons, when digitised electrons are not.
+ 3. Kinked pairs: too many at 45-90 mm height, too few at doca 20-40 mm.
+ 4. The last 5 Al runs.
+
+NOT DONE: no digitised pairs, only single electrons. No bundle for B. No variation of the capsule position. The efficiency by place is measured on 600 (D) and 1600 (A, C) electrons.
+VARIANTS: test of the lack 1 version, opened once. Width: 2 versions, 9 rings. Neighbours: 2 smearings x 3 models. Region model: 4 versions (22.1-23.1 early).

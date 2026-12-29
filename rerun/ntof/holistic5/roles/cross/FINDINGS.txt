@@ -1,0 +1,91 @@
+cross, round 5, 29 December 2026: what is wrong with the simulated crossing electrons? No statement here is a claim of a signal.
+
+ANSWER
+ 1. The generator was wrong, not the scattering. pairs2 aimed every electron at a box of +-100 x +-90 mm around the capsule. Electrons that start in another direction and are scattered into the chambers by their own plastic, wall or board were missing. They are 69 % of the real sample.
+ 2. With all directions the electrons at the exit chamber are 16 % softer (5.6 instead of 6.6 MeV on average; 41 % instead of 21 % are below 5 MeV). The energy at birth is the same.
+ 3. The widths of line distance and kink then agree with the late data without a free number: chi2 7.2 for 4 widths (153 before), and 2.3 with a chamber error of 15 mrad. The factor 1.30-1.35 and the 43 mrad are withdrawn.
+ 4. Three observables that were not used to find this agree too, late: trigger on the entry side .289 +- .010 (before .115, now .300), exit plastic silent .144 +- .009 (.055, .142), entry plastic silent .388 +- .010 (.620, .382).
+ 5. Second error: the births rose with height (top / bottom fifth of the plastic 3.4). The data want even births: chi2 473 -> 18 for 7 on the entry height.
+ 6. The weights of the birth places are now measured. Late, carbon mass in an even field describes the plastic energies (chi2 32 / 24). Relative to it the wall is 1.10 +- .12 and liquid + vessel .76 +- .14.
+ 7. Prediction for the A-C region (129-164.5 deg, < 20 mm), written before the comparison: 34.9 +- 3.6, seen 28, p = .18. The old model in the same code gives 41, with larger scattering 54-57.
+ 8. 26-76 ms agrees: 21 seen, 16.6 +- 2.0 expected. 8-26 ms stays low: 7 seen, 18.3 +- 2.4 expected, p = .006. This slice was chosen after an earlier look.
+ 9. Outside the capsule (20-60 mm) all is described: region 152 on 159, above it 590 on 587. Height-only 24 on 13.7 (p .013) and doca-only 12 on 19.1 (p .07) stay odd. Region, height-only and doca-only together: 64 on 67.7, but the split has p = .015.
+10. So the total lack is gone as a significant effect. What is left is the early slice and the split between classes, 2 to 2.5 sigma each, without a cause found. This is a stated limit.
+
+TABLE
+number | value | kind | script
+share of the crossing lines (20-200 mm) from directions inside the old aim box | .31 | simulated | wts.py, simobs.py
+mean kinetic energy at the exit, old / late / early | 6.63 / 5.59 / 5.18 MeV | simulated | simobs.py
+68 % widths at 20-60 mm, distance x, y [mm], kink x, y [mrad]: | | | wid.py, wid2.py
+  data late | 23.4, 23.2 +- .6; 123, 122 +- 3-4 | measured (pairs3/ok.csv) |
+  old sample | 19.7, 19.7; 100, 106 | simulated |
+  all directions, even height, carbon weights | 23.0, 22.9; 115, 121 (+-.3, +-1.3) | simulated, nothing adjusted |
+  data early | 24.1, 24.6 +- .7; 126, 137 +- 3 | measured |
+  new, early mixture | 24.0, 23.9; 120, 125 | chi2 15.6 / 4 (8.6 with 15 mrad): the vertical kink stays short | OPEN
+exit plastic above its edge, late / early | .755 / .766 +- .010; new .759 / .760, old .915 | measured / simulated | cmp.py
+both plastics fired (> .65 MeV), late / early | .468 / .372 +- .011; new .475 / .468 | early disagrees: other births, see below | cmp.py
+median wall pulse, exit side, late | 57.6 +- .5 mV; new 62.3 (8 % more) | small disagreement, not followed | cmp.py
+plastic sum above 8 MeV, late | .041 +- .006; new .060 | the known lack of 12B pulses above 6 MeV | cmp.py
+time between the walls | 2.26-2.30 ns, straight path 2.16 ns | measured / calculated | props.py
+charge in the chambers, early / late | entry .97-.99 / 1.01, exit .95-1.00 / 1.00 | no power on the energy | props.py
+mean life of the crossing lines after 30 ms | 27.7 +- .8 ms (12B 29.1) | measured: 12B | props_time.csv
+excess over 12B at 8 / 10 / 14 / 20 ms | x 2.9 / 2.6 / 1.7 / 1.2, none after 23 ms | measured: captures | props_time.csv
+photon part of 8-26 ms | 35 % of the lines (62 % at 8-12, 27 % at 12-26 ms) | measured from late by lifetime and live time | fitcls.py
+its births, plastic / wall / liquid + vessel | 327 +- 59 / 346 +- 64 / 208 +- 80 lines | fitted, chi2 29 / 22; carbon weights 60 | far more wall births than 12B; spectrum 3.5-7.7 MeV flat is ASSUMED
+cosmics at 20-200 mm | 83 early, 372 late of 2664 / 3093 | measured beam-off, subtracted | cmp.py
+
+ORIGIN, sources checked
+ plastic 63 %, wall 15 %, liquid 11 %, vessel 11 % of the late lines (simulated with carbon weights; the fit supports them).
+ chamber boards: 6 lines with a wall pulse on both sides from 2e6 decays, 1000 times fewer than from the wall. The wall pulse on both sides removes them (chb.py). Tape around the plastic: 2 % of the plastic, not in the model.
+ 8Li: about 2-3 % of the late lines by hand (.21 decays per 12B, 1.2 s mean life), same endpoint class, so same scattering. 13B ~1 % (13C). 9Li smaller. 16N: seen in the walls only, 7 s, too soft to cross and fire. 12N needs protons. All INFERRED, none simulated.
+ Muons and showers: in the beam-off sample. Delta electrons: in Geant4.
+ Capture photons: only as the photon part above. Not simulated from their source.
+
+MATERIAL AND PHYSICS
+ The sample is from 29 December and has the July geometry: no rear sheet, boards with copper, capsule with 12 g fibre and helium at 500 bar, measured pose. EM option 4 with step limits. No geometry change after it.
+ Not in the model: everything above the capsule valve (y > +15 mm: gas line, valve body, holder plate).
+ Highland by hand for windows, cathodes, air and gas (x/X0 = .0036): 137 / 98 / 74 mrad at 4-5, 6-7, 8-10 MeV. Geant4 150 / 111 / 85, so 10-15 % MORE than the hand value. The single electron does not scatter too little (hand.py).
+ Through the capsule (x/X0 = .024: Al .011, fibre .011, helium .002) Highland gives 340 mrad at 6-7 MeV. Geant4's accepted lines show 218, because larger kinks leave the acceptance. This is no clean check (hand2.py).
+
+PAIR CLASSES, A-C (predict.py; pred_var.csv before, pred_open.csv after; fig_classes.png)
+ class | 8-26 ms seen / expected | 26-76 ms | all, p(<=) or p(>=)
+ region 129.1-164.5 deg, < 20 mm | 7 / 18.3 +- 2.4 | 21 / 16.6 +- 2.0 | 28 / 34.9 +- 3.6, .18
+ above 164.5 deg, < 20 mm | 41 / 27.6 +- 2.8 | 40 / 32.7 +- 3.0 | 81 / 60.3 +- 5.1, p(>=) .018
+ height-only region | 12 / 7.4 | 12 / 6.3 | 24 / 13.7 +- 1.6, p(>=) .013
+   above / below the capsule | 6 / 4.9, 6 / 2.5 | 7 / 4.2, 5 / 2.2 | 13 / 9.0, 11 / 4.7
+ doca-only region | 6 / 10.8 | 6 / 8.2 | 12 / 19.1 +- 1.7, .07
+ ring 20-60 mm: region / above | 77 / 84.6, 277 / 275 | 75 / 74.7, 313 / 312 | agrees
+   height-only / doca-only region | 67 / 58.8, 63 / 50.9 | 45 / 51.6, 52 / 40.2 | 112 / 110, 115 / 91 (about 1.8 sigma high)
+ side band 100-150 deg | 9 / 10.3 | 10 / 5.8 | 19 / 16.1
+ neighbours < 20 mm | 35 seen on ~55: the crossing term rises only from .3 to .9 | not improved | nbx.py
+ early against late inside 20 mm, data only | 7 : 41 against 21 : 40 | Fisher p .027 (known from before)
+ The A-C region gets 14.4 early and 15.8 late from crossing electrons (old 19.0 and 19.3). Variants: 18.2-19.8 early, 16.6-18.4 late (12 cases: class shares, births as used, 15 / 25 mrad, photon spectrum, no photons, efficiency by energy and place).
+
+TWO SIDE TESTS, written on the board first
+ a. Missing material above the capsule as the reason of the height-only excess: REFUTED. The excess is not larger above (13 on 9.0) than below (11 on 4.7).
+ b. Too much material in the simulated capsule as the reason of the lack: NOT SUPPORTED. Late data agree with the model in the region (21 on 16.6) and in the total.
+
+WHAT CHANGES ELSEWHERE
+ - pairs2 and pairs3: every crossing term, the 43 mrad and the scattering factor are superseded. The A-C background is 34.9 +- 3.6 instead of 43.0 +- 2.7.
+ - X17 acceptance: with the 43 mrad gone, 1.01-1.03 per 1000 decays in A-C (pairs3's value) stands. .71 is no longer a lower edge.
+ - pairs2/pts_*.csv must not be used without flattening in height.
+ - holistic/acscat aimed at a 260 mm square and has the same defect in a weaker form; not redone.
+
+NOT DECIDED (limits)
+ - The early slice: 7 on 18.3. Photon spectrum, births and angle errors move the expectation by 2 at most.
+ - Early electrons: vertical kink 137 +- 3 against 125 mrad. The photon part has no simulated source.
+ - Height-only, doca-only and "above 164.5 deg" inside 20 mm: 2 to 2.5 sigma each. They share the same normalisation and were known before.
+
+NOT BLIND: all pair counts were known. Only the model was fixed before the comparison, and the up / down split of the height class was not known.
+CORRECTED ON THE WAY: my first prediction said that the doca-only expectation halves; that was a fluctuation of a few heavy events. One smearing moves the region by +-1, so six are averaged.
+VARIANTS: 1 model for the pairs, 12 cases of its inputs, opened once. Widths: 3 angle errors x 4 photon spectra. Class fits: 2 (free, carbon) per time slice.
+
+CLOSURE (clo.py): a plain isotropic run (2.7e6 births) against the sum of the three parts, lines at 20-200 mm, old births.
+ plastic: weight 294.9 +- 6.8 against 290.8 +- 3.4; trigger on the entry side .332 / .319; kinks 127, 122 / 124, 123 mrad.
+ wall:    weight 98.0 +- 3.8 against 103.2 +- 1.4; kinks 104, 106 / 105, 106 mrad. The three-part sampling is right within 2-4 %. Liquid and vessel not tested.
+
+FIGURES
+ fig_cross.png    Late crossing electrons away from the capsule: kink, energy in the entry and exit plastic, entry height. Points: data. Dashed: aimed sample. Solid: all directions.
+ fig_classes.png  Seen divided by expected for all pair classes. Only the early A-C region and its neighbours in the list depart from 1.
+
+FILES (this folder): xs.py, simobs.py, wts.py (sample and weights), okw.py, wid.py, wid2.py (widths), dat.py, cmp.py, fitcls.py, props.py, hgt.py (data against simulation), hand.py, hand2.py, chb.py, nbx.py, predict.py, joint.py, clo.py, fig.py; sim/ (24 runs, 15.6e6 births). Generator: ~/.claude/jobs/22d6414e/tmp/cross/src (GenerateAcs, ACS_MODE), run.sh, one.sh. Geant4 11.4.3.

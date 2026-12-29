@@ -1,0 +1,74 @@
+ROLE chain -- is the common factor H = 2.4 a mistake in the chain, or material of the detector?          29 December 2026
+ Order none / B4C / 3He. Counts per 7e12 protons in 8 plastic bars. "Near" = capsule, chambers, frames, walls, bars. All activity numbers are 3He production runs.
+
+ANSWER
+ 1. I found no mistake in the chain from capture to pulse. My own photon calculation from evaluated lines gives .84-1.05 (3-7 MeV) and .73-1.07 (28Al line) of Geant4 for six aluminium parts. No factor of 2 is lost or counted twice.
+ 2. 28Al counts aluminium captures without any cascade. The bars record 364 +- 13 pulses of 1-4.5 MeV from it. Geant4 predicts 627. The ratio is .58 +- .04, with ~15 % more for the efficiency. It is not 2.4, and it is below 1.
+ 3. "All captures other than hydrogen are 2.4 times too few" is therefore refuted for aluminium. Even if every activity in the bars were 28Al, the limit would be 442 pulses (.70 of Geant4).
+ 4. The ratio is flat with energy (.57 .57 .58 .52 .57 .57 from .6 to 1.8 MeV), so it is 28Al. Capsule, chambers, frames, walls and bars alone make 417 of the 627, the hall and floor 210. Too much hall in Geant4 can explain a part of the .58.
+    For the near parts alone the ratio is .35 (hall right) to .87 (no hall at all).
+ 5. Consequence: aluminium makes 58 % of the simulated hard pulses with 3He, and it cannot be raised. If only the other elements lack, they need about x 4 and not x 2.4, since aluminium stays at 1. H is a description of the pulses. It is not a factor on the captures.
+ 6. 56Mn (2.58 h) is seen: 100 +- 30 pulses above .6 MeV, Geant4 has 9. This is about 8,500 +- 3,000 more manganese captures than in the model. Geant4's aluminium of the set-up is pure, so this nuclide is missing by construction.
+    Aluminium alloys with .5-1 % Mn can make most of it. Steel can as well. Its own capture photons give ~35 +- 15 hard pulses with 3He, about 5 % of the lack.
+ 7. Steel as the source of the whole lack is allowed by 56Mn, but not shown: it needs 5,900 (.8 % Mn) to 13,000 (2 % Mn) of these atoms. The mass (25-50 kg close to the chambers) contradicts the documents.
+ 8. Copper: 66Cu 44 +- 28 pulses with 27Mg fixed to Geant4, 16 in the model, ~95 needed for the whole lack. Copper is about 2 sigma disfavoured, not refuted.
+ 9. No documented detector part has the mass that is needed. The cause stays open.
+10. For the limit: "the number of aluminium captures around the detector is not too small in the simulation. This was measured with the 28Al activity." This closes the largest group of candidates.
+
+TABLE 1, SIMULATED CAPTURES OTHER THAN HYDROGEN, 1.008-19.95 ms, AND THEIR 3-7 MeV PULSES (cap1.py; all parts in cap1_vol.csv; no beam edge, true deposit)
+ element | captures 3He | hard pulses none / B4C / 3He
+  all (129 / 160 / 505) | Al 424,000 | 67 / 76 / 291 ; Si 908,000 | 17 / 22 / 53 ; Fe 658,000 | 16 / 21 / 53 ; Cu 75,000 | 10 / 12 / 47 ; C 2,600 | 2 / 4 / 22 ; N 12,500 | 9 / 7 / 15 ; K 318,000 | 1 / 3 / 9 ; B (n,gamma) | 0 / 9 / 0 ; Mn, Na, Ca, Cr, Ni, Pb < 4 each
+ volume, aluminium | captures | hard pulses | per capture (3He)
+  gas frames (4) | 1,397 / 1,494 / 6,534 | 6.8 / 8.4 / 37.1 | .0057
+  capsule | - / - / 6,790 | - / - / 36.4 | .0054
+  support plates (4) | 753 / 795 / 3,617 | 4.1 / 5.3 / 20.5 | .0057
+  four posts | 1,490 / 1,840 / 6,950 | 7.5 / 8.9 / 32.4 | .0047
+  window flanges (4) | 440 / 479 / 2,127 | 3.1 / 2.3 / 12.4 | .0058
+  exit flange of the vacuum chamber | 3,451 / 3,488 / 4,108 | 6.3 / 7.6 / 8.6 | .0021
+ No small group carries most: the eight largest volumes (all Al and hall Si, N) make about a third with 3He.
+ The weights of xs change the sum by 1.05-1.09 and are applied once.
+
+TABLE 2, HAND CALCULATION AGAINST GEANT4 (toy.py; own Klein-Nishina, pairs, electron path; ENSDF thermal-capture lines, 1.21 photons above 3 MeV per Al capture)
+ step | by hand | Geant4 | ratio
+ fluence at the bars from their hydrogen captures, 1-20 ms, 3He | 133 n/cm2 (1/v) | - | input for the next line, from Geant4
+ captures in the gas frames, 8.3 kg | 5,680 | 6,534 | .87
+ pulses 3-7 MeV per capture: frame, capsule, support plate, window flange, post, exit flange | .0053 .0045 .0053 .0052 .0049 .0020 | .0057 .0054 .0057 .0058 .0047 .0021 | .93 .84 .94 .89 1.05 .97
+ 28Al pulses > 1 MeV per decay, same parts | .0072 .0063 .0073 .0071 .0065 .0028 | .0086 .0087 .0096 .0082 .0070 .0026 | .84 .73 .76 .86 .93 1.07
+ The hand value depends on the material next to the bar that sends electrons in: 0 / .7 / 1.5 cm of plastic gives .66 / .88 / .93 for the frame (hard). 1.5 cm is my choice; its error is ~20 %.
+ Bars 20 x 30 x 2 cm, eight of them. One photon list per capture with all photons; no cut on photons in the code.
+
+TABLE 3, ACTIVITIES IN THE BARS, 3He (d28.py, f28.py, slow56.py, mnsys.py, cu66.py: 70,457 windows of 80 ms without protons, 266,000 pulses as source, tube response)
+ nuclide | measured | Geant4 | ratio | meaning
+ 28Al 1-4.5 MeV | 364 +- 13 (inside beam runs 361-402) | 627 | .58 +- .04 | aluminium captures at all times, all places
+   shares of Geant4 | beam < 2 eV direct .52, wandered .23, beam > 2 eV captured before 1 ms .25 | | | the last share is not tested by the plastics at 1-20 ms
+ 56Mn > .6 MeV | 99 +- 13 and 118 +- 9 (two pauses), 75-145 over the variants | 9 | ~11 | Mn missing in the set-up of the model
+ 24Na > .6 MeV | not measurable | 117 | - | fixed to .6 of Geant4; the free fit gives a negative value, so the long history is not described well
+ 66Cu > .6 MeV | 82 +- 28 without 27Mg, 44 +- 28 with it | 16 (27Mg 19) | - | undecided
+ 38Cl | role hard: .4 +- .34 Hz | - | - | too weak; not repeated
+ 41Ar | shape excluded (chi2 185 for 11 against 52-65 for 56Mn); amount 150 times too small (round 2) | | | not used
+ 56Mn's own shape is good from .8 to 2 MeV and fails above (excess, 1-5 pulses per bin).
+
+TABLE 4, WHAT THE LACK WOULD NEED CLOSE TO THE CHAMBERS (3He, 524 pulses from photons, thin material, 140 n/cm2, .0057 pulses per capture)
+ Fe 25 kg | Cu 19 kg | Mn 4.2 kg | Cl 1.2 kg | Al 127 kg. Thick pieces need more (iron in 30 mm pieces ~40 kg).
+ In the model within .7 m (role metal): Fe .6 kg, Cu 2.7 kg. All aluminium of set-up and mechanics together: ~33 kg (role photons).
+ PMTs, bases, mu-metal, plugs and cards: about 1 kg each at most by role cables; the masses are not documented. There is no weighing.
+
+SOURCES OF KNOWN SIZE IN THE SAME BARS (data / Geant4; only 28Al is new, the rest is taken from the other roles and was not repeated)
+ 2.2 MeV hydrogen line 1.2-1.3 (direct part, iron as extra spectrum; .8-.95 with chlorine) | 478 keV .81 +- .14 | 12B .92 | muon pulse height 1.016 | capsule capture tracks 1.5 +- .3 | 28Al .58 +- .04
+ 28Al and the capsule tracks pull in opposite directions. The capsule makes only 68 of the 633 simulated 28Al pulses above 1 MeV, so there is no contradiction in numbers. I do not know why the rest is low.
+
+EXPECTED / FOUND
+ 28Al 1.1 expected, .58 found. My rule (< 1.4 with 3 sigma refutes H on aluminium) is met. Hand calculation within 20 %: met except for the capsule and support plate lines at 28Al (.73, .76).
+ MISTAKES OF MINE, corrected: (a) a sampling error in the first hand calculation (a cut-off Compton spectrum) gave .5-.65. (b) The first 56Mn number, 169 pulses and 12,000-16,000 atoms, had 24Na in it.
+ The steel idea was formed after the look at the slow activity. The 56Mn test was fixed before my own numbers, but round 2's rate was known to me.
+
+LIMITS, NOT DONE
+ - Fibre of the capsule is 16 g in this Geant4 set and 12 g in documents. With 12 g the 3He prediction falls by up to ~15 % and the ratio 28Al rises to ~.65-.7.
+ - No activity for the periods without target and with B4C: the reduced lists hold windows without protons only from run 224540 on. So the 28Al result is shown for 3He only.
+ - Liquids and walls were not used: the reduced lists hold no liquids, and I did not redo the walls (round 2: .75 of an older prediction without the hall).
+ - Round 2 quoted .97 for the bars. That prediction had ~380 pulses, close to my near parts alone (417), so it seems to have left out the hall (inferred). The measured rate is the same.
+ - 2.2 MeV, 478 keV, 12B and muons were not recomputed. No new Geant4 run. No condor job, none needed.
+VARIANTS: 28Al 5 selections x 8 bands; slow part 5 nuclide sets x 12 bins; 56Mn 6 selections x 3 sodium levels; copper 3 sets; toy 3 layers (each run twice, before and after the sampling error).
+OPEN, with existing material: alloy and Mn content of the chamber frames, plates and posts (orders, drawings). This decides how much of the 56Mn is left for steel.
+FIGURE fig_chain.png  Left: 28Al spectrum in the bars, data, Geant4 and 2.4 x Geant4. Right: hand calculation over Geant4 per part; dotted line = where a factor 2.4 would lie.
+SCRIPTS act, g28, d28, f28, src28, split28, cap1, slow56, cu66, mnsys, toy, fig (.py) with their .csv / .npz / .parquet.

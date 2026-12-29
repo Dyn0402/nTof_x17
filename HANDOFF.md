@@ -1,25 +1,20 @@
 # Handoff
 
-## n_TOF follow-up, round 4: remaining discrepancies — updated 2026-12-29 (dylan-MS-7C84)
+## n_TOF follow-up, rounds 4 and 5: remaining discrepancies — updated 2026-12-29 (dylan-MS-7C84)
 
-**Resume:** read `rerun/ntof/holistic4/README.md`, then Dylan's decisions below.
+**Resume:** read `rerun/ntof/holistic5/README.md`, then `holistic4/README.md` and Dylan's decisions below.
 
 **Done:** plastic energy scale corrected in the code; P(wall), early captures, two-chamber pairs, half-life and X17 sensitivity redone and refereed (`rerun/ntof/holistic4/report.html`).
-The early hard pulses and the lack of A–C pairs at 8–26 ms are stated limits. Do not reopen them without a new fact.
-
-**Running:** 2e8 aluminium captures on the desktop (`$WORK_DATA/ntof_pass2/holistic4/pairs2/`, result in `log/final_al12.log`). It can move the expected 22 A–C pairs only to 20–24.
-If it does, update `roles/pairs2/FINDINGS.txt`, `make_report.py` and the README.
+The early hard pulses are a stated limit.
 
 **Decided by Dylan, 2026-12-29:** half-life 20.25 ± 0.21 ms for now, we keep iterating; no X17 limit in the paper; the paper outline waits, closing the discrepancies comes first;
 the MPGD2026 proceedings keep what was presented unless it is definitely wrong (two cards added on the Writing page, the others were there); the public week page is corrected.
 **Beam pipe (2026-12-29):** the vacuum chamber and its flanges are aluminium (arXiv:1506.02305, sect. 2.1), so steel there is not the cause of the missing early pulses. Our model has about 34 kg of stainless
 steel in the lower pipe that is probably aluminium (at most 2–5 pulses, not corrected yet). Still open: was the lead in the lower pipe in July 2026. 14 questions for January, internal, not in this repo:
 `$WORK_DATA/ntof_pass2/holistic5/pipe/questions.txt`; findings and the table of all pieces are beside it.
-**Round 5 (from 2026-12-29, report not written yet), work in `$WORK_DATA/ntof_pass2/holistic5/<role>/FINDINGS.txt`:**
-- 28Al activity: aluminium captures near the set-up at 1–20 ms are at most 1.3 × Geant4 (referee ref5b). The missing hard photons come mainly from other elements; no documented part is large enough.
-- PVC cables are not the cause (11–18 %, upper 25–41 %). Our data cannot tell if lead was in the lower pipe. The exit window in the model has 3 × too much hydrogen (corrected ratios 1.58 / 2.08 / 2.19).
-- Geant4 has too many captures of neutrons that wander > 1 ms (factor about 0.6). The B4C disc is probably about 4 mm further off the axis.
-- A–C pairs: the crossing electrons are simulated too straight, so the background has a one-sided error of +10 to +13 pairs. Role `cross` works on it. The pair section of the round 4 report needs this correction.
+**Round 5 is finished (2026-12-29): `rerun/ntof/holistic5/report.html`.** It corrects the pair section of round 4 (no anomaly any more) and excludes aluminium as the cause of the early hard pulses.
+**Next, without new information:** (1) put the corrected exit window and `roles/cross/generator.patch` into MX17_Full_Geant `main`; (2) neighbouring pairs within 20 mm, 35 seen on about 55;
+(3) capture tracks from the capsule, 1.55 at 5–12 ms. **In January:** the questions to Aparna and Riccardo.
 **Ask Riccardo:** lead in the lower pipe, vacuum chamber window flange, black tape on the SiPM walls and light guides (PVC?), alloy of the chamber frames and posts.
 **Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
 
