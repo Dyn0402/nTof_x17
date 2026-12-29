@@ -32,3 +32,6 @@ Start with `report.html` (made by `make_report.py`).
 - `../pass2/pair_deficit/team/physics/boron_yield.py`: 860 decays per pulse assumed a centred beam and no attenuation. Use 504 (410–617).
 - `csecond`: extra light material before the chambers is not preferred any more (`geant`, larger sample).
 - `../holistic`: "chamber A agrees with the simulation and C does not" was accidental. Both show 1.2–1.35 times the simulated second tracks.
+
+**Since 2026-12-29** `ntof_calorimetry/scint_cal.py` has a new default response of the plastics. The scripts in `roles/` were run with the old one: set
+`X17_SCINT_CAL=old` to reproduce them, otherwise they stop with an error.

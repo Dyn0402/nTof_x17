@@ -355,7 +355,7 @@ def g4_sample(cal_w_res: dict, rng, anc_p: dict) -> pd.DataFrame:
 
 def b12_compare(T: pd.DataFrame, rng) -> tuple:
     """Late electrons (>= LATE_PLATEAU_MS) against Geant4 12B decays: spectra and scales, per arm and bar.
-    Data in MeV with `scint_cal`; Geant4 goes through the same curves, resolutions and trigger edges (in mV).
+    Data (production runs with beam) in MeV with `scint_cal`; Geant4 goes through the same curves, resolutions and trigger edges (in mV).
     Data and Geant4 keep only events above 1.1 x the edge (the trigger turn-on is not simulated)."""
     R = pd.read_parquet(G4_B12)
     R = R[R.ntrk == 1]
@@ -365,13 +365,13 @@ def b12_compare(T: pd.DataFrame, rng) -> tuple:
         x = R[R.arm == SIM_ARM[arm]]
         eb = x[['pL', 'pR']].to_numpy(float)              # bar 1 = BackScintL on every arm
         eb, ew = np.tile(eb, (4, 1)), np.tile(x[['g0', 'g1', 'g2', 'g3']].to_numpy(float), (4, 1))
-        _, p, w = SCAL.triggers(eb, ew, arm, rng)
-        ep = np.stack([SCAL.plastic_MeV(p[:, i], f'{arm}{i + 1}')[0] for i in (0, 1)], 1)
+        _, p, w = SCAL.triggers(eb, ew, arm, rng, period='prod')
+        ep = np.stack([SCAL.plastic_MeV(p[:, i], f'{arm}{i + 1}', period='prod')[0] for i in (0, 1)], 1)
         wm = np.stack([SCAL.wall_MeV(w[:, i], f'{arm}{i + 1}')[0] for i in range(4)], 1)
         d = T[T.arm == arm]
-        dp = np.stack([SCAL.plastic_MeV(d[f'p{i}_mv'], f'{arm}{i}')[0] for i in (1, 2)], 1)
+        dp = np.stack([SCAL.plastic_MeV(d[f'p{i}_mv'], f'{arm}{i}', period='prod')[0] for i in (1, 2)], 1)
         dw = np.stack([SCAL.wall_MeV(d[f's{i}_mv'], f'{arm}{i + 1}')[0] for i in range(4)], 1)
-        thr_p = np.array([SCAL.plastic_MeV(1.1 * SCAL.edge(f'{arm}{i}'), f'{arm}{i}')[0] for i in (1, 2)])
+        thr_p = np.array([SCAL.plastic_MeV(1.1 * SCAL.edge(f'{arm}{i}'), f'{arm}{i}', period='prod')[0] for i in (1, 2)])
         thr_w = np.array([SCAL.wall_MeV(1.1 * SCAL.edge(f'W{arm}{i}'), f'{arm}{i}')[0] for i in (1, 2, 3, 4)])
         for b in (0, 1):
             ks = (ep.argmax(1) == b) & (ep[:, b] > thr_p[b]) & (wm > thr_w).any(1)

@@ -35,3 +35,6 @@ from internal n_TOF documents (role `beamdoc`) stay out of this public repositor
 - **Capture photons.** Samples without `--al-cascade` have wrong photons for aluminium. For the other elements use `roles/xs/reweight_capture.csv` (5–10 %).
 - **Overlaps.** Geant4 leaves out parts that overlap and says so only in the log ("left out N that overlap"). Check it for every geometry.
 - **Phone photographs** carry UTC in their names, 2 h behind local time in summer.
+
+**Since 2026-12-29** `ntof_calorimetry/scint_cal.py` has a new default response of the plastics. The scripts in `roles/` were run with the old one: set
+`X17_SCINT_CAL=old` to reproduce them, otherwise they stop with an error.
