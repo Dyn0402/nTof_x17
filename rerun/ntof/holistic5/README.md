@@ -25,4 +25,5 @@ The scripts keep their paths to `/media/ucla/work/ntof_pass2/holistic5/<role>/`.
 ## Traps
 - Never aim simulated crossing electrons at the capsule. `../holistic4/roles/pairs2/pts_*` and `../holistic2/roles/far` (point d3) used such samples.
 - `slow/latehall.py` leaves ¹²B in Geant4 at 20–40 ms. Use the numbers of `ref5a`.
-- The corrected exit window is not yet in the room model of the repo.
+- Room tables with the corrected exit window: `$WORK_DATA/ntof_pass2/room_model_v4/` (not public), made by `../holistic6/tools/fix_pipe.py`. The old ones in `holistic3/room/model` are superseded.
+- New crossing electrons: use `--crossing` of MX17_Full_Geant `main`, not `generator.patch`.

@@ -13,8 +13,8 @@ the MPGD2026 proceedings keep what was presented unless it is definitely wrong (
 steel in the lower pipe that is probably aluminium (at most 2–5 pulses, not corrected yet). Still open: was the lead in the lower pipe in July 2026. 14 questions for January, internal, not in this repo:
 `$WORK_DATA/ntof_pass2/holistic5/pipe/questions.txt`; findings and the table of all pieces are beside it.
 **Round 5 is finished (2026-12-29): `rerun/ntof/holistic5/report.html`.** It corrects the pair section of round 4 (no anomaly any more) and excludes aluminium as the cause of the early hard pulses.
-**Next, without new information:** (1) put the corrected exit window and `roles/cross/generator.patch` into MX17_Full_Geant `main`; (2) neighbouring pairs within 20 mm, 35 seen on about 55;
-(3) capture tracks from the capsule, 1.55 at 5–12 ms. **In January:** the questions to Aparna and Riccardo.
+**Round 6 (from 2026-12-29, Dylan: all three):** (1) done: MX17_Full_Geant `main` has `--crossing`, the published capsule, the room and the Kapton windows; tables in `$WORK_DATA/ntof_pass2/room_model_v4`. Running in `holistic6/`: (2) role `neigh`: neighbouring pairs within 20 mm, 35 seen on about 55;
+(3) role `earlytrk`: capture tracks from the capsule, 1.55 at 5–12 ms. **In January:** the questions to Aparna and Riccardo.
 **Ask Riccardo:** lead in the lower pipe, vacuum chamber window flange, black tape on the SiPM walls and light guides (PVC?), alloy of the chamber frames and posts.
 **Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
 

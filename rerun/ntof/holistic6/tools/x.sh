@@ -1,0 +1,2 @@
+t=$1; C=-14.8,-35,-9.5; T=~/.claude/jobs/22d6414e/tmp; W=/media/ucla/work/ntof_pass2
+$T/mainfg/build/mx17_full_sim -t 1 -n $4 -o ./x_$t -s $5 -g ArIso9010 --crossing 0.02:$C:$3 --pair-vertex-lib $W/holistic5/ref5c/flat_$2.csv --pair-vertex-vol "" --capsule-pose -14.78,-35,-9.51,-0.0489,0.1594 --pub-capsule --wrap-profile $W/holistic3/xs/new/profile_B2.txt --mechanics $T/mainfg/data/geometry/ntof_mechanics_g4.csv --drift-gaps 26.7,31.4,27.7,29.1 --gas-pressure-torr 720.8 --skim 0.2:1.5 --skim2 .08 > x_$t.log 2>&1 || echo FAIL $t
