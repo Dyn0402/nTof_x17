@@ -10,8 +10,9 @@ The early hard pulses and the lack of A–C pairs at 8–26 ms are stated limits
 **Running:** 2e8 aluminium captures on the desktop (`$WORK_DATA/ntof_pass2/holistic4/pairs2/`, result in `log/final_al12.log`). It can move the expected 22 A–C pairs only to 20–24.
 If it does, update `roles/pairs2/FINDINGS.txt`, `make_report.py` and the README.
 
-**Dylan decides:** (1) half-life 20.25 (referee) or 20.35 ± 0.21 ms; (2) paper outline, `$WORK_DATA/ntof_pass2/holistic4/outline/outline.md`; (3) correct the public page
-`ntof-week-december-2026` (it still says that the capsule captures agree with Geant4); (4) no X17 limit in the paper; (5) MPGD2026 proceedings (due 17 January) quote a 0.9 mm wrap and 1–30 ms: check.
+**Decided by Dylan, 2026-12-29:** half-life 20.25 ± 0.21 ms for now, we keep iterating; no X17 limit in the paper; the paper outline waits, closing the discrepancies comes first;
+the MPGD2026 proceedings keep what was presented unless it is definitely wrong (two cards added on the Writing page, the others were there); the public week page is corrected.
+**Running:** search for the composition of the EAR2 beam pipe, `$WORK_DATA/ntof_pass2/holistic5/pipe/`. Apurva works on it for n_TOF: ask her in January for what is not public.
 **Ask Riccardo:** cable jackets (PVC?), lead in the lower pipe, vacuum chamber window flange.
 **Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
 
