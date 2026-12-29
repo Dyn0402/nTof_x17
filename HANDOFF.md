@@ -12,7 +12,9 @@ If it does, update `roles/pairs2/FINDINGS.txt`, `make_report.py` and the README.
 
 **Decided by Dylan, 2026-12-29:** half-life 20.25 ± 0.21 ms for now, we keep iterating; no X17 limit in the paper; the paper outline waits, closing the discrepancies comes first;
 the MPGD2026 proceedings keep what was presented unless it is definitely wrong (two cards added on the Writing page, the others were there); the public week page is corrected.
-**Running:** search for the composition of the EAR2 beam pipe, `$WORK_DATA/ntof_pass2/holistic5/pipe/`. Apurva works on it for n_TOF: ask her in January for what is not public.
+**Beam pipe (2026-12-29):** the vacuum chamber and its flanges are aluminium (arXiv:1506.02305, sect. 2.1), so steel there is not the cause of the missing early pulses. Our model has about 34 kg of stainless
+steel in the lower pipe that is probably aluminium (at most 2–5 pulses, not corrected yet). Still open: was the lead in the lower pipe in July 2026. 14 questions for January, internal, not in this repo:
+`$WORK_DATA/ntof_pass2/holistic5/pipe/questions.txt`; findings and the table of all pieces are beside it.
 **Ask Riccardo:** cable jackets (PVC?), lead in the lower pipe, vacuum chamber window flange.
 **Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
 
