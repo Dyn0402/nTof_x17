@@ -1,0 +1,71 @@
+FINDINGS, role ref4b (referee of captrk, hard, flashlink), round 4, 29 December 2026.
+Own scripts, except where marked. I used captrk's reduced track table trk.parquet, its trigger counts den.csv, its capture points and its Geant4 samples as input, and hard's loader lib.py for the plastic spectra. I did not re-read stage 3 itself.
+"Non-hydrogen" = every Geant4 plastic pulse that does not come from a capture on hydrogen.
+
+VERDICTS
+ claim | verdict | my number | script
+ 1a captrk: capsule tracks 1.6-2.1 times Geant4 early | CONFIRMED from 5 to 12 ms, weaker before | 1.71 1.69 1.79 1.56 at 5-6, 6-8, 8-10, 10-12 ms (counting +-.03, scale ~10 %). Parasitic pulses 1.60 1.63 1.48 at 6-12 ms; 2.0-2.2 at 3-5 ms, where dedicated pulses cannot be used | caps.py
+      chance tracks (captrk did not subtract them) | harmless after 5 ms | 2-4 % of the signal; at 3-5 ms in dedicated pulses ~30-40 % | caps.py
+      early efficiency | harmless | even with no correction at all the parasitic ratio stays >= 1.35 at 5-12 ms. acc_blocked is not used, so nothing is counted twice | read, caps.py
+      3He in front of the aluminium | harmless | 90 % of the captures lie below the gas in the nose; captures per neutron and ms change by < 10 % from 7 to 12 ms. The room run gives the same per neutron from 3 to 25 ms (.52-.63) | pred.py
+ 1b captrk: agrees after 16 ms | WEAKENED: not shown | the 12B part is 29 times the prediction at 16-20 ms and 58 times at 20-25. A 1 / 2 / 3 % lower 12B part gives 1.06 / 1.35 / 1.64 at 16-20 ms and 1.2 / 1.8 / 2.3 at 20-25 (nominal .77 and .59) | caps.py
+      and the 12B part is probably 2-4 % too high there | tracks with the largest plastic pulses (top 2 %, nearly pure 12B) give .987 +- .017, .951 +- .015, .977 +- .013 of the late fit at 16-20, 20-25, 25-34 ms. A small gain change could do the same | hardb12.py
+      the fall itself | WEAKENED but real: 1.23 at 12-14, .87 at 14-16 ms; with 2 % less 12B 1.42 and 1.17. A constant ratio fails (chi2 60 for 7 with 3 % freedom) | caps.py, misc.py
+ 2  captrk: second tracks .72 (12-25) and .92 (8-25 ms) | REFUTED as numbers, conclusion kept | simcap.py (summ) pairs the first and second track by row number after groupby.nth. 0 % of these "pairs" come from the same event (frames C 1.6 %), so the separations and the efficiency are wrong.
+      With the right pairs and the same efficiency table: 1.13 +- .19 and 1.46 +- .22 (8-12 ms: 1.55 +- .23) | nth.py
+      Own count, efficiency taken from the late 12B pairs of the same chamber: .82 +- .13 and 1.02 +- .14 (.79 and .85 if the second track needs no early correction) | pairs4b.py, final.py
+      So: 0.8-1.3 at 12-25 ms, 0.85-1.5 at 8-25 ms. The old 2.4 stays excluded at 12-25 ms. "Below 1" is not established, and neither is an excess at 8-12 ms.
+      pair efficiency from 12B | the size is known to 25 % only: the corrected table gives .21 / .35 % for 12B, the data have .32 / .35 % (A / C) | nth.py
+ 3  captrk: heights agree within 1.4 +- .7 mm | CONFIRMED | own fit: gap captures - 12B = +.3 +- .4 mm (8-25 ms), +.4 +- .3 (4-12 ms), against captrk's -1.4. I would quote |gap| < 2 mm; the method costs ~1.5 mm | height4c.py
+ 4  hard: missing 75 / 168 / 589, factors 1.4 / 1.8 / 2.05 | CONFIRMED with lead | 72 / 166 / 571; 1.37 / 1.74 / 1.98 | plast.py
+      WITHOUT lead | the limit to add | 110 / 203 / 610; 1.70 / 2.09 / 2.13. With no beam edge at all 139 / 232 / 639; 2.09 / 2.48 / 2.25 | plast.py
+      (the no-lead edge was simulated without target only; I use it for all targets)
+      flat per beam neutron, 1-11 ms | CONFIRMED within 15-25 % errors | per 1e5 neutrons .51 / 1.05 / 3.73, chi2 3.2 / 7.7 / 6.3 for 6 | final.py on hard's missing.csv
+      ends at the same time as captrk's excess | WEAKENED | an end is shown with 3He only: 3.4 +- .9 at 11-14, -1.8 +- 1.9 at 14-20 ms. B4C is still 1.3 +- .7 at 14-20 ms (no end seen). Without target the errors are too large. The tracks fall somewhat earlier (12-14 ms)
+ 5  hard: spectral argument against aluminium void | CONFIRMED, but hard's reason is wrong | see next section | tail.py, misc.py
+ 6  hard: only 10-15 % of the missing pulses from captrk's excess | CONFIRMED as an upper value | aluminium of the capsule makes 36 of the 513 simulated hard pulses. captrk's excess adds ~27, which is 5 % of 571; a factor 2.1 at all times gives 40, 7 % | capshare.py
+ 7a flashlink: charge belongs to 7.1e12 p | CONFIRMED | run_158: 144 and 101 nC at 7.10e12 p; 173 and 121 nC per 8.5e12 | misc.py
+ 7b flashlink: current 1.32 / 1.34 times the gas gain | CONFIRMED in sign, WEAKENED in size | the answer depends on the reference voltage: A 1.18-1.33, C 1.25-1.46. The clusters of run_161 give 1.2-1.3 after C's drift is removed. I would write 1.3 +- .15 | misc.py
+
+THE CONTRADICTION ON A1, A2, B2 IS RESOLVED: BOTH ARE RIGHT, FOR DIFFERENT RUNS
+ The clean test is the same bar, same 3He target, same 1-11 ms, same pulse height per MeV, in run 224457 (before production) and run 224570 (production). Tail = pulses 7-9 MeV / 5-7 MeV; Geant4 .14-.17.
+   A2: 5 MeV = 211 and 212 mV, tail .021 and .117.   A1: 202 and 212 mV, .072 and .105.   B2: 225 and 305 mV, .065 and .122.   C2: 177 and 308 mV, .133 and .134.
+ The physics is the same, so the early end in A1, A2 and B2 is made by the counters in the early runs. Relative to production, 7 MeV is read as .91 (A2), .96 (B2) and .98 (A1).
+ So spec and ref4a are right for production and beam-off data. hard is right for the B4C and 3He runs before production.
+ The compression does not follow the mV (hard) and not the light (my colleague's alternative): A2 has the same mV and the same light in both runs. It belongs to the running conditions of that period. The cause is not known to me.
+ Consequences: spec's curves must not be used on the early runs in either form. The end at 6.5-7 MeV says nothing about aluminium. C2 and D2, which are not compressed there, have tails of .13 and .23, as Geant4 or above.
+ Effect on the 3-7 MeV count: at most ~4 % (inferred), so claim 4 stands.
+
+THE COMMON QUESTION: ONE PROPERTY OF THE NEUTRONS?
+ 1. No property of the INCOMING neutrons that acts on their number per energy. The 478 keV photons of the B4C disc follow the flux to ~10 % from 5 to 18 ms (hard's t3.py, repeated: bars A1, A2, B2, C1, D1 fall by 0-19 %). A missing factor of 1.7 above 17 meV would be seen. This assumes the disc sees the same beam as the capsule.
+ 2. No property of the SCATTERED neutrons that acts on their number. Hydrogen captures come from the same field, and their factor is .8-1.1 with a target.
+ 3. "Hydrogen stays right" is only half true. I fitted h x hydrogen + k x non-hydrogen pulses in seven time bins (comp.py; 1-7 MeV, 8 bars, edge with lead):
+      time (ms)      1-2.4  2.4-5  5-7  7-9  9-11  11-14  14-20
+      3He   h        .83 .92 1.04 .94 .89 .77 .74 (+- .06)       k  2.20 2.13 2.21 1.98 1.70 1.45 1.01 (+- .08)
+      B4C   h        .84 .96 1.07 1.13 1.02 1.10 .90 (+- .1)     k  1.58 1.63 2.28 1.92 1.76 1.43 1.25 (+- .1)
+      none  h        .75 .82 .70 .81 .60 .56 .61 (+- .1)         k  1.42 1.40 1.70 1.34 1.14 1.09 .91 (+- .08)
+    Without target and with 3He, hydrogen falls too, by 15-30 % after 9-11 ms. So part of the "end at 12 ms" is common to all pulses and is not a property of the missing part.
+ 4. The ratio k / h is nearly the same for all targets: 1.79 +- .13 (none), 1.69 +- .09 (B4C), 1.99 +- .07 (3He). It does not change with time without target (chi2 3.7 for 6) and with B4C (8.7 for 6). Only 3He falls, from 2.6 to 1.4 (chi2 21 for 6; 9.8 with A1 A2 B2 alone).
+ ANSWER: I find no single neutron property, and points 1 and 2 argue against one. What the plastics share is a nearly constant factor of 1.7-2.0 between other captures and hydrogen captures.
+ HYPOTHESIS, not tested: the lack is on the side of the material or the photons (too little non-hydrogen material near the set-up, too few hard photons per capture, or too much hydrogen in the model), and not of the neutrons.
+ Against one common cause with the capsule tracks: they need more aluminium captures at the capsule itself, where the material is best known. A common cause is therefore not shown.
+
+FIGURE
+ fig_ref4b.png  Left: data / Geant4 with 3He for capsule tracks (grey band: 12B part +1 to -3 %), for other captures and for hydrogen in the plastics. Middle: the factor of other captures over the factor of hydrogen, three targets. Right: tail of the spectrum per bar with the same target, before and in production.
+
+FIXES I PROPOSE
+ 1 captrk/simcap.py, summ(): replace the two groupby.nth(...).reset_index by a merge on job, seed, event. Then repeat final_pairs.py and fig_pairs.png. Lines 1-3 of captrk's answer change (nth.csv, pairs_corrected.csv).
+ 2 captrk: "agree after 16 ms" -> "not measurable after 16 ms: 0.6-2.3 for a 12B part that is 0-3 % lower".
+ 3 hard: quote both limits, with and without lead: 1.4-1.7 (none), 1.7-2.1 (B4C), 2.0-2.1 (3He). Replace "follows the pulse height in mV" by "depends on the run period".
+ 4 flashlink: 1.3 +- .15 instead of 1.32-1.34.
+
+OPEN, with the test on existing material
+ 1 What compressed A1, A2, B2 before production? Slow-control tube voltages and raw pulse shapes of run 224457 against 224570.
+ 2 The 12B part at 14-25 ms to 1 %: gain of the plastics against time from the 2.2 MeV line, then hardb12.py again.
+ 3 Pair efficiency for captures: digitise ~5000 simulated capture pairs. This decides between .8 and 1.5.
+ 4 k / h: split Geant4's non-hydrogen part by element and place in the same fit.
+
+NOT DONE
+ Stage 3, the live fraction and the early efficiency were not derived again. Dedicated and parasitic pulses agree within 5-13 % at 6-12 ms, although their dead-time factors differ by 2-3. The prediction of the capsule's captures uses captrk's points and flux.py; I checked its energy dependence and not the aluminium mass. No new Geant4 run. The additive flash charge and the topology tests of hard were read, not tested.
+ height4b.py was a first version with a flat side band. It gave a gap of +8 to +13 mm, because the wide capture background stayed in. It is replaced by height4c.py and must not be used.
+VARIANTS: about 70. Capsule tracks 8 x 3 classes; 12B check 5 cuts x 3 halves; pairs 2 x 2 x 3 halves, first version of pairs4b.py discarded (it mixed recorded counts with corrected shares); height 2 methods; k and h 2 bar sets x 3 edges x 3 targets; flash 4 reference ranges.

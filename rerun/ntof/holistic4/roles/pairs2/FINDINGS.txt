@@ -1,0 +1,134 @@
+pairs2 -- electron pairs in two chambers, July geometry. UPDATE, 29 December, afternoon, after the referee ref4d.
+THIS BLOCK REPLACES every expectation, acceptance and capture number in the first version below. Data counts are unchanged. No claim of a signal.
+
+ANSWER: why 24.9 expected and 7 seen in A-C (129.1-164.5 deg, vertex < 20 mm, 8-26 ms)
+ 1. No single factor explains it. The corrected expectation is 22.1 +- 1.8 for 7 seen. At 26-76 ms it is 20.7 +- 1.5 for 21 seen.
+ 2. The crossing electrons make 19.1 of the 22.1. This term is scaled to the side band of the same time slice, so efficiency, dead time and live share cancel in it to first order.
+ 3. The Al-capture term was too large (5.6 -> 1.9 pairs), because of a wrong capture share and a missing angle error. Without any Al term 20.2 remain.
+ 4. The controls are described: at 20-60 mm from the axis, same slice and angles, 77 seen on 85.3; above 164.5 deg 277 on 277.6.
+ 5. Inside 20 mm the total is right too (48 seen, 51.9 expected). Only the split differs: 7 / 41 seen, 21.7 / 30.2 expected (fu_ring3.py).
+ 6. Significance: 3.4 sigma with the model errors alone; 2.3 sigma (p = .010) if the shape in the capsule region is trusted only as far as the late data test it (22 %). Early against late data directly: p = .027 (Fisher). The slice was chosen after the look; no look-elsewhere factor is in these numbers.
+ 7. STATED LIMIT: the cause is not known. A fluctuation is possible.
+ 8. BACKGROUND MODEL AT 8-26 ms IN A-C: NOT USABLE as an absolute background. Usable: A-C at 26-76 ms, and the neighbours as a sum (.93 +- .08 in the control).
+
+WHAT WAS WRONG IN MY MODEL
+ what | was | is | evidence | script
+ 12B share of tracked triggers | .15 / .62 / .96, typed in from an older round | A .55 / .90 / .97, C .42 / .85 / .97 (+- .05 / .02 / .002) | lifetime fit with live time, captrk/rates.csv | model3.py
+ capture share | 1 - 12B share, so .04 late | A .44 / .09 / 0, C .58 / .15 / 0; the rest is cosmics | same | model3.py
+ angle error of the 12B and Al electrons and of the X17 | muon residuals only | + 43 mrad | digitised 12B electrons are worse than digitised muons by 40-49 mrad (s68, A and C, both views) | fu_digi.py
+ early efficiency of the second chamber | late value at all times | x .90 (8-12 ms), x .99-1.00 (12-26 ms) | captrk/eff_early.csv; changes < .3 pairs; no correction had the wrong direction | fu_eff.py
+ live share | .217 / .547 / .850 | .249 / .630 / .881 | the table (r4/cal/live_fraction.csv) is right: with it the late 12B fit describes the rate at 16-26 ms to 3-8 % (A); .547 would leave an excess of 15 %. How the old live.csv was made I could not trace | ncap.py
+
+CORRECTED NUMBERS (model3.csv, model3_sum.csv, sens3.csv, accept3.csv)
+ all pairs            147 seen, 164.9 +- 13.5 expected (was 179)   p(<=) .18
+ neighbours            35 seen,  54.1 +- 12.5 (was 66)             p(<=) .10
+ opposite             112 seen, 110.8 +- 4.7
+ A-C 110-150 deg        9 seen,   9.9 +- 1.2 (test fixed first)    count p .64, shape p .018, with look-elsewhere .21
+ side band 100-150 deg 19 seen,  17.4 +- .8 (simulation error only)
+ components: crossing 98.9, 12B 48.8, Al capture 4.2, Al internal pairs 1.1, cosmics 8.4, unrelated 3.4
+ X17 regions, seen / background: A-C 28 / 42.7 +- 2.3, all pairs 39 / 63.0 +- 5.1. The errors do NOT cover the lack at 8-26 ms.
+ X17 acceptance per 1000 decays, 4.9 ps (prompt): A-C .71 +- .04 (.76), all pairs 2.83 +- .07 (2.84). These replace 1.05 and 4.08. The larger numbers belong to electrons without the extra angle error, which the digitised electrons exclude.
+ 3He(n,g) captures in the live time at 8-76 ms: 216 (was 238), overall error about 15 % (ref4d).
+ One X17 per capture gives .215 pairs in the regions; expected limit about 77 X17 per capture, if the background were as modelled. No useful sensitivity.
+
+TESTS OF THE CUTS (E2, fu_cuts.py), A-C, signal region 8-26 ms: 7 pairs with all cuts
+ without arrival time 8; without point_like, corner_fake or low_charge 7. low_charge and the censored window never occur in gated tracks; d_early concerns only D and b_box only B.
+ Without doca 21, without height 29, without the wall time 51. Dropping the wall time adds 44 early and 21 late pairs; the side band gains in the same ratio (72 and 36), as out-of-time tracks do. The doca and height cuts add as many late pairs as early ones. No cut removes the missing pairs. (ref4d finds 8 without arrival time and flags.)
+
+CONTROLS THAT COULD NOT BE MADE
+ Cosmics in the beam at 8-26 ms: about 9 pairs, almost all above 175 deg. They do not test 129-164.5 deg. The beam-off muons enter the model itself, so they are not an independent test.
+ Second-electron efficiency in D from digitised 12B events: NOT POSSIBLE with existing files. The digitiser and its simulation bundles exist only for A and C. The only handle is the control with neighbours outside the cylinder: with D .79 +- .09, without D 1.33 +- .18, all .93 +- .08 (nbtest3.py). A shortfall of D of about 20 % is inferred, not established.
+
+AL-CAPTURE RUN (2e8 captures, 12 g fibre): RUNNING, NOT IN THE NUMBERS ABOVE
+ 25 runs of 8e6, two processes, about 4-5 hours from 15:29. Uniform fibre of 12 g (1.46 mm), because the segmented profile doubles the time.
+ The numbers above use the older sample with 9.7 g (11 direct opposite pairs in 4.8e7 captures). The new sample can only move the early A-C expectation between about 20 and 24, so it cannot remove the lack.
+ When it ends, log/final_al12.log gets the full table and the region with the new sample alone. Queue log: ~/.claude/jobs/22d6414e/tmp/pairs2/q12.log
+ Rule break: between 15:25 and 15:35 four processes ran instead of two, because an earlier queue that I believed dead had restarted. I stopped it and deleted its unfinished output.
+
+FIGURES
+ fig_ring.png   A-C by distance from the capsule axis, early and late, in the X17 angle region and above. Only the early region below 20 mm departs from the model.
+ fig_pairs.png, fig_ac.png, fig_tail.png   as before, with the corrected model.
+
+OPEN POINTS, ranked
+ 1. The lack itself. Existing material that has not been used: A-C at 1-8 ms, prediction fixed first. The early efficiency is poor there. I did not start it, as asked.
+ 2. Final size of the Al term (run above).
+ 3. D: needs a digitiser bundle for D, built from existing calibration files.
+
+VARIANTS of the corrected model: 3 (main, capture share +- 1 sigma): early region 21.9-22.2, p .0003-.0004 with model errors alone.
+
+==================== FIRST VERSION (superseded where the block above says so) ====================
+pairs2 -- electron pairs in two chambers with the July geometry (no rear aluminium sheet), 29 December
+No statement here is a claim of a signal.: uses n_TOF internal inputs.
+
+ANSWER
+ 1. The old result is reproduced on stage3_r5: 147 pairs seen (146 before, one C-D pair more), 157.7 expected.
+ 2. The new expectation is 179 +- 17. With the neighbour pairs of D scaled to a control sample it is 167 +- 14 (variant, not the main result).
+ 3. The increase comes from a component that the old model did not have: two electrons from ONE aluminium capture (16.8), and internal pairs of the 7.72 MeV line (5.5). The crossing electrons (96.7) and the 12B pairs (48.8) keep their totals.
+ 4. The short tail in the side band is explained: 100-150 deg, 30-60 mm from the axis, 19 seen, 21.2 +- .8 (simulation) expected, old model 9.6.
+ 5. The old excess in A-C at 110-150 deg is gone: 9 seen, 11.8 +- 2.4 expected (old 5.6). p(count >= 9) = .78. Shape p = .013, with look-elsewhere .16.
+ 6. NEW PROBLEM: in the X17 region of A-C (129-164.5 deg) 28 pairs are seen and 46.0 +- 4.5 are expected. The whole lack is at 8-26 ms: 7 seen, 24.9 +- 3.8 expected. At 26-76 ms it is 21 and 21.2.
+    The strongest single slice (12-26 ms, 4 on 18.9) has p = .0005, and .004 after the correction for 12 regions. The cause is NOT established.
+ 7. So the model is not a validated background at 8-26 ms in A-C. That is where 96 % of the A-C acceptance for an X17 from 3He capture lies.
+ 8. Neighbour pairs: 35 seen, 66 +- 14 expected (p = .025; 54 +- 11 and p = .08 with the D factor).
+ 9. X17 acceptance (16.8 MeV, two chambers, trigger, track efficiency, vertex cut): A-C 1.05 +- .07 per 1000 decays at tau = 4.9 ps and 1.08 +- .07 prompt. All pairs 4.08 +- .10 and 3.99 +- .10. The decay length does not matter here.
+10. Sensitivity: only 238 radiative captures of 3He fall in the live time at 8-76 ms. One X17 per capture would give .34 pairs in the regions. The expected limit is about 50 X17 per capture, so this selection has no useful sensitivity.
+
+TABLE
+what | size +- error | kind | consequence | script
+pairs seen, r5 | 147 | measured | sample stable (r4: 146, all common) | sel.py, pairs.py
+old expectation on r5 | 157.65 | simulated + measured | reproduced | model_old_r5.py
+angle errors, beam-off muons | 2.2 % (A), 2.8 % (C) wrong by > 10 deg, .8 % by > 20 deg | measured | tail exists, small part of the short tail | cosres.py
+extra Gaussian error for electrons | 43 mrad, chi2 4 for 6 bins | fitted, side band 150-180 deg only | frozen before the signal region was opened | tailtest.py
+crossing tail 100-150 deg, new / old at equal smearing | 15.0 / 8.1 = 1.86 | simulated | plastic births alone give 1.3 +- .3. The rest is births in wall, liquid and vessel; sheet, fibre and birth shares are not separated | tailtest.py, attrib.py
+side band 100-150 deg | 19 seen, 21.2 +- .8 | test without free factor | passed | fig_tail.py
+Al cascade, opposite arms | 7.4, +- 30 % (11 direct pairs), +- 40-50 % assumed | simulated | new component | model2.py
+Al cascade, neighbours | 9.4 (47 direct pairs) | simulated | new component | model2.py
+internal pairs, Al 7.72 MeV line | 5.5 in neighbours, 0.0 in A-C | simulated, intensity 27 %, mean of M1 and E1 assumed | other Al lines are not included | model2.py
+neighbours outside the cylinder, seen / model | .84 +- .07; without D 1.12 +- .15; with D .72 +- .08 | measured | D is short, probably efficiency for the second electron (inferred) | nbtest.py
+A-C 110-150 deg | 9 seen, 11.8 +- 2.4 | test fixed on the board first | no excess | model2.py look
+A-C 129-164.5 deg, 8-26 ms | 7 seen, 24.9 +- 3.8 | region from simulation, split in time post hoc | model too wide early | early.py
+3He(n,g) captures in live time | 123 / 106 / 9 (8-12 / 12-26 / 26-76 ms) | calculated, flux.py once, 55 ub, 1.68e18 protons | very few | ncap.py
+internal pairs of 3He, accepted in region | .00019 (M1 .00007, E0 .00012) | ipc_born / ipc_channels | negligible | sens.py, sens2.py
+
+WHAT DEPENDS ON WALL, CAPSULE AND TRIGGER
+ Crossing electrons: all three (birth place, scattering in the capsule, trigger of the first arm). Redone.
+ 12B pairs: capsule and trigger, weakly the wall. Redone (2.9e6 decays, no sheet, 12 g fibre). Total 48.8, before 48.7.
+ Al captures: capsule and trigger. New. This sample uses captrk's geometry with 9.7 g fibre, not 12 g.
+ Cosmics and unrelated tracks: measured from data, unchanged.
+ Trigger: ntof_calorimetry/scint_cal.py changed in the repository during the work (commit d789fb4c, tube law). All final numbers use the new law. With the old curve the total is 182 instead of 179.
+
+PER PAIR OF ARMS (seen / expected; angular bins in model2.csv, fig_pairs.png)
+ A-C 109 / 108.6 (8-76 ms)   A-B 4 / 11.3   B-C 4 / 9.9   A-D 15 / 24.1   C-D 12 / 20.7   B-D 3 / 4.7 (D only 26-76 ms)
+
+X17 REGIONS (tau 4.9 ps, central 90 %), seen / background, accepted X17 pairs per X17 per capture (sens.csv)
+ A-C 129.1-164.5 deg  28 / 46.0 +- 4.5   .222   (prompt .234)
+ B-D 127.3-167.6       1 /  2.6 +- .5    .0005
+ A-B  77.6-124.0       2 /  3.0 +- .7    .060
+ B-C  81.0-128.8       0 /  2.2 +- .5    .040
+ A-D  81.4-125.3       5 /  7.3 +- 2.2   .011
+ C-D  80.0-126.4       3 /  6.0 +- 1.8   .009
+ all                  39 / 67.2 +- 6.6   .343   (prompt .351)
+ The background errors do NOT cover the lack in A-C at 8-26 ms. Whoever uses this slice should carry the difference (18 pairs) as an extra one-sided error.
+
+FIGURES
+ fig_pairs.png  Opening angle for each pair of arms, vertex within 20 mm of the capsule axis. Points: data. Bands: components of the new model.
+ fig_ac.png     A-C in the three time slices. Grey: the region 110-150 deg fixed on the board. Late times agree; at 12-26 ms the data are narrower than the model.
+ fig_tail.png   Side band 30-60 mm, A-C, all times. New and old model, both normalised at 150-180 deg.
+
+OPEN POINTS, ranked
+ 1. Lack of A-C pairs at 129-164.5 deg and 8-26 ms. Without the Al cascade 19.2 are still expected on 7 seen, so this term alone is not the reason. The early side band is only slightly narrow (.21 +- .04 against .27). Early and late data differ with p = .027.
+    Test on existing data: the same comparison for 1-8 ms in A-C, prediction fixed first, and the angle against the distance from the axis in 5 mm steps.
+ 2. Size of the Al cascade in opposite arms: my four-arm sample has 10 such pairs in 2.4e7 captures (A-C and B-D), captrk's A-C sample 1 in 2.4e7. Test: ~2e8 captures (about 7 core hours), with 12 g fibre.
+ 3. D: neighbour pairs at .72 of the model also outside the cylinder. Test: efficiency for a second electron in D from the digitised 12B events.
+ 4. Internal pairs of the other strong Al lines are missing. They can only raise the neighbour expectation, which is already high.
+
+LIMITS OF THE TESTS
+ The data were known before (146 pairs, the old 110-150 deg count), so the test is not blind. There is no independent half: the odd runs hold only 17 of the 109 A-C pairs above 129 deg, and 1 of the 7 early ones in the region.
+ After I had written "frozen: 10.4 +- 1.4" for A-C 110-150 deg I added the third Al sample, as announced on the board. It moved the number to 11.8 +- 2.4 before the region was opened.
+ My first version of the X17 region cut 10 deg bins linearly and gave 42 seen on 50.5. This was wrong; the table above uses the exact edges.
+ A first estimate of the Al cascade from mixed singles was wrong by a factor 8 for neighbours and was replaced.
+
+NOT DONE
+ tau = 3.7 and 6.1 ps were not simulated, because prompt and 4.9 ps agree within 6 % (A-C) and 3 % (all), which is inside the simulation error. No 1-8 ms analysis. No condor. Digitised events were not used: tracks are Geant4 tracks with measured angle errors.
+
+VARIANTS: 7 versions of the model with the region open (main, Gaussian errors, old trigger curve, D factor, 12B share, smearing 38 and 48 mrad): A-C 110-150 deg expected 11.6-12.4, shape p .011-.015, with look-elsewhere .13-.18. 26 smearing settings on the side band before. 1 region run, 1 post-hoc diagnosis.

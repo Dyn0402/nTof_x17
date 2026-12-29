@@ -1,5 +1,20 @@
 # Handoff
 
+## n_TOF follow-up, round 4: remaining discrepancies — updated 2026-12-29 (dylan-MS-7C84)
+
+**Resume:** read `rerun/ntof/holistic4/README.md`, then Dylan's decisions below.
+
+**Done:** plastic energy scale corrected in the code; P(wall), early captures, two-chamber pairs, half-life and X17 sensitivity redone and refereed (`rerun/ntof/holistic4/report.html`).
+The early hard pulses and the lack of A–C pairs at 8–26 ms are stated limits. Do not reopen them without a new fact.
+
+**Running:** 2e8 aluminium captures on the desktop (`$WORK_DATA/ntof_pass2/holistic4/pairs2/`, result in `log/final_al12.log`). It can move the expected 22 A–C pairs only to 20–24.
+If it does, update `roles/pairs2/FINDINGS.txt`, `make_report.py` and the README.
+
+**Dylan decides:** (1) half-life 20.25 (referee) or 20.35 ± 0.21 ms; (2) paper outline, `$WORK_DATA/ntof_pass2/holistic4/outline/outline.md`; (3) correct the public page
+`ntof-week-december-2026` (it still says that the capsule captures agree with Geant4); (4) no X17 limit in the paper; (5) MPGD2026 proceedings (due 17 January) quote a 0.9 mm wrap and 1–30 ms: check.
+**Ask Riccardo:** cable jackets (PVC?), lead in the lower pipe, vacuum chamber window flange.
+**Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
+
 ## n_TOF follow-up, round 3: ¹²B, second tracks, early captures — updated 2026-12-28 (dylan-MS-7C84)
 
 **Resume:** with Dylan's go, submit the 10-job test of the neutron library (step 2). Nothing of this work is running. Report: `rerun/ntof/holistic3/report.html`.
@@ -115,7 +130,7 @@ its efficiency now? (3) Is there a later check of the flux, above all above 10 M
 **Done:** parts A, B, C, E, F of `PLAN_NEXT.md`, and the times before 12 ms. ¹²B half-life 20.45 ± 0.21 ms (not blind). Beam 10.9 ± 1.7 mm (to D) and 7.0 ± 1.5 mm (to A) from the
 capsule axis. ¹²B 1.97 times the corrected prediction (68 %: 1.56–2.48), second tracks 1.24 (A) and 1.32 (C) ± 0.08 times the simulation: both open. Two-chamber pairs 146 seen, 157.7 ± 13.1 expected.
 Chamber D is repaired at 18–30 ms. **`stage3_r5` is the default view** (also on EOS, `Analysis_pass2/stage3_r5` and `triggers`); the downstream chain ran on it, output `$WORK_DATA/ntof_pass2/ana_r5`
-(the old `ana/` is kept). Early captures that Geant4 misses happen outside the capsule.
+(the old `ana/` is kept). Early captures that Geant4 misses happen outside the capsule. **Withdrawn on 2026-12-29:** this used a wrong efficiency; see `rerun/ntof/holistic4/README.md`.
 
 **Gotchas:** the laptop needs `stage3_r5` from EOS (or `X17_PASS1_VIEW=stage3_vt`). Rates before 20 ms (A, C) and 30 ms (D) need `rerun/ntof/pass2/r5/cal/early_efficiency.csv`, never together with
 `acc_blocked`. B is read through `b_tanx`, `b_tany`. The steps `scintillators` and `chamber_b` need run_145 slims, which are only on EOS: fetch them and set `X17_RUNS`.

@@ -1,3 +1,4 @@
+[29 December 2026: line 5 and the capture comparison are withdrawn, the efficiency was wrong. See ../../../holistic4/roles/captrk/FINDINGS.txt]
 FINDINGS of role ephys: what the tracks at 1 to 20 ms contain, and what we gain from them.   2026-12-26, evening
 Data: track tables stage3_r4, runs 84-162, gated tracks of A and C without X-ray points and noise corners. "Own" = the wall and the plastic of the same arm fired. "Capsule" = closer than 30 mm to the measured capsule axis, "far" = more than 60 mm.
 One nominal pulse is 7e12 protons. "ded" / "par" = dedicated (>= 6e12) and parasitic pulses. Errors are statistical unless stated. M = measured, S = simulated, I = inferred.

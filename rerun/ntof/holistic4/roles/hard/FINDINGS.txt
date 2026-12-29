@@ -1,0 +1,71 @@
+FINDINGS, role hard, round 4, 29 December 2026.
+Question: what makes the plastic pulses of 3-7 MeV at 1-20 ms after the flash that Geant4 lacks?
+"Missing" means data minus Geant4 (room without the rear sheet, xs's photon weights, beam edge with lead). "Topology" means which other counters fire together with the pulse.
+
+ANSWER
+ 1. NOT EXPLAINED. Missing hard pulses per 7e12 p, eight bars: about 75 (no target), 168 (B4C), 589 (3He). After the beam edge, data / Geant4 is 1.4, 1.8 and 2.05. The cause is narrowed down, but not found.
+ 2. The missing pulses follow the beam neutrons. Per beam neutron they are flat within the errors between 4 eV and ~20 meV (1.0 to 11 ms) with B4C and 3He. Without target they fall slowly, from .7 to .2 per 1e5 neutrons. With 3He they are gone at 14-20 ms. With B4C data / Geant4 is still 1.3 +- .2 there. So they come from neutrons that are first slowed down and then captured. A thin absorber in the beam, a cut-off absorber (cadmium), and fast neutrons stored in the hall do not have this shape.
+ 3. They are real particles. Dedicated and parasitic bunches agree per proton within 0.3-2.5 %.
+ 4. They look like ordinary captures. With 3He the missing part has a wall pulse in .148 +- .009, the other bar of the arm in 1.45 +- .17 %, another arm in .48 +- .08 %. The data shares hardly move from 1 to 11 ms.
+ 5. Chlorine (PVC tape or foil) is refuted as the main cause for tape on the bars and foil on the walls. Its cascades fire another arm twice as often as the data allow. PVC on the bars can give at most ~30 % (95 %, 3He). PVC jackets on the simulated cables would add 37 / 41 / 154 pulses (none / B4C / 3He); that is not excluded.
+ 6. New: the end of the early spectra at 6.5-7 MeV with B4C and 3He is compression in the counters, not physics. The tail follows the pulse height in mV, not the target. Round 3's spectral argument against aluminium, and my own element fits with B4C and 3He, are void.
+ 7. The spectrum without target is the reliable one. It allows iron, copper, titanium, zinc or chlorine, and it cannot choose between them.
+ 8. Neutron budget: with 3He the missing pulses need ~105,000 extra captures in the capsule or chambers (Geant4 has 36,000), but only ~21,000 on the bars. So captrk's excess of capsule tracks (1.6-2.1) can supply only ~10-15 %.
+ 9. Best remaining candidate, not established: iron or copper around the set-up that the room model lacks. Iron cascades born all round the set-up pass the four topology tests with 3He (P .160, same arm 1.8 %, another arm .59 %, soft / hard 1.05). With B4C and without target the same-arm share is 2.2 and 2.6 sigma too high, and without target the missing part has almost no soft pulses (.2 +- .25), which no candidate gives. By hand it needs ~60 kg of steel very near, or ~130 kg at half a metre. We have no document for it. Scaling Geant4's hall alone fits time and targets badly (chi2 100 for 16).
+10. The limit to quote: "Geant4 lacks a factor 1.4 (no target), 1.8 (B4C) and 2.05 (3He) of the captures with hard photons for neutrons above ~17 meV, cause unknown".
+
+TABLE  (what | size +- error | kind | consequence | script)
+ missing hard, 1-20 ms, 8 bars, edge with lead | 75 / 168 / 589 (none / B4C / 3He) | measured - simulated | the task | limit.py
+ same without the beam edge | 138 / 231 / 648 | measured - simulated | the edge gives 58-63 | limit.py
+ missing soft (1-1.75 MeV) | 17 +- 17 / 181 +- 29 / 532 +- 121 (5 % on hydrogen) | measured - simulated | soft / hard .2, 1.1, .9; chlorine gives 1.7-2.4 | limit.py
+ missing per 1e5 beam neutrons, A1 A2 B2 | none .7 -> .2; B4C .8-1.5; 3He 3-4.6 to 14 ms, then 0 | measured - simulated | slowed down, then captured | figs.py, missing.csv
+ time shape of the flux file, 478 keV from B4C, 5-18 ms | stable to ~10 % | measured / simulated | the shape of the flux is not the cause; the absolute factor of this monitor means nothing (threshold) | t3.py
+ dedicated / parasitic, hard | 1.003-1.025 +- .005 | measured | no pile-up, no afterpulses | ded.py
+ one common additive component | 58 / 73 / 201 at 1-3.6 ms | measured - simulated | refuted: it depends on the target | t1.py
+ delayed photons of the beam | < 1 count after 1 ms | simulated | closed | t1.py
+ P(wall) of the missing part, six bars, 3-8 MeV | .191 +- .027 / .160 +- .015 / .148 +- .009 | measured - simulated | hall .158 +- .010, chambers .264, frame .088 (Geant4) | pmiss.py, preg.py
+ other bar of the arm, data 1-11 ms | 1.10 +- .02 / 1.21 +- .04 / 1.27 +- .01 % | measured | Geant4 1.00 +- .13 | coin.py
+ another arm, data 1-11 ms | .47 +- .01 / .57 +- .04 / .50 +- .01 % | measured | Geant4 .65 +- .11 | coin.py
+ liquid behind the bar, > 30 mV | 3He .39 .38 .39 .54, B4C .42 .44 .40 .77 % (1-3, 3-6, 6-11, 11-20 ms) | measured | no change while the missing part is large; no liquids without target | liq.py
+ chlorine cascades from the bars | P .091 +- .003, same arm 2.65 +- .13 %, other arm 1.08 +- .08 % | simulated | main cause refuted | cas.sh, topo.py
+ chlorine cascades from the walls | .154 +- .007, 1.67 +- .20 %, .96 +- .16 % | simulated | P and same arm fit, other arm 3 sigma off; needs ~2 kg of chlorine | topo.py
+ PVC .2 mm on bars and walls, 3He, thermal neutrons, no room | 226 +- 16 hard (bars 150, walls 76), 457 soft | simulated | bigger than I expected on paper, still not the topology | wt.py
+ same without target and with B4C | not finished; hand scaling with the hydrogen captures in the plastics gives ~1/7 and ~1/5 | inferred | the topology test uses all three targets and does not need this | -
+ chlorine cascades from all round the set-up (air box) | .134 +- .007, 1.42 +- .23 %, .66 +- .15 %, soft / hard 2.05 | simulated | coincidences allow it; soft / hard disfavours it (missing part 1.1 +- .2 and .9 +- .2) | topo.py
+ IRON cascades from all round the set-up | .160 +- .006, 1.80 +- .18 %, .59 +- .11 %, soft / hard 1.05 | simulated, expectation written before | passes all four with 3He; weaker with B4C (same arm 2.2 sigma) and without target (same arm 2.6, soft / hard 3 sigma) | casfe.sh, topo.py
+ iron on the four posts | .116 +- .008, 2.10 +- .30 %, .37 +- .13 % | simulated | P is 2.7 sigma low | topo.py
+ PVC jackets on all simulated cables | +37 / +41 / +154 hard | inferred by scaling copper captures | the model assumes halogen-free cables, undocumented | t6.py
+ one region scaled, 18 numbers | 16 degrees of freedom: walls x54 chi2 64, plastics x34 83, hall x3.0 100, frame x8.8 103; best pair 56 | fitted | no single region works; size of the factors is not physical | regfit.py
+ extra captures needed, 3He (580) | capsule / chambers 105,000, walls 91,000, frame 129,000, bars 21,000 per pulse | inferred from Geant4 efficiencies | point 8 | need.py
+ mass needed on the bars | Cl .55, Mn 2.0, Cu 9, Fe 12, Al 61 kg | inferred, fluence of simroom | only chlorine is a reasonable mass there, and its topology fails | need.csv
+ 38Cl activity in the two beam pauses | .4 +- .34 Hz at 3-4.5 MeV; 1e4 captures predict .15 | measured, simulated | too weak a test, no support and no refutation | act.py
+ tail 7-9 / 5-7 MeV | none .16-.23 (C1 .11); B4C and 3He .002-.23, falling with mV; rank correlation -.85 | measured | compression above ~5 MeV at the early voltages, also in A1 A2 B2 | gaintail.py
+ same ratio in Geant4 | .14 +- .02 / .17 +- .03 / .16 +- .02 | simulated | the simulated tail is right where the counters are linear | gaintail.py
+ spectrum without target, 16 dof | Cl 3-10, Ti 8-12, Fe 14, Cu 15, Ca 12-16, Zn 7-16, mixture 24 | fitted, hydrogen free | Cl needs hydrogen x .4-.6, Fe .76, Cu .83 | cand_none.py
+
+FIGURES
+ fig_time.png      Pulses of 3-7 MeV per 1e5 beam neutrons against time, three targets. Points: data. Band: Geant4. Red squares: the difference, which is flat until ~11 ms.
+ fig_topology.png  Share of the hard pulses with a second pulse in the other bar, in another arm, and in the liquid. The shares stay almost constant while the missing part goes from about half to about zero.
+ fig_origin.png    The same shares for the missing part (black), for Geant4's captures by place (blue) and for chlorine and iron (green). The grey band is 3He.
+ fig_gaintail.png  Tail of the spectrum against the pulse height of 5 MeV. Without target the counters ran at low gain and the tail is .16-.23. At higher gain it disappears.
+ fig_spectrum.png  Spectra of A1 A2 B2 with chlorine added. The early end with B4C and 3He is the compression of point 6, so this figure must not be used to judge an element.
+
+CORRECTIONS TO MY OWN BOARD ENTRIES
+ - ".01-.02 for a tape on the bars" was wrong; the simulated value is .091. "Same spectrum as the mixture" for B4C and 3He is void because of the compression.
+ - Geant4 option --plastic-shield writes every bar pulse to arm 0. I found no earlier role that used it.
+
+OPEN POINTS, RANKED (existing material only)
+ 1. Heavy parts near the set-up that the room model lacks. Test: photos and lists of the hall against the parts file, iron and copper only, within 1.5 m. It must find ~60-130 kg or more. If something is found, one local Geant4 run with that part tests time shape, three targets and coincidences at once. If nothing is found, the limit of point 10 stands.
+ 2. Counts with the true counter response. Redo the early comparison with a response per voltage. The shift of the 3-7 MeV count is probably below ~5 % (inferred: pulses above 7 MeV pushed into the window).
+ 3. Why the capsule tracks (captrk) show the same excess with the same end at ~11 ms. It is too small to supply the pulses, but it may have the same cause. Neither of us has one.
+ 4. Material of cable jackets and of the tape: undocumented. PVC cables could supply about a quarter.
+
+NOT DONE
+ - No condor run. The PVC runs hold thermal neutrons only (1 meV - 2 eV) and no room, except one test of 1e5 events (516 +- 160 hard from chlorine in tape and cables).
+ - The chlorine cascades of cas.sh and the iron cascades of casfe.sh use line intensities from memory, rounded. The full neutron run, which uses evaluated spectra, agrees within its errors (same arm 3.6 +- 1.6 %, other arm 1.7 +- 1.1 %).
+ - Copper cascades were not simulated. A full neutron run with extra steel was not done, so its time shape and its ratio between the targets are not tested. This is the test that could refute point 9.
+ - Thermal scattering in carbon fibre and aluminium was not simulated. A factor of 2 from it is implausible (inferred).
+ - Only one run per target was read for the coincidences. Hard counts per proton agree between the runs of a target.
+ - The share limits use the data at 11-20 ms as "ordinary captures", with 15 % allowed for a change of the mixture. This is a judgement.
+
+VARIANTS TRIED: 8 hypotheses (common additive part, fast decades, cut-off absorber, dead time or afterpulse, cable PVC, bar tape, wall foil, steel around). 33 element spectra in 2 forms and 4 sets of bars. 37 region combinations. 4 topology observables. With this many element fits, a good chi2 of one element is not evidence.

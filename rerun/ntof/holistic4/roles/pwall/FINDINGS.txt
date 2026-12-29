@@ -1,0 +1,62 @@
+FINDINGS, role pwall, round 4, 29 December 2026.
+Question: why does Geant4 without the rear Al sheet give too many plastic pulses with a wall pulse, and what is the share of 12B triggers from outside the capsule?
+P = P(wall group above its edge | plastic pulse 3-9 MeV).  Late = 12B, cosmics removed.
+
+ANSWER
+ 1. About half or more of the late discrepancy was an error of the analysis, not of Geant4. Round 3 paired wall and plastic within +-12 ns, using t = tof - tflash. The stored flash time differs per bunch AND per channel, so true pairs were spread to 40 ns.
+ 2. With +-40 ns, P(late) is .630 +- .002 (stat) +- .012 (time window and fit), not .574. Accidentals are < 1e-3. This cause is established: with the flash time corrected per bunch and channel the peak narrows from 5-9 to 1 ns, and the part outside +-12 ns falls from 7-14 % to < 0.2 % in all four arms.
+ 3. Geant4 gives .714 at the old share of .154, and .664 at .18 (spec's new plastic response). Data / Geant4 is .88 and .95. With outside 12B spread evenly over wall and chambers it is .92 and .98.
+ 4. A wall that loses 10 % is excluded. Late events with the opposite arm fired: data / Geant4 = .976 +- .016 (12,681 events). A loss of 2-4 % remains possible. It is seen only in A and C (.95, .97; B and D 1.02, 1.00).
+ 5. Extra carbon at the bar ends is unlikely: it needs 15-31 kg. Behind the plastics 3-6 kg, in holders 3-6 kg. I know no such mass, but no drawing excludes the last two. The data do not need it: the fit without it has chi2 35 for 35.
+ 6. Outside share: .18 +- .02 (tracks .157, arm pairs ~.166, P(wall) ~.18-.20, runs without target .19-.22). The old .22-.27 from P is withdrawn. Tracks/pairs and P still differ by 1.8 sigma in the inner counters (.097 against .127). The error is partly a judgement.
+ 7. 12B yield, build B2: .93 at a share of .18 (.95 at .16, .91 at .20) by interpolation of xs. Before .91. The published range .70-1.20 is dominated by other errors and moves by +.02. A real wall loss of 2.4 % would add another +.02.
+ 8. Second tracks (1.09 +- .07): no visible change. The shift is at most ~3 % (upper limit by hand, not simulated).
+ 9. EARLY captures: NOT explained. Data / Geant4 stays .87 +- .05 (3He), .84 +- .06 (B4C), .92 +- .06 (no target). Role early's pair lists have one flash time per bunch, so the window changes nothing (< 1 %). A wall loss covers at most .02-.04 of it.
+10. So the late tension is reduced from a factor ~1.6 in the share to 1-2 sigma. The early one stays open at 8-16 %.
+
+TABLE  (what | size | kind | consequence | script)
+ P late, +-12 ns, my code            | .582 +- .002 (raw bar-leading), round 3 .574 | measured | reproduces round 3 | wide.py, pfit.py
+ P late, +-40 ns                     | .630; run halves .6309 / .6286 +- .002 | measured | replaces .574 | cos.py, halves.py
+ same, 42-50 / 50-60 / 60-79 ms      | .620 / .635 / .635 +- .0025 | measured | captures still pull the first slice down; inside the .012 | halves.py
+ P per arm A B C D                   | .677 .583 .615 .637 | measured | Geant4 reproduces the pattern with one inner share | cos.py, arms.py
+ same from early's independent lists | .630 (32-79 ms), .659 +- .010 (45-79 ms); +-12 = +-40 ns there | measured | confirms that only per-channel flash times lose pairs. 45-79 ms is 2.8 sigma higher; other definition (every bar) | late_lists.py
+ width of wall - plastic time        | A 8.8 -> 1.07, B 7.6 -> 1.00, C 6.7 -> .94, D 4.5 -> .97 ns | measured | the cause | jit2.py
+ threshold of the wall               | data edge -> any amplitude .633 -> .658 | measured | explains <= 2-4 %, not 10 | t1d.py
+ opposite-arm electrons, data/G4     | A>C .972 +- .017, C>A .951 +- .012, B>D 1.000 +- .022, D>B 1.022 +- .018 | measured / simulated | no 10 % loss | cross.py, crossim.py, crosscmp.py
+ same against time                   | .917 .916 .921 | measured | a loss would not depend on time | crosscmp.py
+ beam-off muons, P                   | A .96 B .89 C .95 D .88, +- .014-.025, 804 tags; straight-line toy .993 | measured | weak: showers not simulated, low B and D not confirmed by the electrons | mu.py, toy.py
+ inner share (plastic, liquid, vessel) from bands | .136 (no wall loss), .127 (2.4 % loss) | fitted | with wall + chambers .064: total .19-.20 | final.py
+ same, each arm alone                | A .125 B .134 C .126 D .119 | fitted | one share fits all arms; same when any arm is left out (.123-.129) | arms.py
+ places of the inner 12B             | plastic only chi2 63, mixture 35-38 (35 ndf) | fitted | mixture kept | final.py
+ 12B per carbon mass                 | ~9-10 decays per kg C and 7e12 p | fitted, inferred | converts extra decays to kg | final.py
+ extra carbon, if inner is .093/.101/.110 | bar ends 31/23/15 kg; behind 6.3/4.8/3.1; holders 5.7/4.3/2.8 | simulated + fitted | light guides (~3 kg C in all, ASSUMED PMMA) give <= 1/5 | g4.sh, final.py
+ runs without target, plastic alone  | 8-12 MeV: .79 +- .08 of production, model ~.70 | measured | no-wall pulses are there without a target; weak | none.py
+ early data / Geant4, +-12 ... 40 ns | 3He .875 ... .869, B4C .844 ... .837, none .923 ... .922 | measured / simulated | round 3 stands | early.py
+ share, combined                     | .166 +- .020 (tracks, pairs, P) with .203 +- .025 (no target): .180 +- .016, chi2 1.3 / 1 | combined | adopted .18 +- .02 | share.py
+
+WHICH ROUND-3 RESULTS THE WINDOW ERROR TOUCHES
+ Touched: second part B and xs P(wall), and every share taken from them.  second's early P from the same files rises by 4 %.
+ Not touched (checked): room and ref3 (early's lists), role far (flags3), holistic/calo (raw tof), the 12B yields (+-40 ns), second tracks.
+
+FIGURES
+ fig_window.png  Left: wall minus plastic time in late events, as stored and with the flash time corrected; grey is +-12 ns. Right: P against the window for each arm.
+ fig_share.png   Left: P(wall) when the opposite arm fired, data and Geant4; the orange lines show a 10 % wall loss. Middle: late pulses with and without a wall pulse; points are data, lines the fit without extra carbon. Right: the outside share by method.
+
+OPEN, ranked, with the test on existing material
+ 1. Early P, 8-16 % below Geant4. Test: split the early pulses with no wall pulse by energy and bar, and ask whether hard's missing photons (3-6.5 MeV, seldom a wall pulse) have the right size. If they lie at the plastics they lower P by themselves. Not done.
+ 2. Inner share .097 (tracks, pairs) against .127-.136 (P). Test: liquid pulses in coincidence with plastic pulses without a wall pulse; carbon behind the bars gives more of them than carbon in the bars. Needs the LIQ trees from EOS. Not done.
+ 3. C -> A crossers .951 +- .012 is 4 sigma below 1 alone. Test: the same by wall group and height. Only ~3000 events per direction.
+ 4. Position along the bars was not tested.
+
+LIMITS
+ The errors of the track and arm-pair shares (15 %, Geant4 classes) are taken from role far and are assumed. The error of .18 therefore contains judgement.
+ The fit allows 5 % per band for the model (assumed), so chi2 35 / 35 is not a strict test.
+ The wall smearing is the old table. Spec's new wall response changes the 12B triggers by < 1 %; I did not repeat P with it.
+ ntof_scint_stack gives a track-based wall efficiency of .94 (A) and .92 (C) on unbiased triggers and .99 on late triggers. The second sample is biased by the trigger and the first is mostly early. I did not simulate that quantity, so I draw nothing from it.
+ Yield and second tracks were not run again.
+
+VARIANTS: 9 windows, 3 time fits, 6 bands, 2 energy responses, 7 share cases, 8 arm selections, 3 extra places x 3 shares, 4 no-target bands, 4 crosser directions and 2 thresholds.  The main result (window) holds in both run halves and in all arms.
+
+ERRORS I MADE AND CORRECTED (board): 'lone wall ends' came from my own +-15 ns window. I said that the early lists of room and ref3 lose pairs; they do not. My first board time stamps were estimates. A first band fit on time-fitted yields had chi2 531 because its errors were too small and correlated; it is replaced by cosmic-subtracted counts at 42-79 ms.
+
+SCRIPTS: this folder; `. env.sh; $PY <script>`.  Order: wide.py 0|1, jit2.py, t1d.py, cross.py, crossim.py, crosscmp.py, g4.sh (3 Geant4 11.4.3 samples, 200,000 decays, 30 known brackets left out), mknr.py (energies in spec's response), cos.py, final.py, arms.py, pmodel.py, halves.py, early.py, late_lists.py, share.py, figs.py.

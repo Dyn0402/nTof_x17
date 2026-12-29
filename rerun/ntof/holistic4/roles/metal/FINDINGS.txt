@@ -1,0 +1,75 @@
+FINDINGS, role metal, round 4, 29 December 2026.
+QUESTION: does iron or copper that stands near the set-up, but not in the Geant4 room, make the missing hard pulses (3-7 MeV, 1-20 ms)?
+Unit: pulses per 7e12 protons in 8 plastic bars. Order of targets: none / B4C / 3He. Missing (hard): 75 / 168 / 589 for a beam edge with lead; ref4b gives 110 / 203 / 610 without lead.
+
+ANSWER
+ 1. The candidate "60-130 kg of steel or copper near the set-up" is refuted by its size. 130 kg of steel placed 0.57 m from the axis gives 29 / 31 / 116 pulses. This is 38 / 18 / 20 % of the missing pulses.
+ 2. About 340 / 710 / 660 kg of steel would be needed at that distance (linear scaling; thicker pieces shield themselves and would need more). The photographs that I could see show no such mass.
+ 3. All additions that the photographs and documents allow give 35 / 38 / 115 pulses together, which is 46 / 23 / 20 % of the lack (32 / 19 / 19 % without lead). Most of them are assumed doublings, so this is a generous value and not an estimate.
+ 4. If I also turn the vacuum chamber, its window flange, the column plates and all lead pieces into steel, against documents or photographs, I get 154 / 158 / 339. That is 2.1 / 0.94 / 0.58 of the lack. It overshoots without target and still fails with 3He.
+ 5. The time shape of added iron does not fit with 3He (chi2 49 for 8, with 10 % shape error). The two end bins cause most of this. Between 1.6 and 14 ms it is acceptable (14.8 for 6).
+ 6. The ratios between the targets do NOT refute added iron (2.3 sigma or less). hard's lack does scale roughly like captures in near metal.
+ 7. The metal near the set-up hardly changes between the periods: iron inside 1 m is 23 kg in all three. A change of the equipment cannot explain a lack that is in all periods.
+ 8. No iron and no copper was dropped from the model because of overlaps. Only aluminium was (18 kg), and the CAD parts replace it.
+ 9. The most sensitive piece is the lowest flange of the vacuum chamber, where the beam leaves. As steel, chamber and flanges give +81 / +79 / +102. The SiMon2 paper says that the chamber is aluminium. The material of the flange itself is not written there.
+ 10. The hard pulses with 3He stay unexplained by about 470 of 589. Missing metal is at most a part of the answer.
+
+THE RULE I WROTE ON THE BOARD BEFORE THE RUNS, APPLIED AS WRITTEN
+ "Refuted if S1 gives less than 1/3 of the lack with 3He and B4C at 3 sigma": NOT met. S1 gives .73 +- .08 (B4C) and .41 +- .04 (3He).
+ "Survives if S1 gives more than 2/3 for all three targets": NOT met, because of 3He (.41).
+ "Refuted if S3 has target ratios or a time shape more than 3 sigma away": ratios not met (2.3, -.4 sigma); time shape met for 3He.
+ So the rule refutes the idea only through the time shape. S1 was not a sharp test: 169 of its 244 pulses with 3He come from aluminium parts that I turned into steel as an upper limit. The statement on size (lines 1-3) was formed after I had seen the results. It rests on a direct number (pulses per kg) and not on the rule.
+
+TABLE  what | size (none / B4C / 3He) | kind | consequence | script
+ iron in the model, by distance from the capsule | < 0.7 m .4 / .5 / .6 kg; 0.7-1 m 22.2 / 22.4 / 22.4 kg; 1-1.5 m 54 / 71 / 71 kg; 1.5-2 m 206 / 224 / 224 kg | placed mass; the masses themselves are mostly inferred from photos | periods.csv | inv.py, figs.py
+ copper in the model | < 0.7 m 2.7 kg; 0.7-1 m 1.9 / 2.1 / 2.1 kg; 1-1.5 m 9 / 15 / 15 kg | as above | | inv.py
+ hard pulses per kg of iron | inside .7 m .70 / 1.2 / 2.6 (+- .22 / .43 / .53); .7-1 m .135 / .097 / .30; 1-1.3 m .040 / .038 / .12 | simulated (condor runs of round 3) | iron beyond 1.5 m is harmless | perkg.py, fig_perkg.png
+ hard pulses per kg of copper | inside .7 m 2.0 / 2.4 / 8.2; .7-1 m .51 / .46 / 2.3 | simulated | copper counts 2-8 times more than iron | perkg.py
+ 130 kg steel posts, 0.57 m from the axis | 28.6 +- 1.9 / 30.6 +- 2.1 / 116 +- 7 | simulated (captures x photons per capture) | 38 / 18 / 20 % | final.py
+   same, counted directly in the runs, 3He | 169 +- 45 | simulated | agrees at 1.2 sigma | anas.py
+ vacuum chamber and flanges as steel | +81 / +79 / +102 (+- 8 / 8 / 11) | simulated, material assumed | against a document | final.py
+   same, counted directly, 3He | +179 +- 46 | simulated | 1.6 sigma higher, see limits | anas.py
+ column plates and bases as steel | +19 / +23 / +67 (+- 4 / 4 / 11) | simulated, material assumed | photos look like aluminium | final.py
+ all lead pieces as steel | +18 / +17 / +55 | scaled from pulses per kg | Dylan says lead (task files) | final.py
+ cables x 2 | +9 / +9 / +35 | scaled from the model | assumed doubling | final.py
+ screws, PMT shields, 20 kg | +7 / +5 / +21 | simulated, mass assumed | | final.py
+ rack, stand, lift gear x 2 | +4 / +5 / +12 | scaled, assumed | | final.py
+ electronics x 2 | +1.5 / +2.4 / +7 | scaled, assumed | | final.py
+ reinforcing steel, 100 kg per m3 | +13 / +17 / +40 | scaled, assumed, upper limit | the model has 1.4 % iron in the concrete | final.py
+ upper pipe as steel | 0 +- 2 | simulated | harmless | final.py
+ photons from added iron at the posts, 3He | P(wall) .132 +- .022, same arm 2.6 +- .9 %, other arm .3 +- .3 %, soft/hard 1.1 | simulated | hard's missing pulses: .148 +- .009, 1.45 +- .17 %, .48 +- .08 %, .9 +- .2. No contradiction | final.py
+ steel chamber, 3He | P(wall) .33 +- .05 | simulated | does not look like the missing pulses (3.6 sigma) | final.py
+
+MASS BY PERIOD (from the ear2_room notes)
+ 9-10 July, no target: columns, pile, pipes, rack, lift gear, stand with crates at its old place in the south-west corner. No liquids, no trays.
+ 14-15 July, B4C: stand and crates next to arm B (moved between 7 and 14 July), liquids, trays.
+ From 15 July, 3He: capsule, helium line, all trays. Four lead slabs left on 4 August.
+ The moved stand puts ~17 kg more iron and ~6 kg more copper at 1-1.5 m from 14 July on.
+
+FIGURES
+ fig_size.png  Added pulses divided by missing pulses for the three targets. Green is what photographs and documents allow. The light parts contradict them. The grey band is the statistical error of the lack. The dotted line is the lack without lead.
+ fig_time_targets.png  Share of the pulses per time bin: missing pulses (bars A1, A2, B2, from hard/missing.csv) and added iron. The iron is too low in the first bin and too high after 11 ms.
+ fig_perkg.png  Hard pulses per kg against the distance from the capsule. The value falls by a factor of ~9 from .35 to .85 m for iron.
+
+LIMITS
+ Photon efficiency: simulated with 3He and used for all targets. Posts with uniform photon points differ by 17 % between none and 3He, and this error is in the ratio test.
+ Captures x photons is lower than the direct count in both cases (1.2 and 1.6 sigma, 3He). If the direct counts are right, posts give 29 % and S1 gives .55 of the lack with 3He. The conclusion stays.
+ Photons: a 56Fe cascade list is used for steel. Chromium and nickel have harder lines (inferred: stainless parts are slightly underestimated).
+ Only beam neutrons below 2 eV were run. The rest is a correction from the condor tallies: factor 1.23 for posts, 1.09 for the chamber, 2.7 for the columns (3He). The column value depends on it most.
+ The laptop did not answer, so the full photo set was not used. The inside of the vacuum chamber is not visible on any photo I had.
+ Photo judgement of materials is inferred. The colour test is weak: one known aluminium plate looks as red as steel.
+ The late end of the lack is partly common to hydrogen pulses (ref4b). The failure in time is therefore weaker than its chi2.
+
+OPEN POINTS, RANKED, WITH THE TEST ON EXISTING MATERIAL
+ 1 The factor 1.7-2.0 between other captures and hydrogen captures (ref4b). Metal gives ~1/5 of it with 3He. Test: split the non-hydrogen part of Geant4 by element and place in the same fit, with the existing condor runs, and check photons per capture for each element against evaluated data.
+ 2 Material of the window flange, neck and blank port of the chamber: +80 to +180 if steel. Test: n_TOF drawings or papers on the chamber; the full photo set on the laptop.
+ 3 Copper mass inside 1 m (cables, bases of the PMTs): 1 kg of copper counts like 2-8 kg of iron. Test: cable count on the full photo set.
+ 4 Concrete: content of iron and water. Test: evaluated photon spectra and FLUKA's concrete against the Geant4 definition.
+
+CONDOR RUN, NOT SUBMITTED AND NOT NEEDED FOR THE SIZE
+ For a direct count with 3He to +-10 % of the posts: 5.6e6 neutrons below 2 eV, about 1.1e7 with the higher energies in the proportion of the round 3 campaign. Three targets: 3.4e7 neutrons, ~20-40 core-hours (2.0-2.3 ms per neutron measured below 2 eV; higher energies not timed), 1 core and 2.1 GB per job, 34 jobs of 1e6.
+ It would settle the difference between direct count and captures x photons. It cannot turn 20 % into 100 %.
+
+NOT DONE
+ No condor job. No full run above 2 eV. No simulation of cables, rebar and lead replacement: these are scaled. No change of the repository.
+VARIANTS: 2 geometries x 3 targets, plus a second 3He run of each with a new seed; 11 cascade runs (6 uniform, 1 of these for the posts without target; 4 from capture points, 1 short test); 4 time ranges x 2 parts; 3 beam edges. The first cascade runs started photons uniformly in the metal and gave 25 / 23 / 88 for the posts; the final ones start at the capture points.

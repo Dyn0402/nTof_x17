@@ -1,0 +1,51 @@
+FINDINGS, role ref4c (referee of response, halflife, captrk), 29 December 2026.
+Own scripts, own readers. Taken as input: ref3's pulse histograms r_*.npz, response's scan histograms red_*.npz, hard's Geant4 cluster files mc_*.npz, halflife's low-energy pair histogram and window constants, captrk's digitised events. These inputs were not remade.
+
+VERDICTS
+ 1a date and step      CONFIRMED. Raw trees, no logbook: the pulse height at fixed rate per proton jumps in all 8 bars between run 224481 (17 July 12:09-15:28 CEST) and run 224488 (17:24): x1.90 1.85 1.40 1.85 1.72 1.79 1.37 1.43 (A1..D2, 300 pulses per 7e12 p). c1a.py
+ 1b size of the step   WEAKENED. The two scans at the SAME voltage give the factor without any model: 1.95 1.85 1.41 1.855 1.70-1.87 1.78 1.39 1.46. A second pair of runs (224467 / 224490) agrees. response's R (1.90 1.99 1.54 1.97 2.05 1.90 1.49 1.39) comes only from the position of the bend, because the gains are free in its fit.
+                       It is 5-9 % off in A2 B1 B2 C2 D1 D2 and 10-20 % in C1. The quoted .7-.8 % is about ten times too small. For C1 the factor rises with pulse height from 1.70 to 1.90, which a fixed tube law cannot give.
+                       So "bend at fixed tube pulse height" holds to 5-10 % (C1 10-20 %), not exactly. The early runs have R = 1, so claim 2 does not move.
+ 1c one law, two runs  CONFIRMED at the per cent level, with less power than claimed. A straight line fits 224457 as well as or better than the law in A1 (chi2 21 against 49), B2 (36 / 44) and D2 (1.8 / 2.6): these are no test. The law wins clearly in A2 B1 C1 C2 D1.
+                       Formal chi2 fails in production for C1 D1 C2 D2 (108 69 213 294 for 11).
+ 1d overfitted?        NO for the shape: it was fixed on the scans and then predicted other runs. But the cosmic muons influenced the production gain, so they are a consistency check and not an independent confirmation.
+ 2  early 3-7 MeV      CONFIRMED: 1.43 / 1.80 / 2.12 (none / B4C / 3He, lead), total error .10 / .12 / .13.
+    early 7-9 MeV      Central value CONFIRMED, error WEAKENED. Use, with lead, 2.4 +- .5, 2.5 +- .5, 2.7 +- .6; without lead 2.65 +- .5, 2.75 +- .55, 2.95 +- .6. Missing 11 +- 4, 14 +- 5, 44 +- 14 pulses per 7e12 p (lead).
+                       "Grows with energy": NOT established for B4C and 3He; about 2.5 sigma without target. See the budget below.
+ 3  patch              Applies to main (65973094). Old mode is bit-identical. Their test passes in a clone. DO NOT MERGE AS IT IS: the period 'eqfan' is wrong. See below.
+ 4  halflife           Number CONFIRMED within its error, combination WEAKENED. Mine: tau 29.2 +- .3 ms, T1/2 20.25 +- .21 ms (20.35 +- .21 theirs).
+ 5  captrk             CONFIRMED with slightly larger errors: .92 +- .15 (8-12 ms), .68 +- .13 (12-25), .86 +- .14 (8-25). No excess; a deficit is not established.
+
+CLAIM 2, ERROR BUDGET OF 7-9 MeV (none / B4C / 3He, change of the ratio; c2c.py, c2d.py)
+ energy scale 2.5 %, common to all bars and targets | about -.35 / +.45 | the 2.5 % is my judgement (step, rate matching and muons agree to 1-2 %)
+ Geant4 statistics | .19 .19 .14 | only 2.8 +- .5 edge pulses with lead
+ width +-15 % | .20 .14 .17 or less | extra 6 % width -.14 -.08 -.07 | skewness 0 or 2.2: < .06
+ position of the bend +-5 % | .05 .26 .29
+ 12B subtraction +-30 % | .03 .06 .06 | cosmics and other constant part: < 1 % of the counts
+ pile-up, 40 ns ASSUMED | .15 of 19, 1.0 of 23, 2.1 of 70 pulses | <= 4.5 %, it would lower the ratio
+ A ratio of 1 at 7-9 MeV would need more than +10 % in gain. That is excluded. A gain +4 % higher makes the ratio flat from 3 to 9 MeV with a target: 1.70 / 1.86 (B4C), 2.00 / 2.00 (3He).
+ The early runs stop at 20 ms, so no late 12B can test their scale. Stated limit.
+
+CLAIM 3, THE PATCH
+ a) WRONG PERIOD. 'eqfan' (224490-503) is two periods. The voltages changed between 224492 (18 July, ends 04:07) and 224493 (starts 04:08). The table holds the gain of 224490-492 only. Gain of 224493-505 over the table: A1 .84 A2 .81 B1 1.39 B2 .89 C1 .43 C2 1.07 D1 1.04 D2 2.08 (c1b.py).
+    test_patch.py uses 224503 as the example of 'eqfan'. It passes because it compares the table with resp.py, which has the same fault. Fix: eqfan = 224490-492, a new period 224493-505 with these factors.
+ b) 224504 and 224505 raise an error, but 224505 has the gain of 224503. They belong to the new period.
+ c) A missing run= silently gives production. For 224457 at 3 MeV: B1 240 instead of 87 mV, D2 189 instead of 55 mV. No warning is given. Suggest a required run or period, or a warning.
+ d) triggers(run=) uses run for the wall D edge only (DREAM numbers) and never passes it to the plastic smearing. An n_TOF number gives a production trigger with the edge of run_162. Document it or raise an error.
+ e) Callers: the list of importers from the repository is complete. ntof_calorimetry/mm_edep_combo.py and track_passport.py have a function of the same name and are not affected. The test needs the ucla folder, so it is not a test the repository can run.
+ The clone was deleted. The main checkout was not touched. wall_plastic.py was not run with the patch.
+
+CLAIM 4, HALF-LIFE (h4a-h4f.py)
+ Own method: main sample minus R x low-energy pairs, so that captures cancel for any time shape. h4a.py let the mixture change d act on the 12B too (wrong for d != 0) and is replaced by h4b.py.
+ From 16 18 20 22 25 28 32 ms: 29.07 29.16 29.22 29.09 29.08 29.08 29.12 (+- ~.2). With a constant capture mixture 29.11 +- .12. Main window 4.1-7.5: 29.14, 5.1-7.5: 29.30. Even / odd 29.33 / 29.05. Low-energy constant +1 Hz: +.12. Without C1 29.32.
+ The power law moves with its start (29.72 at 20 ms, 29.37 at 25 ms). It is therefore a poorer description, and averaging it in shifts the result by about +.1 ms. The energy-time fit has a gain correction chosen after seeing its handles.
+ Without knowing the evaluated value I would quote the fit with measured captures alone, 20.25 +- .21 ms, with the energy-time fit as a check. I knew the value, so this is not blind either.
+ NOT REPORTED BY HALFLIFE: pure 12B above 8 MeV gives 30.25 +- .35 ms (chi2 101/57), above 9 MeV 32.3 +- .7. Bar C1 makes it (37.9 +- 1.2 alone); without C1 it is 29.42 +- .35. The cause in C1 is open. The adopted window does not depend on it.
+
+CLAIM 5, SECOND TRACKS (p5.py)
+ Captures / 12B at equal separation, logistic fit resampled by different events: A 1.19 +- .09, C 1.21 +- .07 (theirs 1.25). At equal separation and energy 1.05 +- .07, 1.09 +- .07. Confirmed: the harder second electron is the reason.
+ Missing in their error: the statistics of the capture efficiency, 7.2 % (A) and 6.4 % (C) from 231 and 313 different events. Their weighted mean favours the lower chamber; ratios of sums avoid that. Both changes are small.
+ Classes added: near-gate tracks are 9-13 % (capsule) and 16-29 % (frames) of the expectation; X-rays and false tracks < 1 %. With the 12B efficiency table: 1.21 .89 1.14.
+ A and C differ by 2.0 sigma at 8-12 ms. 12-25 ms is 2.5 sigma below 1. The data counts were not redone from stage 3.
+
+VARIANTS: about 100 fits or settings (early spectrum 20, half-life 60, gains 10, pairs 10).

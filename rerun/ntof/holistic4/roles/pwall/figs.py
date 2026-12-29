@@ -1,0 +1,14 @@
+import numpy as np,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; plt.rcParams.update({'font.size':10.5,'axes.spines.top':False,'axes.spines.right':False}); c1,c2,g='#2f6fb0','#c8642b','#8a8a8a'
+f,a=plt.subplots(1,2,figsize=(10,3.7)); j=pd.read_parquet('jit2_ev.parquet'); j=j[j.bo.notna()]; b=np.arange(-40,41,1.)
+a[0].hist(j.x,b,histtype='step',color=c2,lw=1.6,label='as stored (tof − tflash)'); a[0].hist(j.x-j.bo,b,histtype='step',color=c1,lw=1.6,label='flash time corrected per bunch\nand channel'); a[0].axvspan(-12,12,color=g,alpha=.15); a[0].set(yscale='log',xlabel='Wall end − plastic time (ns)',ylabel='Pulses per ns',ylim=(.7,3e4)); a[0].legend(frameon=False,fontsize=9,loc='upper left')
+R=pd.read_csv('t1d.csv')
+for n,c in zip('ABCD',(c1,c2,'#4f9a58','#7d5ba6')): q=R[R.arm==n]; a[1].plot(q.W,q.edge,'o-',color=c,ms=4,lw=1,label=n)
+q=R[R.arm=='all']; a[1].plot(q.W,q.edge,'ks-',ms=5,label='all'); a[1].axvline(12,color=g,ls=':'); a[1].text(12.7,.38,'round 3',color=g); a[1].set(xlabel='Half width of the window (ns)',ylabel='P(wall | plastic 3–9 MeV)'); a[1].legend(frameon=False,ncol=2,fontsize=9); f.tight_layout(); f.savefig('fig_window.png',dpi=160)
+f,a=plt.subplots(1,3,figsize=(13.5,4)); r=pd.read_csv('cross_cmp.csv'); x=np.arange(4); a[0].errorbar(x-.07,r.P,r.e,fmt='o',color='k',label='data'); a[0].errorbar(x+.07,r.sim,r.e_sim,fmt='s',color=c1,mfc='w',label='Geant4'); a[0].plot(x,r.sim*.9,'_',ms=22,color=c2,label='Geant4 with 10 % wall loss'); a[0].set(xticks=x,xticklabels=[f'{p}→{q}' for p,q in zip(r.tag,r.probe)],ylim=(.74,1.02),ylabel='P(wall | plastic 3–9 MeV, opposite arm fired)'); a[0].legend(frameon=False,fontsize=9,loc='lower left')
+F=pd.read_csv('fitbands.csv'); B=['3-3.6','3.6-4.4','4.4-5.5','5.5-7','7-9']; w=np.array([.6,.8,1.1,1.5,2]); xm=np.array([3.3,4,4.95,6.25,8]); 
+for k,c,l in(('yes',c1,'with a wall pulse'),('no',c2,'without')):
+    q=F[F.wall==k].groupby('band').agg(data=('data','sum'),err=('err',lambda s:(s**2).sum()**.5),model=('model','sum')).loc[B]; a[1].errorbar(xm,q.data/w,q.err/w,fmt='o',color=c,label=l); a[1].step([3,3.6,4.4,5.5,7,9],np.r_[q.model/w,(q.model/w).iloc[-1]],where='post',color=c)
+a[1].set(xlabel='Plastic energy (MeV)',ylabel='¹²B pulses per MeV and 7×10¹² p'); a[1].legend(frameon=False); a[1].set_title('points: data, lines: fit without extra carbon',fontsize=9.5)
+L=[('Tracks',.157,.018,c1),('Arm pairs + wall, chambers',.166,.019,c1),('P(wall), round 3',.23,.018,g),('P(wall), wide window',.18,.017,c2),('Runs without target',.203,.025,c1),('Adopted',.18,.02,'k')]
+for i,(n,v,e,c) in enumerate(L[::-1]): a[2].errorbar(v,i,xerr=e,fmt='o',color=c)
+a[2].set(yticks=range(6),yticklabels=[l[0] for l in L[::-1]],xlabel='Outside share of ¹²B triggers',xlim=(.1,.28)); a[2].axvspan(.16,.2,color=g,alpha=.15); f.tight_layout(); f.savefig('fig_share.png',dpi=160)

@@ -1,0 +1,29 @@
+ref4d -- referee of pairs2, 29 December 2026. Snapshot of pairs2 at 15:25 in snap/. No statement here is a claim of a signal.
+
+1 COUNTS: reproduced. 147 pairs in 147 events: A-C 12/36/61, A-B 0/2/2, B-C 0/1/3, A-D 15, C-D 12, B-D 3 (8-12/12-26/26-76 ms). A-C region 129.1-164.5 deg: 3/4/21.
+  Track choice, geometry and wall clusters are my own code; the wall hit lists (pairs2/cache/hits) and the capsule pose are theirs. (obs.py, ana.py)
+  Data and simulation cuts are the same for gap, |tan|, wall and vertex. Only the data have the arrival-time cut and the quality flags. Without them the early region goes from 7 to 8, so they are not the cause.
+2 NORMALISATION
+  a WRONG INPUT: F12 = .15/.62/.96 (12B share of tracked own triggers) is typed in, from an older round. The late tracks extrapolated with the 12B lifetime and the live time give .47-.57 (8-12) and .79-.92 (12-26 ms).
+    captrk measures a capture share of .10 (A) and .17 (C) at 12-25 ms; pairs2 uses .38. The Al terms are too large by 1.8 to 4 at 12-26 ms and 1.6 to 2 at 8-12 ms.
+    All pairs 179 -> 166-174; Al 22.4 -> 5-16; A-C region 8-26 ms 24.9 -> 21-22.5. (share.py, fin.py; crossing term not renormalised)
+  b No double counting found. None of the 11 opposite Al pairs is one electron in both arms. In 12B 4 of 13 opposite pairs are, but they add 0.0 to the signal region. Side band is corrected for the two-electron terms. Outside share enters once; h = .5 for two triggers is right.
+  c The opposite Al term rests on a shape from mixed singles: 0 of the 11 direct pairs fall in the signal cylinder above 100 deg (.4-.5 expected). It is not tested by the simulation.
+  d The .04 capture share at 26-76 ms is really cosmics/other: it adds 7.0 Al pairs there that should be about 0.
+3 A-C 8-26 ms, 129.1-164.5 deg, from 26-76 ms data (pred.py, smearx.py): seen 7
+    12B lifetime only                         12-13 +- 3     p(<=7) .09-.14
+    12B + captures scaled by single tracks    15.2 +- 3.3    p .05 (this scale gives 26 +- 5 above 164.5 deg, where 41 are seen)
+    12B + captures scaled by the side band, + corrected Al   23.7 +- 5.2   p .002
+    early against late directly, Fisher       p .027
+  The lack is confirmed in size, about 2-3 sigma before any look-elsewhere factor. The time split was chosen after the look. The late sample has only 21 pairs, so late data alone cannot establish it.
+  About 45 % of the early side-band crossings are not 12B. The lack is a statement about these: they are seen above 164.5 deg and in the side band, not at 129-164.5 deg. 12B alone needs no lack.
+4 X17
+  Captures by hand: 7.35e5, 2.48e5, 1.33e4 neutrons per 7e12 p; the gas is black; .312 of the beam meets it (my straight bore .27); x 55e-6/5333; 1.68e18 p -> 237 (pairs2 238). Correct arithmetic.
+    With the live share weighted by the capture time inside a slice: 215. Overall error about 15 %.
+  Acceptance: own code 4.1-4.4 all pairs, A-C 1.1-1.26 per 1000 decays (pairs2 4.06, 1.03 in accept.csv; 4.08, 1.05 in FINDINGS). Agrees.
+    BUT the extra angle error of 43 mrad that the crossing electrons need is left out for X17. With it: all 2.83, A-C .71 (-30 %). Carry this as a one-sided error.
+  Ratio: 5.25e-5 X17 per radiative capture = X17/IPC 2.5e-2 x IPC/capture 2.1e-3 (q4.py, from mpgd26/make_x17_rate.py). 2.5e-2 is an ASSUMPTION of the December 2025 rate table, not a measurement at thermal energy; 2.1e-3 is Viviani et al. at .17-2 MeV and does not hold here.
+    Expected accepted, live 8-76 ms: 238 x 5.25e-5 x 4.06e-3 = 5.1e-5; with D only after 26 ms 2.0e-5; in the angle regions 1.8e-5. With 4.7e-3 pairs per capture (repo, thermal) x 2.2.
+  Older 4e-4: same ratio, but 1-74 ms (927 live captures, of them 576 before 8 ms) x 9.0e-3 (A-C 4.0e-3 + A-D and C-D 5.0e-3, no vertex cut, D counted at all times) = 4.4e-4. Factor 8.7 = 3.9 (captures) x 2.2 (acceptance).
+OPEN: cause of the lack. The live share at 12-26 ms is .547 in pairs2 and .62 from captrk's table; not resolved. Seven expectation variants in part 3. No figures made.
+NOT DONE: wall hit lists not rebuilt from the raw slims; Geant4 samples not rerun; IPC coefficients of the 7.72 MeV line not checked; weights FLD of the crossing births not recomputed.

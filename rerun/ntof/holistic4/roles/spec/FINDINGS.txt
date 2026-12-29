@@ -1,0 +1,68 @@
+ROLE spec -- why the 12B yield falls above 5 MeV, and the energy closure of plastics and walls without the rear Al sheet.          29 December 2026
+Folder: /media/ucla/work/ntof_pass2/holistic4/spec/ . "Old tables" = xs's refit without the sheet (xs/nosheet/escale/tables). All rates per 7e12 protons. Late = 40-74 ms, 36 production sub-runs.
+
+ANSWER
+ 1 The fall above 5 MeV is not a lack of 12B. It is an error of the plastic response in our tables. With a corrected response the yield above 5 / 6 / 7 MeV, relative to the hardware edge, is 1.04 +- .10, .98 +- .16, .89 +- .24. Before it was .93, .77, .54.
+ 2 Five plastic channels compress large pulses: B1, D1, D2, C1 and weakly C2. A1, A2 and B2 are straight to 7-8 MeV. This is ESTABLISHED: cosmic muons with the beam off show it without any simulation (pulse height at 7.9 MeV relative to A1+A2: B1 .82, D2 .84, D1 .86, C1 .87, C2 .93, B2 1.00; +-.01).
+ 3 The shape of the old curve, k L/(1 + c L), was wrong. The pulses are proportional to the energy up to 2-4 MeV and are compressed only above. Three quarters of the repair at 6 MeV come from the curve.
+ 4 The old tables also had too large a width. Late tracks at normal incidence give 11-16 % at 4 MeV, the tables 11-19 %. This is the other quarter.
+ 5 Two tests that were not in the fit are passed. The new curves meet the gamma lines (Cs .99, Y-88 1.02 and 1.00, 2.2 MeV 1.03, mean of 8 bars; old .94, .97, .97, 1.00), so escale's open source offset is closed. A scale made without any 12B gives the same curves within 2 %.
+ 6 Excluded as causes: the 12B spectrum of Geant4 (allowed shape to .5 %; missing terms below 1 %), 8Li and the undershoot after the flash (40-52 and 52-74 ms agree in 1-2 %), a wrong thickness (20 mm within ~.5 mm), and the outside share (.16-.22 moves the 6 MeV point by only +-.02).
+ 7 The 12B yield stays: 0.92 instead of 0.91, range 0.70-1.20 unchanged. The trigger edges move by -1 to +5 % (table).
+ 8 The early hard pulses do not get easier. Data / Geant4 at 3-7 MeV rises by 5 %: 3He 2.22 -> 2.33, B4C 2.43 -> 2.57, no target 2.10 -> 2.20. A1, A2 and B2 alone do not move.
+ 9 Closure without the sheet, data / Geant4: plastics .98-1.00 on the 12B-free scale at 4 MeV (+-2-3 %). Walls A .93, B .98, C .95, D .94 (+-3 %, D4 left out). The old .82-.86 of wall A came from a wall width in the tables that is two times too large.
+10 What remains: D2 is 25-35 % high at 5-7 MeV, arms A and D need more decays than B and C (rms 21 % at 6 MeV), and the walls read 2-7 % low for electrons (arm means; 0-9 % by group). I have no cause for these.
+
+TABLE
+ what | size +- error | status | consequence | script
+ fall of the yield with the old tables (share .186, drawn capsule) | 1.01 1.01 .93 .77 .54 at 3.3 4 5 6 7 MeV (+-.01-.03 counting) | measured / simulated; repeats xs | - | closure.py
+ the same with the new response | 1.01+-.02 1.03+-.05 1.04+-.10 .98+-.16 .89+-.24 | measured / simulated | no lack left | band.py, yield_cut.csv
+   what the error is made of at 6 MeV | common scale +-1.5 % gives +-.106; width +-15 % +-.066; 12B-free curve +.078; share +-.024; other shape of the curve +.027; capsule B2 +.030; track-fit field +.020 | assumed ranges | the scale limits it | band.py
+ curve fitted on one half, used on the other, 6 MeV | odd -> even 1.04+-.02, even -> odd .96+-.04 | measured / simulated | confirmed | closure.csv
+ curve made without 12B | 1.02 1.06 1.09 1.06 1.00 | measured / simulated. Width still from 12B tracks; A1 A2 ASSUMED straight | not circular | nob12.py, c2.py
+ compression in cosmics | see line 2; at 13.6 MeV B1 .68 D2 .72 D1 .73 C1 .78 C2 .83 B2 .93 | measured, ~3500 muons per bar | - | cosq.py, cosq.csv
+   C1 | gain 10 % higher in the beam than with beam off (lifetime/gainoff.py), taken into account in the fit; the raw ratios above are without it | measured by lifetime | without it C1 does not fit (chi2 49 against 3 for 8 quantiles) | rfit.py
+   relation to the tubes | bars with a small FIFO / direct gain ratio (D1 1.13, B1 1.23, C1 1.26, D2 1.33) compress, the others (1.53-1.65) do not or little; rank correlation .88. With the voltage -.71 | inferred, looked at afterwards, 8 bars | points to the electronics or base, not proven | table.py
+ linear part ends at | B1 1.8, D1 2.3, D2 2.7, C2 3.4, C1 3.5, A1 A2 B2 > 6.7 MeV | fitted | - | resp_2_K.csv
+ energy at fixed pulse height, new / old | 1 MeV -2 to +9 % (B1), 5 MeV +.5 to +2.7 %, 6 MeV +.6 to +4.1 %, 8 MeV +.2 to +7.6 % (D2). A1 moves too (+3 % at 6 MeV), because its old curve bent upwards | fitted | re-read spectra above 5 MeV | resp_2_K.csv (columns g = mV new / old, so energy new / old = 1/g)
+ width at 4 MeV | new A1 .16 A2 .14 B1 .11 B2 .13 C1 .11 C2 .15 D1 .13 D2 .16 | fitted, +-.02 between halves | - | resp_2_K.csv
+ plastic edges [MeV, electrons], new (repo) | A 3.06 (3.07) 2.92 (2.92) | B 1.75 (1.67) 2.39 (2.40) | C 2.15 (2.12) 2.51 (2.38) | D 2.82 (2.78) 2.21 (2.14); error ~2 % (B1, C, D 2-4 %) | likely | B1 and C2 +5 %, others < 3 % | table.py, edges.csv
+ 12B decays at the hardware edges | drawn 715 -> 721, B2 731 -> 736 | measured / simulated | yield .91 -> .92 | closure.py
+ Geant4 beta spectrum of 12B, 1e6 decays | mean 6.402 MeV, allowed shape 6.398; every .5 MeV bin within ~1 % up to 12 MeV; chi2 27 for 26 | simulated against own calculation | excluded | beta.cc, betachk.py
+   weak magnetism (+.5 %/MeV, slope from memory) / outer radiative / no branches | +.6 % / -.7 % / +.6 % above 6 MeV | calculated | below 1 % | betachk.py
+ time slices 40-52, 52-74 ms at 6 MeV | .990+-.023, .976+-.024 | measured / simulated | no soft flat source, no drift | c2.py
+ thickness | through-going electrons and gamma lines give the same scale: A1 .995, A2 .984, all bars .98-1.00 | measured / simulated | 20 mm +- ~.5 mm (2-3 % of the gamma scale) | nob12.py
+ light collection over the bar | not redone; escale's muon test (slope .08+-.12) stands | - | - | -
+ closure, plastics, data / Geant4 (tracks >= 40 ms) | old tables A .958 .984 B .977 .989 C .999 .988 D .969 .976; new 1.000-1.010, BUT this is the sample of the fit, so it is no test | measured / simulated | use the 12B-free numbers | walls.py, closure_layers.csv
+ closure, walls, width of the tables | A .85 .82 B .97 .96 C .93 .95 D .94 .98 | measured / simulated | - | walls.py
+ closure, walls, width free | A .93 .91 .95 .93, B .99 .95 1.00 .97, C .96 .95 .91 .99, D .92 .97 .93 (D4 1.08 on runs <= 132 only) ; halves agree in 1-2 % | measured / simulated | - | wallfit.py, wallfit.csv, wall_new.csv
+   wall width at .5 MeV | 5-9 % (B2 and C3 15 %) instead of 8-19 % | fitted; 5 % is the lowest value the fit allows | chi2 per group 250-1900 -> 7-120 for 35 (exceptions: C1 C4 D4 were already below 130; B2 stays at 230) | wallfit.py
+   effect on the simulated triggers per decay | < 1 % per arm | simulated | wall tables do not touch the yield | walltrig.py
+ early singles 1-20 ms, data / Geant4, 6-7 MeV | 3He 1.95 -> 2.34, B4C 2.25 -> 2.60, none 2.59 -> 2.93; 7-8 MeV 1.11 -> 1.56, 1.42 -> 1.73, 2.51 -> 3.05 | measured / simulated, room's clusters | the data do not end earlier than Geant4 as strongly as before | early.py, early.csv
+ soft early pulses 1-1.75 MeV | 1.28 -> 1.26, 1.55 -> 1.53, 1.43 -> 1.42 | measured / simulated | unchanged | early.py
+
+FIGURES
+ fig_yield_cut.png  Left: 12B decays that the data ask for against the energy cut, relative to the hardware edge. Right: data / Geant4 in bands of energy. With the new response both agree with 1 inside the band. The band grows because 1 % of scale is 7 % of rate at 6 MeV.
+ fig_cosmics.png    Pulse height of cosmic muons in each bar over that of A1+A2, with the beam off. No simulation enters. B1, D1, D2 and C1 fall by 13-18 % at 8 MeV.
+ fig_curves.png     mV per MeV for the eight bars. The black points are the gamma lines, which the new curves (blue) were not fitted to. The dotted curves use no 12B.
+ fig_bars.png       Data / Geant4 bar by bar. The old tables fail in B1, D1, D2 and C1 above 6 MeV, not in A2. D2 is high at 5-7 MeV with the new response.
+ fig_wall.png       Wall groups: energy scale and width from late tracks. The widths in the tables are too large, most of all in A.
+
+CONCRETE FIXES (not applied; the repo is read-only for me)
+ 1 ntof_calorimetry/scint_cal.py: replace the curve by mV = k L for L < L0 and k (L0 + (L-L0)/(1 + c (L-L0))) above. Values and errors in plastic_new.csv (k, c, L0, a, b, mV_*, err_*, edge_MeV_e). Function: rfit.f(L,(k,c,L0),'K').
+ 2 The same file: wall k and a from wall_new.csv (k_new, a). Leave D4 as it is. I would first settle the 2-7 % between electrons and muons, because it is not a calibration that anything else confirms.
+ 3 rerun/ntof/pass2/pair_deficit/AFFECTED.md line 13 and ntof_calorimetry: replace the closure numbers, they were made with the sheet.
+ 4 Runs at another voltage (B4C 224450-454, no target 224345-353): I took the compression at fixed mV. This is an assumption.
+
+OPEN, with the test on existing material that would decide
+ 1 D2 at 5-7 MeV (+25-35 %) and arms A and D above B and C. Test: the same bands with tracks, D2 alone, split by wall group and by place, to see if the extra pulses point to the capsule. The scale cannot do it: D2 would need 4 % and the muons fix it to 1-2 %.
+ 2 Walls 2-7 % low for electrons (arm means). Test: the wall energy of cosmic muons in Geant4 with the new width, group by group. If the muons are low as well, it is the thickness (3 mm) or the light model.
+ 3 Are A1 and A2 really straight above 5 MeV? A compression common to A1 and A2 would be invisible in the muon ratios. The late tracks limit it to ~2 % at 6 MeV, but with Geant4 and 12B. Test: simulated cosmic muons against A1 and A2 absolutely.
+ 4 The muon fits of October gave widths of .13-.27 of the peak, larger in A and C2 than my tracks. About 250 muons per bar, with a prior on the width. I did not resolve this.
+ 5 The yields at 5 MeV are 4-9 % above those at the edge. This is inside the error, and I claim nothing.
+
+NOT DONE: pulse area instead of amplitude (needs the raw pulses; so the integration window was tested only through the time dependence); extra material before the plastics (the tracks need none, but I ran no simulation with it); new Geant4 samples; muon simulation; B arm in odd runs (few).
+ERRORS I MADE AND CORRECTED: on the board I first said the energies of five bars are much too low (they are 1-4 % low at 6 MeV, the old curve had part of the compression), and that half of the repair is width (it is one quarter).
+VARIANTS TRIED: 6 response models on 2 halves; 2 shapes of the curve x 3 run selections, plus fits without muons (2) and without tracks (2; these are not usable, because nothing fixes A1 and A2 in them); 1 fit before the C1 gain was included; 1 curve without 12B; 12 cases for the band; 3 time windows; 2 wall fits.
+Search was on even runs; the result was checked on odd runs. The hypothesis of a too large constant width, my first one, explained only a quarter.
+RUN: . ./env.sh ; $P trk.py ; $P cosq.py ; $P rfit.py 2 K (also 0 K, 1 K, 2 H) ; $P nob12.py ; $P closure.py ; $P band.py ; $P walls.py ; $P wallfit.py ; $P walltrig.py ; $P early.py ; $P betachk.py ; $P table.py ; $P figs.py

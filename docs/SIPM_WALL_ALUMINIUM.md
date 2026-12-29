@@ -54,7 +54,7 @@ New Geant4 samples without the sheet, 28 December 2026 (`rerun/ntof/holistic3/re
 | ¹²B yield, B4C disc of 14-15 July | 1.54 (1.15-2.02) | **1.05 (0.77-1.40)** |
 | second tracks, data over simulation, published capsule | 1.20 ± 0.08 | 1.09 ± 0.07 |
 | second tracks, data over simulation, drawn capsule | 1.26 ± 0.07 | 1.13 ± 0.07 |
-| late ¹²B: plastic pulses of 3-9 MeV with a wall pulse (data 0.574) | 0.549 | 0.683 at an outside share of 15.4 %: open |
+| late ¹²B: plastic pulses of 3-9 MeV with a wall pulse (data 0.630 ± 0.012; 0.574 until 29 December, time window too narrow) | 0.549 | 0.683 at an outside share of 15.4 %; Geant4 range 0.66–0.71, a wall loss of 0–4 % is possible (`rerun/ntof/holistic4/`) |
 | early captures (1–20 ms, ³He): share of plastic pulses above 3 MeV with a wall pulse, data over Geant4 | 2.45 ± 0.26 | **0.87 ± 0.05** |
 | early captures (1–20 ms, ³He): plastic pulses of 3–7 MeV, data over Geant4 | 2.17 ± 0.19 | 2.29 ± 0.20: a stated limit |
 | early captures (1–20 ms, ³He): triggers, data over Geant4 | 5.1 ± 0.6 | 1.97 ± 0.17, from the missing plastic pulses |

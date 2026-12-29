@@ -1,0 +1,51 @@
+FINDINGS, role ref4a (referee of pwall and spec), round 4, 29 December 2026.
+Own code throughout. Inputs: full pulse trees (36 sub-runs), raw n_TOF files of 3 sub-runs from EOS, beam-off trees 224678-684, matched DREAM triggers, Geant4 samples without the rear sheet, ref3's
+histograms and gains, early's pair lists. From spec I took only the curves under test, from pwall no table.
+
+VERDICTS
+ claim | verdict | my number | script
+ 1  Late P(wall | 3-9 MeV) is .630, the +-12 ns window lost true pairs | CONFIRMED | .630 +- .001 (stat) at +-40 ns, .631 at 60, 100 and 200 ns; .628 after cosmics | p1.py, p1ana.py, pg4.py
+      accidental pairs as the reason | REFUTED | 1e-4 at +-40 ns, from shifted times and from another bunch alike | p1ana.py
+      raw time without any flash time, 3 sub-runs | same P at every window: .634 at +-5, 12 and 40 ns. Stored time: .344, .539, .634 | rawana.py
+ 2a Outside share .18 +- .02 | WEAKENED: the value may stay, the error is a judgement | P alone gives .19-.20 without a wall loss; tracks and pairs give .157-.166. In the inner counters .136 against .097: 2.3 sigma, or 1.8 if a 2.4 % wall loss is assumed. I would write .16-.20 | pg4.py
+ 2b A 10 % wall loss is excluded | CONFIRMED twice | matched triggers .984 +- .009 (12,781 events, pairs A-C .973-.975, B-D .99-1.015); full trees without the DREAM trigger 1.022 +- .022 (255 events). 0-4 % stays possible | cross2.py, opp.py
+      capsule 12B left out by pwall in this test | harmless | no capsule decay fires opposite arms in the sample | opp.py
+ 3  room's and ref3's early numbers do not have the window error | CONFIRMED, for another reason than pwall gives | early's lists take wall - plastic from the RAW tof (lx_early.py, index 4), not from one flash time per bunch. P at +-12 / +-40 ns: none .134 / .134, B4C .148 / .147, 3He .157 / .156. Triggers from the same lists: read in the code, not counted again | earlyP.py
+ 4a Five bars compress large pulses, shown by beam-off muons | CONFIRMED for B1, D1, D2 and C2; WEAKENED for C1 | muons at equal rate, no wall condition, scale from gamma lines only, at 10.6 MeV relative to A1+A2: B1 .66, D1 .73, D2 .75, C1 .80, C2 .86, B2 .96 | mu1.py
+      geometry or trigger as the reason | REFUTED | B1 and B2 stand in the same arm: .66 and .96. The result is the same with and without the wall and with one bar only. The beam-off windows have no trigger on the scintillators (read, not tested) | mu1.py
+      C1 | depends on the gain factor 1.10 between beam-off and beam. With it C1 bends by 4 % at 5 MeV; without it the C arm would ask for 1.51 times the decays at 6 MeV. So C1 is not shown by the beam-off muons alone | cut_c1.py
+ 4b The fall of the 12B yield above 5 MeV is an error of the response | CONFIRMED, not circular | at 6 MeV: old .772, new .990 (both reproduced). Curves that never saw 12B: .99 (old width), 1.07 (width from tracks, which are 12B), 1.17 (width from the sources, so nothing from 12B), 1.16 (my own muon curve) | cut.py
+      "the yield is flat, 1.04 and .98" | WEAKENED | without 12B the ratio at 5 / 6 MeV is 1.07-1.15 / .99-1.17. The lack is gone, but flatness is known only to about 0 to +17 %. spec's +-.16 at 6 MeV covers it; its +-.10 at 5 MeV just does not | cut.py
+ 5  The early hard pulses become 5 % harder to explain | WEAKENED to "0 to +5 %"; "not easier" is CONFIRMED | 3-7 MeV, compression at fixed mV: 3He 2.29 -> 2.40, B4C 2.48 -> 2.60, none 2.09 -> 2.22. Compression at fixed light: 2.34 -> 2.34, 2.53 -> 2.53, 2.12 -> 2.12 | early5.py
+
+WHY CLAIM 5 IS ONLY AN UPPER VALUE
+ The early runs had other tube voltages (B1 at 1/3 of its production gain). spec assumed that the compression stays at the same mV. This assumption makes the whole 5 %.
+ The eight bars then agree less with each other: chi2 for 7 rises from 23 to 49 (3He), 6 to 15 (B4C), 6 to 18 (no target). With fixed light it is 37, 10 and 10.
+ B1, C2 and D2, the bars with the lowest gains apart from D1, move most. The bars need not be equal by physics, so this is a warning and not a proof. A1, A2 and B2 do not move: 2.07, 2.36, 2.00.
+
+DO THE TWO SETS CONTRADICT EACH OTHER?
+ No. P(wall) does not depend on the plastic response: data .626 (old), .628 (new), .628 (without 12B). Geant4 at a share of .18: .664, .663, .664.
+ pwall did not repeat P with spec's new wall response. I did: the change is below .001 late. Early data / Geant4 with both new responses: 3He .89 +- .05, B4C .85 +- .06, none .94 +- .06. So the early lack stays.
+ The late lists of pwall (.659 +- .010 at 45-79 ms, 2.8 sigma high) had pairs of two runs over singles of one run. With run 224570 on both sides I get .637, which agrees with .633 from the trees. pwall's "independent confirmation" at 32-79 ms (.630) has the same mismatch; done correctly it is .614, and the trees give .613 there.
+
+NOTES
+ - .628 and .613 differ because captures still count at 32-42 ms. A late P must name its time range.
+ - Are A1 and A2 straight? A toy of cosmic muons (Landau, cos^2 law) gives data / toy flat within 2-3 % from 5.5 to 8.3 MeV for both. The absolute value is 4-8 % off. So a common bend above ~3 % is unlikely, but the toy has no showers (mutoy.py).
+ - Opposite arms give an inner share of .103 from their rate alone, +- .008 (counting) and 15 % (Geant4 classes, assumed). This supports the lower value and not the .136 of P (opp.py).
+
+FIGURE
+ fig_ref4a.png  Left: late P against the window; the raw time needs no window. Middle: 12B decays against the energy cut for six responses. Right: early hard pulses bar by bar with 3He, old and new response.
+
+FIXES I PROPOSE
+ 1 pwall: replace late_lists.csv (one run on both sides), and the sentence on "one flash time per bunch".
+ 2 spec: give the early rise as 0 to +5 %, and the yield above 5 MeV as "no lack; 1.0 to 1.17 at 6 MeV without 12B".
+ 3 Nobody should apply the new curves to the runs at other voltages before the question fixed mV or fixed light is settled.
+
+OPEN, with the test on existing material
+ 1 Fixed mV or fixed light: the end of the muon spectrum in the early runs, bar by bar, at the low voltages (pulses before the beam or late in the window).
+ 2 C1: is the 10 % gain change the same at 2 MeV? The 2.2 MeV line against the sources gives +3.1 % for C1 and +1.1 to +3.2 % for the other bars, so I see no 10 % there. The sources and the beam-off runs are weeks apart, which may explain it.
+ 3 The 2 sigma between P and the track or pair shares.
+
+NOT DONE: new Geant4 samples; second tracks and absolute yield; the carbon masses; the fit of spec itself; the thickness and 8Li tests of spec; the trigger counts of claim 3.
+VARIANTS: 8 windows x 2 kinds of accidentals x 3 time ranges; 3 time references; 7 responses x 2 capsules, 1 without the C1 gain; 4 muon selections; 3 x 2 early responses; 12 cases for the share; 2 samples of opposite arms, 4 selections; toy with 2 bar lengths x 3 angle laws.
+RUN: . ./env.sh ; $P p1.py 0 ; $P p1.py 1 ; p1ana.py ; rawtof.py <sub-runs> ; rawana.py ; mu1.py ; cut.py ; cut_c1.py ; early5.py ; earlyP.py ; pg4.py ; opp.py ; cross2.py ; mutoy.py 300 ; fig.py

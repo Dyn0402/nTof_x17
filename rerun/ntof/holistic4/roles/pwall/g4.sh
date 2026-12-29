@@ -1,0 +1,5 @@
+#!/bin/bash
+# g4.sh <tag> <seed> <n> -- 12B decays at the points sim/<tag>.csv, geometry without the rear sheet, events with a plastic >= 2 MeV kept, Geant4 11.4.3 (build of role xs) -> sim/<tag>_arms.parquet
+O=/media/ucla/work/ntof_pass2/holistic4/pwall/sim; . ~/Software/geant4-11.4.3/bin/geant4.sh; export LD_LIBRARY_PATH=$HOME/Software/root_6_40/lib:$LD_LIBRARY_PATH OMP_NUM_THREADS=1; R=~/.claude/jobs/22d6414e/tmp/pwall; mkdir -p $R; cp -n /tmp/xs_g4/mech_nosheet.csv $R/; cd $R; t=$1
+timeout 3000 nice /tmp/xs_g4/build2/mx17_full_sim -t 1 -n $3 -o ./$t -s $2 -g ArIso9010 --ion 5:12 --pair-vertex-lib $O/$t.csv --pair-vertex-vol "" --capsule-pose -14.78,-35,-9.51,-0.0489,0.1594 --mechanics $R/mech_nosheet.csv --drift-gaps 26.7,31.4,27.7,29.1 --gas-pressure-torr 720.8 --skim 0:2 > $t.log 2>&1
+/home/dylan/PycharmProjects/nTof_x17/.venv/bin/python /media/ucla/work/ntof_pass2/holistic2/geant/reduce_ev_v3.py ${t}_t0.root $O/$t && echo $3 > $O/${t}_n.txt && rm -f ${t}_t0.root; cp $t.log $O/; grep "left out .*that overlap\|exited\|rror" $t.log | head -3; tail -1 ${t}_skim.csv; date +%T

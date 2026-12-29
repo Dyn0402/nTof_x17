@@ -217,6 +217,9 @@ from the control-room browser with no file-system access.
 - **SPS gas:** the CO₂ epoch (runs 53–58 and run 59's beam data) is the ATLAS NSW mixture Ar/CO₂/iC₄H₁₀ **93/5/2**, never 95/3/2; the CF₄
   epoch is 88/10/2; `run_config.json`'s `Ar/Iso 95/5` is stale. Evidence and what still carries 95/3/2:
   `docs/GAS_MIXTURES.md`.
+- **n_TOF state of the comparison with Geant4: `rerun/ntof/holistic4/README.md`** (2026-12-29). The plastic energy scale was corrected (`ntof_calorimetry/scint_cal.py`:
+  always pass `run=` or `period=`). Stated limits, cause unknown: early 3–7 MeV pulses are 1.4–2.1 times Geant4, and the A–C pair background at 8–26 ms is not usable. No X17
+  limit from these data.
 - **Absolute n_TOF predictions use `ear2_beam/flux.py`** (Dylan, 2026-12-27): the 2021 flux file × 0.96 (thermal) or × 0.98 (above 0.1 eV). Not for predictions
   normalised to our own captures, and never twice.
 - Anything calibrated (kernel, template, v, gap map) is per detector **and** per

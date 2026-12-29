@@ -1,0 +1,88 @@
+ROLE hallfe (round 4), 29 December 2026. Folder: /media/ucla/work/ntof_pass2/holistic4/hallfe/
+QUESTION: can iron or copper farther than about 1 m (collimator, dump, crane, pipe, building) make the missing hard pulses (3-7 MeV, 1-20 ms, 8 bars, per 7e12 protons)?
+Missing, none / B4C / 3He: 86 +- 20 / 183 +- 23 / 651 +- 62 with the lead edge, 125 +- 15 / 223 +- 20 / 692 +- 61 without. The errors contain gain 2.5 %, 8 % on Geant4 per target and 20 % on the edge source (the last two assumed).
+
+ANSWER
+ 1. No. Far iron and copper are refuted as the cause with 3He and B4C, and no single part survives without target.
+ 2. The room runs give 13 / 18 / 47 hard pulses from iron and copper beyond 1.3 m. This is 15 / 10 / 7 % of the lack, and it is already subtracted.
+ 3. A capture in iron gives about 7e-4 / d^2 hard pulses (d in m, seen from .6 to 5 m, within +-35 %). It is 7e-4 at .9 m and 25e-6 at 5 m.
+ 4. There are not enough neutrons. All captures in the simulated room together are 1.3 / 1.6 / 4.1 million between 1 and 20 ms. With 3He, extra iron needs .9 million at 1 m, 3.5 million at 2 m, 7.8 million at 3 m and 14 million at 4 m.
+ 5. So beyond about 2.1 m the 3He lack would need more than every capture in the room (B4C 2.6 m, no target 3.1 m). This does not depend on the mass that somebody may have forgotten.
+ 6. The largest parts would have to catch 15 / 22 / 30 times more neutrons (all steel furniture beyond 1.3 m), 77 / 115 / 157 times (crane), 23 / 34 / 48 times (iron in the concrete).
+ 7. The time is wrong too. Captures in hall iron are slow. The missing pulses follow the beam neutrons with a delay below about .3 ms, and their number per beam neutron does not depend on the energy.
+ 8. The dump was my best candidate for the runs without target, because its lining takes 4.4 million neutrons there. I replaced its borated polyethylene by iron: 4.0 million captures in iron give 6 +- 4 hard pulses (< 18 at 95 %). Refuted. Its target pattern (4.4 / .75 / 2.2) is also opposite to the lack.
+ 9. The arms cannot help: the missing part is spread nearly evenly (3He: A .21 B .24 C .28 D .27, +- .02), and so is every hall source. This excludes one strong source on one side, but not a source all round.
+10. The room runs have no cut that hides such photons. The one part that is simulated only poorly is the collimator (late photons: .4 +- .3 pulses).
+
+TABLE 1, IRON (Fe) AND COPPER IN GEANT4 (tab.py, parts_Fe.csv, parts_Cu.csv; cand.py, cand.csv)
+ part | mean distance of the captures seen | captures none / B4C / 3He [1000] | hard pulses none / B4C / 3He | pulses per 1e6 captures | catch needed, times the model, none / B4C / 3He
+ steel furniture > 1.3 m (iron parts, trays, ducts, pumps) | 2.6 m | 53 / 75 / 188 | 4.8 / 8.8 / 21.6 | 110 | 15 / 22 / 30
+ concrete (1.4 % iron) | 3.4 m | 85 / 121 / 298 | 4.6 / 5.7 / 13.1 | 47 | 23 / 34 / 48
+ crane (734 kg) | 4.2 m | 39 / 55 / 141 | 1.0 / 1.7 / 3.8 | 28 | 77 / 115 / 157
+ beam pipe and vacuum chamber | .84 m | 2.9 / 3.3 / 7.5 | 2.1 / 1.7 / 3.6 | 520 | 33 / 60 / 94
+ electronics > 1.3 m | 1.5 m | .9 / 1.5 / 3.7 | .2 / .2 / 1.5 | 325 | > 300
+ collimator in the floor shaft | 2.7-5 m | .06 / .13 / .31 | 0 / 0 / 0 | - | not seen at all
+ beam dump, steel and iron | 5-6 m | 7.3 / 7.1 / 7.0 | 0 / 0 / 0 | - | see table 3
+ pile on the floor (steel bits) | - | .1 / .1 / .4 | 0 / .1 / 0 | - | > 4000
+ copper in cables > 1.3 m | 1.7 m | 14 / 19 / 54 | 2.9 / 2.1 / 12.2 | 195 | 32 / 50 / 63
+ for comparison: cables < 1.3 m (copper) .51 m | 4.1 / 5.0 / 14.3 | 26.8 / 28.8 / 106.7 | 6700 | role metal, response
+ for comparison: steel < 1.3 m .90 m | 2.9 / 3.8 / 10 | 2.5 / 1.7 / 7.1 | 680 | role metal
+ The factors use Fe + Cr + Ni + Mn of a part. Statistical error of the pulses 10-30 %.
+
+TABLE 2, NEUTRONS AND SIZE NEEDED (size.py, size.csv; efficiency 7.5e-4 / d^2, fluence from Geant4's thin aluminium: 13-22 cm-2 at 1.3-4 m for 3He on average)
+ distance | captures needed / all captures in the room without the dump, none / B4C / 3He | thin iron [t] | black iron surface [m2], sphere for comparison
+ 1 m | .10 / .15 / .22 | .33 / .60 / .65 | 4 / 7 / 7 of 13
+ 1.5 m | .23 / .34 / .48 | 1.4 / 2.4 / 3.2 | 16 / 27 / 36 of 28
+ 2 m | .40 / .61 / .86 | 2.6 / 4.3 / 5.8 | 28 / 47 / 64 of 50
+ 3 m | .90 / 1.4 / 1.9 | 7 / 10 / 15 | 81 / 114 / 164 of 113
+ 4 m | 1.6 / 2.4 / 3.4 | 16 / 23 / 33 | 181 / 256 / 366 of 201
+ With 3He, even a closed iron shell around the set-up does not catch enough neutrons at any distance above ~1.3 m, if the fluence stays the same. The number of neutrons itself is tied to the measured flux (7 %).
+
+TABLE 3, TESTS
+ test | far iron | verdict
+ three targets, one factor for all (2 degrees of freedom) | chi2 15 with lead, 10 without | 3.4 / 2.7 sigma against. The hall gives 1 : 1.5 : 3.6, the lack 1 : 2.1 : 7.6 (with lead) or 1 : 1.8 : 5.5
+ time shape, hall iron, 8 degrees, lead | chi2 47 / 102 / 153 (10 % shape error) | refuted
+   same, only beam neutrons below 2 eV | 60 / 137 / 217 | refuted; same, only above 2 eV: 34 / 105 / 135
+ time shape, beam flux without delay | 2.9 / 10.6 / 20.4 | fits best of all; delay .2 ms 3.3 / 10.4 / 12.9; .5 ms 8 / 30 / 51; 1 ms 13 / 45 / 72
+ time shape, capture ~ 1/v without delay | 28 / 42 / 165 | refuted for any thin absorber, near or far
+ straight flight from the target to the part | 1 m: 4 / 5 / 18; 2 m: 7 / 6 / 29; 3 m: 12 / 14 / 50; 5 m: 23 / 41 / 103 | nearer than ~2 m preferred
+ arms (3 degrees) | hall iron 7.0 / 3.8 / 2.0 | no power
+ dump lining as iron, no target | +5.7 +- 4.1 (2 pulses seen; one of them from the lead cap, which is in the model anyway) | refuted (rule on the board: < 30)
+   scaled to B4C and 3He with the neutrons in the dump | ~1 / 3 | refuted
+
+TIME SHAPE, HOW FAR IT CAN BE TRUSTED (delay.py, delay2.py, halves.py)
+ - Role hard already saw that the lack per beam neutron is flat. New here is the limit on the delay and the exclusion of 1/v.
+ - It holds in arms A+C and B+D (sum of chi2, no delay / .2 / .5 / 1 ms: 36 31 84 123 and 33 26 69 96) and without lead (best delay .2 ms).
+ - It holds if the size of Geant4's own hard pulses is left free: hall iron then gets a negative or zero amount, and the flat prompt shape is still best (41 against 313).
+   With this freedom a flight of 2 m fits best (chi2 6 for 21), but it asks for Geant4 x .6 / .6 / .2, which hydrogen and the late pulses do not allow. I do not use it.
+ - The flux file enters both the data comparison and this test. Hard checked its shape to ~10 % at 5-18 ms.
+ - Meaning, inferred: scattering is flat in energy, capture in a thin part is not. A source that is flat needs either a part thick enough to catch every slow neutron, close to the target, or something that is not a capture. I do not know what it is.
+
+WHAT THE ROOM RUNS SIMULATE (read in the code and in the job lists)
+ - Beam: nine energy ranges, 1 meV to 1 GeV, 219-421 jobs per target. No variance reduction in any room run. Neutrons above 2 eV that slow down in the hall are included: with 3He they give 18 of the 27 hard pulses of iron beyond 1.3 m.
+ - Photons: no cut on distance or time. Production threshold .1 mm, 2 mm in the room parts. Only neutrons later than 100 ms and decays later than 1e4 s are stopped. Pulses are stored above .3 MeV in a bar.
+ - Neutrons that leave the box of 12.8 x 14.4 x 12.8 m are lost. The hall walls, roof, floor and dump are inside. The soil and the rooms behind are not.
+ - Captures in boron and lithium are listed as (n,alpha), not as captures. The dump and the pile absorb 4.4 / .75 / 2.2 million neutrons in this way.
+ - The beam starts 79 cm below the set-up. Collimator photons therefore come from a second source at 1.27 m below, made from the n_TOF source file.
+ LEFT OUT OR WEAK
+ - Late collimator photons: the source has 46 photon records later than 1 ms (72,000 per pulse; 7 records above 2.5 MeV, 7,800 per pulse). They give .4 +- .3 hard and 1.0 soft pulses, photons inside the beam 0-.2 (late_src.csv). Even a factor 5 more would be 2 pulses. They are not in the usual comparison.
+ - Slow neutrons on the steel face of the second collimator beside the bore were not transported. 1 m of borated polyethylene lies above this steel. I expect nothing from it (inferred).
+ - Reinforcing steel: only 1.4 % iron in the concrete. Role metal gives +13 / +17 / +40 for 100 kg per m3 as an upper limit. The concrete would need 23-48 times its iron.
+ - Set-ups of neighbours that nobody documented. Table 2 covers them, because it does not ask for the mass.
+
+EXPECTED / FOUND
+ Fe + Cu beyond 1.3 m < 10 / 10 / 40: found 13 / 18 / 47, slightly more. Factor > 10: yes for every part. Dump < 60: found 6.
+ I expected hydrogen to refute a hall field that is several times larger. It does not: a hall field x 5 would add ~370 pulses at 1.8-2.4 MeV with 3He, and the data have 335 more than Geant4 there with these cuts. This route is refuted only by the neutron number and the time.
+
+FIGURE fig_budget.png  Left: extra iron captures needed, divided by all captures in the room (dump excluded), against the distance. Above the dashed line there are not enough neutrons. Right: time shape of the missing pulses with 3He (points), of the beam neutrons (red) and of captures in hall iron (blue). The hall iron is too flat and lasts too long.
+
+SENTENCE FOR THE LIMIT
+ "Iron and copper in the hall, farther than 1.3 m, give 7-15 % of the missing pulses in the simulation, and this part is included. More iron there cannot explain the rest: beyond 2 m the 3He data would need nearly all or more than all neutrons captured in the room, and captures in the hall come later than the missing pulses."
+
+OPEN POINTS, RANKED (existing material only)
+ 1. What is prompt (< .3 ms) and flat in neutron energy, close to the target, and grows none < B4C < 3He? Test: make the same time fit for the soft pulses, for the pulses with a wall signal and for the capsule tracks. Also check whether a fixed fraction of the scattered beam neutrons could give pulses without a capture photon of ours, for example from a thick absorber close to the arms.
+ 2. The hydrogen step with 3He is 1.27 x Geant4 with the tube law, while the fit of ref3 gave .98. Test: repeat the fit of ref3 with the new response.
+ 3. Time shape per element: thick iron within 1 m, fed by the target, has not been compared in time bin by bin with the self-shielding included.
+NOT DONE: no condor job, and none is needed. No dump test with 3He or B4C (scaled). No dump test above 2 eV. No collimator run with more late photons.
+VARIANTS: 16 groups of parts x 2 edge choices x 3 tests; 74 time shapes (33 delays and powers, 4 flights, twice), 44 with free Geant4, 48 on halves; one Geant4 set-up, two seeds.
+SCRIPTS: tab.py, tal.py, cand.py, delay.py, delay2.py, halves.py, late_src.py, size.py, dump.py, g4.sh (binary of role metal, Geant4 11.4.3; 2 x 1e6 neutrons, 32 min each).

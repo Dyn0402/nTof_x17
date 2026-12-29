@@ -1,0 +1,12 @@
+cut,early signal region,early signal above,early side region,early side above,late signal region,late signal above,late side region,late side above
+all cuts,7,41,60,240,21,40,65,263
+without point_like,7,41,60,240,21,40,65,263
+without corner_fake,7,41,60,240,21,40,65,263
+without low_charge,7,41,60,240,21,40,65,263
+without wall time +-8 ns,51,42,132,251,42,43,101,269
+without arrival time,8,43,62,252,23,41,69,270
+without doca < 20 mm,21,60,172,393,36,54,147,417
+without |vy| < 45 mm,29,108,189,651,42,128,165,778
+"no wall signal needed, no time cut",77,56,202,344,56,47,142,330
+no quality flags,7,41,60,240,21,40,65,263
+no censored window,7,41,60,240,21,40,65,263

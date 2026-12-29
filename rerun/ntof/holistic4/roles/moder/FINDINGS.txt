@@ -1,0 +1,114 @@
+ROLE moder (round 4, last round on the early hard pulses), 29 December 2026. Folder: /media/ucla/work/ntof_pass2/holistic4/moder/
+QUESTION: do neutrons that scatter at the target and slow down in the counters make the missing hard pulses (3-7 MeV, 1-20 ms, 8 bars, per 7e12 protons)?
+Missing, none / B4C / 3He, beam edge with lead: 84 +- 20 / 181 +- 23 / 660 +- 62. "h" = measured hydrogen / Geant4. "k" = all other captures / Geant4. "Fe form" = the extra pulses have the spectrum of iron.
+
+ANSWER
+ 1. The hypothesis fails as an explanation. Half of it is right: the missing pulses have the time shape of neutrons that slow down in the counters. But hydrogen is not in excess, and no possible material at the counters gives the hard pulses.
+ 2. Hydrogen is not 1.27. The step window at 1.8-2.4 MeV also holds the Compton continuum of the missing hard photons. A fit gives h = .68 +- .07 / 1.09 +- .05 / 1.03 +- .04 (Fe form). Other forms give .48-.74 / .80-1.15 / .76-1.07.
+ 3. k / h is 2.7 +- .5 / 2.0 +- .3 / 2.3 +- .2 (Fe form, with the scale error). Without lead it is 2.1 / 1.9 / 2.3. The form of the extra source moves it between 1.8 and 3.3.
+ 4. Time: the hard pulses and the pulses with a wall signal fit a delay of .1-.3 ms after the beam. The soft excess does so with a target, but its fits are poor. The hydrogen excess has no such component.
+ 5. "Flat per beam neutron" is weaker than hallfe wrote. Geant4 has 25-40 % too much hydrogen after 11 ms. If Geant4 is corrected for this, the missing pulses follow the hydrogen captures in the bars as well as they follow the beam (chi2 27 and 38 for 24; other forms 26-50 and 16-38).
+ 6. In Geant4 the mechanism is real. With 3He, 83 % of the neutrons captured in the bars scattered at the target before. The delay after this scatter has a median of .27 ms.
+ 7. Amount: the bars would need 5-8 kg of iron, 4-6 kg of copper or .25-.4 kg of chlorine on their surface. One mass fits all three targets (chi2 2.4 for 2, with lead; 5.8 without).
+ 8. Coincidences refute it. Iron on the bars fires the other bar of the arm in 2.7 +- .15 %, and the missing pulses do so in 1.45 +- .17 %. At most 22 % of the 3He lack can come from iron on the bars (copper 40 %, chlorine 15 %; 95 %).
+ 9. The scattering at the target agrees with a hand calculation. The capsule fibre scatters .199 of the beam neutrons (by hand .16-.22). More scattering is excluded in any case, because it would raise hydrogen too.
+10. The lack stays unexplained. Listed effects that are not excluded give nearly all of it without target, but only about half with B4C and 3He, and most of these additions are assumed. I recommend to close the question with the wording below.
+
+TABLE 1, SPECTRUM FIT (spec1.py, spec1.csv; 1-9 MeV, three targets together, ndf 42; gain 2.5 %, bend 1.5 % and width 15 % are free within these errors)
+ edge | form of the extra source | chi2 | h none / B4C / 3He | k / h none / B4C / 3He
+ lead | iron | 55 | .68 1.09 1.03 | 2.7 2.0 2.3
+ lead | copper | 57 | .74 1.15 1.07 | 2.5 1.9 2.2
+ lead | chlorine (gain +4.5 %) | 38 | .48 .80 .76 | 3.3 2.5 2.9
+ lead | Geant4 mixture (gain +5 %) | 194 | .67 .97 .87 | 2.2 2.0 2.4
+ no lead | iron | 44 | 1.00 1.25 1.07 | 2.1 1.9 2.3
+ no lead | chlorine | 28 | .64 .87 .79 | 2.9 2.6 2.9
+ edge free | iron | 29 (39 dof) | 1.18 1.12 .97 | 1.9 2.0 2.3 ; edge -.05, .9, 2.3 times the prediction
+ A gain changed by +-2.5 % moves h by at most .07 and k / h by up to .5 / .3 / .4.
+ Excess in 1.75-2.5 MeV with 3He: 396 pulses. The fit gives 308 to the continuum of the extra source and 26 to hydrogen (Fe form). The rest is gain and width.
+ The old fit of ref3 (.98) is not in conflict: with the old curve and the mixture I get .92 +- .08. The value 1.27 is data over everything that Geant4 has in this window. It is no hydrogen factor.
+
+TABLE 2, TIME AND DELAY, ALL CLASSES WITH ONE CODE (times.py, timefit.csv, times.csv; 9 bins, 8 dof; Geant4 as it is, edge with lead)
+ class | amount none / B4C / 3He | best delay [ms] | chi2 at best | at .5 ms | at 1 ms | capture ~ 1/v
+ hydrogen excess (Fe form) | -109 / 56 / 42 (sums of the bins) | no component | 9 / 17 / 34 | 31 / 20 / 42 | 29 / 21 / 41 | 14 / 17 / 38
+ soft 1-1.75 MeV | 13 / 171 / 444 | - / 0 / 0 (0-.2) | 21 / 22 / 29 | 22 / 37 / 41 | 23 / 43 / 46 | 22 / 21 / 56
+ hard with a wall pulse, 6 bars | 13 / 24 / 80 | .3 / .3 / .2 | 4 / 6 / 5 | 4 / 10 / 23 | 7 / 17 / 36 | 63 / 46 / 59
+ hard 3-7 MeV | 84 / 181 / 660 | .1 / .2 / .2 | 4 / 10 / 10 | 9 / 28 / 54 | 14 / 44 / 76 | 31 / 39 / 166
+ Share with a wall pulse, from these amounts: .20 +- .04 / .16 +- .03 / .16 +- .02. This agrees with role hard.
+ With Geant4 scaled in time by h(t) (hnorm.py, shape2.py), the sum over the three targets (24 dof) is, Fe form:
+  hydrogen in the bars 27 | beam delayed .2 ms 38 | beam 59 | frame 110 | wall hydrogen 116 | wall, other captures 123 | concrete 231. The first two stay best for four forms and in both halves of the arms.
+ k / h is constant in time without target (chi2 2.5 for 8) and with B4C (9.9). With 3He it falls from 3.3 to 2.3 (20.6, mostly the first bin).
+
+TABLE 3, GEANT4 CAPTURES BY PLACE (place.py, place.csv; per pulse, 1.008-19.95 ms; "late/early" = captures per beam neutron at 9-20 ms over 1-3.6 ms, 1 = flat)
+ place and capture | captures none / B4C / 3He | hard pulses | late/early
+ bars, hydrogen | 3170 / 4580 / 22600 | 0 | 2.0 / 1.2 / 1.6
+ liquid, hydrogen | 0 / 7660 / 29900 | 0 | - / 1.1 / 1.3
+ walls, hydrogen | 1460 / 1700 / 8250 | 0 | 3.6 / 2.2 / 2.9
+ walls, other | 320 / 350 / 1380 | 1 / 2 / 10 | 4.4 / 2.4 / 2.9
+ frame, other | 3640 / 3790 / 13800 | 16 / 17 / 62 | 4.0 / 2.1 / 2.6
+ chambers, other | 3540 / 3810 / 17100 | 17 / 20 / 89 | 4.7 / 2.8 / 3.6
+ target, other | 0 / 580 / 10400 | 0 / 9 / 44 | - / 1.2 / 3.9
+ floor, other | 129000 / 175000 / 426000 | 27 / 32 / 55 | 2.8 / 1.4 / 1.7
+ concrete, other | 521000 / 735000 / 1780000 | 21 / 24 / 66 | 2.2 / 1.2 / 1.5 (but delayed)
+ hall, other parts | 295000 / 237000 / 619000 | 35 / 46 / 143 | 5.1 / 1.9 / 2.4
+ Only hydrogen in the bars and in the liquid is close to flat and prompt. Their neighbours in Geant4 (foil, tape, light guide, PMT) have fewer than 500 non-hydrogen captures per pulse. So the simulated hard / hydrogen ratio in the counters is close to 0, and the data would need 2.6 / 3.9 / 2.9 hard pulses per 100 hydrogen captures in the bars.
+ Mass needed there, none / B4C / 3He (need2.py, need2.csv; cascade runs f_bar, u_bar, f_wall, f_ls):
+  on the bars: iron 5.2 / 7.8 / 5.7 kg, copper 4.2 / 6.2 / 4.6 kg, chlorine .25 / .38 / .28 kg | on the walls: iron 12 / 22 / 17 kg, chlorine .6 / 1.2 / .9 kg | on the liquid cells: iron - / 44 / 42 kg
+ Documents: the paddle is a plastic plate with light guide and a printed PMT holder (drawing of 25 June 2026). The model has .25 kg of steel for the eight magnetic shields (assumed) and .02 mm Al foil and .2 mm Mylar tape on each bar. The two paddles of an arm weigh 3.8 kg in the model. 5-8 kg of iron on the bars is not possible. .25-.4 kg of chlorine is possible as a mass, but the coincidences refute it.
+ The inside of the PMTs and their bases is not documented. They start about 30 cm above the upper edge of the bars, where 1 kg of iron gives only ~2.6 pulses with 3He (role metal).
+
+TABLE 4, COINCIDENCES (topo2.py, mix3.py; share with a wall pulse | other bar of the arm | another arm)
+ missing, 3He (role hard) | .148 +- .009 | 1.45 +- .17 % | .48 +- .08 %
+ iron on the bars | .102 | 2.71 % | .80 % || copper on the bars | .121 | 2.72 % | .92 %
+ iron on the walls | .159 | 1.92 % | .45 % || iron on the liquid cells | .180 | 2.12 % | 1.36 %
+ iron all round | .160 | 1.80 % | .59 % || copper all round | .176 | 1.48 % | .41 %
+ The photons come from all round and not from the bars. The time says that the neutrons are those near the bars. No single place in the model has both properties.
+
+LIQUID CELLS BY DATE
+ No target (9-10 July): no liquid cells, bars outside, 462 mm from the axis (logbook, photographs). B4C (night of 14-15 July) and 3He (from 15 July): all four cells, bars in front of them. The simulation has this.
+ The cells of A, B and D were filled in both periods, because their share of coincidences with the bars is equal: B4C .65 .95 .27 %, 3He .60 .79 .25 % (A, B, D; mix3.py). Cell C gives .02-.03 % in both, so the data cannot show whether it was filled.
+ The amount is not certain: 6.5 L (run report, used), 7.5 L (logbook), 4 L (handling procedure). I did not simulate this. It cannot be the cause, because the lack exists without cells.
+ The step from no target to B4C is therefore also a change of the set-up. The step from B4C to 3He is a change of the target alone.
+
+SCATTERING AT THE TARGET (hand4.py, g4s.sh, hist4.py; first scatters per beam neutron, 5 meV - 2 eV; hand: free ... bound cross sections)
+ part | Geant4 | by hand
+ fibre of the capsule (2.0 mm) | .199 | .162 - .224
+ aluminium of the capsule | .010 | .011 - .016
+ 3He gas (scattering) | .0003 | .0003 - .0005
+ B4C disc | .013 | .015 - .018 (10-25 % higher; neutrons scattered before the disc are not removed by hand)
+ fibre plate of the B4C holder (147 mg/cm2, hit by 10 % of the beam) | .010 | .007 - .017
+ air, 40 cm round the target | .017 (none) | .017 - .020
+ tape above the capsule (.1 g, assumed) | .037 | not done
+ exit window, 0.52 m below | .031 | .018 - .063 for the model's plastic; .008 - .022 for Kapton
+ NEW, small: Geant4 uses its general plastic (8.5 % hydrogen) for the exit window, while Kapton has 2.6 %. The window then scatters 2-3 times too much. Without target 21 % of the hydrogen captures in the bars come from it. The correction raises h without target from .68 to about .8 (inferred). It changes h with 3He by ~4 %. The material and the thickness (.1 mm) of the window are themselves assumed.
+
+TABLE 5, WHAT EACH CANDIDATE CAN CARRY (carry.csv; % of the missing pulses, none / B4C / 3He)
+ candidate | share | what limits it
+ more scattering at the target | < 10 / 10 / 9 | hydrogen would rise too
+ iron on the bars | 3He < 22 (copper < 40, chlorine < 15) | coincidences; iron and copper also by mass
+ iron on the liquid cells | 0 / - / < 13 | 42 kg; coincidences; no cells without target
+ iron on the walls | 0 | coincidences fit, but the time shape is refuted, and 12-22 kg are needed
+ PMT shields and bases | < 8 / 3 / 3 | 20 kg assumed (role metal)
+ photon tails | 6 / 4 / 3 | role photons
+ PVC jackets on all cables | 44 / 23 / 23 | role hard; not documented, not excluded
+ metal that photographs and documents allow | 42 / 21 / 17 | role metal; mostly assumed doublings
+ far iron and copper | 0 | role hallfe
+ Sum of the last five kinds that are not excluded, plus 9 % scattering: about all / 55 / 50 %. This is a generous upper value and not an estimate. PVC and doubled cables count partly the same thing.
+
+FINAL WORDING OF THE LIMIT
+ "Between 1 and 20 ms after the flash, the plastic counters record more pulses of 3-7 MeV than our Geant4 simulation predicts. The ratio of data to simulation is 1.4 without target, 1.8 with B4C and 2.1 with 3He, with an error of about 0.1. The captures on hydrogen in the same counters agree with the simulation to about 15 % when a target is in place. The number of slow neutrons at the counters is therefore roughly right. The missing pulses come at most a few tenths of a millisecond after the beam neutrons that cause them, and their photons arrive from all sides. Their spectrum is consistent with captures in iron or copper.
+ We have tested wrong cross sections, wrong photon spectra, more scattering at the target, material on the counters, metal near the set-up and metal in the hall. None of them explains the missing pulses. All effects that we cannot exclude give together at most about half of them with a target. We therefore state this as a limit of the simulation: for neutrons between about 5 meV and 2 eV it lacks a factor of 1.4 to 2.1 of the hard photons, and the cause is not known. This limit does not concern the pulses after 25 ms, which come from the decay of 12B."
+ Caution: "agree to about 15 %" holds for the iron and copper forms with the lead edge (1.03-1.15; without lead B4C has 1.25). With the chlorine form hydrogen is .76-.80 with a target. In no form is it in excess by more than 25 %.
+
+EXPECTED / FOUND
+ h 1.0-1.1 / 1.1-1.2 / .6-.8 (3He / B4C / none): found 1.03 / 1.09 / .68. Hydrogen excess without a shape: yes. Mass > 10 kg of iron: found 5-8 kg, less than expected. Scattering within 15 %: yes, except the disc and the window.
+ Not expected: the best time shape is that of the hydrogen captures in the bars.
+
+OPEN (existing material; none can close the gap alone)
+ 1 Material of the cable jackets. Purchase lists or data sheets would decide; the photographs do not.
+ 2 Exit window as Kapton in the room model: affects hydrogen without target only.
+ 3 Excess of simulated hydrogen after 11 ms (25-40 %): flux below 15 meV or water in the concrete. Test: the 478 keV line of B4C in the same time bins with the new response.
+NOT DONE: no full room run with extra material, no run with another liquid volume or a Kapton window, no B4C and no-target coincidence limits for the new places. Iron and copper cascades use line lists from memory, rounded. The wall share uses the old wall curves.
+VARIANTS: 17 spectrum fits; 34 class x target time fits with 13 delays each; 4 forms x 3 arm sets x 8 shapes; 25 place shapes x 2; 6 cascade runs; 3 room runs (3e5, 2e5, 2e5 neutrons, own build of the metal binary with a scatter counter, Geant4 11.4.3). The hydrogen in the bars as best shape rests on the correction with h(t). Without the correction it is refuted (chi2 72) and the delayed beam is best (26). The correction was added after I saw that hydrogen falls at late times.
+CORRECTED before the end: the masses on the bars first used 2.5 cm thick bars; the model has 2.0 cm.
+FIGURE fig_moder.png  Left: missing hard pulses with 3He per beam neutron, before (open) and after (black) Geant4 is corrected with the measured hydrogen, and three neutron shapes. Middle: spectrum with 3He; the grey band is the window of the hydrogen step, and the red continuum fills most of the excess there. Right: coincidences of photons from different places against the missing pulses.
+SCRIPTS: cube.py, spec1.py, times.py, hnorm.py, place.py, shape2.py, need2.py, topo2.py, mix3.py, hand4.py, hist4.py, cas.sh, g4s.sh. Build: ~/.claude/jobs/22d6414e/tmp/moder/.

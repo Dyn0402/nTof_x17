@@ -38,3 +38,5 @@ from internal n_TOF documents (role `beamdoc`) stay out of this public repositor
 
 **Since 2026-12-29** `ntof_calorimetry/scint_cal.py` has a new default response of the plastics. The scripts in `roles/` were run with the old one: set
 `X17_SCINT_CAL=old` to reproduce them, otherwise they stop with an error.
+
+**Superseded by `../holistic4` (2026-12-29):** P(wall) after 25 ms (0.630, not 0.574) and the early ratios for 3–7 MeV (1.43 / 1.80 / 2.09 with lead, not 2.1–2.5).

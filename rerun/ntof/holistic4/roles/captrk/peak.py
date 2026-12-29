@@ -1,0 +1,21 @@
+"""peak.py -- the capture tracks that really come from the capsule: the crossing x on the capsule plane (|px| < 150 mm) of tracked own-trigger events per time bin, after the late part (12B + constant, scaled by rates.py's late fit) is subtracted, = Geant4 capture template (reconstruction errors added, position free) + smooth background (parabola). Rate per nominal pulse against the prediction: captures in the capsule's aluminium (capsflux.csv) x tracked triggers per capture (simcap) x reconstruction .895 A, .842 C -> peak.csv, fig_peak.png"""
+from rates import *; import os; sys.path.insert(0,'/home/dylan/PycharmProjects/nTof_x17'); import height as HT; from scipy.optimize import nnls; import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+E=np.r_[3,4,5,6,7,8,9,10,11,12,13,14,16,20,25.]; XB=np.arange(-150,151,10.); xc=(XB[1:]+XB[:-1])/2; REC=dict(A=.895,C=.842); CF=pd.read_csv('capsflux.csv'); SC_=pd.read_csv('simcap.csv').query("sample=='Al capture'").set_index('arm'); D=pd.read_csv('den.csv'); from ear2_beam import flux as FX
+n_,e_=FX.per_pulse(); tt=19.65/np.sqrt(2*np.sqrt(e_[1:]*e_[:-1])*1.602177e-19/1.674927e-27)*1e3; k0=(CF.cap_per_ms*(CF.hi-CF.lo))[(CF.lo>=8)&(CF.hi<=12)].sum()/(n_*tt)[(tt>8)&(tt<12)].sum()
+CF=pd.concat([pd.DataFrame([dict(lo=l,hi=l+1,cap_per_ms=k0*(n_*tt)[(tt>l)&(tt<l+1)].sum()) for l in range(3,8)]),CF]); RT=pd.read_csv('rates.csv').query("half=='all' and sel=='all'")
+d=pd.read_parquet('trk.parquet',columns=['tag','event_id','arm','x_local','tanx','ms','nrun','intensity_e10','trig_this_arm','point_like','q_total']); d=d[(d.arm!='D')&d.trig_this_arm&~d.point_like&(d.intensity_e10>50)]; O=[]; f,ax=plt.subplots(2,3,figsize=(9.6,6),sharex=True)
+for ia,a in enumerate('AC'):
+    g=d[d.arm==a].sort_values('q_total',ascending=False).drop_duplicates(['tag','event_id']); px=g.x_local-ZM*g.tanx; px-=np.median(px[g.ms.between(40,74)]); g=g.assign(px=px); c,x0,_=HT.simh('simtrk.parquet',a,8); cx=(c.x-x0)*(1 if True else 1); inall=len(c)
+    for cl in ('ded','par','both'):
+        q=g[(g.intensity_e10>=600)==(cl=='ded')] if cl!='both' else g; de=(q.intensity_e10>=600).to_numpy(); w=np.zeros(len(q))
+        for k,m in (('ded',de),('par',~de)): w[m]=1/live(k,q.ms.to_numpy()[m])[0]/eff(a,k,q.ms.to_numpy()[m])[0]
+        z=D[(D.arm==a)&(D.cls.isin([cl] if cl!='both' else ['ded','par']))]; P=z.drop_duplicates(['cls','odd']).protons.sum()/7e12; L=q.ms.between(34,74); hl=np.histogram(q.px[L],XB,weights=w[L])[0]; nl=w[L].sum()
+        r=RT[(RT.arm==a)&(RT.cls.isin([cl] if cl!='both' else ['ded','par']))]; Pc={k:D[(D.arm==a)&(D.cls==k)].drop_duplicates('odd').protons.sum()/7e12 for k in ('ded','par')}
+        for lo,hi in zip(E[:-1],E[1:]):
+            m=q.ms.between(lo,hi); h=np.histogram(q.px[m],XB,weights=w[m])[0]; v=np.histogram(q.px[m],XB,weights=w[m]**2)[0]; s=r[(r.lo>=lo)&(r.hi<=hi)]; late=sum((s.late*(s.hi-s.lo))*s.cls.map(Pc)); y=h-hl/nl*late; ev=np.sqrt(v+hl*(late/nl)**2+(.01*hl/nl*late)**2); best=None
+            for sh in np.arange(-8,8.1,1):
+                t=np.histogram(cx+sh,XB)[0]/inall; A=np.c_[t,np.ones(len(xc)),xc/100,(xc/100)**2]; W=1/ev; C=np.linalg.inv((A.T*W**2)@A); p=C@((A.T*W**2)@y); chi=(((y-A@p)/ev)**2).sum()
+                if best is None or chi<best[0]: best=(chi,sh,p,C[0,0]**.5,A)
+            chi,sh,p,e,A=best; k=1/P; ck=CF[(CF.lo>=lo)&(CF.hi<=hi)]; pred=(ck.cap_per_ms*(ck.hi-ck.lo)).sum()*SC_.tracked[a]/1e5*REC[a]; O.append(dict(arm=a,cls=cl,lo=lo,hi=hi,caps=p[0]*k,err=e*max(1,(chi/(len(xc)-5))**.5)*k,shift=sh,chi2=chi,total=y.sum()*k,share=p[0]/w[m].sum(),pred=pred))
+            if cl=='both' and (lo,hi) in ((8,9),(12,13),(16,20)): X=ax[ia,[8,12,16].index(int(lo))]; X.errorbar(xc,y*k*1e3,ev*k*1e3,fmt='o',ms=3,color='#2a6fbb'); X.plot(xc,A@p*k*1e3,color='#c44'); X.plot(xc,(A[:,1:]@p[1:])*k*1e3,color='#999',ls='--'); X.set_title(f'{a}, {lo:.0f}-{hi:.0f} ms',fontsize=10)
+O=pd.DataFrame(O); O['ratio']=O.caps/O.pred; O['rerr']=O.err/O.pred; O.to_csv(f"peak{os.environ.get('TAG','')}.csv",index=False); pd.set_option('display.width',200); print(O.round(4).to_string()); [x.set_xlabel('x where the track crosses the capsule plane (mm)',fontsize=8) for x in ax[1]]; [x.set_ylabel('tracks per 1000 pulses and 10 mm') for x in ax[:,0]]; f.tight_layout(); f.savefig(f"fig_peak{os.environ.get('TAG','')}.png",dpi=140)

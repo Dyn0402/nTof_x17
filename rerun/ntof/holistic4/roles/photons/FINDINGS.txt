@@ -1,0 +1,127 @@
+ROLE photons (round 4, second wave), 29 December 2026. Folder: /media/ucla/work/ntof_pass2/holistic4/photons/
+Question: are captures or their photons wrong in Geant4 for elements that ARE in the model? Numbers per 7e12 protons. Missing hard pulses (3-7 MeV, 1-20 ms, 8 bars, tube law of role response, confirmed by ref4c): none / B4C / 3He = 86 / 183 / 651 with lead, 125 / 223 / 692 without. [T] = depends on the tube law.
+
+ANSWER IN TEN LINES
+ 1. The idea fails. Cross sections, photon spectra, Bragg edges and photon correlations together carry at most ~6 / 4 / 3 % of the missing hard pulses beyond what xs had already corrected.
+ 2. Cross sections: the capture cross sections that Geant4 uses are right to 1-4 % at 25 meV for H Al Si Cr Fe Ni Cu Cl N, and keep the 1/v law from 1 meV to 4 eV. The files are the same in the production version for the five elements checked (H Al Si Fe Cu).
+ 3. Photons: Geant4 11.2.1 does not conserve energy per capture for Fe, Cu, Ni, Cr, Si, N, Cl, K. The weights of xs repair most of it and are already inside the missing numbers. They cannot create lines that 11.2.1 never emits (Cu 7.9 MeV). Repairing these tails adds 5 / 7 / 19 pulses and lowers the 7-9 MeV ratio from 2.35 / 2.5 / 2.7 to 2.1 / 2.0 / 2.3. [T]
+ 4. Aluminium: Geant4 without elastic scattering equals my own ray trace to 3 %. So the number of captures in the capsule follows from the assumed geometry, and not from a mistake of Geant4.
+ 5. Thermal scattering is not applied to aluminium, although a comment in PhysicsList.cc says so. Switching it on changes the captures in the capsule by -.8 +- .9 %.
+ 6. The contradiction on the capsule: NEITHER number may be quoted as it stands. The holistic2 result (0.9 +- 0.2, "agrees") is void. The round 4 result (1.6-1.8) stands or falls with the early tracking efficiency. My value is 1.5 +- .3 at 5-12 ms.
+ 7. New element fit [T], three targets together, hydrogen free, gain, bend and width free inside their errors: the extra pulses look like iron, copper or chlorine (manganese is marginal). Aluminium, nickel, chromium, nitrogen, silicon and the Geant4 mixture are rejected.
+ 8. Therefore "all captures but hydrogen are 1.7-2.1 times too few" is not a good description. Aluminium can make at most ~20-30 % of the extra pulses.
+ 9. The allowed elements fail on size or topology. Iron needs 390 / 780 / 730 kg at 0.57 m, copper 310 / 610 / 570 kg, manganese 70 / 140 / 130 kg. The model has 23 kg of iron and 5 kg of copper within 1 m. Chlorine needs only 19 / 39 / 36 kg there, but role hard refuted it as the main cause with the coincidences between bars.
+10. The missing hard pulses stay unexplained. The wording of the limit is at the end of this file.
+
+TABLE: WHAT EACH EFFECT CAN CARRY (carry.csv)
+ effect | missing hard pulses none / B4C / 3He | share with lead | share without lead | capsule tracks (ratio 1.63 at 5-8, 1.74 at 8-12 ms) | kind
+ capture cross sections | 0 +- 4 / 4 / 12 | 0 +- 5 / 2 / 2 % | 0 +- 3 / 2 / 2 % | 0 +- 2 % | simulated against tables
+ photon spectra, xs weights | 13 / 14 / 34, ALREADY inside the missing numbers | - | - | 0 (measured cascade is used) | simulated with ENSDF
+ photon tails, new | 5+-2 / 7+-2 / 19+-6 | 6 / 4 / 3 % | 4 / 3 / 3 % | 0 | simulated with ENSDF [T]
+ two photons of one capture in one bar | < 2 / 2 / 6 | < 1-2 % | < 1-2 % | - | estimated by hand
+ Bragg edges in Al | 0 +- 2 / 2 / 5 | < 2 % | < 2 % | -.8 +- .9 % | capsule simulated, frame inferred
+ capture excess of the capsule | 0 / 0 / 18 +- 11 | 0 / 0 / 3 % | 0 / 0 / 3 % | - | inferred from 1.5 +- .3 and ref4b's 36 pulses
+ early tracking efficiency | - | - | - | x .89 (5-8), x .85 (8-12), +- .08-.12 | measured, hb.py
+ capsule-beam offset, +-2 mm | none | 0 | 0 | +-17 % alone, ~+-10 % if the 12B yield is kept | ray trace
+ nose with 2 mm more Al | none | 0 | 0 | +24 % (A), +30 % (C), +-5 % | simulated; the thickness is not documented, no evidence for it
+ 5.5 mm fibre in front of the nose | none | 0 | 0 | -7 +- 5 % (A), -3 +- 4 % (C) | simulated; my expectation of +10-40 % is refuted
+
+THE CONTRADICTION ON THE CAPSULE CAPTURES, FACTOR BY FACTOR (contra3.py, cc2.py, contra2.py, eph.py; fig_contradiction.png)
+ Scripts: holistic2/ephys/dca.py, hard.py, g4cap.py, g4sel.py (0.9) and holistic4/captrk/peak.py, simcap.py, capsflux.csv, ref4b/caps.py (1.6-1.8).
+ DATA, tracks per pulse                             A 5-8   A 8-12   C 5-8   C 8-12 ms
+  holistic2, published                               .350    .164     .473    .216
+  level under the peak: flat only (it averaged with a straight line that rises towards the axis)  .387 .171 .545 .249
+  |px| < 40 mm instead of distance < 30 mm           .439    .195     .629    .286
+  early efficiency of r5 instead of acc_blocked      .624    .386     .860    .512     <- the largest step
+  all arrival times instead of a +-120 ns window     .651    .421     .985    .614
+  ref4b (stage3_r5, its live fraction; not split further)  .793  .539  1.076  .700
+  captrk (area of a template, also beyond 40 mm)     .853    .593    1.141    .758
+ Why the efficiency weighs so much: it multiplies ALL tracks near the axis, and 12B is 2 to 3 times larger than the captures. 5 % in the efficiency moves the net captures by 11-19 %.
+ GEANT4
+  captures in the capsule per beam neutron, 1 meV-2 eV | 2.26e-3 (holistic2 sample) against 1.15e-3 (captrk), x 1/1.96 | the old sample has a beam offset of 6 mm instead of 12.95 mm, and the drawn liner. Same build, 5e5 neutrons each
+  tracked triggers per 1e5 captures | A 11.0, C 17.2 against 20.3, 35.4, x 1.8-2.1 | the rear sheet stops electrons in the old sample; the trigger edges are older too (not separated)
+  reconstruction | .81 / .67 against .895 / .842, x 1.10 / 1.26
+  flux: x .97 (flux.py). Neutrons scattered back by the room: x 1.16, only in round 4.
+  prediction 5-8 / 8-12 ms: A .336 / .187 against .437 / .271; C .504 / .295 against .707 / .440 (inside 40 mm)
+  So two errors of the old sample, sheet and offset, cancelled each other by accident.
+ Time window: the same in both (12B lifetime fixed at 29.14 ms, late fit from 34 or 35 ms). The 12B parts agree to 5 % (A 5-8: 1.39 in both, inside 40 mm).
+ What each measures: holistic2 measured the captures with an efficiency of ~.98 and divided by a wrong simulation. Round 4 divides by the right geometry, and assumes the r5 table (.85-.95).
+ TEST OF THE TABLE WITHOUT CAPTURES (hb.py): capsule tracks with more than 8 MeV in the plastic are 12B electrons. Their rate at 5-12 ms (parasitic) or 8-12 ms (dedicated) against the 12B decay gives the efficiency: .977 +- .048 and .911 +- .044, where the table has .917 and .883. Together the efficiency is 1.047 +- .036 times the table. I had expected 1.00 or 1.07; the test cannot separate the two. The value moves from 1.13 to .84-1.14 between cuts of 7 and 9 MeV.
+ RESULT, data / Geant4, A + C | table r5: 1.63 (5-8 ms), 1.74 (8-12 ms) | my efficiency: 1.45, 1.48 | no efficiency correction at all: 1.19, .90.
+  Error of 1.5: efficiency .13-.20, offset .15, plastic scale and reconstruction .15, together ~.3. An excess is likely (1.7 sigma), not established.
+  I do not reproduce ref4b's sentence "even with no correction at all the parasitic ratio stays >= 1.35". My count with ref4b's own code gives 1.19 at 5-8 and 1.10 at 8-12 ms.
+ A warning on the old JSON files: "cap.ncapture_wall_al" counts only neutrons whose straight line crosses the DRAWN capsule. For a moved capsule it is 2.3 times too small.
+ WHERE THE VOID STATEMENT IS REPEATED (repo /home/dylan/PycharmProjects/nTof_x17, not edited by me)
+  HANDOFF.md:118 | rerun/ntof/holistic2/make_report.py:78 | rerun/ntof/holistic2/report.html:23 | rerun/ntof/holistic2/roles/ephys/FINDINGS.txt:11 and 23
+  rerun/ntof/overview_2026-12-27/template.html:59, 221, 372 and ntof-week-december-2026.html:59, 221, 372
+  Site copy: /home/dylan/PycharmProjects/dylan-cern-site/pages/notes/ and notes/ntof-week-december-2026.html (I did not check whether the online page is the same)
+  Auto-memory: ntof-round2-results.md line 19. Work folder: holistic3/BRIEF.txt:13, holistic2/BOARD.txt:726.
+  The second half, "the missing captures happen outside the capsule", stays true for the plastic pulses: the capsule can carry ~3 % of them, and they are missing without target too.
+
+NEW ELEMENT FIT [T] (elspec.py, elfit.py, elfinal.py, elmix.py; fig_elfit.png)
+ Data: data() of response/early2.py, reproduced (1.44 / 1.82 / 2.14 at 3-7 MeV). Three targets together, sum of 8 bars, 0.5 MeV bins to 10 MeV. Hydrogen and the extra source are free per target. Nuisances with ref4c's errors: common gain 2.5 %, 1 % per target, bend 1.5 % at 8 MeV, width 15 %.
+ The photon response is a new Geant4 run for a 2 cm bar in an isotropic field. The older one of xs is for a 5 cm slab. On aluminium it gives .204 of the 3-7 MeV pulses above 5 MeV, and the full room simulation gives .197. Normal incidence gives .139 and is excluded by this check.
+ chi2 (final fit) | from 3 MeV, 3 % bins, ndf 36 | from 3 MeV, 5 % | from 1 MeV, 3 %, ndf 48 | from 1 MeV, 5 % | verdict
+  iron        25 | 20 | 44 | 33 | allowed (gain -2 to +2 %)
+  copper      26 | 21 | 47 | 35 | allowed (gain -3 to +2 %)
+  chlorine    26 | 20 | 28 | 22 | allowed (needs gain +4 to +5 %, 1.6-1.9 sigma)
+  manganese   48 | 35 | 59 | 39 | marginal (gain +4 to +6 %)
+  chromium    89 | 70 | 144 | 110 | rejected
+  nickel      91 | 70 | 146 | 111 | rejected
+  Geant4 mixture of all but hydrogen  112 | 78 | 131 | 85 | rejected (needs gain +4 to +8 %)
+  nitrogen   132 | 113 | 206 | 154 | rejected
+  aluminium  161 | 107 | 191 | 118 | rejected
+  silicon    186 | 140 | 271 | 179 | rejected
+  nothing    759 | 503 | 1190 | 704 | rejected
+ ref4c warns that the step from 3-7 to 7-9 MeV alone cannot choose an element, because the scale moves it. This fit frees the scale. What rejects aluminium and the mixture is the shape at 5-7 MeV: they lie 10-25 % below the data there and above the data at 3-4 MeV.
+ THE CHOICE I FIXED BEFORE THE FIT gave another answer: with xs's weights, xs-like errors and all bins from 1 MeV, only chlorine passed (37 for 48; iron 96, copper 116). Iron and copper pass at 5 % (51, 63 for 48), above 3 MeV (32, 45 for 36), and with ref4c's bend and width. So their acceptance rests on nuisances that I added after the first look. The rejection of aluminium and of the mixture holds in every one of the variants.
+ Mixtures of two: aluminium share of the extra pulses < ~.2 with iron, < ~.1 with chlorine (chi2 + 9, from 3 MeV); from 1 MeV iron prefers .3-.4. I quote < .3.
+ Looks: 10 sources x (1 primary + 13 variants), 66 two-source fits, 10 sources x 4 final fits, 3 checks without lead. About 250 fits, 10 of them fixed beforehand.
+ SIZE (elneed.csv), from ../metal: 130 kg of steel at 0.57 m gives 28.6 / 30.6 / 116 pulses. Scaled with cross section and photons per capture, kg needed for none / B4C / 3He:
+  Fe 390 / 780 / 730 | Cu 310 / 610 / 570 | Mn 70 / 140 / 130 | Cl 19 / 39 / 36 | Al 2150 / 4280 / 4010. Closer in the numbers shrink (role hard: on the bars Fe 12, Cu 9, Mn 2, Cl .55, Al 61 kg, for 589 pulses).
+
+PHOTONS PER CAPTURE, EVENT BY EVENT (evsum.py, evsum.csv; 50,000 captures each, N only 1,941, B only 8)
+ el | 11.2.1: energy sum / Q, share of events within 2 % of Q, photons per capture, photons > 3.2 MeV | ENSDF: photons, photons > 3.2 MeV, sum / Q
+  Al (measured cascade) 1.00, 100 %, 1.87, 1.17 | 2.14, 1.12, .97
+  Fe .72, 31 %, 2.02, .73 | 1.73, 1.07, 1.02          Cu .92, 48 %, 7.31, .63 | 2.29, 1.05, 1.00
+  Ni .77, 53 %, 2.06, .75 | 1.63, 1.04, 1.00          Cr .89, 5 %, 3.00, .93 | 2.00, .93, .89
+  Si 1.24, 43 %, 2.26, 1.80 | 2.18, 1.66, 1.01        N 1.25, 39 %, 2.28, 1.90 | 2.14, 1.72, 1.00
+  Cl 1.18, 27 %, 2.78, 1.19 | 2.78, 1.01, 1.00        K .76, 8 %, 3.95, .58 | 3.70, 1.05, 1.01
+ The model holds no chlorine. Boron makes almost no capture photons beyond the 478 keV line.
+ Beyond xs: (a) the energy is checked in every event and not only on average; (b) the isotope cross sections that xs had typed in are checked against the NIST table and agree, natural sums within 3 % (iso_xs.py; 29Si .119 against .101 has no effect); (c) the photon response is for the real bar; (d) the tails that weights cannot create are quantified; (e) correlations are bounded: a second hard photon follows in 2-50 % of the captures, and it hits the same bar in < 1 % of the cases (estimate).
+ The IAEA PGAA pages refuse automatic reading, so I did not use them. The evaluated data are ENSDF thermal-capture sets (downloaded by xs, read by me).
+
+CAPTURES BY ELEMENT WITHOUT GEANT4 (field.py, field.csv)
+ Captures divided by (atoms x thermal cross section) give the fluence that a part sees, in neutrons per cm2 at 2200 m/s, none / B4C / 3He:
+  hydrogen in the plastics 27 / 37 / 179 | aluminium of the mechanics (32.8 kg) 18 / 21 / 79 | aluminium parts at .3-1 m 15 / 18 / 55 | heavy iron parts at .6-1 m 3 / 3 / 8 | steel 12 / 14 / 29 | copper at .6-1 m - / 10 / 41
+ My expectation (within 30 %) FAILED: aluminium sees .67 / .57 / .44 of the fluence of the plastics. The plastics slow neutrons down themselves and stand next to the liquids, and thick iron shields itself. So hydrogen in the plastics does not fix the field at the metal. This test cannot exclude a factor 1.8 in the metal. The spectrum excludes it for aluminium.
+ Masses and compositions: natural isotopes everywhere (NIST elements). 30 brackets (.54 kg) are left out. The dimensions of the nose of the capsule are not documented: the published radii were used with the drawn lengths, and no photo shows the nose.
+
+MAIN RESULTS
+ what | size +- error | kind | consequence | script
+ capture cross sections at 25 meV | 1-4 % from the tables | simulated / tabulated | no lever | xsp.cc, g4_xs.csv
+ 27Al captures, Geant4 without scattering / ray trace | .98-1.00 | simulated / own calculation | the transport is right | capray.py, nv.py, fig_captures.png
+ Al with Bragg edges | .992 +- .009 | simulated | harmless | nv.py
+ offset 12.95 -> 10.4 mm | captures +21-25 %, 12B +16 % | own calculation | quote captures relative to 12B | offs.py, offs.txt
+ efficiency / r5 table at 5-12 ms | 1.047 +- .036 | measured | capsule excess 1.63-1.74 -> 1.45-1.48 | hb.py
+ tails of the photon spectra | +5 / 7 / 19 pulses | simulated [T] | small | elfit.py
+ elements allowed | Fe, Cu, Cl, (Mn) | inferred [T] | aluminium and "everything x 2" rejected | elfinal.py
+
+WORDING OF THE LIMIT
+ "Between 1 and 20 ms the plastic counters see 1.4, 1.8 and 2.1 times as many pulses of 3-7 MeV as Geant4 predicts without target, with B4C and with 3He. Wrong capture cross sections, wrong photon spectra and the scattering in aluminium do not explain this. After the photon spectra are corrected, they carry less than about 10 % of the missing pulses. The spectrum of the missing pulses is harder than that of aluminium and of the simulated mixture. It is consistent with captures in iron, copper or chlorine, but the amount of iron or copper that would be needed is far larger than the known equipment, and chlorine disagrees with the coincidences. The tracks from the capsule show 1.5 +- 0.3 times the predicted captures between 5 and 12 ms. This error is dominated by the tracking efficiency, so an excess is not established. We have no explanation for the missing pulses."
+
+OPEN POINTS, RANKED (existing material only)
+ 1. The early tracking efficiency decides the capsule excess. Test: 12B electrons above 8 MeV with the tube law, in both views and with D, in finer steps of time. It must reach 2 % to settle the question.
+ 2. Elements: repeat the fit bar by bar and in two slices of time (elspec.npz holds both). Iron must fit all bars with one distance.
+ 3. Iron and copper captured by neutrons slowed down in the walls: the simulation has 594,000 iron and 71,000 copper captures in the hall with 3He. Their pulse yield is small. Test: which hall parts could supply 40,000 more captures seen by the bars; needs the capture tables of the room runs only.
+ 4. The nose of the capsule: 2 mm more aluminium would give +24-30 %. Test: search the published papers and drawings for the length of the liner's nose.
+ 5. The comment in PhysicsList.cc on al_metal is wrong and should be corrected.
+
+NOT DONE: no condor job and none requested. No full room run with corrected cascades. Fe, Ni, Cr, N, Cl and K capture files were not compared between the two Geant4 data sets one by one. The effect of the sheet and of the older edges in the holistic2 sample was not separated. The tracks were not redone with the tube-law edges (C2 moves from 2.38 to 2.50 MeV).
+VARIANTS: 6 capsule geometries in Geant4, ~30 ray traces, 5 data definitions and 6 inputs for the contradiction, 8 energy cuts x 3 halves for the efficiency, ~250 spectrum fits.
+SIDE EFFECT, repaired: my script nveph.sh first wrote four files into captrk's build area ~/.claude/jobs/22d6414e/tmp/captrk/run (eph.log, eph_t0.root, full.log, full_t0.root). They were new names, nothing was overwritten, and I moved them to my own area.
+
+FIGURES
+ fig_contradiction.png  Left: capture tracks from the capsule, step by step from holistic2 to round 4. Right: data / Geant4 against the assumed efficiency; the grey band is my measurement with 12B electrons.
+ fig_captures.png       27Al captures in the capsule against neutron energy: Geant4 variants and the ray trace.
+ fig_elfit.png          Data over best fit for five sources and three targets, from 3 MeV. Aluminium and the mixture miss the data at 5-7 MeV.

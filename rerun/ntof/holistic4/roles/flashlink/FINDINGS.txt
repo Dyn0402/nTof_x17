@@ -1,0 +1,74 @@
+FLASHLINK - is the missing gamma-flash charge the same problem as the missing early plastic pulses?            29 December 2026
+Charges are primary electrons in the drift gas per chamber and per pulse of 8.5e12 protons. Early pulses are per 7e12 protons in 8 bars, 1 to 20 ms.
+Soft = 1-1.75 MeV, hard = 3-7 MeV. "Outside field" = all particles that reach the set-up outside the neutron beam. f = factor on the simulated outside field.
+
+ANSWER IN TEN LINES
+ 1  I find no single common cause for the two deficits. With a target the main parts are different problems. Without a target a common part is not excluded by our own data, but it contradicts the measured dose.
+ 2  The flash misses an amount of charge that is the same with and without a target: 10e6 electrons (4 to 27e6), from target ratios that do not use the gas gain. The early hard pulses miss 137 / 230 / 647 (none / B4C / 3He), so that lack grows with the target.
+ 3  To repair the flash, the outside field must be 5 times stronger (3 to 12). It is made of neutrons above 10 MeV and arrives 50-200 ns after the first photons.
+ 4  Without target and without lead, the early pulses ask for f = 5.0 (4.4-5.7), which agrees with the flash. With the lead they ask for 1.5 (1.3-1.6), which does not agree.
+ 5  The same field does not repair the targets: without lead B4C needs f = 8 and 3He f = 17, and the fits are bad (chi2 26 and 28 for 5). At f = 5, hard 3He pulses stay at 0.53 of the data.
+ [line left out: it quotes an internal document]
+ 7  Lead in the lower pipe is not the repair of the flash. It was already in the flash simulation, and without it the neutrons above 10 MeV change by -2 +- 5 %. It only adds neutrons of 0.1-10 MeV (x17), which make about 6 % of the flash charge.
+ 8  Measured side: two errors nearly cancel. The quoted 142 / 99 nC belong to 7.1e12 protons and not to 8.5e12 (x1.2). The HV current grows faster than the gas gain and is 1.32 (A) and 1.34 (C) too high at the working voltages.
+ 9  New ratio simulated / measured: 0.27 without target (0.15-0.44), 0.36 with B4C (0.20-0.49), 0.45 with the 3He capsule (0.26-0.60). The board thickness, the new mesh and the arm mechanics change the simulation by less than its error of ~10 %.
+10  The cause of the missing flash charge stays open. A measured charge that is a factor 2 too high is not proven for A and C, but chamber D shows that the method can fail by a factor 5.
+
+TABLE
+what                                               | size +- error                               | status              | consequence                                       | script or source
+flash charge A / C, 3He, per 8.5e12 p              | 170 / 121 nC (was 142 / 99)                 | measured            | wrong proton number in synthesis/budget.py:29     | flash_charge_all_subruns.csv (run_158: 7.1e12 p)
+HV charge over gain, working point / 460-510 V     | A 1.32, C 1.34                              | measured            | part of the current is not gas gain               | fig_gain.py, fig_gain.png
+the same from clusters in run_161, 510 -> 540 V    | 1.2 (1.0-1.35)                              | measured            | agrees, without Garfield                          | gainv.py, gainslope.py, gainslope.csv
+primaries measured: 3He / B4C / none               | 28 (21-50) / 23 (17-41) / 18 (11-32) e6     | measured + inferred | none and B4C are 3He times the measured ratios    | link.py, link.csv
+primaries simulated: 3He / B4C / none              | 12.8 / 8.3 / 4.9 e6 (+-5 / 7 / 7 % stat)    | simulated           | x0.86 (measured flux) included                    | red.py, link.py
+   of these from the outside field                 | 3.5 / 3.4 / 3.1 e6 (+-0.3-0.4)              | simulated           | does not depend on the target                     | red.py
+beam neutrons below 1 keV with 3He                 | 0.7 +- 0.3 e6                               | simulated           | the slow current is not the missing charge        | slowps.py, red.py slow_he
+board 1.70 mm / 0.53 mm                            | none 6.2+-.5 / 5.9+-.5; 3He 17.2+-1.2 / 18.0+-1.5 | simulated     | refuted as cause (before x0.86, December pose)    | red.py b170_*, b053_*
+arm mechanics (no rear sheet) / bare chambers      | none 5.7 +- .4 / 5.8 +- .5                  | simulated           | refuted as cause                                  | red.py m_none, h_none
+room around the arms, outside field only           | 6.1 +- 2.9 against 3.7 +- .35               | simulated           | not decided: one event is 45 % of the sum         | red.py r_nonefield
+fall of the charge with height, no target          | +2 +- 6 % per 10 cm (December: -12 +- 2)    | simulated           | agrees with flat data; the old error was too small | slope.py
+missing charge from target ratios only             | 10.5e6 (3.8-27); zero is at chi2 4.2 for 2  | inferred            | additive, ~2 sigma; left-over scale 1.2           | additive.py, fig_budget.png
+gas dose without target, measured / simulated      | 11.5 (7-20) / 3.1 nGy                       | inferred            | kerma of the simulated field is 3.6: G4 is consistent | dose_link.py (coefficients from memory)
+lead insert in / out: n 0.1-10 MeV                 | 128 +- 4 / 7.5 +- 1 per cm2                 | simulated           | early pulses change, flash does not               | conv_noins.py, noins.csv
+lead insert in / out: n > 10 MeV                   | 103 +- 3.5 / 101 +- 3.4 per cm2             | simulated           | as above                                          | conv_noins.py, noins.csv
+early pulses of the outside field, none            | soft 128 / 43, hard 62 / 22 (lead / no lead) | simulated          | 82-96 % start from neutrons > 10 MeV below the lead | edge_split.py, edge_split.csv
+f from early pulses, no target                     | no lead 5.0 (4.4-5.7); lead 1.5 (1.3-1.6)   | inferred            | chi2 18 and 20 for 5                              | fitf.py, fitf.csv
+f from the flash, none / B4C / 3He                 | 5.3 (3.0-9.7) / 5.3 / 5.4 (3.4-11.7)        | inferred            | one measurement plus two ratios, not three tests  | link.py, fig_link.png
+
+THE HYPOTHESES
+H1 one outside field, scaled. With a target: REFUTED as the only cause (B4C and 3He need more, with bad fits). Without target: possible only without lead, and only if n_TOF's dose does not apply to our place. Not established.
+H2 the measured charge is wrong by 2. Not shown. The correction for the current is 1.3 and is already used. The gain has +35 / -25 %. With the additive charge of line 2 a scale of 1.2 is left, which is inside this error.
+   Chamber D gives 5 times the primaries of A in the same field, so the HV-current method can fail. A, B and C agree with each other.
+H3 board, mesh, mechanics: REFUTED.  H4 slow neutrons in the long current: REFUTED (0.7e6).  H5 lead for the flash: REFUTED in the simulation, which already contained it.
+[line left out: it quotes an internal document]
+
+THE LEAD IN THE LOWER PIPE
+The flash cannot decide it, because it hardly sees neutrons below 10 MeV. The early pulses without target prefer the lead only if the size of the simulated field is trusted: chi2 28 with lead and 76 without, for f = 1.
+If f is free, both fit equally (20 and 18). So the preference is conditional. It is not a proof that the lead existed. Only a person who knows the pipe can settle it.
+
+FIGURES
+fig_gain.png    Left: run_161, only chamber A was scanned. The flash charge rises faster than the clusters of particles and than the Garfield gain. Chamber C at fixed voltage is the control. Right: flash charge / Garfield gain
+                against voltage, set to 1 at 460-510 V. It leaves 1 above 510 V. Dotted lines are the working voltages.
+fig_budget.png  Left: simulated and measured primaries for the three targets. Points for B4C and no target are the 3He point times measured ratios. Right: chi2 of the two target ratios against a missing charge that is the same for all targets.
+fig_link.png    Factor f that each observable needs. One cause would give one value. The green band is f < 2, which I chose as the range where the dose stays within twice the measured one.
+
+OPEN POINTS, RANKED, WITH THE TEST ON EXISTING MATERIAL
+[line left out: it quotes an internal document]
+2  Was the lead mounted? A person.
+3  Where does the charge of the current that is not gas gain come from? Test: HV current against DREAM strip charge below 500 V, sub-run by sub-run, in the low-gain runs. The drop to the plateau in fig_gain.png uses Garfield as the scale.
+4  Room around the arms for the flash. Test: the run r_nonefield with 10 times the events (~3.5 h on one core on the desktop, no campaign needed).
+
+CORRECTIONS TO PROPOSE IN THE REPO (nothing changed by me)
+- ntof_gamma_flash/synthesis/budget.py:29 and abs_gain: 142 / 99 nC are for 7.1e12 protons. Per 8.5e12 they are 170 / 121 nC. Add the factor 1/1.33 for the current.
+- ntof_gamma_flash/README.md "Open" and g4/FINDINGS.md: the fall with height is not significant. The error of 2 % did not contain the scatter between the chambers.
+- out/hall_g4/station_phase_space_ours_shielding.npy was made again on 28 December with the right proton number. g4/hall_ps/station_ps.txt still has the old weights and needs x0.5. The same name for two scales is a trap.
+
+NOT DONE
+- "No lead" was run only without target by role room, and I use it for all targets. A full early-pulse run with f = 5 was not made; I scale.
+- The run without lead has 10 % of the primaries of the old production (45,000). I stopped it, the 1.70 mm board repeat and the rest of the no-lead slices for time. The effect of the lead on the flash is taken from the fluence, not from a chamber run.
+- Runs with room and capsule or B4C were stopped (too slow). The Pb filter (0.79 measured, 0.75-0.85 from the earlier simulation) and the lead pile (0.995 +- 0.05) were not simulated again.
+- The time argument (measured strip edge 110 ns, simulated 85 ns) depends on cable delays of +-50 ns. I do not use it as a test.
+- Dose and kerma coefficients are typed from memory (+-20 %).
+
+VARIANTS TRIED: 9 Geant4 set-ups, 1 hall run, 6 estimators of the gain slope, 8 fits of f, 1 additive model. About 25 looks. The agreement in line 4 is one of four comparisons and has no independent half to confirm it.
+Geant4 outputs: out/. Build: /home/dylan/.claude/jobs/22d6414e/tmp/flashlink/m (local merge, never pushed).

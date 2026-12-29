@@ -1,0 +1,3 @@
+"""topo2.py -- topology of iron and copper cascades born on the bars, the walls, the liquid vessel, the glass of the liquid PMT (tube-law resolution not needed: same digitiser as hard/topo.py) -> topo2.csv"""
+import os,sys; sys.path.insert(0,'../hard'); here=os.getcwd(); s=open('../hard/topo.py').read(); s=s[:s.index("for t,n in")]+"for t,n in (('f_bar',4e5),('u_bar',4e5),('f_wall',4e5),('f_ls',4e5),('f_glass',2e5),('u_world',7e5)):"+s[s.index("c_cap',3e5)):")+len("c_cap',3e5)):"):]
+os.chdir('../hard'); s=s.replace("f'sim/{t}_singles.csv'","f'../moder/sim/{t}_singles.csv'").replace("'topo.csv'","'../moder/topo2.csv'"); exec(s)

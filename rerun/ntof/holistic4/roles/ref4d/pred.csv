@@ -1,0 +1,16 @@
+region,model,seen,expected,err,p_low,p_high
+sig129-164.5,12B only,7,11.8,2.5,0.1559,0.9043
+sig129-164.5,"12B + captures by single tracks, no Al pairs",7,15.2,3.3,0.048,0.9737
+sig129-164.5,same + Al pairs,7,20.9,4.3,0.0067,0.9969
+sig129-164.5,"side band >164.5 scale, no Al pairs",7,21.0,5.1,0.0085,0.9958
+sig129-164.5,same + Al pairs,7,26.6,5.8,0.0011,0.9995
+sig>164.5,12B only,41,19.7,3.5,0.9995,0.0008
+sig>164.5,"12B + captures by single tracks, no Al pairs",41,25.6,4.6,0.9829,0.022
+sig>164.5,same + Al pairs,41,28.6,4.8,0.9555,0.0582
+sig>164.5,"side band >164.5 scale, no Al pairs",41,35.3,7.2,0.761,0.2698
+sig>164.5,same + Al pairs,41,38.3,7.4,0.6546,0.3827
+sb129-164.5,12B only,60,35.5,4.4,0.9985,0.0019
+sb129-164.5,"12B + captures by single tracks, no Al pairs",60,46.3,5.8,0.9364,0.0769
+sb129-164.5,same + Al pairs,60,56.9,7.8,0.6441,0.3907
+sb129-164.5,"side band >164.5 scale, no Al pairs",60,64.0,10.2,0.4164,0.6153
+sb129-164.5,same + Al pairs,60,74.6,11.4,0.1623,0.8562

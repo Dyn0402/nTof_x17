@@ -1,0 +1,12 @@
+candidate,none_%,B4C_%,3He_%,what_limits_it
+more scattering at the target,<10,<10,<9,hydrogen 1.03 +- .04 with 3He; more neutrons raise hydrogen by the same factor
+iron on the bars,,,<22,needs 5-8 kg; other bar of the arm fires 2.7 % against 1.45 +- .17 %
+copper on the bars,,,<40,needs 4-6 kg; same coincidences
+chlorine on the bars,,,<15,.25-.4 kg would be enough; coincidences
+iron on the liquid cells,0,,<13,needs 42 kg; no cells without target
+iron on the walls,0,0,0,coincidences allow it; needs 12-22 kg; time shape refuted (chi2 116 for 24)
+PMT shields and bases,<8,<3,<3,role metal: 20 kg give 7 / 5 / 21
+photon tails,6,4,3,role photons
+PVC jackets of all cables,44,23,23,role hard; material not documented; not excluded
+documented or photographed metal additions,42,21,17,role metal; mostly assumed doublings
+far iron and copper,0,0,0,role hallfe; time shape and number of neutrons

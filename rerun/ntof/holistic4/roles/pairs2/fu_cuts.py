@@ -1,0 +1,12 @@
+"""fu_cuts.py -- E2: A-C pairs, vertex < 20 mm (signal) and 30-60 mm (side band), 129.1-164.5 deg and above, early (8-26 ms) and late: number with all cuts, and extra pairs when one cut is dropped. d_early concerns D only, b_box B only (neither enters A-C) -> fu_cuts.csv"""
+import numpy as np,pandas as pd,glob; from lib import ZERO
+P=pd.read_parquet('fu/cache/pairs_beam.parquet'); P=P[P.pair=='AC'].copy(); S=pd.concat([pd.read_parquet(f,columns=['run','sub','event_id','tag','arm','track_id','F_point_like','F_corner_fake','F_low_charge','F_censored_window']) for f in glob.glob('fu/cache/sel/*.parquet')],ignore_index=True)
+k=['run','sub','event_id','tag','arm','track_id']; n0=len(P)
+for i in '12': P=P.merge(S.rename(columns={'arm':'arm'+i,'track_id':'track_id'+i,**{c:c+i for c in S if c[:2]=='F_'}}),on=['run','sub','event_id','tag','arm'+i,'track_id'+i],how='left')
+assert len(P)==n0; z=ZERO['AC']; P['late']=(P.y2-P.y1)+np.where(P.arm1<P.arm2,z,-z); e=np.sqrt(P.t_arr_err_ns2.fillna(60)**2+400); C={c:~(P['F_'+c+'1'].fillna(False).astype(bool)|P['F_'+c+'2'].fillna(False).astype(bool)) for c in ('point_like','corner_fake','low_charge')}
+C['wall time +-8 ns']=P.late.abs()<8; C['arrival time']=(P.t_arr_ns2-P.late).abs()<2.5*e; C['doca < 20 mm']=P.doca<20; C['|vy| < 45 mm']=P.vy.abs()<45; P['id']=P.run.astype(str)+P['sub']+P.pid.astype(str); O=[]
+def cnt(m,per,reg,a): q=P[m&(P.ms.between(8,26) if per=='early' else P.ms.between(26,76))&(P.vax<20 if reg=='signal' else P.vax.between(30,60))&(P.open.between(129.1,164.5) if a=='region' else P.open>164.5)]; return q.drop_duplicates('id').shape[0]
+allc=np.logical_and.reduce(list(C.values()))
+sets=[('all cuts',allc)]+[('without '+c,np.logical_and.reduce([v for k2,v in C.items() if k2!=c])) for c in C]+[('no wall signal needed, no time cut',np.logical_and.reduce([v for k2,v in C.items() if k2 not in('wall time +-8 ns','arrival time')])),('no quality flags',np.logical_and.reduce([v for k2,v in C.items() if k2 not in('point_like','corner_fake','low_charge')])),('no censored window',allc&~P.F_censored_window1.fillna(False).astype(bool)&~P.F_censored_window2.fillna(False).astype(bool))]
+for nm,m in sets: O.append(dict(cut=nm,**{f'{p} {r} {a}':cnt(m,p,r,a) for p in('early','late') for r in('signal','side') for a in('region','above')}))
+O=pd.DataFrame(O); O.to_csv('fu_cuts.csv',index=False); pd.set_option('display.width',230); print(O.to_string())

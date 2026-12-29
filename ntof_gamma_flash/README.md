@@ -183,3 +183,9 @@ of the board" becomes 1.0 to 2.7 times. (3) Line 802 and line 809: the predictio
 "agrees with the prediction" stays true. (4) The pad capture of 0.85 (lines 584 and 819) moves with the new kernels. The
 drain time of 17 ms, the 58 ± 17 ms, the extrapolation of 9 % and 5 % at 1 ms, the gas gain and the number of primary electrons
 do not change.
+
+## Corrections of 2026-12-29 (`rerun/ntof/holistic4/roles/flashlink/`), not yet applied to the code
+- The charges of 142 nC (A) and 99 nC (C) in `synthesis/budget.py` belong to pulses of 7.1e12 protons, not 8.5e12. Per 8.5e12 they are about 170 and 121 nC.
+- The HV supply current is 1.3 ± 0.15 times the avalanche charge. Both factors nearly cancel (1.20 / 1.3), so the measured primary charge changes by less than its error.
+- The fall of the simulated charge with height is not significant (+2 ± 6 % per 10 cm).
+- `station_phase_space_ours_shielding.npy` has the right proton number; `g4/hall_ps/station_ps.txt` still needs a factor 0.5. Do not mix them.

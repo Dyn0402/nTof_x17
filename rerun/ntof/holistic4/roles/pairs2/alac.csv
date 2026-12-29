@@ -1,0 +1,9 @@
+trigger,reg,lo,hi,events,per_tracked_trigger
+C,sig,100,110,1,0.0
+C,sig,110,150,1,0.0
+C,sig,150,180,1,0.0
+C,sig,100,180,1,0.0
+C,sb,100,110,1,0.0
+C,sb,110,150,1,0.0
+C,sb,150,180,1,0.0
+C,sb,100,180,1,0.0

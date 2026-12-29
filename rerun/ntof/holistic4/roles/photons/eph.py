@@ -1,0 +1,5 @@
+"""eph.py -- captures in the capsule's aluminium per beam neutron, 1 meV-2 eV and by energy: drawn capsule at the old pose and beam (holistic2's sample) and the published capsule at captrk's pose, same Geant4 build. -> eph.csv"""
+import uproot,numpy as np,pandas as pd,os; R=os.path.expanduser('~/.claude/jobs/22d6414e/tmp/photons/run/'); E=np.array([.001,.005,.0135,.031,.08,.4,2]); O=[]
+for t,x,z in(('eph',-12.2,-5.7),('full',-15.2,-8.1)):
+    q=uproot.open(R+'sim_'+t+'_t0.root')['EventTree'].arrays(['cap_x','cap_y','cap_z','weight','neutron_E_eV','al_primary_MeV'],library='pd'); a=q[(q.al_primary_MeV>0)&(np.hypot(q.cap_x-x,q.cap_z-z)<26)&q.cap_y.between(-85,30)]; n=np.histogram(q.neutron_E_eV,E)[0]; O.append(dict(tag=t,N=len(q),caps=len(a),per_n=a.weight.sum()/len(q),raw_over_20=len(a)/20/len(q),w=a.weight.mean(),**{f'{l}-{h}':v for l,h,v in zip(E[:-1],E[1:],np.histogram(a.neutron_E_eV,E,weights=a.weight)[0]/n)},**{f'n{l}':v for l,v in zip(E[:-1],n/len(q))}))
+O=pd.DataFrame(O); O.to_csv('eph.csv',index=False); print(O.T.to_string())

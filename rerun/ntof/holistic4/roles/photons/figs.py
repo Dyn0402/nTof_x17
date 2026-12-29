@@ -1,0 +1,16 @@
+"""figs.py -- fig_contradiction.png (steps from holistic2 to round 4, ratio against the assumed efficiency), fig_captures.png (Al captures per beam neutron, Geant4 variants and ray trace)"""
+import numpy as np,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+S=pd.read_csv('contra_steps.csv'); C=pd.read_csv('cc2.csv').set_index('variant'); H=pd.read_csv('hb.csv'); fg,ax=plt.subplots(1,2,figsize=(11,4.4)); k=['0 published','1 dca<30 mm, flat level 40-90','2 |px|<40 mm, side 60-120','3 + early efficiency','4 + all arrival times']; lab=['holistic2,\npublished','flat level\nonly','cut on\n|px| < 40 mm','r5 early\nefficiency','all arrival\ntimes','ref4b\n(stage3_r5)']
+for a,c in(('A','#2c7fb8'),('C','#d95f02')):
+    for lo,mk,ls in((5,'o','-'),(8,'s','--')):
+        r=S[(S.arm==a)&(S.lo==lo)].iloc[0]; y=[r[x] for x in k]+[C.loc['as ref4b',f'{a} 5-8 par' if lo==5 else f'{a} 8-12 both']]; ax[0].plot(range(6),y,mk+ls,color=c,lw=1,ms=5,mfc=c if lo==5 else 'none',label=f'{a}, {lo}-{8 if lo==5 else 12} ms')
+ax[0].set_xticks(range(6),lab,fontsize=8); ax[0].set(ylabel='capture tracks from the capsule per 7×10$^{12}$ protons',ylim=(0,1.2)); ax[0].legend(frameon=False,fontsize=8); ax[0].grid(alpha=.25)
+P5,P8=.437+.707,.271+.440; b=C.loc['as ref4b']; n=C.loc['no early efficiency']; f=np.array([-.05,0,.05]); 
+for lo,P,col,c,mk in((5,P5,'5-8 par','#1b7837','o'),(8,P8,'8-12 both','#762a83','s')):
+    y=[(C.loc[v,'A '+col]+C.loc[v,'C '+col])/P for v in('efficiency -5 %','as ref4b','efficiency +5 %')]; x=np.array([.95,1,1.05]); ax[1].plot(x,y,mk+'-',color=c,lw=1,ms=5,label=f'{lo}-{8 if lo==5 else 12} ms, efficiency table × x'); ax[1].axhline((n['A '+col]+n['C '+col])/P,color=c,ls=':',lw=1,label='the same with no efficiency correction')
+ax[1].axvspan(1.047-.036,1.047+.036,color='.88',label='x from $^{12}$B electrons above 8 MeV'); ax[1].axhline(1,color='k',lw=.8); ax[1].set(xlabel='true efficiency / table r5',ylabel='data / Geant4, captures from the capsule, A + C',ylim=(.6,2.4),xlim=(.94,1.09)); ax[1].legend(frameon=False,fontsize=7.5,loc='upper right',ncols=1); ax[1].set_ylim(.6,2.9); ax[1].grid(alpha=.25); fg.tight_layout(); fg.savefig('fig_contradiction.png',dpi=150)
+N=pd.read_csv('nv.csv').set_index('tag'); fg,x=plt.subplots(figsize=(7,4.6)); cl=['14-20','20-30','30-45','45-80']; e=np.array([17,25,37,60]); L=dict(base='Geant4, capsule as used by captrk',alts='Al with Bragg edges',noel='no elastic scattering',alnose='nose with 2 mm more Al',tip='5.5 mm fibre in front of the nose'); ray=[[28.97,23.96,19.66,15.56],[16.15,13.73,11.58,9.5]]
+x.fill_between(e,ray[1],ray[0],color='.9',label='ray trace: scattering = loss ... no scattering')
+for i,(t,l) in enumerate(L.items()):
+    if t in N.index: r=N.loc[t]; y=r[cl].astype(float).to_numpy(); x.errorbar(e*(1+.012*(i-2)),y,y*r.etot/r.tot*2,fmt='os^Dv'[i],ms=5,lw=1,label=l,color=['k','#2c7fb8','#d95f02','#1b7837','#762a83'][i])
+x.set(xlabel='neutron energy [meV]',ylabel='$^{27}$Al captures in the capsule per 10$^4$ beam neutrons',ylim=(0,38),xscale='log'); x.set_xticks(e,e); x.minorticks_off(); x.legend(frameon=False,fontsize=8); x.grid(alpha=.25); fg.tight_layout(); fg.savefig('fig_captures.png',dpi=150)

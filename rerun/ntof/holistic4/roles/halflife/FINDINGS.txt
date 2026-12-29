@@ -1,0 +1,84 @@
+ROLE halflife -- CHECK OF THE 12B HALF-LIFE 20.45 +- 0.21 ms                       2026-12-29. NOT blind.
+Folder: /media/ucla/work/ntof_pass2/holistic4/halflife/   tau = mean life, T1/2 = tau ln 2.
+
+1. ANSWER
+ 1. Corrected: tau = 29.35 +- .3 ms, T1/2 = 20.35 +- .21 ms (was 29.5 +- .3 and 20.45 +- .21). It moves by half of its error.
+ 2. The old numbers are reproduced: time only 29.72 +- .18, energy and time 29.48 +- .17 from 3.3 MeV and 29.22 +- .13 from 2.5 MeV.
+ 3. The old analysis cuts at a fixed mV and does not correct a gain. It carried .2 ms for it. That is too small for the energy-time fit: 1 % at 20 ms moves it by -.7 to -1.2 ms (recovery in 10-40 ms).
+ 4. The time-only fit does not see the gain: < .1 ms per 1 % with the power law, < .2 ms with the captures taken from data.
+ 5. The gain at 14-34 ms is lower by .3 +- .3 %. This is a judgement, because the handles disagree. The mean life of the energy-time fit becomes 29.20 +- .40 ms.
+ 6. The larger problem was the capture tail. With captures taken from low-energy pairs instead of a power law, time only gives 29.26 +- .26 ms, stable for starts from 16 to 28 ms (29.28-29.11).
+ 7. Pairing, flash time, dead time, pile-up and wall edge do not change with time at a level that matters (< .02 ms).
+ 8. 8Li, 9Li, 16N, 28Al, cosmics and carry-over are treated soundly. 8Li stays the largest common error (.17 ms).
+ 9. Evaluated: T1/2 = 20.20 +- .02 ms. We are .7 sigma above. The corrected number was on the board before I opened the source, but the value stood in the files I had to read.
+10. Publishable as "consistent with 12B, not blind" with the corrected number and the changed text (section 5). Not as a competitive half-life: the evaluated error is 10 times smaller.
+
+2. ERROR BUDGET, mean life in ms
+ source                                   old      time only   energy-time   mean
+ 8Li constant (A8 11.3 +- 1.6 / 1.3 Hz)   .17      .17         .12-.17       .17 (common)
+ counting, cosmics                        .06      .10         .10           .10 (common)
+ capture tail and spectra                 .15      .23         .15           .14
+ constant of the low-energy pairs         -        .12         -             .06
+ gain against time                        .2       .05         .30           .15
+ recovery time of the gain                -        -           .08           .04
+ total                                    .3       .33         .40           .29 -> .3
+ Central values: time only = mean of power law 29.72 and captures from data 29.26; energy-time 29.48 corrected by -.28; adopted = mean of both, the old recipe.
+ The rules for the tail and the recipe were on the board before the tail test. The gain value .3 +- .3 was chosen after seeing its handles.
+ The fit with captures from data ALONE gives 29.26 +- .3 ms, T1/2 20.28 +- .2 ms. I think it is the better method; I do not adopt it alone, because that choice would be made after seeing the value.
+
+3. TABLE
+ what | size | status | consequence | script
+ gain, shape of 3.3-13 MeV, all pulses, counts free | -.73 +-.11, -.48 +-.08, -.22 +-.06 % at 20-25, 25-32, 32-42 ms; bars disagree (85/35) | measured, NOT reliable | degenerate with the split captures/12B | g2.py
+ the same from 5.1 MeV | -.27 +-.19, -.05 +-.14, +.07 +-.11 % | measured | the effect depends on the threshold | g2.py
+ gain slices in the energy-time fit | -.34 +-.21, -.37 +-.15, -.21 +-.11, -.15 +-.08 % at 20, 25, 32, 42 ms | reproduced; joint fit, partly circular | - | r2/slicegain.py
+ dedicated minus parasitic, scaled to the mean pulse (20 ms) | +.2 +-.2 or +.6 +-.3 % | reproduced; needs "drift follows the charge" | opposite sign | r2/gaincomb.py
+ capsule tracks (captrk) | A -.42 +-.21, C -.39 +-.08 % at 14-34 ms | read, not redone; a subset of the same decays | - | captrk/b12joint.csv
+ end of the capture spectrum, plastic singles, 8-12 against 12-20 ms | no movement (~.1 %) in A1 A2 B2 C1; D1 D2 B1 lose large pulses early (D1 at 8 MeV -4, -2.5, -1.4 % at 4, 6.5, 10 ms) | measured, by eye from the ratios, no fit | a drift with a recovery of < 20 ms is excluded in four bars, a slower one is not | hedge.py
+ offset in mV instead of a gain | total chi2 1665 against 1682, but bars disagree more (119/35 against 85/35) | not decided | -1 mV at 20 ms moves the recipe by -.1 to -.2 ms, inside the error | g2.py, c0.py
+ energy-dependent gain law per bar | unstable | dropped | - | g3.py
+ captures from pairs of 1.0-2.3 MeV (A: 2.1-2.6) | tau 29.26 +-.26, chi2 68/55 (power law 76/55) | measured | see 6 above | low.py, lowz.py, tail.py
+   start 16 18 20 22 25 28 ms | 29.28 29.26 29.26 29.16 29.14 29.11 | flat | - | tail.py
+   main window 3.3-4.5, 3.3-5.1, 4.1-7.5, 5.1-7.5 MeV | 29.23 29.17 29.20 29.36 (+-.2-.5) | flat | threshold does not matter | tail2.py
+   arms A B C D, own 8Li | 29.04 29.44 29.00 29.41 (+-.3-.45), chi2 1.6/3 | agree | - | tail.py
+   first / second half of the runs; even / odd | 29.25 / 29.25; 29.42 +-.43 / 29.13 +-.21 | agree | - | fin.py, tail.py
+   dedicated / parasitic | 29.17 +-.19 / 29.41 +-.46 | agree | no sign of an intensity effect | tail.py
+   8Li 9.7 / 12.9 Hz | 29.37 / 29.02 | - | .17 ms | tail.py
+   12B share of the low sample x .7 ... 1.1 | 29.04 ... 29.33 | - | the lifetime is safe, the SHAPE of the tail is not measured by this | tail3.py
+   exponent d of the change of the capture mixture | prior 0 +-.15; from 16 ms with a wide prior .03 +-.03 | measured | with a wide prior from 20 ms the fit has no power (34 +-1.5 ms) | tail.py, tail2.py
+   toys at 28.6 and 29.7 ms, d = 0 and .1 | bias -.08 to +.03 ms | closes | - | tail2.py
+ start before 16 ms | chi2 136/61 (14 ms), 676/63 (12 ms) | the capture part is not described there | do not start before 16 ms | tail2.py
+ pairing | made with RAW tof, +-38 ns. Pairs at 38-62 ns: .0006 .0005 .0006 .0006 .0005 of all in five slices of 14-79 ms | established | the spread of the flash time does not enter | pairt.py
+ dead time, pile-up, merging | 4e-5 lost at 20-30 ms; plastic singles 1.3 kHz x ~50 ns = 1e-4; 200 ns merging < 3e-4 | from holistic2 dead.csv, not redone | < .02 ms | -
+ wall edge | d ln N / d ln gain .18, .16, .15 at 20-25, 25-32, 42-79 ms; wall gain -.4 % | measured | < .1 % of the rate, < .01 ms | c0.py
+
+4. LONG-LIVED BACKGROUNDS
+ - 8Li (tau 1.21 s): fitted from earlier pulses in windows without protons and in beam windows, 11.3 +- 1.3 Hz per nominal pulse, and the 8Li of the present pulse is included. Sound. The yield that grows with earlier pulses (+4.7 % x index) is separated in the same fit; its cause is open.
+ - 9Li (.7 +- .6 Hz): included, .04 ms.
+ - 16N, 28Al, slower activities: constant over 80 ms and contained in the windows without protons. With 16N free the 8Li + 16N constant is 9.2 +- 2.9 instead of 10.0 +- 2.6 Hz. Covered. The low-energy sample uses its own constant from 3912 such windows.
+ - Cosmics: beam-off, 1 % error. Free cosmic scale per bar .96-1.06 (.99-1.06 in most). Covered.
+ - Carry-over: the last pulse is >= 1.2 s earlier, therefore 12B (e^-41) and slow neutrons are gone. Only the activities above carry over.
+
+5. FOR THE PAPER PARAGRAPH (holistic2/lifetime/FINDINGS.txt section 7), if Dylan accepts
+ "20.45 +- 0.21 ms" -> "20.35 +- 0.21 ms", "29.5 +- 0.3" -> "29.35 +- 0.3", first fit "29.7 +- 0.3" -> "29.5 +- 0.3", second fit "29.35 +- 0.35" -> "29.2 +- 0.4". Add two sentences:
+ "The time dependence of the capture tail was described in two ways, by a power law and by the measured time distribution of coincidences with a plastic energy of 1.0 to 2.6 MeV, and we use the mean of the two results. The gain of the plastic scintillators is lower by 0.3 +- 0.3 % at 20 ms than at late times, and we corrected the second fit for this change."
+ Source of the evaluated value, opened today: ENSDF adopted levels of 12B, 20.20 ms 2, taken from 1978Al01, https://www.nndc.bnl.gov/ensnds/12/B/adopted.pdf ; NUBASE2020 gives the same, https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt (copies in lit/).
+
+6. FIGURES
+ fig_tail.png -- Left: triggers of 3.3-7.5 MeV per ms after subtraction of constants, before and after the captures are taken out with the low-energy pairs, with the fitted exponential. The split at early times uses the default 12B share. Right: mean life against the start of the time-only fit for both descriptions of the captures. The points share their events.
+ fig_gain.png -- Left: gain against late times from four handles. Right: shift of each fit when the events are corrected for a gain that is 1 % low at 20 ms.
+
+7. OPEN
+ 1. The gain between 20 and 40 ms to better than .3 %. No handle in the data is free of captures and precise enough (above 8.5 MeV alone: .4 % per slice). Stated limit; it only touches the energy-time fit.
+ 2. 8Li to better than 12 %: stated limit of the data.
+ 3. Whether to publish the fit with captures from data alone (20.28 +- .2 ms). Decision for Dylan.
+ 4. If 29.35 instead of 29.14 ms is used to extrapolate 12B from 34-74 ms, it is .9 / .7 / .6 % lower at 14 / 20 / 25 ms. This is inside captrk's 1 %.
+
+8. LIMITS, LOOKS
+ - Pulse reconstruction and flash time in the raw trees were not redone. The new plastic curves of role spec were not applied: they relabel energies and do not depend on time.
+ - Primary gain test planned on the shape above 8.5 MeV: replaced before any value was seen, since its error is .4 %. Its replacement (g2.py) failed the check with the capture end point and is not used as the correction.
+ - Withdrawn on the board: "the measured tail falls faster than t^-4" (depends on the assumed 12B share), and "< .3 %" for point 4 above.
+ - The error total uses my choice of what is common to the two fits (8Li, counting). If all errors were common it would be .36 ms (T1/2 .25 ms).
+ - About 120 fits: 17 gain variants, 7 laws, 10 corrections in three fits each, about 45 fits with captures from data.
+
+9. REBUILD  P=/home/dylan/PycharmProjects/nTof_x17/.venv/bin/python, in this folder: load.py, low.py (3 min), lowz.py, then r2/final1d.py, r2/slicegain.py, r2/gaincomb.py (in r2/), toy2.py, g2.py, hedge.py, c0.py, tail.py, tail2.py, tail3.py, pairt.py, fin.py, fig.py.
+ Tables: gain_shape.csv, gain_law.csv, sens.csv, tail.csv, tail2.csv, pairt.csv. Nothing in the repo was changed.

@@ -1,0 +1,19 @@
+effect,per,pulses,err,share_lead,share_nolead,err_lead
+"ENSDF spectra, xs weights (already inside the missing numbers)",none,12.6,3.0,14.651162790697674,10.08,3.488372093023256
+tails that the weights cannot create (new),none,5.0,2.0,5.813953488372093,4.0,2.3255813953488373
+"capture cross sections, 0 +- 2 %",none,0.0,3.88,0.0,0.0,4.511627906976744
+"two photons of one capture in one bar, < 1 %",none,0.0,1.94,0.0,0.0,2.255813953488372
+"Bragg edges in aluminium, 0 +- 2 %",none,0.0,1.552,0.0,0.0,1.8046511627906978
+"capsule excess (ratio 1.5 +- .3 instead of 1; 3He only, aluminium of the capsule 36 pulses)",none,0.0,0.0,0.0,0.0,0.0
+"ENSDF spectra, xs weights (already inside the missing numbers)",B4C,13.7,3.0,7.4863387978142075,6.143497757847534,1.639344262295082
+tails that the weights cannot create (new),B4C,7.0,2.0,3.8251366120218577,3.1390134529147984,1.092896174863388
+"capture cross sections, 0 +- 2 %",B4C,0.0,4.48,0.0,0.0,2.4480874316939896
+"two photons of one capture in one bar, < 1 %",B4C,0.0,2.24,0.0,0.0,1.2240437158469948
+"Bragg edges in aluminium, 0 +- 2 %",B4C,0.0,1.792,0.0,0.0,0.9792349726775957
+"capsule excess (ratio 1.5 +- .3 instead of 1; 3He only, aluminium of the capsule 36 pulses)",B4C,0.0,0.0,0.0,0.0,0.0
+"ENSDF spectra, xs weights (already inside the missing numbers)",3He,34.3,11.0,5.268817204301074,4.95664739884393,1.6897081413210446
+tails that the weights cannot create (new),3He,19.0,6.0,2.9185867895545314,2.745664739884393,0.9216589861751152
+"capture cross sections, 0 +- 2 %",3He,0.0,11.56,0.0,0.0,1.7757296466973886
+"two photons of one capture in one bar, < 1 %",3He,0.0,5.78,0.0,0.0,0.8878648233486943
+"Bragg edges in aluminium, 0 +- 2 %",3He,0.0,4.624,0.0,0.0,0.7102918586789554
+"capsule excess (ratio 1.5 +- .3 instead of 1; 3He only, aluminium of the capsule 36 pulses)",3He,18.0,11.0,2.7649769585253456,2.601156069364162,1.6897081413210446

@@ -1,0 +1,12 @@
+"""fig_tail.py -- side band 30-60 mm, A and C: data against crossing electrons (old: with sheet, 55 mrad Gauss; new) and Al cascade, all normalised at 150-180 deg -> fig_tail.png, tail_bins3.csv"""
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from tailtest import *; import model3 as M2; plt.rcParams.update({'font.size':10.5,'axes.edgecolor':'#666','axes.spines.top':False,'axes.spines.right':False})
+S=M2.S0; d,o=data(); q=d[d.sb]; E=np.arange(100,181,10.); h=lambda x:np.histogram(x,E)[0].astype(float); n=h(q.open[q.inn]); u=h(q.open[q.off])*16/450; c=h(o.open[o.sb])/BOFF*LIVE.sum(); R=M2.build(); Al=np.zeros(8)
+for x,y in ('AC','CA'):
+    m=M2.twoe(R['al'][0],R['al'][1],R['al'][2],x,y,rep=2); m=m[m.sb]; ef=min(M2.EFFD[y]/(.82*R['share'][y]),1.)
+    for s in range(3): Al+=M2.SHC[x,s]*M2.EE(x,s)*M2.K[x,s]*ef*np.histogram(m.open,E,weights=m.w)[0]
+B=u+c+Al; O=dict(lo=E[:-1],hi=E[1:],data=n,unrelated=u,cosmic=c,al=Al)
+def cr(j,kind,s,names,wj):
+    m=smear(j,kind,s,names=names); m=m.assign(ww=wj[m.k]*m.w); m=m[m.sb]; r=np.histogram(m.open,E,weights=m.ww)[0]; e=np.array([np.sqrt((np.bincount(z.k,z.ww)**2).sum()) for z in [m[(m.open>a)&(m.open<=b)] for a,b in zip(E[:-1],E[1:])]]); return r,e
+j=R['X'][~R['X'].nbr].reset_index(drop=True); r,e=cr(j,'cos',S,None,(j.wt*spec(j.T1.to_numpy(),.75)).to_numpy()); X=(n-B)[5:].sum()/r[5:].sum(); O['new']=X*r; O['e_new']=X*e; jo=old(); ro,eo=cr(jo,'gauss',.055,'AC',jo.wt.to_numpy()); Y=(n-u-c)[5:].sum()/ro[5:].sum(); O['old']=Y*ro
+O=pd.DataFrame(O); O.to_csv('tail_bins3.csv',index=False); print(O.round(2).to_string()); t=O[O.hi<=150]; print('100-150: data %d, new %.1f +- %.1f (Al %.1f), old %.1f'%(t.data.sum(),(t.new+t.al+t.unrelated+t.cosmic).sum(),np.sqrt((t.e_new**2).sum()),t.al.sum(),(t.old+t.unrelated+t.cosmic).sum()))
+f,a=plt.subplots(figsize=(7.2,4.8)); x=E[:-1]+5; new=O.new+B; a.step(np.r_[E],np.r_[new,new.iloc[-1]],where='post',color='#2f6f9f',label='new model (no sheet, 12 g fibre, Al cascades)'); a.fill_between(E,np.r_[new-O.e_new,(new-O.e_new).iloc[-1]],np.r_[new+O.e_new,(new+O.e_new).iloc[-1]],step='post',color='#2f6f9f',alpha=.2,lw=0); w=O.old+u+c; a.step(E,np.r_[w,w.iloc[-1]],where='post',color='#c0673a',ls='--',label='old model (sheet, 0.9 mm fibre)'); a.errorbar(x,n,np.sqrt(np.maximum(n,1)),fmt='o',ms=4,color='#222',label='data'); a.set_yscale('log'); a.set_ylim(.2,700); a.set_xlabel('opening angle [deg]'); a.set_ylabel('pairs per 10 deg'); a.legend(frameon=False,loc='upper left',fontsize=9.5); f.tight_layout(); f.savefig('fig_tail.png',dpi=150)

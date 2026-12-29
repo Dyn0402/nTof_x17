@@ -1,0 +1,3 @@
+"""early3.py tag -- A-C, 129.1-164.5 deg: seen and expected at 8-26 and 26-76 ms with toys of model3"""
+import sys,pandas as pd,numpy as np; t=sys.argv[1]; sys.argv=sys.argv[:1]; import model3 as M; R=pd.read_csv(f'model3{t}.csv'); mm,y=M.toys(R)
+for nm,s in (('A-C 8-12',(R.pair=='AC')&(R.win=='8-12')),('A-C 12-26',(R.pair=='AC')&(R.win=='12-26')),('A-C 8-26',(R.pair=='AC')&(R.win!='26-76')),('A-C 26-76',(R.pair=='AC')&(R.win=='26-76')),('A-C all',R.pair=='AC'),('all',R.pair!='')): s=s.to_numpy(); q=y[:,s].sum(1); print(nm,'seen',R.data[s].sum(),'expected %.1f +- %.1f'%(R.exp[s].sum(),mm[:,s].sum(1).std()),'p(<=) %.5f'%(q<=R.data[s].sum()).mean(),{c:round(R[c][s].sum(),1) for c in ('displaced','cosmic','crossing','b12','al')})

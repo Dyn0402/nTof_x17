@@ -1,0 +1,131 @@
+UPDATE 2, 29 December (question of the coordinator: early tracking efficiency). THIS BLOCK REPLACES all ratios of capsule tracks below.
+
+ONE SENTENCE: An excess of capsule tracks is likely but not established: data / Geant4 = 1.55 +- .27 at 5-12 ms (parasitic) and 1.66 +- .30 at 8-12 ms (all pulses), and the early efficiency alone can move it between 1.2 and 1.9.
+
+EFFICIENCY, relative to late tracks (eff12.py, eff12g.py, eff_early.csv; electrons of 12B above the end of the captures, own trigger, live fraction taken out)
+ 1. The 2 % asked for is NOT reached. The 12B electrons give 1.11 times the r5 table at 5-12 ms, +- .025 (statistics, 3055 electrons above 8 MeV) +- .075 (gain) +- .02 (capture leak, energy range).
+ 2. The gain is the limit. The spectrum is so steep that 1 % in gain is 10 % in efficiency. Pulses at 14-27 ms are .3-.7 % smaller than after 34 ms (measured). Before 12 ms the gain is not measured to better than about .7 % (2.2 MeV step against late tracks).
+    Independent support at 8-12 ms: role halflife sees no movement (~.1 %) of the end of the capture spectrum between 8-12 and 12-20 ms in A1, A2 and C1; C2 is slightly low early. This check was done by eye, so I keep +- .7 %.
+    Role ref4c confirms my second-track result: .92 +- .15, .68 +- .13, .86 +- .14.
+ 3. First version, simple count above 8 MeV without a gain correction: 1.079 +- .024 (tube law), 1.014 +- .031 (old curve). Its control at 20-34 ms fails: .968 +- .012 and .942 +- .016. Divided by the control: 1.11 and 1.08. So the choice of the curve matters little.
+    With the gain at .996 the control gives 1.00 +- .01. The four samples (A, C, dedicated, parasitic) agree, chi2 4 for 3. Even and odd runs in the simple count: 1.083 +- .025, 1.037 +- .068.
+ 4. A fit with free gain is rejected: the samples disagree (chi2 up to 128 for 3).
+ 5. The factor cannot be larger than 1.09 (A) or 1.13 (C), because the table is the share of working channels times .915 or .883.
+ 6. Adopted: 1.03 +- .04 on the table before 9 ms, fading to 1 at 14 ms. This combines 12B (1.11 +- .08) with the table's own basis, crossing electrons (1.00 +- .05). It is a choice. It was fixed before the new ratio was computed, but after the 12B result was known.
+    Efficiency at 5-6, 8-9, 11-12 ms: A parasitic .91 .93 .97, dedicated .22 .77 .93; C parasitic .90 .90 .95, dedicated .46 .81 .93. Dedicated and parasitic pulses give the same factor (1.08 and 1.08), so the ratio between them in the table is confirmed to 5 %.
+ 7. role photons used bar A2 for all of A and bar C1 for all of C. A track with x < 0 at the plastic hits bar 1, x > 0 bar 2.
+
+CAPSULE TRACKS, DATA / GEANT4 (ratio3.py, ratio_time.csv, fig_ratio.png)
+ ms     | ratio | total error | statistics | efficiency | 12B part 1 % | old table
+ 3-5    | 1.93  | .36 | .06 | .23 | .04 | 2.11
+ 5-8    | 1.55  | .26 | .03 | .15 | .02 | 1.66
+ 8-10   | 1.73  | .31 | .04 | .20 | .03 | 1.89
+ 10-12  | 1.53  | .28 | .04 | .18 | .05 | 1.67
+ 12-14  | 1.28  | .22 | .05 | .09 | .09 | 1.35
+ 14-16  | 0.97  | .20 | .06 | -   | .14 | 0.97
+ 16-20  | 1.02  | .33 | .12 | -   | .27 | 1.02
+ 20-25  | 0.83  | .60 | .19 | -   | .55 | 0.83
+ The total error holds 14 % common to all bins: flux 7, capsule-beam offset 10, reconstruction 4, trigger edges 3, room 3, Geant4 1.5 %. The 4 % for the reconstruction and the 3 % for the room are my judgement.
+ The new trigger edges lower the prediction by .7 % (A) and 2.6 % (C, edges.csv).
+ With 12B alone (factor 1.11) the ratio is 1.24 at 5-12 and 1.31 at 8-12 ms. With +-.08 on the efficiency and 17 % for the offset (photons, 12B yield not used) the excess is 1.2-1.3 sigma, against 2.5-2.8 sigma with the adopted errors.
+ A lies above C (1.71 against 1.45 at 5-8 ms, 1.94 against 1.61 at 8-10 ms).
+ The fall from 5-12 ms to 14-16 ms does not depend on the common 14 %, but the efficiency enters it.
+ "Even without any efficiency correction the ratio stays >= 1.35" (ref4b) is not supported: factor 1.11, which is close to no correction in parasitic pulses, gives 1.27 at 5-8 ms. photons found 1.19.
+
+VARIANTS in this update: energy cuts 6, response curves 2, free-gain fits 2 ranges (rejected), fixed-gain fits 3 ranges, efficiency factors 6.
+FILES: eff12.csv, eff12_fac.csv, eff12fit.csv (rejected), eff12g.csv, eff_early.csv, edges.csv, peak_e*.csv (one per efficiency factor). Old: old/ratio_time_r5table.csv (also holds the columns for other tracks and triggers).
+
+UPDATE, 29 December, afternoon (after the referee ref4b). THIS BLOCK REPLACES every Geant4 number and every ratio for second tracks below, and the statement on capsule tracks after 16 ms.
+
+WHAT WAS WRONG
+ simcap.py, summ(), joined the first and the second track by row number. Only 0-1.6 % of these pairs came from one event (chkbug.py). The referee is right. The tracks are now joined on the event key, with an assert.
+ Touched: true24, found, efound in simcap.csv and simfinal.csv; exp and ratio in pairs_final.csv; fig_pairs.png; answers 1-3; the 12B control; open point 3. Not touched: all data values, heights, rates, capsule tracks.
+ All other uses of nth() that I found, also in the older scripts, sort or join by event first and are correct: holistic/pairs/a5.py, pairs_tab.py, sim_sep.py, and pair_deficit/b12_sample/second_tracks.py.
+ A second fault: the old expectation held true pairs only. Tracks near the edge of the gate, X-rays and false tracks are now included.
+
+NEW RESULT, second tracks, data / Geant4 (final2.py, pairs_final.csv, fig_pairs.png)
+ time      | A             | C             | both          | both, scaled to late 12B
+ 8-12 ms   | 0.66 +- 0.17  | 1.24 +- 0.21  | 0.89 +- 0.14  | 0.80 +- 0.13
+ 12-25 ms  | 0.56 +- 0.17  | 0.81 +- 0.15  | 0.70 +- 0.12  | 0.64 +- 0.11
+ 8-25 ms   | 0.64 +- 0.16  | 1.14 +- 0.19  | 0.85 +- 0.13  | 0.77 +- 0.12
+ Even / odd runs, both chambers: 0.88 / 1.04, 0.72 / 0.59, 0.84 / 0.94.
+ Expected: A 1.28, 1.26, 1.28 % (+- .24) and C 1.05, 1.06, 1.05 % (+- .14). Data as before: A .85, .71, .81 and C 1.30, .86, 1.20 %.
+ Scale factors from late 12B (data / Geant4, no sheet, 25 mm capsule, second's nosheet_final.csv): A 1.12 +- .08, C 1.06 +- .06.
+ - The excess of 2.4 stays excluded.
+ - The ratio at 12-25 ms is 2.5 sigma below 1 (3.3 when scaled). I do not call a deficit established: it was not predicted, the frames sample has only 32 different pairs, and A and C differ by 2.2 sigma at 8-12 ms.
+ - 0.70 is close to the withdrawn 0.72 by chance: the right separations lower the expectation, and the higher efficiency for captures and the added classes raise it again.
+
+THE PAIR EFFICIENCY (eff2.py, eff_sep.csv, eff_test.csv, eff_ke.py, clos.py)
+ Digitised: 3584 capture pairs (576 different events, each 6 or 10 times with other overlay triggers; the simulation has no more) against 3851 12B pairs.
+ 1. At equal separation, captures are found 1.25 +- .06 times as often as 12B (A 1.25 +- .09, C 1.25 +- .08). With both views: 1.30 +- .09, 1.26 +- .08. I had expected 1.0 +- .1, so this expectation is refuted. The 12B table by separation must not be used for captures.
+ 2. The reason is mostly the energy of the second electron: median 1.4-1.5 MeV for captures, .7-.8 MeV for 12B. For separations above 24 mm the ratio is 1.22 +- .05 at equal separation and 1.07 +- .05 at equal separation and energy.
+ 3. Closure: the same 480 12B pairs through my copy of the chain give .945 +- .045 of geant's efficiency (difference -.023 +- .019). So my copy does not make the 25 %.
+ With the 12B table instead, the ratios for both chambers would be 1.20 +- .18, 0.92 +- .15 and 1.14 +- .17. This shows how much depends on the efficiency.
+ ref4b's scale factors (.65 / .99) compare true pairs alone with all second tracks of 12B. They therefore also hold the near, X-ray and false tracks. That explains most of the distance between their .82 and 1.13.
+
+CAPSULE TRACKS AFTER 14 ms (b12part.py, b12part.csv, b12joint.csv, ratio_time.csv, fig_ratio.png)
+ 12B part / lifetime fit = 1.001 +- .008 (A .989 +- .022, C 1.002 +- .008; even 1.000, odd 1.010 +- .014), from the plastic spectrum of the capsule tracks at 14-34 ms with a free gain. Eight variants give .992 to 1.005. I use 1.00 +- .010. The goal of 1 % is reached, but it rests on C.
+ The referee's lower values (.95-.98 for the largest pulses) come from a gain change: the pulses at 14-34 ms are .4 +- .1 % smaller than after 34 ms. With a fixed gain I also find .93-.97.
+ [WITHDRAWN, see UPDATE 2] Data / Geant4: 12-14 ms 1.32 +- .12; 14-16 ms .95 +- .16; 16-20 ms 1.00 +- .30; 20-25 ms .81 +- .59. The 12B part is 9, 14, 27 and 55 times the prediction.
+ The fall after 12 ms stays. "Agrees after 16 ms" is WITHDRAWN: the error is too large to show it.
+
+VARIANTS in this update: 12B part 9, efficiency 4 (separation, both views, energy, 12B table), closure 1.
+
+================ FIRST PASS (morning). Lines marked WITHDRAWN are wrong. ================
+captrk -- capture tracks of the Micromegas before 25 ms (29 December, round 4)
+Data: stage3_r5, chambers A and C, runs >= 84, own-arm triggers. Chamber D cannot help: it is usable from 20 ms, and there captures are only a few per cent of the tracks.
+Capture part = all minus a fit of the late data (34-74 ms: 12B with 29.14 ms fixed + constant), after dead time, early efficiency and random partners. It vanishes after 31 ms, as it must.
+
+ANSWER
+ 1. The excess of second tracks (2.4 +- 0.6) does not exist. Captures at 12-25 ms have a second track in 0.71 +- 0.16 % (A) and 0.86 +- 0.11 % (C) of the tracked events. [WITHDRAWN, see UPDATE] Geant4 without the wall sheet gives 1.15 +- 0.21 and 1.02 +- 0.13 %.
+    [WITHDRAWN, see UPDATE] Data / Geant4 = 0.72 +- 0.12 (12-25 ms) and 0.92 +- 0.13 (8-25 ms), A and C together. 2.4 is excluded. Even runs give 0.91 and odd runs 0.98 at 8-25 ms.
+ [WITHDRAWN, see UPDATE] 2. The old ratio was wrong on both sides. The data values 1.5 and 1.18 % rested on an assumed capture share. The old Geant4 value (about 0.6 and 0.5 %) had the sheet, trigger edges from an older table and only 19 pairs; mine has 472.
+ [WITHDRAWN, see UPDATE] 3. The new Geant4 value does not depend on the plastic edges: x0.85 to x1.15 moves it by at most 7 %.
+ 4. The height agrees. With one Geant4 sample per source, the same estimator gives a capsule height of -34.9 (A) and -34.6 mm (C) from 12B, and -37.1 +- 1.1 and -35.6 +- 0.8 mm from captures. The difference is -1.4 +- 0.7 mm, not 8 mm.
+ 5. About half of the capture tracks at 8-25 ms do not come from the capsule (A 54 %, C 56 %). For 12B this is about 10 %.
+ 6. [WITHDRAWN, see UPDATE 2] NEW AND OPEN: the number of capture tracks from the capsule is too large early. Data / Geant4 = 2.07, 1.63, 1.85, 1.64, 1.18, 0.94 at 3-5, 5-8, 8-10, 10-12, 12-16, 16-25 ms (+- 0.07 to 0.12, and 7 % common from the flux).
+ 7. Their plastic spectrum at 8-11 ms is that of 27Al captures, and their height is that of the capsule. So they look like more captures in the capsule. Tracks from elsewhere and own-arm triggers have a similar excess, 1.7 to 3 up to 16 ms.
+ 8. This has the time shape of role hard's missing pulses. Chlorine on the walls or bars cannot make tracks that point to the capsule, so it cannot be the whole explanation. I have no explanation.
+ 9. The 700 core-hour library is NOT needed for these questions. My desktop samples (2.4e7 captures in the capsule, 1.2e7 in the frames, a few core-hours) already hold more captures than it would. Recommendation: do not submit it for this.
+
+TABLE
+what | size | kind | consequence | script
+second tracks per tracked capture event, 12-25 ms | A 0.71 +- 0.12 +- 0.10 %, C 0.86 +- 0.08 +- 0.07 % | measured | replaces 1.5 / 1.18 % | pairs.py, final_pairs.py
+same, 8-12 ms | A 0.85 +- 0.15, C 1.30 +- 0.12 % | measured | C falls from 1.45 (8-10) to 0.93 (12-16 ms), 3 sigma; A is flat | pairs.py
+[WITHDRAWN, see UPDATE] same, Geant4 27Al cascade, no sheet, 11.4.3 | capsule A 1.49 +- 0.11, C 1.26 +- 0.07; frames A 0.90 +- 0.29, C 0.83 +- 0.20 % | simulated | mixed with the measured capsule share | simcap.py, final_pairs.py
+[WITHDRAWN, see UPDATE] control on 12B, same code | data 0.316, 0.351; Geant4 0.31 +- 0.04, 0.44 +- 0.05 % | measured / simulated | the method closes to 15-20 % | final_pairs.py
+tracks per capture trigger | falls from 0.16 (8 ms) to 0.10-0.12 (16 ms) in A, 0.17 to 0.12 in C; room runs 0.11-0.18 | measured / simulated | agrees; for the capsule alone Geant4 has 0.50 | trig.py
+capture share of tracked events, 12-25 ms | A 0.10, C 0.17 | measured | old analysis assumed more captures | pairs.py
+height from 12B (one number = one capsule) | A -34.9 +- 0.3, C -34.6 +- 0.4 mm (statistics) | measured | confirms the pose -35 | height.py
+height from captures, 8-25 ms | A -37.1 +- 1.1, C -35.6 +- 0.8 mm; 4-12 ms -36.7 +- 1.0, -35.2 +- 0.5 | measured | same capsule. Even and odd runs of A differ by 4.8 +- 2.1 mm (C 2.1 +- 1.5) | height.py
+where the electrons really start | captures median -62, 12B median -30 (A), -28 mm (C) | simulated | the sources are 32 mm apart; the estimator removes this | height.py
+why it was 32 against 38-40 | a nose component in the late fit moves 12B up by 2.0 (A), 1.5 mm (C); capture templates made of 12B electrons shift the pair by 0 (A), 3 mm (C); rest not separated | reproduced and partly explained | old numbers superseded | oldmodel.py, height.py
+x of the captures against 12B | 0 to 2 mm in A and C | measured | no second source beside the capsule | peak.py
+[WITHDRAWN, see UPDATE 2] capsule tracks per pulse, 8-25 ms, A + C | data 2.03, Geant4 beam 1.13 x 1.16 for the room = 1.31 | measured / simulated | ratio 1.55 | peak.py, offcomp.py
+closure of the desktop sample with the room runs | tracked triggers per 1e5 captures: A 20.3 against 22.6 +- 3.8, C 35.4 against 38.1 +- 5.0 | simulated | the direct cascade source may be used | room_src.py, simcap.py
+captures in the capsule, room run / beam alone | 1.16 in each of five time bins | simulated | applied as a factor | capsflux.csv, room tally
+[WITHDRAWN, see UPDATE] reconstruction efficiency .895 (A), .842 (C); efficiency by pair separation | from 12B, rounds 2 and 3 | taken over; 7 % ASSUMED for its use on captures | in the errors | final_pairs.py
+
+FIGURES
+ [WITHDRAWN, see UPDATE] fig_pairs.png   Events with a second track, capture part (blue), Geant4 (band), late 12B and its Geant4. The crosses are the values used on 24 December.
+ fig_ratio.png   Data / Geant4 against time for capsule tracks, other tracks and own-arm triggers. The errors now hold 1 % on the 12B part.
+ fig_height.png  Height of the capsule from captures in six time bins and from late 12B.
+ fig_peak.png    Where the capture tracks cross the capsule plane, with the Geant4 capture shape on a smooth background.
+
+OPEN, RANKED, with the test on existing material
+ 1. Factor 1.6-2 of capsule tracks at 3-12 ms. More statistics of existing kinds of simulation will not solve it. Tests: (a) the neutron flux of the 2026 runs between 17 meV and 0.4 eV from the 3He or 6Li data of n_TOF, if such files exist on EOS; (b) role hard's missing pulses per beam neutron against my ratio in the same time bins: a common factor means the neutrons, different shapes mean different sources.
+    The dead time and early efficiency are not the likely cause: dedicated and parasitic pulses have very different corrections, and they agree within 17 % at 8-11 ms. This is not a proof.
+ 2. Tracks that do not come from the capsule: 2-3 times Geant4 up to 16 ms, but the room runs have only about 20 per cent precision or worse here. A larger room run (3He, thermal part, no sheet; ten times the existing 1e8 neutrons) would bring the error of each bin to ~10 %. I did not size it in core-hours.
+ [WITHDRAWN, see UPDATE] 3. Second tracks in C at 8-10 ms, 1.43 +- 0.24 times Geant4, against 0.76 +- 0.20 in A. Two sigma apart. No further data exist. Stated limit.
+ [WITHDRAWN, see UPDATE] 4. Fake second tracks, Ar X-rays and tracks outside the gate are not in the capture expectation. They can only raise it, so they do not bring an excess back.
+
+WHAT THE PREPARED LIBRARY WOULD ADD (for the decision)
+ 5e9 neutrons = 970 pulses, about 6.8e6 captures in the capsule and 7.4e6 in the frames. My samples have 2.4e7 and 1.2e7. The statistical error of the second-track prediction would be about 1.9 (capsule) and 1.3 (frames) times mine.
+ It adds captures in fibre, gas, air and plastics and a common time axis. It has no hall, and the hall gives a large part of the other tracks. So it cannot decide open points 1 or 2.
+
+NOT DONE
+ The simulation leaves out 30 of 244 small frame parts that overlap in the model (brackets and similar; 214 parts, 32.8 kg of Al are in).
+ Reweighting of the old library with the sheet: not needed, since a sample without the sheet exists. [done in the UPDATE] No full digitisation of the capture sample. No fit of the capture height with a free beam position.
+VARIANTS TRIED: about 25. Second tracks 9 (random partners x0.9, x1.1 and one wrong first version; late fit from 40 ms; late level +-1 %; separation > 30 mm; two ways to split by pointing), edges 5, height 6, peak 2, spectrum 3. The split of the second tracks by pointing gave different answers for the two definitions and is not used.
+CORRECTION: my board entries of 09:22 (without the factor 1.16) and 09:27 (gap of 1.5-3.5 mm, made with a quarter of the sample) are superseded by this file.
+Simulated samples: sim/ (al_* capsule, off_* frames). Private Geant4 source and build: /home/dylan/.claude/jobs/22d6414e/tmp/captrk/ (option --gamma-lines al).
