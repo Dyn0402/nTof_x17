@@ -14,8 +14,8 @@ Follows `../holistic7`. Work folders with `FINDINGS.txt`: `$WORK_DATA/ntof_pass2
 | `debts` | Old stored numbers | Corrected in the repo. Capsule axis x ≈ −15, z ≈ −10 mm. The website is corrected too |
 | `nov25` | November 2025 data | ²⁸Al seen in the chambers (0.306 empty + fibre, 0.063 ³He per 1e12 p). Most early wall pulses with ³He are not aluminium captures and are soft, source unknown. The two vessels differ, so no gas in / out comparison. Flash 5 cm / 20 cm is 1.22 ± 0.02, not 1.40 |
 | `feb26` | February 2026 data | ¹²B seen (30.1 ± 1.3 ms). Slow component behind B4C, 1.11 ± 0.14 s, most likely ⁸Li; ⁸Li/¹²B 0.85 ± 0.16. The "carbon target" is the empty fibre capsule, mass not recorded: no yield test |
-| `may26` | May 2026 data | Hard pulses (> 3 MeV) are there with an EMPTY capsule; dedicated = parasitic within 3 %. Against Geant4 0.8–3.3, not decidable: thickness, place and scale of the plates are not recorded. Silicon monitor per proton equal to July within 1.5 % |
+| `may26`, `plates` (not refereed) | May 2026 data | Hard pulses (> 3 MeV) are there with an EMPTY capsule; dedicated = parasitic within 3 %. From photos the plates are about 1 cm thick (9.6 ± 1.3 mm, wrap assumed); B-1 behind chamber E, B-2 behind A, 13.8 and 15.2 cm behind the windows. Data / Geant4 above 3 MeV then 3.1–3.3 at 8 mV/MeV and 1.5–1.7 at 10 mV/MeV, the same behind both chambers: the energy scale is not known, so May does not fix the size. Pulse-height fits prefer 2 cm, not understood. Replaces the 0.8–3.3 of `may26`. Silicon monitor per proton equal to July within 1.5 % |
 
 Run lists of the old campaigns: `{nov25,feb26,may26}/runs.csv`. Ideas not done yet: `scout/FINDINGS.txt` and the ranked lists in the three old-data folders.
 
-**Running:** `plates` (thickness and place of the May plates from Dylan's photos and muons, then Geant4). **Next:** referee `li8`; ²⁸Al in walls against plastics with ³He.
+**Next:** referee `li8`; ²⁸Al in walls against plastics with ³He.
