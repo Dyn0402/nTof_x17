@@ -1,8 +1,13 @@
 # Handoff
 
-## n_TOF follow-up, rounds 4 to 7: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
+## n_TOF follow-up, rounds 4 to 8: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
 
-**Resume:** read `rerun/ntof/holistic8/README.md`, `holistic7/README.md`, `holistic6/README.md`, `holistic5/README.md`, `holistic4/README.md` and Dylan's decisions below.
+**Resume:** round 8 is closed; check for Michael Bacak's answer on the beam profile, then `rerun/ntof/holistic8/README.md`.
+
+**State (2026-12-30, night):** nothing running. Agree with Geant4: captures, ¹²B, second tracks, both kinds of pairs; ⁸Li/¹²B in the capsule 0.18 ± 0.03. Stated limits: early hard pulses (data 1.6–2.4 times Geant4 in July),
+about 4.5 mm extra pointing width, a factor of about 1.3 between ²⁸Al in walls and plastics. More work on our own data is not expected to give much; wait for outside information.
+**Next steps:** (1) Michi's answer; (2) January questions to Aparna, Riccardo and Pierfrancesco (files below); (3) optional, offered to Dylan and not answered: short note on ¹²B and ⁸Li for n_TOF colleagues;
+(4) optional: referee `soft`, `al28`, `plates`. Earlier rounds: `holistic7`, `holistic6`, `holistic5`, `holistic4` READMEs.
 
 **Done:** plastic energy scale corrected in the code; P(wall), early captures, two-chamber pairs, half-life and X17 sensitivity redone and refereed (`rerun/ntof/holistic4/report.html`).
 The early hard pulses are a stated limit.
@@ -18,7 +23,7 @@ steel in the lower pipe that is probably aluminium (at most 2–5 pulses; correc
 ¹²B 1.24 (0.93–1.64) and B4C 1.08, ³He share 0.363. They replace the numbers of rounds 2 to 6, also in the sections below. X17 conclusion unchanged.
 **Round 8 (2026-12-30):** a referee confirmed these numbers; two scaled rows were wrong and are corrected (²⁸Al limit about 1.5, early hard pulses about 2.4 with ³He). The fall of the capture ratio with time is not established.
 **All round 8 results, old campaigns included: `rerun/ntof/holistic8/README.md`** (with the next steps in order). Site corrections are live (2026-12-30). Refereed live-time and early-efficiency tables are in the repo since 2026-12-30. `refdedi`, `refpoint`, `soft`, `li8`, `refli8`, `al28`, `plates` are finished; nothing is running (`$WORK_DATA/ntof_pass2/holistic8/`).
-**Next:** (1) public pages corrected on 2026-12-30; Dylan's answers to `rerun/ntof/holistic7/axes_page/axes.html`; (2) optional: soft electrons in D beyond 60 mm. **Beam:** first email to Michael Bacak sent 2026-12-30 (general: beam profile measurements and models), waiting for his answer. Then ask for the 2022 Timepix3 beam images (`ear2_beam/BEAM_SOURCES.md`; questions in `$WORK_DATA/ntof_pass2/holistic7/questions_beam_january.txt`, internal). **In January:** the questions to Aparna (number 15: axes of the beam file) and Riccardo.
+**Beam:** first email to Michael Bacak sent 2026-12-30 (general: beam profile measurements and models), waiting for his answer. Then ask for the 2022 Timepix3 beam images (`ear2_beam/BEAM_SOURCES.md`; questions in `$WORK_DATA/ntof_pass2/holistic7/questions_beam_january.txt`, internal). **In January:** the questions to Aparna (number 15: axes of the beam file) and Riccardo.
 **Ask Riccardo:** lead in the lower pipe, vacuum chamber window flange, black tape on the SiPM walls and light guides (PVC?), alloy of the chamber frames and posts.
 **Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
 
