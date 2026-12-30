@@ -38,7 +38,7 @@ table{border-collapse:collapse;font-size:15px;margin:10px 0;width:100%}td,th{tex
 
 <h2>3. The result for every direction</h2>
 <p>The curve shows the ratio of data to simulation for the capture tracks, if the EAR1 beam pointed in each direction. A ratio of 1 means agreement. Agreement alone cannot decide the direction, because the ratio has other errors of about 20 %.</p>
-<figure><div id="curve"></div><figcaption>Simple calculation: the fast beam stays at one place and only the direction of the 4 mm changes. Move over the curve to read values. The vertical line is the direction chosen above.</figcaption></figure>
+<figure><div id="curve"></div><figcaption>Simple calculation: the fast beam stays at one place and only the direction of the 4 mm changes. Move over the curve to read values. The dashed line is the direction chosen above.</figcaption></figure>
 <div class="wide"><table><tr><th>direction of the EAR1 beam</th><th>data / simulation, full fit</th><th>how well our ¹²B tracks and rates fit (χ², lower is better)</th></tr>
 <tr><td>north-west, 322° (n_TOF geometry)</td><td>1.1 ± 0.2</td><td>24.1</td></tr><tr><td>east, 90° (what we used)</td><td>2.3 ± 0.7</td><td>22.7</td></tr><tr><td>south-east, 142° (opposite, as a control)</td><td>about 2.3</td><td>23.3</td></tr></table></div>
 <p>In the full fit, the position and the lean of the capsule can also move. All three directions fit acceptably, with about 35 degrees of freedom. Our own data cannot decide between them. An earlier version of this page said that they prefer the old direction. That came mostly from a wrong sign for chamber C, which is now corrected.</p>
@@ -111,4 +111,24 @@ const Q=[['EAR1 lies to the north-west','Seen from the target, the EAR1 beam lin
 Q.forEach(([t,x],i)=>{$('qs').insertAdjacentHTML('beforeend',`<fieldset class="q" style="border-width:1px 0 0;margin:0"><p><b>${i+1}. ${t}.</b> ${x}</p>${['Yes','No','Not sure'].map(v=>`<label><input type="radio" name="q${i}" value="${v}"> ${v}</label>`).join('')}<textarea id="c${i}" rows="1" placeholder="Comment (optional)" aria-label="Comment on ${t}" style="margin-top:8px"></textarea></fieldset>`)});
 $('copy').onclick=async()=>{const t='Axes page, my answers:\n'+Q.map(([q],i)=>`${i+1}. ${q}: ${(document.querySelector(`input[name=q${i}]:checked`)||{value:'(no answer)'}).value}${$('c'+i).value?' - '+$('c'+i).value:''}`).join('\n')+($('free').value?'\nOther: '+$('free').value:'');$('out').style.display='block';$('out').value=t;try{await navigator.clipboard.writeText(t);$('ok').textContent='Copied.'}catch(e){$('out').select();$('ok').textContent='Copy the text below.'}};
 </script></body></html>'''
-(H/'axes.html').write_text(T.replace('__DATA__',(H/'data.json').read_text())); print('axes.html',(H/'axes.html').stat().st_size)
+
+# Static figures for viewers that block scripts (the Claude Hub's file viewer): Chrome draws the page once per direction, the SVGs are put into the HTML; with scripts on, the page draws over them.
+import re,subprocess,tempfile
+T=T.replace('__DATA__',(H/'data.json').read_text())
+def drawn(b):
+    with tempfile.TemporaryDirectory() as d:
+        f=Path(d)/'p.html'; f.write_text(T.replace('prof();set(322);',f'prof();set({b});'))
+        s=subprocess.run(['google-chrome','--headless','--disable-gpu','--dump-dom',f.as_uri()],capture_output=True,text=True,timeout=60).stdout
+    g=lambda i:re.search(rf'<div id="{i}">(<svg.*?</svg>)</div>',s,re.S)[1]
+    return {k:g(k) for k in('map','cap','prof','curve')}|{k:re.search(rf'<b id="{k}">(.*?)</b>',s)[1] for k in('n1','n2','n3')}
+A,B=drawn(322),drawn(90)
+for k in('map','cap','prof','curve'): T=T.replace(f'<div id="{k}"></div>',f'<div id="{k}">{A[k]}</div>')
+for k in('n1','n2','n3'): T=T.replace(f'<b id="{k}"></b>',f'<b id="{k}">{A[k]}</b>')
+old=B['cap'].replace('id="cl"','id="cl2"').replace('url(#cl)','url(#cl2)')
+NS=f"""<noscript><style>.ctl,#copy,.free{{display:none}}</style><h3>The same with the axes that we used until now (EAR1 to the east)</h3><div class="row"><figure>{B['map']}</figure><figure>{old}</figure></div>
+<p>With the old axes, the blue beam moves away from the capsule. The captures are then {B['n1']} of the earlier simulation, the ratio of data to simulation is {B['n2']}, and the slow beam is {B['n3']} from the capsule axis.</p>
+<p class="sub">This viewer does not run scripts, so the slider is not shown. Open the file in a normal browser to use it.</p></noscript>"""
+T=T.replace('<h2>2. Why the direction matters</h2>',NS+'\n<h2>2. Why the direction matters</h2>',1)
+q=re.findall(r"\['([^']+)','([^']+)'\]",T[T.index('const Q='):T.index('Q.forEach')]); assert len(q)==6
+T=T.replace('<div id="qs"></div>','<div id="qs"></div><noscript><ol>'+''.join(f'<li><b>{a}.</b> {b}</li>' for a,b in q)+'</ol><p>Please answer in the chat, for example "1 yes, 2 yes, 3 not sure".</p></noscript>').replace('<p><label for="free">','<p class="free"><label for="free">')
+(H/'axes.html').write_text(T); print('axes.html',(H/'axes.html').stat().st_size)
