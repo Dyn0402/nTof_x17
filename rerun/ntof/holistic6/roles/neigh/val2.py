@@ -1,0 +1,7 @@
+"""val2.py -- full runs against turned / not turned events: expected pairs per 1e6 decays by ring (weights of the main model left out; muon + gas errors, |tan| < .5 after smearing), error per decay with a bootstrap over decays."""
+import sys; T0=sys.argv; sys.argv=['x','spec']; from nb4 import *
+g=np.random.default_rng(5); B=[0,20,60,100,150]; full=[X3+x for x in ('B2_1','pubd_1','meas_1','meas_2','drawn_1','drawn_2','A2_1')]+S.runs('b12_*')+sorted(f[:-6] for f in glob.glob(HERE+'/sim/n12_*_n.txt'))
+for nm,bs in (('full',full),('turned',sorted(f[:-6] for f in glob.glob(HERE+'/sim/r2_*_n.txt'))),('not turned',sorted(f[:-6] for f in glob.glob(HERE+'/sim/u2_*_n.txt')))):
+    D_,N=readw(bs); j=twoarm(D_); j=j[~((j.arm1+j.arm2==1)|(j.arm1+j.arm2==5))].reset_index(drop=True); dec=j.id.to_numpy()
+    if nm!='full': E=np.array([int(open(x+'_ne.txt').read()) for x in bs]); r=dec//10**8; dec=np.array([int(x.split('_')[-2]) for x in bs])[r]*10**8+(dec%10**8)%E[r]
+    m=smear(j,'AC',40); h=j.h.to_numpy()[m.k]/40; u,ix=np.unique(dec,return_inverse=True); M=np.stack([np.bincount(ix[m.k],h*((m.vax>=a)&(m.vax<b)),minlength=len(u)) for a,b in zip(B[:-1],B[1:])],1); print(nm,'decays %.1e'%N,'pairs',len(j),' | '.join('%d-%d: %.2f +- %.2f'%(a,b,x*1e6/N,e*1e6/N) for a,b,x,e in zip(B[:-1],B[1:],M.sum(0),np.sqrt((M**2).sum(0)))),'| sum %.2f +- %.2f'%(M.sum()*1e6/N,np.sqrt((M.sum(1)**2).sum())*1e6/N))

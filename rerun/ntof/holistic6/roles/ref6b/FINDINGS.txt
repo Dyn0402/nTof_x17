@@ -1,0 +1,65 @@
+ROLE ref6b -- referee of earlytrk (capture tracks from the capsule, 3-16 ms)          30 December 2026
+
+VERDICT, CONDITIONAL on the orientation taken from n_TOF's FLUKA geometry (our own data prefer the old one by ~2 sigma; with it the ratio would be 2.4 +- .6): no established discrepancy, neither in size nor in time. Data / Geant4 = 1.30 +- .26 (mean over 3-16 ms, 1.2-1.4 sigma) after the beam place is corrected. The 1.50 +- 20 % rests on a wrong beam place.
+
+FOUND (both are errors of the input, not of earlytrk's arithmetic)
+ 1. AXES. The beam profile file is in n_TOF's (x, z). The pose fit (capsule_b12_fit.dens) and the Geant4 gun use it as if it were in OUR (x, z). ear2_beam/README lists the map as "not known".
+    n_TOF's FLUKA input turns the EAR2 hall by 141.84 deg. Then n_TOF (-.62, +.79) is our x and (-.79, -.62) our z. Checked: the rotation keeps the EAR2 axis at its place to .01 mm. role beamsim noted the consequence on 27 December; it was not carried on.
+    It matters because the 12B tracks fix the FAST beam, and the fast and slow beam centres differ by 3.9 mm at 19.65 m. Slow = fast - (1.8, 3.5) mm, not fast + (3.9, .8) mm.
+ 2. HEIGHT. The pose fit puts the profile of 19.3 m at the capsule. At 19.65 m (role flight) the beam is 1.13 times wider and the fast-slow distance grows from 3.2 to 3.9 mm. This moves the beam outward and works against point 1.
+
+TABLE 1, PLACE OF THE SLOW BEAM FROM THE CAPSULE AXIS, joint fit of 12B tracks, arm rates, x of capture tracks, 12B yield (joint3.py; measured with simulated response)
+ map, height | slow beam (dx to D, dz to A) mm | chi2 (~35 dof) | captures / captrk's Geant4 | data / Geant4, mean
+ used in Geant4 | (10.5, 7.9) | - | 1 | 1.50 +- .33
+ turned, 19.65 m (MAIN) | (8.9 +- 1.7, 5.5 +- 1.4) | 26.9 | 1.14 (.99-1.21), Geant4-scaled 1.17 | 1.32 +- .26
+ turned, 12B tracks and yield only | (7.5, 4.7) | 18.4 | 1.25 (1.10-1.35) | 1.20 +- .24
+ turned, but beam as at 19.3 m | (7.6, 5.5) | 26.1 | 1.31 | 1.15 +- .23
+ old map, 19.65 m | (13.0, 9.9) | 22.3 | .64 (.54-.75) | 2.4 +- .6
+ old map, as at 19.3 m, refitted | (11.0, 8.6) | 20.6 | .85 | 1.8 +- .4
+ turned by 180 deg more (control) | (11.3, 11.5) | 23.6 | .65 | 2.4 +- .6
+ The FAST centre is the same in all maps within ~1 mm at equal width. Our data do not support the turn: chi2 26.9 (turned) against 22.3 (old), i.e. they prefer the OLD map by 4.6, about 2 sigma. The x of the captures pulls by 1.5 sigma against the turned map. The map rests on n_TOF's geometry, not on our data.
+ Position error of the captures: 11 % (fit) + 7 % (width +-.05) + 8 % (fast-slow distance +-1 mm, ASSUMED) = 15 %. With the other 11 %: 19 %.
+
+1. CORRECTIONS AND COVARIANCE
+ "hall" 1.16 is a position difference | CONFIRMED | own ray trace 1.23 (earlytrk 1.21, Geant4 1.13-1.22)
+ captures 1.14 / 1.05 below 8 ms | CONFIRMED | the room tally gives the same step (1.20 / 1.04 against .98-1.02 later); code read, not rerun
+ internal pairs, frame captures 5 +- 2.5 %, efficiency 1.04 | ACCEPTED, tables and code read, not remade. The frames differ by arm (A 2 +- 5, C 7 +- 3 %)
+ live-fraction and table errors added late | REAL. Calibration tables give 1.4, 1.4, 1.2, .9, .7, .7 % per bin. Dedicated against parasitic pulses give 3.4, 1.1, -1.5, -1.8 % of the counted rate from 8 to 16 ms, i.e. 1-1.7 % per bin. earlytrk used 2 % before and 1 % after 12 ms: right at 8-10 ms, up to twice too large elsewhere.
+   p(all 1) / p(equal): earlytrk .09 / .18 ; table errors .009 / .023 ; errors from the dedicated-parasitic disagreement .02 / .07, at the corrected place .06 / .07.
+   Parasitic pulses alone (chosen after the look): 1.70 1.49 1.63 1.50 1.44 1.23, p(equal) .8. The fall with time comes from the dedicated pulses. With the table errors alone p(equal) is .023, so 'not in time' rests on the larger errors.
+
+2. HANDLES ON CAPSULE AND BEAM
+ 12B tracks, arm rates | fast beam (7-11, 7-9) mm from the capsule | the only strong handle; depends on the beam width
+ x of captures minus x of 12B | A -.5 +- .55, C +.9 +- .4 mm | Geant4: old place -.4, first turned place (6.1, 4.3) -1.9 / -2.3 ; lean +-1 mm. In the fit, chi2 .7 (old) and 2.9 (turned) for 2. Weak
+ 12B yield (role xs, .91; 25 % without position) | at the joint place 1.28 (turned), 1.14 (old map) | agrees with both
+ photo of the pipe | (.7 +- 4, -16 +- 7) mm | fitted pipe axis (-6, -3) turned, (-2, 0) old: chi2 4 for both. No power
+ 478 keV, B4C disc | .81 +- .14 | disc and capsule sit on the SAME side of the beam (towards B). A beam moved so that the disc is hit less also hits the capsule less: it RAISES the ratio, by ~8 % per mm.
+   But the disc hung on its own arm on 14 July, known to +-5 mm. Its 4 mm says nothing on the capsule: weight < .5 mm. With the rate alone a flux 16 % too high does the same
+ 28Al by bar, wall and plastic rates by arm in the capture time | capsule is 11 % of the 28Al and 7 % of the hard pulses | no power on the position
+ ONE beam place fits all of them (chi2 fine). It is known to ~1.5 mm + 1 mm, not better. Stated limit.
+ Fast and slow profile: same width within 4 %, centres 3.9 mm apart. So "the same profile" is wrong by the amount that matters.
+
+3. CHAMBER A OVER C: measured 1.20 (1.14-1.28 in all bins). Late 12B tracks show the same: 1.12 (pointing) with the same efficiencies. The turned place adds 1.03 (own Geant4, 8e6 cascades, .590 +- .02 against .577). Left 1.05 +- .06 (error by judgement).
+   So it is mostly a chamber factor common to all tracks and times (efficiency or trigger edges), not a property of captures. Frames go the wrong way (A less than C). Mean of A and C is not changed if the factor is shared; its place (A or C) is unknown: +-6 %.
+
+4. OTHER LIMITS
+ 28Al: near aluminium <= 1.3 x Geant4 | COMPATIBLE. The room run stands at a place with 1.23 times captrk's captures. Tracks then ask for ~1.25 times the capsule captures of the room run, + ~17 of 627 pulses.
+ Early hard pulses 1.6-2.2 | NOT explained and not touched: + ~10 of ~600 missing. Different cause.
+
+WORDING FOR THE LIMIT
+ "Tracks of electrons from neutron capture in the capsule agree with the simulation: the ratio of data to simulation is 1.3 +- .3 between 3 and 16 ms. The error is mostly the position of the beam on the capsule. The orientation of n_TOF's beam simulation in the hall enters this number."
+
+CONSEQUENCES
+ - capsule_b12_fit.dens, posefit, beamweight and the gun of MX17_Full_Geant need the turned map and the profile of 19.65 m. Affected: every absolute capture number of the capsule, 3He absorption, X17 / IPC yield, 12B yield (.91 -> ~1.28 +- .35 at the joint place).
+ - "(10.9, 7.0)" is not a place of the thermal beam. Quote fast and slow centres separately.
+ - Dylan or n_TOF can confirm the orientation of the FLUKA axes from documents; no measurement is needed.
+
+LIMITS, NOT DONE
+ - The hall angle 141.84 deg was matched by eye in n_TOF's file (a few degrees = .3 mm). A mirror or 180 deg error is excluded by the hall geometry and the compass, not by our tracks.
+ - Fast-slow distance: from one phase-4 FLUKA dump; not measured.
+ - No new Geant4 at the final place; the ray trace was scaled with one Geant4 point (at (6.1, 4.3): Geant4 1.68, ray 1.56).
+ - The emulator uses 12B decays made at the old place, reweighted. The arm rates use the old response curves (X17_SCINT_CAL=old), as the original fit did.
+ - Fitted width was not left free in the final fits. 12B-yield error 25 % is my reading of role xs.
+WRONG EXPECTATIONS: ratio 1.0 from the turn alone (the height takes half of it back); offset "within 1.5 mm of (10.9, 7.0)" (it is 1.6 and 2.4 mm away from the simulated slow place, and with the old map 2.5 and 2); disc effect as expected.
+VARIANTS: 3 maps x (4 + 7 + 7 + 6) fits, 9 final vectors, 6 bin-error cases, x of captures 4 windows x 2 samples.
+SCRIPTS: shift, height, ray, pose, joint (19.3 m), joint2 (19.65 m), joint3 (+ 12B yield), capx, arms, final, extra (.py), g4pts.sh, g4cap.sh ; tables .csv ; fig_place.png (places of the beam on the capsule).

@@ -1,0 +1,63 @@
+ROLE earlytrk -- electron tracks from the capsule by neutron capture, 3-16 ms          29 December 2026
+
+ANSWER
+ 1. The excess is not established, and it is not removed. Corrected data / Geant4 = 1.70, 1.49, 1.76, 1.57, 1.32, 1.00 (3-5, 5-8, 8-10, 10-12, 12-14, 14-16 ms), with a common error of 20 %. The mean is 1.50, 1.9 sigma above 1.
+ 2. p(all bins 1) = .09 and p(all bins equal) = .18 with complete errors. My first evaluation, with the errors fixed before, gave .004 and .013. It lacked the bin-to-bin errors of live fraction and efficiency. I added them after seeing it, so the p value is not blind.
+ 3. FOUND, wrong sample: captrk's factor 1.16 "from the hall" is not the hall. The room runs have another capsule position against the beam, (10.0, 4.5) instead of (10.9, 7.0) mm, and the drawn capsule. That alone gives 1.21. The hall adds nothing (.96 +- .03). At the adopted position the prediction FALLS by 14 %.
+ 4. FOUND, wrong scaling: below 8 ms the captures do not follow flux x 1/v from the later bins. A new beam run gives 1.14 (3-5 ms) and 1.05 (5-8 ms) times more.
+ 5. The position decides. 1 mm in x is 8 % of the captures and 1 mm in z is 6 %. The measured position (10.9 +- 1.7, 7.0 +- 1.5) mm gives 17 % and not 10 %. At (10.0, 4.5) the mean ratio is 1.24; at the place of the tracks alone in round 2 (6.8, 1.5) it is .95.
+ 6. The emission is nearly complete. Internal pairs were missing: +3.8 % in A and +2.0 % in C. The cascade is the corrected one (7.72 MeV 26.8 %), and no direction is restricted.
+ 7. Captures in the frames put 5 +- 2.5 % of their tracks into the fitted peak. This was not subtracted in the data: -6 to -9 % of the prediction. Crossing electrons are at most 2 % of the peak.
+ 8. Efficiency: captrk's factor 1.03 +- .04 stands (mine 1.04 +- .035). The 12B value depends on the gain, and my two gain handles disagree by 2 % at 5-8 ms.
+ 9. Time dependence: the beam profile does not depend on energy, so it cannot act. The efficiency (.13-.18) and, after 12 ms, the 12B part and the live fraction (.16-.24) can. Parasitic pulses alone give a flatter 1.70 1.49 1.63 1.50 1.44 1.23 (a look afterwards).
+10. For the limit: "Capsule capture tracks agree with Geant4 within the 20 % error of the beam position and the early efficiency at the level of 1.9 sigma; a factor between about 1.0 and 2.0 at 5-12 ms is allowed."
+
+TABLE 1, FINAL (final.py; measured / simulated; fig_final.png)
+ ms    | round 4 | corrected | bin error | of which efficiency, 12B 1 %, live + table, frames | common 20 % | total | A    C    | parasitic, dedicated
+ 3-5   | 1.93    | 1.70 | .46 | .43 .04 .12 .07 | .34 | .57 | 1.96 1.54 | 1.70 -
+ 5-8   | 1.55    | 1.49 | .17 | .13 .02 .08 .06 | .30 | .34 | 1.62 1.41 | 1.49 -
+ 8-10  | 1.73    | 1.76 | .23 | .18 .04 .11 .07 | .36 | .42 | 1.95 1.65 | 1.63 1.81
+ 10-12 | 1.53    | 1.57 | .25 | .17 .06 .16 .05 | .32 | .40 | 1.79 1.44 | 1.50 1.59
+ 12-14 | 1.28    | 1.32 | .20 | .09 .11 .12 .05 | .27 | .33 | 1.43 1.26 | 1.44 1.26
+ 14-16 |  .97    | 1.00 | .25 | .00 .16 .18 .04 | .20 | .32 | 1.14  .92 | 1.23  .91
+ Common 20 %: position 17, flux 7, aluminium of the nose 5 (ASSUMED), hall 4, reconstruction 4 (captrk's judgement), trigger edges 3, statistics 1.5.
+ The efficiency errors of the bins are fully correlated (final_cov.csv). A lies 13-25 % above C in every bin; not explained.
+ p(all 1) / p(all equal): adopted position .09 / .18; (10.0, 4.5) .20 / .18; without 3-5 ms .07 / .12; 5-12 ms alone .06 / .15; first evaluation .004 / .013.
+ By my rule (> .05) this counts as explained by the errors, but only with the errors added afterwards. I would write "tension, not decided".
+
+TABLE 2, CHANGES OF THE RATIO
+ what | factor on the ratio | kind | script
+ false hall factor removed | x 1.16 (hall now 1.0 +- .04) | simulated: room / beam 1.13-1.22 per bin, ray trace 1.213 +- .005 | roompose.py, roompred.py, room.py
+ captures below 8 ms | / 1.137, / 1.049 | simulated, 1.6e6 neutrons at .024-.6 eV | capfl.py
+ internal pairs | / 1.038 (A), / 1.020 (C) | simulated; Born coefficients 2.2e-3 (7.72 MeV, M1) and 2.8e-3 (6.2 MeV, E1); lines below 5 MeV fire no trigger | ipc.py
+ captures in the fibre's carbon | / 1.01 | by hand, ASSUMED | final.py
+ frame captures under the peak | - .06 to - .09 | simulated: A .02 +- .05, C .07 +- .03, room 5-25 ms -.01 +- .07 and .13 +- .10 | leak.py, leak2.py
+
+TABLE 3, CHECKS
+ beam profile against energy | r50 9.76-9.90 mm from 1 meV to 30 eV | simulated optics | beam.py
+ capsule -3 / +3 mm in x, in z | .74 / 1.23, .79 / 1.15 | calculated | beam.py
+ lean +-3 deg in z | .93 / 1.06 ; beam width +-10 % .96 / 1.04 ; nose 1 mm thinner / thicker .88 / 1.12 | calculated | beam.py
+ mass of aluminium | 13.7 g, of it 4.4 g nose; 5.5 mm of aluminium below the gas, as drawn | from the model, never weighed | -
+ absorption in the 3He | changes the captures by < .1 % between 14 and 224 meV (the gas is black in all cases) | calculated | beam.py
+ gain at 5-8 / 8-12 ms against 12-20 ms | 2.2 MeV edge +2.0 / +.8 %; end of the capture spectrum -.1 / +.1 %. Bars differ by 1 % | measured | gain.py, gain2.py
+ 12B factor on the efficiency table | 5-8 ms 1.00 +- .12, 8-12 ms 1.08 +- .05; with crossing electrons (1.00 +- .05) 1.04 +- .035. At 3-5 ms A 1.2 and C .85, so +-.08 | measured | fac12b.py
+ circularity of the table | crossing electrons and dedicated / parasitic ratios: other tracks than those counted here. The ratio uses pointing tracks per trigger, so in part the same ones; 12B is independent of both | read | -
+ gain-free estimate from pulses above 9 MeV | cannot be used: in A 1.5-2.4 times more triggers than 12B before 10 ms, so the denominator holds other pulses | measured (eeff's table) | -
+ 12B subtraction | taken from the late data, so the yield .92 does not enter. 1 % is .02-.06 before 12 ms and .16 at 14-16 ms | measured | final.py
+ electrons of 28Al decays | constant in time, subtracted with the late level | by argument | -
+ radiative captures in 3He | negligible, 1e-8 per absorbed neutron | by hand | -
+
+CONSEQUENCES ELSEWHERE
+ - "x 1.16 for the room" must not be used with samples at (10.9, 7.0). Room runs (hard, slow, chain: 3He) stand at (10.0, 4.5): their capsule captures are 21 % above those at the adopted position. The capsule is ~11 % of the aluminium there, so their totals move by ~2 %.
+ - 12B yield .92 and the capture ratio move together with the position (role photons), so they cannot both be tuned freely.
+
+NOT DECIDED, NOT DONE
+ - The beam position to 1 mm. No existing data set that I know gives it; stated limit.
+ - Aluminium of the nose: drawing only.
+ - No room run at the adopted position: 1e8 neutrons, more than the desktop. Not needed, since the hall adds nothing within 4 %.
+ - Dedicated and parasitic pulses move apart at 14-16 ms (.91 and 1.23); 1 % in live fraction is .19 there.
+ - The error of the frame leak rests on ~1450 frame events.
+
+WRONG EXPECTATIONS: internal pairs +10-25 % (found 2-4); gain and 12B factor inside the expected range; peak background < 3 % (found 5 % of the other tracks). My second prediction of the vector (1.77 1.55 1.85 1.65 1.38 1.03) lies within 6 % of the result; it was arithmetic from known inputs.
+VARIANTS: gain 7 forms, efficiency factor 5 windows x 3 energies x 6 gains, leak 3 samples x 4 shifts, positions 6 + lean and width 8, final vector 2 versions, 7 p-value cases.
+SCRIPTS here: beam, drawn, roompose, room, roompred, capfl, ipc, leak, leak2, gain, gain2, fac12b, final (.py) with their .csv. First evaluation: final_first.log / .csv. Geant4 11.4.3, binary of captrk; run scripts in ~/.claude/jobs/22d6414e/tmp/earlytrk/ (ipc.sh, cph.sh).

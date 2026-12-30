@@ -1,0 +1,3 @@
+import pandas as pd,numpy as np; pd.set_option('display.width',250); g=pd.read_parquet('g.parquet'); g['D']=g.pair.str.contains('D'); g['o']=g.vax2>=60
+q=g[g.D&g.o]; print(q.groupby('arm1').size(),q.groupby('ring',observed=True).arm1.value_counts().unstack())
+i=np.where(q.arm1=='D','1','2'); z=pd.DataFrame({c:np.where(q.arm1=='D',q[c+'1'],q[c+'2']) for c in ('x_local','y_local','tanx','b_tanx','p0_z','q_rel','mv')}); z['open']=q.open2.to_numpy(); z['vx']=q.Vx.to_numpy(); z['vz']=q.Vz.to_numpy(); z['vy']=q.vy2.to_numpy(); z['doca']=q.doca2.to_numpy(); z['ring']=q.ring.to_numpy(); z['pair']=q.pair.to_numpy(); z['ms']=q.ms.to_numpy(); z['run']=q.run.to_numpy(); print(z.sort_values(['ring','pair']).round(1).to_string())

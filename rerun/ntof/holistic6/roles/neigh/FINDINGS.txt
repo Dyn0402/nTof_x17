@@ -1,0 +1,78 @@
+neigh, round 6, 29-30 December 2026: electron pairs in neighbouring chambers, vertex within 20 mm of the capsule axis. No statement here is a claim of a signal.
+
+ANSWER
+ 1. The lack is gone. The rebuilt expectation is 41.5 +- 2.5 (simulation) +- 4.1 (common 10 %), and 35 pairs are seen. A statistical fluctuation is enough: p = .23.
+ 2. Scaled to the pairs at 20-60 mm (143 seen, 125 expected, factor 1.14 +- .11) the expectation is 47.3 +- 5.4 and p = .08. By the rule on the board (p > .05) this is also a fluctuation.
+ 3. The generator does not have the A-C error. The 12B are ions at rest that decay by Geant4's own table in all directions, in the wrap of today's capsule. No electron is aimed.
+ 4. The largest error was statistical and was hidden. The old number rested on 160 ordered pairs (about 6 effective ones inside 20 mm), and the same simulated decays were used for all eight orders of arms as if they were independent. Its true simulation error is 18-20 %, not 8 %.
+ 5. Four corrections go in the same direction: capsule share of the triggers and arrival-time cut (-12 %), scattering of soft electrons in the drift gas (-7 %), and each pair of arms in its own geometry instead of an average over eight (-12 %). The new sample adds +9 % on the old one.
+ 6. No arm pair, time, angle or height carries the lack (p = .15 to .94, splits fixed before the look).
+ 7. The absolute scale is right: 295 pairs seen inside 150 mm, 248 expected. This is 1.19 +- .07, with a common error of 10 %.
+ 8. What is left is the opposite of a lack: at 100-150 mm 39 pairs are seen and 20.6 +- 1.7 expected. All four rings together have p = .018. The excess is in the pairs with D (33 on 13, seen after the look). Cause unknown, D's false tracks are a candidate (not tested).
+ 9. If the outer rings up to 150 mm are taken as the scale (they pass my rule only just, p = .057), the expectation is 52.1 +- 4.9 and p = .02. I do not use this as the main result, because the far excess belongs to D and is not understood.
+
+TABLE
+number | value | kind | script
+neighbours < 20 mm, seen / expected | 35 / 41.5 +- 2.5 +- 4.1; p .20 (simulation error only), .23 (10 %), .27 (15 %) | measured / simulated, absolute | nb4.py, comp.py, open.log
+  parts | 12B 35.2, Al captures 3.3, crossing .9, unrelated 2.0 | simulated, last one measured
+20-60 mm | 143 / 125.2 +- 6.2 (1.15 +- .10) |
+60-100 mm | 78 / 61.0 +- 3.3 (1.28 +- .15) | never looked at before
+100-150 mm | 39 / 20.6 +- 1.7 (1.90 +- .30) | never looked at before
+expectation x 1.09 +- .07 (second tracks in the same chamber) | 45.2, p .12 | inferred: same process, transfer assumed
+scaled to 20-60 mm | 47.3 +- 5.4, p .078 |
+scaled to 20-150 mm | 52.1 +- 4.9, p .021 |
+all four rings, common factor | chi2 12.5 / 3, p .018 | outer three alone p .057
+
+FROM THE OLD TO THE NEW NUMBER (12B + Al + crossing, without the 2.0 unrelated pairs)
+ step | < 20 mm | 20-60 mm
+ old model, repeated | 49.6 +- 10.0 | 136 +- 18
+ capsule share of late tracked triggers .956 / .931 / .941 / .929 (A, B, C, D; was .97), also in the efficiency; arrival-time cut .966 +- .015 | 43.6 | 120
+ gas scattering of the electrons, old sample | 41.2 +- 7.2 | 117 +- 14
+ new sample, average over arms (6e7 decays) | 44.9 +- 2.3 | 138 +- 5
+ new sample (9e7), each pair of arms in its own geometry = MAIN | 39.4 +- 1.9 | 121.5 +- 3.9
+ same without gas scattering / 15 mrad / 30 mrad more | 42.7 / 38.0 / 36.3 | 129 / 123 / 119
+
+QUESTION 1, THE GENERATOR
+ second electron | 97 % knock-on electrons made in the wrap by the 12B electron; photons 2 %. Median energy 1.3 MeV | simulated (a1.py)
+ branches | Geant4: 98.216 % ground state, 1.182 % 4.44 MeV, .54 % 7.65 MeV, .062 % 10.3 MeV. The TUNL evaluation of 2017 (table 12.24, read through a search summary) has 98.216 +- .028, 1.182 +- .019 and .54 +- .02 %: the same. 10.3 MeV not compared
+ error in Geant4 | the 7.65 MeV state always emits 3.21 + 4.44 MeV photons; in nature it breaks into three alphas. Left out in the new sample. Effect < 1 %, because photons are 2 % in all
+ internal pairs of 4.44 and 7.65 MeV | about 1e-3 of 1.2 % and less of the decays: negligible | estimated by hand
+ directions, births | isotropic; all births in the wrap (12 g fibre, published liner, 35 mm low, today's lean) | read. None in the helium or the liner (no carbon). Hall and counters are in the crossing term (cross's full sample)
+ old mixture | six builds with 6.8 to 18 g fibre, same pose; 53.8 +- 3.7 pairs per 1e6 decays against 52.4 +- 5.0 with 12 g alone: harmless
+ 43 mrad | in pairs2's 54.1: yes. In pairs3's 52 + 2: no (15 mrad). The two differ by 2 pairs, so they were not the reason
+ vertex | same formula, cuts and axis in data and simulation. The angle error was NOT the same: muon errors at all energies. Digitised electrons need sqrt(13.5^2 + (80 / p beta[MeV])^2) mrad, that is 90 mrad below 1 MeV, 50 at 1-1.5 MeV
+
+QUESTION 2, NORMALISATION
+ It is absolute: measured late tracked triggers x 12B share x simulated pairs per tracked trigger. No side band. The old 25 % was an assumed error.
+ It can be 10 %: second tracks in the same chamber test the same process to 7 %, efficiency about 7 %. The pairs at 20-60 mm agree with this (1.15 +- .10 +- .05).
+
+QUESTION 3, EFFICIENCY
+ trigger | capsule share corrected (above). Own triggers of both arms are counted right (weight 1/2)
+ second chamber | A .91, B .13, C .79, D .57 for a normal electron (before .955, .141, .837, .616); digitised A .889, C .854, D .630. By energy and place as in pairs3; below 1 MeV it is about .6-.7 of normal with +- 11 % (49 electrons in A and C), 4 % on the pairs
+ quality cuts | lose .3 % | measured
+ wall time | 8 ns window loses nothing visible; the zeros are right to .5 ns | measured
+ arrival time | loses 7 of 188, .6 by chance | measured
+ B | in 29 of 34 runs with 98 % of the time; the mean efficiency is right for the sum. D only at 26-76 ms, as before
+
+QUESTION 4, SPLITS INSIDE 20 mm (fixed first), seen / expected
+ arm pair   | A-B 4 / 6.9, B-C 4 / 7.7, A-D 15 / 13.3, C-D 12 / 13.5 | p .46
+ time       | 8-26 ms 3 / 7.7 (A-B, B-C only), 26-76 ms 32 / 33.8 | p .15
+ angle      | < 90 deg 28 / 32.9, > 90 deg 7 / 8.5 | p .94;  thirds 16 / 13.2, 9 / 13.5, 10 / 14.8 | p .26
+ height     | low 8 / 10.8, middle 16 / 16.7, high 11 / 13.9 | p .83
+ distance   | 0-10 to 45-60 mm: 11 / 11.4, 24 / 30.1, 48 / 36.7, 56 / 50.3, 39 / 38.2 | p .43
+ X17 angle regions, neighbours | 10 seen (known before), 13.2 expected (pairs3 had 19.4 +- 4.7); A-B 2 / 2.7, B-C 0 / 2.4, A-D 5 / 3.6, C-D 3 / 4.4
+
+CHECK OF THE NEW SAMPLE (val.py, val2.py): decays in the capsule once (4.5e6), every event with two outgoing particles then shot 20 times into the full set-up, turned by a random angle about the capsule axis.
+ pairs per 1e6 decays with vertex < 150 mm: full runs 14.4 +- 1.4, turned 16.3 +- .4, not turned 16.8 +- .8; inside 20 mm 2.5 +- .4, 2.8 +- .1, 3.0 +- .2. All three agree.
+ Second electrons that the first one makes in a chamber or wall are missing (about 2 %).
+
+FIGURE fig_neigh.png  Left: neighbour pairs by distance of the vertex from the capsule axis (dotted: 20 mm). Right: opening angle inside 20 mm. Points: seen. Bands: absolute expectation, no free factor.
+
+NOT DECIDED (limits)
+ - The far excess at 100-150 mm with D. The model has no false tracks of D that coincide with a real wall pulse.
+ - The remaining 10 % of the scale. With the present counts the test inside 20 mm sees a lack only if it is larger than about 40 % (2 sigma).
+NOT DONE: electron spectra of the 12B branches not compared point by point with an evaluation; no digitised pairs; no digitiser for B (its angle errors are scaled, its efficiency for soft electrons is taken as for normal ones); Al sample not renewed (3.3 pairs); capsule pose not varied again (pairs3: 47-60 for 54). The A-C two-electron terms still use the old sample (small there).
+NOT BLIND: the totals 35 and 143 were known, also per arm pair and time. Angle, height, fine distance and the two outer rings were not. The model was frozen before.
+CHANGED ON THE WAY: my first prediction was 43 +- 5 and 130. The own geometry per arm pair became the main model after I had seen that the average is biased, before the data were opened. It lowers the expectation; with the average it would be 46.9 (44.9 + 2.0).
+VARIANTS: 1 main, 5 of the model (no gas term, 15 and 30 mrad, average over arms, unturned), 3 scales, 7 splits, opened once. The split by arm pair of the outer rings is post hoc.
+FILES: a1.py (old sample), f1.py, f2.py (capsule share), nbc.py (crossing), nb4.py (model), obs.py (data), comp.py (comparison), open.log, val.py, val2.py, fig.py; sim/ (new samples); gen/ (generator, stage 1 events, run scripts). Geant4 11.4.3.

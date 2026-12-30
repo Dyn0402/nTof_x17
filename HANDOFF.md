@@ -1,8 +1,8 @@
 # Handoff
 
-## n_TOF follow-up, rounds 4 and 5: remaining discrepancies — updated 2026-12-29 (dylan-MS-7C84)
+## n_TOF follow-up, rounds 4 to 6: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
 
-**Resume:** read `rerun/ntof/holistic5/README.md`, then `holistic4/README.md` and Dylan's decisions below.
+**Resume:** read `rerun/ntof/holistic6/README.md`, `holistic5/README.md`, `holistic4/README.md` and Dylan's decisions below.
 
 **Done:** plastic energy scale corrected in the code; P(wall), early captures, two-chamber pairs, half-life and X17 sensitivity redone and refereed (`rerun/ntof/holistic4/report.html`).
 The early hard pulses are a stated limit.
@@ -10,11 +10,12 @@ The early hard pulses are a stated limit.
 **Decided by Dylan, 2026-12-29:** half-life 20.25 ± 0.21 ms for now, we keep iterating; no X17 limit in the paper; the paper outline waits, closing the discrepancies comes first;
 the MPGD2026 proceedings keep what was presented unless it is definitely wrong (two cards added on the Writing page, the others were there); the public week page is corrected.
 **Beam pipe (2026-12-29):** the vacuum chamber and its flanges are aluminium (arXiv:1506.02305, sect. 2.1), so steel there is not the cause of the missing early pulses. Our model has about 34 kg of stainless
-steel in the lower pipe that is probably aluminium (at most 2–5 pulses, not corrected yet). Still open: was the lead in the lower pipe in July 2026. 14 questions for January, internal, not in this repo:
+steel in the lower pipe that is probably aluminium (at most 2–5 pulses; corrected in `room_model_v4`). Still open: was the lead in the lower pipe in July 2026. 15 questions for January, internal, not in this repo:
 `$WORK_DATA/ntof_pass2/holistic5/pipe/questions.txt`; findings and the table of all pieces are beside it.
 **Round 5 is finished (2026-12-29): `rerun/ntof/holistic5/report.html`.** It corrects the pair section of round 4 (no anomaly any more) and excludes aluminium as the cause of the early hard pulses.
-**Round 6 (from 2026-12-29, Dylan: all three):** (1) done: MX17_Full_Geant `main` has `--crossing`, the published capsule, the room and the Kapton windows; tables in `$WORK_DATA/ntof_pass2/room_model_v4`. Running in `holistic6/`: (2) role `neigh`: neighbouring pairs within 20 mm, 35 seen on about 55;
-(3) role `earlytrk`: capture tracks from the capsule, 1.55 at 5–12 ms. **In January:** the questions to Aparna and Riccardo.
+**Round 6 is finished (2026-12-30): `rerun/ntof/holistic6/report.html`.** Neighbouring pairs agree near the axis; capsule tracks 1.3 ± 0.3; MX17_Full_Geant `main` has `--crossing`, the published capsule, the room and the Kapton windows.
+**Next:** (1) turned axes and the 19.65 m profile in `ear2_beam`, `capsule_b12_fit.py` and the Geant4 gun (both cases, switchable), then redo the absolute capsule numbers (captures, ³He absorption, X17 yield, ¹²B yield);
+(2) optional: soft electrons in D beyond 60 mm. **In January:** the questions to Aparna (number 15: axes of the beam file) and Riccardo.
 **Ask Riccardo:** lead in the lower pipe, vacuum chamber window flange, black tape on the SiPM walls and light guides (PVC?), alloy of the chamber frames and posts.
 **Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
 

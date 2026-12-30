@@ -1,0 +1,51 @@
+ref6a, referee of neigh, round 6, 30 December 2026. No statement here is a claim of a signal.
+
+VERDICT
+ 1. The corrections are right and none is counted twice. The lack inside 20 mm is gone: 35 seen, 41.6 +- 2.5 +- 4.2 expected, p .23.
+ 2. The far excess is real as a tension and is not explained. It sits in D as the SECOND arm: 134 pairs seen, ~83 expected inside 150 mm; with D as trigger 71 on ~75.
+ 3. Accidentals, cosmics, false tracks, several tracks per event, births in the counters of B and D, births in the chambers and a too narrow angle error of D are each excluded as the cause.
+ 4. New: at 150-350 mm, where crossing electrons should dominate, 80 pairs are seen and 28 +- 2 expected (17.5 crossing, 5.1 12B, 5.7 beam-off). Geant4 has too few crossing electrons that scatter through a large angle into the neighbouring chamber (factor 4.0 +- .6; with D 2.6 +- .5, without D 6.5 +- 1.6 late and 8.4 +- 1.9 early: not one common factor).
+
+FOUR RINGS | 0-20 | 20-60 | 60-100 | 100-150 mm | p absolute | p shape
+ seen | 35 | 143 | 78 | 39
+ neigh | 41.5 | 125.2 | 61.0 | 20.6 | - | .018
+ MAIN here (births in all counters, beam-off added) | 41.6 +- 2.5 | 125.1 +- 6.2 | 60.6 +- 3.1 | 20.9 +- 1.5 | .037 | .015
+   p per ring (one side) | .23 | .16 | .055 | .0015
+ x 1.11 for 12B and Al | 45.9 | 138.1 | 66.9 | 22.9 | .080 | .014
+ crossing x 4.0 (post hoc) | 44.7 +- 2.8 | 133.8 | 64.3 | 26.6 +- 2.4 | .22 | .077
+ with D only: seen | 27 | 88 | 57 | 33
+   main | 26.8 | 79.2 | 38.9 | 13.1 | .0024 | .0020      (this split was chosen after the look of neigh)
+ without D: seen | 8 | 55 | 21 | 6
+   main | 14.8 | 45.9 | 21.7 | 7.8 | .40 | .19
+ Common error 10 % (8 % with x 1.11).
+
+POINT 1, THE CORRECTIONS
+ capsule share | right. In the trigger and in the efficiency of the second arm it is two different things: the triggers of arm 1, and the tracks per trigger from which the efficiency of arm 2 is taken.
+ efficiency after it | A .91, C .79, D .57; digitised .89, .85, .63. With the digitised values the 12B and Al part becomes 40.4 / 123.9 / 60.6 / 19.1 (now 38.5 / 118.3 / 57.8 / 18.2): +5 %, inside the 10 %.
+ second tracks in the same chamber, 1.09 | the share is missing there (read in nosheet.py). It matters little, because electrons from the counters bring second tracks almost as often (389 against 439 per 1e5 in A, 381 against 681 in C, few events): 1.09 -> 1.11 +- .07. My expectation of 1.13-1.16 was wrong.
+ arrival time, gas, own geometry | do not apply to the second tracks as used there (simulated tracks are digitised, chamber by chamber). The arrival cut does not exist for B as second arm; it is applied there: < .5 pair.
+ 20-60 mm | corrected together with the inside ring by the same factors. Consistent.
+ A-C | normalised to a side band. Only its small two-electron part would fall (by hand: 34.9 -> ~34.5 in the region, 60.3 -> ~59 above it). No conclusion changes.
+
+POINT 2, TESTS OF THE FAR EXCESS (60-150 mm, D: 90 seen, 52 expected)
+ cosmics | neigh has no term. Beam-off pairs x .060: 0 / .2 / .7 / .7 (upper limit) | measured
+ accidentals | displaced-time pairs .1 at 100-150 mm | measured
+ several tracks per event | 295 pairs in 294 events | measured
+ false tracks of D | arrival time fails for 3 of 36 (100-150 mm) and 1 of 58 (60-100). Good D tracks without a wall pulse exist (36 + 18 at 100-150 mm), but a wall pulse of D beside a trigger is rare: < 1 pair, estimated by hand
+ births in B and D | 9e6 decays simulated: they give .7 / 2.3 / .8 / 1.0; A and C the same way .4 / .7 / .5 / 1.0. Sum 1.0 / 3.0 / 1.3 / 1.9 (+- .3 to .7); neigh by symmetry .9 / 3.3 / 2.3 / 2.3: right
+ births in the chambers | 6e5 decays: 0
+ angle error of D | digitised soft electrons (< 3 MeV): 4 of 66 off by > 150 mrad, the model has 7 | simulated
+ single tracks of D | lines at +80 to +200 mm from the axis 1.3-2.1 times the model, .7 % of its tracks; A and C fit | measured, far too few to make the excess
+ what the excess is | in time within 2 ns, wall hit, plastic silent in 94 %: soft electrons. The partner's line points at the capsule, D's line misses it by 45-150 mm: 53 seen, 23 expected (50 on 21 with D as second arm; 12B + Al only). Same class with A or C as second arm behind D: 21 seen, 18 expected
+ inside 20 mm | a line that misses by > 45 mm cannot lie there, so this component does not reach inside. The crossing scale would add 3 pairs there (44.7, p .14).
+
+POINT 3: Neighbour pairs no longer hold a lack. They hold a tension of about 2 sigma (p .015-.04) through too many pairs beyond 60 mm, all behind D as second arm, cause unknown, stated limit.
+
+CHANGES FOR neigh'S TEXT
+ - "D's false tracks are a candidate": tested, no.
+ - Add the beam-off term (.7 at 100-150 mm).
+ - Do not scale to 20-150 mm (p .02): the far rings contain a component that is not 12B from the capsule.
+NOT DECIDED: why D as second arm has 1.6 times too many tracks; the missing large-angle crossing electrons at 150-350 mm.
+NOT DONE: no digitised pairs; crossing at 150-350 mm not split by birth place in the data. Two of seven runs of my list were stopped before the end (plastic 71, chamber 65).
+NOT BLIND: the four counts and the excess with D were known. The class "only the line of D misses", the ring 150-350 mm and the split second arm / trigger were chosen here and are post hoc.
+FILES (this folder): dat.py (data, own geometry), crs.py, bd.py (crossing), full.py, tail.py, cls.py, cls2.py, od.py, pl.py, soft.py, same.py, nowall.py, ang.py, far.py, sc.py, fin.py (rings, p); pts6.py, run.sh, sim/ (own Geant4 11.4.3, 9.6e6 decays).
