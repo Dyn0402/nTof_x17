@@ -1,5 +1,9 @@
 # earlier_tests — what the November 2025, February 2026 and May 2026 tests add to the γ-flash study
 
+> **Corrected 2026-12-30 (round 8, role `nov25`).** The November ratios are now normalised with the proton log of n_TOF, which exists. Flash per proton: 5 cm / 20 cm is **1.22 ± 0.02** (not 1.40);
+> relative to no target: ³He 1.61 ± 0.04, empty vessel with fibre 1.48 ± 0.04, lead 1.02 ± 0.03, gold 0.98 ± 0.03 (not 1.40, 0.90 and 0.91). In runs without beam-free triggers, the smallest real flashes had been
+> subtracted as "no flash". The filled and the empty vessel are most likely different vessels. The numbers further down are the old ones. Details: `$WORK_DATA/ntof_pass2/holistic8/nov25/FINDINGS.txt`.
+
 > **Correction, 2026-12-27.** One run of the Phase-4 FLUKA dump has 100 000 protons, not 50 000 (checked in n_TOF's own output files).
 > Every number here "with the absolute normalisation of the FLUKA files" is therefore 2 times too high. The numbers scaled to the measured neutron
 > flux (x 0.43) and all shapes and ratios are not affected. On the correct absolute scale the factor to the measured flux is 0.86.

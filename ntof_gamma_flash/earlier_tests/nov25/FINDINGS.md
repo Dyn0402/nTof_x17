@@ -1,5 +1,9 @@
 # The November–December 2025 n_TOF test: what it says about the γ-flash
 
+> **Corrected 2026-12-30 (round 8, role `nov25`).** The November ratios are now normalised with the proton log of n_TOF, which exists. Flash per proton: 5 cm / 20 cm is **1.22 ± 0.02** (not 1.40);
+> relative to no target: ³He 1.61 ± 0.04, empty vessel with fibre 1.48 ± 0.04, lead 1.02 ± 0.03, gold 0.98 ± 0.03 (not 1.40, 0.90 and 0.91). In runs without beam-free triggers, the smallest real flashes had been
+> subtracted as "no flash". The filled and the empty vessel are most likely different vessels. The numbers further down are the old ones. Details: `$WORK_DATA/ntof_pass2/holistic8/nov25/FINDINGS.txt`.
+
 Date: 2026-12-05. Code: this directory. Caches and figures: `$WORK_DATA/nTof_x17/gamma_flash/earlier/nov25/`
 (`cache/`, `out/`). Small tables: `results/`. The raw `.fdf` copies and the decoded ROOT files were deleted at the
 end. `fetch.py` and `summarize.py` rebuild them.
