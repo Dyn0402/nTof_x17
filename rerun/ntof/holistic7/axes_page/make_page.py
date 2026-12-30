@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""make_page.py -- axes.html from data.json (data.py): which way do the axes of n_TOF's beam file point, and what does it change for the capsule."""
+from pathlib import Path
+H=Path(__file__).resolve().parent
+T=r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which way does the n_TOF beam file point?</title><style>
+:root{--bg:#fff;--ink:#191919;--mut:#666;--line:#e7e7e7;--soft:#f5f6f7;--slow:#2a78d6;--fast:#eb6834;--cap:#8a8a8a;--key:#eef4fb}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--mut:#a5a5a5;--line:#333;--soft:#232323;--slow:#4a8fe0;--fast:#e0703f;--cap:#9a9a9a;--key:#1d2834}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1060px;padding:26px 18px 90px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+h1{font-size:29px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:42px 0 8px}p,li{max-width:74ch}.sub{color:var(--mut)}
+.key{background:var(--key);border-radius:8px;padding:12px 18px;margin:16px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}@media(max-width:800px){.row{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font:13px system-ui,sans-serif}svg .m{fill:var(--mut)}figure{margin:0}figcaption{color:var(--mut);font-size:14px;line-height:1.45;margin-top:6px}
+.ctl{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;z-index:3}
+.ctl button{font:14px system-ui;padding:7px 12px;border:1px solid var(--cap);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;margin:0 6px 6px 0}.ctl button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl label{display:flex;gap:12px;align-items:center;font-size:14px}.ctl input{flex:1;min-width:120px}
+.num{display:flex;flex-wrap:wrap;gap:28px;margin:12px 0}.num b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.num span{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;font-size:15px;margin:10px 0;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}.wide{overflow-x:auto}
+.q{border-top:1px solid var(--line);padding:14px 0}.q p{margin:0 0 6px}.q label{margin-right:18px;font-size:15px;white-space:nowrap}textarea{width:100%;font:15px system-ui;padding:8px;border:1px solid var(--cap);border-radius:7px;background:var(--bg);color:var(--ink)}
+#copy{font:15px system-ui;padding:9px 16px;border-radius:7px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+</style></head><body>
+<h1>Which way does the n_TOF beam file point?</h1>
+<p class="sub">30 December 2026. An explanation of the axes question, with controls to try it and six questions for you at the end.</p>
+<div class="key"><p style="margin:0"><b>In short.</b> The beam file from n_TOF gives positions in its own x and z. Its z axis points along the EAR1 beam line. We used its axes as if they were ours, and our z axis points east. This is the same as saying that <b>EAR1 lies due east of EAR2</b>. In n_TOF's own geometry, EAR1 lies to the <b>north-west</b>. If you know in which direction the EAR1 tunnel leaves the target, you can help to decide this.</p></div>
+
+<h2>1. The two sets of axes</h2>
+<p>Both files agree that y points up, along our beam. They can only differ by a turn in the horizontal plane. The map shows our hall from above, with north at the top. Our x points north, towards chamber D. Our z points east, towards chamber A.</p>
+<div class="ctl"><div id="pre"></div><label>EAR1 beam points to <input id="s" type="range" min="0" max="359" step="1" aria-label="compass direction of the EAR1 beam"> <span id="sv" style="min-width:11ch"></span></label></div>
+<div class="row" style="margin-top:14px"><figure><div id="map"></div><figcaption>Our hall from above. The thick arrow is the z axis of the beam file, which is the EAR1 beam. The size of the walls and the place of the door come from the n_TOF geometry. The chambers are not to scale.</figcaption></figure>
+<figure><div id="cap"></div><figcaption>The capsule from above at the height of its centre, in the same orientation. Lines hold 50 % and 90 % of the neutrons. The orange beam stays, because our tracks fix it. The blue beam moves when you turn the axes.</figcaption></figure></div>
+<div class="num"><div><b id="n1"></b><span>slow neutrons captured in the capsule's aluminium,<br>compared with our earlier simulation</span></div><div><b id="n2"></b><span>tracks from these captures, data / simulation<br>(simple version of the calculation)</span></div><div><b id="n3"></b><span>centre of the slow beam<br>from the capsule axis</span></div></div>
+
+<h2>2. Why the direction matters</h2>
+<div class="row"><div><p>The beam contains fast and slow neutrons, and their centres are not at the same place. In the simulation of n_TOF they are 4 mm apart at the height of the capsule.</p>
+<p><b>Fast neutrons</b> make ¹²B in the carbon fibre of the capsule. We see the electrons of the ¹²B, so our own tracks tell us where the fast beam hits the capsule.</p>
+<p><b>Slow neutrons</b> are captured in the aluminium and in the ³He. We need their position to calculate the captures and the expected X17. Our tracks do not measure it well. We therefore start from the fast beam and add the 4 mm from the simulation.</p>
+<p>The 4 mm have a direction. In the beam file, the slow beam lies towards +x of the fast beam. To add this on our map, we must know where the x axis of the file points.</p></div>
+<figure><div id="prof"></div><figcaption>The two beams in the axes of the file, 19.65 m above the target. Lines hold 50 % and 90 % of the neutrons. Zero is the axis of the beam pipe.</figcaption></figure></div>
+
+<h2>3. The result for every direction</h2>
+<p>The curve shows the ratio of data to simulation for the capture tracks, if the EAR1 beam pointed in each direction. A ratio of 1 means agreement. Agreement alone cannot decide the direction, because the ratio has other errors of about 20 %.</p>
+<figure><div id="curve"></div><figcaption>Simple calculation: the fast beam stays at one place and only the direction of the 4 mm changes. Move over the curve to read values. The vertical line is the direction chosen above.</figcaption></figure>
+<div class="wide"><table><tr><th>direction of the EAR1 beam</th><th>data / simulation, full fit</th><th>how well our ¹²B tracks and rates fit (χ², lower is better)</th></tr>
+<tr><td>north-west, 322° (n_TOF geometry)</td><td>1.3 ± 0.3</td><td>26.9</td></tr><tr><td>east, 90° (what we used)</td><td>2.4 ± 0.6</td><td>22.3</td></tr><tr><td>south-east, 142° (opposite, as a control)</td><td>2.4 ± 0.6</td><td>23.6</td></tr></table></div>
+<p>In the full fit, the position and the lean of the capsule can also move. All three directions fit acceptably, with about 35 degrees of freedom. Our own data prefer the old direction by about two standard deviations.</p>
+
+<h2>4. The second correction: the height</h2>
+<p>The beam becomes wider with the distance from the target. The fit of the capsule position used the beam at 19.3 m, but the capsule is at 19.65 m. There, the beam is 13 % wider. A wider beam moves the fitted beam centre away from the capsule, so fewer slow neutrons hit it. This works against the correction of the direction. Without any correction, the ratio of data to simulation was 1.5. With only the direction corrected it is 1.15, with only the height 2.4, and with both 1.3.</p>
+
+<h2>5. What speaks for each direction</h2>
+<div class="wide"><table><tr><th></th><th>fact</th><th>weight</th></tr>
+<tr><td>north-west</td><td>The geometry file of n_TOF turns our hall by 141.84° against the EAR1 beam. With this turn, the door is in the south wall and the beam stands in the west part of the hall, as in reality.</td><td>strong, but n_TOF's comment says that the angle was matched by eye: "don't trust it 100%"</td></tr>
+<tr><td>north-west</td><td>The public map shows the tunnel that brings the protons at 333–343°. The geometry file gives 333° for the protons.</td><td>good for the angle. It does not tell north-west from south-east</td></tr>
+<tr><td>another direction</td><td>An older n_TOF picture (2018) shows the EAR1 beam parallel to our hall.</td><td>weak. It is probably from before the correction of 2017</td></tr>
+<tr><td>east</td><td>Our tracks fit slightly better.</td><td>about two standard deviations</td></tr></table></div>
+<p>There is one more assumption. We take the x and z of the beam file to be the same as those of the geometry file. A separate check of this and of the angle is running.</p>
+
+<h2>6. Your input</h2>
+<p>Please answer what you know. "Not sure" is useful too. Then copy the answers and paste them into our chat.</p>
+<div id="qs"></div><p><label for="free">Anything else, or something that looks wrong on this page</label><textarea id="free" rows="3"></textarea></p><button id="copy">Copy my answers</button> <span id="ok" class="sub" role="status"></span><textarea id="out" rows="8" readonly style="display:none;margin-top:10px" aria-label="answers"></textarea>
+<script>const D=__DATA__;D.cap=D.cap.map((_,i)=>[-3,-2,-1,0,1,2,3].reduce((q,j)=>q+D.cap[(i+j+72)%72]*[1,2,3,4,3,2,1][j+3],0)/16);
+const N='http://www.w3.org/2000/svg',$=i=>document.getElementById(i),rad=Math.PI/180;
+// positions are [north, east]; bearing b of the file's z axis: z = (cos b, sin b), x = z turned left seen along z = (sin b, -cos b)
+const toMap=(x,z,b)=>{const c=Math.cos(b*rad),s=Math.sin(b*rad);return[x*s+z*c,-x*c+z*s]};
+const dirs=['north','north-east','east','south-east','south','south-west','west','north-west'],name=b=>dirs[Math.round(b/45)%8];
+const pre=[['n_TOF geometry: north-west',322],['What we used: east',90],['Opposite, as a control',142]];
+const capAt=b=>{const a=((b+180)%360)/5,i=Math.floor(a),f=a-i;return D.cap[i%72]*(1-f)+D.cap[(i+1)%72]*f},ratio=b=>1.543/1.03/capAt(b);
+const poly=(p,X,Y)=>'M'+p.map(q=>X(q).toFixed(1)+','+Y(q).toFixed(1)).join('L')+'Z';
+const arrow=(x1,y1,x2,y2,c,w=2)=>{const a=Math.atan2(y2-y1,x2-x1),h=6+w*2,p=(d)=>`${x2-h*Math.cos(a+d)},${y2-h*Math.sin(a+d)}`;return`<line x1="${x1}" y1="${y1}" x2="${x2-h*.7*Math.cos(a)}" y2="${y2-h*.7*Math.sin(a)}" stroke="${c}" stroke-width="${w}"/><polygon points="${x2},${y2} ${p(.42)} ${p(-.42)}" fill="${c}"/>`};
+function map(b){const k=.052,cx=205,cy=190,E=e=>cx+e*k,Y=n=>cy-n*k; // mm
+ let s=`<svg viewBox="0 0 500 450" role="img" aria-label="Map of the hall with both sets of axes">`;
+ s+=`<rect x="${E(-2520)}" y="${Y(2194)}" width="${6800*k}" height="${6000*k}" fill="var(--soft)" stroke="var(--cap)" stroke-width="3"/><line x1="${E(2900)}" x2="${E(4100)}" y1="${Y(-3806)}" y2="${Y(-3806)}" stroke="var(--bg)" stroke-width="6"/><text x="${E(3500)}" y="${Y(-3806)+18}" text-anchor="middle" class="m">door (south wall)</text>`;
+ for(const[t,n,e,w,h]of[['D',560,0,46,14],['B',-560,0,46,14],['A',0,560,14,46],['C',0,-560,14,46]]){s+=`<rect x="${E(e)-w/2}" y="${Y(n)-h/2}" width="${w}" height="${h}" fill="var(--cap)"/>`}
+ s+=`<text x="${cx+30}" y="${Y(560)+5}">D</text><text x="${cx+30}" y="${Y(-560)+5}">B</text><text x="${E(560)+12}" y="${cy-10}">A</text><text x="${E(-560)-22}" y="${cy+5}">C</text>`;
+ s+=arrow(cx,cy,cx,Y(1500),'var(--mut)')+arrow(cx,cy,E(1700),cy,'var(--mut)')+`<text x="${cx+8}" y="${Y(1500)+6}" class="m">our x</text><text x="${E(1700)+5}" y="${cy+5}" class="m">our z</text>`;
+ const L=150,z=toMap(0,1,b),x=toMap(1,0,b);s+=arrow(cx,cy,cx+x[1]*95,cy-x[0]*95,'var(--slow)',2)+arrow(cx,cy,cx+z[1]*L,cy-z[0]*L,'var(--slow)',5);
+ const lab=(v,l,t,w)=>{let X=cx+v[1]*l,Y_=cy-v[0]*l-(Math.abs(v[0])<.3?16:0);return`<text x="${Math.min(Math.max(X,60),440)}" y="${Y_+4}" text-anchor="middle" font-weight="${w}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${t}</text>`};
+ s+=lab(z,L+20,'file z = EAR1 beam',600)+lab(x,112,'file x',400);
+ s+=`<circle cx="${cx}" cy="${cy}" r="4" fill="var(--ink)"/>`+arrow(465,75,465,30,'var(--ink)')+`<text x="465" y="92" text-anchor="middle">N</text><line x1="380" x2="${380+1000*k}" y1="435" y2="435" stroke="var(--ink)"/><text x="${386+1000*k}" y="440" class="m">1 m</text></svg>`;$('map').innerHTML=s}
+function capv(b){const k=8.2,cx=175,cy=312,X=q=>cx+q[1]*k,Y=q=>cy-q[0]*k,F=D.fast;   // origin = capsule axis
+ const sh=toMap(D.shift[0],D.shift[1],b),S=[F[0]+sh[0],F[1]+sh[1]];
+ const C=(set,c,at)=>set.map(p=>p.map(q=>{const m=toMap(q[0]-c[0],q[1]-c[1],b);return[m[0]+at[0],m[1]+at[1]]}));
+ let s=`<svg viewBox="0 0 500 450" role="img" aria-label="Capsule and the two beams from above"><defs><clipPath id="cl"><rect width="500" height="450"/></clipPath></defs><g clip-path="url(#cl)">`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${12.5*k}" fill="var(--soft)" stroke="var(--cap)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${11.3*k}" fill="none" stroke="var(--cap)" stroke-width="5" opacity=".55"/><text x="${cx}" y="${cy+40}" text-anchor="middle" class="m">capsule, Ø 25 mm</text><path d="M${cx-5},${cy}h10M${cx},${cy-5}v10" stroke="var(--cap)"/>`;
+ C(D.cont_fast,D.cf,F).forEach((p,i)=>s+=`<path d="${poly(p,X,Y)}" fill="none" stroke="var(--fast)" stroke-width="${i?1:2}" stroke-dasharray="${i?'4 4':''}"/>`);
+ C(D.cont_slow,D.cs,S).forEach((p,i)=>s+=`<path d="${poly(p,X,Y)}" fill="${i?'none':'var(--slow)'}" fill-opacity=".10" stroke="var(--slow)" stroke-width="${i?1:2}" stroke-dasharray="${i?'4 4':''}"/>`);
+ s+=arrow(X(F),Y(F),X(S),Y(S),'var(--ink)',2)+`<circle cx="${X(F)}" cy="${Y(F)}" r="6" fill="var(--fast)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(S)}" cy="${Y(S)}" r="6" fill="var(--slow)" stroke="var(--bg)" stroke-width="2"/></g>`;
+ s+=`<g><circle cx="18" cy="20" r="6" fill="var(--fast)"/><text x="30" y="25">fast beam (from our ¹²B tracks)</text><circle cx="18" cy="42" r="6" fill="var(--slow)"/><text x="30" y="47">slow beam (fast + 4 mm)</text></g><text x="490" y="25" text-anchor="end" class="m">north ↑  east →</text><line x1="390" x2="${390+10*k}" y1="435" y2="435" stroke="var(--ink)"/><text x="${390+5*k}" y="428" text-anchor="middle" class="m">10 mm</text></svg>`;$('cap').innerHTML=s;
+ $('n1').textContent='× '+capAt(b).toFixed(2);$('n2').textContent=ratio(b).toFixed(1);$('n3').textContent=Math.hypot(S[0],S[1]).toFixed(0)+' mm'}
+function prof(){const k=8,cx=230,cy=215,X=q=>cx+q[0]*k,Y=q=>cy-q[1]*k;let s='<svg viewBox="0 0 460 430" role="img" aria-label="Fast and slow beam in the axes of the file">';
+ for(const t of[-20,-10,0,10,20])s+=`<line x1="${cx+t*k}" x2="${cx+t*k}" y1="35" y2="395" stroke="var(--line)"/><line x1="50" x2="410" y1="${cy-t*k}" y2="${cy-t*k}" stroke="var(--line)"/><text class="m" x="${cx+t*k}" y="410" text-anchor="middle">${t}</text><text class="m" x="44" y="${cy-t*k+4}" text-anchor="end">${t}</text>`;
+ [[D.cont_fast,'--fast'],[D.cont_slow,'--slow']].forEach(([C,c])=>C.forEach((p,i)=>s+=`<path d="${poly(p,X,Y)}" fill="none" stroke="var(${c})" stroke-width="${i?1:2}" stroke-dasharray="${i?'4 4':''}"/>`));
+ s+=`<circle cx="${X(D.cf)}" cy="${Y(D.cf)}" r="6" fill="var(--fast)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(D.cs)}" cy="${Y(D.cs)}" r="6" fill="var(--slow)" stroke="var(--bg)" stroke-width="2"/><circle cx="60" cy="14" r="6" fill="var(--fast)"/><text x="72" y="19">fast, 14–100 MeV</text><circle cx="230" cy="14" r="6" fill="var(--slow)"/><text x="242" y="19">slow, 3.5–11 ms</text><text x="410" y="427" text-anchor="end" class="m">file x (mm)</text><text x="16" y="215" transform="rotate(-90 16 215)" text-anchor="middle" class="m">file z (mm)</text></svg>`;$('prof').innerHTML=s}
+let cur=322;const W=900,Hh=300,x0=52,x1=885,y0=250,y1=34,cX=b=>x0+(x1-x0)*b/360,cY=r=>y0-(y0-y1)*r/3;
+function curve(h){let s=`<svg viewBox="0 0 ${W} ${Hh}" id="cv" role="img" aria-label="Data over simulation against direction">`;
+ for(const r of[0,1,2,3])s+=`<line x1="${x0}" x2="${x1}" y1="${cY(r)}" y2="${cY(r)}" stroke="var(${r==1?'--cap':'--line'})"/><text class="m" x="${x0-8}" y="${cY(r)+4}" text-anchor="end">${r}</text>`;
+ [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315],['N',360]].forEach(([t,b])=>s+=`<text class="m" x="${cX(b)}" y="${y0+19}" text-anchor="middle">${t}</text>`);
+ s+=`<text class="m" x="${(x0+x1)/2}" y="${y0+42}" text-anchor="middle">direction of the EAR1 beam</text><text class="m" x="${x0}" y="16">data / simulation</text><line x1="${cX(cur)}" x2="${cX(cur)}" y1="${y1}" y2="${y0}" stroke="var(--ink)" stroke-dasharray="3 4"/>`;
+ let p='';for(let b=0;b<=360;b+=2)p+=(b?'L':'M')+cX(b).toFixed(1)+','+cY(ratio(b%360)).toFixed(1);s+=`<path d="${p}" fill="none" stroke="var(--slow)" stroke-width="2.5"/>`;
+ [[90,'used until now','middle',0],[322,'n_TOF geometry','end',0],[142,'opposite','start',0]].forEach(([b,t,a])=>s+=`<circle cx="${cX(b)}" cy="${cY(ratio(b))}" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><text x="${cX(b)+(a=='start'?6:a=='end'?-8:0)}" y="${cY(ratio(b))+(b==322?-14:24)}" text-anchor="${a}">${t}</text>`);
+ if(h!=null)s+=`<circle cx="${cX(h)}" cy="${cY(ratio(h))}" r="5" fill="var(--slow)"/><text x="${Math.min(Math.max(cX(h),110),W-110)}" y="${cY(ratio(h))-24}" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${Math.round(h)}° ${name(h)}: ${ratio(h).toFixed(1)}</text>`;
+ $('curve').innerHTML=s+`<rect x="${x0}" y="${y1}" width="${x1-x0}" height="${y0-y1}" fill="transparent"/></svg>`}
+$('curve').onpointermove=e=>{const r=$('cv').getBoundingClientRect(),b=((e.clientX-r.left)/r.width*W-x0)/(x1-x0)*360;curve(b>=0&&b<360?b:null)};$('curve').onpointerleave=()=>curve();
+function set(b){cur=+b;$('s').value=cur;$('sv').textContent=cur+'° '+name(cur);[...$('pre').children].forEach((q,i)=>{q.classList.toggle('on',pre[i][1]==cur);q.setAttribute('aria-pressed',pre[i][1]==cur)});map(cur);capv(cur);curve()}
+pre.forEach(([t,b])=>{const q=document.createElement('button');q.textContent=t;q.onclick=()=>set(b);$('pre').append(q)});$('s').oninput=e=>set(e.target.value);prof();set(322);
+const Q=[['EAR1 lies to the north-west','Seen from the target, the EAR1 beam line runs to the north-west, about parallel to the direction in which the protons arrive.'],
+['Chamber D north, chamber A east','In the hall, chamber D was on the north side and chamber A on the east side. The door is in the south wall.'],
+['Chambers parallel to the walls','The chambers were parallel to the walls of the hall within a few degrees.'],
+['Capsule towards B and C','The capsule was about 13 mm off the centre of the fast beam, towards the corner between chambers B (south) and C (west). It also leaned by several degrees.'],
+['Capsule at 19.65 m','The middle of the capsule was about 19.65 m above the centre of the target. We take this height from neutron resonances.'],
+['Beam file axes','The x and z of the n_TOF beam files are the axes of their FLUKA geometry, with z along the EAR1 beam.']];
+Q.forEach(([t,x],i)=>{$('qs').insertAdjacentHTML('beforeend',`<fieldset class="q" style="border-width:1px 0 0;margin:0"><p><b>${i+1}. ${t}.</b> ${x}</p>${['Yes','No','Not sure'].map(v=>`<label><input type="radio" name="q${i}" value="${v}"> ${v}</label>`).join('')}<textarea id="c${i}" rows="1" placeholder="Comment (optional)" aria-label="Comment on ${t}" style="margin-top:8px"></textarea></fieldset>`)});
+$('copy').onclick=async()=>{const t='Axes page, my answers:\n'+Q.map(([q],i)=>`${i+1}. ${q}: ${(document.querySelector(`input[name=q${i}]:checked`)||{value:'(no answer)'}).value}${$('c'+i).value?' - '+$('c'+i).value:''}`).join('\n')+($('free').value?'\nOther: '+$('free').value:'');$('out').style.display='block';$('out').value=t;try{await navigator.clipboard.writeText(t);$('ok').textContent='Copied.'}catch(e){$('out').select();$('ok').textContent='Copy the text below.'}};
+</script></body></html>'''
+(H/'axes.html').write_text(T.replace('__DATA__',(H/'data.json').read_text())); print('axes.html',(H/'axes.html').stat().st_size)

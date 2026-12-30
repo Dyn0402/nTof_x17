@@ -1,6 +1,6 @@
 # ear2_beam — the n_TOF EAR2 neutron beam at our station
 
-**2026-12-30:** x and z of the profile tables are the axes of the FLUKA geometry, not ours. The EAR2 hall is turned by 141.84° against them (to be confirmed by n_TOF). The conversion is in `rerun/ntof/holistic6/roles/ref6b/shift.py` (`turn`). The tables are not turned yet.
+**2026-12-30:** x and z of the profile tables are the axes of the FLUKA geometry, not ours. The EAR2 hall is turned by 141.84° against them (to be confirmed by n_TOF). Use `beam.to_chamber(x, z)`, or `--beam-turn 141.84` in MX17_Full_Geant, with the table of 19.65 m. The tables themselves stay in the FLUKA axes. `axes='old'` repeats the earlier results. `sept26_prelim_analysis/capsule_b12_fit.py` still uses the old axes and 19.3 m.
 
 Started 2026-10-14. Report: `/media/dylan/data/x17/ear2_beam/report.html` (`make_report.py`).
 

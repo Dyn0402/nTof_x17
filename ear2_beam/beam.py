@@ -11,8 +11,9 @@ used for every slow neutron.
     x, z, sx, sz = beam.sample(n, rng, L=19.5, centre=(0, 0))   # mm, rad
 
 Coordinates are the transport's (x, z about the n_TOF beam axis, which is
-centred to ~1 mm on the vacuum-pipe axis); how they map onto the chamber frame
-is not known, so callers place the beam centre themselves.
+centred to ~1 mm on the vacuum-pipe axis), which are the axes of n_TOF's FLUKA
+geometry.  to_chamber() turns them into the chamber frame (2026-12-30; to be
+confirmed by n_TOF).  sample() does not turn them, so that older results repeat.
 """
 from __future__ import annotations
 
@@ -28,6 +29,20 @@ L_DEFAULT = 19.5
 #: geometric height of the capsule above the target centre, +-0.03 m (resonances of Br and Al, rerun/ntof/holistic3/roles/flight).
 #: Pass L=H_CAPSULE for a beam SIZE. The default of sample() and profile() stays 19.5, so that older results can be repeated.
 H_CAPSULE = 19.65
+
+
+#: rotation of the EAR2 hall in n_TOF's FLUKA geometry (deg), matched by eye there: good to a few degrees
+HALL_TURN_DEG = 141.84
+
+
+def to_chamber(x, z, axes: str = 'turned'):
+    """FLUKA (x, z) -> chamber frame (x north = arm D, z east = arm A).  axes = 'turned', or 'old' = used as ours (before 2026-12-30)."""
+    if axes == 'old':
+        return x, z
+    if axes != 'turned':
+        raise ValueError(axes)
+    a = np.radians(HALL_TURN_DEG)
+    return -(x * np.sin(a) + z * np.cos(a)), x * np.cos(a) - z * np.sin(a)
 
 
 @lru_cache(maxsize=None)
