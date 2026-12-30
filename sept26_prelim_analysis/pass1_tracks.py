@@ -216,6 +216,7 @@ def nomap(d: pd.DataFrame) -> pd.DataFrame:
 
 
 R4_CAL = Path(os.environ.get('X17_R4_CAL', Path(__file__).resolve().parents[1] / 'rerun/ntof/pass2/r4/cal'))
+R5_CAL = Path(__file__).resolve().parents[1] / 'rerun/ntof/pass2/r5/cal'
 
 
 def hv_ok(t_wall, arm: str):
@@ -342,6 +343,42 @@ def denominators(edges_ms: Sequence[float], *, arm: str | None = None, runs: Ite
     d['pulses'], d['protons'] = int(pulses), protons
     d['ms'] = pulses * (d.hi_ms - d.lo_ms)
     return d
+
+
+#: selection for which cal/early_efficiency.csv was measured: arrival time [ns] and centre of the wall groups 0-3 along x [mm]
+EFF_T_ARR = dict(A=(-60., 150.), C=(-60., 180.))
+EFF_WALL_X = dict(A=(-132.7, -57.2, 46.0, 128.6), C=(-127.2, -58.8, 57.3, 132.5))
+#: share of the late pointing tracks (after 34 ms) that pass it
+EFF_LATE_ACC = dict(A=0.961, C=0.895)
+
+
+def early_efficiency(t_ms, arm: str, intensity_class: str):
+    """Tracking efficiency relative to late tracks (r5/cal/early_efficiency.csv); 1 after the last bin.  It is measured per own-arm
+    trigger, for tracks in time and at the fired wall group (:func:`efficiency_selection`).  It holds no live time."""
+    import numpy as np
+    q = pd.read_csv(R5_CAL / 'early_efficiency.csv')
+    q = q[(q.arm == arm) & (q.cls == intensity_class)].sort_values('lo')
+    if not len(q):
+        raise ValueError(f'no early efficiency for {arm} {intensity_class}')
+    t = np.asarray(t_ms, float)
+    i = np.searchsorted(q.lo.to_numpy(), t, 'right') - 1
+    if (i < 0).any():
+        raise ValueError(f'the table of {arm} starts at {q.lo.min()} ms')
+    return np.where(t < q.hi.max(), q.eff.to_numpy()[i], 1.0)
+
+
+def efficiency_selection(d: pd.DataFrame, wall_group, arm: str):
+    """True for the tracks that :func:`early_efficiency` describes: own trigger, not point-like, in time, within 80 mm of the fired wall
+    group.  ``wall_group`` (0-3, NaN = none) is ``wg_<arm>`` of the re-timed matching ($WORK_DATA/ntof_pass2/holistic/match/flags3);
+    stage 3 does not hold it.  Without this cut a rate counts unrelated tracks: 3-5 % more in dedicated than in parasitic pulses at
+    8-9 ms, 1 % at 11-12 ms.  Divide the rate by ``EFF_LATE_ACC`` to compare with a selection without it."""
+    import numpy as np
+    g = np.asarray(wall_group, float)
+    x = np.asarray(d.x_local + 92.4 * d.tanx, float)
+    c = np.where(np.isin(g, range(4)), np.asarray(EFF_WALL_X[arm])[np.nan_to_num(g, nan=0).astype(int) % 4], np.nan)
+    lo, hi = EFF_T_ARR[arm]
+    return (d.trig_this_arm.fillna(False).to_numpy(bool) & ~d.point_like.fillna(False).to_numpy(bool)
+            & d.t_arr_ns.between(lo, hi).to_numpy() & (np.abs(x - c) < 80.))
 
 
 def _main():

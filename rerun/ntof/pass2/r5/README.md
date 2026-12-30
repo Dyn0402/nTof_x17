@@ -22,6 +22,11 @@ A fit that lies on blocked channels only counts as not plausible (`supported()`)
    A strip counts as working from half of its late pick-up on. D is given in steps of 0.5 ms from 14 to 26 ms (`finer_d.py`). Before 8 ms the table describes the strips and not the
    efficiency of pass 2 (observed/predicted 0.64-1.19). For A and C use the efficiency of role `eeff` there.
 
+**What `cal/early_efficiency.csv` holds for** (round 8, 2026-12-30): tracks of A and C in time with their own trigger and at the fired wall group
+(`pass1_tracks.efficiency_selection`), per own-arm trigger, without live time. All pointing tracks together contain unrelated ones, 3 (A) and 5 % (C) more
+in dedicated than in parasitic pulses at 8-9 ms, and 30 (A) and 10 % (C) more at 5-6 ms. Either make the cut and divide by its late acceptance (0.961 A, 0.895 C), or subtract the
+unrelated tracks. The dedicated values rose by at most 0.9 %: accidental wall x plastic coincidences within the 6 ns of the own-arm flag are no lost tracks.
+
 Closure test of step 3: fed with the pass-2 stage 2 and the pass-2 medians of chi2/dof (`--chi2-median`), it gives back `stage3_r4` exactly.
 Limit: `pass1_tracks.read` with the unmapped or frozen angles rebuilds `gated` from the r4 rules only; apply `d_shape_ok` there yourself.
 
