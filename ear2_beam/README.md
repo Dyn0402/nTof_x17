@@ -2,6 +2,8 @@
 
 **2026-12-30:** x and z of the profile tables are the axes of the FLUKA geometry, not ours. The EAR2 hall is turned by 141.84° against them (confirmed by public maps, 140 ± 3°: `rerun/ntof/holistic7`). Use `beam.to_chamber(x, z)`, or `--beam-turn 141.84` in MX17_Full_Geant, with the table of 19.65 m. The tables themselves stay in the FLUKA axes. `axes='old'` repeats the earlier results. `sept26_prelim_analysis/capsule_b12_fit.py` does both since 2026-12-30 (`EAR2_OLD_BEAM=1` for the old results; its stored results are not redone).
 
+Where the beam data come from, other measurements and whom to ask: `BEAM_SOURCES.md`.
+
 Started 2026-10-14. Report: `/media/dylan/data/x17/ear2_beam/report.html` (`make_report.py`).
 
 ## Why this exists: `Lambda2D` is not a beam profile
