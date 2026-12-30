@@ -1,7 +1,8 @@
 """Reduce the --flash-ps runs (hall_ps_run.py) to per-pulse primary-electron
 tables.  Every number is primary electrons (W = 26 eV) in the drift gas per
 pulse of 8.5e12 protons at the hall model's FLUKA-dump normalisation; the
-x0.43 column is scaled to the measured in-beam neutron flux above 10 MeV.
+x0.86 column (x0.43 before the proton number was corrected on 2026-12-27) is
+scaled to the measured in-beam neutron flux above 10 MeV.
 
 Estimator: each record is used L times (L = loops), so a per-pulse sum is
 Σ_events w q / L.  Its statistical error treats the records as independent:

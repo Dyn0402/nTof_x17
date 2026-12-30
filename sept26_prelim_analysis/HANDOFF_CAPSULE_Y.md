@@ -9,6 +9,7 @@ pass unless it says otherwise.
 > capsule and lies 30–32 mm below the drawing (A, C, D); the captures at 4–20 ms give 38–40 mm (A, C). "The drawn height is right to
 > ~5 mm" and "8–12 mm lower" are void. Best pose: x −12, z −6 mm, top leaning ~7° toward −x and +z (x and lean partly degenerate).
 > Code: `capsule_b12*.py`, `capsule_profile.py`, `capsule_yzero.py`; report `<out>/capsule_b12/report.html`.
+> **2026-12-30:** x and z were fitted with the wrong beam axes. With the turned beam: x ≈ −15, z ≈ −10 mm, lean ~9° (`rerun/ntof/holistic7`). The heights stand.
 
 > ## ⚠ CORRECTION 2026-10-13 — the height below is the stage-3 y MIRROR (`COORDINATES.md`, `Y_FLIP_AUDIT.md` #1)
 >

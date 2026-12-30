@@ -176,9 +176,9 @@ def build(out: Path):
         'and frames of the chambers themselves. The photons of the γ-flash deposit less than 2 % of the charge. The name '
         '"γ-flash" describes when the burst happens. It does not describe what makes the charge in our chambers.',
         f'In numbers: one dedicated pulse deposits about <b>{sci(n["Ne_A"])} primary electrons</b> in the gas of '
-        f'chamber A (about 0.9 GeV, the ionisation of about {n["Ne_A"] / mip / 1e5:.1f} × 10⁵ muons crossing the '
-        f'gap). The gas gain of {n["G_A"] / 1e4:.1f} × 10⁴ turns this into 142 nC of avalanche charge in about '
-        'one microsecond. Each readout channel receives about 120 pC, which is 200 times the range of the DREAM '
+        f'chamber A (about 0.8 GeV, the ionisation of about {n["Ne_A"] / mip / 1e5:.1f} × 10⁵ muons crossing the '
+        f'gap). The gas gain of {n["G_A"] / 1e4:.1f} × 10⁴ turns this into about 130 nC of avalanche charge in about '
+        'one microsecond. Each readout channel receives about 110 pC, which is 180 times the range of the DREAM '
         'input stage. The input stage can only remove charge at tens of nA, so the channel is blind for '
         'milliseconds. The charge that sits on the resistive anode lowers the gain by a few percent for tens of '
         'milliseconds.',
@@ -203,7 +203,8 @@ def build(out: Path):
         'drift 700 V, resist 540 V, Ar/iC₄H₁₀ 90/10), unless stated. A parasitic pulse has half the protons and gives '
         'half the charge.')
     d.table(['quantity', 'value', 'from'], [
-        ['Avalanche charge per pulse, chamber A / C', '142 nC / 99 nC', 'HV supply current (August note)'],
+        ['HV supply charge per pulse, chamber A / C', '170 nC / 121 nC', 'HV supply current (run_158, 7.1 × 10¹² protons per pulse, scaled to 8.5 × 10¹²)'],
+        ['Avalanche charge per pulse, chamber A / C', '129 nC / 90 nC', 'supply charge divided by 1.32 / 1.34 (± 0.15), see part 1'],
         ['Gas gain, A at 540 V / C at 525 V',
          f'{n["G_A"] / 1e4:.1f} × 10⁴ / {n["G_C"] / 1e4:.1f} × 10⁴ (+35 % / −25 %)', 'cosmic muons, run_149'],
         ['Primary electrons per pulse, A / C', f'{sci(n["Ne_A"])} / {sci(n["Ne_C"])}', 'charge divided by gain'],
@@ -259,8 +260,10 @@ def build(out: Path):
 
     # ------------------------------------------------------------------ 1 how much
     d.h2('charge', '1. How much charge the flash deposits')
-    d.p('The HV supply current gives the avalanche charge that the flash delivers to a chamber: 142 nC in chamber A '
-        'and 99 nC in chamber C per dedicated pulse. To know what happens in the gas we need the number of primary '
+    d.p('The HV supply delivers 170 nC to chamber A and 121 nC to chamber C per dedicated pulse. At the working voltages this '
+        'current grows faster than the gas gain and is about 1.3 ± 0.15 times the avalanche charge, which is therefore 129 nC '
+        'and 90 nC. (Corrected on 30 December 2026: until then we used 142 nC and 99 nC, which belong to pulses of '
+        '7.1 × 10¹² protons, and no factor for the current.) To know what happens in the gas we need the number of primary '
         'electrons, which is this charge divided by the gas gain. The repository had no absolute gain, so we measured '
         'it.',
         'Run_149 is a cosmic run at the production voltages that was read out without zero suppression. For each '
@@ -277,7 +280,7 @@ def build(out: Path):
         'avalanche charge that the pads collect (taken as 85 %). This gain is 2.5 to 8 times higher than the value '
         'we had assumed until now.',
         f'The flash therefore deposits {sci(n["Ne_A"])} primary electrons in chamber A per dedicated pulse, and '
-        f'{sci(n["Ne_C"])} in chamber C. In chamber A this is about 0.9 GeV deposited in 7 g of gas. A muon that '
+        f'{sci(n["Ne_C"])} in chamber C. In chamber A this is about 0.8 GeV deposited in 7 g of gas. A muon that '
         f'crosses the gap leaves about 260 electrons, so the flash equals about {n["Ne_A"] / mip / 1e5:.1f} × 10⁵ '
         'muons crossing the chamber at once.')
     f2 = d.fig('dream_lowgain/gain_curve_A.png',
@@ -421,7 +424,7 @@ def build(out: Path):
         f'flash charge falls to {r_pb[0]:.2f}. The flash therefore follows the neutrons. The Geant4 model of the '
         'hall, in which neutrons make the field, predicts 0.75–0.85.',
         'Two side results of this part: the estimator that the August note used for chambers with a leakage '
-        'current reads 15–20 % too high (chamber A in run_79 is 125 nC, not 143–164 nC), and the charge per proton '
+        'current reads 15–20 % too high (chamber A in run_79 is 125 nC per mean pulse of 6.6 × 10¹² protons, not 143–164 nC), and the charge per proton '
         'is 8–20 % higher at a pulse rate of 0.1 Hz than at 0.3 Hz. We have not separated a real rate effect from a '
         'bias of the estimator at low rate.')
 
@@ -557,12 +560,12 @@ def build(out: Path):
 
     # ------------------------------------------------------------------ 8 readout
     d.h2('readout', '8. What the readout does')
-    d.p('<b>The input stage is filled 200 times over.</b> The pads collect 85 % of the avalanche charge, half on '
-        'each view. One channel of chamber A therefore receives 142 nC × 0.85 × ½ / 512 ≈ 120 pC within a '
+    d.p('<b>The input stage is filled 180 times over.</b> The pads collect 85 % of the avalanche charge, half on '
+        'each view. One channel of chamber A therefore receives 129 nC × 0.85 × ½ / 512 ≈ 110 pC within a '
         'microsecond. The charge-sensitive amplifier of DREAM was set to its largest range, 600 fC. The flash is '
-        '200 times this range. The primary charge alone, before any gain, is about 5 fC per channel.',
+        '180 times this range. The primary charge alone, before any gain, is about 5 fC per channel.',
         '<b>The amplifier can only remove charge slowly.</b> The feedback of the DREAM amplifier can sink a few '
-        'tens of nA (9–90 nA in the manual, depending on the setting). Removing 120 pC at 25 nA takes 5 ms. During '
+        'tens of nA (9–90 nA in the manual, depending on the setting). Removing 110 pC at 25 nA takes 4 ms. During '
         'this time the amplifier is against its rail and has almost no gain. The shaper after it is AC-coupled, so '
         'the ADC shows a flat, quiet baseline during this time. A flat baseline is not a recovered channel.',
         '<b>The measured blind time agrees.</b> The run_57 map of July gave a recovery time of 5 ms for chamber A at '
@@ -641,7 +644,7 @@ def build(out: Path):
         d.table(hd, rws)
         d.p('<b>Which conclusions change.</b> None of the headline results changes. The charge comes from fast-neutron '
             'secondaries and photons deposit less than 2 %. This follows from the deposition, the timing and the lead test, and '
-            'none of them involves the insulator. The gas gain of chamber A, 2.5 × 10⁴ at 540 V, and the 3.5 × 10⁷ primary '
+            'none of them involves the insulator. The gas gain of chamber A, 2.5 × 10⁴ at 540 V, and the 3.2 × 10⁷ primary '
             'electrons per dedicated pulse come from the charge on the pads, the Heed ionisation and the capture fraction. They do '
             'not involve c′. If the capture fraction follows the pad share of the new capacitance, both change by 3 % and stay far '
             'inside the +35 / −25 % of the gain. The charge per flash is measured and does not change.',

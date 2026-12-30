@@ -1,6 +1,7 @@
 # n_TOF X17 follow-up, round 5 (2026-12-29)
 
-**Absolute capsule numbers (beam place, captures, ³He share, ¹²B yield, limits) are replaced by `../holistic7` (2026-12-30).**
+**Absolute capsule numbers (beam place, captures, ³He share, ¹²B yield, limits) are replaced by `../holistic7` (2026-12-30).** With them the aluminium limit below becomes about 1.5 and the early ratio for ³He
+about 2.4 (scaled). The chlorine share of role `cables` for ³He becomes about 10 % instead of 13 %.
 
 Start with `report.html` (made by `make_report.py`). It follows `../holistic4`.
 
@@ -20,7 +21,7 @@ Start with `report.html` (made by `make_report.py`). It follows `../holistic4`.
 | `slow` | time behaviour of the captures, exit window | `ref5a` (corrects its 20–40 ms test and the factor .2–.5) |
 | `direct` | neutrons or photons missing | `ref5b` (the common factor 2.4 cannot hold for aluminium) |
 | `chain` | capture to pulse, ²⁸Al and ⁵⁶Mn activity | `ref5b` (drops the statement on copper) |
-| `cables`, `lead` | PVC and copper near the detectors; lead in the pipe | – |
+| `cables`, `lead` | PVC and copper near the detectors; lead in the pipe | `debts` (round 8): both conclusions hold |
 
 The scripts keep their paths to `/media/ucla/work/ntof_pass2/holistic5/<role>/`. Lines and files that quote internal n_TOF documents or photographs are left out, and so is the search for the beam pipe materials.
 

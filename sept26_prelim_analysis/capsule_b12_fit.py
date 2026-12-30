@@ -4,6 +4,7 @@
 height   the unfolded-profile likelihood with the source shape fixed to the posed CFRP wrap (fast beam) + a nose component (thermal captures), the height y_c free;
 captures the 4-20 ms windows = the >= 40 ms sample (12B) + the Geant4 capture profile at a free height: an independent height from the other source
 pose     x (A, C) and z (D) of the source against height: position x_c, z_c, tilt and fast-beam centre
+         (2026-12-30: chi2 does not measure the beam centre, rms 4 between seeds and no clear minimum with the stage3_r5 tables; x_c, z_c and the tilt are right FOR a given beam centre)
     capsule_b12_fit.py height|captures|pose"""
 import sys, json, os
 from concurrent.futures import ProcessPoolExecutor as PP

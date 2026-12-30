@@ -26,7 +26,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = Path(os.environ.get('WORK_DATA', '/media/ucla/work')) / 'nTof_x17/gamma_flash/out/synthesis'
 E_CHARGE = 1.602176634e-19
-Q_SUPPLY_NC = {'A': 142.0, 'C': 99.0}       # avalanche charge per dedicated pulse from the HV supply current (run_158/159)
+Q_SUPPLY_NC = {'A': 170.0, 'C': 121.0}      # HV-supply charge per pulse of 8.5e12 protons (run_158: 142 / 99 nC at its mean of 7.1e12)
+HV_EXCESS = {'A': 1.32, 'C': 1.34}          # +- 0.15: the supply current over the gas-gain charge at the working voltage (holistic4/roles/flashlink)
 BENCH_ELECTRONICS = 1.16                   # DREAM electronic gain below nominal on the bench (abs_gain/FINDINGS.md)
 GAS_VOLUME_CM3 = 40 * 40 * 3.0
 W_EV = 26.0
@@ -98,7 +99,7 @@ def main():
     meas = {}
     for arm in ('A', 'C'):
         G = float(gain[arm]['G_mean']) * BENCH_ELECTRONICS
-        meas[arm] = dict(G=G, primary_e=Q_SUPPLY_NC[arm] * 1e-9 / E_CHARGE / G)
+        meas[arm] = dict(G=G, primary_e=Q_SUPPLY_NC[arm] / HV_EXCESS[arm] * 1e-9 / E_CHARGE / G)
     res['measured'] = meas
     target_ratio, target_lo, target_hi = 1.54, 1.04, 2.29          # charge_configs comparison (a)
     res['measured']['target_ratio'] = [target_ratio, target_lo, target_hi]

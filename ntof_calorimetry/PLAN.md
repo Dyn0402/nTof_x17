@@ -557,6 +557,8 @@ with no further tuning. Code `wall_plastic.py` (outputs `OUT/wp/`), deck
 - **Stability:** electron medians move 0.5-0.6 % (plastic), 0.8 % (wall) rms over
   25 production runs with one calibration.
 - **Plastic thickness:** 20 mm (25 mm would put the bars at ~1.27).
-- Open: why C1 reads 15 % high for electrons when muons and sources calibrate it
+- Mostly answered 2026-12-29: C1 has 10 % less gain without beam than with beam, and muons and sources were taken without beam (`scint_cal.py`,
+  period `beamoff`). The tubes also compress large pulses, so "linear to 5 MeV" holds only with the response `tube`.
+- Open before that: why C1 reads 15 % high for electrons when muons and sources calibrate it
   (agree on C1/C2 to 3 %); the wall's common ~5 %; face maps from predicted
   crossings are flat to ~5 % but smeared ~50 mm.

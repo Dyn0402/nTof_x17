@@ -10,7 +10,7 @@ Start with `report.html` (made by `make_report.py`). It follows `../holistic5`.
 | Neighbouring pairs, 60–150 mm | 117 seen, 81.5 expected; only with D as second arm. About 2σ, cause unknown |
 | Capsule capture tracks, 3–16 ms | 1.3 ± 0.3 × Geant4 with the corrected beam (1.50 before). Not established |
 | Beam on the capsule | profile file is in the FLUKA axes (hall turned by 141.84°) and at 19.3 m, not 19.65 m. **To be confirmed by n_TOF** |
-| Early hard pulses | unchanged, 1.6–2.2, cause unknown |
+| Early hard pulses | unchanged, 1.6–2.2 (³He about 2.4 since round 8, scaled), cause unknown |
 
 Roles: `neigh` (referee `ref6a`), `earlytrk` (referee `ref6b`, who found the axes). `tools/fix_pipe.py` corrects the room tables; `tools/x.sh` and `cmp.py` tested `--crossing`.
 

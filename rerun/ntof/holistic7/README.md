@@ -24,7 +24,8 @@ Most of it is the number of captures; without it 1.9 (map) against 3.2 (old), wh
 - A ray trace of the capsule needs the scattering in the carbon fibre (one attenuation, 0.055 per mm). Without it, captures were 14 % and the ³He share 15 % off at the old beam place; at the new place the share is 10 % off. `ref6b`'s capture factor 1.17 is 1.33.
 - x_local of chamber C runs along −x. `ref6b/capx.py` left the sign out, and this made most of the "2σ preference" for the old axes.
 - Use the ¹²B ratio from the fit WITHOUT the ¹²B yield (1.24). The other one (1.18) is partly circular.
-- `EAR2_OLD_BEAM=1` gives the old beam in `capsule_b12_fit.py`; its stored results are not redone.
+- `EAR2_OLD_BEAM=1` gives the old beam in `capsule_b12_fit.py`; its stored results are not replaced. Redone in round 8 (`$WORK_DATA/ntof_pass2/holistic8/debts`): with today's track tables
+  its χ² has no clear minimum, so it does not measure the beam place. At the place of the joint fit it gives x −15.4, z −10.1 mm; the stored −12.2, −5.7 mm are superseded.
 - The room model was not rerun: ²⁸Al and the hard pulses are scaled. Its runs have 16 g of fibre on the capsule, the beam-only runs 12 g: scale by 0.86, not 1.08.
 - Checked in round 8 (`$WORK_DATA/ntof_pass2/holistic8/{ref7,timefall}/FINDINGS.txt`): captures, ³He share, X17 and ¹²B confirmed. Tracks per capture change by 1.02, not 1.05. Bound hydrogen in the resin would lower the ³He share by 4 % (not in Geant4).
 - The flux file is up to 9 % off the shape of the 2026 silicon monitor (3–16 ms), and dedicated pulses are over-corrected by 3–6 % at 8–12 ms (cause open).

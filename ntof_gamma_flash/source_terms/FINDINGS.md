@@ -6,7 +6,7 @@
 > See `ntof_gamma_flash/README.md`.
 
 Date: 2026-12-03. Code: `fluka_dump.py`. Tables: `results/`. Input: n_TOF's phase-4 FLUKA phase space of the
-third-generation target, 559 runs of 50 000 protons (2.8e7 protons), copied from
+third-generation target, 559 runs of 100 000 protons (5.6e7 protons; the text said 50 000 until 2026-12-30), copied from
 `/eos/experiment/ntof/simul/phase4/data_fluka_4.5.1/` to `$WORK_DATA/nTof_x17/gamma_flash/fluka/ph4/`.
 
 ## The question

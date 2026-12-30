@@ -38,6 +38,7 @@ Ranked ideas that need no outside information: `$WORK_DATA/ntof_pass2/holistic8/
 1. Done 2026-12-28: γ-flash report, tables, figures and public note corrected (`ntof_gamma_flash/README.md`). Simulation over measurement: 0.47–0.55 with the capsule, 0.31–0.36 with no target.
 2. **Neutron library without the sheet: prepared, NOT submitted, waits for Dylan's go.** lxplus `~/condor/ntof/G4LIB1228` (master: MX17_Geant `scripts/condor/ntof_library3`),
    binary `5a1ea47_he055e49` in `MX17_Full_Geant_np`. 500 jobs × 1e7 neutrons, ~700 core-hours, 250 cores, below ~10 GB (`--skim`). Capsule at the measured pose, 12 g of fibre.
+   **Do not submit as it is (2026-12-30):** `run_g4.sh` still has the beam table of 19.3 m without `--beam-turn 141.84`, and the old pose −12.2, −5.7 mm. Use the 19.65 m table, the turn and the pose of `rerun/ntof/holistic7`.
    Dylan has the size (28 December) and has not answered yet. The LNL run R22 held ~960 of our 1,000 cores that evening, so check `condor_budget status` first.
    Order: `test.sub` (10 jobs) → `condor_budget size` → `prod.sub` → `stage2.sub` → digitise and redo `pair_deficit/lead/fold_newlib.py`. Job script and stage 2 were dry-run on one small file.
 3. After New Year: liner diameter, weight and layers of the capsule (Pierfrancesco); lead in the lower pipe, the white stacks and the yellow cylinder (Riccardo). In the daily note.

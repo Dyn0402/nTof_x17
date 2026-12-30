@@ -125,6 +125,8 @@ at 560 V, 4.7e4 to 5.8e4; at 570 V, 6.4e4 to 8.8e4. The span between the two slo
 uncertainty, and it adds to the 540 V budget.
 
 7. WHAT THIS MEANS FOR THE FLASH
+**Corrected 2026-12-30:** 142 and 99 nC belong to pulses of 7.1e12 protons. Per 8.5e12 protons the supply gives 170 and 121 nC, and the supply current is
+1.32 (A) and 1.34 (C) times the avalanche charge. The primaries become 3.2e7 (A) and 2.4e7 (C). The lines below keep the old values.
 The resist supply integrates the avalanche electrons that land on the resistive anode, so N_primary = Q / (G e):
   A: 142 nC / (1.602e-19 C x 2.5e4) = 3.5e7 primary electrons per dedicated pulse (4.1e7 at the nominal scale)
   C:  99 nC / (1.602e-19 C x 2.3e4) = 2.6e7 primary electrons per dedicated pulse (3.1e7 at the nominal scale)

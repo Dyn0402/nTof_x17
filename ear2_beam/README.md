@@ -50,6 +50,7 @@ arXiv:2505.00042.
   |---|---|---|---|---|
   | 19.0 m | 8.8 mm | 19 mm | 0.61 | 17 mm |
   | 19.5 m | 10.5 mm | 22 mm | 0.46 | 22 mm |
+  | **19.65 m (our capsule)** | 11.2 mm | – | 0.40 | – |
   | 19.95 m | 12.5 mm | 27 mm | 0.35 | 25 mm |
   | 20.5 m | 15.2 mm | 34 mm | 0.24 | 30 mm |
 
@@ -75,9 +76,9 @@ arXiv:2505.00042.
 - **Which second collimator we had.** The small one is assumed: it is n_TOF's capture
   standard and the one the PPACMon profile was measured with. Our raw headers are gone from EOS.
   Ask the n_TOF logbook or the coordinators.
-- **The capsule's flight path.** Our code uses 19.5 m and n_TOF's capture reference is 19.95 m.
-  Between the two, the bore fraction goes from 0.46 to 0.35.
-- **How n_TOF's (x, z) map onto our chamber frame.**
+
+Answered since: the capsule is at 19.65 ± 0.03 m (`rerun/ntof/holistic3/roles/flight/`; 19.5 m stays for time → energy), and the axes are turned by 141.84°
+(`rerun/ntof/holistic7`). The ³He absorbs 0.36 ± 0.06 of the slow beam, because the capsule stands about 10 mm beside the beam.
 
 ## Consumers of the old beam (audit 2026-10-14)
 
@@ -90,4 +91,4 @@ arXiv:2505.00042.
 | `leg_penetration.py`, `make_status_oct15_deck.py` | same Geant4 sample | numbers are narrow-beam |
 | `ntof_cosmics/g4_angle`, `g4_digi` (capsule-focus angle scale, capsule estimators) | same Geant4 sample (track library) | source distribution changes; check |
 | `ntof_athens_26/make_thermal_funnel_figures.py`, Geant4 `thermal_accounting.py`, `docs/al_gamma_yield_check` | same | per-neutron budgets change |
-| `mpgd26/make_x17_rate.py`, `data/x17_rate_3He.txt` (Dec 2025 rate table) | the whole Phase-3 beam through a 4 cm cell (BIF 1) | as built (20 mm bore) the ³He sees 0.46 (19.5 m) / 0.35 (19.95 m) of the beam; with the Phase-4 flux (×1.19 thermal) the IPC/X17 rate is ×0.55 / ×0.42 of the table |
+| `mpgd26/make_x17_rate.py`, `data/x17_rate_3He.txt` (Dec 2025 rate table) | the whole Phase-3 beam through a 4 cm cell (BIF 1) | the ³He absorbs 0.36 ± 0.06 of the beam (`rerun/ntof/holistic7`; a centred bore would see 0.40 at 19.65 m); with the Phase-4 flux (×1.19 thermal) the IPC/X17 rate is ×0.43 of the table |

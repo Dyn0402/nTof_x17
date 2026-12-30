@@ -1,5 +1,8 @@
 # Wide check of the n_TOF X17 data (2026-12-25)
 
+**Absolute numbers of the capsule and every comparison with Geant4 on this page are superseded** (rear aluminium sheet, plastic energy scale, beam axes and height): use `../holistic7` and
+`../holistic5`. The early captures are about 2 times Geant4 for large pulses, not 10 times.
+
 **What comes next, with Dylan's decisions of 2026-12-26: `PLAN_NEXT.md`.**
 
 Several agents went through the pass-2 data by subject, and tested each other's results. Start with `report.html` (made by `make_report.py`).

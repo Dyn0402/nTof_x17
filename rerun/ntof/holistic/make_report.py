@@ -43,7 +43,7 @@ STORY = [
 def main():
     o = O
     h = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A wide check of the n_TOF data</title><style>{CSS}</style></head><body>
-<h1>A wide check of the n_TOF data: what we understand and what we do not</h1><p>2026-12-25 and 26. Production runs 79 to 162, pass 2.</p>
+<h1>A wide check of the n_TOF data: what we understand and what we do not</h1><p><b>Absolute numbers of the capsule and every comparison with Geant4 on this page are superseded: see <a href="../holistic7/report.html">round 7</a> (30 December 2026).</b></p><p>2026-12-25 and 26. Production runs 79 to 162, pass 2.</p>
 <div class="verdict"><p><b>After 25 ms we understand what we measure.</b> The triggers are electrons from ¹²B decay and cosmic muons. Their rate, lifetime, energy spectrum and dependence on the target agree with what we expect.</p>
 <p><b>Before 20 ms we do not understand the rate.</b> We record about ten times more neutron-capture triggers than Geant4 predicts. {o['source_verdict']}</p>
 <p><b>The X17 is out of reach with this data set.</b> While the DAQ was live, the ³He made about 4 internal pairs (e⁺e⁻ from ordinary decays) and about 0.05 X17. After the acceptance of the detector, about 0.05 internal pairs and 0.0004 X17 remain. We see no signal, and we expect none.</p>

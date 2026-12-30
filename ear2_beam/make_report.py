@@ -235,7 +235,7 @@ the axis (the beam diverges from an apex ~2.5 m below the station), on top of a 
 <h2>The beam with height</h2><img src="figures/maps.png" alt="2D beam maps at four heights">
 <img src="figures/bore_fraction_vs_height.png" alt="bore fraction vs height">
 <p class="cap">The beam grows ~4 mm in half-radius per metre, so where the capsule sits along the beam matters: our analysis code
-uses 19.5 m, n_TOF's capture reference position is 19.95 m. The capsule's real height is not known.</p>
+uses 19.5 m for time of flight, n_TOF's capture reference position is 19.95 m. The capsule is at 19.65 ± 0.03 m (December 2026).</p>
 <h2>Energy dependence (19.3 m, the Geant4 gun plane for a capsule at 19.5 m)</h2>{table(bands, fmt)}
 <h2>Collimation variants</h2>{table(var, fmt)}
 <p class="cap">cx, cz: beam centroid against the nominal axis. The FLUKA source alone puts it ~1 mm off; known misalignments add 1–3 mm.</p>
@@ -244,7 +244,7 @@ uses 19.5 m, n_TOF's capture reference position is 19.95 m. The capsule's real h
 <h2>What this does not rule out</h2><ul>
 <li><b>Which second collimator we ran with.</b> The small (capture) one is n_TOF's capture standard and the one measured above; it is
 assumed, not confirmed. The run's raw headers are no longer on EOS; the n_TOF logbook or coordinators can confirm.</li>
-<li><b>The capsule's flight path</b> (19.5 vs 19.95 m changes the bore fraction by a third).</li>
+<li><b>The place of the capsule in the beam.</b> It is at 19.65 ± 0.03 m and about 10 mm beside the beam centre, so the ³He absorbs 0.36 ± 0.06 of the beam (<code>rerun/ntof/holistic7</code>).</li>
 <li><b>Hardware in the hall</b> not in the transport: the in-hall lead collimator (used with the small collimator), air scattering
 (adds a faint halo), the station frame. The PPACMon agreement says none of it changes the core at 19.95 m.</li>
 <li><b>The FLUKA source</b> is one simulation (FLUKA 4.5.1); the measured profile shows small asymmetries it does not reproduce exactly.</li>

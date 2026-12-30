@@ -35,6 +35,8 @@ The 2 mm aluminium sheets behind the bars were removed before July (`../docs/SIP
 `wall_al_6_C` and `wall_al_7_D`. `check_model.py` now reports one missing carrier for the bars and their SiPM boards. This is expected: the plastic
 spacers and the foils that hold the bars are not in the model. The check needs `shapely` (`~/.venvs/user-tools/bin/python`). The public page was rebuilt on 28 December.
 
+**2026-12-30:** the capsule is drawn at x −12.2, z −5.7 mm (`parts/build_setup.py`). With the corrected beam axes it is at about x −15, z −10 mm (`../rerun/ntof/holistic7`). Not redrawn.
+
 ## Round 3 (2026-12-27): 25 photos of November 2025 to May 2026
 
 - Two white "drums" in the north-east corner are solid stacks of white discs, 145 kg each (diameter 630 +- 40 mm, height

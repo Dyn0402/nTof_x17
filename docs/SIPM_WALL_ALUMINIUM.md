@@ -45,7 +45,8 @@ dropped in `ear2_room/edits.json`. A run with the room and a table made before t
 
 New Geant4 samples without the sheet, 28 December 2026 (`rerun/ntof/holistic3/report.html`, roles `xs`, `fastdata`, `second` and `room`).
 
-**2026-12-30:** with the corrected beam the ¹²B yields are 1.24 (0.93–1.64) for the ³He capsule and 1.08 for the B4C disc (`rerun/ntof/holistic7`). The table keeps the values of 28 December.
+**2026-12-30:** with the corrected beam the ¹²B yields are 1.24 (0.93–1.64) for the ³He capsule and 1.08 for the B4C disc (`rerun/ntof/holistic7`). The table keeps the values of 28 December. The early hard pulses
+of 3–7 MeV with ³He are now 2.19 times Geant4 with the corrected plastic scale, and about 2.4 when the fibre and the new beam place are scaled in.
 
 | quantity | with the sheet | without the sheet |
 |---|---|---|

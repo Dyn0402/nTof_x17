@@ -50,14 +50,14 @@ The dataset is final. Every answer comes from existing data, simulation and the 
   hundred MeV** knock out of material near the chambers: the capsule in the beam, the last collimator and the floor
   plug below the setup, the air, and the chambers' own boards and frames. Photons deposit less than 2 %. No
   charged particle comes from the spallation target.
-- One dedicated pulse deposits about 3.5e7 primary electrons in chamber A (2.6e7 in C). The gas gain is 2.5e4 in A
+- One dedicated pulse deposits about 3.2e7 primary electrons in chamber A (2.4e7 in C; 3.5e7 and 2.6e7 until 2026-12-30). The gas gain is 2.5e4 in A
   at 540 V and 2.3e4 in C at 525 V (first absolute gain of these chambers, from cosmic muons).
 - The evidence for neutrons: 72 % of the charge arrives 50–400 ns after the photons; the individual deposits are
   2e3–9e3 electrons (10–30 muon crossings each); 20 mm of lead in the beam lowers the charge to 0.79 only.
 - The simulation chain (FLUKA target → Geant4 collimator and hall → Geant4 chambers) gives 1.7e7–1.9e7 electrons
-  with the capsule (measured 3.5e7) and 0.7e7–0.8e7 with no target (measured 2.3e7, 1.5e7–3.4e7). The simulation is
-  therefore too low by about 1.8–2.1 and 2.8–3.3 (corrected on 2026-12-27, see below).
-- Each DREAM channel receives about 120 pC, 200 times its range. The amplifier removes charge at tens of nA, so
+  with the capsule (measured 3.2e7) and 0.7e7–0.8e7 with no target (measured 2.1e7, 1.4e7–3.1e7). The simulation is
+  therefore too low by about 1.7–1.9 and 2.5–3.0 (corrected on 2026-12-27 and 2026-12-30, see below).
+- Each DREAM channel receives about 110 pC, 180 times its range. The amplifier removes charge at tens of nA, so
   the channel is blind for 4 ms (parasitic pulse) to 10 ms (dedicated pulse). The charge on the resistive anode
   lowers the gain by a few percent for tens of ms.
 - Open: the no-target part is short by a factor of about 3 in the simulation; the simulated charge falls with height
@@ -184,7 +184,9 @@ of the board" becomes 1.0 to 2.7 times. (3) Line 802 and line 809: the predictio
 drain time of 17 ms, the 58 ± 17 ms, the extrapolation of 9 % and 5 % at 1 ms, the gas gain and the number of primary electrons
 do not change.
 
-## Corrections of 2026-12-29 (`rerun/ntof/holistic4/roles/flashlink/`), not yet applied to the code
+## Corrections of 2026-12-29 (`rerun/ntof/holistic4/roles/flashlink/`), applied to `synthesis/budget.py` on 2026-12-30
+Primary electrons per dedicated pulse: A 3.53e7 → 3.20e7, C 2.64e7 → 2.41e7, A without target 2.29e7 → 2.08e7. The table of the insulator above keeps the old
+values (its ratios do not change). The 125 nC of chamber A in run_79 are per mean pulse of 6.6e12 protons, which is 162 nC at 8.5e12.
 - The charges of 142 nC (A) and 99 nC (C) in `synthesis/budget.py` belong to pulses of 7.1e12 protons, not 8.5e12. Per 8.5e12 they are about 170 and 121 nC.
 - The HV supply current is 1.3 ± 0.15 times the avalanche charge. Both factors nearly cancel (1.20 / 1.3), so the measured primary charge changes by less than its error.
 - The fall of the simulated charge with height is not significant (+2 ± 6 % per 10 cm).
