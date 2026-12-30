@@ -1,5 +1,7 @@
 # n_TOF X17 follow-up, round 4 (2026-12-29)
 
+**Absolute capsule numbers (beam place, captures, ³He share, ¹²B yield, limits) are replaced by `../holistic7` (2026-12-30).**
+
 **Corrected by `../holistic5` (same day): the A–C pair lack was an error of the simulation, the X17 acceptance is 1.0 (A–C) and 3.8–4.1 (all), and the early ratios are 1.58 / 2.08 / 2.19.**
 
 Start with `report.html` (made by `make_report.py`). It follows `../holistic3`.

@@ -25,7 +25,7 @@ rowsr = [(T[r.target], ED[r.edge], pm(r.R_soft, r.st_soft, r.sc_soft), pm(r.R_ha
 b2 = f12.loc['B2']; pub = s2.iloc[1]
 
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>n_TOF X17 follow-up, round 3</title><style>{CSS}</style></head><body>
-<h1>n_TOF X17 follow-up, round 3</h1><p>27–28 December 2026. This page follows <a href="../holistic2/report.html">round 2</a>, which left three open problems: too much ¹²B, too many second tracks, and too few early captures in Geant4.</p>
+<h1>n_TOF X17 follow-up, round 3</h1><p><b>Absolute capsule numbers on this page (beam place, captures, ³He share, ¹²B yield, limits) are replaced by <a href="../holistic7/report.html">round 7</a> (30 December 2026).</b></p><p>27–28 December 2026. This page follows <a href="../holistic2/report.html">round 2</a>, which left three open problems: too much ¹²B, too many second tracks, and too few early captures in Geant4.</p>
 <div class="verdict"><p><b>Two of the three problems are gone within the errors, and the third is a stated limit.</b></p>
 <p>The ¹²B yield agrees with the prediction. Measured over predicted is <b>{b2.ratio:.2f} ({b2.r16:.2f}–{b2.r84:.2f})</b> for the ³He capsule and <b>{b4.ratio:.2f} ({b4.lo68:.2f}–{b4.hi68:.2f})</b> for the B4C disc. The old value was 1.97.
 The second tracks are <b>{pub.ratio:.2f} ± {pub.err:.2f}</b> times the simulation, where the old value was about 1.3.</p>

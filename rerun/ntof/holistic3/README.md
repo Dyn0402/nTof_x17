@@ -1,5 +1,7 @@
 # n_TOF X17 follow-up, round 3 (2026-12-27 and 28)
 
+**Absolute capsule numbers (beam place, captures, ³He share, ¹²B yield, limits) are replaced by `../holistic7` (2026-12-30).**
+
 Start with `report.html` (made by `make_report.py`). It answers the three problems that `../holistic2` left open.
 
 | Problem | Before | Now |

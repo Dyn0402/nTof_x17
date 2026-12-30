@@ -45,6 +45,8 @@ dropped in `ear2_room/edits.json`. A run with the room and a table made before t
 
 New Geant4 samples without the sheet, 28 December 2026 (`rerun/ntof/holistic3/report.html`, roles `xs`, `fastdata`, `second` and `room`).
 
+**2026-12-30:** with the corrected beam the ¹²B yields are 1.24 (0.93–1.64) for the ³He capsule and 1.08 for the B4C disc (`rerun/ntof/holistic7`). The table keeps the values of 28 December.
+
 | quantity | with the sheet | without the sheet |
 |---|---|---|
 | ¹²B wall + plastic triggers per decay (hardware thresholds, drawn capsule) | 1 | 1.30-1.31 (the first estimate of 1.24 was for pairs above 2.5 MeV) |

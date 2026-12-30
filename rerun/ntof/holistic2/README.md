@@ -1,5 +1,7 @@
 # n_TOF X17 follow-up, round 2 (2026-12-26)
 
+**Absolute capsule numbers (beam place, captures, ³He share, ¹²B yield, limits) are replaced by `../holistic7` (2026-12-30).**
+
 This folder answers the open items of `../holistic/PLAN_NEXT.md`. Several agents worked by subject, and referees repeated the main results with
 their own code. The room, the holders and the source of the missing early captures were left out, because Dylan first collects the pictures.
 

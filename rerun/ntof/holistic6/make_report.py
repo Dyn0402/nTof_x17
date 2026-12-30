@@ -9,7 +9,7 @@ def fig(f, t):
     assert (R / f).exists(), f
     return f'<figure><img src="roles/{f}" alt=""><figcaption>{t}</figcaption></figure>'
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>n_TOF X17 follow-up, round 6</title><style>{CSS}</style></head><body>
-<h1>n_TOF X17 follow-up, round 6</h1><p>30 December 2026. This page follows <a href="../holistic5/report.html">round 5</a>, which left two smaller disagreements between the data and Geant4: too few pairs in neighbouring chambers, and too many early tracks from the capsule.</p>
+<h1>n_TOF X17 follow-up, round 6</h1><p><b>Absolute capsule numbers on this page (beam place, captures, ³He share, ¹²B yield, limits) are replaced by <a href="../holistic7/report.html">round 7</a> (30 December 2026).</b></p><p>30 December 2026. This page follows <a href="../holistic5/report.html">round 5</a>, which left two smaller disagreements between the data and Geant4: too few pairs in neighbouring chambers, and too many early tracks from the capsule.</p>
 <div class="verdict"><p><b>Neither of the two disagreements is established any more. However, we found that the beam profile was used with the wrong axes and at the wrong height. This changes all absolute numbers of the capsule, and n_TOF has to confirm the axes.</b></p>
 <ul><li><b>Neighbouring chambers.</b> Within 20 mm of the capsule axis 35 pairs are seen and 41.6 ± 4.9 are expected. Far from the axis there are too many pairs with chamber D, at about two standard deviations. The cause is not known.</li>
 <li><b>Early capsule tracks.</b> The ratio of data to simulation is 1.3 ± 0.3 with the corrected beam.</li>

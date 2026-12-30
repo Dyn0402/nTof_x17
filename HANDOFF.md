@@ -1,8 +1,8 @@
 # Handoff
 
-## n_TOF follow-up, rounds 4 to 6: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
+## n_TOF follow-up, rounds 4 to 7: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
 
-**Resume:** read `rerun/ntof/holistic6/README.md`, `holistic5/README.md`, `holistic4/README.md` and Dylan's decisions below.
+**Resume:** read `rerun/ntof/holistic7/README.md`, `holistic6/README.md`, `holistic5/README.md`, `holistic4/README.md` and Dylan's decisions below.
 
 **Done:** plastic energy scale corrected in the code; P(wall), early captures, two-chamber pairs, half-life and X17 sensitivity redone and refereed (`rerun/ntof/holistic4/report.html`).
 The early hard pulses are a stated limit.
@@ -14,8 +14,9 @@ steel in the lower pipe that is probably aluminium (at most 2–5 pulses; correc
 `$WORK_DATA/ntof_pass2/holistic5/pipe/questions.txt`; findings and the table of all pieces are beside it.
 **Round 5 is finished (2026-12-29): `rerun/ntof/holistic5/report.html`.** It corrects the pair section of round 4 (no anomaly any more) and excludes aluminium as the cause of the early hard pulses.
 **Round 6 is finished (2026-12-30): `rerun/ntof/holistic6/report.html`.** Neighbouring pairs agree near the axis; capsule tracks 1.3 ± 0.3; MX17_Full_Geant `main` has `--crossing`, the published capsule, the room and the Kapton windows.
-**Next:** (1) turned axes and the 19.65 m profile in `ear2_beam`, `capsule_b12_fit.py` and the Geant4 gun (both cases, switchable), then redo the absolute capsule numbers (captures, ³He absorption, X17 yield, ¹²B yield);
-(2) optional: soft electrons in D beyond 60 mm. **In January:** the questions to Aparna (number 15: axes of the beam file) and Riccardo.
+**Round 7 is finished (2026-12-30): `rerun/ntof/holistic7/report.html`.** Beam axes confirmed by public maps (140 ± 3°) and corrected in all codes; absolute capsule numbers redone: capsule tracks 1.10 ± 0.22,
+¹²B 1.24 (0.93–1.64) and B4C 1.08, ³He share 0.363. They replace the numbers of rounds 2 to 6, also in the sections below. X17 conclusion unchanged.
+**Next:** (1) with Dylan's go, the same corrections on the public pages (`notes/ntof-week-december-2026.html`, a new log entry on the X17 board); Dylan's answers to `rerun/ntof/holistic7/axes_page/axes.html`; (2) optional: soft electrons in D beyond 60 mm. **In January:** the questions to Aparna (number 15: axes of the beam file) and Riccardo.
 **Ask Riccardo:** lead in the lower pipe, vacuum chamber window flange, black tape on the SiPM walls and light guides (PVC?), alloy of the chamber frames and posts.
 **Optional code change:** the flash charge per proton in `ntof_gamma_flash/synthesis/budget.py` (see the corrections in its README).
 

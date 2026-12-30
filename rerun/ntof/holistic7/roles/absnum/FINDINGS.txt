@@ -1,0 +1,56 @@
+ROLE absnum -- absolute numbers of the 3He capsule with the corrected beam            30 December 2026, INTERNAL
+Main case: TURNED (141.84 +- 3 deg), profile of 19.65 m, joint fit with the x sign of chamber C right (= holistic7/axes/joint3fix, repeated here with covariance: fitsfix_*). OLD axes at 19.65 m only for comparison.
+
+ANSWER
+ 1. Aluminium captures in the capsule, 3-16 ms: 5050 -> 6690 +- 1020 per 7e12 protons (x 1.33). Old axes: 3400 +- 890 (x .67).
+ 2. Capture tracks, data / Geant4: 1.54 +- .34 -> 1.10 +- .22. The six bins still fall with time (p = .03 for a constant ratio).
+ 3. 3He: the published share .312 came from a ray trace without scattering in the fibre. Geant4 gives .264 at that place, .363 +- .056 at the turned place, .187 +- .051 with the old axes.
+ 4. So all 3He numbers change by x 1.16 (turned) or x .60 (old) against the published ones. Beam alone: x 1.37 / x .71. Scattering alone: x .85.
+ 5. X17: conclusion unchanged. .013 X17 in 8-76 ms, 1.8e-5 accepted. Expected limit ~48 X17 per capture (all pairs), 58 (A-C).
+ 6. 12B measured / predicted: .91 -> 1.18 (.89-1.55) with the yield in the fit. Without it, which is the honest comparison: 1.24 (.93-1.64). Agrees with 1.
+ 7. B4C disc: 1.05 -> 1.08. The agreement survives. 24 % of the prediction is now the carbon plate of the holder (was 9 %).
+ 8. 28Al: Geant4 630 -> 650, data / Geant4 .55 -> .53. Limit on aluminium captures near the set-up 1.3 -> 1.2 (old axes 1.9).
+ 9. Early hard pulses, 3He: 2.19 -> 2.0-2.1 (old axes 2.6-2.8). Estimated by scaling, room model not run. No target: 1.58, no capsule, does not change.
+10. Errors from position, width (1.13 +- .05), fast-slow distance (+-1 mm) and turn (+-3 deg): 15 % on aluminium and 3He, 13-15 % on 12B.
+
+TABLE (per 7e12 protons unless said)           published        OLD 19.65       TURNED 19.65     kind
+ Al captures 3-5 ms                            983               683             1287             simulated, 4 beam runs x ray scaling
+             5-8                               2306              1543            3022
+             8-10                              873               580             1167
+             10-12                             469               316             645
+             12-14                             263               178             358
+             14-16                             154               100             211
+ sum 3-16                                      5047              3400+-890       6690+-1020
+ tracks per capture, relative (A, C)           1                 1.03, 1.01      1.05, 1.04       simulated, +-3 % (arms7.csv)
+ data/Geant4 3-5 | 5-8 | 8-10                  1.70 1.48 1.76    2.39 2.18 2.61  1.24 1.08 1.26   measured / simulated
+             10-12 | 12-14 | 14-16             1.57 1.32 1.00    2.29 1.91 1.51  1.09 .93 .70
+ mean                                          1.54+-.34         2.31+-.67       1.10+-.22        (without the 12B yield in the fit 1.15+-.24)
+ share of the beam absorbed in the 3He, 8 ms+  .312 (ray)        .187+-.051      .363+-.056       simulated
+ 3He(n,p) 8-76 ms                              3.12e5            1.87e5          3.63e5           inferred: published x share ratio
+ 3He(n,p) 1-8 ms                               1.30e6            .78e6           1.51e6
+ 3He(n,g) 8-12 | 12-26 | 26-76 ms, 1e-5        237 81 4.4        142 49 2.6      275 94 5.1
+ captures in the live time, data set           216               130             251              112/95/8 -> 131/111/10 by window
+ internal pairs from them, M1 + E0             .79 + .22         .47 + .13       .92 + .25        ipc_born; E0 is an order of magnitude
+ X17 (5.25e-5 per capture, an assumption)      .011              .007            .013
+ accepted X17, A-C | all                       1.0e-5 1.6e-5     .6e-5 .9e-5     1.2e-5 1.8e-5    acceptances 1.0+-.1, 3.8-4.1 per 1000
+ expected 90 % limit, X17 per capture A-C|all  67 56 (was 94 77) 112 93          58 48            the first step is the acceptance of round 5
+ 12B predicted, B2 capsule (atoms)             840               682-687         617-650          simulated
+ 12B measured / predicted, with yield          .91 (.70-1.20)    1.11 (.85-1.46) 1.18 (.89-1.55)
+                           without             -                 1.12 (.85-1.47) 1.24 (.93-1.64)
+ 12B, B4C disc                                 1.05 (.77-1.40)   1.05            1.08 (.8-1.45)
+ 28Al pulses, Geant4 (data 345)                630               533             651              scaled with Al captures outside the capsule
+ 97.5 % limit on near aluminium captures       1.29              1.86            1.21             alow.py's method
+ hard pulses 3He, data / Geant4                2.19              2.6-2.8         2.0-2.1          scaled
+
+HOW
+ Geant4: 15 runs in all. 11 beam runs (1.6e6 neutrons each, x 20 capture bias; ref, turned, old: 2 below and 1 above 50 meV, room: 1 + 1) and 4 cascade runs (2e6 each) with captrk's build, because "--gamma-lines al" is not in MX17_Full_Geant main. ref reproduces captrk's captures to 1-4 %.
+ The Geant4 places were those before the sign correction (.5 mm away). They are scaled with my ray trace: + 3.5 % aluminium, + 3.8 % 3He (turned), under 1 % (old).
+ ERROR FOUND AND FIXED IN MY RAY TRACE: without scattering it gave 1.15 for the turned captures, Geant4 1.31. With one fitted attenuation in the fibre (.055 per mm) it follows Geant4 to 4.5 % at four places (trace2.py, fitk.py). ref6b's R 1.17 has the same defect; use 1.33.
+ Aluminium captures OUTSIDE the capsule, relative to the room runs' place: turned 1.08 +- .02, old .81 +- .02.
+
+NOT DONE / LIMITS
+ The joint fit still uses ref6b's ray trace for the mean x of the captures. The room model was not rerun: 28Al and hard pulses are scaled. The room runs have 16.4 g of fibre, the documented value is 12 g.
+ Expected 3He numbers keep pairs2's flux and live time (15 %). Backgrounds of the limit: A-C 35.9 (round 5), all pairs 56.2 = 35.9 + the other combinations of round 4.
+ 12B errors other than place: 24 % (barrel, nose, EAR1 yield, measurement), as role xs. Modern carbon data would raise the ratio by another ~15 %.
+ WRONG EXPECTATIONS: ray = Geant4 within 5 % (missed, 14 %); B4C ratio 1.15-1.35 (found 1.08); outside captures turned/room 1.00-1.05 (found 1.08).
+ Variants: 9 fits turned, 7 old, two inputs (before and after the sign correction), two ray traces. The numbers above are the last of each. Files toysfix_*, ratio of ray only, he with .417 are superseded.

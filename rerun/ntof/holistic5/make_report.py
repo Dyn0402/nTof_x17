@@ -9,7 +9,7 @@ def fig(f, t):
     assert (R / f).exists(), f
     return f'<figure><img src="roles/{f}" alt=""><figcaption>{t}</figcaption></figure>'
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>n_TOF X17 follow-up, round 5</title><style>{CSS}</style></head><body>
-<h1>n_TOF X17 follow-up, round 5</h1><p>29 December 2026. This page follows <a href="../holistic4/report.html">round 4</a>, which left two disagreements between the data and Geant4: too few pairs in chambers A and C, and too many hard pulses at early times.</p>
+<h1>n_TOF X17 follow-up, round 5</h1><p><b>Absolute capsule numbers on this page (beam place, captures, ³He share, ¹²B yield, limits) are replaced by <a href="../holistic7/report.html">round 7</a> (30 December 2026).</b></p><p>29 December 2026. This page follows <a href="../holistic4/report.html">round 4</a>, which left two disagreements between the data and Geant4: too few pairs in chambers A and C, and too many hard pulses at early times.</p>
 <div class="verdict"><p><b>The disagreement in the pairs is resolved. It came mostly from an error in our simulation. The early hard pulses are still not explained, but we now know that aluminium is not the cause.</b></p>
 <ul><li><b>Pairs in A and C.</b> 28 pairs are seen in the angles of the X17 and 35.9 ± 3.7 are expected. Round 4 expected 43.</li>
 <li><b>Early hard pulses.</b> The missing photons follow neutrons that are captured near the set-up soon after they arrive. They come mainly from elements other than aluminium, hydrogen, nitrogen and carbon. No documented part of the set-up is large enough.</li></ul></div>

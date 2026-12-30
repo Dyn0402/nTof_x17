@@ -55,7 +55,7 @@ DEC = [
     'For Pierfrancesco after New Year: which aluminium alloys are the plates, posts, frames and the capsule? Less than 0.3 % manganese everywhere would exclude ⁵⁶Mn.',
 ]
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>n_TOF X17 follow-up, round 2</title><style>{CSS}</style></head><body>
-<h1>n_TOF X17 follow-up, round 2</h1><p>27 December 2026. This page answers the open items of the wide check (<a href="../holistic/report.html">first round</a>). Referees repeated the main results with their own code.</p>
+<h1>n_TOF X17 follow-up, round 2</h1><p><b>Absolute capsule numbers on this page (beam place, captures, ³He share, ¹²B yield, limits) are replaced by <a href="../holistic7/report.html">round 7</a> (30 December 2026).</b></p><p>27 December 2026. This page answers the open items of the wide check (<a href="../holistic/report.html">first round</a>). Referees repeated the main results with their own code.</p>
 <div class="verdict"><p>After 25 ms the triggers are ¹²B decays and cosmic muons, and the decay time, the energy and the pairs between two chambers agree with this. Two numbers do not agree with the simulation:
 the capsule makes about 2.0 times more ¹²B than predicted, and chambers A and C both see about 1.3 times more second tracks. We do not know the cause of either.
 There is no sign of X17 and none was expected, because the data hold about 4·10⁻⁴ such events.</p></div>
