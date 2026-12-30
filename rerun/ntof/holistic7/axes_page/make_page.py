@@ -43,6 +43,14 @@ table{border-collapse:collapse;font-size:15px;margin:10px 0;width:100%}td,th{tex
 <tr><td>north-west, 322° (n_TOF geometry)</td><td>1.1 ± 0.2</td><td>24.1</td></tr><tr><td>east, 90° (what we used)</td><td>2.3 ± 0.7</td><td>22.7</td></tr><tr><td>south-east, 142° (opposite, as a control)</td><td>about 2.3</td><td>23.3</td></tr></table></div>
 <p>In the full fit, the position and the lean of the capsule can also move. All three directions fit acceptably, with about 35 degrees of freedom. Our own data cannot decide between them. An earlier version of this page said that they prefer the old direction. That came mostly from a wrong sign for chamber C, which is now corrected.</p>
 
+<h3 id="other">The same scan for our other measurements</h3>
+<p>We repeated the fit of the capsule and the beam for 24 directions. For each direction we looked at four measurements. The first two compare an amount with the simulation, so they should be at 1. The last two say how well the shape of the data fits, so lower is better. Every scan uses the same dashed line for the direction from the map.</p>
+<figure>__SCAN__<figcaption>Bands show the error of each ratio. In the two lower panels, a difference of 1 is one standard deviation, and a difference of 4 is two. The upper left panel is the full fit of the curve above.</figcaption></figure>
+<figure>__SUM__<figcaption>Sum of all four measurements, and the sum without the number of captures. A difference of 1 is one standard deviation from the best direction, 4 is two and 9 is three.</figcaption></figure>
+<p>__TEXT__</p>
+<h3>Is our hall parallel to north?</h3>
+<figure style="max-width:560px"><img src="hall_aerial.jpg" alt="Aerial photo of building 380 with a line along the east wall at 1 degree and a line at 10 degrees" style="width:100%;display:block"><figcaption>Building 380 from above, north is up. The red line follows the east wall. The yellow line shows what 10° would be. The building to the right leans by 4° the other way. Photo: swisstopo.</figcaption></figure>
+<p>The wall is 1.1° clockwise from north, in the photo and in OpenStreetMap. An error of 10° would move the slow beam by only 0.7 mm, so it would not change the conclusion.</p>
 <h2>4. The second correction: the height</h2>
 <p>The beam becomes wider with the distance from the target. The fit of the capsule position used the beam at 19.3 m, but the capsule is at 19.65 m. There, the beam is 13 % wider. A wider beam moves the fitted beam centre away from the capsule, so fewer slow neutrons hit it. This works against the correction of the direction. Without any correction, the ratio of data to simulation was 1.5. With only the direction corrected it is 1.15, with only the height 2.4, and with both 1.3. These four numbers come from a simple calculation. New Geant4 runs with both corrections give 1.1 ± 0.2 (<a href="../report.html" style="color:inherit">report of round 7</a>).</p>
 
@@ -114,6 +122,27 @@ $('copy').onclick=async()=>{const t='Axes page, my answers:\n'+Q.map(([q],i)=>`$
 
 # Static figures for viewers that block scripts (the Claude Hub's file viewer): Chrome draws the page once per direction, the SVGs are put into the HTML; with scripts on, the page draws over them.
 import re,subprocess,tempfile
+import csv,math
+Rw=[{k:float(v) for k,v in r.items()} for r in csv.DictReader(open(H/'scan.csv'))]
+def panel(w,h,title,series,ymax,yt,one=False,xl=False,off=(0,0)):   # series: (values, errors or None, css colour, dash)
+    x=lambda b:38+(w-50)*b/360; y=lambda v:h-34-(h-66)*min(max(v,0),ymax)/ymax; e=[r['ear1'] for r in Rw]; cyc=lambda v:[(e[-1]-360,v[-1])]+list(zip(e,v))+[(e[0]+360,v[0])]
+    def ends(v):
+        c=cyc(v); a=c[0][1]+(c[1][1]-c[0][1])*(0-c[0][0])/(c[1][0]-c[0][0]); return [(0,a)]+c[1:-1]+[(360,a)]
+    s=f'<g transform="translate({off[0]},{off[1]})"><text x="38" y="16" font-weight="600">{title}</text>'
+    for v in yt: s+=f'<line x1="38" x2="{w-12}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="var({"--cap" if one and v==1 else "--line"})"/><text class="m" x="32" y="{y(v)+4:.1f}" text-anchor="end">{v:g}</text>'
+    for n,b in (('N',0),('E',90),('S',180),('W',270),('N',360)): s+=f'<text class="m" x="{x(b):.1f}" y="{h-16}" text-anchor="middle">{n}</text>'
+    s+=f'<line x1="{x(321.84):.1f}" x2="{x(321.84):.1f}" y1="26" y2="{h-34}" stroke="var(--ink)" stroke-dasharray="3 4"/>'
+    for v,er,c,da in series:
+        if er: up=ends([a*math.exp(q) for a,q in zip(v,er)]); lo=ends([a*math.exp(-q) for a,q in zip(v,er)]); s+='<path d="M'+'L'.join(f'{x(b):.1f},{y(q):.1f}' for b,q in up+lo[::-1])+f'Z" fill="var({c})" opacity=".18"/>'
+        s+='<path d="M'+'L'.join(f'{x(b):.1f},{y(q):.1f}' for b,q in ends(v))+f'" fill="none" stroke="var({c})" stroke-width="2.5"{da}/>'
+    return s+'</g>'
+col=lambda k:[r[k] for r in Rw]; rel=lambda v:[a-min(v) for a in v]; hy=lambda a,k:[math.hypot(a,r[k]) for r in Rw]
+SCAN='<svg viewBox="0 0 900 480" role="img" aria-label="Four measurements against the direction of the EAR1 beam">'+panel(450,235,'Captures in the capsule, data / simulation',[(col('ratio|t+r'),hy(.16,'lnerr|t+r'),'--slow','')],3,(0,1,2,3),True)+panel(450,235,'Amount of ¹²B, data / calculation',[(col('y12|t+r'),[.28]*24,'--slow','')],3,(0,1,2,3),True,off=(450,0))+panel(450,235,'Shape of the ¹²B tracks and rates, χ² above the best',[(col('c_shape'),None,'--slow','')],12,(0,4,8,12),off=(0,240))+panel(450,235,'Place of the captures against ¹²B, χ² above the best',[(col('c_pos'),None,'--slow','')],12,(0,4,8,12),off=(450,240))+'</svg>'
+no=[r['c_shape']+r['c_pos']+r['c_b12'] for r in Rw]; at=lambda v,b:min(zip(col('ear1'),v),key=lambda q:abs(q[0]-b))[1]
+SUM='<svg viewBox="0 0 900 290" role="img" aria-label="Sum of the four measurements"><g transform="translate(0,34)">'+panel(900,250,'',[(rel(col('sum')),None,'--slow',''),(rel(no),None,'--fast',' stroke-dasharray="7 4"')],16,(0,1,4,9,16))+'</g><circle cx="44" cy="14" r="6" fill="var(--slow)"/><text x="56" y="19">all four measurements</text><circle cx="250" cy="14" r="6" fill="var(--fast)"/><text x="262" y="19">without the number of captures (dashed)</text><text x="885" y="19" text-anchor="end" class="m">χ² above the best direction</text></svg>'
+A4=rel(col('sum')); N3=rel(no); best=col('ear1')[A4.index(0)]; print('best',best,'map',at(A4,322),'old',at(A4,90),'| without captures: map',at(N3,322),'old',at(N3,90),'max',max(N3))
+TEXT=f'<b>All four together prefer the direction from the map.</b> The best direction of the sum is {best:.0f}°, and the direction from the map, 322°, is only {at(A4,322):.1f} above it. The old direction, 90°, is about {at(A4,90):.0f} above it, which is more than three standard deviations. However, most of this comes from one measurement, the number of captures. The other three change little with the direction, and without the number of captures they cannot decide. The number of captures also needs a correct simulation of everything else. We therefore read this as a good consistency check, and the map stays the main evidence.'
+T=T.replace('__SCAN__',SCAN).replace('__SUM__',SUM).replace('__TEXT__',TEXT)
 T=T.replace('__DATA__',(H/'data.json').read_text())
 def drawn(b):
     with tempfile.TemporaryDirectory() as d:
