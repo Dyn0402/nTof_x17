@@ -12,8 +12,8 @@ used for every slow neutron.
 
 Coordinates are the transport's (x, z about the n_TOF beam axis, which is
 centred to ~1 mm on the vacuum-pipe axis), which are the axes of n_TOF's FLUKA
-geometry.  to_chamber() turns them into the chamber frame (2026-12-30; to be
-confirmed by n_TOF).  sample() does not turn them, so that older results repeat.
+geometry.  to_chamber() turns them into the chamber frame (2026-12-30; public
+maps give 140 +- 3 deg).  sample() does not turn them, so that older results repeat.
 """
 from __future__ import annotations
 

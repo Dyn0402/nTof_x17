@@ -5,7 +5,7 @@ height   the unfolded-profile likelihood with the source shape fixed to the pose
 captures the 4-20 ms windows = the >= 40 ms sample (12B) + the Geant4 capture profile at a free height: an independent height from the other source
 pose     x (A, C) and z (D) of the source against height: position x_c, z_c, tilt and fast-beam centre
     capsule_b12_fit.py height|captures|pose"""
-import sys, json
+import sys, json, os
 from concurrent.futures import ProcessPoolExecutor as PP
 from functools import lru_cache
 from pathlib import Path
@@ -14,20 +14,25 @@ from scipy.ndimage import map_coordinates, gaussian_filter
 from scipy.optimize import least_squares
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sept26_prelim_analysis import capsule_b12 as B, capsule_profile as Q, capsule_pose as P, capsule_tof as CT
+from ear2_beam.beam import HALL_TURN_DEG
+OLD_BEAM = os.environ.get('EAR2_OLD_BEAM') == '1'
 DATA = B.VTX / 'data'; EXC = lambda y, S, R: np.interp(y, S, R)
 
 
 @lru_cache(None)
 def beam():
-    """Fast beam (14-100 MeV, flux weighted) at the capsule: density on a mm grid."""
-    f = uproot.open(DATA / 'ear2_profile_july2021_L19.3.root'); b = f['bands'].arrays(library='np'); v, e = uproot.open(DATA / 'Final_evaluated_flux_Phase4_EAR2.root')['h_flux_ear2'].to_numpy(); c = np.sqrt(e[1:] * e[:-1]); du = np.log(e[1:] / e[:-1]); H = 0
+    """Fast beam (14-100 MeV, flux weighted) at the capsule: density on a mm grid, axes of the FLUKA geometry (dens() turns)."""
+    f = uproot.open(DATA / 'ear2_profile_july2021_L19.3.root' if OLD_BEAM else Path('/media/dylan/data/x17/ear2_beam/ear2_profile_july2021_L19.65.root')); b = f['bands'].arrays(library='np'); v, e = uproot.open(DATA / 'Final_evaluated_flux_Phase4_EAR2.root')['h_flux_ear2'].to_numpy(); c = np.sqrt(e[1:] * e[:-1]); du = np.log(e[1:] / e[:-1]); H = 0
     for i, lo, hi in zip(b['band'], b['e_lo'], b['e_hi']):
         m = (c > max(lo, 1.4e7)) & (c < min(hi, 1e8)); w = (v * du)[m].sum()
         if w > 0: h, x, z = f[f'prof_{i:03d}'].to_numpy(); h = np.clip(h, 0, None); H = H + w * h / h.sum()
     x = 10 * x; return gaussian_filter(H, 1.0), x[0] + (x[1] - x[0]) / 2, x[1] - x[0]
 
 
-def dens(x, z): H, x0, s = beam(); return map_coordinates(H, [(x - x0) / s, (z - x0) / s], order=1)
+def dens(x, z):
+    """Beam density at chamber-frame (x, z) mm from the pipe axis.  EAR2_OLD_BEAM=1 repeats the results before 2026-12-30: 19.3 m, FLUKA axes used as ours."""
+    if not OLD_BEAM: a = np.radians(HALL_TURN_DEG); x, z = -np.sin(a) * x + np.cos(a) * z, -np.cos(a) * x - np.sin(a) * z   # inverse of beam.to_chamber
+    H, x0, s = beam(); return map_coordinates(H, [(x - x0) / s, (z - x0) / s], order=1)
 
 
 @lru_cache(None)

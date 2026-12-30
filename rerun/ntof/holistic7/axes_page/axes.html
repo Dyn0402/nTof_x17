@@ -16,7 +16,7 @@ table{border-collapse:collapse;font-size:15px;margin:10px 0;width:100%}td,th{tex
 </style></head><body>
 <h1>Which way does the n_TOF beam file point?</h1>
 <p class="sub">30 December 2026. An explanation of the axes question, with controls to try it and six questions for you at the end.</p>
-<div class="key"><p style="margin:0"><b>In short.</b> The beam file from n_TOF gives positions in its own x and z. Its z axis points along the EAR1 beam line. We used its axes as if they were ours, and our z axis points east. This is the same as saying that <b>EAR1 lies due east of EAR2</b>. In n_TOF's own geometry, EAR1 lies to the <b>north-west</b>. If you know in which direction the EAR1 tunnel leaves the target, you can help to decide this.</p></div>
+<div class="key"><p style="margin:0"><b>In short.</b> The beam file from n_TOF gives positions in its own x and z. Its z axis points along the EAR1 beam line. We used its axes as if they were ours, and our z axis points east. This is the same as saying that <b>EAR1 lies due east of EAR2</b>. In n_TOF's own geometry, EAR1 lies to the <b>north-west</b>. Public CERN maps now give the same direction. We are therefore almost sure that north-west is right, and your confirmation would close the question.</p></div>
 
 <h2>1. The two sets of axes</h2>
 <p>Both files agree that y points up, along our beam. They can only differ by a turn in the horizontal plane. The map shows our hall from above, with north at the top. Our x points north, towards chamber D. Our z points east, towards chamber A.</p>
@@ -36,19 +36,19 @@ table{border-collapse:collapse;font-size:15px;margin:10px 0;width:100%}td,th{tex
 <p>The curve shows the ratio of data to simulation for the capture tracks, if the EAR1 beam pointed in each direction. A ratio of 1 means agreement. Agreement alone cannot decide the direction, because the ratio has other errors of about 20 %.</p>
 <figure><div id="curve"></div><figcaption>Simple calculation: the fast beam stays at one place and only the direction of the 4 mm changes. Move over the curve to read values. The vertical line is the direction chosen above.</figcaption></figure>
 <div class="wide"><table><tr><th>direction of the EAR1 beam</th><th>data / simulation, full fit</th><th>how well our ¹²B tracks and rates fit (χ², lower is better)</th></tr>
-<tr><td>north-west, 322° (n_TOF geometry)</td><td>1.3 ± 0.3</td><td>26.9</td></tr><tr><td>east, 90° (what we used)</td><td>2.4 ± 0.6</td><td>22.3</td></tr><tr><td>south-east, 142° (opposite, as a control)</td><td>2.4 ± 0.6</td><td>23.6</td></tr></table></div>
-<p>In the full fit, the position and the lean of the capsule can also move. All three directions fit acceptably, with about 35 degrees of freedom. Our own data prefer the old direction by about two standard deviations.</p>
+<tr><td>north-west, 322° (n_TOF geometry)</td><td>1.3 ± 0.3</td><td>24.1</td></tr><tr><td>east, 90° (what we used)</td><td>2.4 ± 0.6</td><td>22.7</td></tr><tr><td>south-east, 142° (opposite, as a control)</td><td>2.4 ± 0.6</td><td>23.3</td></tr></table></div>
+<p>In the full fit, the position and the lean of the capsule can also move. All three directions fit acceptably, with about 35 degrees of freedom. Our own data cannot decide between them. An earlier version of this page said that they prefer the old direction. That came mostly from a wrong sign for chamber C, which is now corrected.</p>
 
 <h2>4. The second correction: the height</h2>
 <p>The beam becomes wider with the distance from the target. The fit of the capsule position used the beam at 19.3 m, but the capsule is at 19.65 m. There, the beam is 13 % wider. A wider beam moves the fitted beam centre away from the capsule, so fewer slow neutrons hit it. This works against the correction of the direction. Without any correction, the ratio of data to simulation was 1.5. With only the direction corrected it is 1.15, with only the height 2.4, and with both 1.3.</p>
 
 <h2>5. What speaks for each direction</h2>
 <div class="wide"><table><tr><th></th><th>fact</th><th>weight</th></tr>
-<tr><td>north-west</td><td>The geometry file of n_TOF turns our hall by 141.84° against the EAR1 beam. With this turn, the door is in the south wall and the beam stands in the west part of the hall, as in reality.</td><td>strong, but n_TOF's comment says that the angle was matched by eye: "don't trust it 100%"</td></tr>
-<tr><td>north-west</td><td>The public map shows the tunnel that brings the protons at 333–343°. The geometry file gives 333° for the protons.</td><td>good for the angle. It does not tell north-west from south-east</td></tr>
-<tr><td>another direction</td><td>An older n_TOF picture (2018) shows the EAR1 beam parallel to our hall.</td><td>weak. It is probably from before the correction of 2017</td></tr>
-<tr><td>east</td><td>Our tracks fit slightly better.</td><td>about two standard deviations</td></tr></table></div>
-<p>There is one more assumption. We take the x and z of the beam file to be the same as those of the geometry file. A separate check of this and of the angle is running.</p>
+<tr><td>north-west</td><td>The geometry file of n_TOF turns our hall by 141.84° against the EAR1 beam. With this turn, the door is in the south wall and the beam stands in the west part of the hall, as in reality.</td><td>strong. The comment in the file says that the angle was matched by eye</td></tr>
+<tr><td>north-west</td><td>Two public talks of 2013 show the EAR1 beam on a CERN map. Its direction there is 321 ± 2°. Together with aerial photos of our hall, this gives a turn of 140 ± 3°.</td><td>strong, and independent of the geometry file</td></tr>
+<tr><td>another direction</td><td>An older n_TOF picture (2018) shows the EAR1 beam parallel to our hall.</td><td>excluded by the maps</td></tr>
+<tr><td>east</td><td>Our tracks fit slightly better in one test and slightly worse in another.</td><td>none</td></tr></table></div>
+<p>We also checked that the beam file really uses the axes of the geometry file. The places where the fast neutrons are made in the target follow the direction of the protons, as they should.</p>
 
 <h2>6. Your input</h2>
 <p>Please answer what you know. "Not sure" is useful too. Then copy the answers and paste them into our chat.</p>
