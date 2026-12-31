@@ -13,11 +13,13 @@
 <p class="sub">Measured share of tracked events with two or more tracks in the chamber that gave the trigger. Runs 84 and later, dedicated and parasitic pulses.</p>
 <div class="chart" data-chart="second/share"></div>
 <figcaption>At 8 to 10 ms the share is 1.6 % in chamber A and 1.8 % in chamber C. It falls until about 25 ms and is then close to 0.5 % in both chambers.</figcaption></figure>
-<p>There are two kinds of second track. An unrelated track belongs to another particle that crosses the chamber within the same readout window by chance. We measure the rate of unrelated tracks with the events in which only chamber B or D gave the trigger. We correct this rate for the unrelated tracks that are lost because another track is close. What remains is the share of second tracks that belong to the same event as the first track.</p>
+<p>There are two kinds of second track. An unrelated track belongs to another particle that crosses the chamber within the same readout window by chance. The two tracks of one event arrive at the same time, whereas an unrelated track can arrive at any time in the window. We therefore count the pairs with a time difference below 120 ns and subtract the flat part, which we measure between 240 and 480 ns. The share of true pairs inside 120 ns comes from the data after 40 ms. What remains is the share of second tracks that belong to the same event as the first track.</p>
 <figure><h4>The fall before 25 ms is mostly the fall of unrelated tracks</h4>
 <p class="sub">Measured share of events with exactly two tracks, both longer than a point, split into the two kinds.</p>
 <div class="two"><div><p class="pt">Chamber A</p><div class="chart" data-chart="second/parts_A"></div></div><div><p class="pt">Chamber C</p><div class="chart" data-chart="second/parts_C"></div></div></div>
-<figcaption>The unrelated part falls from 0.9 % at 9 ms to 0.05 % at the end. The part from the same event is about 0.3 % in chamber A and 0.35 % in chamber C after 25 ms. In chamber C it is larger before 12 ms, by a factor of about two. We have not studied the origin of this early part.</figcaption></figure>
+<figcaption>The unrelated part falls from about 1 % at 9 ms to about 0.05 % at the end. The part from the same event is about 0.3 % in chamber A and 0.35 % in chamber C after 25 ms. At 8 to 10 ms it is larger, 0.57 ± 0.05 % in chamber A and 0.68 ± 0.06 % in chamber C. Dedicated and parasitic pulses give the same result within the errors.</figcaption></figure>
+
+<p>The early part comes from neutron captures. A capture in the aluminium of the capsule or of the frames sends out several photons with energies up to 7.7 MeV, and these make harder electrons than ¹²B does. We separate the captures from ¹²B with their time dependence. At 8 to 12 ms a tracked capture event then has a second track in 0.88 ± 0.07 % (A) and 0.98 ± 0.07 % (C) of the cases. The simulation gives 1.28 ± 0.24 % and 1.05 ± 0.15 %. Data divided by simulation is 0.79 ± 0.10 for both chambers together. The data therefore show no excess of second tracks from captures.</p>
 
 <h2 id="second-what">What makes them after 25 ms</h2>
 <p>After 25 ms more than 90 % of the tracks come from the decay of ¹²B, which the fast neutrons of the pulse make in the carbon of the capsule. This decay sends out one electron with an energy of up to 13.4 MeV and usually nothing else that reaches a chamber. A second track therefore needs a second process.</p>
@@ -26,15 +28,15 @@
 <figure><h4>The number of second tracks agrees with the simulation of ¹²B</h4>
 <p class="sub">Second tracks per tracked event after 25 ms, measured divided by simulated. The simulation has no rear aluminium sheet on the SiPM walls, as in July and August.</p>
 <div class="chart" data-chart="second/ratio"></div>
-<figcaption>We measure 302 ± 10 second tracks per 100,000 events in chamber A and 351 ± 8 in chamber C. The simulation gives 268 ± 16 and 331 ± 18. The mean ratio is 1.2 standard deviations above 1. An excess of 10 to 20 % is not excluded.</figcaption></figure>
+<figcaption>We measure 302 ± 10 second tracks per 100,000 events in chamber A and 351 ± 8 in chamber C. The simulation gives 268 ± 16 and 331 ± 18. The mean ratio is 1.2 standard deviations above 1. An excess of 10 to 20 % is not excluded. With the corrected number of X-rays and the corrected beam position (next section) the mean ratio is 1.06 ± 0.07.</figcaption></figure>
 <p>The simulation depends on the build of the capsule. The ratio 1.09 ± 0.07 belongs to the capsule with an outer diameter of 25 mm. A slightly thinner build of 23 mm gives 1.13 ± 0.07.</p>
 
 <h2 id="second-distance">Distance between the two tracks</h2>
-<figure><h4>Chamber C follows the simulated distances, chamber A has more close pairs</h4>
+<figure><h4>Both chambers follow the simulated distances</h4>
 <p class="sub">Distance between the two tracks at the mesh, taken as the larger of the distances in x and in y. Events after 25 ms. Unrelated tracks are subtracted from the data. The band is the simulation with its error, without any scaling.</p>
 <div class="two"><div><p class="pt">Chamber A</p><div class="chart" data-chart="second/dist_A"></div></div><div><p class="pt">Chamber C</p><div class="chart" data-chart="second/dist_C"></div></div></div>
-<figcaption>In both chambers the typical distance is 50 to 150 mm. In chamber A the data are 1.2 to 1.7 times above the simulation below 80 mm, and they are below it above 180 mm. In chamber C the data and the simulation agree in all bins within about two standard deviations.</figcaption></figure>
-<p>The total in chamber A therefore agrees better than the shape does. The disagreement has a χ² of 23 for 7 bins if the errors of the bins are independent, which is only partly true. The close pairs in the simulation depend on how well it describes the separation of two tracks. We do not know the cause of the difference.</p>
+<figcaption>In both chambers the typical distance is 50 to 150 mm. The χ² is 11 in chamber A and 5 in chamber C for 7 bins each, without any scaling. The largest difference is in chamber A between 60 and 80 mm, where the data are 1.4 times the simulation (2.3 standard deviations).</figcaption></figure>
+<p>An earlier version of this comparison had a χ² of 23 in chamber A, with too many close pairs in the data. About half of this difference came from X-rays. Some X-ray points look long enough to pass as a track, and most of them lie within 40 mm of the electron. The earlier version contained too few of them and at the wrong distances. The rest came from errors of the simulation that had been left out. The data confirm the X-rays directly: below 60 mm chamber A has 18 compact second tracks per 100,000 events, where simulated electrons give 2 and simulated X-rays 12.</p>
 
 <h2 id="second-xray">Point-like second tracks are X-rays</h2>
 <p>Some second tracks have no length. Their whole charge arrives within less than 180 ns, although a crossing electron gives charge during the full drift time. Such a deposit is made by an X-ray that is absorbed at one point of the gas.</p>
@@ -43,7 +45,7 @@
 <div class="two"><div><p class="pt">Chamber A</p><div class="chart" data-chart="second/xray_A"></div></div><div><p class="pt">Chamber C</p><div class="chart" data-chart="second/xray_C"></div></div></div>
 <figcaption>Lines are seen at 3 keV (argon in the gas), between 5.4 and 7.5 keV (chromium, iron and nickel in steel) and at 8 keV (copper). The fitted energy scale is 0.98 ± 0.01 of the expected one in chamber A and 1.02 ± 0.04 in chamber C.</figcaption></figure>
 <p>An electron that crosses a metal can remove an electron from the inner shell of an atom. The atom then sends out an X-ray. Geant4 makes this X-ray only if its option for the ionisation of inner shells (PIXE) is switched on. With this option the simulation gives 4.4 times more X-ray absorptions in the gas (704 ± 16 instead of 158 ± 11 per 100,000 tracked electrons).</p>
-<p>The number of points in the data is not described equally well by our two calculations. The first one predicts 61 ± 8 (A) and 40 ± 8 (C) found points per 100,000 events, and we measure 65 ± 3 and 26 ± 2. The second calculation, made with the full chain of the second-track study, predicts more points than the data show in both chambers. The origin of the points is therefore established by their energies, whereas their number remains open. The point-like deposits are not counted among the second tracks of the same event in the figure of the two kinds above.</p>
+<p>The number of points agrees with the simulation in chamber A. We measure 65 ± 3 per 100,000 events, and two independent simulations predict 61 ± 8 and 75 ± 7. In chamber C we measure 26 ± 2, whereas 40 ± 8 and 44 ± 6 are predicted. Chamber C loses weak points in the reconstruction: when we add recorded points to other events, 16 % are found again in chamber C and 38 % in chamber A. This explains the direction of the difference in chamber C, but we have not corrected the prediction for it. The point-like deposits are not counted among the second tracks of the same event in the figure of the two kinds above.</p>
 
 <h2 id="second-separation">How well a chamber separates two tracks</h2>
 <p>We tested this with real data. We added the recorded signals of two real single tracks and passed the sum through the full reconstruction. We then counted how often both tracks were found again.</p>
@@ -57,10 +59,13 @@
 <ul>
 <li>These data do not show internal pairs in one chamber. They also do not exclude them, because their expected number is much smaller than one event.</li>
 <li>The new simulated pairs were not passed through the detector simulation again. We used the efficiency of the earlier sample as a function of the distance.</li>
-<li>The place of the ¹²B in the simulation is the one used before the correction of the beam axes. In an earlier test a change of this place moved the ratio by up to about 0.05.</li>
+<li>The simulated share for captures rests on few different events. This is why its error is 15 to 20 %.</li>
+<li>The corrections of the distance figure and the early shares have not been checked by a second person or analysis.</li>
 </ul>
 <details class="more"><summary>What was superseded</summary>
 <ul>
+<li>Early second tracks at 8 to 10 ms: old 0.47 % (A) and 0.83 % (C), new 0.57 % and 0.68 %. The old values took the rate of unrelated tracks from events in which only chamber B or D gave the trigger. In chamber C this rate is too low for the first milliseconds.</li>
+<li>Point-like deposits: a second calculation had found only 0.40 (A) and 0 (C) of the simulated number. It had subtracted a part of the X-rays twice.</li>
 <li>Data divided by simulation: old 1.20 and 1.26 (two builds of the capsule), new 1.09 and 1.13. The old simulation contained the rear aluminium sheet of the SiPM walls, which was not mounted in July and August.</li>
 <li>The comparison with Geant4 in the note on <a href="same-chamber-pairs.html">pairs in the same chamber</a> is older than both values and is no longer valid. Its description of the method remains useful.</li>
 </ul></details>

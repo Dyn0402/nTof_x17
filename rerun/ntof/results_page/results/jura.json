@@ -1,0 +1,6 @@
+[
+{"id":"jura-skyline","quantity":"Muons that cross A and C, compared with the skyline of the Jura","value":"χ² 72 for 90 cells","compare":"119 for the best flat skyline, 196 without mountains","status":"agrees","kind":"measured","refereed":false,"source":"rerun/ntof/results_page/export_jura.py","anchor":"jura-seen"},
+{"id":"jura-azimuth","quantity":"Direction of the hall from the muons, clockwise from north","value":"1 ± 3 (statistics) ± 4° (selection)","compare":"1.1° on maps","status":"agrees","kind":"measured","refereed":false,"source":"rerun/ntof/results_page/export_jura.py","anchor":"jura-axes"},
+{"id":"jura-height","quantity":"Height of chamber A against chamber C, from the muons","value":"−0.3 ± 0.6 mm (statistics)","compare":"0 expected","status":"agrees","kind":"measured","refereed":false,"source":"rerun/ntof/results_page/export_jura.py","anchor":"jura-axes"},
+{"id":"jura-eff","quantity":"Efficiency of A, C and the trigger together, muons less than 7.5° above the horizon","value":"0.46 ± 0.06","compare":"0.7 to 0.85 between 10° and 27°","status":"open","kind":"measured","refereed":false,"source":"rerun/ntof/results_page/export_jura.py","anchor":"jura-flat"}
+]

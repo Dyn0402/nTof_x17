@@ -1,0 +1,71 @@
+ROLE refsoft -- referee of `soft` and `al28` (round 8)                                        31 December 2026, INTERNAL
+M measured, S simulated, I inferred, R read and not redone. Pulses per 7e12 protons. Own code for data, fits and Geant4 smearing. My numbers were on the board before their scripts were opened. Their FINDINGS were read first, so this is independent but not blind.
+
+ANSWER
+ 1. 28Al with 3He: plastics .70 +- .05 confirmed. Walls corrected upwards to 1.00 +- .08 (without the simulated beam edge). With the edge in Geant4 the pair is .64 and .93.
+    The old pair ".70 and .92" compares two different things. A common 15 % for the photon efficiency (R) comes on top.
+ 2. The difference between walls and plastics is real in this comparison and a little larger: 1.4 +- .1, not 1.3. The energy scale, the live time and the background do not explain it.
+    It can still be an error of the simulated response or of the aluminium surfaces (betas in the walls, photons in the bars). I could not separate these.
+ 3. The short activity is real: 220 +- 18 (stat) +- 20 (model), half-life about 8 s (5-11). It does not follow pulses instead of protons. That statement should be dropped.
+ 4. FOUND: al28's list of proton pulses holds only 78 % of the protons of 21 July - 10 August. The accelerator log on disk has them all. This explains the run with 28Al = -418 and part of the "per pulse" step.
+ 5. Missing early hard pulses: 45 +- 11 / 60 +- 9 / 70 +- 7 % (was 43 / 56 / 68). All three are far from zero. The increase with the target is about 2 sigma at most and is not established.
+ 6. "Nearly the same spectrum" holds, but only as "no difference seen" within 7-17 %.
+ 7. No instrumental explanation: pile-up, afterpulses, dead time and gain together are worth at most 3 % of the hard pulses.
+
+TABLE  number | round 8 | mine | kind | verdict
+ 28Al bars 1-3 MeV, pulses | 350 | 371 +- 14 (constant per run), 342 +- 8 (one constant) ; 308-380 over ten second activities | M | confirmed
+ 28Al bars / Geant4 (505, theirs 507) | .70 +- .07 | .70 +- .05 ; .64 with the edge | M / S | confirmed
+ 28Al walls .5-1.2, pulses | 585 (one background) | 640 +- 16, 610 +- 10 ; 518-665 over the variants, value used 600 +- 50 | M | corrected
+ 28Al walls / Geant4 (598, theirs 599) | .92 +- .09 | 1.00 +- .08 ; .93 with the edge | M / S | corrected
+ (walls / bars) / Geant4 | about 1.3 | 1.4 +- .1 ; 1.45 (18 min beside it), 1.41 (27Mg), 1.30 (66Cu only) | M / S | corrected
+ scale of the bars / walls from the 28Al spectrum itself | - | 1.01 / 1.015, about +- .01 ; chi2 3.3 and 3.4 for 7 | M / S | scale refuted as cause
+ arms A B C D, bars ; walls | - | .65 .82 .83 .67 ; 1.02 1.10 1.03 1.13 (+-.05-.06) | M / S | no single arm makes it
+ half-life of the minute part, free | 2.2 / 3.1 min | bars 2.35, walls 2.45 min (28Al 2.245) | M | walls corrected
+ run 224654 (walls .3-2 MeV) | -418 +- 185 | 1024 +- 82 | M | explained: 7862 pulses just before it are not in the DAQ list
+ short part, walls .3-2 | 228 +- 27 | 219 +- 18 ; 208-254 over the variants | M | confirmed
+   gain in deviance | 72 | 155 (263 with one constant) | M | stronger
+   runs 224622, 627, 658 alone (2012 windows, not in the old fits) | - | 204 +- 35 | M | independent confirmation
+   the same pulse list shifted by -200 ... +200 s, 8 cases | - | -16 to +15, +- 7-19 | M | not an artefact of the list or the windows
+   arms A B C D | 72 66 74 70 | 57 54 52 58 (+- 9) | M | confirmed, all arms equal
+   half-life | 8.8 s (6.5-11) | 8.5 (constant per run), 6.4 (one constant): 5-11 s | M | confirmed, wider ; 16N (7.13) and 26mAl (6.35) fit in time
+   16N excluded | by its spectrum | bars 3-9 MeV 4 +- 4, expected 11-15 (S, R) | M | "disfavoured", about 2 sigma from my bands ; their full shape fit not redone
+   dedicated / parasitic, only the short part split | 203 / 462 | 182 +- 26 / 315 +- 48 | M | step smaller
+   the same, 28Al split as well | - | 215 +- 27 / 217 +- 56 | M | "follows pulses" NOT supported
+   28Al, dedicated / parasitic, walls ; bars | 559 / 721 | 845 +- 44 / 1307 +- 103 (.3-2 MeV) ; 321 +- 29 / 499 +- 67 | M | a step remains here: 4.1 and 2.4 sigma formally, 2.8 and 2.1 after placebo tests with random labels. Not explained
+ raw hard pulses, 3-7 MeV | 274 / 400 / 1211 after 12B | 283 / 417 / 1259 before 12B | M | confirmed
+ hard pulses expected without 28Al scaling: near set-up + edge | - | 102+61 / 126+61 / 420+56, equal to theirs within 2 % | S | confirmed ; the flux factor .96 was left out by soft
+ follow 28Al | 46 / 49 / 153 | 70 / 60 / 163 (factors .92 +- .15 (R) / .75 +- .2 (assumed) / .64 +- .09, now also on aluminium hit by the beam edge) | S x M | corrected
+ other captures, all with the edge | 109 / 127 / 231 (with aluminium of the edge) | 84 / 101 / 204 | S | corrected
+ missing | 118 / 223 / 823 | 122 +- 30 / 238 +- 37 / 842 +- 79 | M - S | confirmed, with an error now
+ missing share | 43 / 56 / 68 % | 45 +- 11 / 60 +- 9 / 70 +- 7 % | | confirmed, with an error now
+   3He if the walls and not the bars give the 28Al factor | - | 768, 63 % | | inside the error
+   without lead in the pipe | - | +39 / +39 / +35 pulses | S | one-sided, not in the error
+ 5-7 / 3-5 MeV of the missing part | .51 .44 .43 | .51 (+.12 -.09) / .43 +- .05 / .42 +- .03 | M - S | confirmed
+   ratio to 3He, common errors cancelled | - | 1.20 +- .17 (none), 1.02 +- .07 (B4C) | | no difference seen
+   walls .5-.8 per hard pulse, ratio to 3He | - | 1.06 +- .11, 1.07 +- .07 | | no difference seen
+ pulses of 1-1.75 MeV per hard pulse | - | .83 +- .56 / 1.40 +- .21 / 1.27 +- .21 | | cannot be compared, hydrogen decides
+ (the +.12 -.09 for no target is by hand from the double ratio ; the toy width is spoiled by tails)
+
+INSTRUMENTAL CAUSES
+ test | result | status
+ dedicated / parasitic per proton, 3-7 MeV | 1.017 +- .003 / 1.013 +- .006 / 1.011 +- .002 ; first .6 ms 1.02-1.05 | extrapolated to zero intensity <= 3 %, or 8 / 10 / 25 pulses. Pile-up, dead time and any effect that grows with the flash are inside this
+ the same for the walls, about .5-1.2 MeV (single ends) | .995 / .998 / .987 | the wall excess is not an intensity effect either. New
+ afterpulses: pulse before a hard one in the same bar, 0-1 ms | equal to chance within .6 % of the hard pulses in every bin | excluded. New, was only covered by the line above
+ splitting, one particle twice in a bar | 0-50 ns: 20 % FEWER pairs than chance | excluded, the counter merges them
+ double counting in two bars | 1.1-1.3 % in data, 1.0 % in Geant4 (R: hard) | excluded
+ gain or baseline after the flash | hydrogen edge flat without target, +4 % at 1-1.6 ms with 3He (R: ref5b) ; my 2.5-3 MeV band shows ded / par 1.09 there and 1.00 late | < 2 % of the hard pulses
+ A gain error that does not depend on intensity, time or target would escape these tests. The hydrogen edge and the 28Al spectrum limit it to 1-3 %.
+
+HOW THE ERROR OF THE MISSING PART IS MADE (toy, e3.py): plastic scale 2.5 % common and 2 % per period, flux .96 +- .02, other captures 25 %, beam edge 15 %, 28Al factor as above and 15 % efficiency, hydrogen 8 %, wall scale 3 % and 3-4 % per period.
+ The 25 % on other captures is my judgement. It is the largest term without target.
+
+TESTS: 2 pulse lists x 2 backgrounds x 3 bands ; 10 sets of second activities x 5 bands ; 14 half-lives ; 8 shifts ; 12 random and 32 block placebo splits ; 8 runs left out. The choice to split both activities was made after I had seen the split of the short part.
+MISTAKES OF MINE: first fit kept windows with a proton pulse inside (nonsense values, cut added) ; first count per arm used the wrong arm order of Geant4 (totals not affected) ; on the board I wrote "equal per proton" from the fit with both parts split and did not say that a split of the short part alone still shows 2.4 sigma.
+EXPECTED / FOUND: short part 100-200 if missed pulses matter / 219, missed ; dedicated = parasitic / met for the short part, missed for 28Al ; bars .65-.72 / met ; walls .85-1.0 / upper end ; instrumental < 5 % / met.
+
+STAYS OPEN: what the short activity is (about 150 pulses above the simulated 45-80, R) ; the 28Al step between pulse types ; photons against betas of 28Al ; the source of the missing hard pulses.
+LEAST SURE: the 28Al factor without target (R) and with B4C (assumed) ; the 25 % on the other captures ; the activity beside 28Al (18 min, 27Mg and 66Cu fit equally well, and move the walls from 518 to 665).
+NOT DONE: early-July 28Al with the full log ; the beam edge samples for 28Al ; soft's element fits ; al28's nuclide shape fits.
+
+FILES: fig1_short.png / .csv. Scripts: ext (windows), cmp, src (proton log -> log.npz), lib, f1-f7 (fits), g4, vol (Geant4 28Al), e1-e4 (early pulses), fig.
+ Proton log: ../../holistic2/protons/bct/beam_intensity_*.csv ; its time = psTime + .8 s, 99.99 % of the DAQ pulses are found in it. Use it for every activity.

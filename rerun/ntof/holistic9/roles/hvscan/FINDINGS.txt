@@ -1,0 +1,79 @@
+VOLTAGE SCANS OF THE CHAMBERS AT n_TOF (role hvscan, round 9, 31 December 2026)
+Marks: [M] measured, [S] simulated, [I] inferred, [R] read in another record.
+
+ANSWER
+- The gas gain of A and C doubles every 20 +- 1 V of mesh voltage: slope of ln(gain) .34-.36 (A) and .335-.354 (C) per 10 V [M, corrected for
+  signals lost under the threshold]. The raw charge is steeper (A .38-.42 in run 161) because small signals lose strips.
+- Chamber A turns on between 500 and 535 V and is nearly flat above 540 V. The efficiency follows from the gain alone: 560 V waveforms scaled down, with
+  noise put back, give the measured efficiency at the lower voltages [M; "gain alone" is I].
+- At the production voltage, relative to the plateau at late times (> 25 ms): A (540 V) .978 +- .009 against 550-570 V, C (525 V) .95 +- .01 against
+  540-560 V (interpolated between 520 and 530 V), D (520 V, y view) .931 +- .009 against 540-560 V. None of these is an absolute efficiency.
+- Recovery after a large pulse gets much slower with voltage: A x/y 4.5/5.3 ms at 540 V, 8.3/10.7 at 550, 14.2/16.7 at 560 (run 161). 
+- The drift voltage changes the efficiency by at most 2 % and the recovery not at all. It changes the signal duration about as expected.
+- Observation on the choice made: A at 540 V lost ~2 % of late electrons against 550 V and recovered ~5 ms earlier. C and D gave up 5-7 % at late times.
+- Chamber B gives no result: its cathode was not connected [R, holistic2/bdrift], efficiency .02-.83 at one and the same setting [M].
+
+SCAN SETTINGS (scan_settings.csv has every sub-run) [M]
+run   date     sub-runs hours  triggers  mesh voltage                              drift voltage
+71    July     72       18.0   1,163,456 A, C, D 515-530, B 525-540                700, 600 (D 650, 550)
+75    July     60       15.0   1,064,347 all 520-560 step 10                       same
+76    July     47       23.4   1,820,156 all 520-560 step 10                       same
+77    26 July   6        5.2     476,184 production: A, B 540, C 525, D 520        700
+161   9 Aug    25 sub-runs, 2.0 h, 207,904 A 500-570 step 5 (drift 700), 530-570 step 10 (600, 500); B, C, D at production
+Read here: 116 acquisitions (928 files), mostly run 76 and all of run 161, because the scintillator match exists for 17 sub-runs of run 76, 2 of 75, 1 of 71.
+Conditions that differ: plastic threshold 1.41 MIP in 71/75/76, .90 in 77/161/production. Readout window 35 samples in 71-77, 27 in 161 and production.
+A x connector 8 dead in 71-79. A y connector 8 not read in 161. All runs are on the noisy side of 23 July.
+
+RESULTS [M] ('loose' selection; efficiency = accidental-corrected share of own-arm late triggers with a cluster of >= 3 strips)
+ A, run 161, drift 700 V     500  510  520  530  540  550  560  570 V
+   x view                    .36  .50  .71  .87  .89  .92  .93  .92      errors .01-.03
+   y view                    .42  .61  .79  .88  .89  .91  .92  .91
+   accidental x (y stays ~.01) .01 .01 .01  .01  .01  .07  .13  .16
+   strips per cluster          4    4    5    6    7    8    9   10
+   saturated share             0    0    0    0  .005  .015 .02  .05
+   recovery large pulses x/y   <1   <1   <1   <1  4.5/5.3  8.3/10.7  14.2/16.7  17.8/19.6 ms
+   recovery small pulses x/y   <1   <1   <1   <1   <1      3.2/3.9    6.7/9.5   12.1/15.8 ms
+ Runs 71-76, lower drift     520        530        540        550        560 V
+   A x / y                  .64/.70    .76/.79    .80/.83    .81/.83    .83/.83   (44 dead strips in x)
+   C x / y                  .73/.82    .77/.84    .78/.84    .79/.84    .78/.84
+   D x / y                  .54/.79    .55/.83    .56/.83    .58/.86    .60/.85
+   accidental D y            .04        .10        .16        .21        .30
+   accidental C x            .02        .02        .02        .03        .10
+   saturated C x / D y      .00/.09    .01/.13    .03/.15    .06/.18    .11/.22
+   recovery large, D x / y  5.7/9.0    9.8/12.8   12.5/17.9  15.0/20.5  16.9/21.5 ms
+   recovery large, C x / y  <1/<1      <1/<1      0.8/1.7    4.8/9.4    9.9/12.6 ms
+   D standing mesh current   1.0        1.4        2.1        3.2        4.9 uA
+ Gain slope per 10 V, corrected: A x .34-.36, y .34-.36 (run 76), .32-.34 (run 161); C x .346-.352, y .335-.354 (errors .013-.021);
+   D x .24-.25, y .29-.31 (not trusted: accidentals and saturation, x and y disagree).
+ Drift voltage: efficiency ratio low/high A 500/700 .989 +- .009, A 600/700 .981 +- .009 (161) and .992 +- .013 (76), C .987 +- .010, D 1.000 +- .009.
+   Duration ratio (80 % quantile): A 500/700 1.291 +- .006, A 600/700 1.104 and 1.103 +- .006, C 1.207 +- .005, D 550/650 1.185 +- .013 (statistical only;
+   50 and 90 % quantiles move it by up to .035). Magboltz [S]: 1.22-1.33, 1.08-1.12, 1.17-1.18, 1.20-1.21. Dry gas (1.12, 1.05, 1.05, 1.05) does not fit.
+   The water content is itself taken from the drift velocity, so this checks the shape of v(E), not the water.
+
+INTERNAL, NOT FOR PUBLIC PAGES (Paper I is blocked): COMPARISON WITH THE BENCH
+ Slopes per 10 V, bench [R, rerun/paper1_charge/README.md] A .414 +- .002, C .364 +- .005, D .388 +- .012 (Ar/iso 95/5, 425-495 V, curve .38 -> .48).
+ n_TOF (90/10, 520-560 V) A ~.35, C ~.35, D not trusted. Garfield .306 [S, R]. I did not check whether the bench slopes carry a threshold correction. The gas
+ differs, so the difference for A is not a contradiction. Turn-on: with the ledger shift of ~+103 +- 20 V [R], bench A at 425 V (89.6 % of a 93-95 %
+ plateau) sits at ~528 V, where n_TOF A is at .93-.97 of its plateau. This agrees, but the +-20 V allows almost any turn-on.
+
+WHAT STAYS OPEN
+ 1. Recovery times in July (runs 71-77) are shorter than in run 161 and production at the same voltage (A x at 540 V: <1 against 3.6-4.5 ms; D x at 520 V: 5.8
+    against 10-11 ms; run 79 lies between). Window length and common noise both differed. Not separated. Compare only within one scan.
+ 2. Files at one setting scatter more than their errors: A at 540 V .77-.86, C at 525 V .72-.81 (common scintillator cut). Cause unknown.
+ 3. The plateau (.90 in A, .83 in C y, .85 in D y) contains triggers whose particle missed the chamber. No absolute efficiency follows.
+ 4. The mesh-pulse setting of run 71 was not analysed (one matched sub-run).
+ 5. At 560 V with 700 V drift there is no scintillator match in run 76. The share of all late triggers with both views is .1745 (A) and .2452 (C), against .1800
+    and .2470 at 600 V, so nothing changes there either.
+LEAST SURE OF: the meaning of the recovery time. It counts strips with almost no noise, starts at 1 ms, and is .3-1 ms below the definition of role eblock.
+
+TESTS AND CHOICES
+ About 60 slope fits, 5 duration ratios, 5 drift-efficiency ratios and 8 plateau ratios were made. No significance is claimed from any single one.
+ Chosen AFTER seeing data: the >= 3 strip cut (after a first look at one file), the loose selection for run 161 (statistics), the 60 % charge quantile, the emulation
+ (after the raw slopes looked too steep), the 80 % quantile for the duration, the plateau ranges, y view only for D, and dropping B and the gain of D.
+ Independent check: recovery agrees with eblock voltage_scan.csv (540 V 5.36 ms, 560 V 14.9 ms). Nobody else has checked the rest.
+
+FILES (this folder)
+ fig1_efficiency.png, fig2_gain.png, fig3_recovery.png, fig4_duration.png (figs.py). Numbers: summary.csv, eff.csv, gainA_emulated.csv, emu_table.csv,
+ gain76_emulated.csv, emu76_table.csv, recov.csv, duration.csv, spans.csv, pertrigger.csv, hvmon.csv, scan_settings.csv.
+ Order: mkqueue.py, worker.sh (reduce.py), flags.py, measure.py, eff.py, recov.py, gain161.py, emulate.py, emufit.py, fit.py, emufit76.py, extra.py, vel.py, hvmon.py, settings.py, figs.py.
+ Page: rerun/ntof/results_page/export_hvscan.py (run AFTER export_chambers.py, which rewrites data/chambers.json), section chambers-voltage.

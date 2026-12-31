@@ -1,0 +1,18 @@
+T12_s,constant per run,one constant
+2,45.4,51.5
+3,26.2,24.9
+4,14.3,10.2
+5,7.1,2.9
+6.35,2.0,0.0
+7.13,0.6,0.6
+8,0.0,2.6
+9,0.1,6.1
+11,2.0,15.1
+13.8,6.9,29.5
+18,15.9,50.3
+24.6,30.6,76.8
+35,51.9,106.3
+DAQ list short split,ded,156,34,par,397,67
+full log short split,ded,182,26,par,315,48
+full log both split,ded,215,27,par,217,56
+random windows both split,ded,363,65,par,64,109

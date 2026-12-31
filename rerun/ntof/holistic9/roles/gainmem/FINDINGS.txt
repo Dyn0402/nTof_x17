@@ -1,0 +1,61 @@
+gainmem, round 9, 31 December 2026. Does the gas gain remember the beam? Is the beam spot stable? INTERNAL, not refereed. M measured, C calculated, I inferred, R read.
+
+ANSWER
+ 1. Yes, M: the gain of A, C and D remembers the beam for hours. After many hours of beam it is 20 % (A) and 16 % (C, D) below a rested chamber. It recovers with 4-10 h without beam and falls again within 1-2 h of full beam.
+ 2. The proton history drives it. One equation with one amplitude describes muons (beam off) and 12B electrons (beam on) in 14 days: dq/dt = k I (1-q) - q/T, ln G = -A q. This is how a surface behaves that charges up. The mechanism itself is I.
+ 3. The existing gain correction per acquisition (ln_gain, q_rel) absorbs it in beam runs. Beam-off tracks have no q_rel: their charges must not be compared with beam charges without this model.
+ 4. The scout's "fast part of 12 %" is not established as a gain effect. In-beam charges are ~22 % below muons just after the beam at the same place (A, C), for electrons and for A-C lines. Cause OPEN.
+ 5. Beam spot: stable. Its limit is twice weaker than the scout wrote, because 1 mm of beam moves the image by .34-.39 mm and not by .75 mm.
+
+TABLE (68 % errors from 6 h blocks)              A                   C                   D
+ gain loss at full beam, M                       20 % (17-21)        16 % (15-17)        16 % (14-18)
+ amplitude A in ln G                             .267 (.245-.282)    .233 (.222-.253)    .231 (.221-.255)
+ recovery time T [h]                             10 (6-12)           6 (4-8)             4 (3-4)
+ charging rate k at 1.8e12 p/s [1/h]             .5 (.4-.6)          .5 (.4-.6)          .8 (.6-1.0)
+ time constant with beam, 1/(k+1/T) [h]          1.7 (1.4-2.0)       1.5 (1.3-1.9)       1.0 (.7-1.0)
+ chi2 / 10-min bins: with protons (without)      2149 (4018)/1971    2013 (3617)/1966    1782 (2532)/1950
+ muons alone: no protons -> one linear filter    1033 -> 405/372     850 -> 393/370      574 -> 351/358
+ separate amplitude muons / electrons (coarse grid) .28 / .24        .235 / .240         .24 / .23
+ dedicated - parasitic pulse, 12B                -1.8 +- .1 %        -1.8 +- .1 %        -4.2 +- .1 %
+ 12B: change with the distance to the previous pulse (1.2-60 s)  < .3 %   < .7 %         < .6 %
+ run-to-run scatter of the image, runs >= 84     .09 (< .15) mm      .04 (< .09) mm      .10 (< .16) mm   (limits 95 %)
+ image, dedicated - parasitic                    +.04 +- .03 mm      .00 +- .03          -.04 +- .04
+
+(a) IS IT REAL
+ M The 16, 25, 50, 75 and 84 % points of ln(charge/path) shift alike (muons .19-.25, electrons .08-.10): a scale of the charge, no threshold effect.
+ M Both samples have their own position map (20 and 10 mm) and angle term, made with the time bins taken out. Amplitude equal at all radii (ratio .89-1.09).
+ M Direct, free of the model: 12B electrons are .09-.17 higher in the first 30 min after the pauses of 5-22 h; muons rise by .06-.16 during them.
+ The muon-to-electron offset is free in the fit. The absolute loss therefore rests on the shape of the recovery and of the restart, not on a comparison of the two particles.
+(b) WHAT DRIVES IT
+ protons        yes. Placebo: the pulse list shifted by +-24, 48, 72 h gives chi2 960-1033 (A), against 420 for the true one.
+ temperature    no. The pressure of the 3He capsule (a thermometer between the chambers) moves by +-1 K in 14 days, the mixer by about the same; gas density gives 1.6 %/K (C).
+ pressure       -.5 to -.6 %/hPa, fitted along. Outdoor temperature and vapour, drift velocity (water), chamber current together change A by 3 %.
+ day and night  no. A 24 h wave alone gives 871 (A) against 420. The pauses begin at 05, 09, 14 and 14 h.
+ gas            no. Flow and mixture constant (.002 % rms, R). Gas made by the beam would grow along the line A-B-C-D (R); C and D lose less than A.
+ HV             no. Voltages constant. Pauses with (4 and 6 Aug) and without (28, 29 July) an HV restart behave alike.
+ noise          same readout mode in all these runs; not tested further.
+ charge         I. High-gain third of a chamber charges faster than the low-gain third in all three (k .6/.5, .6/.4, 1.7/.6 per h), and D, with the largest beam current (.16 uA against .03-.04), is fastest.
+                R (arXiv:2411.17202, resistive pads): loss of 20-30 % within tens of seconds at about 10 nA/cm2. Our mean is ~.02 nA/cm2, 500 times less, so hours are the right order. A loss of 16-20 % is 5-6 V at 20 V per doubling.
+(c) CONSEQUENCES (M unless marked)
+ correction     ln q_rel flat within .003 over a gain change of 7-8 %. Within one 5-min acquisition the gain moves by at most ~1 % (first one after a long pause).
+ efficiency     tracks per late trigger, dedicated: equal within 1.5 % (.688-.697 A, .557-.568 C, .432-.442 D), the small rise is at the highest beam rate and not at the highest gain.
+ angle scale    constant within .3 %. Strips per track and share of point-like deposits constant within errors.
+ X-ray scale    .984 and 1.017: points and single electrons come from the same acquisitions, so the slow part cancels (I). Do not add beam-off points without a correction.
+ beam-off       up to 20 % between a rested and a loaded chamber: a beam-off gain is no reference for beam runs.
+PART 2, BEAM SPOT
+ C Factor image / beam with the corrected beam (19.65 m, turned): .34 (.34-.39) in x, .39 (.35-.45) in z; old beam .44-.48. The .75 of ref_yield is not reproduced; its definition is not documented.
+ I With 15 % tracks from elsewhere the factor is ~.29 / .33. Fast beam, run to run: x < .3 mm (C) to .5 mm (A), z < .5 mm at 95 %. Dedicated - parasitic: x +.08 +- .08, z -.1 +- .1 mm.
+ M Slow drift .018 +- .003 (A) and .015 +- .004 mm/day (C), none in D: .2 mm in 14 days, or .8 mm of beam if it is the beam. Capsule or chambers settling cannot be separated.
+ M Runs 79 and 81, before the access of 27 July: -.6 (A), -.3 (C), +.6 mm (D). Something moved, or the dead connector of A and other conditions matter. The scout had left these runs out.
+ M A gain change can fake at most .05 mm: slope 1.5 +- .8 (A), .3 +- .9 (C), 1.1 +- 1.1 mm (D) per unit of ln G, run means move by < .03.
+
+CORRECTIONS TO THE SCOUT
+ t_wall (track tables) and t0 (b.parquet) are LOCAL time written as if UTC; accelerator log, beam_class and weather are true UTC. q3 and q14 mixed them (2 h): the time constant "2-4 h" there is not valid. q23 is right.
+ Position-map runs without beam: his spot scatter .06/.07/.17 mm becomes .09/.04/.10 mm.
+EXPECTATIONS  met: recovery stays, no common HV or temperature cause, correction absorbs. Missed: same tau on and off (needed the saturation), muons alone predict the electrons (A yes; C, D no, scale 1.9 and .5), fast part < 8 %, spot factor .6-.8.
+CHOICES AFTER SEEING DATA  the saturating model (after the linear one failed to join on and off); 60 tau pairs, 120 (k,T) pairs; P, mixer and capsule temperature as regressors. About 35 tests.
+OPEN  the 22 % offset in beam; purity of in-beam A-C lines (from the live time only about a third should be muons, estimate); a possible faster part in the first 15 min after the stop (C -.07, D -.05, errors .03-.06).
+LEAST SURE OF  that T and k are single constants (chi2 of A and C are 9 and 2 % above the number of bins; at 3-5 Aug the data lie 2-5 % above the model); the material that charges.
+SCRIPTS build.py ser.py env.py model.py joint.py t2.py t3.py t4.py robust.py fast.py fast2.py cons.py | fac.py spot.py | final.py (figures). DATA gain_time.csv gain_model.csv gain_fold.csv fit.json robust.json spot84.json factor.json
+FIGURES fig_gain_time.png fig_gain_fold.png fig_spot.png
+SPACE g.parquet deleted (build.py makes it again in ~1 min).

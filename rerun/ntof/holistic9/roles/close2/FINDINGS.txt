@@ -1,0 +1,51 @@
+FINDINGS, role close2, round 9, 31 December 2026.  Two tracks in the same chamber.  Tables r5, runs >= 84.
+
+ANSWER
+ A. The shape of chamber A after 25 ms is NOT real.  chi2 falls from 23.3 to 11.3 for 7 bins (p = .13); C has 4.8.
+    Half of the old chi2 came from X-ray points that pass the cut on compactness (f < .85): the page scaled them down to .40 and spread them over all distances.  Three quarters of them lie below 40 mm.
+    Above 180 mm the unrelated tracks of A were probably over-subtracted (17 predicted, 10 seen at |dt| > 240 ns; found after seeing the data, NOT corrected in the numbers).
+ X. The two answers on X-ray points: `close` is right, S-10 of `geant` is wrong.  Both simulations agree (61 +- 8 and 75 +- 7 in A, 40 +- 8 and 44 +- 6 in C).
+    S-10 first subtracted "points of the electrons themselves" (29 and 27 per 1e5).  80-95 % of that weight is 4 + 5 digitised events, and in all nine the point is itself an absorbed photon (steps read event by event).
+    Correct: A 65 +- 3 on 61-75, agrees.  C 26 +- 2 on 40-44, ratio about .6 +- .1: C loses weak points in the reconstruction (csecond A4: .16 found again, A .38).
+ B. The large value of C at 8-10 ms (.83 against .47 %) is mostly the subtraction.  A method without triggers of B or D gives C .68 +- .06 and A .57 +- .05; difference .11 +- .07 (late: .05).
+    That captures give more second tracks than 12B is real, in both chambers, in dedicated and parasitic pulses.  Per capture event data / Geant4 at 8-12 ms = .79 +- .10 (A .68 +- .14, C .93 +- .14), at 8-25 ms .75 +- .10.  No excess.
+
+TABLE
+ what                                             | A             | C             | status
+ chi2 of the distance, 7 bins: page               | 23.3          | 6.1           | page5 separation.csv
+   X-rays corrected, page's errors                | 11.4          | 5.6           | steps2.py
+   page's mean, full covariance                   | 17.6          | 4.1           |
+   both, births at the turned beam                | 11.3          | 4.8           | sep2.py
+   the same with f < .70 (few X-rays)             | 11.7          | 2.8           | sep2.py
+ pairs < 60 mm with f .70-.85 per 1e5             | 17.6          | 9.7           | measured, fcut.py
+   simulated: electrons / X-rays                  | 2.2 / 12.4    | 3.1 / 1.4     | simulated (X-rays unscaled)
+ data / simulation, all distances                 | 1.13 +- .09   | 1.02 +- .07   | both 1.06 +- .07 (page 1.09 +- .07)
+ (< 80 mm) / (> 80 mm), data / simulation         | 1.11 +- .13   | 1.22 +- .13   | measured / simulated
+ real second tracks 8-10 ms [%], page's method    | .47 +- .06-.10| .83 +- .06-.10| share.csv
+   time method                                    | .57 +- .05    | .68 +- .06    | early2.py
+     dedicated / parasitic                        | .59 / .54     | .72 / .63     | +- .05-.07, var.py
+     five other time windows                      | .54-.60       | .63-.71       | var.py
+     even / odd runs                              | .58 / .48+-.12| .65 / .89+-.17| var.py
+ per capture event 8-12 ms [%], time method       | .88 +- .07    | .98 +- .07    | capt.py
+   Geant4 (captrk, no sheet, own efficiency)      | 1.28 +- .24   | 1.05 +- .15   | read
+   data / Geant4                                  | .68 +- .14    | .93 +- .14    | 8-25 ms .67 +- .14, .86 +- .13
+
+METHOD
+ Distance: pairs of the 6.5 M decays without the sheet (6 trigger seeds) folded with the digitised response; X-rays with their own shape, scale .83 +- .12 (A), .56 +- .12 (C); full covariance (bootstrap by decay, digitised events, overlays, unrelated 10 % common).  12B births weighted from the old to the turned beam: changes the ratio by .03, the shape not.
+ Time method: tracks of one event have |dt| < 120 ns (90 % A, 76 % C, from 40-76 ms).  Unrelated pairs are flat in dt; event mixing gives 0.94 for (<120)/(240-480).  R = [n(<120) - .94 n(240-480)] / (.88 A, .70 C, the late difference).
+ A rate of unrelated tracks weighted run by run, or in fine time bins, changes the page's subtraction by < .02 %.  In C, dedicated, 8-9 ms, late second tracks are .52 +- .05 % against .38 % predicted: this is where the page's method fails.  Why is not known.
+
+EXPECTATIONS: A met.  B: C .65 +- .1 and A .45 +- .1 expected (.68, .57 found); .8-1.0 of Geant4 expected, found .79; Geant4 has A above C, the data do not (1.0-2 sigma).
+
+TESTED AS CAUSE OF THE A SHAPE: X-rays (yes), errors left out (yes, part), unrelated tracks (yes, > 180 mm), place of the 12B (no), halves of the runs (chi2 18.6 and 5.9: the larger one is not explained).
+NOT TESTED: dead strips one by one; material in front of A (nothing is left that needs it).
+
+OPEN, AND LEAST SURE
+ - A at 60-80 mm stays 1.4 times the simulation (2.3 sigma, one bin of 14).  No cause.
+ - The new pairs were not digitised; the efficiency by distance is of the old sample.
+ - The time method assumes the same dt shape of real pairs early and late; C's time tail (6 %) is taken from the late data.
+ - The capture expectation rests on few different events (frames: 32 pairs).  The capture share of the tracks is my own fit (12B + constant, 34-74 ms).
+ - Not refereed.  About 25 settings tried.  The time method was chosen after seeing the page's C - A difference; its windows were fixed before the variants were run.
+SCRIPTS: xel.py rest.py (X-rays), fcut.py sep2.py steps2.py (A), early.py earlyana.py early2.py capt.py var.py (B), parts.py (figures).
+FIGURES: fig_distance.png (separation2.csv), fig_early.png (parts.csv).
+ early_tracks/early_silent.parquet were deleted to save space: early.py makes them again in 40 s; then earlyana.py.

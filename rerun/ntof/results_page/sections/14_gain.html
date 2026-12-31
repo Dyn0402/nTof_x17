@@ -1,0 +1,45 @@
+<!--{"title":"Gain and beam history","short":"Gain and beam history","group":"Detectors","summary":"The gas gain of the chambers falls by 16 to 20 % under beam and needs hours without beam to recover."}-->
+<h1>The gas gain of the chambers remembers the beam for hours</h1>
+<p class="lead">After many hours of beam, the gas gain is 20 % lower in chamber A and 16 % lower in chambers C and D than in a rested chamber. It recovers over 4 to 10 hours when the beam stops, and it falls again within 1 to 2 hours when the beam is back. The correction in our track tables already removes this change for the beam runs. These results are not refereed yet.</p>
+{{ONPAGE}}
+{{RESULTS}}
+
+<h2 id="gain-seen">What we see</h2>
+<p>The gas gain is the number of electrons that one electron from the drift gap becomes in the amplification gap. We follow it with the charge of a track per millimetre of path. Without beam we use cosmic muons. With beam we use the electrons from ¹²B decays, more than 26 ms after the flash. We correct both for the place in the chamber, the angle of the track, the air pressure and the hall temperature.</p>
+<figure><h4>The gain rises in every long pause of the beam and falls after it</h4><p class="sub">Gain change against a rested chamber, in bins of one hour, 27 July to 10 August 2026. The level of the electrons against the muons is free in the fit.</p>
+<p class="pt">Chamber A</p><div class="chart" data-chart="gain/time_A"></div>
+<p class="pt">Chamber C</p><div class="chart" data-chart="gain/time_C"></div>
+<p class="pt">Chamber D</p><div class="chart" data-chart="gain/time_D"></div>
+<figcaption>The four long pauses lasted 8, 5, 11 and 22 hours. The line is the model below, which knows only the times and sizes of the proton pulses. It follows both samples in all three chambers.</figcaption></figure>
+<p>All parts of the charge distribution shift by the same factor. Therefore this is a change of the gain, and not an effect of the threshold for small signals.</p>
+
+<h2 id="gain-model">The proton history explains it</h2>
+<p>The model has one quantity q between 0 and 1, which stands for a surface that charges up. The beam charges it in proportion to the proton current, and less so when it is nearly full. Without beam it discharges with one time constant. The logarithm of the gain falls in proportion to q.</p>
+<div class="two"><div><p class="pt">Recovery</p><div class="chart" data-chart="gain/rest"></div></div><div><p class="pt">Loss</p><div class="chart" data-chart="gain/load"></div></div></div>
+<p>The first chart shows the muons after the beam stops, for the four long pauses together. The second chart shows the ¹²B electrons after these pauses. The points are the data and the lines are the model. The loss is faster than the recovery, as expected for a surface that charges up.</p>
+<div class="scroll"><table><tr><th>Possible cause</th><th>What the data say</th></tr>
+<tr><td>Protons</td><td>Yes. When we shift the list of pulses by one to three days, the model no longer describes the data.</td></tr>
+<tr><td>Temperature</td><td>No. The pressure of the ³He capsule serves as a thermometer. It shows changes of at most about 1 K, which is 2 % of gain.</td></tr>
+<tr><td>Time of day</td><td>No. The pauses began at different hours, and the gain rose in all of them.</td></tr>
+<tr><td>Gas</td><td>No. The mixture and the flow were constant. The gas passes A first and D last, but D does not lose more than A.</td></tr>
+<tr><td>Voltage</td><td>No. The voltages were constant. It makes no difference whether they were switched off and on in the pause.</td></tr></table></div>
+<div class="remark">We infer that charge from the avalanches collects on the insulator near the resistive strips and weakens the field. A loss of 5 to 6 V would be enough. Two observations support this. In each chamber the part with the highest gain charges faster than the part with the lowest gain. Chamber D, which has the largest beam current, charges fastest. Other resistive Micromegas lose 20 to 30 % within tens of seconds at a current density of about 10 nA/cm² (<a href="https://arxiv.org/abs/2411.17202">arXiv:2411.17202</a>). Our average is about 500 times lower, so hours are the right order of magnitude. We have no direct proof of the mechanism.</div>
+
+<h2 id="gain-use">What it means for the analysis</h2>
+<ul><li>Charges in beam runs are safe. The tables contain one gain value per file of about five minutes. After this correction the charge is constant within 0.2 % in the three chambers, while the gain changes by 7 to 8 %.</li>
+<li>Charges without beam are not corrected. They can differ by up to 20 % between a rested and a loaded chamber. A gain measured without beam is therefore no reference for the beam runs.</li>
+<li>The angle scale is constant within 0.3 %, and the number of tracks per trigger within 1.5 %.</li>
+<li>Pulses with twice the protons have a gain that is 1.8 % lower in A and C and 4.2 % lower in D. The previous pulse has no effect, even when it came only 1.2 s before.</li></ul>
+
+<h2 id="gain-open">What we do not understand</h2>
+<p>In A and C, the ¹²B electrons in the beam have about 22 % less charge than muons at the same place in the first two hours after the beam. The slow change above does not explain this difference. We expect nearly equal charges for the two particles. Tracks that cross both A and C during the beam show a similar lack, but we estimate that only about a third of them are muons. The cause is open.</p>
+
+<h2 id="gain-spot">The beam spot is stable</h2>
+<p>The late tracks also show where the ¹²B is made. The centre of this image follows the fast neutrons, and we can compare it from run to run.</p>
+<figure><h4>The image of the capsule stays in place within about 0.1 mm</h4><p class="sub">Centre of the ¹²B image minus its mean for each run after the access of 27 July. A and C measure x, D measures z.</p><div class="chart" data-chart="gain/spot"></div>
+<figcaption>Beyond the statistical errors the runs scatter by 0.09 mm (A), 0.04 mm (C) and 0.10 mm (D). Pulses with twice the protons give the same centre within 0.04 mm. A and C drift by about 0.2 mm in 14 days, D does not.</figcaption></figure>
+<p>The beam is wider than the capsule. When the beam moves by 1 mm, the image therefore moves by only 0.34 mm in x and 0.39 mm in z (calculated). From this we infer that the beam of fast neutrons moved by less than about 0.5 mm from run to run (95 %). We cannot tell a movement of the beam from a movement of the capsule or of the chambers.</p>
+<details class="more"><summary>Method, errors and what was superseded</summary>
+<p>The fit uses 1,950 to 1,971 bins of 10 minutes per chamber. Its χ² is 2149, 2013 and 1782 for A, C and D, against 4018, 3617 and 2532 without the protons. The errors come from repeated fits with random blocks of six hours. We chose the model with the saturation after a simpler linear model had failed to describe beam-on and beam-off data together.</p>
+<p>From 3 to 5 August the data lie a few per cent above the model. The first quarter of an hour after the beam may contain a faster part, but the errors are too large to say.</p>
+<p>Runs 79 and 81, before the access of 27 July, have a centre that is off by −0.6 mm (A), −0.3 mm (C) and +0.6 mm (D). We do not know the reason. An earlier factor of 0.75 between the image and the beam is replaced by the values above.</p></details>

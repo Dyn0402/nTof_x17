@@ -1,0 +1,57 @@
+heights, round 9, 31 December 2026. INTERNAL. Not refereed. M measured, S simulated, I inferred, R read.
+
+ANSWER
+ 1. The capsule has one height: 35 +- 3 mm below the drawn place (M; the 3 mm are a judgement). The 8 mm between 12B (30-32) and captures (38-40) were made by the old fit.
+    With today's tracks (r5), captures simulated at the turned beam (141.84 deg, 19.65 m) and 12B weighted to the same beam, captures are 1.3 +- 1.0 mm lower than 12B.
+    Round 4 had 1.4 +- .7 (captrk) and its referee .3 +- .4 the other way. So |difference| < 3 mm, and none is established.
+ 2. The four runs 224470, 224471, 224473, 224474 (16-17 July) had 20 mm of lead in the beam. This is known from the logbook and from round 1 (R); the silicon monitor confirms it (M). They are not in the production data.
+
+PART 1, TABLE (mm against the drawn place; 1 sigma of data and simulated events, bootstrap, h2.py)
+ chamber | late 12B, 40-75 ms | captures, 4-12 ms | captures - 12B
+ A       | -35.4 +- .5        | -36.7 +- 1.5      | -1.3 +- 1.7
+ C       | -33.5 +- 1.0       | -34.8 +- .7       | -1.3 +- 1.2
+ D       | -36.0 +- .6        | not usable        | -          (angle errors of A assumed; old-beam 12B sample, weighted)
+ Captures at 4-8 / 8-12 ms: A -36.1 / -36.4, C -34.4 / -34.1: no movement with time. Odd / even runs, 4-12 ms: A -35.5 / -36.5, C -34.3 / -34.4. Odd-run 12B in C is -31.2 +- .9 (even -33.4).
+ The old beam (capture and 12B samples of round 4) gives A -34.8 / -36.2, C -34.4 / -35.2: the beam moves single values by up to 1.2 mm.
+
+WHY THE OLD FIT GAVE 8 mm (h1.py, one ingredient after the other)                          A       C
+ old 12B fit: drawn wrap + free nose part                                                  -31.5   -31.0
+   without the nose part (captures have ended by 40 ms; the fit gave it 8-12 %)            -34.1   -32.7
+   with electrons and place of birth of the Geant4 12B sample                              -35.1   -33.2
+ old capture fit, 6-12 ms: drawn nose, beam on the axis, 12B electrons                     -37.5   -38.9
+   capture places of today                                                                 -37.3   -38.7
+   with the electrons of captures themselves                                               -36.5   -34.4
+ Old difference 6.1 / 7.9 mm, new 1.4 / 1.2 mm. In A the nose part does most, in C the capture electrons (4.3 mm).
+ The reason for the last step (I): 33-41 % of the capture electrons are made in the fibre by photons, not where the neutron was captured, and they scatter differently.
+ So the place of the captures in the model is not the cause: the change from the drawn to today's capture places moves the height by .2 mm.
+
+ERROR OF THE HEIGHT
+ Upper against lower half of the chamber, 12B: A -31.3 / -36.4, C -27.3 / -35.7. Captures in C: -27.7 / -35.4, the same, so it is the chamber (angle by row). Captures in A: -37.3 / -36.8, not the same (2.5 sigma from 12B in the upper half).
+ Zero = middle of the chambers. The bar ends (stored yzero.csv) exclude 35 mm but are good to ~10 mm only. An offset of all chambers would shift the height one to one.
+ The pure pointing estimator (band crossing in y) agrees: data - simulation at -35 = +.9 (A), +.2 mm (C).
+
+DOES IT CHANGE OTHER NUMBERS? (I, by scaling; no new Geant4)
+ Capture tracks over Geant4, 1.10 +- .22: the prediction already uses -35. +-3 mm: acceptance < 1 % (S), and through the lean (.06, .148) up to .5 mm sideways, i.e. 2-3 %. If the height were wrong by 8 mm: 6-7 %.
+ 3He share .363 +- .056: the same 2-3 % (6-7 % for 8 mm). Width of the beam: .1 % per 3 mm. Both are far inside the errors. No change.
+
+PART 2, LEAD RUNS (si.py, lead_filter_silicon.csv, fig_lead_filter.png)
+ quantity, four runs / 29 other 3He runs of 15-19 July | value
+ silicon monitor per proton, 1 eV-10 keV | .477 +- .001, flat (chi2 21 for 24); 2 cm of lead with 11.26 b (constant from memory) gives .476 | M / calculated
+   at 29 / 14 / 7 meV | .499 / .530 / .608: slow neutrons pass a crystalline metal more easily, as expected for lead | M
+ proton counting (pick-up over beam transformer) | 1.000, so the protons are right | M
+ captures per proton (plastics, relative to production) | .41 (224470), .475 (224473/474); same-period runs without lead .86-.90 | R, round 1
+ 12B per proton, same scale | .72 +- .07, .875 +- .03; without lead .90 | R. Fast neutrons are reduced much less
+ flash charge per proton | .79 (.69-.90) | R, ntof_gamma_flash/charge_configs
+ In our sample? No. Track tables start with n_TOF run 224572 (own check of tr.parquet, 0 tracks of these runs); stage 3 starts with run_79, the lead runs are run_46-49.
+ In an absolute number? None found (word search of the scripts of rounds 1-9, not a proof): they appear only as their own group "lead", or are excluded by number (protons, scout, timefall).
+ 224661 is also excluded there; not looked at.
+ FOR THE PAGE: sections/02_beam.html, caption of #beam-stability, says "We did not look for the reason". Proposed: "Four runs of 16 and 17 July are not included, because 20 mm of lead stood in the beam. They had 0.48 of the usual neutrons per proton, which is what 20 mm of lead should give (0.476)." NOT changed by me.
+
+PAGE, changed by me (edit_page.py; old files in before/): results_page/sections/03_capsule.html (title, lead, height paragraph, new chart capsule/sources, table row, superseded list), export_capsule.py, data/capsule.json, results/capsule.json. make_page.py builds.
+STILL WITH THE OLD NUMBERS, not touched: HANDOFF_CAPSULE_Y.md and HANDOFF_CAPSULE_POSE_FIT.md (sept26_prelim_analysis), site x17/analysis.html (R, from debts).
+
+NOT DONE: time bias test with 12B above 7.72 MeV, muons and B4C (the lead shortened part 1; the heights do not move between 4 and 12 ms); no new Geant4; lean and x, z not refitted.
+EXPECTATIONS: gap -1 +- 1.5: met. Old fit 6-9 mm: met. Lead: flat .47-.50 and rise at low energy: met; lead resonances: not seen (bins too coarse and counts too few). Flash: read only.
+LOOKS: 2 capture samples, 2 weightings of 12B, 4 selections, 4 time windows, 4 row ranges, 6 fit steps, 1 bootstrap set of 16. Quoted numbers: 4-12 ms, chosen after the look at h1, before the bootstrap.
+LEAST SURE OF: the +-3 mm (row dependence not understood), and the zero of the chambers.
+FILES: h1.py h1.csv h1.log, h2.py h2.csv h2.log, si.py, fig.py, edit_page.py, before/.
