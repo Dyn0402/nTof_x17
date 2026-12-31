@@ -1,0 +1,35 @@
+ANSWER (role wallcal, 31 December 2026)
+One calibration per bar brings the position error along the bars of wall C from 91 to 67 mm. The others go from 48/63/54 to 43/51/51 mm (A/B/D). Fitted on odd runs, tested on even runs.
+The low SiPM noise in 224401/403/404 and 224533 is an artefact: the walls gave no signal at all in part of the sampled bunches, and the median mixes off and on.
+
+Robust 68 % error [mm], single tracks, > 10 ms, plastic fired, both ends lit (measured)
+                                   A     B     C     D
+one constant per group, light     47.5  63.3  90.8  54.1
+one per bar, light                43.1  52.3  78.4  53.0
+one per bar, time only            328   212   165   157
+one per bar, light + time         42.9  51.3  67.3  50.8
+  minus track error (12-15 mm)    40.8  49.2  65.8  49.3
+  track < 4 mm from bar centre    41.8  50.9  65.7  50.4
+  track > 9 mm from bar centre    44.0  51.5  69.1  51.2
+no track, light + time            48.7  61.3  82.4  55.8
+if the bar were known (inferred)  37    44    51    50
+page2's 48/50/90/49 has another selection (> 2 sigma from group borders); ours there (> 25 mm): group 48/57/88/53, bar 45/52/74/51.
+
+1 Calibration. The track error across the bars at the wall is 12.4-14.8 mm (edge fit), half a bar; the likelihood of the bar fit prefers 14 mm in C by itself (12-17 mm differ little). So the bar is a set of four weights, not a number:
+  mixture fit (EM) of ln(a1/a2) and of the time difference. Per bar: offset, slope, width; per group: time slope, time width, linear drift with run number. Odd and even runs give offsets equal within .005 for well filled bars
+  (.01-.03 in D group 4 and in edge bars with < 10 000 tracks). Offsets inside a group differ by up to .62 (C group 3) and .55 (C group 4). Stated error / true error = .95-.99; no drift (< 4 mm in six run periods).
+  A straight line is used, no curved attenuation term in the table. The time has a narrow core (1.4-6.4 ns) with 69-92 % of the pulses and a long tail; it does not depend on pulse height. A first version with a pulse-height term and a time width per bar was wrong and was dropped after seeing the data.
+2 Without a track. Light alone does not tell the bar (25 % right = guess), light + time 24-43 %, with the light sum 29-52 % (toy made from the table; light sum not used in the function).
+3a No better height (track error 12-15 mm). Slope check: lever of the vertical angle from the wall, relative to 92.4 mm: A .974, B 1.06, C 1.10, D 1.02 (stat. < .01), but the groups of an arm scatter by up to .2 (chi2/3 1-94): confirms the vertical angle scale to 5-10 %, no better.
+  Absolute height: not possible. The offset is a gain. The symmetry of the light sum gives -78 to +76 mm depending on the group.
+3b Wall + known capsule instead of a chamber: direction error of one electron 9.8/11.7/14.7/10.7 deg (A/B/C/D, 68 % in space): 5 deg across, 8-14 deg along the bars. Without the wall height 15 deg. Opening angle, 68 % half width: one wall and one chamber 6-8 deg, two walls 8-10 deg.
+  No vertex at all: the capsule must be assumed, and the plastic (no height, 200 mm wide, 93 mm behind) adds nothing.
+  The wall position keeps its error down to 2 ms (A 47, C 78 mm at 2-3 ms, on tracks that exist then); at 1-2 ms A 57, C 86 mm and only half of the tracks have both ends lit. So it could reach 2 ms instead of 6-20 ms, but with 8-10 deg and no test that the particle came from the capsule or was charged. Not good enough for an opening-angle spectrum (inferred).
+4 Noise. In 224401/403/404/406 exactly one of the two sampled files (20 of 40 bunches) has all four walls at the noise of the electronics; same in 224526/527/539, 17 bunches of 224533, all of 224405/528/529. In these bunches the wall signal at .3-3 ms is 0.00 mV (normal .10-.18), the plastics are unchanged.
+  The other file has normal noise. So the walls were off (or not recorded), all four together. Why is not in the repo files I searched. None of the 138 runs from 224540 on has such bunches, so production is not touched.
+  Ageing slopes [mV2 per 1e18 p] without these runs: from 22 July .071 .052 .062 .079 instead of .074 .053 .064 .080 (A-D); 9-16 July .127 .074 .090 .109 instead of .088 .065 .084 .102. "Not found out why" on the page can be replaced.
+
+OPEN / LEAST SURE: the slopes of bars C group 3 (.0015 to .0024) may absorb wrong bar weights. Bars with few tracks (B group 1, D bar 4 of group 4, 300 tracks) are poor. D before 20 ms has false tracks, no statement there.
+Counts: 2 versions of the time model, 6 values of the track error tried (edge-fit value kept), 1 selection.
+SCRIPTS: load.py, fit.py, wallbar.py, use.py, final.py, noise.py, fig.py. DATA: wall_bars.csv (all runs), wall_bars_odd.csv, errors.csv, angles.json, use.json, noise_runs.csv, fig_wallpos.png/.json.
+REPO (new, not committed): ntof_scint_stack/{wall_bars.py,wall_bars.csv,wall_bars_errors.csv,test_wall_bars.py}, rerun/ntof/results_page/export_wallcal.py; changed: sections/11_scint.html, data/scint.json, results/scint.json. Run export_wallcal.py after export_scint.py.

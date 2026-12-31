@@ -2,32 +2,33 @@
 {
 "id": "gain-drop",
 "quantity": "Loss of gas gain after many hours of beam, against a rested chamber",
-"value": "20 % (17–21) in A, 16 % (15–17) in C, 16 % (14–18) in D",
+"value": "18 % (15–20) in A, 15 % (14–17) in C, 15 % (14–17) in D",
 "status": "info",
 "anchor": "gain-seen",
 "kind": "measured",
-"refereed": false,
-"source": "rerun/ntof/results_page/export_gain.py"
+"refereed": true,
+"source": "rerun/ntof/results_page/export_gain.py",
+"compare": "two analyses, range covers both"
 },
 {
 "id": "gain-rest",
 "quantity": "Time constant of the recovery without beam",
-"value": "10 h (6–12) in A, 6 h (4–8) in C, 4 h (3–4) in D",
+"value": "10 h (6–12) in A, 6 h (4–8) in C, 4 h (3–6) in D",
 "status": "info",
 "anchor": "gain-model",
 "kind": "measured",
-"refereed": false,
+"refereed": true,
 "source": "rerun/ntof/results_page/export_gain.py"
 },
 {
 "id": "gain-load",
 "quantity": "Time constant of the loss with full beam",
-"value": "1.7 h in A, 1.5 h in C, 1.0 h in D",
+"value": "1.7 h in A, 1.6 h in C, 1.0 h in D",
 "compare": "faster than the recovery, as for a surface that charges up",
 "status": "info",
 "anchor": "gain-model",
 "kind": "measured",
-"refereed": false,
+"refereed": true,
 "source": "rerun/ntof/results_page/export_gain.py"
 },
 {
@@ -38,18 +39,18 @@
 "status": "agrees",
 "anchor": "gain-use",
 "kind": "measured",
-"refereed": false,
+"refereed": true,
 "source": "rerun/ntof/results_page/export_gain.py"
 },
 {
 "id": "gain-offset",
-"quantity": "¹²B electrons in the beam against muons in the first two hours after it, same place and angle (A, C)",
-"value": "about 22 % less charge",
-"compare": "nearly equal expected",
+"quantity": "¹²B electrons in the beam against muons without beam, same place and angle, slow gain change taken out (A, C)",
+"value": "about 18 % less charge",
+"compare": "7 to 10 % less expected (calculated)",
 "status": "open",
 "anchor": "gain-open",
 "kind": "measured",
-"refereed": false,
+"refereed": true,
 "source": "rerun/ntof/results_page/export_gain.py"
 },
 {

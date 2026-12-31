@@ -1,0 +1,5 @@
+import pandas as pd,json,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+d=pd.read_csv('errors.csv'); d=d[d.sel=='all'].set_index('arm'); f,a=plt.subplots(figsize=(7,4)); c=[('group_light','one calibration per group, light','#999999'),('bar_light','one per bar, light','#7fb0d8'),('bar_light_time','one per bar, light and time','#1f5f99'),('notrack_light_time','one per bar, light and time, no track','#d08a3c')]
+for i,(k,n,q) in enumerate(c):
+    b=a.bar([x+(i-1.5)*.2 for x in range(4)],d[k],.19,color=q,label=n); a.bar_label(b,fmt='%.0f',fontsize=8)
+a.set_xticks(range(4),['wall '+x for x in d.index]); a.set_ylabel('error of the height at the wall, 68 % [mm]'); a.set_ylim(0,118); a.legend(frameon=False,fontsize=8,ncol=2,loc='upper left'); a.spines[['top','right']].set_visible(False); a.set_title('Position along the SiPM-wall bars (test on even run blocks)',fontsize=10); f.tight_layout(); f.savefig('fig_wallpos.png',dpi=150); json.dump({k:d[k].to_dict() for k,_,_ in c},open('fig_wallpos.json','w'),indent=1)

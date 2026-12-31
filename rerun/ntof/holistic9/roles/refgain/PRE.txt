@@ -1,0 +1,9 @@
+refgain, written before any own test, 31 Dec 2026 02:35. The claim is REFUTED or cut back if:
+ R1 beam-off muons (own selection, own estimator, true time) do not rise in each long pause, or rise by < 5 % where the claim gives 12-20 %.
+ R2 x and y views disagree on the size by more than 2 sigma + 5 % (a gain change is common to both).
+ R3 the post-restart fall of the 12B electrons is absent, or already seen in runs with no pause before.
+ R4 a model without protons (temperatures, pressure, humidity, HV-ramp age, clock, gas) with as many free numbers fits as well.
+ R5 shifted proton lists (many shifts) fit as well as the true one in > 5 % of cases.
+ R6 the change is only far from the mesh (attachment/drift), only in the small-charge part (threshold), only in cluster size, or follows signal width.
+ R7 the rested level is not measured: the absolute "loss" is then an extrapolation; quote only the measured part.
+Expectation: R1, R3 pass; the size at full beam probably depends on model; separate muon/electron amplitude weakest point.

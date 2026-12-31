@@ -1,0 +1,17 @@
+arm,sel,n,group_light,bar_light,bar_light_time,bar_light_time_minus_track,notrack_light_time
+A,all,1000446,47.5,43.1,42.9,40.8,48.7
+A,inside bar (<4 mm),327431,47.5,42.0,41.8,39.7,48.7
+A,near bar edge (>9 mm),271408,47.4,44.3,44.0,42.0,48.5
+A,>25 mm from group border,551194,48.4,45.3,45.0,43.0,48.4
+B,all,112514,63.3,52.3,51.3,49.2,61.3
+B,inside bar (<4 mm),36440,63.7,51.8,50.9,48.7,61.7
+B,near bar edge (>9 mm),30804,63.1,52.2,51.5,49.3,60.9
+B,>25 mm from group border,62384,56.8,52.8,51.6,49.4,54.7
+C,all,832143,90.8,78.4,67.3,65.8,82.4
+C,inside bar (<4 mm),273930,90.9,75.6,65.7,64.1,82.4
+C,near bar edge (>9 mm),224206,90.2,81.7,69.1,67.5,82.0
+C,>25 mm from group border,458004,87.7,84.6,73.6,72.2,79.8
+D,all,488438,54.1,53.0,50.8,49.3,55.8
+D,inside bar (<4 mm),158253,54.1,52.6,50.4,48.8,55.9
+D,near bar edge (>9 mm),135552,53.7,53.5,51.2,49.7,55.6
+D,>25 mm from group border,233608,53.1,53.0,50.9,49.3,54.4

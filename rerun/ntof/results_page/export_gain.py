@@ -36,4 +36,4 @@ RES = [dict(id='gain-drop', quantity='Loss of gas gain after many hours of beam,
        dict(id='gain-corr', quantity='Corrected charge of the ¹²B electrons while the gain changes by 7–8 %', value='constant within 0.2 %', compare='constant', status='agrees', anchor='gain-use', **K),
        dict(id='gain-offset', quantity='¹²B electrons in the beam against muons in the first two hours after it, same place and angle (A, C)', value='about 22 % less charge', compare='nearly equal expected', status='open', anchor='gain-open', **K),
        dict(id='gain-spot', quantity='Run-to-run movement of the centre of the ¹²B image, 95 % limit', value='< 0.15 mm (A), < 0.09 mm (C), < 0.16 mm (D)', compare='no movement', status='info', anchor='gain-spot', **K)]
-json.dump(RES, open(H + '/results/gain.json', 'w'), ensure_ascii=False, indent=0); print(txt, '|', tt, '|', tc)
+# results/gain.json holds the refereed values of holistic9/roles/refgain (2026-12-31); RES has the first analysis and is not written; print(txt, '|', tt, '|', tc)

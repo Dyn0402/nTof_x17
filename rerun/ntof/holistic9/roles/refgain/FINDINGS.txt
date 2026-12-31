@@ -1,0 +1,42 @@
+refgain, referee of gainmem, round 9, 31 December 2026. M measured, C calculated, I inferred, R read. Own tables from stage 2, own selection, one view at a time, true UTC. What would refute the claim was written before the tests (PRE.txt).
+
+ANSWER  The effect is real, it is gas gain, and the protons drive it. The size is a little smaller than claimed: 18 % (15-20) in A and 15 % (14-17) in C and D (claimed 20/16/16).
+ About half of the "open" electron-muon difference is ordinary ionisation physics.
+
+CLAIM                                       VERDICT     NUMBERS
+ gain lower after hours of beam              confirmed   M muons alone, no model: from ~1 h to 6-20 h after the stop the charge rises by 8-13 % (A), 8-17 % (C) in the four long pauses
+ size 20/16/16 %                             corrected   M own fits 15.5-18 % (A), 14-15 % (C), 14-15.5 % (D), depending on the temperature regressor (mixer or 3He pressure).
+                                                         Same fit code on gainmem's series: 17-20 / 15-17 / 16-17. Adopted: 18 (15-20), 15 (14-17), 15 (14-17)
+ recovery 10 / 6 / 4 h                       confirmed   M A 8-12, C 5-8, D 4-6 h (3 sigma set with the 3He temperature); A 4-8 h (68 %) with the mixer temperature
+ loss 1.7 / 1.5 / 1.0 h                      confirmed   M 1.7 / 1.8 / 1.1 h. No model: after a restart the electrons start 7-16 % high; most of it is gone after 3-8 h
+ protons drive it                            confirmed   M chi2 (bins) without protons / true list / best of 62 shifted lists: A 3868/1528/3585, C 2622/1268/2452, D 1821/1124/1764. Muons alone: 293 vs 887 (A). 0 of 62 as good
+ same equation for muons and electrons       confirmed   M amplitude muons / electrons .237+-.020 / .250+-.020 (A), .222+-.014 / .240+-.020 (C), .246+-.018 / .226+-.019 (D)
+ not temperature, clock, gas, HV             confirmed   M 11 regressors together (pressure, 4 temperatures, humidity, 24 h wave, trend) 2926 (A), with HV-restart age no gain, with a free step 2467; pressure + mixer temperature + protons 1608
+   gas made by the beam                      excluded    M needs equal time on and off: 1759 against 1224 (A), 1461/1190 (C), 1240/1089 (D)
+ it is gain                                  confirmed   M same amplitude in x and y (within .03), in the 10 % and 90 % quantiles (within .05); near/far share of the charge, drift time and strips change by < .03 in most fits (largest .07 in C, 2.5 sigma, electrons only)
+   activation electrons among the muons      no          M muon rate constant within 3 % on 4 Aug, -7 to -10 % over 22 h on 6 Aug; muons that cross A and C give the same amplitude (-.232 / -.211)
+ high-gain third charges faster              weakened    M ratio of the initial rate 1.2 (.85-1.5) A, 1.9 (1.5-2.4) C, 1.9 (1.05-2.7) D: ~3 sigma together, not in A alone. gainmem gave no errors.
+                                                         Local gain ratio 1.3 / 1.7 / 3.7. D has 5 times the current but charges only up to 2 times faster
+ literature                                  confirmed   R arXiv:2411.17202 sec. 3.2: plateau 70-80 %, tens of seconds, ~10 nA/cm2, insulator exposed between pads, seen on strips too. Sign and size fit. No recovery time given there
+ q_rel absorbs it                            confirmed   M amplitude left in q_rel -.002+-.002, -.005+-.004, -.001+-.006 (raw -.21 to -.23)
+ dedicated - parasitic                       confirmed   M -1.8+-.1, -2.1+-.1, -4.2+-.2 %
+ 22 % less charge of electrons than muons    corrected   M 18 % (A 17-18, C 18-19), D 28-31 % (few cells, not used). C 7-10 % is the relativistic rise (muon beta*gamma ~24, electrons 10-13). About 10 % stays open
+ beam spot                                   not checked (not in the task); stays refereed = false
+
+BIAS ON OUR NUMBERS (I unless marked)
+ efficiency: ~1 % (A), 2-3 % (C) between rested and loaded, from the scan slopes. 12B yield: runs are almost always loaded, so below 1.5 % and only in the first hours after a restart.
+ thresholds: if small signals are lost as in the scans (raw slope .40 against .35), the true gain change is 10-15 % of its value smaller. q10 = q90 speaks against more.
+ muon angle map: uses no charge; the drift time of muons does not change with q (within 1 to 3 %). No bias seen.
+ flash charge: the gain error quoted (+35/-25 %) covers it. The gain at which the flash is measured is the loaded one.
+ voltage scans: the beam history gives a false slope of .0002 per 10 V against .35 (runs 76 and 161), C from the pulse list. Runs 71 and 75 not calculated.
+ beam-off charges: never compare with beam charges without the model.
+
+TESTS  about 25 kinds of fit, 62 shifts, 8 constant sets. Chosen after seeing data: D may have up to 35 % flagged strips (else only 16,000 tracks); regressors P, mixer T, outdoor T; then 3He temperature as the variant that sets the upper size in A.
+OPEN  the last ~10 % of the electron-muon difference; the mechanism (I); behaviour in the first 15 min.
+LEAST SURE OF  the absolute size: no chamber was ever measured fully rested with beam electrons; the zero is the end of the 22 h pause plus a small extrapolation. The muon spectrum in the ionisation estimate is a simple sea-level form.
+
+PAGE 14_gain.html, old -> new (done; results/gain.json too; refereed = true for all but gain-spot)
+ 20 / 16 / 16 % -> 18 / 15 / 15 %; C loss 1.5 -> 1.6 h; D recovery 3-4 -> 3-6 h; 5-6 V -> 4-6 V; shifts "one to three days" -> 62 shifts; beam-made gas excluded by the two time constants;
+ "in each chamber" -> three chambers together; 22 % "nearly equal expected" -> 18 %, 7-10 % expected; up to 20 % -> up to 18 % for beam-off charges; efficiency and scan slope added.
+ Charts and data/gain.json unchanged (first analysis; the caption says so). export_gain.py (not mine) still writes the OLD results/gain.json: update its RES list before running it again.
+SCRIPTS build.py (makes ev.parquet again, 3 min; deleted) lib.py series.py fit.py t1-t11.py dedx.py. DATA series.csv mu_pauses.csv. FIGURE fig_refgain.png / .csv
