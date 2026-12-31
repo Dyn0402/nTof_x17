@@ -1,0 +1,79 @@
+diff -ru /home/dylan/CLionProjects/MX17_Geant/src/DetectorConstruction.cc /media/ucla/work/claude-jobs/08e670c7/electrons_reco/g4src/src/DetectorConstruction.cc
+--- /home/dylan/CLionProjects/MX17_Geant/src/DetectorConstruction.cc	2026-12-14 11:43:46.908309374 +0100
++++ /media/ucla/work/claude-jobs/08e670c7/electrons_reco/g4src/src/DetectorConstruction.cc	2026-12-31 17:47:21.461458800 +0100
+@@ -424,7 +424,7 @@
+     // ═══════════════════════════════════════════════════════════
+     if (fConfig.mode == SimMode::kSr90Calibration) {
+ 
+-        G4double airToMM  = 226.5 * mm;
++        G4double airToMM  = 12.0 * mm;  // electrons_reco: gun just in front of the window dome
+         G4double airGap2  = 20.0  * mm;
+         G4double airGap3  = 20.0  * mm;
+ 
+diff -ru /home/dylan/CLionProjects/MX17_Geant/src/EventAction.cc /media/ucla/work/claude-jobs/08e670c7/electrons_reco/g4src/src/EventAction.cc
+--- /home/dylan/CLionProjects/MX17_Geant/src/EventAction.cc	2026-08-08 15:16:12.597286100 +0200
++++ /media/ucla/work/claude-jobs/08e670c7/electrons_reco/g4src/src/EventAction.cc	2026-12-31 17:47:21.460870700 +0100
+@@ -2,6 +2,9 @@
+ 
+ #include "EventAction.hh"
+ #include "RunAction.hh"
++#include "PathTruth.hh"
++#include <cstdio>
++#include <cstdlib>
+ 
+ #include "G4Event.hh"
+ #include "G4PrimaryVertex.hh"
+@@ -13,7 +16,7 @@
+     : G4UserEventAction(), fConfig(cfg), fRunAction(runAction) {}
+ 
+ void EventAction::BeginOfEventAction(const G4Event* event) {
+-    fData.Reset();
++    fData.Reset(); gPT = PathTruth();
+     fData.eventID = event->GetEventID();
+ 
+     // Record the sampled primary KE (useful when spectrum sampling is on)
+@@ -27,6 +30,8 @@
+ }
+ 
+ void EventAction::EndOfEventAction(const G4Event* event) {
++    { static FILE* f = std::fopen(std::getenv("PATH_TRUTH"), "w"); const auto& g = gPT;
++      if (g.in) { std::fprintf(f, "%d %d %.7g %.7g %.7g %.9g %.9g %.9g %.6g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.7g %.9g %.9g %.9g\n", event->GetEventID(), g.back, g.x0,g.y0,g.z0,g.ux,g.uy,g.uz,g.ke,g.S,g.Sz,g.Szz,g.Sx,g.Sxz,g.Sxx,g.Sy,g.Syz,g.Syy,g.zl,g.vx,g.vy,g.vz); std::fflush(f); } }
+     // TRUTH IMPACT POINT (audit C14). The event carries its own primary
+     // vertex, so record it rather than making the response chain infer the
+     // impact point from a cluster centroid. `beamSpread` travels with it so a
+diff -ru /home/dylan/CLionProjects/MX17_Geant/src/SteppingAction.cc /media/ucla/work/claude-jobs/08e670c7/electrons_reco/g4src/src/SteppingAction.cc
+--- /home/dylan/CLionProjects/MX17_Geant/src/SteppingAction.cc	2026-10-15 19:01:56.828624351 +0200
++++ /media/ucla/work/claude-jobs/08e670c7/electrons_reco/g4src/src/SteppingAction.cc	2026-12-31 17:47:21.460232000 +0100
+@@ -22,6 +22,23 @@
+ #include <cmath>
+ #include <cstdlib>
+ 
++
++// ---- electrons_reco test (2026-12-31): truth of the primary in the drift gas, one record per event
++#include "PathTruth.hh"
++PathTruth gPT;
++static void PathHook(const G4Step* s) {
++    if (s->GetTrack()->GetTrackID() != 1) return;
++    auto* a = s->GetPreStepPoint(); auto* b = s->GetPostStepPoint();
++    if (!a->GetPhysicalVolume() || a->GetPhysicalVolume()->GetName() != "DriftGas") return;
++    auto p = a->GetPosition(), q = b->GetPosition();
++    if (!gPT.in) { gPT.in = true; auto u = a->GetMomentumDirection();
++        gPT.x0=p.x();gPT.y0=p.y();gPT.z0=p.z();gPT.ux=u.x();gPT.uy=u.y();gPT.uz=u.z();gPT.ke=a->GetKineticEnergy(); }
++    double dz=q.z()-p.z(); if (dz<=0) gPT.back++;
++    double w=std::fabs(dz), z=0.5*(p.z()+q.z())-gPT.z0, x=0.5*(p.x()+q.x())-gPT.x0, y=0.5*(p.y()+q.y())-gPT.y0;
++    gPT.S+=w;gPT.Sz+=w*z;gPT.Szz+=w*z*z;gPT.Sx+=w*x;gPT.Sxz+=w*x*z;gPT.Sxx+=w*x*x;gPT.Sy+=w*y;gPT.Syz+=w*y*z;gPT.Syy+=w*y*y;
++    auto u=b->GetMomentumDirection(); gPT.zl=q.z(); gPT.vx=u.x();gPT.vy=u.y();gPT.vz=u.z();
++}
++// ----
+ // Fano factor for the edep -> ion-pair conversion (plan §7 step 1, audit C8).
+ // Taken per gas from GasProperties (Garfield's values, mole-fraction weighted:
+ // 0.175 for Ar/iso 95/5) since 2026-10-15; it was a flat 0.2 before.
+@@ -50,6 +67,7 @@
+       fW(gas::MixtureW(cfg.gas) * eV) {}
+ 
+ void SteppingAction::UserSteppingAction(const G4Step* step) {
++    PathHook(step);
+     G4double edep = step->GetTotalEnergyDeposit();
+     if (edep <= 0.0) return;
+ 
+Only in /media/ucla/work/claude-jobs/08e670c7/electrons_reco/g4src/include: PathTruth.hh
