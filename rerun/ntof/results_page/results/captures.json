@@ -96,12 +96,12 @@
  {
   "id": "captures-missing",
   "quantity": "Hard pulses without explanation",
-  "value": "43 % (no target), 56 % (B₄C), 68 % (³He)",
+  "value": "45 ± 11 % (no target), 60 ± 9 % (B₄C), 70 ± 7 % (³He)",
   "compare": "0 %",
   "status": "limit",
   "kind": "inferred",
-  "refereed": false,
-  "source": "rerun/ntof/holistic8/README.md",
+  "refereed": true,
+  "source": "holistic9/refsoft/FINDINGS.txt",
   "anchor": "captures-shape"
  }
 ]

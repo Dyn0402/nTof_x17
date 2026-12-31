@@ -2,11 +2,11 @@
  {
   "id": "capsule-height",
   "quantity": "Height of the capsule",
-  "value": "30 to 40 mm below the drawn place",
-  "compare": "drawn place (three chambers agree)",
+  "value": "35 ± 3 mm below the drawn place",
+  "compare": "drawn place (three chambers agree; ¹²B and captures agree within 1.3 ± 1.0 mm)",
   "status": "info",
   "kind": "measured",
-  "source": "rerun/ntof/holistic8/README.md",
+  "source": "rerun/ntof/holistic9 (role heights)",
   "anchor": "capsule-image"
  },
  {

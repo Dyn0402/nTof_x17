@@ -8,7 +8,7 @@ import numpy as np, pandas as pd
 sys.dont_write_bytecode = True
 H = os.path.dirname(os.path.abspath(__file__)); N = os.environ.get('WORK_DATA', '/media/ucla/work') + '/ntof_pass2/'; ME = N + 'holistic9/page4/'; RS = N + 'holistic9/refsoft/'
 r = lambda a, k=4: [None if not np.isfinite(v) else float(f'{v:.{k}g}') for v in np.asarray(a, float).ravel()]; ll = np.log(2)
-HLF = [.839, 8.8, 2.245 * 60, 18 * 60., 2.579 * 3600]; EB = np.r_[np.arange(.6, 2.61, .2), 3, 4]; EW = np.r_[np.arange(.2, 2.01, .2), 2.5, 3]
+HLF = [.839, 8.8, 2.245 * 60, 18 * 60., 2.579 * 3600]; E_B = np.r_[np.arange(.6, 2.61, .2), 3, 4]; E_W = np.r_[np.arange(.2, 2.01, .2), 2.5, 3]
 if 'fit' in sys.argv:
     os.chdir(ME); sys.path.insert(0, ME)              # lib.py, w.npz, log.npz copied from refsoft
     from lib import *
@@ -24,7 +24,7 @@ if 'fit' in sys.argv:
     for nm, y in (('wall', Yw(.3, 2)), ('wall_g4', Yw(.5, 1.2)), ('bar', Yb(1, 3))):
         k = len(lag) - 1; b, e, _, _ = fit(y[s], np.c_[XX * LIVE, Z][s], run[s]); p, pe, dev, _ = fit(y[s], XM[s], run[s]); o[nm] = dict(rate=b[:k].tolist(), err=e[:k].tolist(), par=p[:5].tolist(), epar=pe[:5].tolist(), dev=float(dev)); print(nm, p[:5].round(0), pe[:5].round(0))
         q, qe, _, _ = fit(y[s], XM[s], None); print('   one constant', q[:5].round(0), qe[:5].round(0))
-    for nm, ed, Y in (('sbar', EB, Yb), ('swall', EW, Yw)): R = [fit(Y(a, b)[s], XM[s], run[s]) for a, b in zip(ed[:-1], ed[1:])]; o[nm] = dict(y=[x[0][:5].tolist() for x in R], e=[x[1][:5].tolist() for x in R])
+    for nm, ed, Y in (('sbar', E_B, Yb), ('swall', E_W, Yw)): R = [fit(Y(a, b)[s], XM[s], run[s]) for a, b in zip(ed[:-1], ed[1:])]; o[nm] = dict(y=[x[0][:5].tolist() for x in R], e=[x[1][:5].tolist() for x in R])
     def scan(y, ts, oth):
         D_ = np.array([fit(y[s], np.stack([idx(h) for h in oth + [z]], 1)[s], run[s], 8)[2] for z in ts]); k = int(np.clip(D_.argmin(), 1, len(ts) - 2)); a = np.polyfit(np.log(ts[k-1:k+2]), D_[k-1:k+2], 2); return float(np.exp(-a[1] / 2 / a[0])), float(np.exp(a[0]**-.5)), (D_ - D_.min()).round(1).tolist()
     o['t_al'] = scan(Yb(1, 3), np.array([1.75, 2, 2.245, 2.5, 2.8]) * 60, [HLF[0], HLF[1], HLF[3], HLF[4]]); o['t_short'] = scan(Yw(.3, 2), np.array([5, 6, 7.13, 8.4, 9.5, 11, 13.]), [HLF[0], HLF[2], HLF[3], HLF[4]]); print(o['t_al'], o['t_short']); json.dump(o, open(ME + 'act2.json', 'w'))
@@ -38,12 +38,12 @@ def decay(nm, lab, ymin, ymax, parts):
 D['walls'] = decay('wall', 'Wall pulses after one beam pulse', .03, 100, [(0, '⁸Li, 0.84 s', 'b12'), (1, 'short activity, 8.8 s', 'cap'), (2, '²⁸Al, 2.2 min', 'C')])
 D['plastics'] = decay('bar', 'Plastic pulses after one beam pulse', .005, 30, [(2, '²⁸Al, 2.2 min', 'C')])
 G = pd.read_parquet(N + 'holistic8/al28/g_nph.parquet'); G = G[G.A == 28]; g4 = {}
-for nm, det, ed, top in (('al_bar', 'bar', EB, 720), ('al_wall', 'wall', EW, 1500)):
+for nm, det, ed, top in (('al_bar', 'bar', E_B, 900), ('al_wall', 'wall', E_W, 1500)):
     s = o['s' + ('bar' if det == 'bar' else 'wall')]; d = np.diff(ed); q = G[G.det == det]; h = np.histogram(q.E, ed, weights=q.w)[0] / d
     D[nm] = dict(type='plot', h=330, aria='Energy of the 28Al part', x=dict(min=0, max=3 if det == 'bar' else 2.5, label='energy [MeV]'), y=dict(min=0, max=top, label='pulses per MeV and nominal pulse'), series=[dict(type='steps', name='Geant4, ²⁸Al decays', color='C', edges=r(ed), y=r(h)), dict(type='points', name='data, the part that lives 2.2 min', color='ink', x=r((ed[1:] + ed[:-1]) / 2), xe=r(d / 2), y=r(np.array(s['y'])[:, 2] / d), e=r(np.array(s['e'])[:, 2] / d, 2))])
 for det, a, b, nm in (('bar', 1, 3, 'bar'), ('wall', .5, 1.2, 'wall_g4')): q = G[(G.det == det) & G.E.between(a, b)].w.sum(); print('28Al', det, a, b, 'data %.0f +- %.0f, Geant4 %.0f, ratio %.2f +- %.2f (counting)' % (o[nm]['par'][2], o[nm]['epar'][2], q, o[nm]['par'][2] / q, o[nm]['epar'][2] / q))
 # short part: spectra
-s = o['swall']; d = np.diff(EW); D['short'] = dict(type='plot', h=330, aria='Energy of the short activity in the walls', x=dict(min=0, max=3, label='energy in the walls [MeV]'), y=dict(min=-60, max=400, label='pulses per MeV and nominal pulse'), series=[dict(type='hline', y=0), dict(type='points', name='part that lives 8.8 s', color='cap', x=r((EW[1:] + EW[:-1]) / 2), xe=r(d / 2), y=r(np.array(s['y'])[:, 1] / d), e=r(np.array(s['e'])[:, 1] / d, 2))])
+s = o['swall']; d = np.diff(E_W); D['short'] = dict(type='plot', h=330, aria='Energy of the short activity in the walls', x=dict(min=0, max=3, label='energy in the walls [MeV]'), y=dict(min=-60, max=450, label='pulses per MeV and nominal pulse'), series=[dict(type='hline', y=0), dict(type='points', name='part that lives 8.8 s', color='cap', x=r((E_W[1:] + E_W[:-1]) / 2), xe=r(d / 2), y=r(np.array(s['y'])[:, 1] / d), e=r(np.array(s['e'])[:, 1] / d, 2))])
 # 8Li: per lag (holistic8/li8/FINDINGS.txt, table "per lag"), amplitude 10.0 +- 1.5 Hz (holistic8/refli8/FINDINGS.txt)
 xx = np.linspace(0, 5, 60); f8 = np.exp(-xx / 1.21); D['li8'] = dict(type='plot', h=330, aria='8Li triggers after earlier pulses', x=dict(min=0, max=5, label='time after the beam pulse [s]'), y=dict(min=0, max=12, label='triggers per second after one nominal pulse'), series=[dict(type='band', x=r(xx), lo=r(8.5 * f8), hi=r(11.5 * f8), name='mean life of ⁸Li, 1.21 s, 10.0 ± 1.5 per second at time zero', color='b12'), dict(type='points', name='measured, pulses 1.2, 2.4 and 3.6 s earlier', color='ink', x=[1.2, 2.4, 3.6], y=[4.3, 2.2, 1.3], e=[.7, .9, .6])])
 R = lambda n, v, e, c, lab=None: dict(name=n, v=v, lo=round(max(v - e, 0), 4), hi=round(v + e, 4), label=lab or f'{v:.2f} ± {e:.2f}', color=c)
@@ -58,5 +58,5 @@ if 'fit' in sys.argv:
         o['pause'][k] = dict(x=[float(tl[q][i == j].mean()) for j in u], y=g(y), e=[float(np.sqrt(y[q][i == j].sum()) / (i == j).sum() / LIVE) for j in u], fit={n: g(v) for n, v in MU.items()}); print(k, 'first window %.2f h after the last pulse' % tl[q].min(), {n: round(float((((np.array(o['pause'][k]['y']) - np.array(f)) / np.array(o['pause'][k]['e']))**2).sum()), 1) for n, f in o['pause'][k]['fit'].items()}, len(u))
     json.dump(o, open(ME + 'act2.json', 'w'))
 for k in ('jul', 'aug'):
-    q = o['pause'][k]; lo, hi = (min(q['y']), max(q['y'])); D['pause_' + k] = dict(type='plot', h=330, aria='Wall rate in the beam pause', x=dict(min=0, max=6 if k == 'jul' else 10, label='hours after the last beam pulse'), y=dict(min=130, max=250, label='wall pulses per second'), series=[dict(type='points', name='data', color='ink', x=r(q['x']), y=r(q['y']), e=r(q['e'], 2))] + [dict(type='line', name=n, color=c, dash=d_, x=r(q['x']), y=r(f)) for (n, f), c, d_ in zip(q['fit'].items(), ('C', 'cap'), (False, True))])
+    q = o['pause'][k]; lo, hi = (min(q['y']), max(q['y'])); D['pause_' + k] = dict(type='plot', h=330, aria='Wall rate in the beam pause', x=dict(min=0, max=6 if k == 'jul' else 10, label='hours after the last beam pulse'), y=dict(min=225, max=310, label='wall pulses per second'), series=[dict(type='points', name='data', color='ink', x=r(q['x']), y=r(q['y']), e=r(q['e'], 2))] + [dict(type='line', name=n, color=c, dash=d_, x=r(q['x']), y=r(f)) for (n, f), c, d_ in zip(q['fit'].items(), ('C', 'cap'), (False, True))])
 json.dump(D, open(H + '/data/activity.json', 'w'), separators=(',', ':'), ensure_ascii=False); print(list(D), os.path.getsize(H + '/data/activity.json'))
