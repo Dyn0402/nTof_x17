@@ -1,0 +1,9 @@
+refdet9, 31 Dec, criteria written BEFORE looking at any result of my own code (07:45). The FINDINGS of the three roles were read.
+A1 chi2 of chamber A. CORRECTION WITH A REASON if (i) an X-ray-free cut (f<.70) applied to data AND simulation lowers chi2 by >=1/3 of the total fall with the OLD errors, and (ii) measured compact pairs <60 mm need the X-rays (electrons alone fail by >5 sigma), and (iii) the added errors are real simulation statistics (my own bootstrap within 30 %). Otherwise CHOICE AFTER THE LOOK. Halves of runs must agree with each other (p>.01).
+A2 .79 is a RESULT only if two subtraction methods agree within 1 sigma and it is >3 sigma from 1; it is a scale factor only if the A and C values and time bins agree AND it is used to scale something. Otherwise: "compatible with 1, no excess", to be quoted with the method spread.
+A3 C-A early: my time method, own windows, must give C-A within .10 of theirs (.11).
+B1 slope: bias by gain memory = (difference of memory ln gain between high and low V settings)/(delta V). OK if < half the quoted error (.007 per 10 V).
+B2 ratios: gain change of 17 % = ~5 V. Bias of ratio = d eff/dV x 5 V x (state difference). CONFIRMED if < quoted error; error must hold under a bootstrap over files.
+B3 recovery against voltage: rank order must hold inside one scan for each view.
+C1 jumps = selection: own look at truth of found electrons against reconstructed ones.
+C2 slope: real source displacement needs (a) x view of A and C opposite and equal, (b) the y view shows the SAME slope in % (a shift in z acts on both views), (c) D's centre independent of the capsule. A common A-C gap error must give the SAME sign in A and C. If (b) fails by >3 sigma a z displacement is excluded; if D's z reference was taken from the capsule, "not seen by D" is empty.

@@ -1,0 +1,39 @@
+refdet9, referee of close2, hvscan, colbias. Round 9, 31 December 2026. M measured, S simulated, I inferred, R read. Criteria in PRE.txt, written before my own code ran (the three FINDINGS had been read).
+
+ANSWER
+ A close2: the chi2 correction of chamber A is justified, not a choice after the look. The early numbers change: C 8-10 ms .68 -> .58 +- .16, captures .79 -> .73 +- .13. .79 is neither a deficit nor a scale factor.
+ B hvscan: confirmed. The gain memory does not bias it (<= .001 per 10 V on .35; shares change by ~.002).
+ C colbias: jumps in C = lost tracks, confirmed. The slope is a real data-Geant4 difference but NOT a displacement of the source.
+
+CLAIM | VERDICT | NUMBERS
+ A: chi2 23 -> 11.3 | CONFIRMED | f < .70 in data and simulation (few X-rays): 14.7 with page-type errors, 11.7 (p .11) with the new ones; 17.3 / with no X-ray in the model at all. f < .85: 13.0 with page-type errors, 23.6 if X-rays are left out. M/S
+   halves of the runs | WEAK POINT | halves of A differ: chi2 19.3 for 7 (p .007), all from > 180 mm (unrelated tracks). Fails my own criterion (p > .01). C .3 for 7. M
+   60-80 mm in A | stays +2.3 sigma
+ A: X-ray points agree in A | CONFIRMED in part | I read the energy deposits of the 4 + 5 events again: 8 of 9 clearly absorbed photons, one (C, 303372311) has several deposits. Counts and predictions not remade.
+ A: early C - A mostly subtraction | CONFIRMED, goes further | the time method takes unrelated tracks flat in time (q = .94). Silent-arm tracks are not flat: more before the trigger, above all in C. Fit of the whole |dt| spectrum, 8-12 ms, chi2 for 9 dof:
+     flat as in close2: A 27.6, C 59.2 | flat from -200 ns: 10.3, 24.3 | falling: 8.7, 13.7. M
+     8-10 ms: A .54 +- .05, C .58 +- .05 stat +- .15 shape; C - A = .05 +- .06 +- .15
+ A: captures .79 +- .10 | CORRECTED | .73 +- .13 (A about .85 +- .07, C about .85 +- .2 % per capture event). 2 sigma below 1. Other shapes of the unrelated tracks give about .5 (upper limit of the subtraction) to .9. No excess: stands. Do not scale with it.
+ B: gain x 2 per 20 +- 1 V | CONFIRMED | false slope from the beam history: run 161 +.0005 to +.0010, run 76 -.0001 to -.0005 per 10 V (own two-state model, pulses from 1 July). M/I
+     Trap: gainmem/gain_model.csv starts on 25 July 17:20 UTC as if rested; used for run 76 it gives a false -.02 per 10 V.
+ B: .98 / .95 / .93 | CONFIRMED | .977 +- .006, .948 +- .007, .931 +- .008 (bootstrap over files); A in July .983 +- .009. Memory: +.001 to +.002. M
+ B: slower recovery at higher voltage | CONFIRMED | order holds in both views and in both scans of A, and in C and D (once above the 1 ms start). M
+     Limit: I started from hvscan's tables (eff.csv, recov.csv), not from waveforms.
+ C: jumps are lost tracks | CONFIRMED | at x 20-24 mm the core (|miss| < 10) is at 15 % of normal density, the tails (20-60 mm) at 57 %. An angle error would move the core, not remove it. M
+ C: slope 4.8 / 4.3 mm | NUMBER REPRODUCED, MEANING REJECTED | in 10 mm bins: A -4.4 +- .6, C +3.7 +- .6, D +3.4 +- .8 mm (+ = farther). M/S
+     - C: straight line chi2 42.1 for 13 (p 6e-5). A: line 20.2 for 17, step at x = 0 9.6 for 17 (step seen after the look), halves 0 +- 1.8 and -2.1 +- 1.7 mm.
+     - D also has a slope, which colbias printed but did not report. A and C see D's direction directly; centres agree within .3 / .9 mm. So a slope of 3 mm appears without a displacement.
+     - the y view differs by +15, +19, +22 mm in A, C, D (same sign): height profile and gate dominate, it can neither confirm nor exclude.
+     gap between chambers: a wrong A-C distance gives equal signs, sum is about 0 +- 1 mm: excluded as cause.
+     angle map: muons pointing at the capsule .29 +- .14 (A), .03 +- .15 (C) mm per 100 mm against 1.9 needed; no step (.03 +- .17, -.36 +- .26 mm). An error common to all particles is excluded. Digitised electrons reco - true .10 +- .14, -.05 +- .11: not the fit in simulation. M/S
+     acceptance: |tan| < .3 changes A to -2.2 +- .8 and leaves C at +5.2 +- .9. A part in A may be acceptance; not shown.
+     D's centre is not a fully independent check: its angle map was partly fitted with capsule electrons (docs/PARAMETERS.md). R
+     Left: a local data-Geant4 difference of 1-3 mm (4-12 mrad). Cause OPEN.
+
+NOT CHECKED: digitisation and dead region of D, widths 4.6 / 4.1 / 3.5 mm, drift-voltage numbers, waveform step of hvscan, X-ray counts. They keep refereed = false.
+HOW IT WENT: about 40 fits. Chosen after seeing data: the falling shape (after the silent-arm times), the step in A. The joining of the falling shape under the peak is an interpolation.
+LEAST SURE OF: the shape of unrelated tracks under the trigger peak in C (the +- .15).
+
+PAGE (done, no PROBLEM lines): 23_second (method text, early numbers, .73, limits, superseded list; second-early, second-shape refereed), 10_chambers (gain memory, check; hv rows refereed through export_hvscan.py), 15_angles (slope rewritten; angles-hole, -muons, -slope refereed; -rest, -hole-d not).
+ data/second.json: parts_A, parts_C from parts9.csv through export_second.py. Old versions in page_before/.
+SCRIPTS a1 a5 a6 a7 (A; a2, a3 are first tries, a2 uses a wrong subtraction, do not use), b1 b3 (B), c2_yview c3b c4 c5 c6 (C). Tables dtfit.csv parts9.csv slope.csv. Copied tables were deleted: cb/ext.py and cl/early.py make them again.

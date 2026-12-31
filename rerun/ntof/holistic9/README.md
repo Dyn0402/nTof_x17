@@ -10,9 +10,9 @@ and the rewritten December page (`../overview_2026-12-27/`). Each role has `role
 | `life9`, refereed by `reflife` | Constants under the ¹²B curve, bar C1 | Pair level too low (3.5 instead of 5.3 Hz), ⁸Li too high. **Half-life 20.40 ± 0.20 ms** (was 20.25 ± 0.21; `life9` alone 20.52 ± 0.23). C1's cosmic gain is 11 % higher in beam; no published number moves |
 | `gainmem`, refereed by `refgain` | Does the gas gain remember the beam? | **Yes.** 18 / 15 / 15 % (A / C / D) lower after hours of beam, recovers in 4–10 h, falls in 1–2 h, driven by the protons. `q_rel` absorbs it in beam runs. Beam-off charges are not corrected |
 | `jura`, refereed by `refjura` | Are muons missing below the Jura? | **Yes**, along the real skyline (χ² 72–81 for 90 cells; 119–130 flat; 188–196 none). It confirms the axes. A–C pair expectation unchanged |
-| `colbias` | Jumps of the electron pointing in chamber C | Tracks lost on dead strips, not angle errors. Do not change the angle map. The width of about 4.5 mm stays |
-| `close2` | Close second tracks in A, early ones in C, X-ray points | No real excess (χ² 23 → 11 for 7 bins); the early C − A difference is mostly the subtraction; X-ray points agree in A (`geant` S-10 was wrong) |
-| `hvscan` | Response against mesh voltage | Gain × 2 per 20 ± 1 V; at the production voltage 98 / 95 / 93 % (A / C / D) of the late triggers at higher voltage; recovery after the flash gets much slower with voltage |
+| `colbias`, refereed by `refdet9` | Jumps of the electron pointing in chamber C | Tracks lost on dead strips, not angle errors. Do not change the angle map. The width of about 4.5 mm stays. The slope of 4–5 mm is a local difference of 1–3 mm, not a shift of the source |
+| `close2`, refereed by `refdet9` | Close second tracks in A, early ones in C, X-ray points | No real excess (χ² 23 → 11 for 7 bins); the early C − A difference is mostly the subtraction; X-ray points agree in A (`geant` S-10 was wrong). Early second tracks at 8–10 ms: A 0.54 ± 0.05 %, C 0.58 ± 0.16 %; captures 0.73 ± 0.13 of Geant4 |
+| `hvscan`, refereed by `refdet9` | Response against mesh voltage | Gain × 2 per 20 ± 1 V; at the production voltage 98 / 95 / 93 % (A / C / D) of the late triggers at higher voltage; recovery after the flash gets much slower with voltage |
 | `wallcal` | Position along the SiPM bars | One calibration per bar: wall C 91 → 67 mm (`ntof_scint_stack/wall_bars.py`). Walls off for 19.3 h on 12–22 July, no published number biased |
 
 ## Late roles
