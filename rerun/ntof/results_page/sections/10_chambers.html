@@ -1,0 +1,136 @@
+<!--{"title":"The Micromegas chambers in the beam","short":"Chambers","group":"Detectors","summary":"How the four chambers performed at n_TOF, and from when after the flash each one can be used"}-->
+<h1>The Micromegas chambers in the beam</h1>
+<p class="lead">Chambers A and C find tracks from 2 to 3 ms after the γ flash in small proton pulses and from 6 to 7 ms in large ones. Chamber D works from about 20 ms, and chamber B gave usable tracks in 62 of its 272 hours of beam. A track angle is measured to about 14 to 16 mrad, and roughly half of the extra width of the tracks at the target is explained by known effects.</p>
+{{ONPAGE}}
+{{RESULTS}}
+
+<h2 id="chambers-track">How a track is reconstructed</h2>
+<p>Each arm of the set-up has one Micromegas chamber of 40 × 40 cm² with a drift gap of nearly 3 cm. An electron that crosses the gap ionises the gas (argon with 10 % isobutane). The freed charge drifts to the readout, where it is amplified and collected on strips in two directions. We call these directions x (horizontal) and y (vertical, up). The charge from the far side of the gap arrives later. The arrival time therefore tells the depth, and one chamber alone measures a position and a direction.</p>
+<p>The direction comes from the recorded waveforms of all strips together. We compute the waveforms that a straight track would give, including the diffusion in the gas and the sharing of charge between strips, and we adjust the track until they agree with the recorded ones. We do not use the time of the first signal on each strip for this. Such a time mixes charge from several depths, and it makes the measured angle too steep. The strip times are only used to find where a track candidate is.</p>
+<p>The fit gives a speed along the strips. The drift velocity turns this speed into an angle. A last correction map is taken from cosmic muons that cross chambers A and C.</p>
+<p>A track is called good when the fit is good in both views, when its angle to the chamber axis is below about 27° (|tan θ| &lt; 0.5) in each view, and when the voltage was on. The current tables contain 7.0 million good tracks from the production runs with beam.</p>
+<div class="scroll"><table>
+<tr><th>good tracks in beam pulses</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>at all times after the flash</td><td>2 749 000</td><td>383 000</td><td>2 432 000</td><td>1 423 000</td></tr>
+<tr><td>later than 26 ms</td><td>1 450 000</td><td>195 000</td><td>1 187 000</td><td>956 000</td></tr>
+</table></div>
+<p>The second line is the safer one. At early times a part of the good tracks of chamber D and some of the good tracks of A and C are false, as shown <a href="#chambers-false">below</a>.</p>
+
+<h2 id="chambers-early">Recovery after the γ flash</h2>
+<p>Every proton pulse starts with a flash of γ rays and fast particles. The flash puts a large charge on the strips, and some channels then give no signal for a while. The efficiency right after the flash is therefore low, and it has to be known before any early rate can be quoted.</p>
+<p>We measure it relative to late times. The channels that are blocked at a given time can be seen directly, because a blocked channel shows almost no noise. The pattern of blocked channels is the same from run to run. From it, and from the tracks behind which the scintillators fired, we get the share of tracks that is still found.</p>
+<figure><h4>Chambers A and C recover by about 12 ms after the flash, chamber D only by about 25 ms</h4><p class="sub">Tracks found, relative to the same chamber at late times, against time after the flash. Beam pulses of the production runs. The bars are the total errors.</p>
+<div class="two"><div><p class="pt">Large (dedicated) pulses, about 7 × 10¹² protons</p><div class="chart" data-chart="chambers/eff_ded"></div></div><div><p class="pt">Small (parasitic) pulses</p><div class="chart" data-chart="chambers/eff_par"></div></div></div>
+<figcaption>In large pulses chamber A finds half of the tracks at about 7 ms and chamber C at about 6 ms. In small pulses the same point is reached near 2 ms. Chamber D is shown from 18 ms on, because before that time its tracks are mostly false.</figcaption></figure>
+<p>The errors are 6 to 7 % between about 6 and 9 ms, and 3 to 4 % after 13 ms. These numbers are relative. They do not say which share of all electrons a chamber finds at late times. They hold for tracks that belong to the trigger, and they do not contain the triggers that the data acquisition lost.</p>
+<p>The recovery takes longer when the pulse has more protons, and longer when the amplification voltage is higher. Chamber D is slow most likely because its gas gain is higher than that of A and C. This is an inference, and it does not explain every strip of D.</p>
+
+<h3 id="chambers-false">False tracks at early times</h3>
+<p>Shortly after the flash the chambers also find tracks that are not there. The SiPM wall stands directly behind each chamber, and an event is only recorded when a wall and a plastic behind it have fired together. The electron that made the trigger therefore always has a wall signal. The share of tracks without a wall signal behind them therefore shows how clean the sample is.</p>
+<figure><h4>At late times 1 % of the tracks have no wall signal, but shortly after a large pulse more than half have none</h4><p class="sub">Share of good tracks without a signal in the SiPM wall of the same arm, against time after the flash. Logarithmic scale.</p>
+<div class="two"><div><p class="pt">Large pulses</p><div class="chart" data-chart="chambers/nowall_ded"></div></div><div><p class="pt">Small pulses</p><div class="chart" data-chart="chambers/nowall_par"></div></div></div>
+<figcaption>The share falls from about 70 % to 1 %. Not all of these tracks are false. The rate of captures in the target is highest near 5 to 7 ms, and a second real electron that is too far in time from the trigger also has no wall signal. This can explain the bump in small pulses. In large pulses before 8 ms, however, unusually many of these tracks are perpendicular to the chamber, which is the sign of a false track.</figcaption></figure>
+<p>For this reason an early analysis has to ask for the wall signal in the group of bars that the track points to. After this requirement, 4 % (A) and 7 % (C) of the tracks at 7 to 8 ms in large pulses still point to a different group than the one that fired. From 8 ms (A) and 9 ms (C) on, large and small pulses give the same share.</p>
+
+<h2 id="chambers-when">From when each chamber can be used</h2>
+<p>The table collects the times that follow from the two subsections above. "Tracks" means that single tracks with a matching wall signal can be used, for example for positions and angles. "Rates" means that the number of tracks can be corrected with the efficiency table. The last column is the time after which no correction is needed at the level given.</p>
+<div class="scroll"><table>
+<tr><th>chamber</th><th>pulses</th><th>tracks from</th><th>rates with the table from</th><th>no correction needed from</th></tr>
+<tr><td>A</td><td>large</td><td>7 ms</td><td>7 ms (6 to 7 %)</td><td>13 ms (3 to 4 %)</td></tr>
+<tr><td>A</td><td>small</td><td>3 ms</td><td>4 ms (6 %)</td><td>13 ms (3 %)</td></tr>
+<tr><td>C</td><td>large</td><td>6 ms</td><td>6 ms (6 to 7 %)</td><td>13 ms (3 to 4 %)</td></tr>
+<tr><td>C</td><td>small</td><td>2 ms</td><td>4 ms (6 %)</td><td>13 ms (3 %)</td></tr>
+<tr><td>D</td><td>both</td><td>20 ms</td><td>22 ms (3 %)</td><td>26 ms (3 %)</td></tr>
+<tr><td>B</td><td>both</td><td colspan="3">only while its cathode is charged, first track only. The early efficiency is not measured.</td></tr>
+</table></div>
+<p>In large pulses about 2 % too many tracks remain at 8 to 10 ms after the correction. The number is inside the error, but it has the same sign in A and C.</p>
+
+<h2 id="chambers-noise">Noise and dead channels</h2>
+<h3 id="chambers-noise-step">The noise doubled on 23 July</h3>
+<p>All channels of a readout chip move up and down together. This common part is subtracted for each time sample. What is left is the noise that decides how small a signal can be seen. We follow it with the pedestal runs, which record the channels without beam.</p>
+<figure><h4>The channel noise doubled in all chambers on 23 July and stayed there</h4><p class="sub">Noise per channel after the common part is removed, x view of the four chambers, in 56 pedestal runs. The shaded range is the production period.</p><div class="chart" data-chart="chambers/noise"></div>
+<figcaption>The step came between two pedestal runs on 23 July, when a clock setting of the readout was changed. The eight readout boards rose by factors of 1.7 to 2.5, and the common part changed by at most 25 %. The threshold rose with the noise. All production runs are on the noisy side.</figcaption></figure>
+<p>Amplitudes, thresholds and rates from before and after 23 July should therefore not be put together. Chamber A also had a common part that was 3.3 times larger between 21 and 27 July. This part is subtracted, but it covers the first production run.</p>
+<h3 id="chambers-dead">Dead channels</h3>
+<div class="scroll"><table>
+<tr><th>dead strips out of 512, x / y view</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>before the access of 27 July</td><td>67 / 32</td><td>10 / 34</td><td>41 / 15</td><td>157 / 86</td></tr>
+<tr><td>after the access of 27 July</td><td>1 / 35</td><td>8 / 24</td><td>38 / 21</td><td>154 / 61</td></tr>
+</table></div>
+<p>Chamber A lost a whole connector of 64 strips in x from 22 to 27 July, which covers the first production run. The connector was repaired in the access. Chamber D has by far the most dead strips. In its worst part, between x = 0 and 60 mm, it finds only 9 to 13 % of the tracks that the neighbouring parts find.</p>
+<p>The fit treats the charge on a dead strip as unknown and not as zero. A track next to a dead strip therefore keeps a correct position. The table lists strips that never work. Strips that are blocked only after the flash are part of the efficiency above.</p>
+
+<h2 id="chambers-voltage">Response against voltage</h2>
+<!-- PLACE FOR THE LEAD: response against voltage (role hvscan, round 9). Nothing written here yet on purpose. -->
+
+<h2 id="chambers-gas">Gas gain and drift velocity</h2>
+<h3 id="chambers-gain">Gas gain</h3>
+<p>The charge of a track depends on the gas gain, which changes with the pressure and the temperature in the hall and with the position on the chamber. We correct the charge in three steps. The first step is one factor for each acquisition of a few minutes, the second is a map with 8 mm cells, and the third is the time since the flash.</p>
+<p>From one acquisition to the next, the gain of A, C and D moved by about ±4 %, with extremes near ±10 %. The gain just after the flash is lower than at 45 ms by 7 % (A) and 4 % (C) at 3 ms, and by 1 to 2 % at 15 ms. The corrections make the charge spectrum narrower.</p>
+<div class="scroll"><table>
+<tr><th>spread of the track charge (68 % half width of ln Q)</th><th>A</th><th>C</th><th>D</th></tr>
+<tr><td>before the corrections</td><td>0.395</td><td>0.469</td><td>0.871</td></tr>
+<tr><td>after the corrections</td><td>0.357</td><td>0.373</td><td>0.420</td></tr>
+</table></div>
+<p>In A and C the corrected charge is flat with run and hour of the day to 0.2 %. In chamber D the region x = 0 to 48 mm lost 23 ± 4 % of its gain from run 133 on.</p>
+<h3 id="chambers-velocity">Drift velocity</h3>
+<p>The drift velocity is needed to turn times into angles. We measure it in the beam data themselves. The signal of a track lasts from the arrival of the nearest charge to the arrival of the farthest charge. This duration is the length of the gap divided by the drift velocity.</p>
+<figure><h4>The drift velocity changes by 5 % in chamber A and by 14 % in chamber C, and both chambers move together</h4><p class="sub">Drift velocity in beam pulses against date. Points are means over 6 hours. The lines are the smooth curves that the reconstruction uses.</p><div class="chart" data-chart="chambers/velocity"></div>
+<figcaption>All chambers get the same gas and were set to the same drift voltage of 700 V. Even so, C is slower than A and swings about three times more. Chamber D follows C. The absolute scale of A and C is fixed with cosmic muons that cross both chambers.</figcaption></figure>
+<p>The changes follow the humidity outside and the temperature in the hall. A small amount of water vapour that enters the gas is the most likely cause. This is an inference, because the water in the gas was not measured. A prediction for acquisitions that were left out of the fit is right to 1.1 % (A), 1.4 % (C) and 3.3 % (D). The absolute velocity of D has no independent check of the same quality. Muon lines give about 29.6 µm/ns for D, close to the 29.8 µm/ns of C.</p>
+<p>The detailed work is in the notes on the <a href="ntof-drift-velocity.html">drift velocity at n_TOF</a> and on the <a href="ntof-pedestal-stability.html">stability of the pedestals</a>.</p>
+<h3 id="chambers-gap">Drift gaps</h3>
+<p>The length of the drift gap can be measured from cosmic muons. A muon that crosses the whole gap at a known angle leaves a projection on the strips that is proportional to the gap.</p>
+<div class="scroll"><table>
+<tr><th>drift gap at n_TOF</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>measured [mm]</td><td>27.7</td><td>not measurable</td><td>29.1</td><td>26.7</td></tr>
+<tr><td>statistical error [mm]</td><td>0.04</td><td>–</td><td>0.06</td><td>0.2</td></tr>
+</table></div>
+<p>The systematic error is 0.6 to 1 mm and is similar for all chambers. The gap of D is therefore really shorter than that of C. In D it also differs between the two halves of the chamber, with 27.4 mm on one side and 25.4 mm on the other. A foil of the drift cathode that sits closer to the mesh, and slightly tilted or bent, explains this best. The voltage, the velocity and the loss of charge in the gas were tested as other causes and do not explain it. The position of the foil itself was not measured.</p>
+
+<h2 id="chambers-angle">How well the direction is measured</h2>
+<h3 id="chambers-angle-muons">Angle error from muons</h3>
+<p>Cosmic muons that cross chambers A and C give two measurements of the same straight line. The position of the two points defines the true direction to a few mrad, so the angle from each chamber alone can be compared with it.</p>
+<figure><h4>The angle error grows with the angle, and it is larger in the data than in the simulation</h4><p class="sub">68 % half width of the difference between the angle measured by one chamber and the line through both chambers, x view, runs without beam. Open points: simulated muons with simulated electronics, reconstructed in the same way.</p>
+<div class="two"><div><p class="pt">Chamber A</p><div class="chart" data-chart="chambers/angle_A"></div></div><div><p class="pt">Chamber C</p><div class="chart" data-chart="chambers/angle_C"></div></div></div>
+<figcaption>Averaged over all angles the error in x is 14.0 mrad in A and 16.4 mrad in C. In y it is 15.4 and 19.9 mrad. The simulation gives 11.2 and 8.7 mrad in x. We do not know the origin of this difference.</figcaption></figure>
+<p>The same measurement with 321 muons during beam runs gives 13.6 ± 0.6 mrad (A) and 15.8 ± 0.7 mrad (C) in x. The beam therefore does not make the angle worse later than 8 ms after the flash.</p>
+<p>Electrons of a few MeV are not straight lines. They scatter in the gas of the chamber. We passed simulated electrons from ¹²B decays above 4 MeV through the simulated electronics. After the muon error and the plain scattering are taken out, 10.8 ± 0.7 mrad (A) and 7.9 ± 0.8 mrad (C) remain. This extra error belongs to electrons and cannot be seen with muons.</p>
+<h3 id="chambers-pointing">Width of the tracks at the target</h3>
+<p>When the tracks of beam events are extended back to the ³He capsule, 68 % of them pass within 16.9 mm (A), 18.7 mm (C) and 18.1 mm (D) of it. Geant4 with perfect chambers gives a narrower distribution. We compare the two and ask which known effects fill the difference.</p>
+<figure><h4>The known errors explain about half of the missing width, and 4.3 to 4.7 mm are left</h4><p class="sub">Width that has to be added in quadrature to the simulation of ¹²B electrons to reach the data. From left to right, more effects are included in the simulation.</p><div class="chart" data-chart="chambers/pointing"></div>
+<figcaption>With the angle error of muons and electrons included, 4.5 mm (A), 4.3 mm (C) and 4.7 mm (D) remain. The error is about 0.25 mm from statistics and 0.7 mm from the energy scale and the tails. The last step assumes that the ¹²B sits evenly around the carbon-fibre shell of the capsule instead of on the side that the beam hits.</figcaption></figure>
+<p>In variance, the known chamber errors explain 50 %, 56 % and 50 % of the missing width. The place of the beam on the capsule is the most likely reason for a part of the rest. Another part must come from the reconstruction itself, because the missing width differs from column to column of a chamber. In A and D it is largest for tracks that hit the chamber at a right angle. The scattering in Geant4 is not the reason. It agrees with an independent calculation to 1.5 %.</p>
+
+<h2 id="chambers-b">Chamber B had an open cathode contact</h2>
+<p>The lead that brings the voltage to the drift cathode of chamber B had an open contact. The cathode was only charged when a spark crossed the contact. This happened 666 times in 272 hours. Between two sparks the cathode lost its voltage, and the drift velocity fell with it.</p>
+<figure><h4>After each spark the cathode of chamber B loses half of its voltage within minutes</h4><p class="sub">Cathode voltage of chamber B, computed from the measured drift velocity, against the time since the last recharge. The colours are classes of the leakage current on the mesh side of the chamber.</p><div class="chart" data-chart="chambers/b_cathode"></div>
+<figcaption>A spark brings the cathode to 660 to 690 V. With a leakage current of 1 to 3 µA half of the voltage is gone after 1.3 to 2.2 minutes. With almost no leakage this takes about 9 minutes.</figcaption></figure>
+<p>We sort the time by the drift velocity and correct the angles with the velocity of each moment. Three classes are usable. They add up to 62 of the 272 hours.</p>
+<div class="scroll"><table>
+<tr><th>class</th><th>drift velocity [µm/ns]</th><th>hours</th><th>clean tracks after 25 ms</th></tr>
+<tr><td>I</td><td>above 24</td><td>7.5</td><td>33 000</td></tr>
+<tr><td>II</td><td>14 to 24</td><td>20.5</td><td>79 000</td></tr>
+<tr><td>III</td><td>8 to 14</td><td>33.8</td><td>86 000</td></tr>
+</table></div>
+<p>Chamber B sees fewer tracks per trigger in the slow classes (0.72, 0.68 and 0.51 for I, II and III). Its angles spread more than those of A (0.083 to 0.10 in tan θx around the direction to the capsule, against 0.067). The angle scale in x is set with the position of the capsule, and on pulses that were not used for this it is right to 1 to 2 %. A check with particles that cross B and D does not use the capsule. It gives 0.85 to 0.99 of the expected angle, so an error of 5 to 10 % is not excluded. The charge in B is too weak to search for a second track, so B gives the first track only.</p>
+
+<h2 id="chambers-d">Chamber D oscillates</h2>
+<p>All channels of chamber D pick up an oscillation with a period of 350 to 375 ns. It is a common signal, so the subtraction of the common part normally removes it. After the flash, however, many channels are blocked. The common part was then computed from blocked and working channels together, and the subtraction left waves on the working channels. The search took these waves for tracks.</p>
+<figure><h4>The repair of chamber D removes most of the false tracks between 18 and 24 ms</h4><p class="sub">Share of good tracks of chamber D without a wall signal behind them, large pulses, before and after the repair. Logarithmic scale.</p><div class="chart" data-chart="chambers/d_repair"></div>
+<figcaption>With the common part taken only from working channels, the share falls from 67 % to 7 % at 20 to 21 ms and from 23 % to 3 % at 22 to 23 ms. After 30 ms nothing changes.</figcaption></figure>
+<p>The repair covers 18 to 30 ms. Before 18 ms too few channels work, and we do not use chamber D there. Between 21 and 26 ms the repaired chamber finds 4 to 13 % fewer tracks than its working channels should give. The cause is open. The efficiency table already contains this loss.</p>
+
+<h2 id="chambers-limits">What these results do not show</h2>
+<ul>
+<li>We have no absolute efficiency of a chamber in the beam. All efficiencies on this page are relative to late times of the same chamber.</li>
+<li>The angle error is measured for muons in A and C only. For D and B it is estimated from the width of the tracks at the target.</li>
+<li>The 4.3 to 4.7 mm of missing width have no proven cause.</li>
+<li>The chambers show the direction of an electron but not the sign of its charge, because there was no magnetic field.</li>
+</ul>
+<details class="more"><summary>What was superseded</summary><ul>
+<li>Drift gaps: 26.6 (A), 27.7 (C) and 25.8 mm (D) became 27.7, 29.1 and 26.7 mm, because the distance of the chambers to the target was corrected to 239.6 and 239.1 mm.</li>
+<li>Angle error of C in x: 16.9 mrad became 16.4 mrad after an independent check with its own code.</li>
+<li>Missing width after the muon error: "about 5 mm" became 4.5, 4.3 and 4.7 mm, because electrons have an extra error that muons do not have.</li>
+<li>Chamber D before 24 ms: the old tables were mostly false tracks there. The repaired tables can be used from 20 ms.</li>
+</ul></details>

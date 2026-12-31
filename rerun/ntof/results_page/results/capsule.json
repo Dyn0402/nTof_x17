@@ -1,0 +1,54 @@
+[
+ {
+  "id": "capsule-height",
+  "quantity": "Height of the capsule",
+  "value": "30 to 40 mm below the drawn place",
+  "compare": "drawn place (three chambers agree)",
+  "status": "info",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic8/README.md",
+  "anchor": "capsule-image"
+ },
+ {
+  "id": "capsule-axis",
+  "quantity": "Axis of the capsule",
+  "value": "15 mm to the south and 10 mm to the west, about ± 2 mm",
+  "compare": "middle of the chambers",
+  "status": "info",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic8/README.md",
+  "anchor": "capsule-place"
+ },
+ {
+  "id": "capsule-lean",
+  "quantity": "Lean of the capsule",
+  "value": "7° to 9°",
+  "compare": "0° as drawn",
+  "status": "info",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic7/README.md",
+  "anchor": "capsule-place"
+ },
+ {
+  "id": "capsule-beam",
+  "quantity": "Centre of the slow beam from the capsule axis",
+  "value": "8.5 ± 1.9 mm north, 5.2 ± 1.7 mm east",
+  "status": "info",
+  "kind": "inferred",
+  "refereed": true,
+  "source": "rerun/ntof/holistic7/README.md",
+  "anchor": "capsule-beam",
+  "compare": "0 for a centred capsule"
+ },
+ {
+  "id": "capsule-share",
+  "quantity": "Share of the slow beam absorbed in ³He",
+  "value": "0.363 ± 0.056",
+  "compare": "two independent calculations agree",
+  "status": "info",
+  "kind": "simulated",
+  "refereed": true,
+  "source": "rerun/ntof/holistic7/roles/absnum/final_caps.csv",
+  "anchor": "capsule-beam"
+ }
+]

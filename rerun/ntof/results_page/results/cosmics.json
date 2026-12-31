@@ -1,0 +1,8 @@
+[
+{"id":"cosmics-angle","quantity":"Angle error of one chamber for muons, x direction, 68 % half width","value":"14.0 ± 0.1 mrad (A), 16.4 ± 0.1 mrad (C)","compare":"11.2 and 8.7 mrad simulated","status":"open","kind":"measured","refereed":true,"source":"rerun/ntof/holistic8/README.md","anchor":"cosmics-error"},
+{"id":"cosmics-beam","quantity":"The same during beam runs, later than 8 ms after the flash","value":"13.6 ± 0.6 mrad (A), 15.8 ± 0.7 mrad (C)","compare":"14.0 and 16.4 mrad without beam","status":"agrees","kind":"measured","refereed":true,"source":"rerun/ntof/holistic8/README.md","anchor":"cosmics-error"},
+{"id":"cosmics-life","quantity":"Mean life of muons that stop in the plastic bars","quantity_short":"Mean life of stopped muons","value":"2.02 ± 0.15 µs","compare":"about 2.1 µs in plastic","status":"agrees","kind":"measured","ratio":[0.96,0.89,1.03],"source":"work folder holistic2/lifetime/mu2.csv","anchor":"cosmics-stopped"},
+{"id":"cosmics-time","quantity":"Time error of one SiPM wall without beam","value":"0.52 to 0.64 ns","compare":"—","status":"info","kind":"measured","source":"ntof_cosmics/results/ac_tof/beamoff_summary.csv","anchor":"cosmics-time"},
+{"id":"cosmics-rate","quantity":"Trigger rate from cosmic muons, all four arms","value":"23.5 ± 0.15 per second","compare":"—","status":"info","kind":"measured","source":"work folder holistic/yields","anchor":"cosmics-triggers"},
+{"id":"cosmics-share","quantity":"Share of cosmic muons among the beam triggers later than 25 ms / 60 ms","value":"3.4 % / 7 %","compare":"—","status":"info","kind":"measured","source":"rerun/ntof/results_page/export_cosmics.py","anchor":"cosmics-triggers"}
+]

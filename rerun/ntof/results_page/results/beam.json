@@ -1,0 +1,74 @@
+[
+ {
+  "id": "beam-flux",
+  "quantity": "Neutrons per full pulse, 1 to 20 ms",
+  "value": "5.1 × 10⁶ ± 7 %",
+  "compare": "published flux of 2021, times 0.96 (thermal) or 0.98",
+  "status": "info",
+  "kind": "inferred",
+  "source": "ear2_beam/flux.py",
+  "anchor": "beam-flux"
+ },
+ {
+  "id": "beam-height",
+  "quantity": "Height of the target above the spallation target",
+  "value": "19.65 ± 0.03 m",
+  "compare": "six bromine resonances in two runs agree",
+  "status": "info",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic3/README.md",
+  "anchor": "beam-height"
+ },
+ {
+  "id": "beam-metal",
+  "quantity": "Metal in the beam below the target",
+  "value": "4.1 mm of aluminium with 0.9 % of manganese",
+  "compare": "composition of an ordinary aluminium alloy",
+  "status": "info",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic3/README.md",
+  "anchor": "beam-material"
+ },
+ {
+  "id": "beam-profile",
+  "quantity": "Share of the beam inside a disc of 2 cm at 19.95 m",
+  "value": "0.351 (calculated)",
+  "compare": "0.355 (published measurement)",
+  "status": "agrees",
+  "kind": "simulated",
+  "source": "rerun/ntof/holistic7/README.md",
+  "anchor": "beam-profile"
+ },
+ {
+  "id": "beam-axes",
+  "quantity": "Turn between the beam file and our hall",
+  "value": "141.84°",
+  "compare": "140 ± 3° from public maps, and our data agree weakly",
+  "status": "agrees",
+  "kind": "inferred",
+  "refereed": true,
+  "source": "rerun/ntof/holistic7/README.md",
+  "anchor": "beam-axes"
+ },
+ {
+  "id": "beam-stability",
+  "quantity": "Change of the neutrons per proton between periods",
+  "value": "less than 0.4 %",
+  "compare": "constant",
+  "status": "agrees",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic2/roles/protons/drift.csv",
+  "anchor": "beam-stability"
+ },
+ {
+  "id": "beam-slow",
+  "quantity": "Neutrons that return from the hall after more than 1 ms",
+  "value": "about 0.6 × Geant4",
+  "compare": "1",
+  "status": "limit",
+  "kind": "inferred",
+  "refereed": true,
+  "source": "rerun/ntof/holistic5/README.md",
+  "anchor": "beam-slow"
+ }
+]

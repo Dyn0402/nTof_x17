@@ -1,0 +1,107 @@
+[
+ {
+  "id": "captures-tracks",
+  "quantity": "Capture tracks from the capsule, 3 to 16 ms, data / Geant4",
+  "value": "1.10 ± 0.22",
+  "compare": "1",
+  "status": "agrees",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic7/roles/absnum/ratio.csv",
+  "anchor": "captures-tracks",
+  "ratio": [
+   1.1,
+   0.88,
+   1.32
+  ],
+  "quantity_short": "Capture tracks, ³He capsule"
+ },
+ {
+  "id": "captures-constant",
+  "quantity": "Probability that this ratio is constant in time",
+  "value": "4 % (2 to 7 %), or 25 % with parasitic pulses",
+  "compare": "above 5 %",
+  "status": "open",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic8/README.md",
+  "anchor": "captures-tracks"
+ },
+ {
+  "id": "captures-hydrogen",
+  "quantity": "Captures on hydrogen in the bars with ³He, 3.6 to 11 ms, data / Geant4",
+  "value": "0.98 ± 0.02 (statistical), about 15 % in total",
+  "compare": "1",
+  "status": "agrees",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic5/README.md",
+  "anchor": "captures-hydrogen",
+  "ratio": [
+   0.98,
+   0.83,
+   1.13
+  ],
+  "quantity_short": "Hydrogen captures, ³He"
+ },
+ {
+  "id": "captures-hard-none",
+  "quantity": "Pulses of 3 to 7 MeV without target, 1 to 20 ms, data / Geant4",
+  "value": "1.58 ± 0.05 (statistical)",
+  "compare": "1",
+  "status": "limit",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic5/README.md",
+  "anchor": "captures-hard",
+  "ratio": [
+   1.58,
+   1.53,
+   1.63
+  ],
+  "quantity_short": "Hard pulses, no target"
+ },
+ {
+  "id": "captures-hard-b4c",
+  "quantity": "Pulses of 3 to 7 MeV with the B₄C disc, data / Geant4",
+  "value": "2.08 ± 0.06 (statistical)",
+  "compare": "1",
+  "status": "limit",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic5/README.md",
+  "anchor": "captures-hard",
+  "ratio": [
+   2.08,
+   2.02,
+   2.14
+  ],
+  "quantity_short": "Hard pulses, B₄C disc"
+ },
+ {
+  "id": "captures-hard-he",
+  "quantity": "Pulses of 3 to 7 MeV with the ³He capsule, data / Geant4",
+  "value": "about 2.4 (2.3 to 2.5)",
+  "compare": "1",
+  "status": "limit",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic8/README.md",
+  "anchor": "captures-hard",
+  "ratio": [
+   2.4,
+   2.3,
+   2.5
+  ],
+  "quantity_short": "Hard pulses, ³He capsule"
+ },
+ {
+  "id": "captures-missing",
+  "quantity": "Hard pulses without explanation",
+  "value": "43 % (no target), 56 % (B₄C), 68 % (³He)",
+  "compare": "0 %",
+  "status": "limit",
+  "kind": "inferred",
+  "refereed": false,
+  "source": "rerun/ntof/holistic8/README.md",
+  "anchor": "captures-shape"
+ }
+]

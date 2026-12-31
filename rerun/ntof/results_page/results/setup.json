@@ -1,0 +1,7 @@
+[
+{"id":"setup-protons","quantity":"Protons on target with the ³He capsule in the beam","value":"3.01 × 10¹⁸, of which 1.83 × 10¹⁸ in the production","compare":"—","status":"info","kind":"measured","source":"rerun/ntof/results_page/export_setup.py","anchor":"setup-recorded"},
+{"id":"setup-triggers","quantity":"Triggers recorded during beam","value":"36.4 million, of which 25.9 million in the production","compare":"—","status":"info","kind":"measured","source":"rerun/ntof/results_page/export_setup.py","anchor":"setup-recorded"},
+{"id":"setup-joined","quantity":"Beam pulses joined with the n_TOF data, where n_TOF was recording","value":"279,938 of 279,972 (99.99 %)","compare":"—","status":"info","kind":"measured","source":"dylan-cern-site/data/x17-match.json","anchor":"setup-match"},
+{"id":"setup-noise","quantity":"Increase of the strip noise on 23 July","value":"factor 2.0 in all chambers","compare":"1 (no change)","status":"info","kind":"measured","source":"ntof_pedestal_qa/README.md","anchor":"setup-changes"},
+{"id":"setup-usable","quantity":"Time after a large pulse at which the chambers reach 90 % of their late efficiency","value":"about 11 ms (A, C), about 24 ms (D)","compare":"—","status":"info","kind":"measured","source":"rerun/ntof/pass2/r5/cal/early_efficiency.csv","anchor":"setup-when"}
+]

@@ -1,0 +1,107 @@
+[
+ {
+  "id": "pairs-x17",
+  "quantity": "X17 pairs accepted in the recorded data, 8 to 76 ms, all combinations",
+  "value": "0.000018 (0.013 made)",
+  "compare": "1 capture in 19,000 is assumed to make an X17. No search is possible and no limit is given",
+  "status": "info",
+  "kind": "simulated",
+  "refereed": true,
+  "source": "rerun/ntof/holistic7/roles/absnum/FINDINGS.txt",
+  "anchor": "pairs-x17"
+ },
+ {
+  "id": "pairs-captures",
+  "quantity": "Captures n + ³He → ⁴He with photon or pair in the live time, 8 to 76 ms",
+  "value": "251 (a second calculation gives 247)",
+  "compare": "—",
+  "status": "info",
+  "kind": "simulated",
+  "refereed": true,
+  "source": "rerun/ntof/holistic7/roles/absnum/FINDINGS.txt",
+  "anchor": "pairs-x17"
+ },
+ {
+  "id": "pairs-acceptance",
+  "quantity": "Acceptance for X17 decays per 1000",
+  "value": "1.0 ± 0.1 (A–C), 3.8 to 4.1 (all combinations)",
+  "compare": "—",
+  "status": "info",
+  "kind": "simulated",
+  "refereed": true,
+  "source": "rerun/ntof/holistic5/roles/pairs3/FINDINGS.txt",
+  "anchor": "pairs-x17"
+ },
+ {
+  "id": "pairs-neigh",
+  "quantity": "Neighbour pairs, vertex within 20 mm of the axis",
+  "quantity_short": "Neighbour pairs at the capsule",
+  "value": "35 seen",
+  "compare": "39 ± 2.5 expected (41.6 ± 2.5 with the smaller angle error), 10 % common error",
+  "status": "agrees",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic8/README.md",
+  "anchor": "pairs-neighbours",
+  "ratio": [
+   0.9,
+   0.71,
+   1.09
+  ]
+ },
+ {
+  "id": "pairs-far",
+  "quantity": "Neighbour pairs, vertex 60 to 150 mm from the axis",
+  "quantity_short": "Neighbour pairs, 60 to 150 mm",
+  "value": "117 seen",
+  "compare": "81.5 ± 9 expected. About 2 standard deviations if all distances are tested together",
+  "status": "open",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic6/roles/ref6a/FINDINGS.txt",
+  "anchor": "pairs-far",
+  "ratio": [
+   1.44,
+   1.23,
+   1.64
+  ]
+ },
+ {
+  "id": "pairs-ac",
+  "quantity": "A–C pairs, 129° to 164.5°, vertex within 20 mm",
+  "quantity_short": "A–C pairs in the X17 region",
+  "value": "28 seen",
+  "compare": "35.9 ± 3.7 expected",
+  "status": "agrees",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic5/README.md",
+  "anchor": "pairs-ac",
+  "ratio": [
+   0.78,
+   0.61,
+   0.95
+  ]
+ },
+ {
+  "id": "pairs-ipc",
+  "quantity": "Internal pairs per 1000 captures of slow neutrons in ³He",
+  "value": "4.7 (E0 makes about 22 %)",
+  "compare": "—",
+  "status": "info",
+  "kind": "simulated",
+  "source": "sept26_prelim_analysis/ipc_channels.py",
+  "anchor": "pairs-ipc"
+ },
+ {
+  "id": "pairs-early",
+  "quantity": "X17 pairs accepted with perfect data taking at all neutron energies, ATOMKI strength",
+  "value": "0.24, on 12 to 25 internal pairs and about 3500 accidental pairs",
+  "compare": "—",
+  "status": "info",
+  "kind": "simulated",
+  "refereed": false,
+  "source": "work folder holistic8/early/FINDINGS.txt",
+  "anchor": "pairs-early"
+ }
+]

@@ -1,0 +1,86 @@
+<!--{"title":"Other targets and earlier tests","short":"Other targets and earlier tests","group":"Other data","summary":"The runs with other targets and the three earlier tests confirm the aluminium activity, the ¹²B electrons and the unexplained early hard pulses without any ³He in the beam."}-->
+<h1>Other targets and earlier tests</h1>
+<p class="lead">Before the ³He runs we had short runs in July with no target and with other targets, and three tests in November 2025, February 2026 and May 2026. They confirm three results of the ³He runs with independent data. Aluminium captures leave a measurable activity, the late electrons come from ¹²B, and hard pulses appear in the first 20 ms even with an empty capsule. None of these data can contain a usable number of electron–positron pairs.</p>
+{{ONPAGE}}
+{{RESULTS}}
+
+<h2 id="targets-list">The campaigns</h2>
+<div class="scroll"><table>
+<tr><th>When</th><th>Set-up</th><th>In the beam</th><th>What we use it for</th></tr>
+<tr><td>November 2025</td><td>Small test boards of the chamber type at 20 cm and 5 cm from the beam pipe, first SiPM wall</td><td>No target, empty capsule, capsule with ³He, lead, gold</td><td>²⁸Al activity, γ flash per proton</td></tr>
+<tr><td>February 2026</td><td>One large chamber at 20 cm and 55 cm, one plastic bar, one SiPM wall</td><td>Empty capsule, thin B₄C, lead, no target, plastic cap on the beam pipe</td><td>¹²B and ⁸Li decays up to 9 s, γ flash with six gases</td></tr>
+<tr><td>9 to 18 May 2026</td><td>Two chambers, one SiPM wall with an aluminium sheet at its rear, two plastic plates of 1 cm</td><td>Empty capsule, B₄C disc of 2.5 mm (for most of its time beside the beam)</td><td>Early hard pulses without ³He, ¹²B</td></tr>
+<tr><td>2 to 10 July 2026</td><td>Full set-up with four arms</td><td>No target</td><td>Early hard pulses, commissioning</td></tr>
+<tr><td>10 to 14 July 2026</td><td>Full set-up</td><td>A target of the MArEx group, on strings</td><td>Not used, because the target was possibly not in the beam</td></tr>
+<tr><td>14 to 15 July 2026</td><td>Full set-up</td><td>B₄C disc of 2.5 mm, 2.2 × 10¹⁶ protons</td><td>Early hard pulses, ¹²B</td></tr>
+<tr><td>From 15 July 2026</td><td>Full set-up</td><td>³He capsule, 1.7 × 10¹⁸ protons</td><td>All other sections of this page</td></tr>
+</table></div>
+
+<h2 id="targets-july">July runs with B₄C and without target</h2>
+<p>B₄C is boron carbide. Its boron absorbs slow neutrons and mostly gives a photon of 0.48 MeV and two heavy fragments. In rare cases it captures the neutron and gives photons of up to 11.5 MeV, which can also be replaced by an internal pair. We therefore calculated if the night with B₄C could show such pairs.</p>
+<p>It cannot. The simulation gives about 400 such captures per pulse of 7 × 10¹² protons and 1.6 internal pairs per pulse. The electrons of these pairs have too little energy to reach the plastic scintillators. In the whole exposure we expect 0.03 selected pairs. The details are in the note on the <a href="b4c-target-pairs.html">B₄C target</a>. Its result does not depend on the later corrections, because even a change by a factor of ten would not give one visible pair. Its values for ³He were made before the correction of the beam and should not be used.</p>
+<p>The runs with B₄C and without target are useful for two other questions.</p>
+<ul>
+<li><b>¹²B.</b> The disc contains carbon, and fast neutrons make ¹²B in it as in the capsule. The measured number of ¹²B is 1.08 (0.80 to 1.45) times the prediction. For the ³He capsule the same ratio is 1.24 (0.93 to 1.64). Two different pieces of material therefore agree with the same calculation.</li>
+<li><b>Early hard pulses.</b> Between 1 and 20 ms the plastic scintillators see more pulses of 3 to 7 MeV than Geant4 predicts. The ratio is 1.6 without target, 2.1 with B₄C and about 2.4 with ³He. The effect is therefore present without any target. Its cause is not known.</li>
+</ul>
+
+<h2 id="targets-nov">November 2025: aluminium activity</h2>
+<p>When aluminium captures a neutron it becomes ²⁸Al, which decays with a half-life of 134.5 s and emits an electron. This decay appears between the proton pulses and continues when the beam stops. It counts the captures in the aluminium of the capsule without any track.</p>
+<figure><h4>The activity between the pulses has the half-life of ²⁸Al</h4>
+<p class="sub">Quality of a fit to the rate of particles between the proton pulses, for different assumed half-lives. Empty capsule, November 2025. The rate is described by a constant, the activity made by all earlier pulses and a short activity of 3 s. Small values mean a good fit.</p>
+<div class="chart" data-chart="targets/al28"></div>
+<figcaption>The best half-life is 130 s, with a range of 108 to 160 s. The known half-life of ²⁸Al is 134.5 s. The fit uses the changing intensity of the beam and its pauses.</figcaption></figure>
+<p>With the empty capsule we count 0.306 ± 0.013 decays of ²⁸Al per 10¹² protons. Without a target we count 0.012 ± 0.005. The activity therefore comes from the capsule. With the capsule that contained ³He we count 0.063 ± 0.020. This is not a measurement of the effect of the gas, because the two capsules were most likely different vessels. The one with ³He probably had no carbon fibre.</p>
+<figure><h4>The capsule increases the γ flash by half, lead and gold do not</h4>
+<p class="sub">Charge of the γ flash per proton in the test boards at 20 cm, divided by the charge without target. November 2025.</p>
+<div class="chart" data-chart="targets/flash"></div>
+<figcaption>The capsules give 1.5 to 1.6 times the charge without target. The lead and the gold sample give the same charge as no target within 3 %. Moving the boards from 20 cm to 5 cm increases the charge only by a factor 1.22 ± 0.02.</figcaption></figure>
+
+<h2 id="targets-feb">February 2026: ¹²B and a slower activity</h2>
+<p>In February many runs continued for seconds after the pulse. Behind the wall and one bar we can therefore follow the decays much longer than in July.</p>
+<div class="two"><div><figure><h4>The empty capsule alone gives ¹²B</h4>
+<p class="sub">Triggers of wall and bar with the empty carbon-fibre capsule, February 2026.</p>
+<div class="chart" data-chart="targets/feb12b"></div>
+<figcaption>From 30 ms on the data follow a constant and a decay with the known mean life of ¹²B. Before 30 ms captures add triggers.</figcaption></figure></div>
+<div><figure><h4>B₄C adds a decay with a life of about one second</h4>
+<p class="sub">Triggers of wall and bar with the B₄C target. The constant part and the ¹²B are subtracted.</p>
+<div class="chart" data-chart="targets/feb8li"></div>
+<figcaption>The line is ⁸Li with its known mean life of 1.21 s, with a fitted height. It includes the decays that remain from earlier pulses.</figcaption></figure></div></div>
+<p>Six sets of runs together give a mean life of 30.1 ± 1.3 ms for the fast part. The known value for ¹²B is 29.14 ms. No ³He was in the beam. The late electrons of July therefore do not need the gas.</p>
+<p>The slow part has a mean life of 1.2 ± 0.3 s. It follows the proton pulses, and it is strong with B₄C. The natural explanation is ⁸Li, which fast neutrons make in boron. Another possible nucleus, ⁶He, has a mean life of 1.16 s and cannot be separated. With B₄C we find 0.85 ± 0.16 decays of ⁸Li per decay of ¹²B. The calculation with the ENDF cross sections gives 1.1 to 1.2. A nuclear model of Geant4 (INCL) gives a value that is about five times too high.</p>
+<p>The ³He capsule contains almost no boron, so the ratio should be smaller there. In the July data we find 0.18 ± 0.03, and ENDF gives 0.14 for carbon.</p>
+
+<h2 id="targets-may">May 2026: hard pulses with an empty capsule</h2>
+<p>In May the carbon-fibre capsule was in the beam without gas. A B₄C disc was used too, but it was found on 15 May to be beside the beam. This accident is useful. The runs with the disc show what the hall and the beam pipe give without a target in the beam.</p>
+<figure><h4>The empty capsule gives five times more hard pulses than no target in the beam</h4>
+<p class="sub">Energy in the plastic plate behind chamber A and the SiPM wall, 1 to 19.9 ms, May 2026. The energy uses 7.0 mV per MeV, which is known to 11 %.</p>
+<div class="chart" data-chart="targets/may"></div>
+<figcaption>Above 3 MeV we count about 130 pulses per 7 × 10¹² protons with the capsule and 25 with the disc beside the beam. The scale error of 11 % changes the first number to between 97 and 170. The spectra change their slope between 2 and 3 MeV, where the photon of the neutron capture in hydrogen (2.2 MeV) ends.</figcaption></figure>
+<figure><h4>The capsule adds most pulses when the thermal neutrons arrive</h4>
+<p class="sub">Rate per proton with the capsule divided by the rate with the disc beside the beam, for two ranges of energy. Same plate as above.</p>
+<div class="chart" data-chart="targets/mayratio"></div>
+<figcaption>Both ratios are largest at 4 to 8 ms. Neutrons that arrive then have thermal energies. Soft and hard pulses therefore both come mostly from slow neutrons that the capsule scatters or captures.</figcaption></figure>
+<p>Above 3 MeV the measured number behind chamber A is 4.4 times the number in Geant4, with an uncertainty from 3.0 to 6.1. The early hard pulses that are missing in the simulation of July are therefore also missing in May, and they do not need ³He. We cannot say if the excess in May is larger than the one in July. The energy scale of the May plate is too uncertain, and the comparison has not been refereed. For the second plate the scale is not known, so we give no number.</p>
+<p>The dedicated and the parasitic pulses give the same rate per proton within 3 %. The late triggers contain 613 ± 39 decays of ¹²B. Their free mean life is 23.3 ± 3.0 ms, which is two standard deviations below 29.14 ms. Captures that are still present at 35 to 40 ms are a likely reason.</p>
+
+<h2 id="targets-sheet">The rear aluminium sheet of the SiPM walls</h2>
+<p>In May the SiPM wall had an aluminium sheet of 2 mm at its rear, between the wall and the plastic scintillator. The sheets were removed from all walls before the July runs. Such a sheet stops electrons with energies below about 1 to 2 MeV and lowers the number of coincidences between wall and plastic.</p>
+<p>The data agree with this history. A wall pulse is followed by a plastic pulse 0.53 to 0.60 times as often in May as in July (measured). Geant4 predicts a factor of 0.66 to 0.86 for the sheet alone. The other differences between the two set-ups can explain the rest. The comparison supports the removal of the sheet, but it does not prove it by itself.</p>
+
+<h2 id="targets-not">What cannot be concluded</h2>
+<ul>
+<li>The November runs do not measure the effect of the ³He gas, because the filled and the empty capsule were most likely different vessels.</li>
+<li>The February runs do not test the amount of ¹²B, because the mass of the empty capsule was not recorded.</li>
+<li>In February the scintillators themselves contain carbon and make ¹²B. On a table in the corner of the hall the wall still sees 0.27 ± 0.04 triggers of ¹²B per pulse, compared with 0.67 ± 0.04 behind the plastic cap on the beam pipe. A run without target is therefore not free of ¹²B.</li>
+<li>The November data are not compared with Geant4 in absolute numbers, because the position of the wall and the drift gap were not recorded.</li>
+<li>None of these runs can be used for a search for pairs.</li>
+</ul>
+<details class="more"><summary>What was superseded</summary>
+<ul>
+<li>γ flash in November, 5 cm against 20 cm: old 1.40, new 1.22 ± 0.02. For gold and lead against no target: old 0.91 and 0.90, new 0.98 and 1.02. The real numbers of protons were found, and small flashes had been subtracted by mistake.</li>
+<li>⁸Li per ¹²B in the ³He capsule: old 0.20 ± 0.02, new 0.18 ± 0.03. The live time was averaged with the wrong weight.</li>
+<li>Mean life of the slow part in February: old 1.11 ± 0.14 s, new 1.2 ± 0.3 s. The value depends on the model of the constant background.</li>
+<li>Energy scale of the May plates: old 8 mV per MeV, new 7.0 ± 0.8 mV per MeV with a plate thickness of 1 cm.</li>
+<li>¹²B in the B₄C disc, measured over predicted: old 1.05, new 1.08. The beam axes were corrected on 30 December.</li>
+</ul></details>

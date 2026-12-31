@@ -1,0 +1,78 @@
+<!--{"title":"Cosmic muons","short":"Cosmic muons","group":"Detectors","summary":"Muons from the sky, recorded while the beam was off, set the angle scale of the chambers and show that a track angle is measured to 14 mrad in chamber A and 16 mrad in chamber C."}-->
+<h1>Cosmic muons</h1>
+<p class="lead">Muons from the sky cross our set-up all the time. We recorded them for 58 hours at the production settings while the beam was off. Muons that cross the two opposite chambers A and C are straight lines that we know independently of the beam. They calibrate the angles and give the angle error, which is 14.0 mrad in chamber A and 16.4 mrad in chamber C.</p>
+{{ONPAGE}}
+{{RESULTS}}
+
+<h2 id="cosmics-runs">The runs without beam</h2>
+<p>There are 47 runs with cosmic muons. Of these, 41 have the settings of the production. They contain 57.6 hours and 5.2 million triggers. The best sample is run 149 from 6 and 7 August, when the beam was off for 21.8 hours. In some other runs a few beam pulses came at the beginning or the end, and we remove them by their time.</p>
+<p>The trigger is the same as with the beam, so one arm is enough. It fires 23.5 times per second without beam (± 0.15). The four arms share this rate almost equally, with 5.7 to 6.0 per second in each arm (measured).</p>
+
+<h2 id="cosmics-line">Lines through chambers A and C</h2>
+<p>Chambers A and C face each other at a distance of 48 cm. A muon that crosses both leaves two points that are far apart. The line through the two points gives the direction of the muon much better than one chamber can. We can therefore compare the angle measured inside one chamber with the angle of this line.</p>
+<p>Such muons fly nearly horizontally, because the chambers stand upright. In run 149 we find 4,970 of them, which is one every 16 seconds.</p>
+<figure><h4>The directions of the muons follow the expected shape between 65° and 85°</h4>
+<p class="sub">Angle of the muon to the vertical, for 4,116 muons with a distance of more than 60 mm between the two crossings. The expected curve uses the known flux of muons and the geometry of the trigger.</p>
+<div class="chart" data-chart="cosmics/zenith"></div>
+<figcaption>The typical angle is 73.6° in the data and 74.4° in the calculation. Closer to the horizontal the data are lower, by a factor of up to two. We have not studied the reason. The calculation is scaled to the number of measured muons, so the figure compares only the shape. Without scaling it gives 0.16 muons per second before the efficiency of the two chambers, and we measure 0.063 per second.</figcaption></figure>
+
+<h2 id="cosmics-map">Calibration of the angles</h2>
+<p>The electrons in the gas do not drift exactly straight everywhere. Near the edges of the chamber the electric field is most likely bent (inferred), and tracks look tilted. We measure this tilt as a function of the place with the A–C lines. The result is a map, and we subtract it from every track of the experiment.</p>
+<figure><h4>The map removes a tilt of up to 60 mrad at the edges</h4>
+<p class="sub">Typical difference between the angle in the chamber and the angle of the line, in strips of 25 mm across the chamber. Muons from beam-off runs.</p>
+<div class="two"><div><p class="pt">Chamber A</p><div class="chart" data-chart="cosmics/mapA"></div></div><div><p class="pt">Chamber C</p><div class="chart" data-chart="cosmics/mapC"></div></div></div>
+<figcaption>After the correction the differences are below 3 mrad in chamber A. In chamber C they are below 4 mrad, except in the last strip, where 10 mrad remain. The map was made with muons of the same kind, so this figure shows that the correction works and is not an independent test.</figcaption></figure>
+<p>The muons also show which direction is up. They come from above, therefore the higher of the two detectors must be hit first. This test found that our vertical coordinate had the wrong sign until October 2026 (<a href="y-orientation.html">note</a>). All results on this page use the corrected sign.</p>
+<p>Chamber D has no working partner on the opposite side, because chamber B gives no usable angle. The angles of chamber D are therefore checked only with tracks from the capsule.</p>
+
+<h2 id="cosmics-error">The angle error</h2>
+<figure><h4>One chamber measures the angle of a muon to 14 to 16 mrad</h4>
+<p class="sub">Angle in the chamber minus angle of the A–C line, x direction, beam-off runs. The other chamber must agree with the line within 50 mrad.</p>
+<div class="chart" data-chart="cosmics/angle"></div>
+<figcaption>Half of the width that contains 68 % of the muons is 14.0 ± 0.1 mrad in chamber A and 16.4 ± 0.1 mrad in chamber C. This is 0.8° and 0.9°. In the y direction it is 15.4 and 19.9 mrad. The value moves by about 1 mrad if the condition on the other chamber is made looser or tighter.</figcaption></figure>
+<figure><h4>The beam does not make the angles worse, and the simulation is too good</h4>
+<p class="sub">Angle error in x. The points during beam runs come from 321 muons that were identified with the scintillators, later than 8 ms after the flash. Open points are simulated muons with the full simulation of the chamber.</p>
+<div class="chart" data-chart="cosmics/errors"></div>
+<figcaption>The error during beam runs agrees with the error without beam. The simulated error is 0.80 of the measured one in chamber A and 0.53 in chamber C. The simulation therefore misses some effect of the real chamber, mainly in chamber C.</figcaption></figure>
+<figure><h4>The error grows with the slope of the track</h4>
+<p class="sub">The same angle error for different slopes. A slope of 0 is a track that crosses the chamber at a right angle, and a slope of 0.5 is an angle of 27°.</p>
+<div class="chart" data-chart="cosmics/angle_tan"></div>
+<figcaption>The error is about 12 mrad for straight tracks and about 25 mrad at the largest slopes. The dashed lines are the mean simulated values for all slopes.</figcaption></figure>
+<p>This error matters for the place from which electrons come. It explains about half of the extra width that we see when we follow tracks back to the <a href="#capsule">capsule</a>. The rest is between 4 and 5 mm and is not explained.</p>
+
+<h2 id="cosmics-time">Arrival times</h2>
+<p>During 8.6 hours of run 149 the n_TOF system also recorded the scintillators, although there was no beam. We found 2,579 muons that crossed the walls of A and C. A muon needs about 2.4 ns from one wall to the other.</p>
+<figure><h4>The walls see which side the muon came from</h4>
+<p class="sub">Time in wall A minus time in wall C. The muons are divided by the height at which they hit the two walls. This height comes from the time difference between the two ends of each bar. Only muons with a clear height difference are shown.</p>
+<div class="chart" data-chart="cosmics/tof"></div>
+<figcaption>If the muon is higher in A it hits A first, and the difference is negative. The two peaks are at − 2.5 and + 2.5 ns, as expected for a particle with the speed of light.</figcaption></figure>
+<p>The width of the peaks gives the time error of one arm. It is 0.52 to 0.64 ns for the walls and 0.95 ± 0.04 ns for the plastic bars (measured). During beam runs the time error is much larger, about 4 ns per arm, because the pulses sit on a disturbed baseline. For this reason the arrival time cannot separate cosmic muons from pairs in the beam data.</p>
+
+<h2 id="cosmics-stopped">Muons that stop in the plastic</h2>
+<p>A few muons stop in a plastic bar and decay there. The electron of the decay makes a second pulse in the same bar. The time between the two pulses gives the mean life of the muon, which is a test of the clock and of the pulse search.</p>
+<figure><h4>The second pulses follow the decay of the muon</h4>
+<p class="sub">Time between two pulses in the same plastic bar, from 0.6 µs on, without beam. The scale is logarithmic.</p>
+<div class="chart" data-chart="cosmics/stopped"></div>
+<figcaption>The fit gives a mean life of 2.02 ± 0.15 µs from about 270 decays. In plastic we expect about 2.1 µs, slightly less than the 2.2 µs of a free muon, because carbon nuclei capture some of the negative muons.</figcaption></figure>
+
+<h2 id="cosmics-triggers">Cosmic muons among the beam triggers</h2>
+<p>Cosmic muons also give triggers while the beam is on. Their rate is constant, whereas the rate from the beam falls with time.</p>
+<figure><h4>Cosmic muons are a small part of the triggers, even at the end of the window</h4>
+<p class="sub">Trigger rate after the flash, scaled to a pulse of 7 × 10¹² protons and corrected for lost triggers. The grey line is the rate that was measured without beam.</p>
+<div class="chart" data-chart="cosmics/share"></div>
+<figcaption>Cosmic muons are 1.6 % of all triggers after 10 ms, 3.4 % after 25 ms and 7 % after 60 ms. In total they give 1.9 triggers per pulse between 1 and 76 ms. The other late triggers are mostly electrons from the decay of <a href="#b12">¹²B</a>.</figcaption></figure>
+<p>The analyses of the late triggers subtract this part with the runs without beam. Muons that cross two opposite arms also look like a pair with an angle of almost 180°. The analysis of <a href="#pairs">pairs in two chambers</a> treats this background.</p>
+
+<h2 id="cosmics-not">What this does not show</h2>
+<ul>
+<li>The angle error is measured for muons. Electrons scatter in the material and have a larger error, which we know only from the simulation.</li>
+<li>The angle map was fitted on lines through A and C. The beam-off muons are therefore partly their own calibration. The muons during beam runs agree, but they may be part of the same fit.</li>
+<li>Chamber D has no measurement of its angle error of its own. We use the mean of A and C.</li>
+<li>We do not use the muon rate through A and C as a measurement of the efficiency, because the selection of clean pairs also removes muons.</li>
+</ul>
+<p>The note on the <a href="beam-off-cosmics.html">runs without beam</a> describes how the clocks were joined. Its values of the angle scale are older than the ones here.</p>
+<details class="more"><summary>What was superseded</summary>
+<ul>
+<li>Angle error of chamber C: 16.9 mrad in the first analysis, now 16.4 mrad after an independent check.</li>
+<li>Angle scale of 0.92 to 1.12 for the two chambers in the first note: replaced by the new drift velocity and the angle map in the second production of the tracks.</li>
+</ul></details>

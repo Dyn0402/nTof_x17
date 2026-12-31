@@ -1,0 +1,80 @@
+<!--{"title":"The γ flash","short":"Gamma flash","group":"Detectors","summary":"Each beam pulse starts with a flash of fast neutrons that puts about 30 million electrons into each chamber. The simulation gives only 0.3 to 0.5 of this charge, and the cause is open."}-->
+<h1>The γ flash</h1>
+<p class="lead">Every beam pulse starts with a burst of fast particles, which is called the γ flash. In our chambers it is made mostly by fast neutrons and not by photons. It frees about 30 million electrons in the gas of each chamber and blinds the chambers for several milliseconds. The simulation gives less than half of the measured charge.</p>
+{{ONPAGE}}
+{{RESULTS}}
+
+<h2 id="flash-charge">How much charge the flash gives</h2>
+<p>The charge of the flash is too large for the readout electronics. A single channel receives about 110 pC, which is 180 times its range. We therefore measure the charge in another way. The high-voltage supply must replace the charge that flows in the chamber, and it records its current every second.</p>
+<p>A large pulse of 8.5 × 10¹² protons draws about 170 nC in chamber A and 121 nC in chamber C (measured). Not all of this current is charge from the gas amplification. A comparison with lower voltages gives a factor of 1.32 (A) and 1.34 (C), with an error of 0.15. We then divide by the gas gain of about 25,000. The result is 32 million electrons in chamber A and 24 million in chamber C. The gain is known to about + 35 % and − 25 %, and this is the largest error.</p>
+<figure><h4>The charge per proton is stable during the production</h4>
+<p class="sub">Charge drawn from the high-voltage supply per flash and per 10¹² protons. One point per run. The scale is logarithmic.</p>
+<div class="chart" data-chart="flash/charge_run"></div>
+<figcaption>The runs of one chamber scatter by 7 to 9 %, and by 14 % in chamber B. On 3 to 5 August single runs are 10 to 35 % higher in the chambers A, C and D together, already before the shielding was removed. We have not studied the reason. The removal of the lead shielding on 4 August did not change the charge (ratio 0.99 ± 0.05). Chamber D draws much more current than the others for the same flash. We do not know why, and we do not use chamber D for the comparison with the simulation.</figcaption></figure>
+
+<h2 id="flash-origin">What makes the flash</h2>
+<p>Three observations show that fast neutrons make the charge. The neutrons have energies from about 10 MeV to a few hundred MeV. They knock protons out of the capsule, the air and the parts of the chamber, and these protons cross the gas. Photons give less than 2 % of the charge (inferred).</p>
+<p>The first observation is the arrival time. Photons arrive first. A neutron of 100 MeV needs about 90 ns longer for the way of 19.7 m.</p>
+<figure><h4>Almost no charge arrives together with the photons</h4>
+<p class="sub">Share of the flash charge in four time intervals. The measurement comes from one strip of chamber A that was read out differently. The simulation has the ³He capsule in the beam.</p>
+<div class="chart" data-chart="flash/time"></div>
+<figcaption>In the data 72 % of the charge arrives between 50 and 400 ns after the photons, and less than 2 % arrives before 50 ns. The simulation puts 14 % before 50 ns, which the data do not show. The measured shares depend on how the slow signal of the strip is unfolded, by up to about 4 %.</figcaption></figure>
+<p>The second observation is lead. A piece of lead of 20 mm in the beam stops most photons of about 1 MeV, but it lets most fast neutrons pass. The charge fell only to 0.79 (0.69 to 0.90). The third observation is the size of the single deposits. They are 2,000 to 9,000 electrons, which is 10 to 30 times more than a muon leaves.</p>
+
+<h2 id="flash-target">What the target adds</h2>
+<figure><h4>The capsule adds about half, and an empty capsule adds almost as much</h4>
+<p class="sub">Flash charge per proton, divided by the charge with no target. July: mean of the four chambers. November 2025: earlier test with other chambers, large pulses.</p>
+<div class="chart" data-chart="flash/targets"></div>
+<figcaption>The capsule raises the charge by a factor of 1.54 (1.04 to 2.29) in July and 1.61 ± 0.04 in November. The large error in July comes from the gas and the voltages, which changed between the runs. In November an empty capsule gave nearly the same factor, so the wall of the capsule most likely makes most of the added charge (inferred). The filled and the empty capsule were probably two different vessels, therefore their difference does not measure the gas.</figcaption></figure>
+<p>Thin targets of lead and gold change nothing. The larger part of the flash therefore comes from particles that do not cross the target. They come from the beam pipe, the collimator and the floor below the set-up, and from the air.</p>
+<figure><h4>Other changes of the set-up in July and August</h4>
+<p class="sub">Ratio of the flash charge per proton between two groups of runs, mean of the chambers. The bars contain the scatter between the chambers and the uncertainty of the gain.</p>
+<div class="chart" data-chart="flash/changes"></div>
+<figcaption>The B₄C disc gives about 20 % less charge than the capsule. The target named MArEx gives the same charge as the capsule.</figcaption></figure>
+
+<h2 id="flash-distance">Distance from the beam</h2>
+<p>In November 2025 the test chambers stood without a target first at 20 cm and then at 5 cm from the beam pipe. The charge rose only by a factor of 1.22 ± 0.02 (measured). A small source at the place of the target would give a much larger factor. This is a further sign that the flash without a target fills the whole area around the beam.</p>
+
+<h2 id="flash-simulation">Comparison with the simulation</h2>
+<p>The simulation has three steps. FLUKA describes the protons in the lead target. Geant4 then follows the particles through the beam line and the hall, and finally through our chambers. The number of neutrons is scaled by 0.86 to the measured neutron flux of the beam line.</p>
+<figure><h4>The simulation gives 0.27 to 0.45 of the measured charge</h4>
+<p class="sub">Electrons freed in the gas of one chamber by a large pulse of 8.5 × 10¹² protons. Filled points are measured (mean of chambers A and C), open points are simulated with the present model of the chamber (mean of the chambers).</p>
+<div class="chart" data-chart="flash/budget"></div>
+<figcaption>The ratio of simulation to measurement is 0.27 (0.15 to 0.44) with no target, 0.36 (0.20 to 0.49) with B₄C and 0.45 (0.26 to 0.60) with the ³He capsule. The three measured points are not independent. The points for no target and for B₄C are the ³He point multiplied by the measured ratios. The errors of the simulated points are statistical only.</figcaption></figure>
+<p>An earlier simulation of chamber A had a thicker readout board and another place of the capsule. It gives 0.52 to 0.60 with the capsule and 0.34 to 0.39 without a target. Both simulations therefore give too little charge.</p>
+<p>The missing charge is about the same with and without a target, about 10 million electrons (4 to 27 million, inferred). This points to something that has nothing to do with the capsule. The thickness of the board, the mesh and the mechanical frame change the simulated charge by less than about 10 %, so they are not the cause. The simulated neutron flux in the beam agrees with the measured flux. An error of a factor of two in the measured charge is not shown, but it is not excluded either, since chamber D proves that the method can fail. The cause remains open.</p>
+<p>The simulation also gives too few pulses in the plastic bars in the first milliseconds (<a href="#captures">early pulses</a>). We compared the two deficits and found no single cause for both. The lack of early pulses grows with the target, whereas the missing flash charge does not.</p>
+
+<h2 id="flash-recovery">How the chambers recover</h2>
+<p>After the flash the electronics must first lose the large charge. During this time the chambers find few tracks. After a large pulse the chambers A and C reach 92 % of their late efficiency at 11 to 12 ms, and chamber D at 24 to 26 ms. The figure is in the section on the <a href="#setup">set-up and data</a>.</p>
+<p>A second effect is weaker but lasts longer. The charge that stays on the resistive layer lowers the gas gain. We see it when we compare the charge of tracks after large and small pulses at the same time.</p>
+<figure><h4>After a large pulse the gain stays a few per cent lower</h4>
+<p class="sub">Gain after a large pulse divided by the gain after a small pulse, from the charge of tracks. The scale does not start at zero.</p>
+<div class="chart" data-chart="flash/gain"></div>
+<figcaption>At 12 ms the gain is lower by 5.4 ± 0.6 % in chamber A and by 2.7 ± 0.6 % in chamber C. At 66 ms it is still 1.5 to 2 % lower in all three chambers. A simple model of the resistive layer predicts the size at early times, but it predicts a faster return. We therefore quote no recovery time.</figcaption></figure>
+
+<h2 id="flash-scint">How the scintillators recover</h2>
+<p>The plastic bars and the SiPM walls are much faster. We tested them by adding pulses of known size to recorded data and by running the same pulse search again. The pulses have the size that a crossing electron or muon makes.</p>
+<figure><h4>Pulses are found from about 1 µs in the plastics and from about 4 µs in the walls</h4>
+<p class="sub">Share of the added pulses that the search finds. The walls are shown for one end of a bar. The dashed line is 90 %.</p>
+<div class="two"><div><p class="pt">After large pulses</p><div class="chart" data-chart="flash/scint_ded"></div></div><div><p class="pt">After small pulses</p><div class="chart" data-chart="flash/scint_par"></div></div></div>
+<figcaption>The plastics stay above 90 % from 0.6–0.8 µs on. The walls pass 90 % at 3 to 4 µs after a large pulse and at 2.5 to 3 µs after a small one. The curves describe the pulse search with overlapping pulses. A pulse that is found can still have a wrong size.</figcaption></figure>
+<p>The size of a pulse in the plastics is lower by a factor of about three at 2 to 3 µs after a large pulse. It is back to normal at about 10 µs (measured). Energies before this time need a correction. The notes on the <a href="scint-flash-recovery.html">recovery</a> and on the <a href="scint-flash-reconstruction.html">pulse search after the flash</a> give the details.</p>
+
+<h2 id="flash-not">What this does not show</h2>
+<ul>
+<li>We have no direct measurement of the flash charge in the gas. It is inferred from the supply current and the gas gain.</li>
+<li>These data cannot say whether the simulated field of fast neutrons outside the beam is too weak or the measured charge is too high.</li>
+<li>The place of the capsule in the beam was corrected on 30 December. The flash simulation was not repeated with it. This can change the part that the target adds, but not the result without a target.</li>
+<li>The gain comparison uses an earlier version of the track tables. It compares two groups of tracks at the same time, so we expect only a small change.</li>
+</ul>
+<p>More details are in the note on the <a href="ntof-gamma-flash.html">γ flash at n_TOF</a>.</p>
+<details class="more"><summary>What was superseded</summary>
+<ul>
+<li>Charge per large pulse: 142 and 99 nC (A and C), now 170 and 121 nC. The old values belong to pulses of 7.1 × 10¹² protons.</li>
+<li>Electrons in the gas: 35 and 26 million, now 32 and 24 million, because part of the supply current is not charge from the gas amplification.</li>
+<li>Simulated charge: divided by two on 27 December, because one FLUKA run has 100,000 protons and not 50,000.</li>
+<li>Charge at 5 cm divided by 20 cm: 1.40 ± 0.10, now 1.22 ± 0.02. Small flashes had been subtracted as background.</li>
+<li>Lead and gold targets in November: 0.90 and 0.91, now 1.02 ± 0.03 and 0.98 ± 0.03, for the same reason.</li>
+<li>Fall of the simulated charge with height: 12 ± 2 % per 10 cm, now not significant (+2 ± 6 %).</li>
+</ul></details>

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "second-ratio",
+  "quantity": "Second tracks in one chamber after 25 ms, data / simulation of ¹²B",
+  "quantity_short": "Second tracks after 25 ms",
+  "value": "1.09 ± 0.07 (A 1.12 ± 0.08, C 1.06 ± 0.06)",
+  "compare": "1",
+  "status": "agrees",
+  "kind": "measured",
+  "refereed": true,
+  "source": "rerun/ntof/holistic3/roles/second/FINDINGS.txt",
+  "anchor": "second-what",
+  "ratio": [
+   1.09,
+   1.02,
+   1.16
+  ]
+ },
+ {
+  "id": "second-share",
+  "quantity": "Events with a second track in the same chamber, 40 to 74 ms",
+  "value": "about 0.47 % (A), 0.44 % (C)",
+  "compare": "—",
+  "status": "info",
+  "kind": "measured",
+  "source": "rerun/ntof/results_page/export_second.py",
+  "anchor": "second-time"
+ },
+ {
+  "id": "second-shape",
+  "quantity": "Distance between the two tracks, shape compared with the simulation",
+  "value": "chamber C agrees, chamber A has 1.2 to 1.7 times more pairs below 80 mm",
+  "compare": "simulation without the rear sheet",
+  "status": "open",
+  "kind": "measured",
+  "refereed": false,
+  "source": "rerun/ntof/results_page/export_second.py",
+  "anchor": "second-distance"
+ },
+ {
+  "id": "second-lines",
+  "quantity": "Energy scale of the point-like deposits from the X-ray lines",
+  "value": "0.984 ± 0.013 (A), 1.017 ± 0.036 (C)",
+  "compare": "1 (Ar 3.0, Fe 6.4, Cu 8.0 keV)",
+  "status": "agrees",
+  "kind": "measured",
+  "refereed": false,
+  "source": "rerun/ntof/holistic/roles/close/FINDINGS.txt",
+  "anchor": "second-xray"
+ },
+ {
+  "id": "second-points",
+  "quantity": "Number of point-like deposits per 100,000 events",
+  "value": "65 ± 3 (A), 26 ± 2 (C)",
+  "compare": "61 ± 8 and 40 ± 8 with PIXE. A second calculation predicts more than the data in both chambers",
+  "status": "open",
+  "kind": "measured",
+  "refereed": false,
+  "source": "rerun/ntof/holistic/roles/close/FINDINGS.txt",
+  "anchor": "second-xray"
+ },
+ {
+  "id": "second-found",
+  "quantity": "Both of two real tracks found, distance 40 to 80 mm",
+  "value": "76 % (A), 68 % (C)",
+  "compare": "72 % and 75 % for simulated tracks",
+  "status": "info",
+  "kind": "measured",
+  "source": "rerun/ntof/holistic3/roles/second/FINDINGS.txt",
+  "anchor": "second-separation"
+ }
+]
