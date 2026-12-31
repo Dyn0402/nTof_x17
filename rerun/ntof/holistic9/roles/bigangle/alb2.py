@@ -1,0 +1,8 @@
+import pandas as pd,numpy as np,glob,os,sys
+os.chdir('/media/ucla/work/ntof_pass2/holistic4/pairs2'); sys.path.insert(0,'.'); import simlib as S; os.chdir('/media/ucla/work/ntof_pass2/holistic9/bigangle')
+X='/media/ucla/work/ntof_pass2/holistic3/xs/nosheet/sim/'; bs=[X+x for x in ('B2_1','pubd_1','meas_1','meas_2','drawn_1','drawn_2','A2_1')]+S.runs('b12_*')+sorted(f[:-6] for f in glob.glob('/media/ucla/work/ntof_pass2/holistic6/neigh/sim/n12_*_n.txt')); T=[]; G=[]
+for i,b in enumerate(bs): t=pd.read_parquet(b+'_tracks.parquet'); t['id']=i*10**8+t.event; T.append(t)
+T=pd.concat(T); v=pd.read_parquet('alb.parquet'); q=v[(v.orig=='no track')]; m=q[['id','arm1','arm2','late','dt']].merge(T.rename(columns=dict(arm='arm2')),on=['id','arm2'],how='left'); print('no full track: events',len(q),'late',q.late.sum(),'with a partial track',m[m.ke.notna()].drop_duplicates(['id','arm2']).late.agg(['size','sum']).tolist())
+z=m[m.ke.notna()]; print(z[['late','w_lo','w_hi','tu','tv','ke','e_keV','own_w']].round(2).head(12).to_string())
+# any track (partial too) of a neighbour arm, whether or not the wall fired
+A=pd.concat([pd.read_parquet(b+'_arms.parquet',columns=['event','arm','b0','b19','g0','g1','g2','g3']).assign(id=lambda a,i=i:i*10**8+a.event) for i,b in enumerate(bs)]).rename(columns=dict(arm='arm2')); k=q[q.late].merge(A[['id','arm2','g0','g1','g2','g3']],on=['id','arm2']); arr=k[['g0','g1','g2','g3']].to_numpy(); L=np.array(list('DBAC')); print('late, no track: group with most energy by arms'); print(pd.crosstab([L[k.arm1]+'>'+L[k.arm2]][0],arr.argmax(1)).to_string(),'\nE in wall quant',np.percentile(arr.max(1),[16,50,84]).round(2))

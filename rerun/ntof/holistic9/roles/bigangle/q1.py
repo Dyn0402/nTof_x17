@@ -1,0 +1,6 @@
+import pandas as pd,numpy as np; pd.set_option('display.width',220)
+d=pd.read_parquet('in.parquet'); d=d[~d.pair.isin(['AC','BD'])&d.good]; d=d.sort_values('mv2',ascending=False).drop_duplicates(['f','pid']); d['lab']=d.arm1+'>'+d.arm2; d['tk']=d.tok; h=(d.Vy+35).abs()<45
+print('pairs',len(d),'tok',d.tok.sum(),'events',d.drop_duplicates(['f','event_id','tag']).shape[0]); print('time (all, doca>20)',np.histogram(d.late[d.doca>20],np.arange(-8,9,2))[0],' near',np.histogram(d.late[(d.doca<20)&h&(d.vax<150)],np.arange(-8,9,2))[0])
+q=d[d.tok]; print(pd.crosstab(q.lab,pd.cut(q.doca,[0,10,20,30,40,60,80,120,200,1e9],right=False)).to_string())
+q=q[(q.Vy+35).abs()<45]; print('height ok'); print(pd.crosstab(pd.cut(q.vax,[0,20,60,100,150,200,250,350],right=False),pd.cut(q.doca,[0,10,20,30,40,60,80,120,200],right=False)).to_string())
+w=d[d.tok&(d.doca>40)]; print('doca>40: runs',w.f.str[:7].value_counts().head(6).to_dict(),'ms',np.histogram(w.ms,[8,12,18,26,40,55,76])[0],'pl1>30 %.2f pl2>30 %.2f'%((w.pl1>30).mean(),(w.pl2>30).mean()),'q2',w.q_rel2.median(),'mv2',w.mv2.median(),'y2',w.p0_y2.quantile([.1,.5,.9]).round().tolist(),'y1',w.p0_y1.quantile([.1,.5,.9]).round().tolist(),'tany1 %.2f tany2 %.2f'%(w.d_y1.median(),w.d_y2.median()))

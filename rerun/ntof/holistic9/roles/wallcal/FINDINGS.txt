@@ -26,10 +26,37 @@ page2's 48/50/90/49 has another selection (> 2 sigma from group borders); ours t
   No vertex at all: the capsule must be assumed, and the plastic (no height, 200 mm wide, 93 mm behind) adds nothing.
   The wall position keeps its error down to 2 ms (A 47, C 78 mm at 2-3 ms, on tracks that exist then); at 1-2 ms A 57, C 86 mm and only half of the tracks have both ends lit. So it could reach 2 ms instead of 6-20 ms, but with 8-10 deg and no test that the particle came from the capsule or was charged. Not good enough for an opening-angle spectrum (inferred).
 4 Noise. In 224401/403/404/406 exactly one of the two sampled files (20 of 40 bunches) has all four walls at the noise of the electronics; same in 224526/527/539, 17 bunches of 224533, all of 224405/528/529. In these bunches the wall signal at .3-3 ms is 0.00 mV (normal .10-.18), the plastics are unchanged.
-  The other file has normal noise. So the walls were off (or not recorded), all four together. Why is not in the repo files I searched. None of the 138 runs from 224540 on has such bunches, so production is not touched.
+  The other file has normal noise. So the walls were off (or not recorded), all four together. Why is not in the repo files I searched. CORRECTED by part 5: the full lists show 209 such bunches also in 224540; none from 224541 on.
   Ageing slopes [mV2 per 1e18 p] without these runs: from 22 July .071 .052 .062 .079 instead of .074 .053 .064 .080 (A-D); 9-16 July .127 .074 .090 .109 instead of .088 .065 .084 .102. "Not found out why" on the page can be replaced.
 
 OPEN / LEAST SURE: the slopes of bars C group 3 (.0015 to .0024) may absorb wrong bar weights. Bars with few tracks (B group 1, D bar 4 of group 4, 300 tracks) are poor. D before 20 ms has false tracks, no statement there.
 Counts: 2 versions of the time model, 6 values of the track error tried (edge-fit value kept), 1 selection.
 SCRIPTS: load.py, fit.py, wallbar.py, use.py, final.py, noise.py, fig.py. DATA: wall_bars.csv (all runs), wall_bars_odd.csv, errors.csv, angles.json, use.json, noise_runs.csv, fig_wallpos.png/.json.
 REPO (new, not committed): ntof_scint_stack/{wall_bars.py,wall_bars.csv,wall_bars_errors.csv,test_wall_bars.py}, rerun/ntof/results_page/export_wallcal.py; changed: sections/11_scint.html, data/scint.json, results/scint.json. Run export_wallcal.py after export_scint.py.
+
+5 FOLLOW-UP: WHEN WERE THE WALLS OFF, AND WHAT DOES IT BIAS (31 December, 03:10)
+ANSWER: only between 12 and 22 July, 19.3 h in 19 runs, 1.34e17 of 3.47e18 protons (3.9 %) of all 220 runs with beam with walls in the file (224345-224715). From 224541 on none (116 runs, 1.86e18 protons). No absolute number on your list is biased.
+Method (M): pulses of wall A in every pulse with beam, full processed files; off = below 20 % of the normal count. Off is 10-30 pulses per 7e12 p, normal 2000-20000, so the cut does not matter. All four walls checked in 224401: together off (count ratio < .02), plastic A falls by 2 %.
+Walls B, C, D checked pulse by pulse in 224345/347/349/353, 224450, 224456/457/462/464/467/470: never off (lowest pulse .86 of the median). For the other runs B-D rest on the two sampled files per run (part 4).
+ local time                         runs           protons without walls   pattern
+ 12.07 12:36 - 12.07 18:37    224369-224371   2.15e16    off 5.4 min, on 5.6 min, repeated
+ 13.07 11:19 - 14.07 13:08    224377-224406   4.49e16    the same cycle, then blocks of 0.5-2 h
+ 21.07 22:29 - 22.07 12:27    224526-224533   6.44e16    the same cycle, then off for 5.7 h
+ 22.07 19:39 - 22.07 22:09    224539-224540   0.34e16    10 min blocks, then 1.4 min every 2.9 min
+ Share of the protons of a run: 224369 7 %, 370 49, 371 41, 377 55, 381 54, 401 28, 402 29, 403 65, 404 46, 406 36, 526 9, 527 73, 528 100, 529 97, 531 48, 533 35, 539 11, 540 7. All intervals: walls_off_intervals.csv.
+ The regular cycle looks like a switching on purpose or a supply that trips and comes back (I). Not known which.
+BIAS PER NUMBER
+ 12B yield 3He 1.24 (224456/457/462/464/467), B4C 1.08 (224450-454), no target (224345/347/349/353)      none
+ 8Li/12B in July, later 3He samples (224470/473/474/490/502/510/520/548/570 ...)                          none
+ 224540 in the yield, singles and event samples: first 300 pulses only, the first gap is at pulse 563       none
+ Hard pulses 3-7 MeV: plastics only, and none of its runs is affected                                       none
+ Capture tracks per proton, wall share, pairs, flash charge in the chambers: production, 224572 on           none
+ 28Al windows of round 8 (224541-224715; early runs without target 224345-348): 224529 was already left out  none
+ February 2026 (runs 53, 54, 56, 90-94, 118, 142): longest pause between triggers 41 s, 317 h in all           none
+ May 2026 (59-61, 68-71): longest pause 84-211 s at one trigger per 11-24 s; no 5 min gap, a shorter one cannot be excluded in 68-71    none seen
+ May 2026 run 52 has pauses of 1-5 h between triggers; 49 none. I did not look for the reason.                check before quoting a rate from 52
+ November 2025: its processed files are not where I looked, not tested                                      open
+ Old, not on the page: group "Marex2" of round 1 (role early): 146 of 300 pulses of 224401 and 37 of 300 of 224406 had no walls: wall pulses and wall-plastic coincidences per proton about 30 % too low. Shapes and plastics unaffected.
+ The coincidence files of role yields for 224367/371/401/402/406 (first pulses) contain no such pulse.
+ Protons per target on the page (setup): MArEx 6.6e16 and 3He 6.8e16 protons had no walls. True as protons on target, but not as protons with triggers.
+SCRIPTS: lx_wall.py (on lxplus, wall counts), off.py. DATA: walls_off_runs.csv, walls_off_intervals.csv, wa/ (counts per pulse, wall A), w3/ (walls B-D for some runs).

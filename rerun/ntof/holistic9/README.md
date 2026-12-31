@@ -1,0 +1,25 @@
+# n_TOF X17 follow-up, round 9 (night of 2026-12-31)
+
+Follows `../holistic8`. Two public pages came out of it: **all results** (`../results_page/`, <https://dylan-neff.web.cern.ch/notes/ntof-results.html>)
+and the rewritten December page (`../overview_2026-12-27/`). Each role has `roles/<role>/FINDINGS.txt`; full work folders: `$WORK_DATA/ntof_pass2/holistic9/<role>/`.
+
+| Role | Question | Answer |
+|---|---|---|
+| `refsoft` (referee of `soft`, `al28`) | Do the round 8 numbers hold? | Mostly. Unexplained hard pulses 122 ± 30 / 238 ± 37 / 842 ± 79 (45 / 60 / 70 %, no target / B4C / ³He). ²⁸Al / Geant4: plastics 0.70 ± 0.05, **walls 1.00 ± 0.08** (was 0.92). Short activity 219 ± 18 ± 20, 5–11 s, real; "follows pulses, not protons" is not supported |
+| `heights` | Why 30–32 mm from ¹²B and 38–40 mm from captures? | Shapes assumed in the old fit. **One height, 35 ± 3 mm below the drawing** (not refereed). Runs 224470, 471, 473, 474 had 20 mm of lead in the beam |
+| `life9`, refereed by `reflife` | Constants under the ¹²B curve, bar C1 | Pair level too low (3.5 instead of 5.3 Hz), ⁸Li too high. **Half-life 20.40 ± 0.20 ms** (was 20.25 ± 0.21; `life9` alone 20.52 ± 0.23). C1's cosmic gain is 11 % higher in beam; no published number moves |
+| `gainmem`, refereed by `refgain` | Does the gas gain remember the beam? | **Yes.** 18 / 15 / 15 % (A / C / D) lower after hours of beam, recovers in 4–10 h, falls in 1–2 h, driven by the protons. `q_rel` absorbs it in beam runs. Beam-off charges are not corrected |
+| `jura`, refereed by `refjura` | Are muons missing below the Jura? | **Yes**, along the real skyline (χ² 72–81 for 90 cells; 119–130 flat; 188–196 none). It confirms the axes. A–C pair expectation unchanged |
+| `colbias` | Jumps of the electron pointing in chamber C | Tracks lost on dead strips, not angle errors. Do not change the angle map. The width of about 4.5 mm stays |
+| `close2` | Close second tracks in A, early ones in C, X-ray points | No real excess (χ² 23 → 11 for 7 bins); the early C − A difference is mostly the subtraction; X-ray points agree in A (`geant` S-10 was wrong) |
+| `hvscan` | Response against mesh voltage | Gain × 2 per 20 ± 1 V; at the production voltage 98 / 95 / 93 % (A / C / D) of the late triggers at higher voltage; recovery after the flash gets much slower with voltage |
+| `wallcal` | Position along the SiPM bars | One calibration per bar: wall C 91 → 67 mm (`ntof_scint_stack/wall_bars.py`). Walls off for 19.3 h on 12–22 July, no published number biased |
+| `flashbeam`, `bigangle`, `short9` | Flash with the corrected beam; far neighbour pairs; the 5–11 s activity | see below |
+
+ROUND9_LATE
+
+## Traps
+- **Pulse lists.** The lists of the DAQ runs hold only 78 % of the protons between 21 July and 10 August. For any activity use the accelerator log `holistic2/protons/bct/beam_intensity_*.csv` (time = psTime + 0.8 s).
+- **Clock.** `t_wall` in the track tables and `t0` in `b.parquet` are local time written as if UTC (+2 h). The accelerator log, `beam_class` and the weather file are UTC.
+- **Walls off.** `roles/wallcal/walls_off_intervals.csv`: protons were counted, triggers were impossible. Check it before using 224369–224406 or 224526–224540.
+- **Pages.** `results/gain.json` is written by hand after the referee. Run `export_wallcal.py` after `export_scint.py`, and `export_hvscan.py` after `export_chambers.py`.

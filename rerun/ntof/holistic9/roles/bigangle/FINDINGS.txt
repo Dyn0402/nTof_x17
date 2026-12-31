@@ -1,0 +1,48 @@
+bigangle, round 9, 31 December 2026. INTERNAL. Not refereed. Is there one cause for the pairs far from the capsule? M measured, S simulated, I inferred.
+
+ANSWER
+ No, there are three things. A shared cause with the A-C angles is not supported.
+ 1. 150-350 mm: 58 of the 80 pairs are ONE electron, seen twice (M). It goes through one chamber and grazes along the gap of the other (true slope 1.2-3), where the
+    reconstruction gives a track with a wrong slope inside the gate. The line of one track goes through the place of the other within 40 mm in 58 of 80; with a stricter
+    distance 46, and 0 of 80 when the other track is moved 80-160 mm in height. The remaining 22 agree with Geant4: 5.1 from the capsule + 12.7 born in the counters.
+    The old expectation had no such tracks. Geant4 does NOT lack large-angle scattering here; that sentence was wrong.
+ 2. 60-150 mm: 117 seen, 81.5 expected, stays OPEN. None is a grazing electron. The time between the two walls says that 107+-11 (up to 117, other template) come
+    from the capsule side and 0-10 are born in the counters (76 + 2.3 expected). So the surplus of ~30 goes with electrons from the capsule side.
+ 3. The surplus is not special to D and not special to this ring. Without the cuts on line distance, height and vertex: 1791 pairs (grazing removed) on 858 (capsule) + 147
+    (counters). It is in all 8 arm combinations. The walls alone, without the second chamber, show it too: neighbour wall pulses per own trigger data / Geant4 ~1.7+-.15.
+    So it is not made by the reconstruction of the second track (I). Cause unknown.
+ Inside 20 mm nothing changes: 35 seen, 38.5 + 1.4 here (refereed 39-41.6). All 35 are prompt.
+
+TABLE neighbour pairs, line distance < 20 mm, height < 45 mm
+ vertex [mm] | seen | grazing | prompt (capsule side) seen / S | late (counters) seen / S
+ 0-20    |  35 |  0 | 35+-6   / 38.5  | 0+-3   / 1.4
+ 20-60   | 143 |  0 | 137+-12 / 118.3 | 5+-3   / 3.2      (one pair outside |dt| window)
+ 60-100  |  78 |  0 | 78+-9   / 57.8  | 0+-7   / 0.5
+ 100-150 |  39 |  0 | 29+-6   / 18.2  | 10+-4  / 1.8
+ 150-350 |  80 | 58 | 9+-4    / 5.1   | 13+-4  / 12.7
+ no cuts | 1791 after removal | | 1404+-42 / 858 | 381+-27 / 147   (late 291-626 for other templates and time zeros: split good to a factor ~1.5 only)
+ Errors are statistical. Expectation: common 10 %.
+ WARNING: the two time templates together do NOT describe the far pairs well (chi2 75 for 9 degrees of freedom): too many pairs at .5-1.5 ns, too few at 3 ns. The numbers of the last two
+ columns are therefore a rough split. Without templates (M): of the 117 pairs at 60-150 mm only 8 are later than 1.5 ns; their mean delay is .29+-.08 ns (20-60 mm: .09+-.10).
+ A small delay is there, much less than the 2 ns of electrons from the counters; it would fit a path longer by ~6 cm (I). Not explained.
+
+A-C (step 4): not the same cause. The surplus adds deflected second electrons, but A-C has too FEW at 129-164.5 deg (28 on 35.9+-3.7). The grazing effect does not act there:
+ slopes of crossers follow the chord within .001 (M). Moving the axis +-5/10 mm in z gives 25-28 and 61-73 (81 at the nominal place is the highest of five). About 2 sigma, open.
+CONSEQUENCE (step 5): the count near the capsule and in the X17 region of A-C is not changed. "No anomaly" stays: a vertex at 60-350 mm does not fit a decay in the capsule.
+ The surplus cannot be scaled into the X17 region: near the axis data and Geant4 agree (both lines within 45 mm: 615+-26 on 474, x1.3; one line outside: x1.9).
+
+EXCLUDED FOR THE 60-150 mm AND BROAD SURPLUS
+ accidentals (in-time peak +-2 ns; displaced negligible), cosmics, cross-talk (no correlation of coordinates), 28Al (time dependence is that of 12B, mean 18-19 ms after 26 ms),
+ 12B in the counters (time), the hanger tube above the capsule (symmetric up/down and in all corners), D angle error alone (all arms), steep capsule electrons that leak into the
+ gate (digitised, A and C: 11-23 % at slope .5-.6, 1-3 % above .6; 2 of 34 above 1.5, so little known there; D was not analysed),
+ a wall threshold (pulse height spectrum of the second arm has Geant4's shape from 12 mV on), more scattering of the SAME electrons (it would move pairs, not double them) (I).
+OPEN: what makes ~1.7 times more second wall hits. Not tested: Geant4 with other material around the capsule or in the chamber supports. No Geant4 run was made.
+
+LEAST SURE OF: the absolute expectation without cuts (858, 147); it was never refereed for tracks far off the axis. The time split depends on 16 time zeros fitted on the near pairs
+ (one wall group of D is ~1.5 ns off) and on the template, which fits badly.
+CORRECTED ON THE WAY: point 3 of the 02:45 version (leak of steep electrons is the main cause) is withdrawn, also "only D". Two Geant4 rates used skimmed samples and were redone.
+TESTS: about 25, of which most hypotheses were made after seeing the data. Chosen after the look: the grazing cut (40 mm, slope > 1.2), the time template, the definition of "far".
+ The grazing peak and the wall-only rate were not used to choose the hypotheses they test.
+SCRIPTS here: build.py slim.py c1.py (counts), cg.py (grazing, chance), tg.py (time zeros), cx.py (counters-born), tf.py tf2.py (time split, tf.csv), h6.py (wall rates), digs.py ana.py (digitised), alb.py (albedo), fig.py
+ farpairs.json tf.csv fig_time.png fig_rings.png
+PAGE rerun/ntof/results_page/{sections/24_pairs.html,export_pairs.py,data/pairs.json,results/pairs.json}

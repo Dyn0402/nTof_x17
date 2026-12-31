@@ -21,19 +21,21 @@ TABLE missing width [mm] on odd blocks, 3-9 MeV, > 25 ms (stat +-.25, common sys
 CONSEQUENCES
  neighbour pairs 39+-2.5: change < about .5 (scaled from refpoint's variants, I). A-C pairs: not recomputed; the capsule centre in x agrees within .2 mm (A, C) with the corrected beam place. Lean: slope of the miss in y equals Geant4 within 2 sigma (A, C, D), no new lean.
  share beyond 60 mm: 4.20 -> 4.16 (A), 4.93 -> 4.81 (C), 4.34 -> 4.21 % (D). The hole columns do not make the far tracks (C 2.8 % there, 5.3 % elsewhere).
- Warning for users: columns C 8..54, D -22..62 (x_local) need a simulation WITH dead strips.
+ Warning for users: columns C 8..54, D -22..62 (x_local) need a simulation WITH dead strips; better leave out D 18..62.
 
 OPEN / LIMITS
  - Slope of A and C (point 3): common shift of both chambers in z, or something in the simulated source. Not decided.
- - @D@
+ - D's dead region (x_local 18..62) is NOT explained. 849 digitised electrons: at 40..45 the FIT is wrong in the simulation too (reco - true 12.1+-3.3 mm, 18 tracks; reco 15.0+-1.7, data 13.1), so there it is an angle error on dead strips.
+   At 30..35 the data have +18.1, the simulation -5.6+-3.9. The simulation finds 50-67 % of the tracks at 18..40, the data have only 5-25 % of the normal density: D's strips are worse in the data than in the simulated list (I).
+   At -20..0 data and simulation agree within the errors (+-2 to 3). This region holds about 4 % of D's tracks and is outside the clean area, so the widths above do not change.
  - In-beam muons: too few clean ones per column. Slope .38+-.24 in the hole of C, .05+-.10 and .09+-.11 outside: no power in the clean area (-.65+-.42, .15+-.41).
  - Beam-off muons are the map's own training sample. For structure above 20 mm they are no independent test; for the holes they are.
  - Digitised data use the pulse model of the fit; 834 events used four times at shifts of 1.5 mm (errors enlarged by sqrt 2). Median of the simulation is ~2.5 mm lower than the data at x 28..54 (centre put in by hand).
- LEAST SURE OF: the D result (map error, or real source structure absorbed by the correction).
+ LEAST SURE OF: the D width (map error, or real source structure absorbed by the correction).
 
 HOW IT WENT
- Expectations missed: (1) S curve in tan (muons: 1-3 mrad, wrong), (2) "reconstruction tilts the tracks" (wrong, selection), (3) D gains < .5 mm (gains 1.1). Met: A and C gain < .5 mm; stable in time; same true jump in the digitised hole.
+ Expectations missed: (1) S curve in tan (muons: 1-3 mrad, wrong), (2) "reconstruction tilts the tracks" (wrong, selection), (3) D gains < .5 mm (gains 1.1). (4) D's holes behave as C's (only partly). Met: A and C gain < .5 mm; stable in time; same true jump in the digitised hole.
  Variants: 3 areas, 2 projections, 3 seeds of the budget; 13 splits; 10 variants of the slope. Cell size 5 x 25 mm fixed before the fit. Hole limits chosen after the look.
  The word "bias" in the board entries before 02:34 is superseded.
-FILES cm.py ext.py (makes el, mu.parquet, 1 min; deleted) t1-t6 b1.py (budget, maps.json) c1.py z1.py (slope) m1.py (muons) s1.py (splits) digit.py g1.py (digitised holes, dg/) figs.py; cols.csv b1.csv g1_C.csv; fig_hole_C.png
-PAGE rerun/ntof/results_page/{sections/32_angles.html,export_angles.py,data/angles.json,results/angles.json}
+FILES cm.py ext.py (makes el, mu.parquet, 1 min; deleted) t1-t6 b1.py (budget, maps.json) c1.py z1.py (slope) m1.py (muons) s1.py (splits) digit.py digitD.py g1.py (digitised holes, dg/) figs.py; cols.csv b1.csv g1_C.csv g1_D.csv; fig_hole_C.png
+PAGE rerun/ntof/results_page/{sections/15_angles.html,export_angles.py,data/angles.json,results/angles.json}

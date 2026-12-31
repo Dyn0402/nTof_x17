@@ -15,7 +15,7 @@ def hole(a, x, y):
 OUT['hole_C'] = hole('C', (0, 60), (-15, 20))
 g = pd.read_csv(W + 'g1_C.csv'); OUT['found'] = dict(type='plot', h=250, aria='Share of electrons found next to the dead strips of chamber C', x=dict(min=0, max=60, unit='mm', label='position on chamber C, x [mm]'), y=dict(min=0, max=110, unit='%', label='tracks found [% of the true ones]'),
     series=[dict(type='points', name='simulated electrons', color='C', x=r((g.lo + g.hi) / 2), y=r(100 * g.ratio), e=r(100 * np.sqrt(np.maximum(g.nreco, 1)) / g.ntrue))])
-if os.path.exists(W + 'g1_D.csv'): OUT['hole_D'] = hole('D', (-35, 75), (-25, 25))
+if os.path.exists(W + 'g1_D.csv'): OUT['hole_D'] = hole('D', (-25, 65), (-15, 25))
 for a in 'AC':
     q = c[(c.arm == a) & c.x.between(-95, 95)]; q = q[~q.x.between(6, 56)] if a == 'C' else q
     OUT['slope_' + a] = dict(type='plot', h=270, aria=f'Miss distance against position in chamber {a}', x=dict(min=-100, max=100, unit='mm', label=f'position on chamber {a}, x [mm]'), y=dict(min=-20, max=10, unit='mm', label='median distance from the capsule centre [mm]'),

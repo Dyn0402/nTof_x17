@@ -60,9 +60,19 @@
 <p class="sub">Opening angle of the 35 neighbour pairs with a vertex inside 20 mm. The expectation has 40 pairs.</p>
 <div class="chart" data-chart="pairs/neigh"></div>
 <figcaption>The angles between two neighbouring chambers are typically 50° to 90°. One pair above 109° is seen, where about two are expected.</figcaption></figure></div></div>
-<h3 id="pairs-far">The pairs between 60 and 150 mm</h3>
-<p>Far from the capsule we see more pairs than we expect. The test that uses all four rings together gives a probability of 4 % for the total numbers and 1.5 % for the shape, which corresponds to about two standard deviations. The region from 60 to 150 mm alone is 2.8 standard deviations above the expectation. This second number is too large as a significance, because we chose the region after we had seen the data.</p>
-<p>The additional pairs are those in which chamber D gives the second track (134 seen, about 83 expected inside 150 mm). We excluded unrelated tracks, cosmic muons, false tracks and decays in the scintillators as the cause. The cause is not known. A vertex so far from the capsule does not fit to a decay in the capsule, so these pairs are not a sign of the X17.</p>
+<h3 id="pairs-far">The pairs far from the capsule</h3>
+<p>Between 60 and 150 mm we see 117 pairs and expect 81.5. The test that uses all four rings together gives a probability of 4 % for the total numbers and 1.5 % for the shape, which corresponds to about two standard deviations. The region from 60 to 150 mm alone is 2.8 standard deviations above the expectation. This second number is too large as a significance, because we chose the region after we had seen the data. Between 150 and 350 mm we see 80 pairs, where the old expectation was 28 ± 2.</p>
+<p>We studied where these pairs come from. This study is <b>not refereed yet</b>. It finds different causes for the two regions.</p>
+<ul>
+<li><b>150 to 350 mm: explained.</b> In 58 of the 80 pairs both tracks belong to one single electron (measured). It passes through one chamber and then moves almost along the gap of the neighbouring chamber. The reconstruction finds a track there, but with a wrong slope. The line of one track passes through the place of the other track, which does not happen if we move one of them by 80 mm or more. The other 22 pairs agree with the 18 that we expect from Geant4.</li>
+<li><b>60 to 150 mm: open.</b> None of the 117 pairs is of this kind. The time between the two scintillator walls tells us on which side the electron started. An electron from the scintillators reaches the second wall about 2 ns late. Of the 117 pairs, only 8 are more than 1.5 ns late, and the mean delay is 0.29 ± 0.08 ns. A fit gives 107 or more pairs without the delay of 2 ns, where Geant4 expects 76. The additional pairs therefore belong to electrons from the side of the capsule.</li>
+</ul>
+<figure><h4>Some of the far pairs are late, because their electron was made in the scintillators</h4>
+<p class="sub">Time of the second wall after the first, for pairs with a line distance above 40 mm or a vertex more than 100 mm from the axis. Single electrons that graze a chamber are removed. Not refereed yet.</p>
+<div class="chart" data-chart="pairs/fartime"></div>
+<figcaption>The first curve has the shape of the pairs at the capsule and is scaled to the data below 0.5 ns. The second curve adds electrons made in the scintillators, with the time from Geant4 and a number chosen to match the data. The far pairs also have a broader peak than the pairs at the capsule, and the two curves do not describe them well: there are too many pairs near 1 ns and too few near 3 ns. The number of late pairs is therefore known only roughly, to a factor of about 1.5 or worse.</figcaption></figure>
+<p>The surplus is not limited to chamber D, as we first thought. If we drop the cuts on the vertex and on the line distance, all combinations of neighbours have more pairs than Geant4, by a factor of about 1.8 in total. The scintillator walls alone show a similar factor of about 1.7, without any track in the second chamber. The reconstruction of the second track is therefore probably not the reason. We excluded unrelated tracks, cosmic muons, cross-talk, decays of ²⁸Al and the threshold of the walls. The cause is not known. Inside 20 mm the numbers agree, and all 35 pairs there arrive without a delay.</p>
+<p>A vertex so far from the capsule does not fit to a decay in the capsule, so these pairs are not a sign of the X17.</p>
 
 <h2 id="pairs-ac">Pairs in the opposite chambers A and C</h2>
 <p>The chambers A and C face each other. An X17 pair with a large opening angle would send one electron into each of them. One single electron can do the same, if it is made outside and crosses both chambers through the capsule. We call it a crossing electron. It scatters in the capsule and then looks like a pair with an opening angle below 180°.</p>
@@ -77,10 +87,12 @@
 <ul>
 <li>The data do not test the existence of the X17, in either direction.</li>
 <li>The agreement of the pairs with ¹²B and crossing electrons does not test the calculation of the internal pairs.</li>
-<li>Between 150 and 350 mm from the axis we see 80 neighbour pairs and expect 28 ± 2. Crossing electrons should dominate there. Geant4 therefore has too few electrons that scatter through a large angle into a neighbouring chamber. We do not know if this also adds pairs closer to the capsule.</li>
+<li>The surplus of neighbour pairs between 60 and 150 mm has no known cause. The A–C pairs do not show the same effect, because they are fewer than expected in the region of the X17. We do not know if a small part of the surplus also lies closer to the capsule.</li>
 </ul>
 <details class="more"><summary>What was superseded</summary>
 <ul>
+<li>Pairs between 150 and 350 mm: the old explanation was that Geant4 scatters too few electrons through a large angle. Most of these pairs are single electrons with a wrong slope in one chamber (not refereed yet).</li>
+<li>Pairs between 60 and 150 mm: the surplus was attributed to chamber D. It is present in all combinations (not refereed yet).</li>
 <li>A–C pairs in the X17 region: old expectation 43.5, new 35.9 ± 3.7. The old simulation aimed the crossing electrons at the capsule.</li>
 <li>Neighbour pairs inside 20 mm: old expectation about 55, new 41.6 and 39. The old ones used the efficiency for tracks that do not come from the capsule.</li>
 <li>X17 made between 8 and 76 ms: old 0.011, new 0.013. The beam axes and the height of the capsule were corrected on 30 December.</li>

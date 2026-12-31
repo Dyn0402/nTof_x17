@@ -1,4 +1,4 @@
-<!--{"title":"Do muon angles hold for electrons?","short":"Angles of electrons","group":"Studies","summary":"Beam electrons jump next to the dead strips of chamber C and muons do not. The jumps come from lost tracks, not from a wrong angle correction, and most of the unexplained pointing width stays."}-->
+<!--{"title":"Do muon angles hold for electrons?","short":"Angles of electrons","group":"Detectors","summary":"Beam electrons jump next to the dead strips of chamber C and muons do not. The jumps come from lost tracks, not from a wrong angle correction, and most of the unexplained pointing width stays."}-->
 <h1>The jumps of the electrons in chamber C are lost tracks, not angle errors</h1>
 <p class="lead">In chamber C the electrons seem to come from a place up to 15 mm off the capsule centre when they cross certain columns. We find that this is not an angle error. Straight tracks are lost on the dead strips there, and only slanted ones remain. The simulation shows the same jumps once it has the same dead strips. Most of the unexplained width of 4.5, 4.3 and 4.7 mm (chambers A, C and D) therefore stays unexplained. This study is not refereed yet.</p>
 {{ONPAGE}}
@@ -15,6 +15,10 @@
 <figure><h4>Most electrons are lost where the jump is largest</h4><p class="sub">Reconstructed tracks divided by true tracks in the same column, simulated electrons in chamber C.</p><div class="chart" data-chart="angles/found"></div><figcaption>At x = 20 to 24 mm only about 17 % are found. The electrons from the capsule arrive here almost at a right angle, so the whole signal of a straight track falls on a few strips. If these are dead, the track is lost. A scattered electron is slanted, reaches working strips and is found.</figcaption></figure>
 <p>A correction of the angle would therefore be wrong at these places, because it would move tracks that are measured correctly. The jumps are the same early and late after the flash, in dedicated and parasitic pulses and in all run periods (measured). They are larger for tracks with little charge.</p>
 
+<h3 id="angles-dead-d">Chamber D is only partly understood</h3>
+<figure><h4>In the dead region of chamber D the simulation does not follow the data</h4><p class="sub">Median distance from the capsule centre against the position on chamber D, as in the figure for chamber C. The columns from 0 to 18 mm are dead.</p><div class="chart" data-chart="angles/hole_D"></div><figcaption>At x = 40 to 45 mm the simulated tracks are also reconstructed wrongly, by 12 ± 3 mm, so this is a real error of the track fit. At 30 to 35 mm the data show a jump of 18 mm that the simulation does not have.</figcaption></figure>
+<p>In this region the data contain only 5 to 25 % of the normal number of tracks, while the simulation finds 50 to 67 % of them in most columns. The strips were probably worse than our list of dead strips says (inferred). The region holds about 4 % of the tracks of chamber D. We advise to leave out x = 18 to 62 mm in studies of the angle.</p>
+
 <h2 id="angles-slope">Away from the dead strips a small slope remains</h2>
 <div class="two"><div><p class="pt">Chamber A</p><div class="chart" data-chart="angles/slope_A"></div></div><div><p class="pt">Chamber C, without the columns with dead strips</p><div class="chart" data-chart="angles/slope_C"></div></div></div>
 <p>The median also changes slowly across the chamber, by a little more or less than in Geant4. The slope would fit if the electrons started 4 to 5 mm nearer to chamber A and 3 to 5 mm farther from chamber C than in the simulation. Even and odd blocks of runs agree. Muons limit an error of the angle scale to 0.6 % in A and 0.4 % in C, and an error of 1.9 % would be needed.</p>
@@ -29,6 +33,6 @@
 <li>Correction: medians in cells of 5 × 25 mm² minus a smooth curve through the simulation.</li>
 <li>The size of the width depends on the way it is defined. With the exact distance between capsule and chamber it is 5.2, 4.8 and 4.1 mm before and 4.9, 4.3 and 3.7 mm after the correction (A, C, D).</li>
 <li>The energy scale and the place of the beam add about 0.7 mm to the error of the width. They act on both values in the same way.</li>
-<li>The simulated signals use the same pulse shape as the fit. The simulated electrons on the dead strips are 834 events, each used four times at slightly different positions.</li>
-<li>The jumps of chamber D sit at dead strips too. We did not finish the same test for D, so its explanation is inferred.</li>
+<li>The simulated signals use the same pulse shape as the fit. The simulated electrons on the dead strips of chamber C are 834 events, each used four times at slightly different positions.</li>
+<li>For chamber D we used 849 simulated electrons, each once.</li>
 </ul></details>

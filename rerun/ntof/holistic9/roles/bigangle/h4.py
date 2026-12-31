@@ -1,0 +1,5 @@
+import pandas as pd,numpy as np
+n=pd.read_parquet('nowall.parquet'); n=n[~n.pair.isin(['AC','BD'])&n.good&(n.arm2!='B')].drop_duplicates(['f','pid']); e=np.sqrt(n.t_arr_err_ns2.astype(float).fillna(60)**2+400); n=n[(n.t_arr_ns2.astype(float)/e).abs()<2.5]
+i=pd.read_parquet('in.parquet'); i=i[~i.pair.isin(['AC','BD'])&i.good&i.tok&(i.arm2!='B')&i.near].drop_duplicates(['f','pid'])
+for nm,z in (('wall near',i[i.vax<60]),('wall far',i[(i.vax>60)&(i.vax<150)]),('no wall near',n[n.vax<60]),('no wall far',n[(n.vax>60)&(n.vax<150)])):
+    b=z[z.arm1=='B']; k=z[z.ms>26]; q=z.q_rel2.astype(float); print(nm,len(z),'| q_rel2',np.nanpercentile(q,[16,50,84]).round(2),'n_strips',z.x_n_strips2.median(),z.y_n_strips2.median(),'chi2x %.1f'%z.chi2dof_x2.median(),'| >26 ms: mean t-26 %.1f +- %.1f'%((k.ms-26).mean(),(k.ms-26).std()/len(k)**.5),'| B trig ms 8-12,12-26,26-76',np.histogram(b.ms,[8,12,26,76])[0],'| trig plastic',z.pl1.median().round(),'edge |place|>.6: %.2f'%((z.lat2.abs()>150).mean()),'runs',z.f.nunique())

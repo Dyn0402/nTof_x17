@@ -67,6 +67,29 @@
   ]
  },
  {
+  "id": "pairs-graze",
+  "quantity": "Neighbour pairs, vertex 150 to 350 mm from the axis",
+  "quantity_short": "Neighbour pairs, 150 to 350 mm",
+  "value": "80 seen, 58 of them one electron that grazes a chamber",
+  "compare": "the other 22 on 18 expected from Geant4",
+  "status": "agrees",
+  "kind": "measured",
+  "refereed": false,
+  "source": "work folder holistic9/bigangle/FINDINGS.txt",
+  "anchor": "pairs-far"
+ },
+ {
+  "id": "pairs-farorigin",
+  "quantity": "Origin of the pairs at 60 to 150 mm, from the time between the walls",
+  "value": "107 ± 11 or more of 117 from the side of the capsule",
+  "compare": "76 ± 8 expected. The cause of the surplus is not known",
+  "status": "open",
+  "kind": "measured",
+  "refereed": false,
+  "source": "work folder holistic9/bigangle/FINDINGS.txt",
+  "anchor": "pairs-far"
+ },
+ {
   "id": "pairs-ac",
   "quantity": "A–C pairs, 129° to 164.5°, vertex within 20 mm",
   "quantity_short": "A–C pairs in the X17 region",
