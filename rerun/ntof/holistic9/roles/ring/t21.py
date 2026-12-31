@@ -1,0 +1,7 @@
+import pandas as pd,numpy as np,glob,os,sys; HOME=os.getcwd(); P2='/media/ucla/work/ntof_pass2/holistic4/pairs2'; os.chdir(P2); sys.path.insert(0,P2); import simlib as S; os.chdir(HOME)
+N6='/media/ucla/work/ntof_pass2/holistic6/neigh'
+for nm in ('r2','u2'):
+    bs=sorted(f[:-6] for f in glob.glob(N6+f'/sim/{nm}_*_n.txt')); d,N=S.read(bs); T=pd.concat([pd.read_parquet(b+'_tracks.parquet',columns=['event','arm','ke','gx','gy','gz','w_lo','w_hi','tu','tv']).assign(id=lambda t,i=i:i*10**8+t.event) for i,b in enumerate(bs)])
+    T['full']=T.w_hi-T.w_lo>=20; T['mx']=T[['tu','tv']].abs().max(axis=1); T['g']=T.full&(T.mx<.5); P=T[['gx','gy','gz']].to_numpy(float)-S.CAP; n=np.where(T.arm>=2,2,0); r=np.arange(len(P)); T['chord']=np.maximum(np.abs(P[r,2-n]),np.abs(P[:,1]))/np.abs(P[r,n])
+    t=T.sort_values(['g','full','ke'],ascending=False).drop_duplicates(['id','arm']); x=d[d.tr&d.trk][['id','arm']]; j=x.merge(d[d.wall][['id','arm']],on='id',suffixes=('1','2')); j=j[(j.arm1!=j.arm2)&~(j.arm1+j.arm2).isin([1,5])&(j.arm2!=1)].merge(t.rename(columns=dict(arm='arm2')),on=['id','arm2'],how='left')
+    c=np.select([j.g==True,(j.full==True)&(j.mx<.75),(j.full==True)&(j.mx<1.5),j.full==True,j.ke.notna()],['in gate','slope .5-.75','slope .75-1.5','slope > 1.5','partial track'],'no electron'); j['c']=c; j['ch']=pd.cut(j.chord,[0,.45,.6,.8,9]).astype(str); q=pd.crosstab(j.c,j.ch); q['all']=q.sum(axis=1); print(nm,(100*q/(j.g==True).sum()).round(1).to_string()); print(' (per 100 neighbour walls with a track in the gate, second arm A, C, D, all triggers)')

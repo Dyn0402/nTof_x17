@@ -19,6 +19,8 @@ and the rewritten December page (`../overview_2026-12-27/`). Each role has `role
 
 - **`bigangle`, refereed by `refpair9`: neighbour pairs far from the axis.** At 150–350 mm about 50 ± 8 of the 80 pairs are one electron that grazes the second chamber and gets a wrong slope there. After the
   same cut 22 are left on 11 ± 2. At 60–150 mm 117 are seen on 81.5, none of this kind: **open**, in all arm pairs, from the capsule side by time. Inside 20 mm nothing changes (35 on 39). The walls alone give 1.17 ± 0.10 when the trigger points at the capsule.
+- **`ring` (not refereed): why 60–150 mm has too many.** The pairs are additional, not moved outwards. A fit needs 1.2 × more second electrons (+13 ± 6) and 19–28 % of second tracks with a random slope (+22 ± 6); why the slopes are wrong is
+  not known. The sample `holistic6/neigh/r2_*` lacks electrons made outside the capsule, which give only 1.7 ± 1.3 pairs. Chamber B shows no surplus (7 on 14). Effect inside 20 mm: about +3 on 40.
 - **`short9`, refereed by `refshort`: the 5–11 s activity.** Best candidate ²⁶ᵐAl (6.35 s) from the capsule, inferred. Expected 190 (INCL), 100 (Binary), 100 (75–190, cross sections); measured 219 ± 27. Early hard pulses from
   aluminium at most **1.3 × Geant4** (95 %). The ²⁸Al factor 1.4 between walls and plastics is either more electrons from the plates next to the walls or a 15 % error of the photon efficiency.
 - **`flashbeam`, refereed and corrected by `refflash`: γ flash with the corrected beam.** Simulation / data 0.29 (0.17–0.48) / 0.45 (0.25–0.60) / 0.46 (0.26–0.61) for no target / B₄C / ³He. The right axes change ³He by −2 ± 2 %; the old

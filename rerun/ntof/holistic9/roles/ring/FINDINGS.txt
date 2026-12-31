@@ -1,0 +1,55 @@
+ring, round 9, 31 December 2026. INTERNAL. NOT REFEREED, every statement here. Neighbour pairs, vertex 60-150 mm: 117 seen, 81.5 expected. M measured, S simulated, I inferred, R read.
+
+ANSWER
+ No single cause found. The surplus is described, not explained:
+ 1. It is an ADDITION, not a move from smaller distances (M). So 20-60 mm has nothing to lose: the well measured pairs are themselves about 1.2 times Geant4.
+ 2. The additional second tracks hit the chamber where knock-on electrons from the capsule hit it, but their slope is wrong, in both views (M). That is electrons from the capsule side with a badly known
+    direction (I). It is not a source beside the capsule, not a photon converted near the second chamber as the main part (I).
+ 3. Fit (A, C, D; triggers that point at the capsule within 20 mm; no cut on the line distance): 1.2 x Geant4 well measured + tracks with a random slope, 19-28 % of all second tracks.
+    WHY a quarter of the second tracks has a wrong slope is NOT known. Digitised soft electrons do not show it (R, ref6a, bigangle).
+ 4. New defect found in the expectation (R, S): the main sample (holistic6/neigh r2_*) keeps only events in which two particles LEAVE the capsule. Electrons made or scattered outside are missing.
+    From 3.9e6 complete decays they are 1.7 +- 1.3 pairs. Real, but small.
+
+BUDGET of the 35 (117 - 81.5)
+ cause                                                                  | pairs      | kind
+ 1.2 times more second electrons, as the walls also show (1.17+-.10)    | +13 +- 6   | fit, I. Reason for the 1.2 unknown; common error of the expectation is 10 %
+ second tracks with a random slope                                      | +22 +- 6   | fit, I. Reason unknown
+   of these: steep electrons leaking into the gate (digitised rates)    |  2-3       | S, by hand; the fit would need a 30-40 % leak
+   of these: two tracks from one electron                               | <= 1       | M (8 of 1791 pairs)
+ (2) knock-on / photon conversion / scattering outside the capsule      | 1.7 +- 1.3 | S (3 events). Not above 5
+ (3) 12B born in the counters                                           | 0 extra    | already in the 81.5; 7 of 117 late (M)
+ chamber B has fewer than expected (7 on 14.5)                          | -7         | M
+ left over in A, C, D                                                   | about 6    |
+ The first two rows are not independent of the data they explain. They are a description.
+
+CANDIDATES OF THE TASK
+ (1) badly measured angle: energy-dependent angle error x1.25 to x3 for the second track, number free: fit improves but does not close; at x3 still 48 pairs at 0-20 mm (35 seen). A wider error alone FAILS;
+     a tail with random slopes works. Which slopes: horizontal > .2 off in A 38 on 26, C 40 on 19, D 91 on 42 (hits at chord slope < .45), good ones 1.0 (A, C) and 1.5 (D).
+ (1b) many more soft electrons (< .9 MeV x3.5-5) fits the misses as well (chi2 34-37/25). Test fixed before: they leave .31 instead of .55 MeV in the wall. Wall signal far/near: A .91+-.06, C 1.10+-.08,
+     D .86+-.07; as simulated .95-1.0 (pull -.9), soft x3.5 .84-.88 (pull 1.9-2.2). Disfavoured by about 2 sigma, not excluded; A and D alone would allow it.
+ (2), (3) outside births: see 4. Delay by miss of the second line 0-20/20-45/45-100/>100 mm: .00+-.08, .05+-.07, .28+-.06, .46+-.10 ns; Geant4 0, .03, .09, .22 (soft electrons are slower).
+     The excess delay (.19+-.10, .24+-.13) is 2 sigma and NOT explained.
+ (4) more wall hits: gives the factor 1.2, not the ring.
+ Azimuth of the births: the main sample turns events at random about the axis. Not the cause: the unturned sample gives 68+-5 in the ring instead of 76+-3 (12B + Al). It moves pairs between arms: second arm D
+     0-150 mm 78 -> 89, C 55 -> 42 (seen 134, 64). The corrected beam was tested by weights only (64+-15 in the ring).
+ Material: the sample already has the thin board (R, log).
+
+TABLE A, C, D as second arm (M / S / fit made WITHOUT the line-distance cut)
+ ring [mm]                      | 0-20 | 20-60 | 60-100 | 100-150
+ seen                           |  33  |  130  |  72    |  38
+ Geant4, 12B + Al               |  32  |   99  |  48    |  15
+ 1.2 x + random slopes          |  43  |  134  |  69    |  29
+ Second lines, trigger at the capsule (all arms, no line cut), ratio data / Geant4: 1.2 (0-20 mm), 1.3 (20-45), 1.5 (45-60), 1.75 (60-80), 2.3 (80-150).
+
+X17 AND INTERNAL PAIRS INSIDE 20 mm
+ The random slopes add about 3 pairs inside 20 mm on about 40 expected (S with the fitted share): below the 10 % + statistics error. No correction needed. The opposite question, that good pairs are LOST from
+ the axis, has no support (the well measured part is 1.2, not below 1), but the ring fit predicts 43 where 33 are seen in A, C, D (p about .05). So the absolute efficiency for a second track is uncertain by about 20 %.
+ A-C pairs: not tested here. No statement about a signal.
+
+LEAST SURE OF: that the "random slope" is a reconstruction effect. A real broad source of electrons with the same hit pattern would look the same. Second: chamber D carries most of it (60 of 117), with an efficiency
+ of .57 that is only known on average. Third: the fit misses 80-100 mm (78 seen, 56 fitted, 2.5 sigma).
+EXPECTATIONS (BOARD) that were wrong: both sides alike (T18: 62 pairs on the trigger side, 7 on the other; Geant4 35 and 5); steep electrons half of the surplus (a third); births by azimuth the cause (no).
+LOOKS: 14 tests (T1-T21, some numbers unused), about 6 hypotheses after seeing the data; the cuts of the trigger class (20 mm) from refpair9; the bins of the fits were chosen once.
+NO new Geant4 run was made: the unturned sample answered the question for which it was planned.
+SCRIPTS here: m1.py m1u.py m2.py (models), t1.py (second lines, origin), t6 t7 (chord slope), t8 t10 w10 (walls, births), t12 (unturned), t9 t16 t17 t20 (fits), t13 (double tracks), t14 t15 (delay), t18 t19 (side, slopes), t21 (leak)
+FIGURE fig_second_line.png + .json. PAGE: 24_pairs.html (new part "A closer look"), results/pairs.json (new row pairs-ring); old files in before/.
