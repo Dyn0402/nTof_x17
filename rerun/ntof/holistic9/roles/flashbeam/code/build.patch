@@ -1,0 +1,745 @@
+diff --git a/include/SimConfig.hh b/include/SimConfig.hh
+index 4f6d3a2..c0a0ad9 100644
+--- a/include/SimConfig.hh
++++ b/include/SimConfig.hh
+@@ -129,6 +129,86 @@ struct SimConfig {
+     double      cosmicPlane_mm  = 3000.0;
+     double      cosmicHeight_mm = 1500.0;
+ 
++    // ── Gamma-flash response sources (--flash-source; event_type = 5) ─────────
++    // One mono-energetic particle per event, for the response of the chambers
++    // to the n_TOF prompt flash (nTof_x17/ntof_gamma_flash/g4/FINDINGS.md):
++    //   beam  along +Y from y = flashY0_mm, transverse position (and cone
++    //         divergence) from the EAR2 2D profile table (flashProfileFile,
++    //         sampled at the table plane neutronGunY_cm and back-projected to
++    //         y0); without a table, a flat disk to flashBeamA_mm falling
++    //         linearly to 0 at flashBeamB_mm (r50 ≈ 10.5 mm by default).
++    //   halo  along +Y from y = flashY0_mm, uniform over |x|,|z| ≤ flashHaloHalf_mm
++    //         minus a hole r < flashHaloHole_mm.  Fluence per source particle =
++    //         1 / area (area written to the FlashRun tree).
++    //   iso   isotropic field: uniform on a sphere of radius flashIsoR_mm about
++    //         the origin, cosine-law inward.  Fluence inside = N / (π R²).
++    // Output: per-event and per-group reductions plus histograms (FlashScorer);
++    // the step-level HitTree only with flashKeepHits.  Tracks are killed once
++    // their global time passes flashTimeCut_ns.
++    bool        flashMode        = false;
++    std::string flashParticle    = "gamma";
++    double      flashE_MeV       = 1.0;    // kinetic energy
++    std::string flashGeom        = "beam"; // beam | halo | iso
++    double      flashY0_mm       = -650.0;
++    double      flashHaloHalf_mm = 600.0;
++    double      flashHaloHole_mm = 30.0;
++    double      flashIsoR_mm     = 1000.0;
++    double      flashBeamA_mm    = 9.69;   // analytic beam: flat to A, linear to 0 at B
++    double      flashBeamB_mm    = 19.38;  // (A = B/2 = 9.69 mm gives r50 = 10.5 mm)
++    std::string flashProfileFile;          // EAR2 2D profile table (optional)
++    bool        flashKeepHits    = false;
++    double      flashTimeCut_ns  = 1e8;
++    double      flashWorldHalf_mm = 1100.0;
++    // Hall phase space (--flash-ps <file>; flashGeom = "ps"): one record per
++    // event, records first..last-1 cycled by eventID.  Each record is a particle
++    // entering the station cylinder (r < flashPSRmax_mm about the beam axis,
++    // |y| < flashPSHalfY_mm about the capsule height) in the hall model; it
++    // starts on that surface, rotated by a random azimuth about +Y, at global
++    // time t_hall - flashPSH0_cm / c (0 = a prompt photon reaching y = 0), and
++    // carries its per-pulse weight into every FlashScorer histogram.  Tracks
++    // leaving the cylinder are killed (re-entries are records of their own).
++    std::string flashPSFile;
++    double      flashPSTurn_deg = -1., flashPSAxisX = 0., flashPSAxisZ = 0.; int flashPSMode = 2;   // --flash-ps-turn, --flash-ps-axis, --flash-ps-mode
++    long        flashPSFirst     = 0;
++    long        flashPSLast      = -1;     // -1 = to the end
++    double      flashPSH0_cm     = 1950.0; // hall height mapped to sim y = 0
++    double      flashPSRmax_mm   = 700.0;
++    double      flashPSHalfY_mm  = 600.0;
++
++    // ── No target (--target none): air only at the origin ──────────────────
++    bool        noTarget         = false;
++
++    // ── Earlier-test configurations (n_TOF Nov 2025 / Feb / May 2026) ─────────
++    // --arms DBAC    build only the listed arms (letters D B A C or digits 0-3);
++    //                the others are left out entirely (default: all four).
++    // --mm-only      Micromegas modules only: no SiPM wall, plastics or LS.
++    // --dropin G     drop-in drift window: a cathode foil (dropinFoil, layers
++    //                listed from the upstream side) placed inside the drift gas
++    //                with its downstream face G mm from the mesh.  The readout
++    //                plane stays where it is; the gas upstream of the foil is
++    //                still the DriftGas volume, and FlashScorer splits the drift
++    //                charge by distance from the mesh, so the active part is the
++    //                first G mm.  0 = none (the 30 mm module).
++    // --frame-mat M  material of the 30 mm gas frame ring (GasFrame_Al): Al or
++    //                CFRP.  --frame-mat-all also swaps the window flange ring and
++    //                the 8 mm support plate.
++    // --capsule-fill He3|Air|Vac   what fills the capsule bore (default 500 bar ³He).
++    // --front-plate Mat:mm[:gap_mm]  a 440 × 440 mm plate in front of each
++    //                built arm's window (gap from the window, default 5 mm).
++    // --back-plate  Mat:mm[:gap_mm]  same, behind the readout board / support plate.
++    int         armMask          = 0xF;     // bit i = sim arm i (0 D, 1 B, 2 A, 3 C)
++    bool        mmOnly           = false;
++    double      dropinGap_mm     = 0.0;
++    std::string dropinFoil       = "Cu:0.005+Mylar:0.05+Cu:0.005";
++    std::string frameMat         = "Al";
++    bool        frameMatAll      = false;
++    std::string capsuleFill      = "He3";
++    std::string frontPlate;
++    std::string backPlate;
++    // Set by DetectorConstruction: depth w of the mesh front face in the arm
++    // frame (w = 0 at the window front) — FlashScorer's distance-from-mesh bins.
++    mutable double meshW_mm      = -1.0;
++
+     // ── Thermal scattering S(α,β) for solids (G4ThermalNeutrons) ──────────────
+     // −1 = auto (on with --beam ill / --target cell, off otherwise, so n_TOF
+     // runs are unchanged); 0 = off; 1 = on.  Uses the G4NDL TS tables for the
+diff --git a/mx17_full_sim.cc b/mx17_full_sim.cc
+index a67b792..006e8ed 100644
+--- a/mx17_full_sim.cc
++++ b/mx17_full_sim.cc
+@@ -21,6 +21,7 @@
+ #include <string>
+ #include <ctime>
+ #include <algorithm>
++#include <cmath>
+ 
+ static void PrintUsage() {
+     std::cerr << "Usage: mx17_full_sim [options] [macro_file]\n"
+@@ -136,6 +137,24 @@ static void PrintUsage() {
+               << "  --big-plastic <u_cm> <v_cm> <t_cm>  one plastic slab per arm (trigger study)\n"
+               << "  --no-ls          omit the LS vessels\n"
+               << "  --sipm-readout <N> <shift>  instrumented SiPM bars (default 16 1; all: 20 0)\n"
++              << "\n  Gamma-flash response sources (nTof_x17/ntof_gamma_flash/g4/FINDINGS.md):\n"
++              << "  --flash-source <particle> <T_MeV> <beam|halo|iso>\n"
++              << "                   one mono-energetic particle per event (event_type 5);\n"
++              << "                   output = FlashEvt / FlashGroup / FlashRun + histograms\n"
++              << "  --flash-ps <file>  hall phase space (hall_ps_convert.py), one record per event,\n"
++              << "      random azimuth, record weight in every histogram (FlashEvt.ps_w)\n"
++              << "  --flash-ps-range <first> <last>  record range cycled by event ID\n"
++              << "  --flash-ps-h0 <cm>  hall height mapped to y = 0 (default 1950)\n"
++              << "  --flash-y0 <mm>  start plane for beam/halo (default -650)\n"
++              << "  --flash-profile <file>  EAR2 2D profile table for the beam footprint\n"
++              << "                   (sampled at --gun-y-cm, back-projected to y0); without it\n"
++              << "                   a flat disk to 9.69 mm falling to 0 at 19.38 mm (r50 10.5)\n"
++              << "  --flash-beam-disk <A_mm> <B_mm>  the analytic disk instead\n"
++              << "  --flash-halo <half_mm> <hole_mm>  halo square half side / hole (600 30)\n"
++              << "  --flash-iso-r <mm>  iso sphere radius (default 1000)\n"
++              << "  --flash-tcut <ns>  drop deposits and kill tracks after this time (1e8)\n"
++              << "  --keep-hits      also write the step-level HitTree / EventTree\n"
++              << "  --target none    no target at the origin (air)\n"
+               << "  -h               Print this help\n";
+ }
+ 
+@@ -259,13 +278,75 @@ int main(int argc, char** argv) {
+             config.sipm_readout_shift_bars = std::stoi(argv[++i]);
+         }
+         else if (a == "--cosmic") config.cosmic = true;
++        else if (a == "--flash-source" && i+3<argc) {
++            config.flashMode     = true;
++            config.flashParticle = argv[++i];
++            config.flashE_MeV    = std::stod(argv[++i]);
++            config.flashGeom     = argv[++i];
++            if (config.flashGeom != "beam" && config.flashGeom != "halo" && config.flashGeom != "iso") {
++                std::cerr << "--flash-source geometry must be beam, halo or iso\n"; return 1;
++            }
++        }
++        else if (a == "--flash-ps" && i+1<argc) {
++            config.flashMode     = true;
++            config.flashGeom     = "ps";
++            config.flashParticle = "ps";
++            config.flashPSFile   = argv[++i];
++        }
++        else if (a == "--flash-ps-range" && i+2<argc) {
++            config.flashPSFirst = std::stol(argv[++i]);
++            config.flashPSLast  = std::stol(argv[++i]);
++        }
++        else if (a == "--flash-ps-nokill") { config.flashPSHalfY_mm = 1e5; config.flashPSRmax_mm = 1e5; }
++        else if (a == "--flash-ps-turn" && i+1<argc) config.flashPSTurn_deg = std::stod(argv[++i]);
++        else if (a == "--flash-ps-mode" && i+1<argc) config.flashPSMode = std::stoi(argv[++i]);
++        else if (a == "--flash-ps-axis" && i+2<argc) { config.flashPSAxisX = std::stod(argv[++i]); config.flashPSAxisZ = std::stod(argv[++i]); }
++        else if (a == "--flash-ps-h0" && i+1<argc)  config.flashPSH0_cm = std::stod(argv[++i]);
++        else if (a == "--flash-y0" && i+1<argc)      config.flashY0_mm = std::stod(argv[++i]);
++        else if (a == "--flash-profile" && i+1<argc) config.flashProfileFile = argv[++i];
++        else if (a == "--flash-beam-disk" && i+2<argc) {
++            config.flashBeamA_mm = std::stod(argv[++i]);
++            config.flashBeamB_mm = std::stod(argv[++i]);
++        }
++        else if (a == "--flash-halo" && i+2<argc) {
++            config.flashHaloHalf_mm = std::stod(argv[++i]);
++            config.flashHaloHole_mm = std::stod(argv[++i]);
++        }
++        else if (a == "--flash-iso-r" && i+1<argc)  config.flashIsoR_mm = std::stod(argv[++i]);
++        else if (a == "--flash-tcut" && i+1<argc)   config.flashTimeCut_ns = std::stod(argv[++i]);
++        else if (a == "--keep-hits")                config.flashKeepHits = true;
+         else if (a == "--ts")    config.thermalScattering = 1;
+         else if (a == "--no-ts") config.thermalScattering = 0;
++        else if (a == "--arms" && i+1<argc) {
++            const std::string s = argv[++i];
++            config.armMask = 0;
++            for (char ch : s) {
++                const std::string L = "DBAC", N = "0123";
++                auto p = L.find(ch);
++                if (p == std::string::npos) p = N.find(ch);
++                if (p == std::string::npos) { std::cerr << "--arms takes letters DBAC or digits 0-3\n"; return 1; }
++                config.armMask |= 1 << p;
++            }
++        }
++        else if (a == "--mm-only")                  config.mmOnly = true;
++        else if (a == "--dropin" && i+1<argc)       config.dropinGap_mm = std::stod(argv[++i]);
++        else if (a == "--dropin-foil" && i+1<argc)  config.dropinFoil = argv[++i];
++        else if (a == "--frame-mat" && i+1<argc)    config.frameMat = argv[++i];
++        else if (a == "--frame-mat-all")            config.frameMatAll = true;
++        else if (a == "--capsule-fill" && i+1<argc) {
++            config.capsuleFill = argv[++i];
++            if (config.capsuleFill != "He3" && config.capsuleFill != "Air" && config.capsuleFill != "Vac") {
++                std::cerr << "--capsule-fill must be He3, Air or Vac\n"; return 1;
++            }
++        }
++        else if (a == "--front-plate" && i+1<argc)  config.frontPlate = argv[++i];
++        else if (a == "--back-plate" && i+1<argc)   config.backPlate = argv[++i];
+         else if (a == "--target" && i+1<argc) {
+             std::string t = argv[++i];
+             if      (t == "cell")    config.cellTarget = true;
+             else if (t == "capsule") config.cellTarget = false;
+             else if (t == "li")      config.liTarget   = true;
++            else if (t == "none")    config.noTarget   = true;
+             else { std::cerr << "Unknown target: " << t << "\n"; return 1; }
+         }
+         else if (a == "--cell-pressure" && i+1<argc) config.cellPressure_bar = std::stod(argv[++i]);
+@@ -406,7 +487,35 @@ int main(int argc, char** argv) {
+         std::cerr << "--target li is for pairs, --gamma-lines, --single or --cosmic, not neutron beams\n";
+         return 1;
+     }
+-    if (config.cosmic) {
++    if (config.noTarget)
++        std::cout << "  Target   : NONE (air at the origin)\n";
++    if (config.flashMode) {
++        config.flashWorldHalf_mm = std::max({config.flashWorldHalf_mm,
++            config.flashIsoR_mm + 50.0, std::fabs(config.flashY0_mm) + 50.0,
++            config.flashHaloHalf_mm + 50.0});
++        if (config.flashGeom == "ps")
++            std::cout << "  Mode     : hall phase space " << config.flashPSFile << " records "
++                      << config.flashPSFirst << ".." << config.flashPSLast << " h0="
++                      << config.flashPSH0_cm << " cm";
++        else {
++        std::cout << "  Mode     : flash source " << config.flashParticle << " T="
++                  << config.flashE_MeV << " MeV, " << config.flashGeom;
++        if (config.flashGeom == "beam")
++            std::cout << " from y0=" << config.flashY0_mm << " mm, footprint "
++                      << (config.flashProfileFile.empty()
++                          ? "flat disk " + std::to_string(config.flashBeamA_mm) + "/"
++                            + std::to_string(config.flashBeamB_mm) + " mm"
++                          : "table " + config.flashProfileFile);
++        else if (config.flashGeom == "halo")
++            std::cout << " from y0=" << config.flashY0_mm << " mm, |x|,|z|<="
++                      << config.flashHaloHalf_mm << " mm, hole r<" << config.flashHaloHole_mm << " mm";
++        else
++            std::cout << " sphere R=" << config.flashIsoR_mm << " mm";
++        }
++        std::cout << "; world half " << config.flashWorldHalf_mm << " mm; t cut "
++                  << config.flashTimeCut_ns << " ns" << (config.flashKeepHits ? "; +HitTree" : "") << "\n";
++    }
++    else if (config.cosmic) {
+         const double A_cm2 = config.cosmicPlane_mm * config.cosmicPlane_mm / 100.0;
+         std::cout << "  Mode     : cosmic muons, plane " << config.cosmicPlane_mm << " mm at "
+                   << config.cosmicHeight_mm << " mm along +" << config.illVerticalAxis
+diff --git a/src/DetectorConstruction.cc b/src/DetectorConstruction.cc
+index 384ee4e..4eba44c 100644
+--- a/src/DetectorConstruction.cc
++++ b/src/DetectorConstruction.cc
+@@ -59,6 +59,10 @@
+ #include <algorithm>
+ #include <tuple>
+ 
++namespace {
++std::vector<std::pair<std::string, double>> ParseLayers(const std::string& spec);
++}
++
+ DetectorConstruction::DetectorConstruction(const SimConfig& cfg)
+     : G4VUserDetectorConstruction(), fConfig(cfg) {}
+ 
+@@ -323,6 +327,44 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+                << s.flangeGap_mm << " mm" << G4endl;
+     }
+ 
++    // ── Earlier-test variants (see SimConfig: --frame-mat, --dropin) ─────────
++    for (const auto& pc : mmModule.pieces)
++        if (pc.lv == fDriftGasLV) fConfig.meshW_mm = (pc.pos.z() + pc.thick / 2.0) / mm;
++    G4cout << "  Mesh front at w = " << fConfig.meshW_mm << " mm from the window front" << G4endl;
++    if (fConfig.frameMat != "Al" || fConfig.frameMatAll) {
++        G4Material* fm = (fConfig.frameMat == "CFRP") ? GetMat("CFRP") : CellMat(fConfig.frameMat);
++        for (const auto& pc : mmModule.pieces) {
++            const std::string n = pc.lv->GetName();
++            if (n == "GasFrame_Al" ||
++                (fConfig.frameMatAll && (n == "WindowFlange_Al" || n == "SupportPlate_Al"))) {
++                pc.lv->SetMaterial(fm);
++                G4cout << "  Frame piece " << n << " -> " << fm->GetName() << G4endl;
++            }
++        }
++    }
++    if (fConfig.dropinGap_mm > 0.0) {
++        auto* box = dynamic_cast<G4Box*>(fDriftGasLV->GetSolid());
++        const G4double hx = box->GetXHalfLength(), hy = box->GetYHalfLength(), hz = box->GetZHalfLength();
++        const auto layers = ParseLayers(fConfig.dropinFoil);
++        G4double tot = 0.0;
++        for (const auto& L : layers) tot += L.second * mm;
++        G4double zDown = hz - fConfig.dropinGap_mm * mm;        // downstream face of the foil
++        if (zDown - tot < -hz) throw std::runtime_error("--dropin: gap larger than the drift gas");
++        G4double z = zDown - tot;                                // upstream face
++        int k = 0;
++        for (const auto& L : layers) {
++            const G4double t = L.second * mm;
++            G4Material* mat = (L.first == "Cu") ? matCu : CellMat(L.first);
++            const std::string nm = "DropIn_" + L.first;
++            auto* lv = new G4LogicalVolume(new G4Box(nm, hx, hy, t / 2), mat, nm);
++            new G4PVPlacement(nullptr, G4ThreeVector(0, 0, z + t / 2), lv, nm + std::to_string(k++),
++                              fDriftGasLV, false, 0, true);
++            z += t;
++        }
++        G4cout << "  Drop-in cathode " << fConfig.dropinFoil << " with its downstream face "
++               << fConfig.dropinGap_mm << " mm from the mesh" << G4endl;
++    }
++
+     G4double tMM   = mmModule.mmDepth;
+     G4double tPCB  = mmModule.readoutDepth;
+     G4double mmPcbBack   = tMM + tPCB;                                  // ≈ 3.60 cm
+@@ -378,6 +420,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+     }
+     if (fConfig.gunStart_cm < 1e8) worldHalfY = std::max(worldHalfY, std::abs(fConfig.gunStart_cm)*cm + 5.*cm);
+     if (!fConfig.roomFile.empty()) { worldHalfXZ = 640.*cm; worldHalfY = 720.*cm; }
++    if (fConfig.flashMode) {   // the flash source planes / sphere must sit inside the world
++        worldHalfXZ = std::max(worldHalfXZ, fConfig.flashWorldHalf_mm * mm);
++        worldHalfY  = std::max(worldHalfY,  fConfig.flashWorldHalf_mm * mm);
++    }
+     auto* worldBox = new G4Box("World", worldHalfXZ, worldHalfY, worldHalfXZ);
+     auto* worldLV  = new G4LogicalVolume(worldBox, matAir, "World");
+     fWorldLV = worldLV;
+@@ -412,6 +458,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+         BuildLiTarget(worldLV);
+     } else if (!fConfig.slab.empty()) {
+         BuildSlab(worldLV);
++    } else if (fConfig.noTarget) {
++        G4cout << "\n=== X17 Full-Experiment Geometry ===\n  NO TARGET (air at the origin)" << G4endl;
+     } else {
+     auto* capRot = new G4RotationMatrix();
+     capRot->rotateX(+90.*deg);   // nose-first: local +z (valve) → world +y
+@@ -444,7 +492,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+ 
+     G4double rgP[nGas]; for (G4int i = 0; i < nGas; ++i) rgP[i] = fConfig.pubCapsule ? roGas[i]*1.08 : roGas[i];
+     auto* he3Solid = new G4Polycone("He3Gas", 0, 360.*deg, nGas, zGas, riGas, rgP);
+-    auto* he3LV    = new G4LogicalVolume(he3Solid, GetMat("He3Gas"), "He3Gas");
++    G4Material* matFill = GetMat("He3Gas");
++    if (fConfig.capsuleFill == "Air") matFill = nist->FindOrBuildMaterial("G4_AIR");
++    if (fConfig.capsuleFill == "Vac") matFill = nist->FindOrBuildMaterial("G4_Galactic");
++    auto* he3LV    = new G4LogicalVolume(he3Solid, matFill, "He3Gas");
+     fHe3GasLV = he3LV;   // remembered for the nCapture cross-section biasing
+     he3LV->SetVisAttributes(new G4VisAttributes(G4Color(0.6, 0.9, 1.0, 0.4)));
+     he3LV->SetUserLimits(new G4UserLimits(1.0*mm));
+@@ -546,6 +597,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+     G4cout << "\n=== X17 Full-Experiment Geometry ===" << G4endl;
+     G4cout << "  Beam axis    : +Y" << G4endl;
+     G4cout << "  He-3 target  : r=10 mm bore, L=40 mm + dome + neck fill channel, 500 bar" << G4endl;
++    G4cout << "  Capsule fill : " << fConfig.capsuleFill << " (" << matFill->GetName() << ")" << G4endl;
+     G4cout << "  Al vessel    : STEP profile, z=-35 to +51 mm (tip to valve)" << G4endl;
+     G4cout << "  Capsule mount: NOSE-FIRST (tip at y=-35 mm faces the beam, "
+               "valve at y=+51 mm downstream)" << G4endl;
+@@ -780,8 +832,34 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+     };
+ 
+     // ── Place arms ────────────────────────────────────────────
++    // Front / back plates (--front-plate, --back-plate): one 400 × 400 mm slab
++    // per built arm, centred on the MM, normal to the arm axis.
++    struct PlateDef { G4LogicalVolume* lv = nullptr; G4double t = 0, gap = 0; };
++    auto makePlate = [&](const std::string& spec, const std::string& nm) {
++        PlateDef p;
++        if (spec.empty()) return p;
++        std::vector<std::string> f;
++        std::stringstream ss(spec);
++        std::string it;
++        while (std::getline(ss, it, ':')) f.push_back(it);
++        if (f.size() < 2) throw std::runtime_error(nm + ": expected Mat:mm[:gap_mm]");
++        p.t   = std::stod(f[1]) * mm;
++        p.gap = (f.size() > 2 ? std::stod(f[2]) : 5.0) * mm;
++        G4Material* mat = (f[0] == "Al") ? matAl : (f[0] == "CFRP" ? GetMat("CFRP") : CellMat(f[0]));
++        p.lv = new G4LogicalVolume(new G4Box(nm, 200.*mm, 200.*mm, p.t / 2), mat, nm);
++        G4cout << "  " << nm << ": " << mat->GetName() << " " << p.t / mm << " mm, gap "
++               << p.gap / mm << " mm" << G4endl;
++        return p;
++    };
++    const PlateDef frontP = makePlate(fConfig.frontPlate, "FrontPlate");
++    const PlateDef backP  = makePlate(fConfig.backPlate,  "BackPlate");
++
+     for (int arm = 0; arm < 4; ++arm) {
+         const auto& ad = armDefs[arm];
++        if (!(fConfig.armMask & (1 << arm))) {
++            G4cout << "  Arm " << arm << " not built (--arms)" << G4endl;
++            continue;
++        }
+ 
+         // Pinwheel: slide the whole arm tangentially (⟂ its normal) along
+         // −uHat by the measured per-MM amount.  This translates the arm's
+@@ -824,6 +902,13 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
+             else            { w = pc.pos.z(); }
+             place(pc.lv, armFront, pc.pos.x(), w, pc.lv->GetName(), pc.pos.y());
+         }
++        if (frontP.lv) place(frontP.lv, armFront, 0.0, -frontP.gap - frontP.t / 2, "FrontPlate");
++        if (backP.lv)  place(backP.lv, armFront, 0.0, mmModule.totalDepth + backP.gap + backP.t / 2, "BackPlate");
++        if (fConfig.mmOnly) {
++            G4cout << "  Arm " << arm << " front face at " << armFront/cm
++                   << " cm; Micromegas module only (--mm-only)" << G4endl;
++            continue;
++        }
+ 
+         // 2) SiPM wall — 16 instrumented bars, centred on the STRUCTURE.
+         for (int i = barLo; i <= barHi; ++i) {
+@@ -1014,6 +1099,9 @@ G4Material* DetectorConstruction::CellMat(const std::string& name) {
+     if (name == "Vac")    return nist->FindOrBuildMaterial("G4_Galactic");
+     if (name == "Kapton") return nist->FindOrBuildMaterial("G4_KAPTON");
+     if (name == "B4C")    return nist->FindOrBuildMaterial("G4_BORON_CARBIDE");
++    if (name == "Pb")     return nist->FindOrBuildMaterial("G4_Pb");
++    if (name == "Au")     return nist->FindOrBuildMaterial("G4_Au");
++    if (name == "AlNist") return nist->FindOrBuildMaterial("G4_Al");
+     if (name == "CFRP")   return GetMat("CFRP");
+     if (name == "LiF6") {
+         auto it = fMats.find("LiF6");
+diff --git a/src/SteppingAction.cc b/src/SteppingAction.cc
+index 472b6ca..5fb8c8e 100644
+--- a/src/SteppingAction.cc
++++ b/src/SteppingAction.cc
+@@ -58,6 +58,25 @@ void SteppingAction::UserSteppingAction(const G4Step* step) {
+         EventData& ed = fEventAction->GetEventData(); const auto* lv = step->GetTrack()->GetLogicalVolumeAtVertex();
+         ed.capture_vol = lv ? lv->GetName() : "OutOfWorld"; ed.capture_proc = "birth";
+     }
++    // ── Flash sources: nothing after the time cut is scored, so stop
++    //    tracking it (radioactive-decay products, slow thermal neutrons).
++    if (fConfig.flashMode &&
++        step->GetPreStepPoint()->GetGlobalTime() >= fConfig.flashTimeCut_ns * ns) {
++        step->GetTrack()->SetTrackStatus(fStopAndKill);
++        return;
++    }
++    // Hall phase space: a track leaving the station cylinder is killed; if it
++    // re-enters in the hall model, that entry is a record of its own.
++    if (fConfig.flashMode && fConfig.flashGeom == "ps") {
++        const G4ThreeVector& p = step->GetPostStepPoint()->GetPosition();
++        if (std::fabs(p.y()) > (fConfig.flashPSHalfY_mm + 0.5) * mm ||
++            p.x() * p.x() + p.z() * p.z() >
++                std::pow((fConfig.flashPSRmax_mm + 0.5) * mm, 2)) {
++            step->GetTrack()->SetTrackStatus(fStopAndKill);
++            return;
++        }
++    }
++
+     if (fConfig.pairKill_mm > 0.) {      // --pair-kill
+         const G4ThreeVector q = step->GetPostStepPoint()->GetPosition(); const G4double m = std::max(std::abs(q.x()), std::abs(q.z())), y = std::abs(q.y());
+         if (m > fConfig.pairKill_mm || (y > 110. && m < 204. && y > 1.15*m)) { step->GetTrack()->SetTrackStatus(fStopAndKill); return; }
+diff --git a/src/X17PrimaryGenerator.cc b/src/X17PrimaryGenerator.cc
+index 733b3a0..ce7cfee 100644
+--- a/src/X17PrimaryGenerator.cc
++++ b/src/X17PrimaryGenerator.cc
+@@ -71,7 +71,13 @@ void X17PrimaryGenerator::GeneratePrimaries(G4Event* event) {
+     // without depending on a cross-action pointer (fragile in Geant4 MT).
+     auto* info = new EventTypeInfo();
+ 
+-    if (fConfig.cosmic) {
++    if (fConfig.flashMode && fConfig.flashGeom == "ps") {
++        info->event_type   = 5;
++        info->inv_mass_MeV = GenerateFlashPS(event, info->ps);   // kinetic energy [MeV]
++    } else if (fConfig.flashMode) {
++        info->event_type   = 5;
++        info->inv_mass_MeV = GenerateFlash(event);     // kinetic energy [MeV]
++    } else if (fConfig.cosmic) {
+         info->event_type   = 4;
+         info->inv_mass_MeV = GenerateCosmic(event);    // p [GeV/c] in the inv_mass slot
+     } else if (fConfig.illBeam) {
+@@ -457,6 +463,7 @@ struct BeamData {
+ };
+ BeamData      gBeam;
+ std::once_flag gBeamOnce;
++void LoadProfileTable(const std::string& file);
+ 
+ void LoadBeamData(const SimConfig& cfg) {
+     // ── flux ──────────────────────────────────────────────────────────────
+@@ -498,11 +505,23 @@ void LoadBeamData(const SimConfig& cfg) {
+     }
+     for (auto& c : gBeam.eCdf) c /= cum;
+ 
+-    // ── 2D profile table ─────────────────────────────────────────────────
+-    TFile fp(cfg.neutronProfileFile.c_str(), "READ");
++    LoadProfileTable(cfg.neutronProfileFile);
++    if (gBeam.bands.empty()) return;
++    gBeam.ok = true;
++    G4cout << "X17PrimaryGenerator: beam data loaded — "
++           << gBeam.eCdf.size() << " flux bins in ["
++           << cfg.neutronEmin_eV << ", " << cfg.neutronEmax_eV << "] eV"
++           << (lethargic ? " (phase-4 lethargy flux)" : "") << ", "
++           << gBeam.bands.size() << " 2D profile bands; beam centre ("
++           << cfg.neutronBeamX_mm << ", " << cfg.neutronBeamZ_mm << ") mm" << G4endl;
++}
++
++// The energy-banded 2D profile table (also used by --flash-source beam).
++void LoadProfileTable(const std::string& file) {
++    TFile fp(file.c_str(), "READ");
+     if (fp.IsZombie()) {
+         G4Exception("X17PrimaryGenerator", "BeamData", FatalException,
+-                    ("Cannot open profile file: " + cfg.neutronProfileFile).c_str());
++                    ("Cannot open profile file: " + file).c_str());
+         return;
+     }
+     if (fp.Get("Lambda2D")) {
+@@ -548,20 +567,39 @@ void LoadBeamData(const SimConfig& cfg) {
+         gBeam.bands.push_back(std::move(B));
+     }
+     fp.Close();
+-    if (gBeam.bands.empty()) {
++    if (gBeam.bands.empty())
+         G4Exception("X17PrimaryGenerator", "BeamData", FatalException,
+                     "Profile file has no populated bands");
+-        return;
++}
++
++// Transverse position [mm, about the beam axis] and ray slopes (dx/dy, dz/dy)
++// at the profile-table plane for a particle of energy E_eV.
++void SampleProfile(double E_eV, double& x_mm, double& z_mm, double& ax, double& az) {
++    // ── band: the one containing E, else the nearest in log E ───────────
++    size_t kb = 0;
++    double best = 1e99;
++    for (size_t k = 0; k < gBeam.bands.size(); ++k) {
++        const auto& B = gBeam.bands[k];
++        if (E_eV >= B.eLo && E_eV < B.eHi) { kb = k; break; }
++        const double d = std::fabs(std::log(E_eV / std::sqrt(B.eLo * B.eHi)));
++        if (d < best) { best = d; kb = k; }
+     }
+-    gBeam.ok = true;
+-    G4cout << "X17PrimaryGenerator: beam data loaded — "
+-           << gBeam.eCdf.size() << " flux bins in ["
+-           << cfg.neutronEmin_eV << ", " << cfg.neutronEmax_eV << "] eV"
+-           << (lethargic ? " (phase-4 lethargy flux)" : "") << ", "
+-           << gBeam.bands.size() << " 2D profile bands; beam centre ("
+-           << cfg.neutronBeamX_mm << ", " << cfg.neutronBeamZ_mm << ") mm, "
+-           << (cfg.beamTurn_deg >= 0. ? "profile turned into the hall by " + std::to_string(cfg.beamTurn_deg) + " deg" : std::string("profile axes NOT turned (--beam-turn 141.84 for EAR2)")) << G4endl;
++    const auto& B = gBeam.bands[kb];
++
++    // ── position: a cell from the 2D CDF, uniform inside it ─────────────
++    const size_t nz = gBeam.zEdges.size() - 1;
++    const auto cit = std::lower_bound(B.cdf.begin(), B.cdf.end(), G4UniformRand());
++    size_t cell = static_cast<size_t>(cit - B.cdf.begin());
++    if (cell >= B.cdf.size()) cell = B.cdf.size() - 1;
++    const size_t ix = cell / nz, iz = cell % nz;
++    x_mm = gBeam.xEdges[ix] + G4UniformRand() * (gBeam.xEdges[ix + 1] - gBeam.xEdges[ix]);
++    z_mm = gBeam.zEdges[iz] + G4UniformRand() * (gBeam.zEdges[iz + 1] - gBeam.zEdges[iz]);
++
++    // ── direction: the collimated cone plus the local spread ────────────
++    ax = B.slope * x_mm + B.spread * G4RandGauss::shoot();
++    az = B.slope * z_mm + B.spread * G4RandGauss::shoot();
+ }
++std::once_flag gProfileOnce;
+ }   // namespace
+ #endif  // USE_ROOT
+ 
+@@ -620,33 +658,8 @@ G4double X17PrimaryGenerator::GenerateNeutron(G4Event* event) {
+     const double lo = gBeam.eLo[idx], hi = gBeam.eHi[idx];
+     const double E_eV = lo * std::pow(hi / lo, G4UniformRand());
+ 
+-    // ── band: the one containing E, else the nearest in log E ───────────
+-    size_t kb = 0;
+-    double best = 1e99;
+-    for (size_t k = 0; k < gBeam.bands.size(); ++k) {
+-        const auto& B = gBeam.bands[k];
+-        if (E_eV >= B.eLo && E_eV < B.eHi) { kb = k; break; }
+-        const double d = std::fabs(std::log(E_eV / std::sqrt(B.eLo * B.eHi)));
+-        if (d < best) { best = d; kb = k; }
+-    }
+-    const auto& B = gBeam.bands[kb];
+-
+-    // ── position: a cell from the 2D CDF, uniform inside it ─────────────
+-    const size_t nz = gBeam.zEdges.size() - 1;
+-    const auto cit = std::lower_bound(B.cdf.begin(), B.cdf.end(), G4UniformRand());
+-    size_t cell = static_cast<size_t>(cit - B.cdf.begin());
+-    if (cell >= B.cdf.size()) cell = B.cdf.size() - 1;
+-    const size_t ix = cell / nz, iz = cell % nz;
+-    double x_mm = gBeam.xEdges[ix] + G4UniformRand() * (gBeam.xEdges[ix + 1] - gBeam.xEdges[ix]);
+-    double z_mm = gBeam.zEdges[iz] + G4UniformRand() * (gBeam.zEdges[iz + 1] - gBeam.zEdges[iz]);
+-    if (fConfig.beamTurn_deg >= 0.) {      // --beam-turn
+-        const double a = fConfig.beamTurn_deg * CLHEP::deg, s = std::sin(a), k = std::cos(a), x0 = x_mm, z0 = z_mm;
+-        x_mm = -(x0 * s + z0 * k); z_mm = x0 * k - z0 * s;
+-    }
+-
+-    // ── direction: the collimated cone plus the local spread ────────────
+-    const double ax = B.slope * x_mm + B.spread * G4RandGauss::shoot();
+-    const double az = B.slope * z_mm + B.spread * G4RandGauss::shoot();
++    double x_mm, z_mm, ax, az;
++    SampleProfile(E_eV, x_mm, z_mm, ax, az);
+ 
+     G4ThreeVector pos((x_mm + fConfig.neutronBeamX_mm) * mm,
+                             fConfig.neutronGunY_cm * cm,
+@@ -669,6 +682,174 @@ G4double X17PrimaryGenerator::GenerateNeutron(G4Event* event) {
+ #endif
+ }
+ 
++// ─────────────────────────────────────────────────────────────────────────────
++// Gamma-flash response sources (--flash-source; event_type = 5).  One
++// mono-energetic particle per event; see SimConfig.hh for the geometries and
++// the normalisation.  Returns the kinetic energy [MeV].
++G4double X17PrimaryGenerator::GenerateFlash(G4Event* event) {
++    const auto& c = fConfig;
++    G4ParticleDefinition* pd = G4ParticleTable::GetParticleTable()->FindParticle(c.flashParticle);
++    if (!pd) {
++        G4Exception("X17PrimaryGenerator", "FlashSource", FatalException,
++                    ("Unknown particle: " + c.flashParticle).c_str());
++        return 0.0;
++    }
++    G4ThreeVector pos, dir;
++    if (c.flashGeom == "beam") {
++        double x = 0, z = 0, ax = 0, az = 0;
++        if (!c.flashProfileFile.empty()) {
++#ifdef USE_ROOT
++            std::call_once(gProfileOnce, [&c] {
++                LoadProfileTable(c.flashProfileFile);
++                G4cout << "X17PrimaryGenerator: flash beam profile table " << c.flashProfileFile
++                       << " (" << gBeam.bands.size() << " bands) at y = "
++                       << c.neutronGunY_cm << " cm, back-projected to y0 = "
++                       << c.flashY0_mm << " mm" << G4endl;
++            });
++            // band by kinetic energy (the profile is almost energy independent)
++            SampleProfile(std::min(c.flashE_MeV * 1e6, 9.99e8), x, z, ax, az);
++            const double dy = c.flashY0_mm - c.neutronGunY_cm * 10.0;   // back along the ray
++            x += ax * dy;
++            z += az * dy;
++#else
++            G4Exception("X17PrimaryGenerator", "FlashSource", FatalException,
++                        "--flash-profile needs ROOT");
++#endif
++        } else {   // flat to A, linear to 0 at B (rejection in the square)
++            const double A = c.flashBeamA_mm, B = c.flashBeamB_mm;
++            while (true) {
++                x = B * (2 * G4UniformRand() - 1);
++                z = B * (2 * G4UniformRand() - 1);
++                const double r = std::hypot(x, z);
++                if (r >= B) continue;
++                const double f = (r <= A) ? 1.0 : (B - r) / (B - A);
++                if (G4UniformRand() < f) break;
++            }
++        }
++        pos = G4ThreeVector((x + c.neutronBeamX_mm) * mm, c.flashY0_mm * mm,
++                            (z + c.neutronBeamZ_mm) * mm);
++        dir = G4ThreeVector(ax, 1.0, az).unit();
++    } else if (c.flashGeom == "halo") {
++        const double H = c.flashHaloHalf_mm, h = c.flashHaloHole_mm;
++        double x, z;
++        do {
++            x = H * (2 * G4UniformRand() - 1);
++            z = H * (2 * G4UniformRand() - 1);
++        } while (x * x + z * z < h * h);
++        pos = G4ThreeVector(x * mm, c.flashY0_mm * mm, z * mm);
++        dir = G4ThreeVector(0, 1, 0);
++    } else if (c.flashGeom == "iso") {
++        // uniform point on the sphere, cosine-law direction about the inward normal
++        const G4ThreeVector n = IsotropicDirection();
++        pos = c.flashIsoR_mm * mm * n;
++        const double ct = std::sqrt(G4UniformRand()), st = std::sqrt(1 - ct * ct);
++        const double ph = CLHEP::twopi * G4UniformRand();
++        const G4ThreeVector e1 = n.orthogonal().unit(), e2 = n.cross(e1);
++        dir = (-ct * n + st * (std::cos(ph) * e1 + std::sin(ph) * e2)).unit();
++    } else {
++        G4Exception("X17PrimaryGenerator", "FlashSource", FatalException,
++                    ("Unknown flash geometry: " + c.flashGeom).c_str());
++    }
++    fGun->SetParticleDefinition(pd);
++    fGun->SetParticlePosition(pos);
++    fGun->SetParticleMomentumDirection(dir);
++    fGun->SetParticleEnergy(c.flashE_MeV * MeV);
++    fGun->GeneratePrimaryVertex(event);
++    return c.flashE_MeV;
++}
++
++// ─────────────────────────────────────────────────────────────────────────────
++// Hall phase space (--flash-ps; event_type = 5, flashGeom "ps").  The file is
++// written by nTof_x17/ntof_gamma_flash/g4/hall_ps_convert.py from the hall
++// model's station phase space: one whitespace line per record,
++//   pdg  T[MeV]  x y h [cm]  ux uy uz  t[ns]  w  cc fc cproc src ib
++// (ib = 1 for an uncollided in-beam source particle, set by the converter)
++// hall frame: x, y horizontal (beam axis at x = y = 0), h = height above the
++// target, beam along +h; t = time since the proton pulse.
++// Sim frame: (X, Y, Z) = R_phi (x, h - h0, -y), R_phi = rotation by a random
++// azimuth about +Y on every use (the hall field is taken as axially
++// symmetric; the record keeps its radius, height and polar direction).
++// Start time t - h0/c, so 0 = an unscattered photon from the target reaching
++// the capsule height.  Records first..last-1 are cycled by event ID.
++namespace {
++struct PsRec { int pdg; float E, x, y, h, ux, uy, uz, t; double w; short cc, fc, cproc, src, ib; };
++std::vector<PsRec> gPs;
++std::once_flag     gPsOnce;
++
++void LoadPs(const std::string& file) {
++    std::ifstream in(file);
++    if (!in) {
++        G4Exception("X17PrimaryGenerator", "FlashPS", FatalException,
++                    ("Cannot open phase-space file " + file).c_str());
++        return;
++    }
++    std::string line;
++    while (std::getline(in, line)) {
++        if (line.empty() || line[0] == '#') continue;
++        std::istringstream ss(line);
++        PsRec r{};
++        if (ss >> r.pdg >> r.E >> r.x >> r.y >> r.h >> r.ux >> r.uy >> r.uz >> r.t >> r.w
++               >> r.cc >> r.fc >> r.cproc >> r.src >> r.ib)
++            gPs.push_back(r);
++    }
++}
++}   // namespace
++
++G4double X17PrimaryGenerator::GenerateFlashPS(G4Event* event, PsInfo& info) {
++    const auto& c = fConfig;
++    std::call_once(gPsOnce, [&c] {
++        LoadPs(c.flashPSFile);
++        G4cout << "X17PrimaryGenerator: hall phase space " << c.flashPSFile << " ("
++               << gPs.size() << " records), h0 = " << c.flashPSH0_cm << " cm" << G4endl;
++    });
++    const long n     = static_cast<long>(gPs.size());
++    const long first = std::clamp(c.flashPSFirst, 0L, n);
++    const long last  = (c.flashPSLast < 0) ? n : std::clamp(c.flashPSLast, first, n);
++    if (last <= first) {
++        G4Exception("X17PrimaryGenerator", "FlashPS", FatalException, "empty phase-space range");
++        return 0.0;
++    }
++    const long idx = first + static_cast<long>(event->GetEventID()) % (last - first);
++    const PsRec& r = gPs[idx];
++
++    G4ParticleDefinition* pd = G4ParticleTable::GetParticleTable()->FindParticle(r.pdg);
++    if (!pd && r.pdg > 1000000000) pd = G4IonTable::GetIonTable()->GetIon(r.pdg);
++    if (!pd) {
++        G4Exception("X17PrimaryGenerator", "FlashPS", FatalException,
++                    ("Unknown PDG code " + std::to_string(r.pdg)).c_str());
++        return 0.0;
++    }
++    // --flash-ps-turn: hall x = FLUKA x, hall y = FLUKA z (hall_g4 frame, a mirror image of the real hall): the proper map is
++    // chamber x = -(X s + Z c), z = X c - Z s (ear2_beam.beam.to_chamber). Mode 0: random azimuth (old); 1: fixed for all records;
++    // 2: fixed for in-beam records (ib = 1), random for the outside field. The pipe axis stands at (flashPSAxisX, flashPSAxisZ).
++    const double ph = CLHEP::twopi * G4UniformRand(), cp = std::cos(ph), sp = std::sin(ph);
++    double X0 = r.x * 10.0, Z0 = -r.y * 10.0, dX = r.ux, dZ = -r.uy; const double Y0 = (r.h - c.flashPSH0_cm) * 10.0, dY = r.uz;
++    if (c.flashPSTurn_deg >= 0. && (c.flashPSMode == 1 || r.ib == 1)) {
++        const double a = c.flashPSTurn_deg * CLHEP::deg, s = std::sin(a), k = std::cos(a), XF = r.x * 10., ZF = r.y * 10.;
++        X0 = -(XF * s + ZF * k); Z0 = XF * k - ZF * s; dX = -(r.ux * s + r.uy * k); dZ = r.ux * k - r.uy * s;
++    } else {
++        const double x1 = cp * X0 - sp * Z0, z1 = sp * X0 + cp * Z0, a1 = cp * dX - sp * dZ, b1 = sp * dX + cp * dZ; X0 = x1; Z0 = z1; dX = a1; dZ = b1;
++    }
++    const G4ThreeVector pos((X0 + c.flashPSAxisX) * mm, Y0 * mm, (Z0 + c.flashPSAxisZ) * mm);
++    const G4ThreeVector dir = G4ThreeVector(dX, dY, dZ).unit();
++    const double t0 = r.t - c.flashPSH0_cm / 29.9792458;   // ns
++
++    fGun->SetParticleDefinition(pd);
++    fGun->SetParticlePosition(pos);
++    fGun->SetParticleMomentumDirection(dir);
++    fGun->SetParticleEnergy(r.E * MeV);
++    fGun->SetParticleTime(t0 * ns);
++    fGun->GeneratePrimaryVertex(event);
++    fGun->SetParticleTime(0.0);
++
++    info.rec = idx; info.w = r.w; info.pdg = r.pdg; info.E_MeV = r.E;
++    info.r_cm = std::hypot(r.x, r.y); info.t_ns = t0;
++    info.cc = r.cc; info.fc = r.fc; info.cproc = r.cproc; info.src = r.src; info.ib = r.ib;
++    info.face = (r.h <= c.flashPSH0_cm - c.flashPSHalfY_mm / 10.0 + 1e-3) ? 0
++              : (r.h >= c.flashPSH0_cm + c.flashPSHalfY_mm / 10.0 - 1e-3) ? 1 : 2;
++    return r.E;
++}
++
+ // ─────────────────────────────────────────────────────────────────────────────
+ // ILL PF1B beam (--beam ill; event_type = 2).  HANDOFF_SIM.md §5a.
+ //

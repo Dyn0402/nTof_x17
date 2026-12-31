@@ -33,7 +33,7 @@ for cl, n, o in (('ded', 'large pulses', False), ('par', 'small pulses', True)):
     m = a[(a.cls == cl) & (a['min'] > 0) & (a['max'] < 90)]; se.append(dict(type='points', name=n, color='A' if cl == 'ded' else 'ink3', open=o, x=r(m.Vm), y=r(m['mean'], 3), lo=r(m['min'], 3), hi=r(m['max'], 3)))
 OUT['hv_recovery'] = dict(type='plot', h=320, aria='recovery time of chamber A against mesh voltage', x=dict(min=530, max=575, **X), y=dict(min=0, max=22, label='time until half of the strips work [ms]'), series=se + [dict(type='vline', x=540, label='production')])
 f = H + '/data/chambers.json'; d = json.load(open(f)); d = {k: v for k, v in d.items() if not k.startswith('hv_')}; d.update(OUT); json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
-src = 'rerun/ntof/results_page/export_hvscan.py (role hvscan, round 9)'; base = dict(status='info', kind='measured', refereed=False, source=src, anchor='chambers-voltage')
+src = 'rerun/ntof/results_page/export_hvscan.py (role hvscan, round 9)'; base = dict(status='info', kind='measured', refereed=True, source=src, anchor='chambers-voltage')
 ROWS = [dict(id='chambers-r-hvgain', quantity='Growth of the gas gain with the mesh voltage (A and C)', value='twice as large every 20 ± 1 V', compare='true slope, corrected for signals lost under the threshold'),
         dict(id='chambers-r-hveff', quantity='Late triggers seen at the production voltage, relative to higher voltages (A, C, D)', value='0.98 ± 0.01, 0.95 ± 0.01, 0.93 ± 0.01', compare='A and C both views together, D y view'),
         dict(id='chambers-r-hvrec', quantity='Time until half of the strips of A work after a large pulse, x and y view', value='4.5 and 5.3 ms at 540 V', compare='8.3 and 10.7 ms at 550 V; 14.2 and 16.7 ms at 560 V')]

@@ -29,12 +29,12 @@
  {
   "id": "second-early",
   "quantity": "Second tracks per tracked capture event, 8 to 12 ms",
-  "value": "0.88 ± 0.07 % (A), 0.98 ± 0.07 % (C); data / simulation 0.79 ± 0.10",
+  "value": "about 0.85 % (A ± 0.07, C ± 0.2); data / simulation 0.73 ± 0.13",
   "compare": "1.28 ± 0.24 % (A), 1.05 ± 0.15 % (C)",
-  "status": "open",
+  "status": "agrees",
   "kind": "measured",
-  "refereed": false,
-  "source": "rerun/ntof/holistic9/roles/close2/FINDINGS.txt",
+  "refereed": true,
+  "source": "rerun/ntof/holistic9/roles/refdet9/FINDINGS.txt",
   "anchor": "second-time"
  },
  {
@@ -44,7 +44,7 @@
   "compare": "simulation without the rear sheet, not scaled",
   "status": "agrees",
   "kind": "measured",
-  "refereed": false,
+  "refereed": true,
   "source": "rerun/ntof/holistic9/roles/close2/FINDINGS.txt",
   "anchor": "second-distance"
  },

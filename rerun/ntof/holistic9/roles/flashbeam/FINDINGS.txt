@@ -1,0 +1,57 @@
+flashbeam, round 9, 31 December 2026. Gamma flash with the right beam axes and capsule; flash charge on 2-5 August. INTERNAL, not refereed. M measured, S simulated, I inferred, R read.
+
+ANSWER
+ 1. The right beam and capsule do not change the picture. Simulated / measured charge: .47 (3He), .32 (B4C), .28 (no target); before .45, .36, .27. With equal statistics the old and the new description agree within 5 % for 3He (13.1-13.6 against 13.3e6),
+    because two effects cancel: the beam is further from the capsule (fast part -18 %), and the published vessel has a different wall (+13 %).
+ 2. What the capsule adds: 8.1 +- .4 (stat) +- 1.5 (place) e6 electrons, chamber A 8.7 +- .7 (S). Measured 1.12e7 in A, 9.9e6 as mean of A and C (I). They agree, but this is a weak test: the target ratio 1.54 has the range 1.04-2.29, so the added charge can be 1 to 16e6.
+ 3. The simulated ratio 3He / no target is 2.6, measured 1.54 (1.04-2.29); B4C / 3He .55 against .81. Both say that charge is missing which does not depend on the target: about 10e6 from the first ratio, 18e6 from the second (I).
+ 4. The chambers do not test the capsule place. Fast neutrons (> 5 MeV) give 20-40 % more in A and D than in B and C (S), but with everything added this is hidden, and the measured ratios per chamber have errors of 9-23 % (3He / none).
+ 5. 2-5 August: the high runs are mostly the gas gain, which is higher after a beam pause, plus an estimator that depends on the pulse rate. Protons, clock and HV setting are fine. Shielding removed / before = 1.007 +- .019 (old .99 +- .05): not biased.
+
+PART 1, TABLE (1e6 primary electrons per chamber and 8.5e12 p; x .86 to the measured flux; stat. errors)
+                          no target        B4C              3He
+ simulated, mean of 4     5.2 +- .3        7.3 +- .3        13.3 +- .5
+   A | B | C | D          5.1 5.9 5.1 4.6  7.4 7.8 7.2 6.9  13.8 13.5 13.6 12.3   (errors .3-.5 | .4-.5 | .5-1.1)
+ measured (mean A, C)     18.4 (11-32)     22.9 (17-41)     28.3 (21-50)          none and B4C are 3He x measured ratios (R, flashlink)
+ simulated / measured     .28 (.16-.46)    .32 (.18-.43)    .47 (.27-.62)         was .27 / .36 / .45
+ parts of the 3He number: beam n > 5 MeV 4.06 +- .09, beam n < 5 MeV 3.1 +- .2, beam photons and rest 1.55, slow n < 1 keV 1.24 +- .34, outside field 3.3 +- .3
+ Systematics: beam place against the capsule +-2.6 mm along the line between them: +-18 % of the fast part, about +-.05 on the 3He ratio. Vessel as drawn instead of published: -11 % of the fast part. Outside field with all azimuths fixed 3.70 +- .38 against 3.35 +- .27.
+   Not varied: physics list (INCL++ gave -20 to -30 % in the outside field in the December study), B4C holder plate (not in the model; carbon beside the disc, would raise B4C), the hanger tube above the capsule, the room.
+ Fast part per chamber with 3He, A B C D:  new 4.85 3.62 3.39 4.39 | old random azimuth 4.57 4.49 4.66 4.84 | right place WITHOUT turn 5.24 5.96 7.11 6.18 (+-.15-.3). So correcting the place alone would raise the fast part by 50 %: never do only one.
+ Pattern, ratios A B C D (M, R from charge_configs | S):
+   3He / none   1.58+-.14 1.00+-.23 1.51+-.25 1.93+-.39 (errors of ln: .09 .23 .17 .20) | 2.70 2.30 2.66 2.68.  Shape only: chi2 2.4 for 3 (simulated shape), 4.7 for 3 (flat)
+   B4C / 3He    .71 .84 .84 .89 (+-.06 .09 .045 .08) | .54 .57 .53 .57.  Shape only: chi2 2.2, flat 6.5, for 3
+   The simulated shape is a bit better in both, but flat is not excluded. SiPM walls and plastics: not used, they are saturated during the flash.
+
+AXES OF EACH INPUT
+ FLUKA file EAR2.bin: n_TOF FLUKA axes (x, z horizontal, y up), origin at the target; the beam line stands at (-10.8, 9.86) cm. Known from make_source.py, which only subtracts this offset, and from the centroid test below.
+ hall_g4 and its station file: X = FLUKA x, Y = FLUKA z, Z = up, not turned. FLUKA (x, y, z) is right-handed with y up, so (x, z, up) is a MIRROR image. Its walls are turned by +141.84 deg in this mirrored frame, sign never checked; walls give < 1 % (R).
+ Chamber step until now: every record got a random azimuth about the chamber centre. So no axes were used, and the beam was a ring around (0,0).
+ Right map: x = -(X sin a + Y cos a), z = X cos a - Y sin a, a = 141.84 deg (= ear2_beam.beam.to_chamber, mirror undone), plus the pipe axis at (-6.9, -3.8) mm (joint fit of round 7, R).
+ Check: in-beam neutrons of 30-300 MeV have their centre at (2.9-3.3, 3.6-4.3) mm from the pipe axis after this map; round 8 has (2.9, 3.4) from another route.
+ Height: already right (hall 1968.5 cm = chamber centre, capsule 35 mm lower = 19.65 m). The trap "19.3 m" did not apply to the flash.
+ Capsule now: (-14.61, -35, -9.63) mm, lean (-.061, .148), published vessel. B4C disc at (-28.6, -28, -3.8).
+
+PART 2, TABLE
+ check                         | result                                                                                              | kind
+ protons                       | the flash reduction already uses the full accelerator log; all daily files are byte-identical. The 78 % concerns the DAQ run lists only | M
+ clock                         | current stacked on isolated pulses starts at 0 +- .5 s, back to zero after 2.5 s (D 3.5 s): no 2 h shift  | M
+ HV setting                    | all runs used are within 1.2 V of the median resist voltage and at 700 V drift                      | M
+ current analysis              | base line = median of the current hides charge when pulses are close. New base line from quiet samples: A +3, B 0, C +2, D +16 %; the difference grows by 5-8 % (D 13 %) from .1 to .33 Hz | M
+ gas gain                      | gain memory of role gainmem (from muons and 12B, not from the flash). Slope of ln charge on it 1.63 +- .17, expected about 1 to 1.2 | M
+ scatter of the runs A B C D   | 7.3 15.0 6.6 8.2 % -> new base line 7.4 7.5 6.2 7.1 -> gain too 4.8 7.4 3.9 4.7 %                         | M
+ run 128 (3 Aug) A C D         | +19 +14 +29 % -> +10 +3 +5 %. Run 135 (4 Aug, after the access) +15 +22 +24 -> -3 -4 -7 %               | M
+ shielding removed / before    | 1.007 +- .019 (A 1.007 B 1.036 C 1.028 D .959); within +-4 days .985 +- .018; without the gain effect 1.003 +- .020 | M
+
+WHAT STAYS OPEN / LEAST SURE
+ - The missing 10-18e6 electrons. Not caused by beam axes, capsule place or height.
+ - The slope 1.63: the current rises faster than the gain. It was fitted on the flash charge itself, so the correction is not a prediction. Run 122 in D stays +19 %, cause not looked for.
+ - The absolute gain comes from muons 0.4-1.4 h after the beam; by the gain model this is 2-4 % above the gain in beam (I). In-beam charges are ~22 % lower than that for unknown reasons (R, gainmem); if that is gain, the measured primaries rise by up to 20 % and the ratios fall.
+ - The measured numbers in the table keep the old base line; the new one would raise them by 2-3 % (A, C).
+ - The simulated outside field (3.3 +- .3) shares its records between all targets; its real error is the hall model.
+EXPECTATIONS MISSED: ratio 3He .36-.42 (found .47); B and C above D and A (found the opposite); gain slope 1 (found 1.6). B4C expected .34-.38, found .32.
+TESTS: 9 geometries / beam maps in Geant4 (about 7 core-hours), 4 charge estimators (one wrong: templ.py, robust weights treat pulses as outliers), the pulse-rate hypothesis was made after seeing the data.
+
+FILES: final.py, red9.py (-> final.json, pattern.csv, fig2_pattern.png); epoch.py, quiet.py, dose.py, cmp.py, last.py (-> templ.csv, sub_*.csv, run_final.csv, lead.json, fig1_flash_runs.png); code/ (run.sh, job lists, patch with --flash-ps-turn / -axis / -mode). Geant4 output: out/.
+Repo changed (not committed): rerun/ntof/results_page/{sections/12_flash.html, export_flash.py, data/flash.json, results/flash.json}. export_flash.py reads final.json and run_final.csv from this folder.
+Same number elsewhere, not changed by me: sections/01_setup.html:97 quotes .99 +- .05 for the shielding.

@@ -29,9 +29,9 @@ if 'share' in sys.argv: share()
 T = pd.read_csv(O + 'share.csv'); P = {}; mid = lambda t: (t.lo + t.hi) / 2
 X = lambda **k: dict(min=8, max=74, ticks=[10, 20, 30, 40, 50, 60, 70], label='time since the γ flash [ms]', **k)
 P['share'] = dict(type='plot', h=330, aria='Share of tracked events with a second track in the same chamber, against time', x=X(), y=dict(min=0, max=2, ticks=[0, .5, 1, 1.5, 2], label='events with two or more tracks [%]'), series=[dict(type='points', name=f'chamber {a}', color=a, open=a == 'C', x=r4(mid(t)), y=r4(t.share), e=r4(t.e), xe=r4((t.hi - t.lo) / 2)) for a, t in T.groupby('arm')])
-# parts: time method, parts.csv made by $WORK_DATA/ntof_pass2/holistic9/close2/parts.py (pairs within 120 ns minus the flat part at 240-480 ns)
+# parts: parts9.csv made by $WORK_DATA/ntof_pass2/holistic9/refdet9/a7.py (before 25 ms: fit of the time differences, unrelated tracks more frequent before the trigger; later: role close2)
 C2 = W + 'holistic9/close2/'
-for a, t in pd.read_csv(C2 + 'parts.csv').groupby('arm'):
+for a, t in pd.read_csv(W + 'holistic9/refdet9/parts9.csv').groupby('arm'):
     P['parts_' + a] = dict(type='plot', h=300, aria=f'Real and unrelated second tracks in chamber {a}', x=X(), y=dict(min=0, max=1.1, ticks=[0, .25, .5, .75, 1], label='events with a second track [%]'), series=[dict(type='line', name='unrelated track', color='unrel', dash=True, x=r4(mid(t)), y=r4(t.unrel), table=True), dict(type='points', name='track of the same event', color=a, x=r4(mid(t)), y=r4(t.real), e=r4(t.e_real))])
 # data over simulation, no rear sheet: holistic3/roles/second/nosheet_final.csv (25 mm capsule), sum from FINDINGS.txt
 F = pd.read_csv(os.path.dirname(H) + '/holistic3/roles/second/nosheet_final.csv').query("build=='n12'").set_index('arm'); print(F.T.to_string())

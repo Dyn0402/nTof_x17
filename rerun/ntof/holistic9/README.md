@@ -21,7 +21,8 @@ and the rewritten December page (`../overview_2026-12-27/`). Each role has `role
   same cut 22 are left on 11 ± 2. At 60–150 mm 117 are seen on 81.5, none of this kind: **open**, in all arm pairs, from the capsule side by time. Inside 20 mm nothing changes (35 on 39). The walls alone give 1.17 ± 0.10 when the trigger points at the capsule.
 - **`short9`, refereed by `refshort`: the 5–11 s activity.** Best candidate ²⁶ᵐAl (6.35 s) from the capsule, inferred. Expected 190 (INCL), 100 (Binary), 100 (75–190, cross sections); measured 219 ± 27. Early hard pulses from
   aluminium at most **1.3 × Geant4** (95 %). The ²⁸Al factor 1.4 between walls and plastics is either more electrons from the plates next to the walls or a 15 % error of the photon efficiency.
-- **`flashbeam`: γ flash with the corrected beam.** FLASHBEAM_LATE
+- **`flashbeam`: γ flash with the corrected beam.** Not refereed. Hardly any change: simulation / data 0.28 (0.16–0.46) / 0.32 / 0.47 (0.27–0.62) for no target / B₄C / ³He. The old simulation turned every particle by a random azimuth, so it used no axes.
+  What ³He adds fits (8.1 ± 1.5 simulated, 10–11 million electrons measured), so 10–18 million electrons are missing that do not depend on the target (inferred). The high charge of 2–5 August is gas gain after beam pauses plus the base line of the current. Shielding removed / before 1.007 ± 0.019.
 
 ## Traps
 - **Pulse lists.** The lists of the DAQ runs hold only 78 % of the protons between 21 July and 10 August. For any activity use the accelerator log `holistic2/protons/bct/beam_intensity_*.csv` (time = psTime + 0.8 s).
