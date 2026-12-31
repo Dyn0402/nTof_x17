@@ -3,11 +3,12 @@
   "id": "capsule-height",
   "quantity": "Height of the capsule",
   "value": "35 ± 3 mm below the drawn place",
-  "compare": "drawn place (three chambers agree; ¹²B and captures agree within 1.3 ± 1.0 mm)",
+  "compare": "drawn place (three chambers agree within 4 mm; captures are 1 to 3 mm lower than ¹²B, depending on the method)",
   "status": "info",
   "kind": "measured",
-  "source": "rerun/ntof/holistic9 (role heights)",
-  "anchor": "capsule-image"
+  "source": "rerun/ntof/holistic9 (roles heights and refpair9)",
+  "anchor": "capsule-image",
+  "refereed": true
  },
  {
   "id": "capsule-axis",

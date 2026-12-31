@@ -6,7 +6,7 @@ and the rewritten December page (`../overview_2026-12-27/`). Each role has `role
 | Role | Question | Answer |
 |---|---|---|
 | `refsoft` (referee of `soft`, `al28`) | Do the round 8 numbers hold? | Mostly. Unexplained hard pulses 122 ± 30 / 238 ± 37 / 842 ± 79 (45 / 60 / 70 %, no target / B4C / ³He). ²⁸Al / Geant4: plastics 0.70 ± 0.05, **walls 1.00 ± 0.08** (was 0.92). Short activity 219 ± 18 ± 20, 5–11 s, real; "follows pulses, not protons" is not supported |
-| `heights` | Why 30–32 mm from ¹²B and 38–40 mm from captures? | Shapes assumed in the old fit. **One height, 35 ± 3 mm below the drawing** (not refereed). Runs 224470, 471, 473, 474 had 20 mm of lead in the beam |
+| `heights` | Why 30–32 mm from ¹²B and 38–40 mm from captures? | Shapes assumed in the old fit. **One height, 35 ± 3 mm below the drawing** (confirmed by `refpair9`; captures − ¹²B is −1 to −3 mm, not established). Runs 224470, 471, 473, 474 had 20 mm of lead in the beam |
 | `life9`, refereed by `reflife` | Constants under the ¹²B curve, bar C1 | Pair level too low (3.5 instead of 5.3 Hz), ⁸Li too high. **Half-life 20.40 ± 0.20 ms** (was 20.25 ± 0.21; `life9` alone 20.52 ± 0.23). C1's cosmic gain is 11 % higher in beam; no published number moves |
 | `gainmem`, refereed by `refgain` | Does the gas gain remember the beam? | **Yes.** 18 / 15 / 15 % (A / C / D) lower after hours of beam, recovers in 4–10 h, falls in 1–2 h, driven by the protons. `q_rel` absorbs it in beam runs. Beam-off charges are not corrected |
 | `jura`, refereed by `refjura` | Are muons missing below the Jura? | **Yes**, along the real skyline (χ² 72–81 for 90 cells; 119–130 flat; 188–196 none). It confirms the axes. A–C pair expectation unchanged |

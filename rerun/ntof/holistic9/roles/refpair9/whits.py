@@ -1,0 +1,11 @@
+"""all wall hits for every 5th sub-run, all events with an own trigger and a good track (trig.parquet, 26-76 ms) -> wh_<i>.parquet clusters"""
+import sys,os,glob; sys.path.insert(0,'../../holistic4/pairs2'); import numpy as np,pandas as pd; from sept26_prelim_analysis import ntof_center as nc
+i0=int(sys.argv[1]); M='/media/ucla/work/ntof_pass2/holistic/match/slimev/'; FM=nc.mv_factors(); S=['/media/ucla/work/ntof_pass1/context_r2/slim/','/media/dylan/data/x17/sept26_prelim/slim/']; t=pd.read_parquet('trig.parquet'); L=sorted(t.run.unique())[2::5]; O=[];N=[]
+for n in L[i0::4]:
+    e=pd.concat([pd.read_parquet(f).assign(ntof_run=int(f.split('_')[-2])) for f in glob.glob(f'{M}{n}_2*_events.parquet')],ignore_index=True); e=e[e.is_flash==0].sort_values('eventId').reset_index(drop=True); e['bunch_key']=e.ntof_run.astype('int64')*100000+e.bunch
+    f=next((x+f'ntof_hits_{n}.parquet' for x in S if os.path.exists(x+f'ntof_hits_{n}.parquet')),None)
+    if f is None: continue
+    h=pd.read_parquet(f,columns=['eventId','det','detn','dt_ns','amp','is_control','tof'],filters=[('det','<',8)]); c,_=nc.centre(e,h,FM); q=t[t.run==n]; ev=e.eventId.to_numpy()[c['ix']]; k=~c['control']&(c['det']<4)&(c['mv']>4)&np.isin(ev,q.event_id.unique())
+    w=pd.DataFrame(dict(event_id=ev[k],det=c['det'][k],g=(c['dn'][k].astype(int)-1)//2,mv=c['mv'][k],y=c['y'][k])).sort_values(['event_id','det','g','y']); w['c']=((w.y.diff()>12)|(w.event_id!=w.event_id.shift())|(w.det!=w.det.shift())|(w.g!=w.g.shift())).cumsum(); w['yw']=w.y*w.mv; z=w.groupby('c').agg(event_id=('event_id','first'),det=('det','first'),g=('g','first'),mv=('mv','sum'),yw=('yw','sum')); z['y']=z.yw/z.mv; z['arm2']=np.array(list('ABCD'))[z.det.astype(int)]
+    q=q.drop_duplicates('event_id').rename(columns=dict(arm='arm1')); own=z[(z.y.abs()<20)&(z.mv>12)].sort_values('mv',ascending=False).drop_duplicates(['event_id','arm2']).rename(columns=dict(arm2='arm1',y='y1'))[['event_id','arm1','y1']]; q=q.merge(own,on=['event_id','arm1'],how='left'); N.append(q[['run','event_id','arm1','c','y1','ms']]); j=q[['run','event_id','arm1','c','y1','ms']].merge(z[['event_id','arm2','g','mv','y']],on='event_id'); j=j[(j.arm1!=j.arm2)&(j.mv>12)&j.y1.notna()]; O.append(j)
+pd.concat(O).to_parquet(f'wh_{i0}.parquet'); pd.concat(N).to_parquet(f'wn_{i0}.parquet')
