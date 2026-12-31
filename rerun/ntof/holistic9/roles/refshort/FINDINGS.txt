@@ -1,0 +1,57 @@
+ROLE refshort -- referee of short9                                                     31 December 2026, INTERNAL
+M measured, S simulated, I inferred, R read. Pulses per 7e12 p, 3He production. Own code for wall pulses, height, fits and smearing; short9's Geant4 decay samples (except the capsule, rerun), its list of Geant4 28Al by place, refsoft's window list, bar counts and pulse list were reused. FINDINGS of short9 were read first: independent, not blind.
+
+VERDICTS
+ 1. ORIGIN: LIKELY, NOT PROVEN (confirmed as an inference). AMOUNTS CORRECTED: about 190 (INCL) and 100 (Binary, 47 % isomer), not 150 and 80. From cross sections without a Geant4 reaction model: about 100 (75-190). Data 219 +- 27.
+ 2. HEIGHT: CONFIRMED. Photons from below and the plates are excluded as the single source. At most 40-55 pulses (95 %) can be such photons. The height does not single out the capsule: a spread-out source fits as well or better.
+ 3. TWO PLACES: CORRECTED. "x 2.1 +- .1" does not hold as a number: 1.9, range 1.3-2.5 ; rest .5-.8. The large gain in chi2 is mostly the factor 1.4 itself. If bars and walls may differ by 15 % in efficiency, one factor is acceptable (35 for 26 dof). My criterion (gain > 25) FAILS there: 11-12.
+ 4. LIMIT 1.2: CORRECTED to 1.3 (95 %). 1.11 with standard errors, 1.27-1.28 with the largest errors I find reasonable; 97.5 %: 1.20 / 1.41. The old 1.5 was a 97.5 % limit on captures near the set-up, another quantity. It need not stay for the early pulses.
+
+ERROR FOUND IN short9 (S): the efficiency of decays in the capsule was simulated with 2.0 mm of fibre (run.sh, --wrap-mm 2.0), the number of nuclei with the published capsule (1.0-1.8 mm on the barrel, about 1.3 on average, and a thinner liner). In areal density this equals 1.2 mm on the drawn liner. I reran it with 1.2 mm.
+ per 1000 decays, walls .3-2 | 2.0 mm | 1.2 mm
+   beta+ (25Al for 26mAl)    | 33 (rerun 33) | 52
+   20F                        | 131 | 159
+   16N                        | 139 | 161
+
+TABLE (a), per 7e12 p, corrected axes
+ aluminium of the vessel 13.6 g, 1.10 g/cm2 = .0246 atoms/b for the average beam neutron ; 2.05e6 neutrons of 13.5-900 MeV | S (geometry, slow-beam profile used at all energies) / R
+ 26Al ground state: Wallner, Nakamura to 34 MeV, above it protons (Michel) x .40-.55 | 1730-2040 ; INCL 1600, Binary 2310 (all in ground state) | R+I / S
+ isomer share: Arnold at 17-18 MeV .28-.33 ; Mani at 18-20 MeV .52-.62 ; TENDL-2017 .27 ; INCL .47 | R / S
+ 26mAl: TENDL 450 ; share .32 810-960 ; share .47 1530-1810 ; INCL 1390 | I / S
+ 20F: TENDL 204-220 ; INCL 328 (+41 hanger). 16N: TENDL 42 ; INCL 225 | R / S -> INCL's 16N is about 5 times TENDL, its 20F 1.6 times
+ wall pulses .3-2: INCL 177 = 26mAl 74, hanger 5, 20F 59, 16N 39 ; Binary 93 ; TENDL only 65 ; middle 93 ; high 179 ; + about 10 from elsewhere for each (R) | S / I
+ free size of the INCL mix x 1.17 +- .07 (fit only) ; chi2 walls 12 / 12 bins, bars 22 / 8, height 7 / 9. The bars are not described by any mix: 36 simulated, 69 measured at .5-3 MeV | S / M
+ decays needed if all is beta+ in the capsule | 4000 (short9: 5800) | M / S
+
+TABLE (b), height, .4-2 MeV, zero and scale from chamber tracks (wallcal/wall_bars.csv), not from the median of the background
+ above / below | .69 +- .12 (short9 .68 +- .13) ; without arm A B C D .69 .62 .83 .61 ; zero moved by +20 / -20 mm .87 / .60 | M
+ chi2, 9 bins, free size | capsule 9.3 (2.0 mm) or 7.6 (1.2 mm), wall faces 9, gas frames 3.7, posts 3, far aluminium 2.1, plates 29, hanger 32, photons 1.78 / 6.13 MeV 56 / 57 ; with the zero moved plates >= 28, photons >= 47 | M / S
+ placebo: beam list moved by +-75, +-150, +-300 s | sums -21 to +14, all within 1.2 sigma ; chi2 to zero 6-13 for 9, one case 24.5 (+150 s) | M. No beam-off placebo made
+ second source next to the capsule | 6.13 MeV photons <= 43, 1.78 MeV <= 55 from the height alone ; plates <= 96 (95 %) | M / S
+
+TABLE (c), 28Al: total chi2 (29 bins, 4 % per bin) one factor / two places | faces, rest
+ no nuisance                          | 104 / 29 | 2.14 +- .12, .52 +- .05   (reproduces short9)
+ wall scale 3 %, bar scale 2.5 %      | 93 / 25  | 2.12, .51
+ scales 6 % and 5 %                   | 90 / 25  | 2.12, .51 -> the energy scale is not the reason
+ + bars/walls efficiency 15 %         | 35 / 24  | 1.90 +- .22, .64 +- .11 ; one factor then wants bars -30 %
+ walls only (spectrum and height)     | 24 / 16  | 1.83, .67
+ 1.2 mm fibre, no nuisance ; with 15 % | 73 / 26 ; 35 / 23 | 1.93, .54 ; 1.82, .58 ; one factor wants bars -23 %
+ other groupings, with 15 %           | faces + capsule 1.72 (1.32 with 1.2 mm), faces + hold 1.29, plates alone 2.55
+ data / Geant4 with 1.2 mm fibre      | walls .99, bars .74, walls / bars 1.34 (was 1.4) ; inside refsoft's +- .1, page numbers kept
+ Is x 2 physical? As a number of captures not likely (I): the gas frames are at the same distance as the plates and go into the "rest" at .5. Escape of betas or efficiency for photons are more natural. Not separated.
+
+TABLE (d), early pulses 3-7 MeV from aluminium, all nine places free, 3He, x Geant4
+ best .75-.80 | 95 %: default 1.11, relative efficiency 30 % 1.15, common 20 % 1.22, all errors large 1.28, without height 1.06, bars only 1.03, common error off .98 | B4C and no target <= .90 in the worst case
+ 63 % of the 28Al (weighted with the bars) is made at 1-20 ms in Geant4 (50 % far away, 87 % capsule). The limit assumes this share. | S
+ The pulse numbers of short9 (281, 323) are of the unscaled Geant4 (291). Scaled by .96 x .86 they are about 20 % smaller. The ratios are not affected.
+ With 1.3 for all targets about 33 / 47 / 54 % of the hard pulses stay unexplained (I, from refsoft's table: 283/417/1259 raw, aluminium 76/80/255 x 1.3).
+
+CRITERIA: BOARD.txt, before the tests. (a) 26mAl alone 25-70 pulses: 24-95, middle 46, met in the middle. INCL's 16N is off by > 2 from TENDL: by my rule the INCL number is an upper value, not a central one. (b) met. (c) failed with 15 % efficiency. (d) failed narrowly (1.28 against 1.25).
+AFTER SEEING THE DATA: the check of the fibre ; d1.py had a fault (error grew with the factors) and was replaced by d2.py ; the grouping list.
+TESTS: 7 heights, 6 placebos, 9 nuisance sets, 7 groupings, 13 + 5 limits, 6 yields.
+LEAST SURE: isomer share above 20 MeV (no data) ; neutron cross sections above 34 MeV taken from protons ; the 15 % for photons (R) ; fibre of 1.2 mm in place of the exact profile (10 %).
+OPEN: what fills the bars at .5-3 MeV ; about half of the short part with middle cross sections ; 1.4 (1.34) between walls and bars.
+
+PAGE: sections/21_activity.html and results/activity.json changed. fig1_refshort.json has the keys of short9/fig1_short9.json with the corrected lines: export_activity.py line 48 should read it, else the lines of the chart "short" stay at the old 138 and 69.
+SOURCES: TENDL-2017 residual tables (tendl.imperial.ac.uk) ; EXFOR through github.com/IAEA-NDS/exfortables_py (Arnold 1965, Mani 1960, Wallner 2003, Nakamura 1991, Michel 1997, Vonach 1997, Cline 1971).
+SCRIPTS: h1 (pulses), h2 (height, placebo), a1 (yields), c1, c2 (places), d2 (limit; d1 superseded), e1, m1 (mixtures), f1 (figure data), run.sh + sim/ (Geant4), edit.py (page).

@@ -10,7 +10,7 @@
 <figure><h4>The charge per proton is stable during the production</h4>
 <p class="sub">Charge drawn from the high-voltage supply per flash and per 10¹² protons. One point per run. The scale is logarithmic.</p>
 <div class="chart" data-chart="flash/charge_run"></div>
-<figcaption>The runs of one chamber scatter by 7 to 9 %, and by 14 % in chamber B. On 3 to 5 August single runs are 10 to 35 % higher in the chambers A, C and D together, already before the shielding was removed. We have not studied the reason. The removal of the lead shielding on 4 August did not change the charge (ratio 0.99 ± 0.05). Chamber D draws much more current than the others for the same flash. We do not know why, and we do not use chamber D for the comparison with the simulation.</figcaption></figure>
+<figcaption>The runs of one chamber scatter by 6 to 8 %. From 2 to 5 August single runs are 10 to 20 % higher in the chambers A, C and D together, already before the shielding was removed. Most of this is the <a href="#gain">gas gain</a>, which is higher after a pause of the beam. With this effect removed the scatter falls to 4 to 5 % in A, C and D, and the highest runs lie at most about 10 % above the median, except for one run in chamber D. The removal of the lead shielding on 4 August did not change the charge (ratio 1.01 ± 0.02 with the gain effect removed). Chamber D draws much more current than the others for the same flash. We do not know why, and we do not use chamber D for the comparison with the simulation.</figcaption></figure>
 
 <h2 id="flash-origin">What makes the flash</h2>
 <p>Three observations show that fast neutrons make the charge. The neutrons have energies from about 10 MeV to a few hundred MeV. They knock protons out of the capsule, the air and the parts of the chamber, and these protons cross the gas. Photons give less than 2 % of the charge (inferred).</p>
@@ -37,12 +37,13 @@
 
 <h2 id="flash-simulation">Comparison with the simulation</h2>
 <p>The simulation has three steps. FLUKA describes the protons in the lead target. Geant4 then follows the particles through the beam line and the hall, and finally through our chambers. The number of neutrons is scaled by 0.86 to the measured neutron flux of the beam line.</p>
-<figure><h4>The simulation gives 0.27 to 0.45 of the measured charge</h4>
+<figure><h4>The simulation gives 0.28 to 0.47 of the measured charge</h4>
 <p class="sub">Electrons freed in the gas of one chamber by a large pulse of 8.5 × 10¹² protons. Filled points are measured (mean of chambers A and C), open points are simulated with the present model of the chamber (mean of the chambers).</p>
 <div class="chart" data-chart="flash/budget"></div>
-<figcaption>The ratio of simulation to measurement is 0.27 (0.15 to 0.44) with no target, 0.36 (0.20 to 0.49) with B₄C and 0.45 (0.26 to 0.60) with the ³He capsule. The three measured points are not independent. The points for no target and for B₄C are the ³He point multiplied by the measured ratios. The errors of the simulated points are statistical only.</figcaption></figure>
+<figcaption>The ratio of simulation to measurement is 0.28 (0.16 to 0.46) with no target, 0.32 (0.18 to 0.43) with B₄C and 0.47 (0.27 to 0.62) with the ³He capsule. The three measured points are not independent. The points for no target and for B₄C are the ³He point multiplied by the measured ratios. The errors of the simulated points are statistical only.</figcaption></figure>
 <p>An earlier simulation of chamber A had a thicker readout board and another place of the capsule. It gives 0.52 to 0.60 with the capsule and 0.34 to 0.39 without a target. Both simulations therefore give too little charge.</p>
-<p>The missing charge is about the same with and without a target, about 10 million electrons (4 to 27 million, inferred). This points to something that has nothing to do with the capsule. The thickness of the board, the mesh and the mechanical frame change the simulated charge by less than about 10 %, so they are not the cause. The simulated neutron flux in the beam agrees with the measured flux. An error of a factor of two in the measured charge is not shown, but it is not excluded either, since chamber D proves that the method can fail. The cause remains open.</p>
+<p>The simulation uses the corrected axes of the neutron beam and the corrected place of the <a href="#capsule">capsule</a>. The capsule stands beside the centre of the beam, and an error of 2.6 mm in its distance changes the ³He ratio by about 0.05. The capsule adds 8.1 ± 0.4 ± 1.5 million electrons in the simulation (statistics, place). The measurement gives about 10 million (mean of A and C), but its error is large, because the ratio with and without the capsule is only known to be between 1.04 and 2.29. The added part therefore agrees within the errors.</p>
+<p>The simulation makes the targets too important. With the capsule it gives 2.6 times the charge without a target, and the measurement gives 1.54. A charge that is missing in the simulation and does not depend on the target would explain this. Its size would be roughly 10 to 18 million electrons (inferred; an earlier fit gave 4 to 27 million). This points to something that has nothing to do with the capsule. The thickness of the board, the mesh and the mechanical frame change the simulated charge by less than about 10 %, so they are not the cause. The simulated neutron flux in the beam agrees with the measured flux. An error of a factor of two in the measured charge is not shown, but it is not excluded either, since chamber D proves that the method can fail. The cause remains open.</p>
 <p>The simulation also gives too few pulses in the plastic bars in the first milliseconds (<a href="#captures">early pulses</a>). We compared the two deficits and found no single cause for both. The lack of early pulses grows with the target, whereas the missing flash charge does not.</p>
 
 <h2 id="flash-recovery">How the chambers recover</h2>
@@ -65,7 +66,7 @@
 <ul>
 <li>We have no direct measurement of the flash charge in the gas. It is inferred from the supply current and the gas gain.</li>
 <li>These data cannot say whether the simulated field of fast neutrons outside the beam is too weak or the measured charge is too high.</li>
-<li>The place of the capsule in the beam was corrected on 30 December. The flash simulation was not repeated with it. This can change the part that the target adds, but not the result without a target.</li>
+<li>The chambers do not test the place of the capsule. In the simulation the fast neutrons give 20 to 40 % more charge in the chambers A and D than in B and C, because the beam meets the capsule on the side of A and D. Slower neutrons and the particles outside the beam hide most of this difference. The measured ratios per chamber have errors of 9 to 23 %, which is too large to see it.</li>
 <li>The gain comparison uses an earlier version of the track tables. It compares two groups of tracks at the same time, so we expect only a small change.</li>
 </ul>
 <p>More details are in the note on the <a href="ntof-gamma-flash.html">γ flash at n_TOF</a>.</p>
@@ -76,5 +77,7 @@
 <li>Simulated charge: divided by two on 27 December, because one FLUKA run has 100,000 protons and not 50,000.</li>
 <li>Charge at 5 cm divided by 20 cm: 1.40 ± 0.10, now 1.22 ± 0.02. Small flashes had been subtracted as background.</li>
 <li>Lead and gold targets in November: 0.90 and 0.91, now 1.02 ± 0.03 and 0.98 ± 0.03, for the same reason.</li>
+<li>Simulated over measured charge: 0.27, 0.36 and 0.45 (no target, B₄C, ³He), now 0.28, 0.32 and 0.47. The old simulation had a beam without direction and an older place of the capsule.</li>
+<li>Charge per run: the base line of the supply current was taken as the median, which hides charge when the pulses follow each other quickly. It is now taken only between the pulses. This changes the charge by + 3 % (A), + 2 % (C) and + 16 % (D). The 170 and 121 nC above do not contain it.</li>
 <li>Fall of the simulated charge with height: 12 ± 2 % per 10 cm, now not significant (+2 ± 6 %).</li>
 </ul></details>

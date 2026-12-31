@@ -14,9 +14,14 @@ and the rewritten December page (`../overview_2026-12-27/`). Each role has `role
 | `close2` | Close second tracks in A, early ones in C, X-ray points | No real excess (χ² 23 → 11 for 7 bins); the early C − A difference is mostly the subtraction; X-ray points agree in A (`geant` S-10 was wrong) |
 | `hvscan` | Response against mesh voltage | Gain × 2 per 20 ± 1 V; at the production voltage 98 / 95 / 93 % (A / C / D) of the late triggers at higher voltage; recovery after the flash gets much slower with voltage |
 | `wallcal` | Position along the SiPM bars | One calibration per bar: wall C 91 → 67 mm (`ntof_scint_stack/wall_bars.py`). Walls off for 19.3 h on 12–22 July, no published number biased |
-| `flashbeam`, `bigangle`, `short9` | Flash with the corrected beam; far neighbour pairs; the 5–11 s activity | see below |
 
-ROUND9_LATE
+## Late roles
+
+- **`bigangle`, refereed by `refpair9`: neighbour pairs far from the axis.** At 150–350 mm about 50 ± 8 of the 80 pairs are one electron that grazes the second chamber and gets a wrong slope there. After the
+  same cut 22 are left on 11 ± 2. At 60–150 mm 117 are seen on 81.5, none of this kind: **open**, in all arm pairs, from the capsule side by time. Inside 20 mm nothing changes (35 on 39). The walls alone give 1.17 ± 0.10 when the trigger points at the capsule.
+- **`short9`, refereed by `refshort`: the 5–11 s activity.** Best candidate ²⁶ᵐAl (6.35 s) from the capsule, inferred. Expected 190 (INCL), 100 (Binary), 100 (75–190, cross sections); measured 219 ± 27. Early hard pulses from
+  aluminium at most **1.3 × Geant4** (95 %). The ²⁸Al factor 1.4 between walls and plastics is either more electrons from the plates next to the walls or a 15 % error of the photon efficiency.
+- **`flashbeam`: γ flash with the corrected beam.** FLASHBEAM_LATE
 
 ## Traps
 - **Pulse lists.** The lists of the DAQ runs hold only 78 % of the protons between 21 July and 10 August. For any activity use the accelerator log `holistic2/protons/bct/beam_intensity_*.csv` (time = psTime + 0.8 s).

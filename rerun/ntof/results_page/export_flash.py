@@ -1,5 +1,5 @@
 """export_flash.py -- tables behind the section "Gamma flash" -> data/flash.json.
-Reads ntof_gamma_flash (budget, time profile, charge per run, gain recovery), rerun/ntof/holistic4/roles/flashlink via its work folder (link.csv, new chamber model),
+Reads ntof_gamma_flash (budget, time profile, charge per run, gain recovery), the round 9 work folder holistic9/flashbeam (final.json: simulated charge with the turned beam; run_final.csv: charge per run with a quiet base line),
 the round 8 result on November 2025 (holistic8/nov25/FINDINGS.txt, typed in below), pass 2 efficiency (r5) and the scintillator recovery tables."""
 import datetime as dt, json, os
 import numpy as np, pandas as pd
@@ -8,7 +8,7 @@ r = lambda x, k=4: [None if not np.isfinite(v) else float(f'{v:.{k}g}') for v in
 D0 = dt.datetime(2026, 7, 1); day = lambda s: np.array([(dt.datetime.fromisoformat(str(x)[:19]) - D0).total_seconds() / 86400 + 1 for x in s])
 OUT = {}
 # 1. charge per proton, run by run
-T = pd.read_csv(G + 'charge_configs/results/timeline_production_runs.csv'); T = T[T.n > 0]; s = []
+T = pd.read_csv(W + 'holistic9/flashbeam/run_final.csv'); T['q'] = T.new; T['t'] = [str(x)[:19] for x in pd.to_datetime(T.t + 7200, unit='s')]; s = []   # local time
 for a in 'ABCD':
     q = T[T.det == a]; m = q.q.median(); print(a, 'median %.1f nC per 1e12 p, rms/median %.3f, runs %d' % (m, q.q.std() / m, len(q)))
     s.append(dict(type='points', name='chamber ' + a, color=a, x=r(day(q.t), 5), y=r(q.q)))
@@ -25,10 +25,10 @@ rows = [dict(name=n, v=float(f'{q.ratio:.3g}'), lo=float(f'{q.ratio_lo:.3g}'), h
     ('MArEx target / ³He capsule', g('Marex (run_32', ''), 'D'), ('B₄C disc / ³He capsule', g('B4C', ''), 'C'), ('20 mm lead in the beam / without', g('Pb in', ''), 'ink'), ('shielding removed / in place', g('lead removed', ''), 'ink3'))]
 OUT['changes'] = dict(type='rows', lab=230, ref=1, x=dict(min=.6, max=1.25, ticks=[.6, .7, .8, .9, 1, 1.1, 1.2], label='ratio of the flash charge per proton'), rows=rows)
 # 3. measured and simulated charge
-L = pd.read_csv(W + 'holistic4/flashlink/link.csv'); L = L[L.obs == 'flash'].set_index('target'); sig = dict(none=.07, B4C=.07); sig['3He'] = .05; mr = {'none': (11, 32), 'B4C': (17, 41), '3He': (21, 50)}; rows = []
+L = json.load(open(W + 'holistic9/flashbeam/final.json')); mr = {'none': (11, 32), 'B4C': (17, 41), '3He': (21, 50)}; rows = []
 for t, n in (('none', 'no target'), ('B4C', 'B₄C disc'), ('3He', '³He capsule')):
-    q = L.loc[t]; m = q.base + q.field; print(n, 'measured %.1f simulated %.1f ratio %.2f' % (q.data, m, m / q.data))
-    rows += [dict(name=n + ', measured', v=float(f'{q.data:.3g}'), lo=mr[t][0], hi=mr[t][1], color='ink', label=f'{q.data:.0f}'), dict(name=n + ', simulated', v=float(f'{m:.3g}'), lo=float(f'{m * (1 - sig[t]):.3g}'), hi=float(f'{m * (1 + sig[t]):.3g}'), color='limit', open=True, label=f'{m:.1f}')]
+    q = L[dict(none='none', B4C='b4c').get(t, 'he')]; m, md, sg = q['sim'], q['meas'][0], q['stat'] / q['sim']; print(n, 'measured %.1f simulated %.1f ratio %.2f' % (md, m, m / md))
+    rows += [dict(name=n + ', measured', v=float(f'{md:.3g}'), lo=mr[t][0], hi=mr[t][1], color='ink', label=f'{md:.0f}'), dict(name=n + ', simulated', v=float(f'{m:.3g}'), lo=float(f'{m * (1 - sg):.3g}'), hi=float(f'{m * (1 + sg):.3g}'), color='limit', open=True, label=f'{m:.1f}')]
 OUT['budget'] = dict(type='rows', lab=190, x=dict(min=0, max=55, ticks=[0, 10, 20, 30, 40, 50], label='electrons freed in the drift gas per chamber and large pulse [10⁶]'), rows=rows)
 # 4. arrival time
 P = json.load(open(G + 'synthesis/results/time_profile.json')); k = ['-60_50', '50_400', '400_1500', '1500_18000']; ed = [0, 1, 2, 3, 4]

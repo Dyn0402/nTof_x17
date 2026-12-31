@@ -2,7 +2,7 @@
 "fit" redoes the fits of the windows without protons (1 minute) -> $WORK_DATA/ntof_pass2/holistic9/page4/act2.json; without it the stored fits are used.
 Windows: holistic9/refsoft/w.npz (own reduction of role refsoft) and log.npz (complete list of beam pulses from the accelerator log). Model: 8Li 0.839 s, short part 8.8 s, 28Al 2.245 min, 18 min, 56Mn 2.58 h, one constant per run.
 Geant4 28Al: holistic8/al28/g_nph.parquet (scaled there by 0.96 x 0.86). Pauses: runs 224608-613 and 224678-687, same windows and pulse list. 8Li: holistic8/li8 and refli8, typed.
-Short activity, height and models, and 28Al by place: holistic9/short9/fig1_short9.json (not refereed).
+Short activity, height and models, and 28Al by place: holistic9/refshort/fig1_refshort.json (the referee, with the right thickness of fibre).
 Run with X17_W_STRIP=35.1 PYTHONPATH=<repo>, WORK_DATA set."""
 import json, os, sys
 import numpy as np, pandas as pd
@@ -45,7 +45,7 @@ for nm, det, ed, top in (('al_bar', 'bar', E_B, 900), ('al_wall', 'wall', E_W, 1
 for det, a, b, nm in (('bar', 1, 3, 'bar'), ('wall', .5, 1.2, 'wall_g4')): q = G[(G.det == det) & G.E.between(a, b)].w.sum(); print('28Al', det, a, b, 'data %.0f +- %.0f, Geant4 %.0f, ratio %.2f +- %.2f (counting)' % (o[nm]['par'][2], o[nm]['epar'][2], q, o[nm]['par'][2] / q, o[nm]['epar'][2] / q))
 # short part: spectra
 s = o['swall']; d = np.diff(E_W); D['short'] = dict(type='plot', h=330, aria='Energy of the short activity in the walls', x=dict(min=0, max=3, label='energy in the walls [MeV]'), y=dict(min=-60, max=450, label='pulses per MeV and nominal pulse'), series=[dict(type='hline', y=0), dict(type='points', name='part that lives 8.8 s', color='cap', x=r((E_W[1:] + E_W[:-1]) / 2), xe=r(d / 2), y=r(np.array(s['y'])[:, 1] / d), e=r(np.array(s['e'])[:, 1] / d, 2))])
-S9 = json.load(open(N + 'holistic9/short9/fig1_short9.json')); eY, eW9 = np.array(S9['eY']), np.array(S9['eW']); dy = np.diff(eY) / 10; n9 = sum(S9['short_height'])
+S9 = json.load(open(N + 'holistic9/refshort/fig1_refshort.json')); eY, eW9 = np.array(S9['eY']), np.array(S9['eW']); dy = np.diff(eY) / 10; n9 = sum(S9['short_height'])
 D['short']['series'][1:1] = [dict(type='steps', name=n, color=c, edges=r(eW9[:-1]), y=r(np.array(S9['walls'][k])[:-1] / np.diff(eW9)[:-1])) for k, n, c in (('INCL', 'made in the capsule, INCL model', 'C'), ('Binary, isomer share .47', 'the same, Binary model', 'ink3'))]
 D['height'] = dict(type='plot', h=330, aria='Height of the short activity in the walls', x=dict(min=-400, max=400, label='height along the wall [mm], 0 is the middle'), y=dict(min=0, max=8, label='pulses per 10 mm and nominal pulse'), series=[dict(type='steps', name=n, color=c, edges=r(eY), y=r(np.array(S9['height'][k]) / sum(S9['height'][k]) * n9 / dy)) for k, n, c in (('bp_cap', 'made in the capsule', 'C'), ('g613', 'photons from below, 6.1 MeV', 'limit'))] + [dict(type='points', name='short activity, data', color='ink', x=r((eY[1:] + eY[:-1]) / 2), xe=r(np.diff(eY) / 2), y=r(np.array(S9['short_height']) / dy), e=r(np.array(S9['short_height_err']) / dy, 2))])
 # 8Li: per lag (holistic8/li8/FINDINGS.txt, table "per lag"), amplitude 10.0 +- 1.5 Hz (holistic8/refli8/FINDINGS.txt)
