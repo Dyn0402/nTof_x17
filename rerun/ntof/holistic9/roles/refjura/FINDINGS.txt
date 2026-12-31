@@ -1,0 +1,47 @@
+refjura, round 9, 31 December 2026. Referee of role jura. INTERNAL. M measured, S simulated/calculated, I inferred, R read.
+
+ANSWER
+ 1. The shadow of the Jura is CONFIRMED with own line selection, own flux (Reyna formula), own energy loss and another height model (SRTM/skadi, skyline equal within .05 deg). Real skyline chi2 80.9 for 90 cells, best flat 129.9, no mountains 187.7 (M).
+ 2. An efficiency pattern cannot imitate it: west and east lines use the same x strips; the measured efficiency maps change W/E by at most 4 % per cell (M).
+ 3. "Flat tracks lose ~40 %" is NOT CONFIRMED. Electrons tagged by one chamber and the scintillators of both arms show no loss at small slope: A x C 1.10 +- .02 (M). The .46 is a ratio to a calculated flux and changes with the formula: .51 +- .07 (jura's flux, my lines), .34 +- .05 (mine). Cause of the missing muons: OPEN.
+ 4. A-C pairs: the efficiency against slope is NOT contained in 35.9 / 60.3 (only |tan| < .5 and one factor, R), but it hardly matters, because the crossing term is normalised to a side band with the same slopes. NO CHANGE of the page needed.
+
+TABLE 1, claims of jura
+ claim | verdict | my numbers
+ real skyline, not flat | confirmed | 81 / 130 / 188 (real / flat 7 deg / soil only). Toys: observed difference 49; if flat were true -24 +- 9, largest of 150 is -2; if real is true 35 +- 12
+ direction alone (9 free factors, one per height) | confirmed | real 59, constant 105, flat 104
+ free tilted skyline | confirmed | best mean height ~6.2 deg, slope 2-3 deg per 25 deg of azimuth; real 6.15, 2.23
+ smooth odd efficiency pattern, 4 free parameters | cannot replace it | open sky 128, flat 94, real 67
+ full circle | one minimum, at north | next best chi2 107 at +-15 deg; elsewhere >= 147
+ hall azimuth 1.0 +- 2.7 +- 4 | confirmed, systematic error too small | -1.2 +- 2; straight tracks (< 30 mrad) +4.4 +- 2.5, the others -10.1 +- 3.3 (3.5 sigma apart, cause unknown). Use +- 6
+ mirrored axes excluded | confirmed | 224, 224, 194
+ height A-C -.3 +- .6 mm | no offset needed, spread larger | -1.1; selections -4.5 to +.9
+ halves | all prefer the real skyline by 15 to 33 units | time -3.5, -.2 deg; upper/lower .2, -4.1; left/right -.2, -1.5 (+- 2.5-3.2)
+ flight direction | confirmed, 4 times more lines | higher end first 221 of 255, median 2.1 ns; 28 of the other 34 within 2 ns. Below 8.5 deg: 31 of 39
+ geomagnetic effect | not decisive | estimated <~ 10 % more from the west (I, by hand), against the shadow; 10 % / 20 % put in: chi2 83 / 87
+ efficiency .46 for flat tracks | not confirmed as an efficiency | table 2
+
+TABLE 2, efficiency for |slope| < .13 divided by .13-.3 (in beam 12-76 ms, tag misses the capsule, both arms fired)
+ chamber | vertical slope | horizontal slope | unfolded loss at |slope| < .13, vertical (kink of 100 mrad between the chambers included)
+ A | 1.058 +- .015 | 1.024 +- .015 | -.11 +- .03 (no loss)
+ C | 1.035 +- .016 | .977 +- .015 | -.04 +- .03 (no loss)
+ jura's hypothesis would be +.22 per chamber. Second check: slope distribution of 1.8M / 1.5M single tracks has no dip at zero vertical slope (A .98, C 1.01 for |ty| < .05).
+ Beam-off: when any track is near the expected place, it passes the gate in .90 of flat and .94 of steep cases.
+ A smaller loss for muons with HORIZONTAL slope < .05 is possible: rate there .82 of that at larger slopes for A x C (M against S).
+
+TABLE 3, expected A-C pairs (code of cross/predict.py with a weight per track; its own main value is 34.9 / 60.3, the page's 35.9 is the refereed value of the same quantity)
+ case | X17 region | above 164.5 deg | seen 28 / 81
+ as published | 34.9 | 60.3
+ measured efficiencies, vertical | 33.8 | 60.7
+ measured, both views (counts the gate at |tan| > .3 twice) | 32.8 | 60.2
+ jura's loss, .775 per chamber | 35.4 | 60.7
+ the whole loss in each chamber, .6 | 35.5 | 61.2
+ .77 in both views | 35.9 | 61.7
+ So +-2 in the region and +-1.5 above; both inside the quoted errors. jura's "35.9 -> ~31" is withdrawn. The excess of 81 on 60.3 is not explained by it either.
+
+OPEN  The missing muons near the horizon and the floor. Candidates (I): flux formula near 85-90 deg, a floor that is not equal in east and west, material east of the hall. The 15 deg between straight and less straight lines.
+LEAST SURE OF  the electron test for muons: the tag is an electron with 100 mrad scattering, so a loss narrower than ~.05 in slope would be diluted (error there .045 per chamber).
+NOT INDEPENDENT  same recorded muons and the same list of beam-off files (scout9) as jura, his near-soil map (without it chi2 87), his plastic positions for the absolute rate, and the walls' clock match of ntof_cosmics.
+TESTS  about 60 fits, 250 toys, 13 pair cases. Refutation criteria were written first (PRE.txt). R7 (> 10 % of lines with the lower end first) was formally met with 13 %, but most are within the time resolution; I did not foresee that. The dilution test, the slope distribution and the pair variants were added after seeing the first efficiencies.
+PAGE  16_jura.html and results/jura.json edited; data/jura.json unchanged (its chi2 values are jura's). The efficiency row is my own result and stays refereed false.
+FILES  sky.py model.py maps.py fit.py run1.py run2.py (log) clock.py/.csv beam.py eff2-4.py effslope.json abs.py pairsx.py (log) pairs_eff.csv

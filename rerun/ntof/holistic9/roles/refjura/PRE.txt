@@ -1,0 +1,10 @@
+refjura, written 02:33 before any test of my own.
+WOULD REFUTE part 1:
+ R1 own skyline (SRTM/skadi) + own flux (Reyna) + own lines: real skyline not better than best flat by > 15 units, or the toy p of the difference under flat > .001.
+ R2 free efficiency pattern: if chi2(flat x free smooth pattern odd under exchange of ends) reaches the real-skyline chi2 with <= 4 parameters, direction dependence is not proven.
+ R3 azimuth over the full circle: another minimum within 9 units of the one at north.
+ R4 halves (time; upper/lower place; left/right place): one half prefers flat, or azimuths differ > 3 sigma.
+ R5 dead strips/efficiency map cannot be odd under exchange by > 5 % per cell (expected); a map that is odd at the 50 % level refutes.
+ R6 east-west effect: if size > 20 % below 10 deg elevation, matters. Expectation few % (and sign: mu+ excess from west, so it works AGAINST the shadow).
+ R7 clock: > 10 % of lines with the lower end first.
+EXPECT part 2: efficiency against slope is not in the main A-C expectation (only |tan|<.5 and one factor); the crossing term is normalised to a side band at > 150 deg which has the same flat tracks, so the change should be small (< 10 %), possibly UP in the X17 region.

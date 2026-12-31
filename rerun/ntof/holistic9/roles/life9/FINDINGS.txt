@@ -1,0 +1,51 @@
+ROLE life9 -- half-life of the late triggers: bar C1, the background constants, a new fit                31 December 2026, INTERNAL
+M measured, S simulated, I inferred, R read. T1/2 = mean life x ln 2. NOT REFEREED.
+
+ANSWER
+ 1. New half-life 20.52 +- .23 ms (mean life 29.60 +- .33), M. Refereed value 20.25 +- .21. Evaluated 20.20 +- .02: 1.4 sigma below the new value. The refereed value stays the main number on the page.
+ 2. The shift of +.27 ms comes from two constants: 8Li 9.8 +- 1.4 Hz instead of 11.3 (+.10), and the constant level of the low-energy pairs that serve as capture shape (about +.17).
+ 3. FOUND: that level was the mean of the windows without protons. They follow less beam (index of the 8.5 s activity 1.5) than the beam windows (3.9 with the own pulse). The level under the beam is about 1.8 Hz higher (5.3 instead of 3.5 Hz, both without 8Li).
+ 4. The complete accelerator log changes almost nothing here. In the beam windows the DAQ list misses .1 % of the 8Li index, .4 % of the 8.5 s index and 1.8 % of 28Al. The missing 22 % of the protons lies between the runs.
+ 5. Bar C1 above 8 MeV: its gain for cosmics is 11.5 +- 1.2 % higher in beam windows than in the beam-off runs that are subtracted, so too few cosmics are taken out. In addition its gain is 1.5 +- .2 % low at 20 ms relative to six other bars and relaxes (time constant 10-80 ms, not measured).
+    C1 above 8 MeV: 38.2 +- 1.0 -> 30.8 (cosmics) -> 29.3 +- .7 ms (gain too). Other seven bars 29.8 +- .2. The adopted range moves by less than .03 ms.
+    Why C1 has another gain without beam stays open.
+ 6. Not blind. The evaluated value, the old result, the method and "20.34 ms for 10 Hz" were known. The hidden offset only protected the choices between the first new fit and the checks.
+
+TABLE 1, C1 (mean life in ms; pure exponential from 20 ms)
+ range MeV | C1 as is | cosmics x (from gain 1.115) | + gain drift | all bars before -> after | without C1
+ 7.5-9.5   | 31.90 +- .49 | 29.95 (x 1.23) | 28.56 +- .41 | 29.11 -> 28.75 | 28.76
+ 8-13      | 38.23 +- .98 | 30.77 (x 1.34) | 29.29 +- .73 | 30.63 -> 29.75 | 29.76
+ 9-13      | 47.9 +- 2.7  | 29.59 (x 1.40) | 28.28 +- 1.6 | 32.69 -> 30.89 | 30.96
+ Fit of C1 against six bars in 6 energy x 12 time ranges: chi2 282 (nothing), 146 (cosmic gain), 160 (drift), 82 (both), 66 degrees of freedom. 3.3-7.5 MeV alone: 1.17 +- .05, -1.5 +- .2 %. 7.5-13 MeV alone: 1.108 +- .013, -1.7 +- .5 %.
+ Same in four run periods and in both pulse types (excludes a bad run and an effect of single strong pulses). The other bars drift relative to each other by -1.9 to +1.8 % at 20 ms, with poor chi2 in A2, B1, B2, C2, D2: part of that is the capture mixture of each bar.
+ An additive background of another kind and afterpulses were not fitted separately; they are not needed (chi2 82/66). The chi2 of the pure exponential in C1 stays high after the correction (98/57 at 8-13 MeV): not explained.
+ The gain 1.103 +- .010 of holistic2 (from cosmics above 13 MeV) agrees; it was known, but was not applied in the fit above 8 MeV.
+
+TABLE 2, constants (complete log)
+ 8Li, windows without protons | 8.9 +- 2.4 Hz ; 8.3 +- 2.8 with the 8.5 s activity beside it
+ 8Li, beam windows by time shape, free yield for 50 patterns, no life used | 10.3 +- 1.6 (from 20 ms) ; 11.4, 10.0, 9.4 from 16, 25, 30 ms ; arms 3.5 2.3 2.8 1.7 +- .8
+ 8Li used | 9.8 +- 1.4 Hz
+ 8.5 s activity, 3.3-7.5 MeV | .02 +- .13 Hz per index, .1 +- .5 Hz under the beam
+ 8.5 s activity, pairs of 1.0-2.6 MeV | .66 +- .12 per index, 2.6 Hz ; 28Al .021 +- .005, 1.1 Hz ; beam off 1.65 +- .02 Hz ; sum 5.3 Hz
+ Direct counts of the pairs at index 0, 1, 2, 3, 4: 1.65 +- .02, 3.33 +- .18, 4.00 +- .26, 5.31 +- .32, 5.20 +- .49 Hz ; fitted 1.65 3.22 4.18 5.00 5.74 (this check was made AFTER unblinding)
+ 27Mg, 56Mn: no change of the level (4.89-4.95 Hz without the own pulse).
+ Tension: 8Li in the pairs, fitted freely, is .3 +- 1.5 Hz ; the fit ties it to .309 x A8 = 3.0 Hz (1.8 sigma).
+
+TABLE 3, error of the new T1/2 [ms]
+ 8Li .14 | change of the capture mixture with time (prior .15 on the exponent, as adopted) .15 | level of the pairs +-.3 Hz .035, choice of activities (28Al yes / no, half-life 5-11 s, own pulse) .07 | counting .033 (toys .033, bootstrap by run .033) | gain drift .3 % .03 | cosmics .5 % .01 | short activity in the main sample contained in 8Li, alone .05 | total .23
+
+TABLE 4, checks, T1/2 [ms] (fixed before the value was seen; error of the fit in brackets)
+ start 16 18 20 22 25 28 32 ms | 20.34 20.44 20.52 20.41 20.40 20.40 20.45 (.10-.21). The declared start gives the highest value.
+ arms A B C D, own constants | 20.20 (.30) 20.51 (.37) 20.07 (.25) 20.49 (.25), chi2 about 2/3. Their weighted mean is 20.30, lower than the common fit, because each arm has its own 8Li and its own mixture term.
+ dedicated / parasitic | 20.40 (.15) / 20.73 (.42)
+ first / second half ; even / odd runs | 20.47 / 20.54 ; 20.71 (.35) / 20.37 (.15)
+ without C1 | 20.49 ; main range 4.1-7.5: 20.40, 5.1-7.5: 20.50 ; to 65 ms 20.49
+ constant capture mixture (d = 0) | 20.32 (.08) ; d = +.15 / -.15: 20.55 / 20.35
+ 8Li from empty windows only | 20.63 ; 28Al out of the pairs 20.62 ; 8.5 s activity of the main sample 0 / .15 Hz: 20.53 / 20.46
+ pull, bootstrap by run (400) | rms .15 ms against .21 formal (pull .56): the formal error contains the priors. With all priors fixed .033 against .049 (pull .68); toys give .033 too, so the formal counting error is about 1.5 times too large. Not found why; harmless.
+ closure: the adopted constants in this code give 29.216 +- .218 (h4b: 29.22).
+
+NUMBER OF TESTS AND CHOICES: about 45 fits of the half-life, about 60 fits of C1. The primary (selection, start, error of the level, own-pulse term, 8Li tie) was on the board before its first value was printed. After the value: table 2 direct counts, the tests without own pulse (20.44) and with 5 / 7.1 / 11 s (20.58 / 20.54 / 20.49). Nothing was changed after them.
+LEAST SURE OF: the mixture prior (it alone moves the value between 20.3 and 20.55), and the 8Li tie in the pairs.
+OPEN: referee of the pair level; why C1 has less gain without beam; chi2 of C1 above 8 MeV; time constant of the gain.
+SCRIPTS: bars.py c1.py c1fit.py (C1), zlow.py const.py shape.py (constants), life.py checks.py more.py final.py post.py (fit), fig.py. Data: checks.json final.json boot.npy. Figure fig1.png, numbers fig1.csv.

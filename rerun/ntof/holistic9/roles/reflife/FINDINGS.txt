@@ -1,0 +1,53 @@
+ROLE reflife -- referee of life9 (half-life of the late triggers, pair level, bar C1)          31 December 2026, INTERNAL
+M measured, I inferred, R read. Own fits (scripts below). Taken over: ev.py pulse pairs and energies, beam-off exposure, life9's accelerator log.
+
+ANSWER
+ 1. Recommended for the page: T1/2 = 20.40 +- .20 ms (M). Evaluated 20.20 +- .02, 1.0 sigma. Earlier 20.25 +- .21, life9 20.52 +- .23.
+ 2. Both new constants CONFIRMED. Together they raise the half-life by .20 ms in my fit (20.21 -> 20.40).
+ 3. life9's central value WEAKENED. With life9's constants my fit gives 20.43 at the 20 ms start (theirs 20.52); other starts agree within .06. At 20 ms the change of the capture mixture and the life are nearly degenerate. Why the two fits differ by .09 there was not traced to a line of code.
+ 4. Bar C1 CONFIRMED, already in scint_cal (period 'beamoff'). NEW: the gain follows the beam load, not the run. No published energy, yield or threshold moves.
+
+VERDICTS
+ claim                          | life9            | mine                                              | verdict
+ pair level under the beam      | 5.3 (+3.0 of 8Li) = 8.4 Hz | 8.2 +- .6 Hz in total; sum of the arms 8.4 | confirmed; use 5.3 +- .4
+   old constant                 | 3.5 (+3.0) = 6.6 | 2.7 sigma below                                   | rejected
+ 8Li                            | 9.8 +- 1.4       | 11.2 +- 1.7 (beam windows, 20 ms); used 10.2 +- 1.3 | confirmed; 11.3 not excluded
+ half-life                      | 20.52 +- .23     | 20.40 +- .20                                      | shift confirmed, centre lower
+ mixture error .15 ms           | .15              | .07                                               | prior too wide, see 3
+ C1 gain, cosmics beam / off    | 1.115 +- .012    | 1.108 +- .009                                     | confirmed
+ C1 drift 1.5 % after the flash | -1.5 +- .2 %     | not remade                                        | open
+
+1 LEVEL (level.py). Inside the beam windows the pairs are regressed on the main triggers: L = K + rho (M - K_M) + c t^-n. No life, no history, no empty windows. Start 25 ms 8.2 +- .5; starts 20-40 ms 7.6-9.1.
+   The result depends on n: fixed 3.5 / 4.5 / 5.5 / 6.5 from 30 ms gives 10.2 / 8.6 / 7.1 / 5.9. n free gives 4.7-4.9. Without a capture term 5.2-6.5 (biased, captures are still there).
+   Quarter with most protons in the last 8 s against the other three: 9.2 against 7.9 +- .55 Hz: right direction, 1.7 sigma. Dedicated 9.3 +- .4, parasitic 6.8 +- .35.
+2 8LI (hist8.py). Windows grouped by the protons before, free yield per group: 12.4 11.2 10.8 10.0 (+- 1.5 to 2.1) from 16 20 25 30 ms. Yield strictly proportional to protons fails (chi2 904/472): the yield per proton rises by 1-3 % with the history, not explained.
+   Windows without protons were not refitted; life9's 8.9 +- 2.4 enters my 10.2.
+   Correlation: a higher 8Li raises the total pair level by about .32 Hz per Hz. The non-8Li part and 8Li are nearly uncorrelated in the fit (+.05). Correlation of the life with 8Li -.49, with the level +.20, with the mixture +.40.
+3 HALF-LIFE (fit.py, alt.py). Primary declared before the first fit; hidden offset until the end.
+   start 12 14 16 18 20 22 25 28 32 ms: 20.20 20.29 20.30 20.36 20.40 20.37 20.37 20.35 20.43. Declared 20 ms is near the top again. chi2 66/54.
+   Mixture exponent d: .03 +- .02 measured from 13-14 ms, .14 at the 20 ms start, prior +-.15. d = 0: 20.25.
+   Without the pair template, t^-n tail (n = 4.7 +- .4, from the pairs) from 25 30 35 40 ms: 20.36 20.35 20.41 20.29 (+-.12 to .15). n = 3.5 / 6 from 35 ms: 20.56 / 20.29. This tail is a power law, not a simulated or silicon-monitor shape.
+   Above 8 MeV without C1, from 20 ms: 20.47 +- .23, chi2 96/56, so the true error is larger. Above 9 MeV 21.3 +- .5. Not used.
+   Arms with their own pair level, from 16 ms: 20.19 (.96) 20.15 (.32) 20.41 (.29) 20.24 (.13). With a common level arm A alone fails; that was my scaling.
+   Dedicated / parasitic 20.34 / 20.45; even / odd runs 20.44 / 20.35.
+   Error: 8Li .09, 8Li share of the pairs .08, mixture .07, level .03, cosmics .01: fit .18. Added: gain drift .03 (R), start .05, choice of activities .07 (R): .20. Bootstrap by run .067 (one failed fit of 200 left out).
+4 C1 (c1g.py), cosmics above 14 MeV, gain against the beam-off runs
+   beam windows A1..D2: 1.048 1.016 1.007 1.019 1.108 1.013 1.002 1.019 (+-.007 to .013). C1 the same at 30-54 and 54-79 ms, dedicated and parasitic.
+   Windows without protons of the same runs, C1: .99 +- .04 above 14 MeV (28 seen; 54 expected at 1.108, 32 at 1.00). Above 8 MeV about 1.06 (260 seen; 291 / 210). So between the two; how fast it returns is not measured (311 s live).
+   How C1 was calibrated (R): k(prod) = mean of the 2.2 MeV line in beam, 12B tracks in beam, and Cs/Y sources x 1.103. Relative to k(prod): line -3.6 %, 12B +.8 %, sources -.4 to +2.9 %. Cosmics are read with 'beamoff'. So the scale in beam is right to about 3 %.
+   Muon ratio: beam-off mean of the bars 1.017, C1 1.031. Read inside beam windows (gains above over those in the table) the mean becomes about 1.02 (I).
+   12B end point: not refitted; the 12B tracks in C1 agree to .8 % (R).
+
+PAGE, old -> new
+ done: sections/20_b12.html, results/b12.json, data/b12.json (figure rows), sections/21_activity.html: 20.25 +- .21 -> 20.40 +- .20, older values beside it; C1 text. make_page.py builds.
+ FOR THE LEAD, not my files, still 20.25 +- .21:
+   sections/00_overview.html line 6 and sections/41_history.html line 15 -> 20.40 +- .20 ms
+   export_b12.py, rows of D['halflife']: a new run would undo my edit of data/b12.json. Copy the three first rows from there.
+   The decay figure still draws the earlier fit; its caption says so.
+ No change: hard pulses 3-7 MeV (use k(prod); if the C1 line at -3.6 % were right, C1 would rise and the 8-bar sum by about 2 %, I), 12B yield 1.24 (cosmics already scaled per bar), trigger edges, muon ratio 1.016.
+
+TESTS: about 90 fits of the life, 15 of the level, 13 of 8Li. 9Li term added before unblinding (-.04 ms). After unblinding: loose rho, arms with own level, without C1, bootstraps; the primary was not changed.
+ Not blind in the strict sense: the evaluated value and life9's result were known.
+LEAST SURE OF: the pair level depends on the assumed capture tail; the value at 20 ms on the mixture prior.
+OPEN: cause of the C1 gain; yield per proton against history; chi2 above 8 MeV; the .09 ms between the two fits at 20 ms.
+SCRIPTS: red.py (makes red.npy, 23 s, deleted) com.py level.py hist8.py fit.py alt.py c1g.py page.py; fit.log; *_before.* = page files before my edit.
