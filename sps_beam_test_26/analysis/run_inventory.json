@@ -2787,8 +2787,8 @@
     "hv_monitoring": true,
     "monitor_interval": 1,
     "simulate": false,
-    "username": "admin",
-    "password": "admin"
+    "username": "removed",
+    "password": "removed"
    },
    "sub_runs": [
     {
@@ -3677,8 +3677,8 @@
     "hv_monitoring": true,
     "monitor_interval": 1,
     "simulate": false,
-    "username": "admin",
-    "password": "admin"
+    "username": "removed",
+    "password": "removed"
    },
    "sub_runs": [
     {
