@@ -3,10 +3,11 @@
 ## n_TOF follow-up, round 9: results page and loose ends — updated 2026-12-31 (dylan-MS-7C84)
 
 **Resume:** `rerun/ntof/holistic9/README.md` (results, traps). Pages: `rerun/ntof/results_page/` (all results, format in `SPEC.md`, build with `make_page.py`) and `rerun/ntof/overview_2026-12-27/`.
+**Geant4 11.2.1 (LCG_106) picks the wrong element for thermal captures in mixed materials** (concrete: H 0.31 instead of 0.42; found by `room10`). Old hall numbers from ROOM1227: hard pulses −5 %, ²⁸Al −6 to −10 %. Use 11.4.1 (LCG_110). LNL scripts load LCG_106 too; not checked there.
 **Decided 2026-12-31:** no number is locked; the ¹²B half-life (now 20.40 ± 0.20 ms) and the others follow the analysis, without asking. Go given for the follow-up analyses, including the neutron library with the corrected beam and the rerun of the room model.
-**Running (round 10, started 2026-12-31 10:00):** `$WORK_DATA/ntof_pass2/holistic10/` (`BOARD.txt`): `room10` (hall model with the corrected beam, then the neutron library as G4LIB1231), `slope10` (wrong slopes of second tracks), `flash10` (late charge of the flash).
+**Running (round 10, started 2026-12-31 10:00):** `$WORK_DATA/ntof_pass2/holistic10/` (`BOARD.txt`): `room10` (hall model with the corrected beam, then the neutron library as G4LIB1231), `flash10` (late charge of the flash).
 **Waiting, unchanged:** answer on the beam profile; January questions.
-**Next steps:** why about a quarter of the second tracks have a wrong slope (`holistic9/roles/ring`, not refereed; best lead for the pairs at 60–150 mm); late capture photons of the hall are not in the flash simulation; where the 4.5 mm of extra pointing width comes from stays open.
+**Next steps:** why there are 1.6 times more scattered second electrons than in Geant4 (`holistic10/roles/slope10`; their slopes are right); late capture photons of the hall are not in the flash simulation; where the 4.5 mm of extra pointing width comes from stays open.
 
 ## n_TOF follow-up, rounds 4 to 8: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
 

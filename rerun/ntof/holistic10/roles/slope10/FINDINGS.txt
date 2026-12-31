@@ -1,0 +1,51 @@
+slope10, round 10, 31 December 2026. INTERNAL. M measured, S simulated, I inferred, R read. No wft patch: nothing to correct.
+
+ANSWER
+ The surplus tracks exist, but their slopes are NOT wrong (M). The raw strips show one clean line through the gas, and in 97 % of the 224 second tracks that point elsewhere they exclude the slope of the
+ capsule line (chi2, scaled by chi2/dof, up by > 25; median > 1000). Good second tracks and single trigger tracks behave the same way. So ring's numbers stand and its reading "wrong slope" falls.
+ What the tracks are: electrons that reach the gas in a changed direction, most likely scattered soft electrons (I). Geant4 has them too: 94 % of its tracks beyond .2 have a TRUE direction beyond .2 (S).
+ What stays unexplained is their number: 228 seen, 139 +- 5 expected beyond .2; 153 on 71 beyond .3 (absolute, M/S). The surplus is therefore physics or a gap in the simulation, not the reconstruction.
+ "Capsule electrons, against a broad source" is NOT decided: the hit places cannot separate the two.
+
+TABLE. Neighbour pairs, second arm A, C or D, 268 of 273 pairs refitted from the waveforms (M)
+ assumption for the second track              | 0-20 mm | 20-60 | 60-150
+ track table (t0 near trigger latency, 15 ns) |   32    |  130  |  106
+ t0 at the median of single tracks, 5 ns      |   31    |  127  |  102      expected before the test: +-5
+ t0 free                                      |   34    |  122  |   91      18 pairs now fail the 20 mm line distance; they do not move inwards
+ capsule slope forced (rejected by strips)    |   90    |   61  |   12
+
+1 REFEREE
+ Rings with own geometry 35/143/117/22 as refpair9 (M). Even component, own fit: Geant4 x 1.09 +- .08 plus 85 +- 17 of 376 tracks (23 %; ring 19-28 %), chi2 6/4. By arm the Geant4 factor is A .82, C .70,
+ D 1.69 (+-.12-.18): D is not like A and C. The fit in C is poor (15/4).
+ Hit places: off and good tracks alike; along the height an even source fits as well (chi2 5/5). Horizontally even illumination fails (156/5), but so does Geant4 (18/5, too few at the outer edge). Weak test.
+ Stability: share beyond .2 does not depend on time, charge, strips or place (p > .2, narrow sample); it rises for small wall signals (.68 -> .49, p < .01) and late second walls (.50 -> .75, p < .01). M
+   Both fit slower electrons (I).
+ Wall behind the chamber, does the hit follow the capsule line? Share of wrong slopes -.37 +- .37 after calibration on Geant4, where .3-.45 was needed: 2 sigma against wrong slopes. M/S
+2 CANDIDATES (waveforms: 376 second tracks in the triggers at the capsule, 162 more pairs, 2178 single trigger tracks)
+ time zero          | excluded. The pass already holds t0 of every track at the trigger latency; off second tracks agree with singles within 10 ns in the median. M
+ window edge        | excluded. Same last sample and length as singles. M
+ x and y mispaired  | not supported. Time match .98 and more; no dependence on the number of tracks or candidates. M
+ dead, noisy strips | not supported. No dependence on censored or flagged strips. M
+ two tracks in one  | not supported as main cause. Extra-track residual > 5: x .13 (off), .13 (mid), .04 (good); y .23, .23, .17. M
+ seeder, wrong minimum | excluded for 97 %. M      single tracks: about 20 % are off too, and as real (96 %). They contain crossing electrons, so this is no measure of scattering. M
+ "Digitised soft electrons do not show it": only 29 of them below 1.5 MeV, so this was a weak argument. R/S
+3 WHAT COULD BE MISSING (post hoc, narrow sample, angle spectrum only)
+ Geant4 x 1.4                               chi2 47/5   fails
+ soft (< .9 MeV) x 5.5, the others x .4     chi2 9/4    the .4 is not physical; ring's wall signals disfavour it by 2 sigma
+ window and air x 2, number x 1.55          chi2 8/4    adds 48 mrad at 5 MeV; the unexplained 4.5 mm of trigger pointing allow about 20 mrad, so at most about +15 % material (I)
+ wall threshold 4 to 24 mV                  number changes by < 8 %, no cause
+
+CONSEQUENCES
+ Inside 20 mm: no correction. About 3 of the 40 expected are such tracks (R, ring); 43 fitted against 33 seen stays open.
+ A-C pairs: no correction from t0 or slopes. Not refitted (I).
+ Second-track counts: the tracks are real electrons and must stay in the counts. Geant4 is low by 1.40 in this sample, 1.15 below a difference of .2. Do not scale with it.
+ 4.5 mm: not caused by t0 of the second track or its slopes. It is a separate, open question and only limits extra material (I).
+
+LEAST SURE OF: scattered capsule electrons against electrons born elsewhere (ring: outside births 1.7 +- 1.3 pairs). Then the absolute Geant4 number (common 10 %) and why D carries most of it.
+STAYS OPEN: why there are 1.6 times more of these electrons than in Geant4.
+CHOICES: criteria of the referee tests and expectation of the deciding test on BOARD first. After seeing data: the narrow sample (capsule slope < .45, needed because the gate lets steep ones pass only if off), the Geant4
+ calibration of the wall test, all of part 3. About 12 tests. My first check "refit equals production" was badly defined; as it stands 90 % of views agree within 9 units, 99 % within 25. Five pairs were not refitted.
+ Off second tracks: 228 in the counts, 224 of them refitted in the view that matters. The displays were looked at for 9 events only.
+
+FILES fig1_strips, fig2_chi2, fig3_residual, fig4_rings (.png; numbers in .csv, fig4 in rings_refit.csv). PAGE_TEXT.txt = proposed page text.
+SCRIPTS tab p1-p7 (referee) g1 p6 (Geant4) sel sel2 ff ffp (waveforms from EOS, production fit) rf ra (slope held) rt rp (t0, rings) e1-e3 (part 3) figs. Waveform windows: pl/, plp/.

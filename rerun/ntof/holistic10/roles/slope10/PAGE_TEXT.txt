@@ -1,0 +1,17 @@
+PROPOSED CHANGES (not made). slope10, 31 December 2026.
+
+sections/24_pairs.html
+1. "A closer look at 60 to 150 mm": replace the second list item by
+ <li>The additional second tracks cross the chamber where knock-on electrons from the capsule cross it, but they do not point back at the capsule. We first took this for a wrong slope. A look at the raw signals of the strips shows that the slopes are right. The signals form one clean line through the gas, and for 97 % of these tracks they exclude the slope of a line to the capsule. These electrons really move in another direction when they reach the gas.</li>
+2. Third item: "second tracks with a random slope" -> "second tracks with an evenly spread direction". "22 +- 6 random slopes" -> "22 +- 6 such tracks". Keep the numbers and the last sentence.
+3. Replace the paragraph "We do not know why so many second tracks have a wrong slope ... which is less than the error." by
+ <p>Slow electrons are scattered in the air and in the window of the chamber before they reach the gas. Geant4 contains this. It expects 139 second tracks whose slope differs by more than 0.2 from a line to the capsule, and we see 228. Above a difference of 0.3 we see 153 and expect 71. More scattered electrons therefore reach the chambers than in the simulation, and we do not know why. We repeated the fit of the tracks with the time origin of the single tracks. The number of pairs between 60 and 150 mm changes from 106 to 102 in the chambers A, C and D, so the time origin is not the reason. Twice as much material in front of the gas would describe the angles, but then the electrons that made the trigger would point at the capsule much less precisely than they do. Many more slow electrons would describe the angles as well, but the signals in the walls disfavour this by about two standard deviations. Inside 20 mm such tracks add about 3 pairs to an expectation of about 40, which is less than the error.</p>
+ Keep the last two sentences of that paragraph (43 against 33).
+4. In "Which pairs we do see" part: "We cannot exclude the reconstruction of the second track as a part of the reason for the other pairs." -> "The reconstruction of the second track is not the reason, because the raw signals confirm the slopes."
+5. "What this does not show", third item: "... by more second tracks and by second tracks that do not point back at the capsule. Their directions are real, but we do not know why there are more of them than in Geant4."
+6. Superseded list, new item: "Pairs between 60 and 150 mm: a quarter of the second tracks was said to have a wrong slope. The slopes are right, the electrons were scattered."
+ The grazing electrons at 150 to 350 mm ("a track there, but with a wrong slope") are a different case. They were not tested here; leave that text.
+
+sections/40_open.html, row "Too many neighbour pairs"
+ "but many have a wrong slope, and we do not know why" -> "but many of them do not point back at the capsule. The raw signals show that these directions are real. Geant4 has such scattered electrons too, but about 1.6 times fewer, and we do not know why"
+ "Wrong slopes add about 3 pairs" -> "Such tracks add about 3 pairs"

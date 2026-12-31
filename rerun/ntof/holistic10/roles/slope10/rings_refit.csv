@@ -1,0 +1,6 @@
+assumption,0-20,20-60,60-150,lost to >150,median_change,n_change_gt_.05
+table,32,130,106,0,0.0,0
+"same prior, own refit",32,129,104,0,3.4895769889556276e-16,4
+"t0 at single-track median, 5 ns",31,127,102,0,0.002320585256286872,13
+t0 free,34,122,91,3,0.004316084747699341,36
+capsule slope inserted,90,61,12,0,0.0,0

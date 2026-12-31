@@ -1,0 +1,25 @@
+"""fig1 raw strips of second tracks; fig2 chi2 price; fig3 residual spectrum against Geant4; fig4 rings after the refit. CSV beside each"""
+from p1 import *; import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, pickle; plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
+import sys; which=sys.argv[1:]
+if '2' in which:
+    v=pd.read_parquet('V.parquet'); v=v[v.arm.isin(list('ACD'))]; f,ax=plt.subplots(figsize=(6.6,4.4)); v[['kind','arm','view','r','Dch','Dmi','D1']].round(3).to_csv('fig2_chi2.csv',index=False)
+    for k,c,l in (('single','#9aa7b4','single trigger tracks'),('second','#c8452d','second tracks of pairs')):
+        q=v[(v.kind==k)&(v.r.abs()<1)]; ax.plot(q.r.abs(),q.Dch.clip(lower=.5),'o',ms=3 if k=='second' else 2,color=c,alpha=.8 if k=='second' else .35,label=l,mew=0)
+    ax.axhline(25,color='k',lw=1,ls='--'); ax.text(.98,28,'5 standard deviations',ha='right',va='bottom',fontsize=9); ax.set_yscale('log'); ax.set_xlabel('|measured slope - slope of the line to the capsule| in one view'); ax.set_ylabel('increase of the scaled χ² with the capsule slope'); ax.legend(frameon=False,loc='lower right'); ax.set_title('The strips reject the capsule slope for tracks that point elsewhere',fontsize=11,loc='left'); plt.tight_layout(); plt.savefig('fig2_chi2.png',dpi=140); plt.close()
+if '3' in which:
+    s=s[(s.h1.abs()<60)&s.cl2.abs().lt(.45)&s.ch2.abs().lt(.45)]; g=pd.read_parquet('g4s.parquet'); g=g[(g.c1.abs()<20)&(g.h1.abs()<60)&g.arm2.isin(list('ACD'))&(g.cl2.abs()<.45)&(g.ch2.abs()<.45)]; k=267.9/g.w.sum(); B=np.arange(0,.85,.1); r=g[['ru2','rh2']].abs().max(axis=1); d=np.histogram(s.mxr2,B)[0]; h=np.histogram(r,B,weights=g.w*k)[0]; x=(B[1:]+B[:-1])/2
+    gt=g[['ru2t','rh2t']].abs().max(axis=1) if 'ru2t' in g else None
+    pd.DataFrame(dict(lo=B[:-1],hi=B[1:],data=d,geant4=h.round(1))).to_csv('fig3_residual.csv',index=False); f,ax=plt.subplots(figsize=(6.6,4.2)); ax.stairs(h,B,fill=True,color='#b9cbe0',label='Geant4, absolute (268 tracks)'); ax.errorbar(x,d,np.sqrt(np.maximum(d,1)),fmt='o',color='#c8452d',ms=5,label='second tracks seen (376)'); ax.axvline(.2,color='k',lw=1,ls=':'); ax.set_xlabel('largest |measured slope - slope of the line to the capsule| of the two views'); ax.set_ylabel('tracks per 0.1'); ax.legend(frameon=False); ax.set_title('Geant4 also has scattered tracks, but too few at large angles',fontsize=11,loc='left'); plt.tight_layout(); plt.savefig('fig3_residual.png',dpi=140); plt.close()
+if '4' in which:
+    t=pd.read_csv('rings_refit.csv'); f,ax=plt.subplots(figsize=(7,4)); X=np.arange(3); C=['#333','#7a93ad','#2f6ea5','#5aa27a','#c8452d']; L=['0-20','20-60','60-150']
+    for i,(q,c) in enumerate(zip(t.itertuples(index=False),C)): b=ax.bar(X+(i-2)*.16,q[1:4],.15,color=c,label=q[0]); ax.bar_label(b,fontsize=8)
+    ax.set_xticks(X,[l+' mm' for l in L]); ax.set_xlabel('distance of the vertex from the capsule axis'); ax.set_ylabel('neighbour pairs, second track in A, C or D'); ax.legend(frameon=False,fontsize=8,loc='upper left'); ax.set_ylim(0,ax.get_ylim()[1]*1.25); ax.set_title('Another time origin does not move the pairs',fontsize=11,loc='left'); plt.tight_layout(); plt.savefig('fig4_rings.png',dpi=140); plt.close()
+if '1' in which:
+    R=pd.concat([pd.read_parquet(f) for f in glob.glob('rf_[0-9]*.parquet')]).set_index('ix'); E=pd.read_parquet('ev2.parquet'); T=pd.read_parquet('tmap.parquet'); ids=[97,105,92,49]; f,ax=plt.subplots(4,2,figsize=(9,10.5)); O=[]
+    for i,k in enumerate(ids):
+        e=E.loc[k]; r=R.loc[k]; pay={p[0]:p for p in pickle.load(open(f'pl/{e.run}_{e.tag}_{e.arm}.pkl','rb'))['pay']}[e.event_id]
+        for j,(p,t,c) in enumerate((('x','tl','cl'),('y','th','ch'))):
+            a=ax[i,j]; W=pay[1].get(p); u=min(W,key=lambda u:abs(np.median(u['pos'])-getattr(e,p+'_p0')-r[p+'_w']*400)); o=np.argsort(u['pos']); X=np.asarray(u['pos'])[o]; w=np.asarray(u['W'])[o]; a.imshow(w,aspect='auto',origin='lower',extent=[-30,w.shape[1]*60-30,X[0]-.39,X[-1]+.39],cmap='Greys',vmin=0,vmax=np.percentile(w,99.5)); tt=np.array([0,1000]); w2=r[p+'_w']+(e[c]-e[t])/T.loc[(e.arm,p),'a']; a.plot(tt+r[p+'_t0']+100,getattr(e,p+'_p0')+r[p+'_w']*tt,'-',color='#c8452d',lw=1.8,label='fitted'); a.plot(tt+r[p+'_t0_ch']+100,r[p+'_p0_ch']+w2*tt,'--',color='#2f6ea5',lw=1.8,label='slope of the capsule line'); a.set_ylim(X[0]-1,X[-1]+1); D=(r[p+'_chi_ch']-r[p+'_chi'])/max(1,r[p+'_chi']/r[p+'_dof']); O.append((k,e.arm,p,e[t],e[c],D)); a.set_title(f"{'Points at the capsule' if e.good else 'Points elsewhere'}, chamber {e.arm}, {'horizontal' if p=='x' else 'vertical'} view, difference {e[t]-e[c]:+.2f}",fontsize=9,loc='left')
+            if j==0: a.set_ylabel('strip position (mm)')
+            if i==3: a.set_xlabel('time (ns)')
+    ax[0,0].legend(fontsize=8,frameon=False,loc='upper left'); plt.tight_layout(); plt.savefig('fig1_strips.png',dpi=130); pd.DataFrame(O,columns=['ev2_row','arm','view','slope','capsule_slope','dchi2_scaled']).round(3).to_csv('fig1_strips.csv',index=False)

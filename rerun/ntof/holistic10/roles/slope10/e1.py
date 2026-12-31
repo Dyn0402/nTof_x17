@@ -1,0 +1,2 @@
+"""Geant4: how the number of neighbour pairs with a second electron depends on the wall threshold; soft share and off share"""
+import re; s=open('g1.py').read(); s=s.split("k=(O.c1.abs()<20)&(O.h1.abs()<60)&(O.cl2")[0]; s=s.replace("wall=w.max(1)>WY,g","wall=w.max(1)>TH,g"); open('_e.py','w').write(s.replace("ns={};","ns={'TH':TH};").replace("O.to_parquet('g4s.parquet')","pass").replace("REP=6","REP=3").replace("from tab import *","from tab import *; TH=float(__import__('sys').argv[1])"))

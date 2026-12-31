@@ -1,0 +1,1 @@
+exec(open('g1.py').read().replace("O=O[(O[['tl1','th1','tl2','th2']].abs().max(axis=1)<.5)].reset_index(drop=True)","O=O[(O[['tl1','th1']].abs().max(axis=1)<.5)].reset_index(drop=True)").replace('g4s.parquet','g4w.parquet').split("k=(O.c1.abs()<20)&(O.h1.abs()<60)&(O.cl2")[0])
