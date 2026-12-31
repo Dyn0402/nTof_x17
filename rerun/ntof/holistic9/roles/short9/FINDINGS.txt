@@ -1,0 +1,65 @@
+ROLE short9 -- what is the 5-11 s activity of the walls, and why do walls and plastics differ on 28Al      31 December 2026, INTERNAL, NOT REFEREED
+M measured, S simulated, I inferred, R read and not redone. Pulses per 7e12 protons, 3He production, walls .3-2 MeV unless stated. Complete accelerator log, one constant per run.
+
+ANSWER
+ 1. The short activity is most likely the sum of several nuclei that fast neutrons (above 13.5 MeV) make in the ALUMINIUM OF THE CAPSULE, first of all 26mAl (6.35 s, beta+ to 3.2 MeV). This is an inference and not an identification.
+    For it: height in the walls, energy, half-life, equal arms. Against a firm claim: the predicted amount depends on the nuclear model. INCL gives about 150 of the 219 pulses, Binary with INCL's isomer share about 80.
+ 2. The old "45-80 in Geant4" was too low for one known reason: Binary never makes the 228 keV isomer of 26Al. INCL does: 47 +- 5 % of 26Al (S). INCL also makes 20F and 16N from aluminium. I know no measurement of these two.
+ 3. NEW, M: the pulses sit in the middle of the walls, slightly below it. This excludes photons from the spallation target (16N in its water, 28Al in its vessel) that come up the pipe and scatter, and it excludes the support plates.
+ 4. 28Al, factor 1.4: a two-place mixture removes it. Aluminium faces next to the walls (support plates, hanger tube, window flanges, wall plates) x 2.1 and everything else x .5 gives both detectors, their spectra and the height better
+    than one factor. The known parts can do it, no new part is needed. With places free: support plates x 2.0-2.4, capsule .8-1.3, gas frames 0-1.1, posts .8-2.1, far aluminium and concrete 0-.2.
+    It is not proven that the NUMBER of captures in the plates is 2 x higher. A better escape of betas from the plates to the walls would look the same.
+ 5. Aluminium limit recomputed: at most 1.2 x Geant4 for the early hard pulses (95 %), best value .7-.8. The old limit was 1.5. Aluminium is a weaker candidate than before.
+
+TABLE  quantity | value | kind
+ short part, walls | 219 +- 18 (+- 20 model, R) ; repeated here 220 +- 18 | M
+   groups 1-4 | 50 53 53 65 (+- 9) ; (2+3)/(1+4) = .92 +- .15. S: capsule 1.28 (2.4 sigma off), wall faces 1.01, plates .71-.78 | M / S
+   above / below the middle of the wall | .68 +- .13 | M ; capsule .80-.86, photons from below 6.1 (1.78 MeV) and 3.75 (6.13 MeV), plates 1.40, hanger 1.98 | S
+   chi2 of the height, 9 bins, 8 dof | capsule 12, wall faces 12, gas frames 7, plates 29, hanger 34, photons 56-69 | M / S
+   chi2 of the energy, walls / bars (12 / 8 bins) | beta+ capsule 21 / 28, 28Al-like 19 / 36, 20F 22-25 / 15-17, 16N 32-36 / 42-47, wall faces 36 / 21 | M / S
+   with a bar of the same arm (> .3 MeV) | 23 +- 6 | M ; excludes 20F alone as the source (chi2 65 for 12 if on the fibre, 37 if in the aluminium) | S
+   511 keV pairs in opposite arms, both .2-.55 MeV | .1 +- .4 | M ; no test, the expected number was not worked out
+   all wall pairs in opposite arms | 3.4 +- 1.5 | M
+   two half-lives together | 6.35 s: 172 +- 41 and 19.3 s: 60 +- 51 ; 6.35 and 24.6 s: 184 +- 34 and 51 +- 47 | M ; one mean half-life is enough
+   14.1 s (116In) alone | 7 units of deviance worse than 8.4 s ; its 54 min partner: -121 +- 77 | M ; disfavoured
+ decays needed if all is beta+ of 3 MeV in the capsule | 5800 +- 480 | M / S
+ made in the capsule per 7e12 p, corrected beam axes | 26Al g+m: Binary 2310 +- 180, INCL 2990 +- 250 ; 26mAl: INCL 1390 +- 170 ; 20F 27 / 330 ; 16N 55 / 225 | S, 150 000 and 100 000 neutrons of 13.5-900 MeV
+ wall pulses from it (INCL) | 26mAl 47, hanger 5, 20F 49, 16N 38 = 138 +- 15 (MC) ; + about 10 from elsewhere (chain 5, R) | S
+   the same with Binary and 47 % isomer | 69, + about 10 | S
+   bars 3-9 MeV | INCL 4.8, data 4 +- 4 | S / M ; the INCL mix keeps the 16N limit
+   INCL shape with free size | x 1.36 +- .07 (fit error only) ; chi2 walls 12.5/12, bars 21/8, walls with bar 19/12, height 10/9 | M / S
+ 28Al walls .5-1.2 | bars 1-3 | 600 +- 50 | 350 +- 25 against 599 | 504 | R / S
+   one factor | .95 ; chi2 walls 40, bars 78, height 52 (12, 8, 9 bins) | M / S
+   two places | faces 2.13 +- .11, rest .51 +- .04 ; chi2 6, 12, 33 ; other half-lives of the short part 2.07-2.18 and .51 | M / S
+   from the two totals only | faces 1.8 +- .3, rest .47 +- .10 ; with the capsule among the faces 1.6 +- .25 and .37 +- .14 | M / S
+   28Al decays near the detectors | 35 200 in Geant4 -> 40 600-43 900 (x 1.15-1.25) | M / S
+ early hard pulses 3-7 MeV from Al, Geant4 none / B4C / 3He | 67 / 76 / 291 | R (chain 5)
+   with the place mixture | 30-35 / 40-45 / 211-228 | I
+   95 % limit, spectra + height + 15 % efficiency | 60 / 60 / 281 = .90 / .79 / .97 x Geant4 | I
+   95 % limit, only the two totals, every place free to x 20 | - / - / 323 = 1.11 x ; bars only 1.17 x | I
+   -> quote "at most 1.2 x Geant4"
+
+CANDIDATES that fail
+ photons from the target | height (above). Any amount is limited to a small part, a mixed fit was not made
+ delayed neutrons of the target | they would make capture photons: about 65 pulses of 3-9 MeV in the bars for 219 in the walls, seen 4 +- 4 | I
+ 20F from 19F(n,g) | needs 62 kg fluorine (R, al28). 110Ag: 24.6 s, one half-life refuted (R). 116In: see table. 10C: 19.3 s and too soft (chi2 60)
+ 11Be, 16N alone | too many hard electrons (R, and here 17 bar pulses above 3 MeV per 139 wall pulses for 16N)
+
+SLOW OR FAST NEUTRONS, DIRECT TEST: NOT POSSIBLE. The runs with lead (224470, 471, 473, 474) hold 26, 33, 123 and 26 windows without protons. The error on the short part would be 590-1960 pulses (M, pb.py). No target / B4C / 3He: 107 +- 61,
+ 252 +- 221, 280 +- 21 with the old pulse list (R). Chambers: the trigger needs a plastic, no answer (R).
+
+EXPECTED / FOUND: photons from below above the middle / they are, and the data are not, so my own new idea is refuted. 26Al 2000-3500 / 2300-3000, met. Sum 20-55 pulses / 69-138, MISSED, because I had not expected 20F and 16N in INCL.
+ Aluminium limit: no number was written down before.
+CHOICES AFTER SEEING THE DATA: the grouping "faces" (by walls/bars of Geant4 above about 1.6) ; INCL as second model was planned, the use of its 20F and 16N came after seeing them.
+TESTS: 14 source samples, 11 half-life sets x 3 bands, 6 groupings, 4 priors, 3 half-lives.
+
+LEAST SURE
+ a) INCL's 20F and 16N from aluminium: 16 and 10 events in the MC, never checked against data. Without them INCL gives 52 + 10 pulses.
+ b) The height scale of arm B is mine (from the width), there is no table for it. Without arm A the height looks the same.
+ c) 25Al stands in for 26mAl (end point 3.26 against 3.21 MeV).
+ d) Far aluminium at 0-.2: one far place (window flange of the pipe) stands for the whole hall. The factors by place are correlated, only the split faces / rest is firm.
+ e) The limit uses 28Al at all times for captures at 1-20 ms, and the 3He factors for the other two targets.
+STAYS OPEN: the remaining 70 +- 35 pulses (INCL) or 140 +- 30 (Binary) ; a measured cross section for 27Al -> 26mAl, 20F, 16N ; why the plates give twice the betas.
+SUGGESTED TEXT FOR OTHER SECTIONS (not mine): captures page, "at most 1.5 times Geant4" could become "at most 1.2 times (not refereed)" ; "30 to 51 % not explained" then has to be recomputed.
+
+FILES fig1_short9.png / .json. Scripts: ext9 (pulses with height and coincidences -> pul.npz), c1-c4 (fits), tm + mixs (Geant4 shapes, figure), a1-a3, m2, m3 (28Al places, limit), nuc, fy (nuclei), pb (lead runs), run.sh. Samples: sim/. Code: own copies of the metal and flashbeam builds, Geant4 11.4.3.

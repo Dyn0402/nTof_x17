@@ -1,0 +1,9 @@
+"""nuc.py -- Geant4 (chain 5): radioactive nuclei with 2-60 s and the Al products, per 7e12 p, by place and origin; and their simulated wall / bar pulses"""
+import pandas as pd,sys
+C='/media/ucla/work/ntof_pass2/holistic5/chain/'
+HL={(4,11):13.8,(6,10):19.3,(7,16):7.13,(8,19):26.9,(8,20):13.5,(9,20):11.07,(9,21):4.2,(9,22):4.2,(10,19):17.2,(10,23):37.2,(11,21):22.5,(11,25):59,(11,26):1.07,(12,23):11.3,(13,25):7.18,(13,26):6.35,(14,27):4.15,(14,26):2.2,(12,29):1.3,(13,30):3.6,(15,29):4.14,(16,31):2.57,(8,14):70.6,(7,17):4.17,(16,37):303,(17,33):2.5,(5,8):.77,(3,8):.84,(2,6):.8,(13,29):393,(47,110):24.6,(49,116):14.1,(35,79):4.9,(21,46):18.7,(26,53):8.5,(25,50):.28,(27,54):.19,(29,62):0,(19,38):.92,(6,11):1223,(12,27):567,(13,28):134.7}
+for s in('nph','npn'):
+    t=pd.read_parquet(C+f'tal_{s}.parquet'); k=t[t.kind==4]; k=k.assign(T=[HL.get((z,a)) for z,a in zip(k.Z,k.A)]); q=k[k['T'].notna()]; q=q[(q['T']>2)&(q['T']<60)|(q.A==26)|((q.Z==13)&(q.A==28))|((q.Z==12)&(q.A==27))]
+    print('==',s); print(q.groupby(['Z','A','T']).agg(N=('nw','sum'),raw=('n','sum'),fast=('nw',lambda x:x[q.loc[x.index].lo>=1e5].sum())).round(1).to_string())
+    for za in((13,26),(13,28),(12,27)): g=k[(k.Z==za[0])&(k.A==za[1])]; g=g.assign(f=g.lo>=1e5); print(za,g.groupby(['name','mat']).agg(N=('nw','sum'),raw=('n','sum'),fast=('nw',lambda x:x[g.loc[x.index].f].sum())).sort_values('N',ascending=False).head(14 if za[1]!=28 else 26).round(1).to_string())
+    d=pd.read_parquet(C+f'dec_{s}.parquet'); d['w3']=((d[['g0','g1','g2','g3']]>.3)&(d[['g0','g1','g2','g3']]<2)).sum(1)*d.w; d['b1']=((d[['p0','p1']]>.5)&(d[['p0','p1']]<3)).sum(1)*d.w; d['T']=[HL.get((z,a),0) for z,a in zip(d.Z,d.A)]; g=d[(d['T']>2)&(d['T']<60)]; print('pulses',g.groupby(['Z','A'])[['w3','b1']].sum().round(1).to_string(),g[['w3','b1']].sum())
