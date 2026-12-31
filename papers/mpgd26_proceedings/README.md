@@ -1,6 +1,6 @@
 # MPGD2026 proceedings (JINST)
 
-Dylan Neff, "Large-area µTPC Micromegas for the X17 search at n_TOF",
+Dylan Neff, "Large-area Micromegas as compact TPCs for the X17 search at n_TOF" (title chosen by Dylan, 31 Dec 2026),
 oral talk, MPGD2026, Prague, 3 Sept 2026. **Deadline: 17 January 2027**, submitted via jinst.sissa.it
 (Submit → "submit a proceedings contribution" → MPGD2026).
 
