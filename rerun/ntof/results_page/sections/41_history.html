@@ -1,13 +1,14 @@
 <!--{"title":"How the numbers moved","short":"Old and new numbers","group":"The state of the work","summary":"Values on earlier pages that are replaced, and the reason for each change."}-->
 <h1>How the numbers moved</h1>
-<p class="lead">Several numbers on earlier pages are replaced. This section lists the old value, the new value and the reason. Most changes come from four corrections: the axes of the beam file, an aluminium sheet that was not there in July, the energy scale of the plastic bars and the live time of the readout.</p>
+<p class="lead">Several numbers on earlier pages are replaced. This section lists the old value, the new value and the reason. Most changes come from five corrections: the axes of the beam file, an aluminium sheet that was not there in July, the energy scale of the plastic bars, the live time of the readout and the version of Geant4.</p>
 {{ONPAGE}}
-<h2 id="history-reasons">The four corrections behind most changes</h2>
+<h2 id="history-reasons">The five corrections behind most changes</h2>
 <ul>
 <li><b>Axes of the beam file (30 December).</b> The file that describes the neutron beam uses other horizontal axes than our set-up. We had read them as ours. The beam is now turned by 141.84°, and the capsule stands at 19.65 m from the target instead of 19.3 m. Both corrections must be used together.</li>
 <li><b>The rear aluminium sheet (28 December).</b> The simulation had a 2 mm aluminium sheet behind each SiPM wall. The sheet was there in May, but it was removed before July.</li>
 <li><b>Energy scale of the plastic bars (29 December).</b> The bars were calibrated again with cosmic muons and with a photon line of 2.2 MeV, separately for each period.</li>
 <li><b>Live time (29 and 30 December).</b> The share of time in which the chambers can record depends on the time after the flash and on the size of the proton pulse. It is now measured separately for the two types of pulses.</li>
+<li><b>Version of Geant4 (31 December).</b> The simulation of the hall used version 11.2.1. In materials with several elements, this installation gave many captures of slow neutrons to the wrong element. In concrete, for example, aluminium received 8 % of the captures instead of 4 %. The total number of captures was right. We repeated the simulation with version 11.4.1, which agrees with a calculation by hand. The new version emits other photon energies after a capture, and neither version emits the right ones. We therefore simulated these photons again with their measured energies. We did not find the cause of the fault inside Geant4.</li>
 </ul>
 <h2 id="history-table">Old and new values</h2>
 <div class="scroll"><table>
@@ -18,9 +19,10 @@
 <tr><td><a href="#capsule">Height of the capsule</a></td><td>assumed 0, then −31 and −35 mm</td><td>−35 ± 3 mm</td><td>The height axis had the wrong sign until October. The position was then measured with tracks.</td></tr>
 <tr><td><a href="#capsule">Capsule axis, x and z</a></td><td>−12.2 and −5.7 mm</td><td>about −15 and −10 mm</td><td>The new beam place enters the fit.</td></tr>
 <tr><td><a href="#beam">Beam from the capsule axis, towards D and towards A</a></td><td>10.9 and 7.0 mm</td><td>8.5 ± 1.9 and 5.2 ± 1.7 mm</td><td>Axes of the beam file. The new values hold for slow neutrons.</td></tr>
-<tr><td><a href="#captures">Capture tracks from the capsule, data / Geant4</a></td><td>0.9, 1.55, 1.54, 1.3</td><td>1.10 ± 0.22</td><td>The first value used a wrong efficiency. The last steps are the height and the axes of the beam.</td></tr>
-<tr><td><a href="#captures">Share of the slow beam absorbed in ³He</a></td><td>0.31</td><td>0.363 ± 0.056</td><td>Axes and height of the beam, and scattering of neutrons in the carbon fibre.</td></tr>
-<tr><td><a href="#captures">Hard pulses in the first milliseconds, data / Geant4</a></td><td>about 10, for a different selection</td><td>1.6 to 2.4 (3 to 7 MeV)</td><td>The simulation now contains the hall and no sheet, and the energy scale is corrected.</td></tr>
+<tr><td><a href="#captures">Capture tracks from the capsule, data / Geant4</a></td><td>0.9, 1.55, 1.54, 1.3, 1.10</td><td>1.15 ± 0.23</td><td>The first value used a wrong efficiency. Later steps are the height and the axes of the beam. The last step is the bound hydrogen in the resin.</td></tr>
+<tr><td><a href="#captures">Share of the slow beam absorbed in ³He</a></td><td>0.31, 0.363</td><td>0.34 ± 0.05</td><td>Axes and height of the beam, and scattering of neutrons in the carbon fibre. Then the bound hydrogen in the resin.</td></tr>
+<tr><td><a href="#captures">Hard pulses in the first milliseconds, data / Geant4</a></td><td>about 10, for a different selection, then 1.6 to 2.4</td><td>1.9 to 2.6 (3 to 7 MeV)</td><td>The simulation now contains the hall and no sheet, and the energy scale is corrected. The last step is the new position of the beam and the new version of Geant4 with measured photon energies.</td></tr>
+<tr><td><a href="#activity">²⁸Al in the plastics, data / Geant4</a></td><td>0.97, 0.58, 0.49, 0.70</td><td>0.77 ± 0.06</td><td>More windows, a constant for each run and the energy scale. The last step is the version of Geant4.</td></tr>
 <tr><td><a href="#second">Second tracks, late, data / simulation</a></td><td>0.2 (against captures), then 1.4 to 1.7, then 1.2 to 1.3</td><td>1.09 ± 0.07</td><td>The source is ¹²B and not captures. Later steps subtract unrelated tracks and X-ray points, move the beam and remove the aluminium sheet.</td></tr>
 <tr><td><a href="#pairs">Pairs in A and C, 129° to 164.5°</a></td><td>28 seen, 46 then 43.5 expected</td><td>28 seen, 35.9 ± 3.7 expected</td><td>The simulated electrons that cross both chambers had been aimed at the capsule.</td></tr>
 <tr><td><a href="#pairs">Pairs in neighbouring chambers, inside 20 mm</a></td><td>35 seen, about 55 expected</td><td>35 seen, 39 ± 2.5 expected, with a further 10 % common error</td><td>New crossing electrons, the real position of each arm, and the measured angle error.</td></tr>

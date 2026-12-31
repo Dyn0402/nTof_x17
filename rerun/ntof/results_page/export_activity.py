@@ -1,7 +1,7 @@
 """export_activity.py [fit] -- charts of the section "Other activities" -> data/activity.json
 "fit" redoes the fits of the windows without protons (1 minute) -> $WORK_DATA/ntof_pass2/holistic9/page4/act2.json; without it the stored fits are used.
 Windows: holistic9/refsoft/w.npz (own reduction of role refsoft) and log.npz (complete list of beam pulses from the accelerator log). Model: 8Li 0.839 s, short part 8.8 s, 28Al 2.245 min, 18 min, 56Mn 2.58 h, one constant per run.
-Geant4 28Al: holistic8/al28/g_nph.parquet (scaled there by 0.96 x 0.86). Pauses: runs 224608-613 and 224678-687, same windows and pulse list. 8Li: holistic8/li8 and refli8, typed.
+Geant4 28Al: holistic8/al28/g_nph.parquet (scaled there by 0.96 for the exit window and 0.86 for the fibre; the flux factor is in its weights), then scaled to ROOM1231 with G28 (holistic10/refroom10). Pauses: runs 224608-613 and 224678-687, same windows and pulse list. 8Li: holistic8/li8 and refli8, typed.
 Short activity, height and models, and 28Al by place: holistic9/refshort/fig1_refshort.json (the referee, with the right thickness of fibre).
 Run with X17_W_STRIP=35.1 PYTHONPATH=<repo>, WORK_DATA set."""
 import json, os, sys
@@ -38,7 +38,7 @@ def decay(nm, lab, ymin, ymax, parts):
         series=[dict(type='points', name='data', color='ink', x=r(np.array(o['ml'])[k]), y=r(y[k]), e=r(e[k], 2)), dict(type='line', name='sum of the fit', color='ink3', x=r(x), y=r(curve(q['par'], x)))] + [dict(type='line', name=n, color=c, x=r(x), y=r(q['par'][i] * np.exp(-x / (HLF[i] / ll)) / (HLF[i] / ll))) for i, n, c in parts])
 D['walls'] = decay('wall', 'Wall pulses after one beam pulse', .03, 100, [(0, '⁸Li, 0.84 s', 'b12'), (1, 'short activity, 8.8 s', 'cap'), (2, '²⁸Al, 2.2 min', 'C')])
 D['plastics'] = decay('bar', 'Plastic pulses after one beam pulse', .005, 30, [(2, '²⁸Al, 2.2 min', 'C')])
-G = pd.read_parquet(N + 'holistic8/al28/g_nph.parquet'); G = G[G.A == 28]; g4 = {}
+G = pd.read_parquet(N + 'holistic8/al28/g_nph.parquet'); G = G[G.A == 28].copy(); G28 = dict(bar=457 / 505, wall=602 / 598); G['w'] = G.w * G.det.map(G28).astype(float); g4 = {}
 for nm, det, ed, top in (('al_bar', 'bar', E_B, 900), ('al_wall', 'wall', E_W, 1500)):
     s = o['s' + ('bar' if det == 'bar' else 'wall')]; d = np.diff(ed); q = G[G.det == det]; h = np.histogram(q.E, ed, weights=q.w)[0] / d
     D[nm] = dict(type='plot', h=330, aria='Energy of the 28Al part', x=dict(min=0, max=3 if det == 'bar' else 2.5, label='energy [MeV]'), y=dict(min=0, max=top, label='pulses per MeV and nominal pulse'), series=[dict(type='steps', name='Geant4, ²⁸Al decays', color='C', edges=r(ed), y=r(h)), dict(type='points', name='data, the part that lives 2.2 min', color='ink', x=r((ed[1:] + ed[:-1]) / 2), xe=r(d / 2), y=r(np.array(s['y'])[:, 2] / d), e=r(np.array(s['e'])[:, 2] / d, 2))])

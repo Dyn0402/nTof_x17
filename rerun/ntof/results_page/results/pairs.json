@@ -13,12 +13,12 @@
  {
   "id": "pairs-captures",
   "quantity": "Captures n + ³He → ⁴He with photon or pair in the live time, 8 to 76 ms",
-  "value": "251 (a second calculation gives 247)",
-  "compare": "—",
+  "value": "about 240",
+  "compare": "251 before, with free hydrogen in the resin of the capsule",
   "status": "info",
   "kind": "simulated",
   "refereed": true,
-  "source": "rerun/ntof/holistic7/roles/absnum/FINDINGS.txt",
+  "source": "$WORK_DATA/ntof_pass2/holistic10/refroom10/FINDINGS.txt",
   "anchor": "pairs-x17"
  },
  {

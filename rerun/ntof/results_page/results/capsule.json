@@ -44,12 +44,12 @@
  {
   "id": "capsule-share",
   "quantity": "Share of the slow beam absorbed in ³He",
-  "value": "0.363 ± 0.056",
-  "compare": "two independent calculations agree",
+  "value": "0.34 ± 0.05",
+  "compare": "0.363 before, with free hydrogen in the resin",
   "status": "info",
   "kind": "simulated",
   "refereed": true,
-  "source": "rerun/ntof/holistic7/roles/absnum/final_caps.csv",
+  "source": "$WORK_DATA/ntof_pass2/holistic10/refroom10/FINDINGS.txt",
   "anchor": "capsule-beam"
  }
 ]

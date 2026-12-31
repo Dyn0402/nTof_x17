@@ -1,0 +1,59 @@
+gamma10, round 10: photon spectrum after neutron capture in ROOM1231 (31 Dec 2026)
+
+ANSWER
+Neither table is right. With photons drawn from measured capture spectra and transported from the ROOM1231 capture points,
+data / Geant4 for 3-7 MeV (1-20 ms) is 1.86 / 2.09 / 2.62 (no target / B4C / 3He), total errors .15 / .16 / .14, plus 7 % common flux.
+By the criteria written at 21:54, lu114.csv (11.4.3) is refuted: it counts 6-8 % too few. reweight_capture.csv (11.2.1) used on 11.4 clusters
+is within 3 % for B4C and 3He by accident (it is made for another version) and 7 % too high for no target.
+
+                                         no target      B4C            3He
+data (measured, per 7e12 p)              273.7          399.9          1210.7
+Geant4 11.4.1 without correction         134.8 (2.03)   168.2 (2.38)   418.2 (2.90)
+ x lu114 (refroom10)                     139.0 (1.97)   176.3 (2.27)   427.6 (2.83)
+ x reweight_capture (11.2.1 table)       158.0 (1.74)   196.2 (2.04)   472.6 (2.56)      [room10/page text: 2.03, 2.54]
+MEASURED SPECTRA (CapGam/ENSDF)          147.4 (1.86)   191.2 (2.09)   462.8 (2.62)      <- use
+ EGAF lines instead                      141.6 (1.93)   179.4 (2.23)   448.8 (2.70)
+ ENDF/B-VIII.0 instead                   145.6 (1.88)   186.3 (2.15)   443.7 (2.73)
+lu114 / measured                         .943+-.019     .922+-.022     .924+-.014   (first two rows of errors: common histories)
+11.2.1 table / measured                  1.072+-.022    1.026+-.025    1.021+-.015
+error of ratio: runs and factors         .08            .08            .07
+error of ratio: energy scale, 5 % spectra .13           .13            .12
+not explained (28Al-scaled Al)           43+-11 %       56+-10 %       68+-6 %
+without lead                             2.37           2.51           2.82
+Per element: elements.csv; per element and place: factors.csv. Main 3He terms, raw / measured / lu114: Cu 43/62/36, Fe 41/58/36, Si 34/38/51 (Al 242 unchanged).
+
+1. VERSIONS (simulated). 11.4.1 = 11.4.3: 16 elements, 76 energy bands, chi2 44; energy at 3-8 MeV equal within 1 %. Energy per capture is conserved for most
+   elements in 11.4, but the isotope is taken by abundance, not abundance x cross section (Cr, Cu, Cl, Pb, B wrong), and strong primary lines are nearly absent.
+   11.2.1 takes the right isotope but the energy sum is wrong (Fe .72 Q, Mn .74, K .76, Si 1.24, N 1.25, C 1.35).
+2. TRUTH (read). Both tables have the same numerator: CapGam/ENSDF thermal lines per 100 captures, isotopes by abundance x cross section, per capture (Pb: weight 1).
+   Only the Geant4 denominator differs. EGAF (IAEA TECDOC adopted lines) agrees within about 12 % at 3-12 MeV for C N O Al* Si S Ca Fe Cu Cr Ni (*-16 %); its lists for K and Mn miss 22-25 %.
+   ENDF agrees for Fe Si C N K Mn and is softer for Ca Ni Cu. The 10 % criterion therefore fails for some elements (Ni, Cr, Fe by 1-2 %): covered by the spectra error.
+3. WHY THE TABLES FAIL (inferred). They weight by deposited energy with the response of a bare 5 cm bar. In the hall the photons scatter first, so one deposit
+   comes from another photon energy. The 11.4 weights are steep (0.5 to 14 for Cu), so the bias is large: Cu gets x0.8-0.9 instead of x1.3-1.6.
+4. METHOD. Neutrons -> all capture points (.001-2 eV) -> photons from there in the same geometry, desktop 11.4.3. Final step: single photons flat in 2.7-11 MeV, each history
+   weighted with every spectrum; factor per element and place = measured / 11.4; applied to the raw ROOM1231 clusters. Al (own measured cascade) and H keep factor 1.
+   Direct full cascades agree: measured/11.4 without Al, H = 1.17 (3He), 1.30 (none), against 1.26, 1.33 from single photons (error about .1).
+
+5. EARLIER PAGE NUMBERS 1.58 / 2.08 / 2.4 (refsoft, 11.2.1 with its own table): right in this respect within 1.5 / 3 / 5.5 % (11.2.1 list x its table / measured = .986+-.015, .974+-.02, .946+-.011).
+   This was tested in the new geometry. They change for the other reasons (element fault, beam position).
+
+6. SIDE QUESTION, window and air: refroom10's conclusion holds in substance; use 1.15. Read (arXiv:2505.00042): the flux is that of neutrons arriving in the experimental area,
+   measured in the hall; PPACMon at 19.95 m sets the scale at 7.8-11 eV; no window or air correction is described. Inferred: the loss is in the normalisation; what remains between
+   thermal and 10 eV is about 1 %. Not stated in the paper: whether upstream material was corrected, and the air path. The step 1.15 / 1.19 is 3 %, the error 20 %.
+   The same logic would raise the ROOM1231 counts by 2-3 % (its beam starts below the window). Not applied; inside the 7 % flux error.
+
+CHOICES MADE AFTER SEEING NUMBERS
+- First closure failed (3He 591 against 421): the points were normalised wrongly. Repaired.
+- After the repair, closure over all energies was still 411+-15 against 370 (3He, +11 %, outside my 5 %); none 85+-4 against 84. I then compared only .001-2 eV, where the points come from:
+  265+-7 against 267+-4 and 57+-2 against 62+-1 (none: -7 %, 1.8 sigma, formally outside 5 %). For this reason absolute numbers come from ROOM1231 and only the ratio per element from here.
+- Factors were pooled over targets per element and place after seeing 1.81 / 2.05 / 2.61 (per target); pooled 1.86 / 2.08 / 2.62, with the last B4C run 1.86 / 2.09 / 2.62.
+- The first flat runs were too inefficient; replaced by photons aimed partly at the set-up, with weights.
+
+STAYS OPEN / LEAST SURE
+- Least sure: 5 % for the spectra. Both other libraries give higher ratios (+1 to +7 %), none lower.
+- Boron in B4C: measured 6.5 of 191 from few clusters (absolute check: 3.9). Lead: few clusters, 2 of 147.
+- Points from thermal neutrons are used for the factors of faster ones. This calculation has not been refereed.
+- The excess itself is unchanged as a stated limit. No X17 limit.
+
+FILES  final.py (result), miss.py (shares), flat.py, ana.py, cl2.py (closure), src.py (gun), q1.py, refs.py, edit.py + edit_b.py (pages; before/ = pages before), sim_src/ (changed Geant4 files)
+       final.json miss.json m_direct.csv hard_time.csv factors.csv elements.csv q1_versions.csv refs.csv fig1_ratios.png

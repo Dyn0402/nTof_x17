@@ -33,7 +33,7 @@ simulation wording (Section 4).
 **Geant4 11.2.1 (LCG_106) picks the wrong element for thermal captures in mixed materials** (concrete: H 0.31 instead of 0.42; found by `room10`). Old hall numbers from ROOM1227: hard pulses −5 %, ²⁸Al −6 to −10 %. Use 11.4.1 (LCG_110). LNL scripts load LCG_106 too; not checked there.
 **Argon-36 in Geant4:** G4NDL4.7.1 has no ³⁶Ar file and uses ³⁷Ar (thermal (n,α) ~2000 b). Drop these reactions from every energy sum in the drift gas (`holistic10/roles/flash10`).
 **Decided 2026-12-31:** no number is locked; the ¹²B half-life (now 20.40 ± 0.20 ms) and the others follow the analysis, without asking. Go given for the follow-up analyses, including the neutron library with the corrected beam and the rerun of the room model.
-**Running (round 10):** hall model ROOM1231 (cluster 4898576, 630 jobs, from 14:55 on 2026-12-31, end about 19:00–22:00) and the test of the neutron library G4LIB1231 (4898577). Next commands: `$WORK_DATA/ntof_pass2/holistic10/room10/next.txt`. `flash10`, `slope10` and `scat10` are done: `rerun/ntof/holistic10/README.md`.
+**Round 10 (2026-12-31): `rerun/ntof/holistic10/README.md`.** Hall model and neutron library with the corrected beam are done (ROOM1231, G4LIB1231). Hard pulses 1.86 / 2.09 / 2.62 times Geant4 (none / B₄C / ³He), still unexplained. Running on the desktop: `offcap10`, do early tracks that miss the capsule show where they come from.
 **Waiting, unchanged:** answer on the beam profile; January questions.
 **Next steps:** the pairs at 60–150 mm stay open at about 2σ (31 of 35 unexplained; slopes, Geant4 scattering and production are all checked: `holistic10/roles/slope10`, `scat10`; do not repeat); where the 4.5 mm of extra pointing width comes from stays open.
 

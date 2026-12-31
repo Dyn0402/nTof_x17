@@ -2,17 +2,17 @@
  {
   "id": "captures-tracks",
   "quantity": "Capture tracks from the capsule, 3 to 16 ms, data / Geant4",
-  "value": "1.10 ± 0.22",
+  "value": "1.15 ± 0.23",
   "compare": "1",
   "status": "agrees",
   "kind": "measured",
   "refereed": true,
-  "source": "rerun/ntof/holistic7/roles/absnum/ratio.csv",
+  "source": "$WORK_DATA/ntof_pass2/holistic10/refroom10/FINDINGS.txt",
   "anchor": "captures-tracks",
   "ratio": [
-   1.1,
-   0.88,
-   1.32
+   1.15,
+   0.92,
+   1.38
   ],
   "quantity_short": "Capture tracks, ³He capsule"
  },
@@ -45,63 +45,63 @@
  {
   "id": "captures-hard-none",
   "quantity": "Pulses of 3 to 7 MeV without target, 1 to 20 ms, data / Geant4",
-  "value": "1.58 ± 0.05 (statistical)",
+  "value": "1.86 ± 0.08 (statistical) ± 0.13 (energy scale, photon energies)",
   "compare": "1",
   "status": "limit",
   "kind": "measured",
-  "refereed": true,
-  "source": "rerun/ntof/holistic5/README.md",
+  "refereed": false,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/gamma10/FINDINGS.txt",
   "anchor": "captures-hard",
   "ratio": [
-   1.58,
-   1.53,
-   1.63
+   1.86,
+   1.71,
+   2.01
   ],
   "quantity_short": "Hard pulses, no target"
  },
  {
   "id": "captures-hard-b4c",
   "quantity": "Pulses of 3 to 7 MeV with the B₄C disc, data / Geant4",
-  "value": "2.08 ± 0.06 (statistical)",
+  "value": "2.09 ± 0.08 (statistical) ± 0.13 (energy scale, photon energies)",
   "compare": "1",
   "status": "limit",
   "kind": "measured",
-  "refereed": true,
-  "source": "rerun/ntof/holistic5/README.md",
+  "refereed": false,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/gamma10/FINDINGS.txt",
   "anchor": "captures-hard",
   "ratio": [
-   2.08,
-   2.02,
-   2.14
+   2.09,
+   1.93,
+   2.25
   ],
   "quantity_short": "Hard pulses, B₄C disc"
  },
  {
   "id": "captures-hard-he",
   "quantity": "Pulses of 3 to 7 MeV with the ³He capsule, data / Geant4",
-  "value": "about 2.4 (2.3 to 2.5)",
+  "value": "2.62 ± 0.07 (statistical) ± 0.12 (energy scale, photon energies)",
   "compare": "1",
   "status": "limit",
   "kind": "measured",
-  "refereed": true,
-  "source": "rerun/ntof/holistic8/README.md",
+  "refereed": false,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/gamma10/FINDINGS.txt",
   "anchor": "captures-hard",
   "ratio": [
-   2.4,
-   2.3,
-   2.5
+   2.62,
+   2.48,
+   2.76
   ],
   "quantity_short": "Hard pulses, ³He capsule"
  },
  {
   "id": "captures-missing",
   "quantity": "Hard pulses without explanation",
-  "value": "45 ± 11 % (no target), 60 ± 9 % (B₄C), 70 ± 7 % (³He)",
+  "value": "43 ± 11 % (no target), 56 ± 10 % (B₄C), 68 ± 6 % (³He)",
   "compare": "0 %",
   "status": "limit",
   "kind": "inferred",
-  "refereed": true,
-  "source": "holistic9/refsoft/FINDINGS.txt",
+  "refereed": false,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/gamma10/FINDINGS.txt",
   "anchor": "captures-shape"
  }
 ]

@@ -1,0 +1,15 @@
+3he beam points 120642 captures 3240656 without points 4331.8
+3he G events 2000000 hard 411.4 +- 14.8 (n 4879) hard not H 407.9 +- 14.8 soft 2214.2 +- 63.4 soft not H 640.9 +- 28.5 | with its table: hard 409.2 +- 14.8 soft 2085.2 +- 59.5
+3he S events 867336 hard 465.0 +- 30.8 (n 2634) hard not H 461.0 +- 30.8 soft 2141.6 +- 69.3 soft not H 575.1 +- 24.9 | with its table: hard 474.2 +- 39.7 soft 2022.3 +- 67.3
+3he O events 898678 hard 396.4 +- 22.7 (n 2596) hard not H 393.0 +- 22.7 soft 2242.1 +- 85.6 soft not H 567.7 +- 28.3 | with its table: hard 428.2 +- 27.0 soft 2193.9 +- 86.4
+3he M events 1885174 hard 413.4 +- 14.6 (n 4845) hard not H 410.7 +- 14.6 soft 1993.6 +- 41.9 soft not H 476.8 +- 14.6 | with its table: hard 413.4 +- 14.6 soft 1993.6 +- 41.9
+3he E events 839278 hard 414.6 +- 22.8 (n 2629) hard not H 412.0 +- 22.8 soft 1949.5 +- 48.1 soft not H 470.1 +- 24.1 | with its table: hard 414.6 +- 22.8 soft 1949.5 +- 48.1
+none beam points 88218 captures 1090207 without points 4154.8
+none G events 2000000 hard 85.4 +- 3.6 (n 2662) hard not H 84.8 +- 3.6 soft 342.1 +- 18.6 soft not H 147.2 +- 9.0 | with its table: hard 88.5 +- 4.4 soft 320.2 +- 18.5
+none O events 898369 hard 99.1 +- 7.7 (n 1465) hard not H 99.0 +- 7.7 soft 328.3 +- 27.5 soft not H 143.8 +- 13.8 | with its table: hard 107.9 +- 8.7 soft 314.3 +- 27.8
+none M events 1875068 hard 102.3 +- 4.6 (n 2759) hard not H 101.9 +- 4.6 soft 307.2 +- 15.7 soft not H 123.8 +- 7.0 | with its table: hard 102.3 +- 4.6 soft 307.2 +- 15.7
+none E events 831014 hard 87.3 +- 5.7 (n 1402) hard not H 84.9 +- 5.3 soft 331.6 +- 33.1 soft not H 114.6 +- 11.1 | with its table: hard 87.3 +- 5.7 soft 331.6 +- 33.1
+none N events 853794 hard 89.8 +- 4.9 (n 1505) hard not H 89.4 +- 4.9 soft 314.1 +- 22.0 soft not H 123.4 +- 6.7 | with its table: hard 89.8 +- 4.9 soft 314.1 +- 22.0
+b4c beam points 20616 captures 1472597 without points 3111.9
+b4c G events 900000 hard 153.2 +- 11.3 (n 1635) hard not H 152.6 +- 11.3 soft 666.3 +- 30.4 soft not H 237.8 +- 17.9 | with its table: hard 156.0 +- 13.3 soft 613.1 +- 27.7
+b4c M events 848029 hard 147.0 +- 11.2 (n 1628) hard not H 146.1 +- 11.2 soft 608.8 +- 28.8 soft not H 214.9 +- 17.8 | with its table: hard 147.0 +- 11.2 soft 608.8 +- 28.8
