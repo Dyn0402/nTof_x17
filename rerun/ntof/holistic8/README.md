@@ -1,5 +1,7 @@
 # n_TOF X17 follow-up, round 8 (2026-12-30)
 
+**Round 9 (`../holistic9/README.md`) refereed `soft` and `al28` and corrected some numbers: ²⁸Al in the walls 1.00 ± 0.08, short activity 219 ± 18 ± 20 and proportional to protons within the errors, unexplained hard pulses 45 / 60 / 70 %.**
+
 Follows `../holistic7`. Work folders with `FINDINGS.txt`: `$WORK_DATA/ntof_pass2/holistic8/<role>/`. `ref7`, `refdedi`, `refpoint`, `cables` and `lead` are refereed or referee work; the other results are not refereed.
 
 | Role | Question | Answer |
