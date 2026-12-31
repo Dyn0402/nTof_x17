@@ -25,7 +25,7 @@ rows = [dict(name=n, v=float(f'{q.ratio:.3g}'), lo=float(f'{q.ratio_lo:.3g}'), h
     ('MArEx target / ³He capsule', g('Marex (run_32', ''), 'D'), ('B₄C disc / ³He capsule', g('B4C', ''), 'C'), ('20 mm lead in the beam / without', g('Pb in', ''), 'ink'), ('shielding removed / in place', g('lead removed', ''), 'ink3'))]
 OUT['changes'] = dict(type='rows', lab=230, ref=1, x=dict(min=.6, max=1.25, ticks=[.6, .7, .8, .9, 1, 1.1, 1.2], label='ratio of the flash charge per proton'), rows=rows)
 # 3. measured and simulated charge
-L = json.load(open(W + 'holistic9/flashbeam/final.json')); mr = {'none': (11, 32), 'B4C': (17, 41), '3He': (21, 50)}; rows = []
+L = json.load(open(W + 'holistic9/refflash/final_ref.json')); mr = {'none': (11, 32), 'B4C': (17, 41), '3He': (21, 50)}; rows = []
 for t, n in (('none', 'no target'), ('B4C', 'B₄C disc'), ('3He', '³He capsule')):
     q = L[dict(none='none', B4C='b4c').get(t, 'he')]; m, md, sg = q['sim'], q['meas'][0], q['stat'] / q['sim']; print(n, 'measured %.1f simulated %.1f ratio %.2f' % (md, m, m / md))
     rows += [dict(name=n + ', measured', v=float(f'{md:.3g}'), lo=mr[t][0], hi=mr[t][1], color='ink', label=f'{md:.0f}'), dict(name=n + ', simulated', v=float(f'{m:.3g}'), lo=float(f'{m * (1 - sg):.3g}'), hi=float(f'{m * (1 + sg):.3g}'), color='limit', open=True, label=f'{m:.1f}')]

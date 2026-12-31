@@ -1,0 +1,6 @@
+refflash, criteria written before the tests (31 Dec 07:52)
+C-a measured scale: a factor 2 too high is EXCLUDED if a second scale that does not use the supply (DREAM run_6 strip charge, or strip 32) agrees within 1.5; otherwise it stays open. Primaries A/C (32/24=1.33) must agree with the simulated ratio (1.02) within the known A/C gain error (7 %) for the per-chamber method to be good to 10 %.
+C-b missing constant part M: "survives" if M=0 is excluded at 2 sigma from ratios, simulation errors included. Expect: 3He/none July alone about 1.3 sigma (does NOT survive), B4C/3He about 3 sigma, unless the B4C simulation lacks a part.
+C-b2 I saw in final.py that slow neutrons (< 1 keV) are added for 3He only. B4C absorbs all slow neutrons and gives a 478 keV gamma in 94 %. EXPECT +0.5 to 1.5e6 electrons for B4C, < 0.1e6 for no target. Geant4 test. If > 1e6 the B4C numbers (.32, 18e6) must be corrected.
+C-c normalisation: beam neutrons of the phase space x .86 must agree with the measured flux file within 15 % in the bands 5-20, 20-100, > 100 MeV that make the flash.
+C-d shielding: blind if the slope was fitted with the before/after step in the data and the gain term correlates with the step. Test: slope from before only, from after only; slope 0, 1, 1.63 -> ratio must stay within .03.

@@ -13,35 +13,52 @@
   "id": "flash-ratio-he",
   "quantity": "Flash charge with the ³He capsule, simulation / data",
   "quantity_short": "Flash charge, ³He (data/sim)",
-  "value": "0.47 (0.27–0.62)",
+  "value": "0.46 (0.26–0.61)",
   "compare": "1",
   "status": "open",
   "kind": "inferred",
   "ratio": [
-   2.13,
-   1.6,
-   3.77
+   2.17,
+   1.63,
+   3.83
   ],
-  "source": "$WORK_DATA/ntof_pass2/holistic9/flashbeam/FINDINGS.txt",
+  "source": "$WORK_DATA/ntof_pass2/holistic9/refflash/FINDINGS.txt",
   "anchor": "flash-simulation",
-  "refereed": false
+  "refereed": true
+ },
+ {
+  "id": "flash-ratio-b4c",
+  "quantity": "Flash charge with the B₄C disc, simulation / data",
+  "quantity_short": "Flash charge, B₄C (data/sim)",
+  "value": "0.45 (0.25–0.60)",
+  "compare": "1",
+  "status": "open",
+  "kind": "inferred",
+  "ratio": [
+   2.24,
+   1.66,
+   4.03
+  ],
+  "source": "$WORK_DATA/ntof_pass2/holistic9/refflash/FINDINGS.txt",
+  "anchor": "flash-simulation",
+  "refereed": true
  },
  {
   "id": "flash-ratio-none",
   "quantity": "Flash charge with no target, simulation / data",
   "quantity_short": "Flash charge, no target (data/sim)",
-  "value": "0.28 (0.16–0.46)",
+  "value": "0.29 (0.17–0.48)",
   "compare": "1",
   "status": "open",
   "kind": "inferred",
   "ratio": [
-   3.56,
-   2.17,
-   6.23
+   3.45,
+   2.1,
+   6.03
   ],
-  "source": "$WORK_DATA/ntof_pass2/holistic9/flashbeam/FINDINGS.txt",
+  "source": "$WORK_DATA/ntof_pass2/holistic9/refflash/FINDINGS.txt",
   "anchor": "flash-simulation",
-  "refereed": false
+  "refereed": true
  },
  {
   "id": "flash-target",
