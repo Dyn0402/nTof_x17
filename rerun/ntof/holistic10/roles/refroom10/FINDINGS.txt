@@ -1,0 +1,54 @@
+REFEREE refroom10, 31 December 2026: check of room10 (ROOM1231, Geant4 11.4.1)
+
+ANSWER
+1. room10's simulated counts are right, but the hard pulses were weighted with the wrong photon table. The capture-photon weights
+   (reweight_capture.csv) belong to Geant4 11.2.1. Geant4 11.4 emits other photon energies. With weights made for 11.4.3 the hard pulses are
+   data / Geant4 = 1.97 / 2.27 / 2.83 (no target / B4C / 3He), not 1.74 / 2.03 / 2.54.
+2. The flux factor .96 is inside the weights once, in ROOM1227 and in ROOM1231. refsoft multiplied by it again in the table of missing pulses.
+   al28 and short9 did NOT: their .96 is the exit window (KN of 3He). room10's sentence "applied twice" is wrong for 28Al.
+3. The flux file was measured in the hall, above the exit window. The loss in window and air is therefore already inside it (inferred).
+   Values to use: 3He share .34 +- .05 (.343), 6370 +- 950 captures, capture tracks 1.15 +- .23, not 1.19 and not 6200.
+
+VERDICTS
+quantity                         room10            use                     verdict
+flux inside ana.npulse           once              once                    confirmed (measured in the files, every decade)
+flux twice in refsoft e3.py      yes               yes                     confirmed; page 45/60/70 becomes 42/58/68 % with the OLD simulation
+flux twice in al28 / short9      yes               NO                      refuted: .96 = exit window, 612 x .96 x .86 = 505, 724 x .96 x .86 = 598
+3He share, 8-25 ms               .34               .34 +- .05              confirmed (own tally .3256 against .3236, then place and flux definition)
+Al captures 3-16 ms              6200              6370 +- 950             window + air (2-3 %) must not be subtracted
+capture tracks                   1.19              1.15 +- .23             changed for the same reason
+data, 3-7 MeV                    273.7/399.9/1210.7  same                  confirmed within 1 % (own count 274.0/397.6/1200.7)
+Geant4, 3-7 MeV                  157.6/197.3/476.9 139.0/176.3/427.6       counts confirmed, photon weights refuted
+hard ratio                       1.74/2.03/2.54    1.97+-.15 / 2.27+-.19 / 2.83+-.22   replaced (statistics .08/.08/.07, scale .09/.12/.16, photon weights 5 % by judgement)
+ without weights                                   2.03/2.38/2.90
+ without lead                                      2.59/2.80/3.09
+missing share [%]                40/55/67          46+-11 / 60+-9 / 71+-6  replaced; pulses 125+-30 / 238+-37 / 856+-75
+ Al not scaled                                     49 / 56 / 65
+ Al at its limit 1.4                               40 / 49 / 57
+28Al plastics, walls             .77+-.06, 1.00+-.08  same                 confirmed; common error 15 %
+limit on early Al                1.4               1.4                     confirmed as a rescaling (1.29 walls to 1.44 bars), fit not repeated
+"one common factor allowed"      yes               yes                     follows: 1.29, about 1.5 sigma with 15 % relative efficiency
+"targets agree within 2 sigma"   yes               NO                      hard ratio none to 3He 5.4 sigma, missing share 2.4-3.6 sigma, once common errors are shared
+
+WHY none MOVED +10 % AND B4C -2 % (room10 against the page). The element repair lowers Geant4 by 5-6 % for all three. The new beam, capsule place
+and window change each target differently (B4C gets more captures). The wrong weights raised Geant4 by 14/11/10 %.
+
+EVIDENCE FOR THE WEIGHTS
+ a. Clusters of 11.4.1 follow pure-element spectra of 11.4.3 (hard/soft, new/old; seen, predicted): C .36+-.06/.40, Fe .56+-.07/.62, Cu 1.49+-.13/1.67,
+    K 2.4+-.6/2.3, Ca 3.6+-1.1/3.2, Mn 1.28/1.43. Exception Si: .63+-.08 against .37.
+ b. Closure, hard pulses per capture and element, 16 values: chi2 150 with the 11.2.1 table, 32 with the 11.4.3 table. My criterion (10 %) FAILS for Fe
+    (20-30 % low) and Al (1.3-1.4, its captures sit elsewhere).
+ c. Direct test, 3He, .001-2 eV, old inputs with 11.4 (6.19 M neutrons) against ROOM1227 with its weights and the element repair, hard pulses per neutron:
+    ratio 1.017 +- .05 with the 11.2.1 table, .933 +- .052 with the 11.4.3 table (soft .995 and .982 +- .021). Both are within 1.5 sigma of 1, so by the
+    criterion written before it does NOT decide. It leans to the OLD table by 1.3 sigma. I keep the 11.4.3 table because of (a) and (b).
+    If the old table were right, room10's 1.74 / 2.03 / 2.54 and 40 / 55 / 67 % would stand. The excess and its growth with the target exist in both cases.
+
+CHOICES AFTER SEEING DATA: the 5 % for the photon weights; the reading of Al in the closure (b); the 28Al factors for no target and B4C are rescaled, not measured.
+TESTS: about 12, criteria on BOARD.txt before each.
+LEAST SURE OF: the photon weights (one person, chi2 32 for 16 is not good) and the statement that window and air are inside the flux file
+(inferred from the published description, which does not say if upstream material was corrected). A second person should check both.
+OPEN: hard ratios and missing shares not refereed. Fit for the Al limit, the shape figure and the explanations table still use the old simulation.
+TRAP for the README: photon weights belong to one Geant4 version; reweight_capture.csv is for 11.2.1 only, lu114.csv for 11.4.3.
+
+SCRIPTS: w1 flux; d2 data; m2, m3, m4, m5 Geant4 counts and closure; lu114 weights; toy missing shares; corr, corr2 targets; p1 place and air; c1 direct test;
+h9 time bins (hard_time.csv); edit.py, edit2.py page edits (already applied, do not run again).

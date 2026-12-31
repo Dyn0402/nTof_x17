@@ -1,0 +1,147 @@
+old none jobs 368 decades 9 clusters 79424
+old B4C jobs 421 decades 9 clusters 2234592
+old 3He jobs 219 decades 9 clusters 233217
+old E_none jobs 40 decades 1 clusters 7915
+old E_nopb jobs 40 decades 1 clusters 4290
+old E_3He jobs 30 decades 1 clusters 6865
+new none jobs 112 decades 9 clusters 32105
+new B4C jobs 157 decades 8 clusters 1030719
+new 3He jobs 91 decades 8 clusters 85129
+new E_none jobs 11 decades 1 clusters 1310
+new E_nopb jobs 15 decades 1 clusters 1153
+new E_3He jobs 9 decades 1 clusters 1202
+                                                        value                                err                     
+version                                               old raw old scaled       new raw   old raw old scaled   new raw
+set    quantity                                                                                                      
+none   Al28 walls                                1.017039e+02    82.3802  7.254790e+01    2.2757     1.8433    2.5742
+       Al28 plastics                             1.021019e+02    82.7025  6.726600e+01    2.2863     1.8519    2.6737
+       soft 1-1.75                               3.345335e+02   276.6689  2.578986e+02    4.2180     3.4829    4.8086
+       hard 3-7                                  1.207581e+02    97.8244  9.579090e+01    3.0408     2.4632    4.2932
+       hard 3-7 not H                            1.204126e+02    97.5342  9.541380e+01    3.0384     2.4611    4.2895
+       hard Al                                   6.339500e+01    51.3500  4.126820e+01    2.2184     1.7969    1.8441
+       hard 1-4 ms                               2.363220e+01    19.1446  1.959720e+01    1.7959     1.4547    1.9757
+       soft 1-4 ms                               7.989830e+01    66.2058  6.353570e+01    2.4979     2.0649    2.8734
+       hard 4-7 ms                               3.879950e+01    31.4320  3.463730e+01    1.7072     1.3830    2.2504
+       soft 4-7 ms                               1.129225e+02    93.5041  9.136810e+01    2.3413     1.9337    2.7404
+       hard 7-20 ms                              5.832640e+01    47.2478  4.155640e+01    1.7626     1.4278    3.0763
+       soft 7-20 ms                              1.417127e+02   116.9590  1.029948e+02    2.4639     2.0318    2.7123
+       triggers, 6 bars                          1.721750e+01    13.9465  1.174810e+01    1.0320     0.8359    1.1947
+       tracks from the capsule A,C 3-16 ms       6.380000e-02     0.0516  8.390000e-02    0.0425     0.0344    0.0658
+       tracks from the capsule A,C 12-25 ms      0.000000e+00     0.0000  5.160000e-02    0.0000     0.0000    0.0516
+       wall share P                              1.435000e-01     0.1435  1.201000e-01    0.0097     0.0097    0.0143
+       track share of triggers                   9.440000e-02     0.0944  1.097000e-01    0.0159     0.0159    0.0424
+       captures H, 1-20 ms                       3.456140e+05        NaN  3.691437e+05  197.7445        NaN  355.1497
+       captures Al outside the capsule, 1-20 ms  1.215843e+05        NaN  5.972903e+04  111.9009        NaN  122.5908
+       captures Si,Fe,Cu, 1-20 ms                4.530083e+05        NaN  3.282835e+05  238.9897        NaN  363.2401
+       captures in the set-up, not H, 1-20 ms    1.084426e+04        NaN  8.821774e+03   24.5258        NaN   29.2464
+B4C    Al28 walls                                1.658833e+02   134.3655  1.311258e+02    3.9404     3.1917    4.1515
+       Al28 plastics                             1.722078e+02   139.4883  1.343016e+02    4.2001     3.4021    4.4060
+       soft 1-1.75                               5.542232e+02   456.5207  5.248742e+02    6.2409     5.1292    7.6185
+       hard 3-7                                  1.511813e+02   122.4731  1.277296e+02    3.9621     3.2098    4.7523
+       hard 3-7 not H                            1.503675e+02   121.7977  1.270308e+02    3.9495     3.1991    4.7467
+       hard Al                                   7.265500e+01    58.8505  5.222560e+01    2.2239     1.8014    2.2358
+       hard 1-4 ms                               4.908400e+01    39.7659  4.538770e+01    3.0497     2.4709    3.5108
+       soft 1-4 ms                               1.957397e+02   161.2748  1.765078e+02    4.6446     3.8163    5.2915
+       hard 4-7 ms                               4.599900e+01    37.2638  3.701200e+01    1.6325     1.3224    2.2355
+       soft 4-7 ms                               1.796017e+02   148.0481  1.813419e+02    2.9332     2.4114    4.0504
+       hard 7-20 ms                              5.609830e+01    45.4434  4.532990e+01    1.9319     1.5649    2.2938
+       soft 7-20 ms                              1.788818e+02   147.1978  1.670245e+02    2.9619     2.4353    3.6927
+       triggers, 6 bars                          2.566670e+01    20.7903  1.790140e+01    1.6090     1.3033    1.5562
+       tracks from the capsule A,C 3-16 ms       5.607000e-01     0.4542  1.858000e-01    0.1328     0.1076    0.1037
+       tracks from the capsule A,C 12-25 ms      5.630000e-02     0.0456  0.000000e+00    0.0452     0.0366    0.0000
+       wall share P                              1.771000e-01     0.1771  1.381000e-01    0.0126     0.0126    0.0139
+       track share of triggers                   1.406000e-01     0.1406  1.318000e-01    0.0166     0.0166    0.0327
+       captures H, 1-20 ms                       4.458335e+05        NaN  5.221616e+05  276.5803        NaN  337.2908
+       captures Al outside the capsule, 1-20 ms  1.576901e+05        NaN  8.415988e+04  157.8790        NaN  128.1495
+       captures Si,Fe,Cu, 1-20 ms                6.359532e+05        NaN  5.054433e+05  337.5371        NaN  337.2067
+       captures in the set-up, not H, 1-20 ms    1.272876e+04        NaN  1.156582e+04   33.7554        NaN   37.9169
+3He    Al28 walls                                6.948728e+02   596.2444  5.740467e+02    9.4778     8.0187   11.8584
+       Al28 plastics                             5.878423e+02   495.5951  4.395463e+02    9.2995     7.7672   11.0906
+       soft 1-1.75                               2.338617e+03  1958.8529  1.880598e+03   15.6787    13.0791   19.6832
+       hard 3-7                                  4.796974e+02   401.5887  3.953929e+02    8.2732     6.8681   12.7851
+       hard 3-7 not H                            4.762332e+02   398.6930  3.925056e+02    8.2583     6.8555   12.7639
+       hard Al                                   2.744161e+02   231.8337  2.083567e+02    5.2461     4.3847    6.4000
+       hard 1-4 ms                               1.196500e+02    99.4850  9.376000e+01    5.3134     4.3966    8.4030
+       soft 1-4 ms                               6.791965e+02   566.7562  5.113024e+02   10.6594     8.8672   12.5550
+       hard 4-7 ms                               1.587202e+02   133.4485  1.303945e+02    4.5834     3.8121    6.2824
+       soft 4-7 ms                               8.369721e+02   702.0406  6.827472e+02    8.2244     6.8775   10.6998
+       hard 7-20 ms                              2.013272e+02   168.6552  1.712384e+02    4.3824     3.6480    7.3062
+       soft 7-20 ms                              8.224483e+02   690.0561  6.865487e+02    8.0348     6.7183   10.7385
+       triggers, 6 bars                          8.462580e+01    71.5609  5.703180e+01    3.7456     3.1166    3.8630
+       tracks from the capsule A,C 3-16 ms       2.207700e+00     2.1136  2.780600e+00    0.3336     0.3195    0.5534
+       tracks from the capsule A,C 12-25 ms      3.531000e-01     0.3390  4.267000e-01    0.1323     0.1270    0.2168
+       wall share P                              1.773000e-01     0.1789  1.432000e-01    0.0092     0.0091    0.0113
+       track share of triggers                   1.398000e-01     0.1477  1.819000e-01    0.0109     0.0112    0.0316
+       captures H, 1-20 ms                       1.123025e+06        NaN  1.170818e+06  534.6099        NaN  749.6602
+       captures Al outside the capsule, 1-20 ms  3.988177e+05        NaN  1.963546e+05  309.6828        NaN  289.7745
+       captures Si,Fe,Cu, 1-20 ms                1.568409e+06        NaN  1.118248e+06  649.2193        NaN  747.9380
+       captures in the set-up, not H, 1-20 ms    4.848055e+04        NaN  3.982581e+04   75.5507        NaN   96.1322
+       captures Al in the capsule, 3-16 ms       5.690376e+03        NaN  5.692896e+03   16.7937        NaN   25.0447
+       3He(n,p) 8-76 ms                          2.639437e+05        NaN  3.108851e+05  114.4002        NaN  185.0520
+       3He share of the beam, 8-76 ms            2.823000e-01        NaN  3.325000e-01    0.0001        NaN    0.0002
+E_none Al28 walls                                5.345610e+01        NaN  2.834050e+01    3.2442        NaN    5.8153
+       Al28 plastics                             4.801690e+01        NaN  3.714090e+01    3.0748        NaN    6.6573
+       soft 1-1.75                               1.241606e+02        NaN  1.277825e+02    4.9494        NaN   12.3088
+       hard 3-7                                  5.986510e+01        NaN  6.766270e+01    3.7933        NaN   13.4915
+       hard 3-7 not H                            5.981590e+01        NaN  6.751360e+01    3.7920        NaN   13.4849
+       hard Al                                   2.114120e+01        NaN  1.521440e+01    2.0402        NaN    4.2609
+       hard 1-4 ms                               3.146960e+01        NaN  3.703640e+01    2.7888        NaN   11.4156
+       soft 1-4 ms                               6.293170e+01        NaN  6.741550e+01    3.5311        NaN    8.9582
+       hard 4-7 ms                               1.416820e+01        NaN  1.684720e+01    1.7475        NaN    5.7696
+       soft 4-7 ms                               3.569380e+01        NaN  2.822070e+01    2.6463        NaN    5.8026
+       hard 7-20 ms                              1.422740e+01        NaN  1.377920e+01    1.8862        NaN    4.2915
+       soft 7-20 ms                              2.553520e+01        NaN  3.214630e+01    2.2417        NaN    6.1310
+       triggers, 6 bars                          2.540400e+00        NaN  4.986200e+00    0.7957        NaN    2.4669
+       tracks from the capsule A,C 3-16 ms       2.823000e-01        NaN  0.000000e+00    0.2823        NaN    0.0000
+       tracks from the capsule A,C 12-25 ms      0.000000e+00        NaN  0.000000e+00    0.0000        NaN    0.0000
+       wall share P                              4.230000e-02        NaN  6.870000e-02    0.0152        NaN    0.0420
+       track share of triggers                   2.209000e-01        NaN  2.094000e-01    0.1485        NaN    0.2239
+       captures H, 1-20 ms                       3.089206e+05        NaN  4.315552e+05  246.6250        NaN  717.6121
+       captures Al outside the capsule, 1-20 ms  1.025236e+05        NaN  6.105707e+04  142.0776        NaN  269.9228
+       captures Si,Fe,Cu, 1-20 ms                4.570668e+05        NaN  4.289662e+05  299.9877        NaN  715.4563
+       captures in the set-up, not H, 1-20 ms    4.656287e+03        NaN  4.670903e+03   30.2784        NaN   74.6573
+E_nopb Al28 walls                                1.774490e+01        NaN  1.610140e+01    1.8692        NaN    3.3574
+       Al28 plastics                             1.843400e+01        NaN  1.006330e+01    1.9051        NaN    2.6542
+       soft 1-1.75                               4.479140e+01        NaN  4.994850e+01    2.9760        NaN    5.9003
+       hard 3-7                                  2.159750e+01        NaN  1.939030e+01    2.2672        NaN    3.9861
+       hard 3-7 not H                            2.157290e+01        NaN  1.939030e+01    2.2661        NaN    3.9861
+       hard Al                                   6.891200e+00        NaN  6.475500e+00    1.1648        NaN    2.1291
+       hard 1-4 ms                               9.837000e+00        NaN  1.136410e+01    1.4882        NaN    3.1171
+       soft 1-4 ms                               2.297540e+01        NaN  2.507330e+01    2.1307        NaN    4.1829
+       hard 4-7 ms                               5.225800e+00        NaN  4.619100e+00    1.1924        NaN    1.8900
+       soft 4-7 ms                               1.114300e+01        NaN  1.410450e+01    1.4944        NaN    3.0845
+       hard 7-20 ms                              6.534700e+00        NaN  3.407000e+00    1.2261        NaN    1.6126
+       soft 7-20 ms                              1.067290e+01        NaN  1.077080e+01    1.4433        NaN    2.7934
+       triggers, 6 bars                          5.117000e-01        NaN  1.495700e+00    0.3237        NaN    1.0083
+       tracks from the capsule A,C 3-16 ms       0.000000e+00        NaN  0.000000e+00    0.0000        NaN    0.0000
+       tracks from the capsule A,C 12-25 ms      0.000000e+00        NaN  0.000000e+00    0.0000        NaN    0.0000
+       wall share P                              2.020000e-02        NaN  9.700000e-02    0.0158        NaN    0.0673
+       track share of triggers                   2.517000e-01        NaN  0.000000e+00    0.3184        NaN    0.0000
+       captures H, 1-20 ms                       1.242817e+05        NaN  1.657177e+05  156.4290        NaN  340.6056
+       captures Al outside the capsule, 1-20 ms  4.017097e+04        NaN  2.240266e+04   88.9344        NaN  125.2325
+       captures Si,Fe,Cu, 1-20 ms                1.824540e+05        NaN  1.635957e+05  189.5354        NaN  338.4179
+       captures in the set-up, not H, 1-20 ms    1.656933e+03        NaN  1.546340e+03   18.0620        NaN   32.9018
+E_3He  Al28 walls                                8.449930e+01        NaN  3.956060e+01    4.7099        NaN    7.5959
+       Al28 plastics                             6.471170e+01        NaN  4.940520e+01    4.1217        NaN    8.4885
+       soft 1-1.75                               1.499298e+02        NaN  1.436392e+02    6.2714        NaN   14.3193
+       hard 3-7                                  5.515900e+01        NaN  6.673910e+01    4.1276        NaN   15.3593
+       hard 3-7 not H                            5.496210e+01        NaN  6.673910e+01    4.1214        NaN   15.3593
+       hard Al                                   2.195340e+01        NaN  1.895990e+01    2.4007        NaN    5.2585
+       hard 1-4 ms                               2.707240e+01        NaN  4.540410e+01    2.8091        NaN   14.2196
+       soft 1-4 ms                               8.162250e+01        NaN  7.370050e+01    4.6313        NaN   10.1882
+       hard 4-7 ms                               1.301130e+01        NaN  1.278960e+01    2.1588        NaN    4.5018
+       soft 4-7 ms                               3.541980e+01        NaN  4.235300e+01    3.0454        NaN    7.8921
+       hard 7-20 ms                              1.507530e+01        NaN  8.545400e+00    2.1180        NaN    3.6665
+       soft 7-20 ms                              3.288760e+01        NaN  2.758570e+01    2.9338        NaN    6.2417
+       triggers, 6 bars                          2.578100e+00        NaN  1.100610e+01    0.8375        NaN    4.0977
+       tracks from the capsule A,C 3-16 ms       1.969000e-01        NaN  0.000000e+00    0.2274        NaN    0.0000
+       tracks from the capsule A,C 12-25 ms      0.000000e+00        NaN  0.000000e+00    0.0000        NaN    0.0000
+       wall share P                              3.840000e-02        NaN  2.449000e-01    0.0157        NaN    0.0982
+       track share of triggers                   7.640000e-02        NaN  0.000000e+00    0.0882        NaN    0.0000
+       captures H, 1-20 ms                       3.160111e+05        NaN  4.378739e+05  288.0276        NaN  799.1370
+       captures Al outside the capsule, 1-20 ms  1.041114e+05        NaN  6.240610e+04  165.3225        NaN  301.6895
+       captures Si,Fe,Cu, 1-20 ms                4.630862e+05        NaN  4.352430e+05  348.6694        NaN  796.7326
+       captures in the set-up, not H, 1-20 ms    4.662903e+03        NaN  4.663235e+03   34.9874        NaN   82.4689
+       captures Al in the capsule, 3-16 ms       0.000000e+00        NaN  0.000000e+00    0.0000        NaN    0.0000
+       3He(n,p) 8-76 ms                          7.397800e+00        NaN  8.898200e+00    1.3936        NaN    3.6025
+       3He share of the beam, 8-76 ms            0.000000e+00        NaN  0.000000e+00    0.0000        NaN    0.0000

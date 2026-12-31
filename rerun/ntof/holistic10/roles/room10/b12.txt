@@ -1,0 +1,51 @@
+3He jobs 22 decades [1000000.0, 10000000.0, 100000000.0]
+                       atoms  err_max  set
+name                                      
+fluka_dump_bpe_top    9538.8   3424.6  3He
+He3Cap_CFRP            641.9    259.5  3He
+fluka_roof_bpe         354.2    104.6  3He
+fluka_dump_bpe_side    262.6     75.8  3He
+fluka_dump_fe_top       33.4     11.4  3He
+h3_tape                 22.4      9.0  3He
+LiqScint_1              14.4      4.9  3He
+pf_window               11.1      4.5  3He
+photo_pipe_up_window    10.0      4.1  3He
+fluka_dump_fe_side       7.6      2.4  3He
+LS_VesselCFRP            5.6      1.9  3He
+fluka_roof               5.3      1.8  3He
+BackScintR               4.4      1.5  3He
+BackScintL               4.2      1.5  3He
+B4C jobs 37 decades [1000000.0, 10000000.0, 100000000.0]
+                       atoms  err_max  set
+name                                      
+fluka_dump_bpe_top    9986.9   3133.9  B4C
+fluka_roof_bpe         351.4     97.6  B4C
+fluka_dump_bpe_side    265.3     75.2  B4C
+Slab                   103.0     36.1  B4C
+fluka_dump_fe_top       34.0     12.5  B4C
+b4h_plate               34.0     11.9  B4C
+pf_window               11.0      3.9  B4C
+photo_pipe_up_window    10.6      3.7  B4C
+fluka_dump_fe_side       7.6      2.6  B4C
+LiqScint_1               5.0      1.5  B4C
+arm_string_BC            3.8      1.3  B4C
+fluka_roof               2.9      0.8  B4C
+LS_VesselCFRP            1.9      0.6  B4C
+BackScintL               1.6      0.5  B4C
+none jobs 38 decades [1000000.0, 10000000.0, 100000000.0]
+                        atoms  err_max   set
+name                                        
+fluka_dump_bpe_top    10267.4   2878.2  none
+fluka_roof_bpe          350.2     83.0  none
+fluka_dump_bpe_side     271.7     64.3  none
+fluka_dump_fe_top        34.3     10.0  none
+pf_window                11.0      3.5  none
+photo_pipe_up_window     10.9      3.4  none
+fluka_dump_fe_side        7.6      2.0  none
+fluka_roof                1.3      0.3  none
+PlasticScint              0.5      0.1  none
+BackScintL                0.4      0.1  none
+BackScintR                0.3      0.1  none
+room_tray3_cables         0.3      0.1  none
+room_basket_cables        0.2      0.1  none
+fluka_dump_conc_side      0.2      0.1  none

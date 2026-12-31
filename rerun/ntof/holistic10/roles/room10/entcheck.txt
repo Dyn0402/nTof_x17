@@ -1,0 +1,5 @@
+events 82384 first interaction in the capsule 76519
+11.5 new: in capsule and ent 0.8881, elsewhere and ent 0.1840 | old definition 0.3471 0.5922
+12.5 new: in capsule and ent 0.9800, elsewhere and ent 0.2242 | old definition 0.4078 0.6493
+12.8 new: in capsule and ent 0.9942, elsewhere and ent 0.2428 | old definition 0.4268 0.6656
+radius of those missed at 12.5 [12.50040696 12.50066631 12.50104399 12.50110922 12.5011752  12.50160424

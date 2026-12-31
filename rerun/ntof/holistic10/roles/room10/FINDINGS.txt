@@ -1,0 +1,142 @@
+CORRECTED BY refroom10 (31 December, evening), see its FINDINGS.txt: (1) the hard-pulse numbers below (1.74 / 2.03 / 2.54, 40 / 55 / 67 %) used photon weights that belong to Geant4 11.2.1 ; role gamma10 settles them.
+(2) .96 was applied twice only in refsoft. In al28 and short9 the .96 is the exit window. The 28Al values stay. (3) Window and air are most likely inside the flux file: use 6370 captures, 3He share .343, capture tracks 1.15.
+PART 2 at the end: the library G4LIB1231.
+
+ROLE room10 -- new Geant4 runs of the EAR2 hall with the corrected beam and capsule (ROOM1231)            31 December 2026, INTERNAL
+M measured, S simulated, I inferred, R read and not redone. Per 7e12 protons. Hard pulses: 3-7 MeV in the eight plastic bars, 1.0-20 ms.
+
+ANSWER
+ 1. No conclusion of the page changes. Data / Geant4 for the hard pulses is 1.74 / 2.03 / 2.54 (no target / B4C / 3He), page 1.58 / 2.08 / 2.4. The unexplained part, in the method of the page, is 40 / 55 / 67 %, page 45 / 60 / 70 %.
+ 2. Two faults were found on the way.
+    a. Geant4 11.2.1, used for all earlier hall runs, gave thermal captures in the mixtures of the hall to the wrong element. Repaired with 11.4.1. Effect: hard pulses -5 to -6 %, 28Al -5 to -12 %.
+    b. The flux factor .96 was applied TWICE in refsoft, al28 and short9 (and in my own tables until today). It is already inside ana.npulse. Effect: 28Al ratios 4 % too high on the page, missing pulses 1 to 2 points too high.
+ 3. 28Al with 3He: plastics .70 -> .77 +- .06, walls 1.00 -> 1.00 +- .08. Walls / plastics 1.4 -> 1.3 +- .1.
+ 4. Capsule: 3He share .363 -> .34 +- .05, captures in the aluminium 6690 -> 6200 +- 950, capture tracks 1.10 -> 1.19 +- .24. Still agrees with 1.
+ 5. 12B: predicted atoms in the capsule 642 +- 2 (statistical), before 617-650. The rows 1.24 and 1.08 stay.
+ MY EARLIER MESSAGES: the ratios 1.81 / 2.11 / 2.65 and the 28Al values .73 / .97 are withdrawn (.96 twice). "The aim is the same" is withdrawn as well (see THE 8 %).
+
+TABLE 1, MAIN NUMBERS
+ "old scaled" = old runs with the factors for exit window and fibre. "fault only" = old scaled with the element fault repaired. The step fault only -> new is the corrected beam, place, exit window, air and fibre.
+ Errors of data / new: statistics of both, then energy scale. The flux (2 %) is common and not included.
+ quantity                  | target | old scaled | fault only | new           | data | data/old scaled | data/new
+ hard 3-7 MeV              | none   | 164        | 155        | 158 +- 6      | 274  | 1.67            | 1.74 +- .07 +- .08
+                           | B4C    | 190        | 180        | 197 +- 7      | 400  | 2.11            | 2.03 +- .07 +- .11
+                           | 3He    | 476        | 449        | 477 +- 13     | 1211 | 2.55            | 2.54 +- .07 +- .14
+   of these in aluminium   | n/B/He | 76/83/264  | 65/73/244  | 60/74/244     |  -   |                 |
+ hard, 1.0-3.6 ms          | n/B/He | 53/74/132  | 50/72/123  | 48/78/141     | 84/129/346  | 1.60/1.74/2.62 | 1.77+-.18 / 1.66+-.14 / 2.45+-.22
+       3.6-7 ms            |        | 48/54/153  | 44/50/145  | 52/57/151     | 94/140/451  | 1.98/2.60/2.96 | 1.80+-.14 / 2.43+-.20 / 2.99+-.21
+       7-20 ms             |        | 64/62/191  | 61/59/182  | 58/62/185     | 95/132/413  | 1.48/2.12/2.16 | 1.65+-.12 / 2.11+-.15 / 2.24+-.15
+ soft 1-1.75 MeV           | n/B/He | 418/605/2197 | 413/598/2186 | 413/695/2137 | 496/891/3072 | 1.19/1.47/1.40 | 1.20 / 1.28 / 1.44 (+- .03)
+ triggers, six bars        | n/B/He | 17/24/77   | 16/23/74   | 16/23/73      | 41/65/217 | 2.41/2.67/2.81 | 2.52+-.29 / 2.86+-.29 / 2.98+-.25
+ share with a wall pulse   | n/B/He | .110/.139/.164 | same   | .104/.116/.154 (+-.013/.011/.011) | .147/.159/.177 | 1.34/1.14/1.08 | 1.42+-.18 / 1.37+-.14 / 1.15+-.09
+ 28Al, plastics 1-3 MeV    | n/B/He | 136/195/584 | 119/173/540 | 108/183/507 (without edge 68/144/457) | -/-/357 | .61 | .70 +- .04 ; without edge .77
+ 28Al, walls .5-1.2 MeV    | n/B/He | 141/196/709 | 132/182/670 | 110/169/643 (without edge 78/136/602) | -/-/600 | .85 | .93 +- .08 ; without edge 1.00
+ 3He share, 8-25 ms        | 3He    | .363 (page) |  -        | .336 (.324 as simulated) | - | | error 15 %, place of the beam
+ Al captures, 3-16 ms      | 3He    | 6690 (page) |  -        | 6176 (5967 +- 23 as simulated) | - | |
+ capture tracks            | 3He    |            |            |               |      | 1.10 +- .22     | 1.19 +- .24 (I, scaled with the captures)
+ 12B atoms, capsule fibre  | 3He    | 617-650    |            | 642 +- 2      | 764  | 1.24 (page fit) | 1.19 with this place
+ 12B atoms, B4C            | B4C    | 24 % in the holder plate | | 103 disc + 34 plate (25 %) | | 1.08 | unchanged
+ Track share of the triggers: .15+-.05 / .12+-.02 / .19+-.03. Tracks from captures cannot be counted in these runs (2-3 tracks).
+
+TABLE 2, METHOD OF THE PAGE, ONE TO ONE (page.py ; fig1)
+                                    | none           | B4C            | 3He
+ ratio on the page                  | 1.58           | 2.08           | about 2.4
+ ratio, new Geant4, numerator of the page (277/404/1224, 12B still inside) | 1.76 | 2.05 | 2.57
+ ratio, new Geant4, 12B taken out   | 1.74           | 2.03           | 2.54      <- use this
+ the same without lead in the pipe (page 2.02 / 2.59 / 2.35) | 2.24 | 2.47 | 2.79
+ missing as printed, my rerun       | 122+-30, 45 %  | 239+-37, 60 %  | 844+-77, 70 %   (page 122 / 238 / 842: reproduced)
+   with .96 only once               | 118, 43 %      | 234, 59 %      | 836, 69 %
+   NEW, with the 28Al factor        | 109+-33, 40+-12 % | 220+-41, 55+-10 % | 805+-84, 67+-7 %
+   its rows Al / other / data       | 67 / 97 / 274  | 57 / 122 / 400 | 172 / 230 / 1211
+   NEW, without the 28Al factor     | 116+-30, 42+-11 % | 203+-37, 51+-9 % | 734+-76, 61+-6 %
+ 28Al factor used                   | .92 -> 1.12+-.18 | .75 -> .77+-.21 | .64 -> .71+-.10
+ The factor is data / Geant4 with the beam edge, so it moves with Geant4. Only the 3He one is a measurement here. The one without target is read from refsoft and rescaled by me, the one of B4C is refsoft's assumption, rescaled.
+ Limit on the early pulses from aluminium: 1.3 -> 1.4 times Geant4 (I, rescaled, fit not redone ; 1.38 by the walls, 1.44 by the plastics). With 1.44 there are still 33 / 43 / 52 % unexplained.
+
+WHICH METHOD IS BETTER
+ For the ratio: the plain one of final.py. One simulation with the right place, window, fibre and elements replaces old runs and four scale factors, the 12B is taken out of the data, and the edge is treated alike for the three targets. The page subtracted no 12B and its 3He value was scaled.
+ For the unexplained part: both, as a range. The 28Al reduction uses a measurement, but only the plastics ask for it. The walls see 1.00 (.93 with edge). With the wall factor the 3He part is about 62 %. So 3He is 61-67 %. I suggest keeping the page method in the table and naming the range.
+
+THE 8 % IN THE CAPSULE (budget.py ; fig3)
+ step                                         | Al captures | 3He share | kind
+ page                                         | 6690        | .363      |
+ place: the page is for the final fit (8.5, 5.2 mm), Geant4 was run by absnum and by me at its first fit (8.9, 5.5 mm) | x .966 | x .964 | R, ray trace
+ hydrogen of the resin bound                  | x .970      | x .963    | R (ref7)
+ exit window and air below the capsule        | x .969+-.011 | x .978+-.007 | S, my runs with and without hall
+ product                                      | 6076        | .329      |
+ ROOM1231 as simulated                        | 5967        | .324      | S ; 1.5-2 % left over, inside the errors of the steps
+ ROOM1231 moved to the final place            | 6176        | .336      | S x R <- use
+ The fibre is the same (12 g). So the total drop is 11 %, of which 3.5 % is only the place and must be put back.
+ Was the old value wrong? It lacked the bound hydrogen (3-4 %), and that is a real omission, named as a limit on the page. It also lacked window and air (2-3 %).
+ Does the new one lack something? Possibly the reverse: if the flux file is valid at the target, window and air are already in it. Then .343 and 6370, and the capture ratio is 1.15. I cannot decide this. It is 2-3 % against an error of 15 %.
+ The first fit moves the hard pulses with 3He by about 1 % or less (I). Not corrected.
+ 3He(n,p), 3He(n,g) and X17 scale with the share: x .93. 3He(n,g) 251 -> about 232, X17 made .013 -> .012. No conclusion changes.
+
+WHICH STATED CONCLUSIONS CHANGE
+ None is reversed. Three sentences become weaker or need new words:
+ - "One common factor cannot explain plastics and walls": the ratio is now 1.3 +- .1, with 15 % allowed on the relative efficiency this is no longer excluded.
+ - "The ratios grow with the target": 1.74 / 2.03 / 2.54 still grow, the missing shares 40+-12 / 55+-10 / 67+-7 % agree within 2 sigma.
+ - The excess with 3He falls after 7 ms (2.99 -> 2.24, last bin 1.54). Without target there is no clear trend.
+ Not remade with the new Geant4: hydrogen ratio .98, the 28Al fit by place (1.9 and .5-.8 ; the second would rise by about 10 %), element fits, shares of steel and PVC in the missing part (they rise by 5-12 % of themselves because the missing part is smaller).
+
+CHECKS
+ 630 of 630 jobs, return value 0, no holds, 630 starts for 630 jobs, all with Geant4 11.4.1. Old inputs with the new Geant4 repeat the old runs except for the elements in the hall.
+ The .96: stored weight x number of neutrons = 5.162e6 for .001-2 eV, equal to the corrected flux ; the bare file gives 5.334e6. True for mc_3He.npz (soft), its earlier version (holistic4/hard) and dec_nph (28Al).
+ Cross-check: page 28Al 505 and 598, divided by .96: 526 and 623. My own count of the same runs: 516 and 621.
+ One deviation of 3.6 sigma among the comparisons of versions was repeated with 26 000 captures per version: 1.000 +- .009, chance.
+ Choice made after seeing data: to move the capsule numbers to the final place. Slope of the hard count with energy scale: my first guess 2.6 gave too large errors, 1.1 from refsoft's bands repeats its errors.
+ False 36Ar (Geant4 fault in the 3He gas energy): kept out of the gas sums, no effect on any row above. Kind -2 in gas10.csv still contains it (for flash10).
+
+OPEN: the source of the missing pulses ; the cause of the element fault inside Geant4 11.2.1 (not found, it follows the installation) ; whether window and air are in the flux file.
+LEAST SURE: the 28Al factors without target and with B4C ; the rescaled limit 1.4 ; the 25 % error on other captures (refsoft's judgement, dominates without target).
+scat10: these runs hold only track length per volume, no birth points. They do NOT replace the azimuth of the 12B births used by scat10.
+Library G4LIB1231: stage 2 not started. The column `ent` of same_arm_pairs.py is not checked for the new place of the capsule.
+
+FILES: table10.csv, final10.csv, page.csv/.txt, budget.csv, capsule_time.csv, hard_time.csv (new data for the chart captures/hard), gas10.csv, b12.csv, fix112.csv ; fig1_hard, fig2_time, fig3_capsule (.png ; data .csv, fig2 from hard_time.csv)
+ Scripts: ana10 (counts), b12, fix112 (element fault), final (table 1), page (table 2), budget, times, figs. PAGE_TEXT.txt has the replacements for the page. model/ is NOT PUBLIC.
+
+PART 2, LIBRARY G4LIB1231 (5e9 neutrons, .001-2 eV, corrected beam and capsule, Geant4 11.4.1)          31 December 2026, night
+ANSWER
+ 1. No conclusion changes. The library confirms the capture tracks and does not move the second tracks.
+ 2. Capture tracks: the library gives 6300 +- 100 (statistics) captures-equivalent at the final place, so data / Geant4 = 1.17 +- .23. The page has 1.15 +- .23. Keep 1.15.
+ 3. Second tracks from captures, 8-12 ms: data / Geant4 = .74 +- .11 (page .73 +- .13). At 12-25 ms: .73 +- .14, with a subtraction in the data that is not refereed. No excess, no established deficit.
+ 4. Pairs from captures in the capsule: 17 ordered pairs in two chambers, 18.2 expected from the older sample. Captures outside the capsule add no pair of two electrons that points at the capsule.
+ 5. The library is too small to improve the second tracks alone: 7.1e6 captures in the capsule against 2.4e7 in the older sample. Its new part is the captures outside the capsule in the right mixture.
+
+PRODUCTION
+ stage 1: 500 jobs, 500 starts, 500 x return value 0, no holds ; CPU .99, peak 559 MB, median 102 min, max 134 min ; 1000 files, 1.47 GB, 82 384 events kept.
+ stage 2 (cluster 4898579): 10 of 10, return value 0, no holds, 6 min each ; 500 files each in samearm_, steps_ and neutrons_ear2_r10turn (500 json as well).
+   condor_budget says "NOT OK" for stage 2: it asked for 3 GB and used .1 GB, and the jobs lasted 6 min. Ten jobs, about 1 core-hour. Next time one job with 500 MB.
+ COLUMN ent WAS WRONG for the new place. It took the distance from the axis of the chambers. Of the neutrons that first interact in the capsule it found 43 %. Corrected in my clone and in the lxplus copy used by stage 2
+   (distance of the flight line from the leaning axis, radius 12.8 mm, variables MX17_CAPSULE_POSE and MX17_CAPSULE_R): 99.4 %. Without the variables the script behaves as before. NOT in the repo of MX17_Full_Geant: the lead decides.
+   Every older library with a displaced capsule has the wrong ent as well (not checked who used it).
+
+TABLE 3 (S simulated, M measured)
+ quantity                                              | old Geant4     | library          | data           | data / Geant4
+ tracked triggers per pulse, A + C, 3-16 ms, capsule   | 3.90           | 3.55 +- .06      |                | new / old .908 +- .014 ; x 1.035 for the final place = .94
+   by bin 3-5 | 5-8 | 8-10 | 10-12 | 12-14 | 14-16 ms   |                | new / old .89 .88 .95 .92 .97 1.14 (+- .03 .02 .04 .05 .06 .09), chi2 10.8 for 5, p .06: no change of the time shape shown
+ second track per capture event from the capsule, A    | 1.56 +- .12 %  | 2.13 +- .26 %    |                | 2.0 sigma apart
+                                                  C    | 1.19 +- .08 %  | 1.13 +- .13 %    |                | agree
+   from outside the capsule, A | C                     | 1.03+-.38 | .95+-.22 | .79+-.30 | .94+-.21 |     | agree
+ all captures, both samples combined, 8-12 ms, A | C   | 1.28+-.24 | 1.05+-.15 | 1.25+-.16 | 1.04+-.12 | .85+-.07 | .85+-.20 (refdet9) | .74 +- .11
+   12-25 ms, A | C                                     | 1.26+-.25 | 1.05+-.14 | 1.21+-.17 | 1.05+-.12 | .83 | .82 (close2) | .73 +- .14
+   with the library alone                              |                | 1.91 | 1.09       |                | .57 +- .09
+   with the mixture of the library (below)             |                | 1.54 | 1.12       |                | .64 +- .09
+ ordered pairs, capsule: neighbours | A-C and B-D      | 15.2 | 3.0     | 14 | 3           |                | all six combinations agree
+   outside the capsule: neighbours | A-C and B-D       | -              | 2 | 13           |                | all 13 are ONE electron that crosses both chambers ; none within 20 mm of the capsule axis
+ One of the 3 opposite capsule pairs is also a single crossing electron.
+
+THE MIXTURE. In the library 78-84 % of the tracked captures at 8-12 ms are in the capsule. In the data only 47 % (A) and 43 % (C) of the capture tracks come from there. The library has no hall. I use the measured share, as captrk and
+ refdet9 did, because the hall makes tracks too. This assumes that tracks from the hall have second tracks as often as those from the frames. Not tested.
+EFFICIENCY: nothing was digitised. I used captrk's efficiency by distance for digitised capture pairs. The library has only 38 + 34 pairs in the capsule at 8-25 ms, so new digitisation could not reduce the error.
+PAIRS AGAINST THE DATA: no new comparison is possible. The library predicts capsule pairs at the rate of the older sample (.93 +- .23), so the counts on the page stand. I did not redo the comparison with the seen counts.
+
+SEEN ON THE WAY, not on the page, not refereed: tracks at 3-16 ms that do NOT point at the capsule. Data 7.1 per pulse in A + C, library .96, ROOM1231 with the hall 1.3 +- .3 (18 simulated tracks). Data / Geant4 about 5.4 +- 1.3 ; captrk had 2-3.
+ A part can be triggers without an own track that hold an unrelated track. I did not subtract it. The rest would be the same surplus as the hard pulses. This needs a check before anybody quotes it.
+
+CHOICES: combination of the two samples by their statistical errors with a floor of 8 % ; 7 % common error on the efficiency (judgement) ; measured share as main case (same as before, not chosen by the result).
+ The .57 of the library alone was seen. I do not use it as main value because the older sample is three times larger and agrees in C.
+TESTS: 8 track bins, 4 second-track variants x 2 windows, 6 chamber combinations. EXPECTATION on the board: second tracks 1.1 +- .15 (found 1.25 and 1.04, met), ratio .7-.8 (met), tracks per pulse within 5 % (found 6 % low at the final place, just missed), pairs within 15 % (7 %, met, error 23 %).
+TRAP: captrk's capsel.py loads the old copy holistic2/escale/scint_cal.py, not the one of the repo. The trigger rates differ by less than 1 %, and the old prediction used the same copy.
+LEAST SURE: the second tracks of A (1.56 against 2.13) ; the share of the hall.
+FILES: lib_tracks.csv, lib_second.csv, lib_second_parts.csv, lib_pairs.csv, lib_off.csv, entcheck.txt, libred/ (reduced library, 93 MB). Scripts: libred.sh, libana.py, lib2.py, lib3.py, entcheck.py. The ROOT files are on EOS only (neutrons_thermal_ear2_r10turn).

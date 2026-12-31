@@ -1,0 +1,93 @@
+PAGE_TEXT -- room10, 31 December 2026. Replacements for the results page. Nothing in the repo was edited. Numbers from FINDINGS.txt.
+[R] = replace, [N] = new. Source of all new rows: holistic10/room10/FINDINGS.txt. The new runs are not refereed: set "refereed": false.
+
+=================== results rows ===================
+capsule.json
+ capsule-share      value "0.34 ± 0.05", compare "0.363 before, with free hydrogen in the resin and without the air and the exit window"
+captures.json
+ captures-tracks    value "1.19 ± 0.24", ratio [1.19, 0.95, 1.43]
+ captures-hard-none value "1.74 ± 0.07 (statistical) ± 0.08 (energy scale)", ratio [1.74, 1.63, 1.85]
+ captures-hard-b4c  value "2.03 ± 0.07 (statistical) ± 0.11 (energy scale)", ratio [2.03, 1.90, 2.16]
+ captures-hard-he   value "2.54 ± 0.07 (statistical) ± 0.14 (energy scale)", ratio [2.54, 2.38, 2.70]
+ captures-missing   value "40 ± 12 % (no target), 55 ± 10 % (B₄C), 67 ± 7 % (³He)"
+activity.json
+ activity-r-al28bar  value "0.77 ± 0.06 (± 15 % common)", ratio [0.77, 0.71, 0.83]
+ activity-r-al28wall value "1.00 ± 0.08 (± 15 % common)" (unchanged)
+ activity-r-allimit  value "at most 1.4 (95 %)", compare "before 1.3, the simulation changed"
+ activity-r-al28place unchanged, not remade with the new simulation
+b12.json              no change
+charts (export_captures.py)
+ O['summary'] rows: 1.74 (1.63-1.85), 2.03 (1.90-2.16), 2.54 (2.38-2.70), label of ³He "2.54" instead of "about 2.4, scaled"
+ O['hard']: columns x, ratio, err of hard_time.csv. O['shape'] still uses the old simulation.
+ O['ratio']: multiply the six bins by 1.078, 1.092, 1.072, 1.076, 1.077, 1.083
+ activity/al_bar and activity/al_wall: multiply the Geant4 lines by 0.905 (= 457/505) and 1.007 (= 602/598)
+
+=================== 00_overview ===================
+[R] "The ratio of data to simulation is 1.10 ± 0.22." -> "The ratio of data to simulation is 1.19 ± 0.24."
+[R] "1.6 to 2.4 times more pulses" -> "1.7 to 2.5 times more pulses"
+
+=================== 03_capsule ===================
+[R] lead: "the gas absorbed 36 ± 6 % of the slow neutrons" -> "the gas absorbed 34 ± 5 % of the slow neutrons"
+[R] paragraph "With this position, the gas absorbs ...":
+<p>With this position, the gas absorbs a share of 0.34 ± 0.05 of the slow neutrons (after 8 ms). This number includes neutrons that are scattered into the gas. It can therefore not be compared directly with the 40 % of the beam that would hit the gas of a centred capsule. The error comes mainly from the position: a shift by 1 mm changes the share by 5 to 6 %. The same calculation predicts 6200 ± 950 captures in the aluminium of the capsule per full pulse between 3 and 16 ms. This number is tested with tracks in the <a href="#captures">section on captures</a>.</p>
+<p>An earlier calculation gave 0.363. The new simulation treats the hydrogen in the resin as bound, and this reduces the share by about 4 %. It also contains the exit window of the beam pipe and the air below the capsule, which remove another 2 to 3 % of the neutrons. We do not know if the published flux already includes this second loss. If it does, the share is 0.343.</p>
+[R] limits, last bullet "The hydrogen in the resin is not included ..." -> <li>The simulation was made with a beam position that differs by 0.5 mm from our final one. We corrected the share for this difference with a simpler calculation, by 4 %.</li>
+[R] superseded: "Absorbed share: 0.31, and before that values between 0.20 and 0.53, then 0.363 ± 0.056, now 0.34 ± 0.05. The value 0.31 did not include the scattering of neutrons into the gas. The value 0.363 did not include the bound hydrogen, the exit window and the air."
+
+=================== 21_activity ===================
+[R] <!--AL28-BARS-->0.77 ± 0.06    <!--AL28-WALLS-->1.00 ± 0.08    <!--AL28-FACTOR-->1.3
+[R] figure title "Plastics: about 0.7 of Geant4" -> "Plastics: about 0.8 of Geant4"
+[R] last sentence of the same paragraph, "Both look at the same decays, so one common factor cannot explain both." ->
+Both look at the same decays. One common factor therefore explains both only if the simulated efficiencies of the two detectors are wrong relative to each other by about 15 % or more.
+[N] after that paragraph:
+<p>These ratios use a new simulation of the hall. The older version of Geant4 gave too many captures in the hall to aluminium. In addition, one correction of the neutron flux had been applied twice. Without these two faults, the ratio for the plastics is 0.77 instead of 0.70. The ratio for the walls did not change, because the two corrections and the new position of the beam cancel there.</p>
+[N] at the end of the paragraph "The place of the aluminium can explain it ...":
+This fit was made with the older simulation and was not repeated.
+[R] limit paragraph: "aluminium gives at most 1.3 times" -> "aluminium gives at most 1.4 times" ; "With our standard errors the limit is 1.1, and 1.3 is the value ... The best value is about 0.8." -> "With our standard errors the limit is 1.2, and 1.4 is the value with the largest errors that we consider reasonable. The best value is about 0.9. We rescaled these three values to the new simulation and did not repeat the fit."
+[N] superseded:
+<li>²⁸Al in the plastics, data over Geant4: old 0.70, new 0.77. ²⁸Al in the walls: 1.00, not changed. A fault in the older version of Geant4 was repaired, and a flux correction had been applied twice.</li><li>Limit on early pulses from aluminium: old 1.3, new 1.4. The simulated activity is smaller.</li>
+
+=================== 22_captures ===================
+[R] lead: "with a ratio of 1.10 ± 0.22" -> "with a ratio of 1.19 ± 0.24" ; "1.6 to 2.4 times" -> "1.7 to 2.5 times"
+[R] figure caption of the bins: "The six ratios are 1.14, 1.10, 1.21, 1.18, 1.14 and 0.88."
+[R] paragraph "The refereed average ...":
+<p>The average is 1.19 ± 0.24. It was made with an earlier table of the recording time of the chambers. The bins in the figure use the newest table, and their average, weighted with the expected number of captures, is 1.13. The difference is small compared with the error. The ratio was 1.10 before. It increased because the new simulation has 8 % fewer captures in the capsule. The hydrogen in the resin is now treated as bound, and the exit window and the air are included.</p>
+[R] caption of the summary figure:
+<figcaption>All three values of July come from one simulation with the measured position of the capsule and the beam. The bars contain the statistical errors and the error of the energy scale. The last row is a measurement in May with different counters and an empty capsule. Its error is large and it has not been refereed. It neither confirms nor excludes the excess of July.</figcaption>
+    sub-title: delete "The bars of the first two rows are statistical errors only."
+[R] table:
+<tr><td>Measured</td><td>274</td><td>400</td><td>1211</td></tr>
+<tr><td>Captures in aluminium, scaled to the measured ²⁸Al activity</td><td>67</td><td>57</td><td>172</td></tr>
+<tr><td>Other captures in Geant4, including those from the edge of the beam</td><td>97</td><td>122</td><td>230</td></tr>
+<tr><td><b>Not explained</b></td><td><b>109 ± 33</b></td><td><b>220 ± 41</b></td><td><b>805 ± 84</b></td></tr>
+<tr><td>Not explained, share of the measured pulses</td><td>40 ± 12 %</td><td>55 ± 10 %</td><td>67 ± 7 %</td></tr>
+[R] remark below the table:
+<div class="remark"><p>The activity of ²⁸Al was measured with ³He only. The scale factors of the other two targets are estimates. If we do not scale the captures in aluminium at all, 42, 51 and 61 % of the pulses are not explained. The numbers of this table come from the simulation of 31 December and have not been checked by a second person. A second analysis had confirmed the measured pulses and the method. The lines marked with * in the table of explanations have not been checked in this way. The aluminium activity itself is described in the <a href="#activity">section on activation</a>.</p></div>
+[R] title and caption of the time figure: title stays. Caption, last sentence "Here the averages are 1.67, 2.12 and 2.54, because ..." -> delete.
+[R] row "More captures in aluminium":
+<td>Each such capture makes ²⁸Al, which we count between the beam pulses. This limits the early pulses from aluminium to 1.4 times Geant4 (95 % confidence). Even then, 33, 43 and 52 % of the pulses are not explained.</td>
+[R] row "Lead in the beam pipe": "Without it, the ratios become 2.24, 2.47 and 2.79, so the lack is larger."
+[N] row: <tr><td>Wrong element for a capture in the hall</td><td>The older version of Geant4 had this fault. In concrete it gave too few captures to hydrogen and too many to aluminium. The repaired version has 5 to 6 % fewer hard pulses.</td><td>Repaired, does not help</td></tr>
+[R] "If all captures except those on hydrogen were about 2.4 times more frequent" -> "If all captures except those on hydrogen were 1.7 to 2.5 times more frequent, depending on the target,"
+[N] note for the lead: the percentages for steel, copper, chlorine and bromine were made with the older missing part. They rise by 5 to 12 % of their value (38 % becomes about 42 %). No verdict changes.
+[R] superseded: "Capture tracks, data / Geant4: 0.93 (withdrawn), then 1.54 ± 0.34, then 1.10 ± 0.22, now 1.19 ± 0.24. The place and the axes of the beam were corrected, then the simulation of the capsule."
+[R] superseded: "Early hard pulses: 4.5 to 6, then 2.1 to 2.5, then 1.43 / 1.80 / 2.09, then 1.58 / 2.08 / about 2.4, now 1.74 / 2.03 / 2.54. The energy scale, the lead, the position of the beam and the version of Geant4 changed."
+[N] superseded: <li>Hard pulses that are not explained: old 45, 60 and 70 %, new 40, 55 and 67 %. The new simulation is used, and a flux correction that had been applied twice is applied once.</li>
+[R] superseded, limit: "... then 1.5 for captures near the set-up, then 1.3 for the early pulses, now 1.4."
+
+=================== 24_pairs (for your decision) ===================
+ ³He captures 251 -> about 232, X17 made 0.013 -> 0.012 (factor 0.93 of the share). No conclusion changes.
+
+=================== 40_open ===================
+[R] row 1: "1.6 to 2.4 times the simulation" -> "1.7 to 2.5 times the simulation" ; "The unexplained part is 40 % without a target and 67 % with ³He."
+[R] row ²⁸Al: "is 0.77 of the simulation, in the walls 1.00" ; "do not explain the factor of 1.3"
+
+=================== 41_history ===================
+[R] lead: "Most changes come from four corrections: ..." -> "Most changes come from five corrections: the axes of the beam file, an aluminium sheet that was not there in July, the energy scale of the plastic bars, the live time of the readout and the version of Geant4."
+[R] heading "The five corrections behind most changes"
+[N] bullet: <li><b>Version of Geant4 (31 December).</b> The simulation of the hall used version 11.2.1. In materials with several elements, this installation gave many captures of slow neutrons to the wrong element. In concrete, for example, aluminium received 8 % of the captures instead of 4 %. We repeated the simulation with version 11.4.1, which agrees with a calculation by hand. The total number of captures was right before. We did not find the cause inside Geant4.</li>
+[R] table rows:
+<tr><td><a href="#captures">Capture tracks from the capsule, data / Geant4</a></td><td>0.9, 1.55, 1.54, 1.3, 1.10</td><td>1.19 ± 0.24</td><td>The first value used a wrong efficiency. Later steps are the height and the axes of the beam. The last step is the bound hydrogen in the resin, the exit window and the air.</td></tr>
+<tr><td><a href="#captures">Share of the slow beam absorbed in ³He</a></td><td>0.31, 0.363</td><td>0.34 ± 0.05</td><td>Axes and height of the beam, and scattering of neutrons in the carbon fibre. Then bound hydrogen, the exit window and the air.</td></tr>
+<tr><td><a href="#captures">Hard pulses in the first milliseconds, data / Geant4</a></td><td>about 10, for a different selection, then 1.6 to 2.4</td><td>1.7 to 2.5 (3 to 7 MeV)</td><td>The simulation now contains the hall and no sheet, and the energy scale is corrected. The last step is the new position of the beam and the new version of Geant4.</td></tr>
+[N] <tr><td><a href="#activity">²⁸Al in the plastics, data / Geant4</a></td><td>0.97, 0.58, 0.49, 0.70</td><td>0.77 ± 0.06</td><td>The last step is the version of Geant4 and a flux correction that had been applied twice.</td></tr>

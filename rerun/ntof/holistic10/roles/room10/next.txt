@@ -1,0 +1,4 @@
+ROOM1231 production: cluster 4898576 (630 jobs). G4LIB1231 production: cluster 4898578 (500 jobs, submitted 18:00 on 31 Dec, max 250). G4LIB1231 test 4898577: 10/10.
+1. ssh lxplus 'lxops show ntof/ROOM1231; lxops alerts; condor_budget size ~/condor/ntof/ROOM1231/prod/logs/prod.log'   (630 x 001 and 005, return value 0)
+2. rm -rf cache/new_* ; ./fetch.sh prod (630 of 630) ; . ./env.sh ; $PY ana10.py ; $PY b12.py ; $PY final.py   -> table10.csv gas10.csv b12.csv final10.csv ; FINDINGS.txt
+3. when 4898578 is complete: ssh lxplus 'condor_budget size ~/condor/ntof/G4LIB1231/prod/logs/prod.log ; ls /eos/experiment/ntof/data/x17/full_sim/neutrons_thermal_ear2_r10turn | wc -l'  (1000), then ssh lxplus 'cd ~/condor/ntof/G4LIB1231 && condor_submit stage2.sub'

@@ -1,0 +1,30 @@
+28Al factors: page {'none': (0.92, 0.15), 'B4C': (0.75, 0.2), '3He': (0.64, 0.09)} 
+ page without the second .96 {'none': [0.883, 0.144], 'B4C': [0.72, 0.192], '3He': [0.614, 0.086]} 
+ new {'none': [1.116, 0.182], 'B4C': [0.768, 0.205], '3He': [0.708, 0.1]}
+
+none: Geant4 new 157.6+-6.5; ratio, page 1.58; new with the numerator of the page 277: 1.76+-0.08; refsoft raw 1.80; 12B taken out 1.74; edge without lead 2.24
+   page as printed      data 274 Al 67 other 84 H 0.5 missing 122+-30 = 45+-11 %
+   page, .96 once       data 274 Al 67 other 87 H 0.6 missing 118+-31 = 43+-11 %
+   new, page method     data 274 Al 67 other 97 H 0.4 missing 109+-33 = 40+-12 %
+   new, 28Al factor 1   data 274 Al 60 other 97 H 0.4 missing 116+-30 = 42+-11 %
+
+B4C: Geant4 new 197.3+-6.9; ratio, page 2.08; new with the numerator of the page 404: 2.05+-0.08; refsoft raw 2.11; 12B taken out 2.03; edge without lead 2.47
+   page as printed      data 400 Al 60 other 101 H 0.8 missing 239+-37 = 60+-9 %
+   page, .96 once       data 400 Al 60 other 105 H 0.9 missing 234+-37 = 59+-9 %
+   new, page method     data 400 Al 57 other 122 H 0.8 missing 220+-41 = 55+-10 %
+   new, 28Al factor 1   data 400 Al 74 other 122 H 0.8 missing 203+-37 = 51+-9 %
+
+3He: Geant4 new 476.9+-13.2; ratio, page 2.4; new with the numerator of the page 1224: 2.57+-0.07; refsoft raw 2.64; 12B taken out 2.54; edge without lead 2.79
+   page as printed      data 1211 Al 163 other 200 H 3.5 missing 844+-76 = 70+-6 %
+   page, .96 once       data 1211 Al 163 other 209 H 3.6 missing 836+-78 = 69+-6 %
+   new, page method     data 1211 Al 172 other 230 H 3.2 missing 805+-84 = 67+-7 %
+   new, 28Al factor 1   data 1211 Al 244 other 230 H 3.2 missing 734+-76 = 61+-6 %
+
+28Al with 3He, data / Geant4 (bars 353.5 = .70 x 505, 357 with edge; walls 600)
+Al28 plastics: page 0.70; .96 once 0.67; my old scaled 516 against 526; new, no edge 0.774; with edge 0.698
+Al28 walls: page 1.00; .96 once 0.96; my old scaled 621 against 623; new, no edge 0.997; with edge 0.932
+walls / bars, no edge 1.29, with edge 1.34
+limit on early aluminium pulses 1.3 -> 1.44 (range of the factor by walls 1.38)
+none with the limit ['1.44: 33 % unexplained']
+B4C with the limit ['1.44: 43 % unexplained']
+3He with the limit ['1.44: 52 % unexplained']

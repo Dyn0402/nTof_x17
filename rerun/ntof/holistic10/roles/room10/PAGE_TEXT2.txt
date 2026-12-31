@@ -1,0 +1,31 @@
+PAGE_TEXT2 -- room10, 31 December 2026, night. Library G4LIB1231. Nothing in the repo was edited. Only section 23 needs a change; the rest is "keep".
+New numbers are not refereed: "refereed": false for second-early, or keep the refereed .73 and use only the added sentence.
+
+=================== results rows ===================
+second.json, second-early   value "about 0.85 % (A ± 0.07, C ± 0.2); data / simulation 0.74 ± 0.11", compare "1.25 ± 0.16 % (A), 1.04 ± 0.12 % (C)", source "holistic10/room10/FINDINGS.txt"
+captures.json, captures-tracks   keep 1.15 ± 0.23. The library gives 1.17 ± 0.23.
+pairs.json   no change
+
+=================== 23_second ===================
+[R] in the paragraph "The early part comes from neutron captures":
+"The simulation gives 1.28 ± 0.24 % and 1.05 ± 0.15 %. Data divided by simulation is 0.73 ± 0.13 for both chambers together. This is two standard deviations below 1."
+->
+"The simulation gives 1.25 ± 0.16 % and 1.04 ± 0.12 %. It combines two samples. One contains only captures in the capsule and its frames, and the other one contains captures in the whole set-up with the measured position of the beam. Data divided by simulation is 0.74 ± 0.11 for both chambers together. This is a little more than two standard deviations below 1."
+[N] at the end of the same paragraph:
+"Between 12 and 25 ms the ratio is 0.73 ± 0.14. The subtraction of the unrelated tracks has not been checked by a second person for these later times."
+[N] in "What this does not show":
+<li>The simulation of the set-up does not contain the hall. In the data only about half of the capture tracks come from the capsule, and we took this share from the data. We assume that a capture in the hall gives a second track as often as a capture in the frames of the chambers. We have not tested this.</li>
+[N] in the list of superseded values:
+<li>Second tracks from captures, data over simulation: old 0.73 ± 0.13, new 0.74 ± 0.11. The new simulation uses the corrected position of the beam and the capsule.</li>
+
+=================== 22_captures ===================
+[N] optional, after "It increased because the new simulation treats the hydrogen in the resin as bound ...":
+"A separate simulation of 5 billion slow neutrons counts the tracks directly and gives 1.17 ± 0.23."
+The six bins stay. The library gives no significant change of their shape (p = 6 %).
+
+=================== 24_pairs (optional) ===================
+[N] where the captures in aluminium are named as a source of neighbour pairs:
+"A new simulation of captures in the whole set-up gives the same number of pairs from the capsule, within its error of 23 %. Captures outside the capsule add no pairs that point at it. In opposite chambers they add only single electrons that cross both chambers."
+
+=================== 40_open, 41_history ===================
+No change.
