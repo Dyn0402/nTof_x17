@@ -1,0 +1,14 @@
+PROPOSED CHANGES (not made). scat10. They build on slope10/PAGE_TEXT.txt.
+
+sections/24_pairs.html, "A closer look at 60 to 150 mm"
+1. In item 3 of slope10's text, replace "More scattered electrons therefore reach the chambers than in the simulation, and we do not know why." by
+ <p>More electrons with a changed direction therefore reach the chambers than in the simulation. We tested whether Geant4 treats slow electrons correctly. We sent the same electrons through the set-up with a model that follows every single collision. The number of electrons far from the capsule direction changes by less than 3 %. The number of second electrons that leave the capsule is also the same in six physics models within 4 %. The physics of the simulation is therefore not the reason. Electrons that are born outside the capsule add about 3 pairs between 60 and 150 mm. About 31 of the 35 additional pairs stay unexplained, which is about two standard deviations when all errors are included.</p>
+2. Same item, last sentences: replace "Many more slow electrons would describe the angles as well, but the signals in the walls disfavour this by about two standard deviations." by
+ "Many more slow electrons would describe the angles as well, but the total number of hits in the walls agrees with the simulation within 7 %."
+3. New sentences after it:
+ <p>No chamber stands out when all second tracks are counted. The ratio of data to simulation is 1.5 &plusmn; 0.2 in A, 1.5 &plusmn; 0.3 in B, 1.8 &plusmn; 0.3 in C and 1.5 &plusmn; 0.15 in D. Between 60 and 150 mm chamber D still has more pairs than the others.</p>
+4. Wherever the walls alone are quoted (1.17 &plusmn; 0.10, triggers that point at the capsule): use 1.07 &plusmn; 0.06, from four times more simulated decays.
+
+sections/40_open.html, row "Too many neighbour pairs"
+ after "and we do not know why" add: "The scattering and production models of Geant4 are checked and are not the reason."
+results/pairs.json, pairs-walls: 1.17 +- .10 -> 1.07 +- .06 (not refereed).

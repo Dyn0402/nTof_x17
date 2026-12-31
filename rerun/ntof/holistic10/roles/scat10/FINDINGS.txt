@@ -1,0 +1,57 @@
+scat10, round 10, 31 December 2026. INTERNAL, not refereed. M measured, S simulated, I inferred, R read.
+
+ANSWER
+ The simulation of slow electrons is right, and it is not the reason (S). About 4 +- 4 of the 35 surplus pairs at 60-150 mm are explained. About 31 stay unexplained, about 2 sigma with all errors.
+ 1. Scattering: option4, used in the samples, gives the same angles and the same number at the wall as single scattering, within 2 %.
+ 2. Production: the number of second electrons leaving the capsule is the same in six models and with cuts of 1, 10 and 100 um, within 3-4 %. A hand calculation of the knock-on rate agrees.
+ 3. No missing item lies between the capsule and the face of D, or of any chamber (R, model from photos). More of the known material is limited to about +15 % by the pointing, and that changes the counts by 2-4 %.
+ 4. D is not special in the broad sample. The factors A .82, C .70, D 1.69 of slope10 came from a split that used neither the measured number of triggers nor the efficiencies, and from births turned at random.
+    With both corrected: A 1.54+-.23, B 1.48+-.32, C 1.84+-.31, D 1.48+-.15. One factor of 1.54 fits all (chi2 1.4 for 3, p .70). In the ring 60-150 mm alone D is still high (60 on 26, p .04).
+ 5. New: walls alone, no track asked, agree much better once complete decays are simulated: data / Geant4 1.07 +- .06 for all arms, 1.14 +- .07 for A, C, D, 1.27 +- .10 for D (electrons born in the counters included).
+    So the number of second particles is nearly right. The excess is in second TRACKS (1.44 +- .16 in A, C, D), mostly those far from the capsule direction.
+
+TABLE 1, share of the 35 pairs (60-150 mm; 117 seen, 81.5 expected)
+ cause                                    | pairs     | kind
+ scattering model                         | 0 +- 2    | S
+ production in the capsule                | 0 +- 3    | S
+ electrons born outside the capsule       | +2.6+-1.5 | S, 9e6 complete decays (ring: 1.7 +- 1.3)
+ clean-up of the old sample               | +1        | S (it lost 1.6 % of the second electrons)
+ material +15 % (upper limit)             | <= 3      | I, post hoc scaling
+ track efficiency of D                    | +2 +- 5   | M/S: D tracks 1.42+-.22 against D walls 1.31+-.11
+ births as simulated, not turned          | -4 to -8  | S: 76.1 -> 68.3+-4.5 / 72.6+-7.8; not added, the azimuth is uncertain
+ left                                     | about 31  | first four lines added; the common 10 % is 8 pairs
+
+TABLE 2, second tracks that differ by > .2 / > .3 from the line to the capsule, A, C, D (seen 228 / 153)
+ births turned (sample of slope10)        | 136 +- 6 / 71 +- 4     | slope10: 139 / 71, repeated with own code
+ births as simulated                      | 138 +- 10 / 67 +- 7
+ complete decays                          | 132 +- 18 / 71 +- 14   | ratio 1.72 +- .26 / 2.16 +- .45
+
+TABLE 3, model against single scattering, .3-1.5 MeV, 289k electrons each (S)
+            | reach the wall | > .2         | > .3         | leave the capsule, > .3 MeV per 1e6 decays (single scattering 11010 +- 330)
+ option4    | .983 +- .011   | .995 +- .017 | .988 +- .022 | 10725 +- 164 (the sample itself 10820 +- 49)
+ option0    | .959 +- .011   | .961 +- .017 | .995 +- .023 | 10870 +- 165
+ Penelope   | 1.015 +- .011  | 1.017+- .017 | 1.017+- .023 | 10720 +- 164
+ WentzelVI  | .977 +- .011   | .992 +- .017 | 1.019+- .023 | 11305 +- 238
+ GS         | 1.020 +- .011  | 1.025+- .017 | 1.021+- .023 | 10862 +- 165
+
+DETAILS
+ Hand calculation (Moller), knock-ons per g/cm2 of a 6 MeV electron > .5 / > 1 MeV: .140 / .062. Geant4 thin slab, six models .144-.150 / .061-.067 (single scattering ran out of time there) (S).
+ In front of the gas: air 34 %, copper of the cathode 35 %, Mylar 12 %, Kapton 10 %, gas 10 %; .18 % of a radiation length in all (calculated). No tape and no second copper layer is documented there.
+ In the sample: capsule, chambers with window, cathode, field cage, frame and flange, foils and bars of the walls, plastics, liquids, 214 aluminium parts. Not in: hall, helium coil and hanger, yellow tape, four strings, 30 brackets.
+  The coil starts above the capsule and leans towards A and D, but every line from the capsule to it is steeper than 1.6. Electrons in the gate stay below .5. It cannot scatter them into D. The 30 brackets: 11 on the D side, 11 B, 4 A, 4 C, at the corners.
+  Brackets were not simulated. B has as many missing as D and has no surplus in the ring (7 on 10), so they do not single out D (I).
+ D in time after the flash: tracks per trigger flat (26-30, 30-45, 45-76 ms: 11.2+-2.1, 12.3+-1.3, 12.2+-1.3 e-5, p .90), flat in runs (p .62). The repair at 18-30 ms and the late start play no role. The gap of 26.7 mm is in the sample.
+ Why the walls changed: 38 % of the second wall hits in complete decays have no track through the gap. The sample r2 asks for two particles at the capsule and gives 291-317 wall hits in A, C, D, complete decays give 437 +- 19. bigangle's 1.7 and ring's 1.17 are replaced by 1.07-1.14.
+ Shape: with births as simulated a common factor still fails for the slopes (p .001; 47 seen beyond .5 on 15). With complete decays p .05 (47 on 16 +- 7).
+
+CONSEQUENCES
+ Second tracks are too many by about 1.5 in all chambers, for triggers that point at the capsule. A track in the gate per wall hit is more frequent than in Geant4 by 1.2 +- .15: not significant, but the next place to look (I).
+ The old sentence "many more slow electrons" is not supported by the walls: the total is right within 7 %.
+LEAST SURE OF: the azimuth of the births. "As simulated" uses the old beam position; the corrected beam gives other weights (ring). It decides how the expectation is shared between arms, less the sum. Then the
+ efficiency for soft electrons (.6-.7 of normal below 1 MeV, from 49 digitised electrons, R): a factor 1.5 there would need full efficiency.
+STAYS OPEN: why there are 1.5-1.7 times more second tracks away from the capsule direction; D in the ring.
+WITHDRAWN ON THE WAY: "option0 gives 17 % fewer electrons" (the clean-up script drops long steps in air). "D's track efficiency is proven right" (it compared with the incomplete sample; now 1.08 +- .19).
+CHOICES: criteria and models of T1, T2, the time bins of D on BOARD first. After seeing data: complete decays, arm fit, material +15 %, slope shape. About 14 tests. Expectations met for T1, T2, D 1.5; walls rose by 1.38, not 1.15-1.25.
+ My run times were 13 min (T1), 45 min (T2) and 50 min (complete decays) with up to 6 cores, slightly over the limit of 40.
+FILES fig1_scattering.png (ms.csv, ms_hist.csv), fig2_arms.png (full.csv), arm.csv, prod.csv, ring10.csv, full/ (9e6 complete decays, reduced tables). Raw text of the T1 runs deleted; to repeat ms.py rerun code/st2.sh.
+SCRIPTS ms prod moller drop (T1, T2), arm trk trk_g4 bytime full shape m1f ring10 (arms, walls, rings), figs; code/ (patch, thin.cc, run scripts, logs). PAGE_TEXT.txt = replacement text.

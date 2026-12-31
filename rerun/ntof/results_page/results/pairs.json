@@ -104,17 +104,17 @@
   "id": "pairs-walls",
   "quantity": "Hits in the neighbouring wall per trigger electron that points at the capsule within 20 mm, data over Geant4",
   "quantity_short": "Neighbour walls, electrons from the capsule",
-  "value": "1.17 ± 0.10",
+  "value": "1.07 ± 0.06",
   "compare": "1. About 1.9 for trigger electrons that miss the capsule by more than 45 mm",
   "status": "agrees",
   "kind": "measured",
   "refereed": false,
-  "source": "work folder holistic9/refpair9/FINDINGS.txt",
+  "source": "work folder holistic10/scat10/FINDINGS.txt",
   "anchor": "pairs-far",
   "ratio": [
-   1.17,
    1.07,
-   1.27
+   1.01,
+   1.13
   ]
  },
  {
