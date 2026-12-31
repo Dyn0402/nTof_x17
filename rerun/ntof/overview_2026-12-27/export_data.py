@@ -1,4 +1,6 @@
-"""export_data.py -- reduced tables behind the overview page -> data/*.json. Reads the work folders of rounds 1 and 2 (ucla disk) and tables of this repo; run once, make_page.py needs only data/."""
+"""export_data.py -- reduced tables behind the overview page -> data/*.json. Reads the work folders of rounds 1 and 2 (ucla disk) and tables of this repo; run once, make_page.py needs only data/.
+STATE OF 27 DECEMBER. Do not rerun it for the present page: it would write pulls, opening and separation back to data/ (now in data/old/, not on the page)
+and overwrite efficiency.json, which export_30dec.py makes from the 30 December table."""
 import sys, json, os, numpy as np, pandas as pd
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); O = os.path.join(R, 'overview_2026-12-27/data/')
 W = os.environ.get('WORK_DATA', '/media/ucla/work') + '/ntof_pass2/holistic/'
