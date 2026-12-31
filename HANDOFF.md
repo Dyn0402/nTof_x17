@@ -1,5 +1,32 @@
 # Handoff
 
+## Paper I checked against the n_TOF findings of December — updated 2026-12-31 (dylan-MS-7C84)
+
+**Resume:** Dylan decides 12 new cards on the Writing page (9 Paper I, 3 technical report); then read, build, commit, push to Overleaf.
+
+**Goal:** make sure that anything learned about the chambers at n_TOF has been checked in the cosmic data behind Paper I.
+
+**Done (five review agents, then three analyses; the main numbers were recomputed):**
+- No headline number of Paper I is contradicted. No Geant4 or FLUKA fault found at n_TOF reaches a Paper I simulation that we could trace.
+- Dark currents over all bench runs: `rerun/paper1_currents/report.html`. Order of 1 µA at 490 to 500 V, range 0.1 to 8 µA; only the steep part follows the gain.
+- Electron fit against muons, digitised and reconstructed: `rerun/paper1_electrons/README.md`. Error 35 % larger at 3 MeV, 12 % at 8 MeV, equal at 16 MeV.
+- Charge step between Runs 1 and 2: +4.0 ± 0.9 %, both views, same voltage and current; origin not identified (P2 chamber added in between).
+- Drafting note in TR T7 on the n_TOF voltage scan corrected. No other paper text was changed; both documents build.
+
+**Cards:** two tracks "in both views" (Sections 1, 7, 11), abstract "nearly independent within ±16°", returning particles 0.6 % (Section 2 and TR T2c: accept
+or reject both), dark current (Section 11 text and table, TR T3), charge step (TR T4), electron fit (Section 10: use the SECOND version in the card), ideal
+simulation wording (Section 4).
+
+**Next steps:**
+1. Dylan decides the cards. Older trim cards may touch the same sentences: if one is accepted first, the new card's old text no longer matches and has to be redone.
+2. Build both documents, commit, `papers/overleaf.sh pull` and push. Overleaf does not have the corrected T7 note yet.
+
+**Decisions / gotchas (Dylan, 2026-12-31):**
+- **No n_TOF results in Paper I or the technical report.** What n_TOF teaches about a chamber is a reason to check it in the bench data.
+- The mean-gap sentence (TR T5) stays as it is, since it is about the bench.
+- The path-only estimate of the electron effect (0.14° at 3 MeV) is smaller than the reconstructed one (0.3°); not explained.
+- Per-track files are on ucla only, `$WORK_DATA/claude-jobs/08e670c7/` (0.6 GB); they can be made again with the scripts in `rerun/paper1_electrons/`.
+
 ## n_TOF follow-up, round 9: results page and loose ends — updated 2026-12-31 (dylan-MS-7C84)
 
 **Resume:** `rerun/ntof/holistic9/README.md` (results, traps). Pages: `rerun/ntof/results_page/` (all results, format in `SPEC.md`, build with `make_page.py`) and `rerun/ntof/overview_2026-12-27/`.
