@@ -5,7 +5,7 @@
 **Resume:** `rerun/ntof/holistic9/README.md` (results, traps). Pages: `rerun/ntof/results_page/` (all results, format in `SPEC.md`, build with `make_page.py`) and `rerun/ntof/overview_2026-12-27/`.
 **For Dylan to confirm:** the ¹²B half-life on the pages is now 20.40 ± 0.20 ms (refereed in round 9). On 29 December you had fixed 20.25 ± 0.21 ms "for now".
 **Waiting, unchanged:** answer on the beam profile; January questions; your go for a neutron library with the corrected beam and for the rerun of the room model.
-**Next steps:** referee `flashbeam`; where the 4.5 mm of extra pointing width comes from stays open.
+**Next steps:** late capture photons of the hall are not in the flash simulation; where the 4.5 mm of extra pointing width comes from stays open.
 
 ## n_TOF follow-up, rounds 4 to 8: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
 
