@@ -124,6 +124,13 @@ print(json.dumps({"runs": runs, "analysis": ana, "run_configs": cfgs},
 '''
 
 
+def drop_logins(x):
+    """This repo is public: the run configs hold the login of the HV supply, never write it out."""
+    if isinstance(x, dict):
+        return {k: "removed" if k in ("username", "password") else drop_logins(v) for k, v in x.items()}
+    return [drop_logins(v) for v in x] if isinstance(x, list) else x
+
+
 def harvest():
     r = subprocess.run(["ssh", HOST, "python3 -"], input=REMOTE,
                        capture_output=True, text=True, timeout=600)
@@ -133,7 +140,7 @@ def harvest():
     d["_harvested"] = dt.datetime.now().isoformat(timespec="seconds")
     d["_host"] = HOST
     with open(OUT, "w") as f:
-        json.dump(d, f, indent=1)
+        json.dump(drop_logins(d), f, indent=1)
     return d
 
 
