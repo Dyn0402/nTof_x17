@@ -4,10 +4,11 @@
 
 **Resume:** `rerun/ntof/holistic9/README.md` (results, traps). Pages: `rerun/ntof/results_page/` (all results, format in `SPEC.md`, build with `make_page.py`) and `rerun/ntof/overview_2026-12-27/`.
 **Geant4 11.2.1 (LCG_106) picks the wrong element for thermal captures in mixed materials** (concrete: H 0.31 instead of 0.42; found by `room10`). Old hall numbers from ROOM1227: hard pulses −5 %, ²⁸Al −6 to −10 %. Use 11.4.1 (LCG_110). LNL scripts load LCG_106 too; not checked there.
+**Argon-36 in Geant4:** G4NDL4.7.1 has no ³⁶Ar file and uses ³⁷Ar (thermal (n,α) ~2000 b). Drop these reactions from every energy sum in the drift gas (`holistic10/roles/flash10`).
 **Decided 2026-12-31:** no number is locked; the ¹²B half-life (now 20.40 ± 0.20 ms) and the others follow the analysis, without asking. Go given for the follow-up analyses, including the neutron library with the corrected beam and the rerun of the room model.
-**Running (round 10, started 2026-12-31 10:00):** `$WORK_DATA/ntof_pass2/holistic10/` (`BOARD.txt`): `room10` (hall model with the corrected beam, then the neutron library as G4LIB1231), `flash10` (late charge of the flash).
+**Running (round 10, started 2026-12-31 10:00):** `$WORK_DATA/ntof_pass2/holistic10/` (`BOARD.txt`): `room10` (hall model with the corrected beam, then the neutron library as G4LIB1231), `scat10` (excess of scattered second electrons); `flash10` and `slope10` are done.
 **Waiting, unchanged:** answer on the beam profile; January questions.
-**Next steps:** why there are 1.6 times more scattered second electrons than in Geant4 (`holistic10/roles/slope10`; their slopes are right); late capture photons of the hall are not in the flash simulation; where the 4.5 mm of extra pointing width comes from stays open.
+**Next steps:** why there are 1.6 times more scattered second electrons than in Geant4 (`holistic10/roles/slope10`; their slopes are right); where the 4.5 mm of extra pointing width comes from stays open.
 
 ## n_TOF follow-up, rounds 4 to 8: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
 

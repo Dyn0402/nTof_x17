@@ -30,7 +30,7 @@
   "id": "flash-ratio-b4c",
   "quantity": "Flash charge with the B₄C disc, simulation / data",
   "quantity_short": "Flash charge, B₄C (data/sim)",
-  "value": "0.45 (0.25–0.60)",
+  "value": "0.44 (0.24–0.59)",
   "compare": "1",
   "status": "open",
   "kind": "inferred",

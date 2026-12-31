@@ -1,0 +1,124 @@
+FLASH10 - why does the simulation give only .3-.5 of the charge of the gamma flash?      2026-12-31, role flash10
+All charges: 1e6 electrons freed in the gas of one chamber per pulse of 8.5e12 protons, unless said otherwise.
+
+ANSWER
+1. Slow neutrons are not the missing charge. The late charge (.1-100 ms) is .15 (no target), 2.8 (B4C) and 1.2 (3He). It comes from
+   MEASURED plastic pulses times the simulated gas charge per pulse. Most of it was in the budget. Really new: +.1 / +.1 / +1.0.
+2. The budget of round 9 contained false charge. Geant4 has no neutron data for 36Ar and uses 37Ar, whose thermal (n,alpha) cross
+   section is ~2000 b. This put .1 / .2 / 1.1 false electrons into the drift gas. The two corrections cancel by chance:
+   5.3 / 10.1 / 13.0, ratio .29 / .44 / .46 (before .29 / .45 / .46).
+3. Less than ~2 % of the supply charge is not flash (chamber C, measured). Leakage, activity and cosmics are in the base line.
+4. New test without the gas gain: the pulse-to-pulse fluctuation of the charge (run_6, chamber A, no target). The measured relative
+   variance is 1.08 +- .05 %, of which .56 +- .04 % from local deposits. Geant4 gives .56 +- .09 %. Four times as many particles of
+   the simulated kind would give .14 %. So "more of the same particles" alone cannot be the missing part. Either the charge scale is too high, or
+   the missing part consists of much larger deposits, or both.
+5. A factor of 3.5 / 2.3 / 2.2 remains (no target / B4C / 3He). No checked piece explains more than 10 % of it.
+   A too high charge scale (gain, supply) is now more likely than before, but it is not shown.
+
+TABLE: HOW MUCH EACH PIECE EXPLAINS (factor on simulated / measured; 1 = nothing)
+piece                                              none         B4C          3He          status
+late charge of slow neutrons and captures, new     1.02+-.01    1.01+-.03    1.09+-.02    measured pulses x simulated charge/pulse
+false 36Ar reactions removed                       .98+-.01     .98+-.01     .92+-.01     simulated
+supply charge that is not flash                    < 1.02       < 1.02       < 1.02       measured (C); A +-1 %
+charge made in the amplification gap               < 1.04       < 1.04       < 1.04       simulated
+missing factor before -> after                     3.4 -> 3.5   2.2 -> 2.3   2.2 -> 2.2
+missing charge                                     13           13           15           the 3 measured values share one scale
+range of simulated/measured                        .17-.47      .24-.59      .26-.61      (gain, supply factor, target ratios)
+
+Q1  LATE CHARGE
+- Room runs (18 beam runs, ~3.7e6 neutrons, old beam axes) with the energy in the drift gas. Simulated .1-100 ms, false reactions out:
+  .12+-.04 / 3.19+-.19 / .64+-.11. Of this from the 478 keV photons of boron: 0 / 3.08 / .04.
+  Per chamber A B C D:  none .1 .1 .1 .2 (+-.1)   B4C 3.0 3.6 3.6 2.6 (+-.4)   3He .5 .4 .7 1.0 (+-.2).
+- Captures in the hall itself (the piece that was thought to be missing): below 1 keV .06+-.03 / .02+-.01 / .14+-.05. Negligible.
+- Data: plastic pulses of 1-8 MeV per arm and pulse, .1 ms to the next pulse: 540 / 1340 / 4100; after 1 ms 370 / 630 / 2180.
+  Data / Geant4 falls from 3.4 / 1.6 / 1.5 at .1-.2 ms to 1.1 / 1.5 / 1.1 at 12-16 ms. One pulse stands for 275+-42 electrons in the gas
+  (all targets together, without 478 keV photons).
+  Late charge from data: .15+-.02 / 2.83+-.2 / 1.16+-.17. After 1 ms: .10 / 1.9 / .62 = .6 / 8 / 2 % of the supply charge.
+  (478 keV photons are below the plastic threshold: Geant4 x .8, the ratio known from the walls.)
+- Tracks in random triggers, 5-30 ms: .003-.03 per us and chamber. That is < .2-.3. Upper limit only, noise dominates.
+- Independent argument: run_6 sees 16-22 (8-23 for all gain models) in 3 us, and the supply over seconds 21. The missing 13 cannot be late.
+- Field outside the beam (125,000 neutrons, no target): .07+-.02 later than .1 ms (late.csv). Not added, the measured
+  pulses contain it. Before .1 ms the same run gives 2.3+-.4, the budget has 3.3-3.4 for this field (all particles).
+- Fine print: later than 100 ms Geant4 has .2 / .2 / .8 from activity. It is a steady current of ~1 nA and falls into the base line.
+
+FALSE ARGON REACTIONS
+- G4NDL4.7.1 has files for 37, 39, 40, 41Ar, none for 36Ar. Natural argon has .33 % 36Ar, so it gets ~7 b of false reactions
+  (true: 36Ar(n,alpha) ~5 mb, read from memory of the tables, not looked up). Seen: 15 reactions on "36Ar" in the drift gas against one capture on 40Ar.
+- Share of false charge in the slow-neutron part of round 9: 3He 87+-14 % of 1.01, B4C 5+-2 % of 2.91, none ~70 % of .17. Also ~7 % of the
+  "beam below 5 MeV" part with 3He.
+- Every gas-energy score with slow neutrons in argon has it. Plastic and wall pulses: only through rare photons, not checked further.
+  Fix: drop kind 2, Z 18 from the tables, or use argon without 36Ar.
+
+Q2  WHAT IS NOT FLASH IN THE SUPPLY CHARGE (runs >= 75, production voltage)
+- C: base line 9.1 nA, the same more than 5 min after the last pulse (9.3). Current against the level at 5-7 s after a pulse: 3-4 s +.45, 4-5 s +.18,
+  7-10 s -.13, 60-300 s -.60+-.04 nA. A slow part of .6-1 nA over a 3.3 s cycle is 2-3 nC against 121 nC: < 2 %, and mostly subtracted.
+- A (101 subruns with < 30 nA): 3-4 s +.32, 60-300 s -.36+-.11 nA of 18 nA. Same size: < 1-2 % of 170 nC. The other A runs leak too much.
+- Cosmic muons ~.1 nC per pulse (by hand). Beam-off run_159: zero within .2 nA (read).
+
+Q3  MEASUREMENTS THAT DO NOT USE THE SUPPLY
+method                                    true/supply charge        remark
+strips at low voltage, run_6 (A)          .38-1.1 (central .9)      needs a gain curve; no target
+gain drop after large pulses              A 1.1+-.2, C .9+-.4       fixed model of the layer; tests the avalanche charge, not the electrons
+strip 32, 1 GS/s (A)                      4.2 x the chamber mean    one strip, unexplained: not usable for the scale
+dead time, rail of the amplifier          order of magnitude        dead time ~ Q^1.2
+fluctuation of the charge (A)             see below                 no gain, no supply; needs the simulated deposits
+gain (cosmics) .75-1.35, supply factor 1.0-1.9 used as 1.32/1.34 (read)
+- Allowed "charge scale too high by": A 1 to 2.6 (strips), C 1 to ~1.9 (gain and supply factor). A factor of 2 for all targets would leave
+  1.7 / 1.1 / 1.1.
+- Weak point: gain and strips use the same electronics scale with opposite sign. If the DREAM gain is lower than assumed by 1.6, both
+  give ~13 in A without target, with the lowest gain model. The ratio there would be ~.4 instead of .25.
+- Fluctuation: variance(small)/variance(large pulses) = 2.0, charges 1 : 2.06. That is the sign of independent deposits; a common
+  gain jitter would give 1. It is constant over 90 V, a factor of ~14 in charge. The missing factor M = 4.0 (A, no target) = scale s x particles p x charge per particle y,
+  and the variance fixes y/p = 1.0+-.2 (local part) or 1.95+-.35 (everything):
+      s = 1     p 1.4-2.0   y 2.0-2.8    effective deposit 3-6 MeV (Geant4 .76 MeV)
+      s = 1.35  p 1.2-1.7   y 1.7-2.4    2.3-4.4 MeV
+      s = 2     p 1.0-1.4   y 1.4-2.0    1.5-2.9 MeV
+  A proton that stops in 3 cm of this gas leaves about 1-1.5 MeV, an alpha particle about 5 MeV (by hand). A mean of 3-6 MeV is hard to reach, so s = 1 is unlikely (inferred).
+  About half of the measured variance is common to strips more than 16 cm apart. Geant4 shows no such part between records of one
+  neutron. Its origin is open.
+
+Q4  THE .3-.5 AT 0 V DRIFT (May, Ne/iC4H10, Det-3: .30 (.21-.42); .49 without the correction for the voltage) (read)
+- Geant4 contains the ionisation in the amplification gap: .3 % of the drift charge, with the first .5 mm above the mesh 1.8 % (3-10 %
+  for the 16 mm chamber). So it does not explain .3-.5.
+- Either electrons reach the mesh without a set field (floating mesh, charge of the flash itself), or part of that current is no gas
+  charge. The May data cannot separate the two. Neither is in the simulation.
+- It must not be moved to July. The July charge is constant within 7 % (A) for drift 200-700 V, and the strip pulse in A is a box as long
+  as the drift time with < ~10 % extra at the start. Charge from the gap or the mesh in July: < ~10 % of the strip signal. A current
+  that does not reach the strips is not bounded by this.
+
+WHAT STAYS OPEN
+- The factor 3.5 / 2.3 / 2.2. Best candidates: charge scale too high by up to ~2, plus larger deposits in the field without target.
+- No target is worse than the others by 1.5, but its error (.17-.47) covers one common factor of ~2.2.
+- The rerun of room10 (new beam axes, more events) should replace the numbers of Q1, with the false reactions taken out.
+LEAST SURE OF: the simulated variance in A rests on one hall sample (error .09 % from resampling the particles, no model error); and the
+split local/common was chosen after the first look at the data (toy: the split keeps .8-1.0 of the variance of independent deposits).
+
+TESTS: 1 tag of random triggers with 3 noise cuts, 1 leak analysis with 3 run selections, 1 fluctuation test (total, local, common; expectation
+"5-15 %" written before; interpretation written before), 18+5 finished Geant4 runs (one more hit the time limit). Chosen after the data: noise cuts, leak limit 30 nA, voltage range
+365-425 V for the fluctuation, local/common split, false reactions removed. My expectation for the late charge (none .3-1, B4C 3-4, 3He 1.5-2.5)
+was too high for none and 3He; before the argon cut the 3He value would have "confirmed" it.
+
+FILES: fig1_budget.png/.csv, fig2_fluct.png/.csv, budget.json, ratio.json, late.csv, bars.csv, ar36.csv, leak.csv, fluct_data.json, fluct_chk.json
+SCRIPTS (source env.sh): code/g4.sh + jobs.txt (runs), late.py, ratio.py, bars.py, ar36.py, budget.py, leak.py, fluct_data.py, fluct_cl.py (Geant4
+variance), fluct_chk.py (limits, toy), rand.py r2.py r3.py (random triggers)
+
+PROPOSED TEXT FOR THE PAGES (not edited)
+sections/12_flash.html, "Comparison with the simulation":
+ a) Ratios: B4C 0.45 -> 0.44 (0.24 to 0.59); no target 0.29 (0.17 to 0.47) and 3He 0.46 (0.26 to 0.61) stay. Simulated charge 5.3 / 10.1 / 13.0 million.
+ b) Paragraph "Slow neutrons also give charge", new: "Slow neutrons also give charge, later than 0.1 ms after the flash. We take the number of late particles from the
+    measured pulses in the plastic bars, and the charge per particle from the simulation. The result is 0.15 million electrons per chamber without a target,
+    1.2 million with the capsule and 2.8 million with B4C. The B4C disc absorbs slow neutrons, and most absorptions send out a photon of 478 keV."
+ c) Replace "One part of this kind is known to be absent ... We do not know how much charge they give." by: "The model of the hall stops neutrons
+    below 1 keV. We have estimated the photons from their later capture in the walls with a second model of the hall. They add about 0.1
+    to 0.3 million electrons, so they are not the missing part."
+ d) After the paragraph on the measured charge: "The charge also changes from pulse to pulse. The size of this change depends on the number of particles and
+    not on the gas gain. Without a target the measured change in chamber A is at least as large as in the simulation. If the field contained
+    four times as many particles of the same kind, it would be half as large. More particles of the same kind are therefore not the explanation.
+    Either the measured charge is too high, or the missing particles leave much more charge each."
+ e) "What was superseded": "Slow neutrons with the 3He capsule: 1.0 million electrons, now 1.2 million. The agreement is by chance. Most of the old value came from
+    reactions on argon-36 that do not exist. The simulation has no data for this isotope and used argon-37 instead."
+ f) "What this does not show", second sentence: "... whether the simulated field outside the beam lacks particles that leave a large charge or the measured charge is too high."
+sections/40_open.html, row 1: "... The beam axes, the place of the capsule, the number of fast neutrons in the beam and the late charge of slow neutrons are not the cause.
+ The change of the charge from pulse to pulse excludes that only more particles of the simulated kind are missing. It remains open whether the measured charge is
+ too high by a factor of up to about two, or whether particles with a large charge are missing."
+Security: run_config.json files of the DAQ (seen in run_42) contain a login in plain text. Do not copy them to a public place.
