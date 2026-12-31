@@ -1,0 +1,1558 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Resistive-strip currents on the cosmic bench</title><style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:980px;margin:2em auto;padding:0 1em;color:#1b2430;background:#fff}table{border-collapse:collapse;font-size:13.5px;margin:1em 0;display:block;overflow-x:auto}td,th{padding:4px 8px;border-bottom:1px solid #dde;text-align:left}
+figure{margin:1.5em 0}img{max-width:100%}figcaption{font-size:14px;color:#4a5563}.v{background:#eef4fb;border-left:4px solid #0b3d91;padding:.6em 1em}</style></head><body>
+<h1>Resistive-strip currents of chambers A to E on the cosmic bench</h1>
+<div class="v"><p><b>The resistive strips draw a current of the order of 1 µA at 490 to 500 V.</b> The value depends on the chamber and on the day, and the runs span 0.1 to 8.2 µA. The same chamber changes by up to a factor 24 between nights (chamber A). The current is therefore an order of magnitude and not a property of a board that can be quoted to two digits.</p>
+<p><b>"Driven by the gain" is not supported as a statement about the whole current.</b> Part of the current rises steeply above about 470 V in chambers A to D. The rest is a slowly varying leakage that does not follow the gain, and it is most of the current in chamber B from 19 June on and in chamber E.</p></div>
+<h2>Current per chamber</h2><p>The table gives the current in µA. Columns 2 and 3 use only points taken at 490 V. Columns 4 and 5 add the nights without such a point: the current at 495 or 500 V is scaled to 490 V with the ratio measured in the scans of the same chamber. The scaling factor of A varies between scans by about ±25 %. The first number is the median of the nights and the range in brackets is over the sub-runs. For chamber E no scaling is applied, because its current does not rise with voltage (see below).</p>
+<table><tr><th>Chamber</th><th>Measured at 490 V</th><th>Nights</th><th>With scaled nights: median (range)</th><th>Nights</th><th>All runs at 490 to 500 V</th><th>Long run of the paper</th><th>At the voltage of best efficiency</th></tr><tr><td>A</td><td>0.29 to 1.14</td><td>6</td><td>0.76 (0.09 to 2.28)</td><td>11</td><td>0.16 to 3.95</td><td>1.13 at 490 V (27 June); 1.14 at 490 V (28 June)</td><td>0.20 to 0.55 at 470 V</td></tr><tr><td>B</td><td>1.03 to 2.46</td><td>4</td><td>1.84 (0.62 to 2.46)</td><td>5</td><td>0.80 to 3.06</td><td>2.67 at 495 V (22 June)</td><td>0.51 to 2.05 at 480 V</td></tr><tr><td>C</td><td>0.45</td><td>1</td><td>0.41 (0.30 to 0.45)</td><td>2</td><td>0.45 to 1.47</td><td>0.78 at 495 V (26 June, night)</td><td>0.19 at 480 V</td></tr><tr><td>D</td><td>6.00 to 6.38</td><td>2</td><td>6.24 (6.00 to 6.71)</td><td>2</td><td>6.00 to 8.24</td><td>7.14 at 495 V (26 June, night)</td><td>0.49 at 430 V</td></tr><tr><td>E</td><td>0.58</td><td>1</td><td>0.52 (0.12 to 1.60)</td><td>2</td><td>0.12 to 1.60</td><td>0.12 at 495 V (24 June)</td><td>no scan</td></tr></table>
+<p>The value of C at 490 V rests on one sub-run of 30 seconds. C and D were measured on one day only, and E on two consecutive days.</p>
+<h2>What was used</h2><p>We read the high-voltage monitor of 15 bench runs with one of the five chambers, from 17 to 28 June 2026. This gives 265 chamber sub-runs and 209 chamber-hours. The supply is read every 2 s or so. We use only the samples with the voltage within 2 V of the set value, from 60 s after the end of a ramp. Samples more than 5 robust sigma (and more than 0.02 µA) above a running median of 3.5 minutes are discharge recharges and are left out. They are 0.1 % of the samples, so they do not matter for the median. Sub-runs shorter than 5 minutes are flagged. All runs are recorded as Ar/iC<sub>4</sub>H<sub>10</sub> 95/5.</p>
+<p><b>Channels.</b> The chamber of each channel is taken from the description in the run configuration, because the chamber names were renumbered between nights. The cathode current is an independent check. Chamber A draws 0.33 to 0.35 µA per 1000 V through its field-cage divider, and chamber B less than 0.01 µA. This check resolves the run of 20 to 22 June, which the earlier analysis excluded. Its configuration was rewritten when the run was restarted on 22 June and assigns the channels of B to A. The cathode currents show that the channels were those of the 19 June configuration. The check identifies the cathode cable, and we assume that the resistive-strip cable follows it, as it does in every other configuration.</p>
+<p><b>Offset and resolution.</b> Before a ramp, at 0 V, the resistive-strip channels read 1 to 6 nA. On 16 and 17 June the channel 3:0 read 7.3 nA at 500 V for 18.6 hours, the same as at 0 V, and showed no charging current in the ramp. We conclude that this channel had no load, and these rows are not used as a measurement of chamber B. The offset is therefore about +5 nA and the digital step is 0.05 nA. Both are negligible for every value quoted here. No offset is subtracted. We have no calibration of the absolute scale of the supply.</p>
+<h2>Dependence on voltage</h2><figure><img src="figures/current_vs_voltage.png" alt="current_vs_voltage"><figcaption>Current as a function of the resistive-strip voltage, for each chamber. Markers joined by a line are the voltage scans, one marker per night. Red bars are the runs at fixed voltage. The dotted line is 490 V. The C and D day scan was taken in two interleaved passes, which causes the saw-tooth. The 450 and 455 V points of A in the scan of 20-22 June were taken 1.5 days after the others, which causes the step at 460 V. The scan of E was taken in decreasing voltage while its current was decaying, so its slope is an effect of time.</figcaption></figure>
+<p>The scan of chamber A on 27 June reproduces the fit of the technical report: I = (1.05 ± 0.05) µA × 2<sup>(V − 490 V)/(13.3 ± 0.3 V)</sup>. However, the same exponential does not hold on the other nights. Between 485 and 500 V the current of chamber A doubles every 10 to 16 V depending on the night, and between 500 and 520 V every 11 to 20 V. The value at 490 V differs as well. Even on 27 June the two passes of the scan, taken within five hours, give 1.01 and 1.17 µA at 490 V. The fitted doubling voltage also depends on the method. A fit that gives every point the same relative weight and includes a leak proportional to the voltage gives 10.4 V for the same data.</p>
+<p>Below about 465 V the current is nearly flat. It rises by the few percent expected for a leak through a resistance. This foot is 0.16 to 0.5 µA for A depending on the night (1.2 µA in the one-minute points of the morning of 20 June, when the cathode of A was unstable, which are not used in the scans), 0.04 µA for B on 17 June and 1.9 µA for B from 19 June on, 0.06 to 0.1 µA for C and 0.34 to 0.49 µA for D. In chamber B the leak of 1.9 µA is about 80 % of the current at 490 V.</p>
+<p>In chamber E we see no steep rise up to 525 V. The current was 1.01 µA at 495 V just before the scan and 1.07 µA at 525 V just after it. It was 0.40 µA at 465 V at the end of the scan and 0.40 µA when the voltage returned to 495 V.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>chamber</th>
+      <th>night</th>
+      <th>n</th>
+      <th>I_lowest_V</th>
+      <th>leak at 490 V</th>
+      <th>exponential at 490 V</th>
+      <th>fitted doubling V</th>
+      <th>error</th>
+      <th>rms of ln I</th>
+      <th>doubling V, 485-500 V</th>
+      <th>doubling V, 500-520 V</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>17 June</td>
+      <td>8</td>
+      <td>0.261</td>
+      <td>0.246</td>
+      <td>0.256</td>
+      <td>12.9</td>
+      <td>1.26</td>
+      <td>0.0512</td>
+      <td>15.8</td>
+      <td>20.1</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>16</td>
+      <td>0.161</td>
+      <td>0.0547</td>
+      <td>0.989</td>
+      <td>14.9</td>
+      <td>2.27</td>
+      <td>0.216</td>
+      <td>14.1</td>
+      <td>12.1</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>16</td>
+      <td>0.274</td>
+      <td>0.272</td>
+      <td>0.42</td>
+      <td>9.02</td>
+      <td>0.347</td>
+      <td>0.068</td>
+      <td>11</td>
+      <td>11.2</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>13</td>
+      <td>0.194</td>
+      <td>0.124</td>
+      <td>0.222</td>
+      <td>10.8</td>
+      <td>1.59</td>
+      <td>0.159</td>
+      <td>9.83</td>
+      <td>15.3</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>18</td>
+      <td>0.167</td>
+      <td>0.145</td>
+      <td>0.736</td>
+      <td>10.4</td>
+      <td>0.651</td>
+      <td>0.168</td>
+      <td>12.9</td>
+      <td>13.6</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>17 June</td>
+      <td>8</td>
+      <td>0.0429</td>
+      <td>0.0001</td>
+      <td>0.677</td>
+      <td>9.58</td>
+      <td>1.56</td>
+      <td>0.32</td>
+      <td>15.6</td>
+      <td>13.6</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>19 June</td>
+      <td>16</td>
+      <td>1.9</td>
+      <td>1.96</td>
+      <td>0.316</td>
+      <td>12.4</td>
+      <td>1.19</td>
+      <td>0.031</td>
+      <td>46.4</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>16</td>
+      <td>1.87</td>
+      <td>1.87</td>
+      <td>0.59</td>
+      <td>13</td>
+      <td>0.886</td>
+      <td>0.032</td>
+      <td>32.4</td>
+      <td>30.2</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>16</td>
+      <td>1.87</td>
+      <td>1.9</td>
+      <td>0.51</td>
+      <td>11.9</td>
+      <td>0.754</td>
+      <td>0.0314</td>
+      <td>31.6</td>
+      <td>28.3</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, night</td>
+      <td>6</td>
+      <td>1.9</td>
+      <td>0.0001</td>
+      <td>1.06</td>
+      <td>15.6</td>
+      <td>8.66</td>
+      <td>0.0561</td>
+      <td></td>
+      <td>13.1</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, day</td>
+      <td>21</td>
+      <td>0.0685</td>
+      <td>0.0834</td>
+      <td>0.353</td>
+      <td>5.2</td>
+      <td>0.4</td>
+      <td>0.131</td>
+      <td>5.66</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>6</td>
+      <td>4.67</td>
+      <td>0.0001</td>
+      <td>6.19</td>
+      <td>25.4</td>
+      <td>9.89</td>
+      <td>0.0143</td>
+      <td>25.9</td>
+      <td>29.1</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, day</td>
+      <td>21</td>
+      <td>0.401</td>
+      <td>0.354</td>
+      <td>5.61</td>
+      <td>12.1</td>
+      <td>0.945</td>
+      <td>0.175</td>
+      <td>23.8</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>13</td>
+      <td>0.404</td>
+      <td>0.165</td>
+      <td>0.412</td>
+      <td>33.4</td>
+      <td>0.73</td>
+      <td>0.003</td>
+      <td>43.8</td>
+      <td>41.8</td>
+    </tr>
+  </tbody>
+</table>
+<p>The fit in this table is I = I<sub>leak</sub> × V/490 V + I<sub>490</sub> × 2<sup>(V − 490 V)/V<sub>2</sub></sup>, in ln I. The rms of ln I is up to 0.3, so this form does not describe all scans, and the errors do not include that. The row of E is an effect of time and must not be used.</p>
+<h2>Changes with time</h2><figure><img src="figures/current_vs_time.png" alt="current_vs_time"><figcaption>Current at 490 to 500 V as a function of time, in medians of 5 minutes, scaled to 490 V with the average scan ratio of each chamber. Gaps are periods at other voltages or without data.</figcaption></figure>
+<p>Of the 44 sub-runs longer than 45 minutes at fixed voltage, the current falls by more than 5 % in 17, rises by more than 5 % in 8 and stays within 5 % in 19. The last tenth of a sub-run is 0.41 to 1.53 times the first tenth.</p>
+<p>Some long decreases look like conditioning. The current of E at 495 V falls from 1.71 to 0.12 µA in about 20 hours. The current of A at 500 V falls from 4.3 µA on 19 June to 0.91 µA on 22 June. However, this is not a general rule. The current of B rises from 0.75 to 1.9 µA during the night of 17 June and its leak grows further on 20 June. The current of A is 0.16 µA on 18 June and 4 µA one day later, after the supply channels of A and B were exchanged. The long runs of A used in the paper are stable to 1 % over 7.6 hours. The decrease in voltage scans is mixed with these changes, because most scans were taken in decreasing voltage.</p>
+<h2>Discharges, gain and gas</h2><figure><img src="figures/covariates.png" alt="covariates"><figcaption>Left and center: current of chamber A at 490 to 500 V, scaled to 490 V, as a function of the discharge rate and of the track charge, both also scaled to 490 V. Rows without a discharge are drawn at 0.001 per second. Right: current of C and D at 495 V on 26 June as a function of the water content of the gas, obtained from the drift velocity.</figcaption></figure>
+<p>For chamber A the current tends to be larger when the discharge rate is larger. The rank correlation of the night medians is 0.71 with 7 nights (p = 0.07), which is not conclusive. Between the nights the track charge changes by a factor of about 25, and the current by a factor of about 4. The current is also present when the chamber detects almost no tracks: chamber A, 17 June, 500 V: 1.11 µA with 0.0 % of 677 tracks detected; chamber A, 17 June, 500 V: 0.93 µA with 0.7 % of 5281 tracks detected; chamber A, 23 June, 495 V: 0.20 µA with 0.1 % of 1616 tracks detected. On 26 June chamber A drew 0.7 to 2.2 µA at 530 V while its hit files hold at most about 1200 hits each, compared with about 340 000 on 25 June (counts in <code>mx_june_cosmic_qa/reprocess_logs/</code>), and on 27 June it drew 6.5 µA at 525 V. The track charge is the product of the amplification and of the electrons that survive the drift, so a low charge does not prove a low amplification. The 25th percentile is also biased upwards on the nights of low charge.</p>
+<p>On 27 June the current of A grows as the track charge to the power 1.5 between 470 and 495 V, as the technical report says. On 22 June the power is 0.7 for A and 0.3 for B. If the foot is subtracted first, the powers for A are 2.3 and 1.7. The exponent is therefore not a stable property of the current.</p>
+<p>The rising part does appear to come from avalanches in the gas. The cathode current of A and B increases by 0.5 to 1.9 nA for each µA on the strips during a scan, which is what a small flow of ions back to the cathode would do. The supply reads the cathode in steps of 1 nA, so this is an indication only. The current changes by 7 % for cathode voltages from 100 to 1100 V.</p>
+<p>No temperature, humidity or gas-flow record exists for the bench. The water content from the drift velocity is available through the night of 26 June. As the gas dries, the current of D decreases (rank correlation 0.99) and the current of C increases (-0.64). The two chambers therefore show opposite trends. Since water, time under voltage and oxygen change together, we cannot separate them.</p>
+<h2>Comparison with the text of the paper and the report</h2><table><tr><th>Statement</th><th>Result</th></tr>
+<tr><td>A, fit of 27 June, 1.05 µA and 13.3 V</td><td>reproduced; valid for that evening only</td></tr><tr><td>A, 0.29 to 1.14 µA night to night</td><td>reproduced for the nights with a 490 V point; the full set gives 0.09 to 2.28 µA</td></tr>
+<tr><td>A, foot of 0.17 to 0.18 µA, 0.2 to 0.3 on other nights</td><td>reproduced; up to 0.5 µA on 20 June</td></tr><tr><td>B, 1.0 to 2.4 µA</td><td>reproduced (1.03 to 2.46 µA)</td></tr><tr><td>C, 0.45 µA</td><td>reproduced, from 30 seconds of data; 0.30 to 0.45 µA with the scaled runs</td></tr>
+<tr><td>D, 6.0 to 6.4 µA</td><td>reproduced; 0.42 to 0.49 µA at 430 to 435 V, where its efficiency is best</td></tr><tr><td>E, 0.58 µA</td><td>the number is reproduced, but it is one moment of a decay from 1.6 to 0.12 µA</td></tr>
+<tr><td>current grows as the gain to the power 1.5 ± 0.1</td><td>reproduced for 27 June; not general</td></tr><tr><td>about 1 µA for A at 490 V</td><td>correct for the runs shown in the paper (1.13 and 1.14 µA)</td></tr><tr><td>"about 1 µA at the working point", for the chambers in general</td><td>correct as an order of magnitude only</td></tr></table>
+<h2>Proposed sentences</h2><p>Conclusions: "The resistive strips draw a dark current of the order of 1 µA at 490 to 500 V. The value varies between 0.1 and 8 µA depending on the chamber and on the day."</p>
+<p>Technical report: "Below about 465 V the current is a leakage that is nearly constant with voltage. Above this voltage an additional current rises steeply in chambers A to D, which suggests that it originates in the amplification gap. Both parts change from night to night, and we have not identified their origin."</p>
+<h2>What this does not rule out</h2><ul><li>We cannot say where the leakage flows. It may be on the board, in a cable or in a connector.</li><li>We cannot separate the effects of water, oxygen, temperature and time under voltage.</li><li>The local copy has no monitor file for the run <code>mx17_det3_weekend_scan_6-26-26</code> (chamber A, night of 26 to 27 June), and the supply was not read for 13 hours on 20 and 21 June.</li><li>The absolute scale of the supply is not calibrated.</li><li>For C, D and E there are only one or two days of data, so their night-to-night variation is not known.</li></ul>
+<h2>All runs at 490 V, or scaled to it</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>chamber</th>
+      <th>night</th>
+      <th>subrun</th>
+      <th>V</th>
+      <th>I490</th>
+      <th>lo</th>
+      <th>hi</th>
+      <th>how</th>
+      <th>hours</th>
+      <th>V_drift</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>17 June</td>
+      <td>quick_run</td>
+      <td>500</td>
+      <td>0.638</td>
+      <td>0.5</td>
+      <td>0.712</td>
+      <td>scaled from 500 V</td>
+      <td>0.28</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>17 June</td>
+      <td>longer_run</td>
+      <td>500</td>
+      <td>0.537</td>
+      <td>0.42</td>
+      <td>0.599</td>
+      <td>scaled from 500 V</td>
+      <td>2.01</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>17 June</td>
+      <td>resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>0.478</td>
+      <td>0.478</td>
+      <td>0.478</td>
+      <td>measured</td>
+      <td>0.523</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>17 June</td>
+      <td>long_run</td>
+      <td>500</td>
+      <td>0.569</td>
+      <td>0.446</td>
+      <td>0.635</td>
+      <td>scaled from 500 V</td>
+      <td>7.75</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>18 June</td>
+      <td>short_run</td>
+      <td>500</td>
+      <td>0.0935</td>
+      <td>0.0732</td>
+      <td>0.104</td>
+      <td>scaled from 500 V</td>
+      <td>2.05</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>18 June</td>
+      <td>longer_run</td>
+      <td>500</td>
+      <td>0.0963</td>
+      <td>0.0754</td>
+      <td>0.107</td>
+      <td>scaled from 500 V</td>
+      <td>0.862</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>19 June</td>
+      <td>short_run</td>
+      <td>500</td>
+      <td>2.28</td>
+      <td>1.79</td>
+      <td>2.55</td>
+      <td>scaled from 500 V</td>
+      <td>1.08</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>19 June</td>
+      <td>longer_run</td>
+      <td>500</td>
+      <td>1.46</td>
+      <td>1.14</td>
+      <td>1.63</td>
+      <td>scaled from 500 V</td>
+      <td>6.02</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>19 June</td>
+      <td>long_run</td>
+      <td>500</td>
+      <td>1.22</td>
+      <td>0.956</td>
+      <td>1.36</td>
+      <td>scaled from 500 V</td>
+      <td>0.005</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>short_run</td>
+      <td>500</td>
+      <td>1.05</td>
+      <td>0.821</td>
+      <td>1.17</td>
+      <td>scaled from 500 V</td>
+      <td>2.02</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>0.932</td>
+      <td>0.932</td>
+      <td>0.932</td>
+      <td>measured</td>
+      <td>0.504</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>short_run_2</td>
+      <td>500</td>
+      <td>0.581</td>
+      <td>0.455</td>
+      <td>0.648</td>
+      <td>scaled from 500 V</td>
+      <td>1.57</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>long_run</td>
+      <td>500</td>
+      <td>0.543</td>
+      <td>0.425</td>
+      <td>0.606</td>
+      <td>scaled from 500 V</td>
+      <td>3</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June, day</td>
+      <td>short_run</td>
+      <td>500</td>
+      <td>0.597</td>
+      <td>0.468</td>
+      <td>0.666</td>
+      <td>scaled from 500 V</td>
+      <td>1.02</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June, day</td>
+      <td>longer_run</td>
+      <td>500</td>
+      <td>0.735</td>
+      <td>0.576</td>
+      <td>0.82</td>
+      <td>scaled from 500 V</td>
+      <td>1.44</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>short_run</td>
+      <td>495</td>
+      <td>0.805</td>
+      <td>0.727</td>
+      <td>0.856</td>
+      <td>scaled from 495 V</td>
+      <td>1.03</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>longer_run</td>
+      <td>495</td>
+      <td>0.81</td>
+      <td>0.731</td>
+      <td>0.861</td>
+      <td>scaled from 495 V</td>
+      <td>2.01</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>0.705</td>
+      <td>0.705</td>
+      <td>0.705</td>
+      <td>measured</td>
+      <td>0.515</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>0.497</td>
+      <td>0.449</td>
+      <td>0.528</td>
+      <td>scaled from 495 V</td>
+      <td>9.79</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>short_run</td>
+      <td>495</td>
+      <td>0.155</td>
+      <td>0.14</td>
+      <td>0.164</td>
+      <td>scaled from 495 V</td>
+      <td>0.988</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>longer_run</td>
+      <td>495</td>
+      <td>0.175</td>
+      <td>0.158</td>
+      <td>0.186</td>
+      <td>scaled from 495 V</td>
+      <td>1.99</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>resist_490V_drift_600V</td>
+      <td>490</td>
+      <td>0.287</td>
+      <td>0.287</td>
+      <td>0.287</td>
+      <td>measured</td>
+      <td>0.368</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>0.47</td>
+      <td>0.424</td>
+      <td>0.5</td>
+      <td>scaled from 495 V</td>
+      <td>7.83</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>25 June, 1 min</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>1.19</td>
+      <td>1.08</td>
+      <td>1.27</td>
+      <td>scaled from 495 V</td>
+      <td>0.0125</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>25 June</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>1.18</td>
+      <td>1.07</td>
+      <td>1.26</td>
+      <td>scaled from 495 V</td>
+      <td>3.11</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>hv_scan2_resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>1.14</td>
+      <td>1.14</td>
+      <td>1.14</td>
+      <td>measured</td>
+      <td>0.238</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>drift_scan_resist_490V_drift_1100V</td>
+      <td>490</td>
+      <td>1.1</td>
+      <td>1.1</td>
+      <td>1.1</td>
+      <td>measured</td>
+      <td>0.236</td>
+      <td>1.1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>drift_scan_resist_490V_drift_900V</td>
+      <td>490</td>
+      <td>1.11</td>
+      <td>1.11</td>
+      <td>1.11</td>
+      <td>measured</td>
+      <td>0.237</td>
+      <td>900</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>drift_scan_resist_490V_drift_700V</td>
+      <td>490</td>
+      <td>1.1</td>
+      <td>1.1</td>
+      <td>1.1</td>
+      <td>measured</td>
+      <td>0.237</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>drift_scan_resist_490V_drift_500V</td>
+      <td>490</td>
+      <td>1.07</td>
+      <td>1.07</td>
+      <td>1.07</td>
+      <td>measured</td>
+      <td>0.237</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>drift_scan_resist_490V_drift_300V</td>
+      <td>490</td>
+      <td>1.04</td>
+      <td>1.04</td>
+      <td>1.04</td>
+      <td>measured</td>
+      <td>0.237</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>drift_scan_resist_490V_drift_100V</td>
+      <td>490</td>
+      <td>1.03</td>
+      <td>1.03</td>
+      <td>1.03</td>
+      <td>measured</td>
+      <td>0.237</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>long_run_resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>1.13</td>
+      <td>1.13</td>
+      <td>1.13</td>
+      <td>measured</td>
+      <td>2.35</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>28 June</td>
+      <td>long_run_p2_det1_sanity_check</td>
+      <td>490</td>
+      <td>1.14</td>
+      <td>1.14</td>
+      <td>1.14</td>
+      <td>measured</td>
+      <td>7.55</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>17 June</td>
+      <td>quick_run</td>
+      <td>500</td>
+      <td>0.618</td>
+      <td>0.513</td>
+      <td>0.676</td>
+      <td>scaled from 500 V</td>
+      <td>0.28</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>17 June</td>
+      <td>longer_run</td>
+      <td>500</td>
+      <td>0.921</td>
+      <td>0.764</td>
+      <td>1.01</td>
+      <td>scaled from 500 V</td>
+      <td>2.01</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>17 June</td>
+      <td>resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>1.03</td>
+      <td>1.03</td>
+      <td>1.03</td>
+      <td>measured</td>
+      <td>0.523</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>17 June</td>
+      <td>long_run</td>
+      <td>500</td>
+      <td>1.39</td>
+      <td>1.16</td>
+      <td>1.52</td>
+      <td>scaled from 500 V</td>
+      <td>7.75</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>18 June</td>
+      <td>short_run</td>
+      <td>500</td>
+      <td>0.897</td>
+      <td>0.744</td>
+      <td>0.982</td>
+      <td>scaled from 500 V</td>
+      <td>2.05</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>18 June</td>
+      <td>longer_run</td>
+      <td>500</td>
+      <td>0.824</td>
+      <td>0.684</td>
+      <td>0.902</td>
+      <td>scaled from 500 V</td>
+      <td>0.862</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>19 June</td>
+      <td>short_run</td>
+      <td>500</td>
+      <td>1.64</td>
+      <td>1.36</td>
+      <td>1.79</td>
+      <td>scaled from 500 V</td>
+      <td>1.08</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>19 June</td>
+      <td>longer_run</td>
+      <td>500</td>
+      <td>1.65</td>
+      <td>1.37</td>
+      <td>1.81</td>
+      <td>scaled from 500 V</td>
+      <td>6.02</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>19 June</td>
+      <td>resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>2.2</td>
+      <td>2.2</td>
+      <td>2.2</td>
+      <td>measured</td>
+      <td>0.0081</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>19 June</td>
+      <td>long_run</td>
+      <td>500</td>
+      <td>2.04</td>
+      <td>1.69</td>
+      <td>2.23</td>
+      <td>scaled from 500 V</td>
+      <td>0.005</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>short_run</td>
+      <td>500</td>
+      <td>2.35</td>
+      <td>1.95</td>
+      <td>2.58</td>
+      <td>scaled from 500 V</td>
+      <td>2.02</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>2.46</td>
+      <td>2.46</td>
+      <td>2.46</td>
+      <td>measured</td>
+      <td>0.504</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>short_run_2</td>
+      <td>500</td>
+      <td>2.33</td>
+      <td>1.94</td>
+      <td>2.56</td>
+      <td>scaled from 500 V</td>
+      <td>1.57</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>long_run</td>
+      <td>500</td>
+      <td>2.3</td>
+      <td>1.91</td>
+      <td>2.51</td>
+      <td>scaled from 500 V</td>
+      <td>3</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>short_run</td>
+      <td>495</td>
+      <td>2.29</td>
+      <td>2.08</td>
+      <td>2.43</td>
+      <td>scaled from 495 V</td>
+      <td>1.03</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>longer_run</td>
+      <td>495</td>
+      <td>2.32</td>
+      <td>2.11</td>
+      <td>2.46</td>
+      <td>scaled from 495 V</td>
+      <td>2.01</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>resist_490V_drift_1000V</td>
+      <td>490</td>
+      <td>2.39</td>
+      <td>2.39</td>
+      <td>2.39</td>
+      <td>measured</td>
+      <td>0.515</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>2.35</td>
+      <td>2.13</td>
+      <td>2.49</td>
+      <td>scaled from 495 V</td>
+      <td>9.79</td>
+      <td>1e+03</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, night</td>
+      <td>short_run</td>
+      <td>495</td>
+      <td>0.374</td>
+      <td>0.374</td>
+      <td>0.374</td>
+      <td>scaled from 495 V</td>
+      <td>1.03</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, night</td>
+      <td>longer_run</td>
+      <td>495</td>
+      <td>0.304</td>
+      <td>0.304</td>
+      <td>0.304</td>
+      <td>scaled from 495 V</td>
+      <td>1.99</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, night</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>0.449</td>
+      <td>0.449</td>
+      <td>0.449</td>
+      <td>scaled from 495 V</td>
+      <td>4.28</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, day</td>
+      <td>resist_det6_490V_det7_490V_drift_700V</td>
+      <td>490</td>
+      <td>0.454</td>
+      <td>0.454</td>
+      <td>0.454</td>
+      <td>measured</td>
+      <td>0.0083</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>short_run</td>
+      <td>495</td>
+      <td>6.71</td>
+      <td>6.67</td>
+      <td>6.76</td>
+      <td>scaled from 495 V</td>
+      <td>0.987</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>longer_run</td>
+      <td>495</td>
+      <td>6.56</td>
+      <td>6.52</td>
+      <td>6.6</td>
+      <td>scaled from 495 V</td>
+      <td>1.99</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>resist_det6_515V_det7_490V_drift_700V</td>
+      <td>490</td>
+      <td>6.38</td>
+      <td>6.38</td>
+      <td>6.38</td>
+      <td>measured</td>
+      <td>0.326</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>6.28</td>
+      <td>6.24</td>
+      <td>6.32</td>
+      <td>scaled from 495 V</td>
+      <td>4.28</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, day</td>
+      <td>resist_det6_490V_det7_490V_drift_700V</td>
+      <td>490</td>
+      <td>6</td>
+      <td>6</td>
+      <td>6</td>
+      <td>measured</td>
+      <td>0.0083</td>
+      <td>700</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>short_run</td>
+      <td>495</td>
+      <td>1.6</td>
+      <td>1.6</td>
+      <td>1.6</td>
+      <td>scaled from 495 V</td>
+      <td>0.988</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>longer_run</td>
+      <td>495</td>
+      <td>1.22</td>
+      <td>1.22</td>
+      <td>1.22</td>
+      <td>scaled from 495 V</td>
+      <td>1.99</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>resist_490V_drift_600V</td>
+      <td>490</td>
+      <td>0.582</td>
+      <td>0.582</td>
+      <td>0.582</td>
+      <td>measured</td>
+      <td>0.368</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>0.268</td>
+      <td>0.268</td>
+      <td>0.268</td>
+      <td>scaled from 495 V</td>
+      <td>7.83</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>24 June</td>
+      <td>short_run</td>
+      <td>495</td>
+      <td>0.145</td>
+      <td>0.145</td>
+      <td>0.145</td>
+      <td>scaled from 495 V</td>
+      <td>1.04</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>24 June</td>
+      <td>long_run</td>
+      <td>495</td>
+      <td>0.125</td>
+      <td>0.125</td>
+      <td>0.125</td>
+      <td>scaled from 495 V</td>
+      <td>5.96</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Long runs at fixed voltage</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>chamber</th>
+      <th>night</th>
+      <th>subrun</th>
+      <th>hours</th>
+      <th>V_set</th>
+      <th>I_first</th>
+      <th>I_last</th>
+      <th>last_over_first</th>
+      <th>slope_pct_per_h</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>17 June</td>
+      <td>longer_run</td>
+      <td>2.01</td>
+      <td>500</td>
+      <td>1.07</td>
+      <td>0.791</td>
+      <td>0.741</td>
+      <td>-15.3</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>17 June</td>
+      <td>long_run</td>
+      <td>7.75</td>
+      <td>500</td>
+      <td>0.905</td>
+      <td>1.07</td>
+      <td>1.18</td>
+      <td>2.5</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>18 June</td>
+      <td>short_run</td>
+      <td>2.05</td>
+      <td>500</td>
+      <td>0.166</td>
+      <td>0.165</td>
+      <td>0.993</td>
+      <td>0.0849</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>18 June</td>
+      <td>longer_run</td>
+      <td>0.862</td>
+      <td>500</td>
+      <td>0.165</td>
+      <td>0.168</td>
+      <td>1.02</td>
+      <td>2.27</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>19 June</td>
+      <td>short_run</td>
+      <td>1.08</td>
+      <td>500</td>
+      <td>4.26</td>
+      <td>3.81</td>
+      <td>0.894</td>
+      <td>-11.1</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>19 June</td>
+      <td>longer_run</td>
+      <td>6.02</td>
+      <td>500</td>
+      <td>3.53</td>
+      <td>2.08</td>
+      <td>0.59</td>
+      <td>-11</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>short_run</td>
+      <td>2.02</td>
+      <td>500</td>
+      <td>2.23</td>
+      <td>1.67</td>
+      <td>0.748</td>
+      <td>-14.2</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>short_run_2</td>
+      <td>1.57</td>
+      <td>500</td>
+      <td>1.05</td>
+      <td>0.987</td>
+      <td>0.938</td>
+      <td>-3.86</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>20-22 June</td>
+      <td>long_run</td>
+      <td>3</td>
+      <td>500</td>
+      <td>0.948</td>
+      <td>0.911</td>
+      <td>0.961</td>
+      <td>-0.984</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June, day</td>
+      <td>short_run</td>
+      <td>1.02</td>
+      <td>500</td>
+      <td>1</td>
+      <td>1.16</td>
+      <td>1.16</td>
+      <td>16.7</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June, day</td>
+      <td>longer_run</td>
+      <td>1.44</td>
+      <td>500</td>
+      <td>1.13</td>
+      <td>1.28</td>
+      <td>1.13</td>
+      <td>6.68</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>short_run</td>
+      <td>1.03</td>
+      <td>495</td>
+      <td>1.11</td>
+      <td>1.08</td>
+      <td>0.975</td>
+      <td>-1.87</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>longer_run</td>
+      <td>2.01</td>
+      <td>495</td>
+      <td>1.12</td>
+      <td>1.01</td>
+      <td>0.902</td>
+      <td>-4.47</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>22 June</td>
+      <td>long_run</td>
+      <td>9.79</td>
+      <td>495</td>
+      <td>0.76</td>
+      <td>0.633</td>
+      <td>0.832</td>
+      <td>-2.55</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>short_run</td>
+      <td>0.988</td>
+      <td>495</td>
+      <td>0.202</td>
+      <td>0.215</td>
+      <td>1.06</td>
+      <td>11.4</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>longer_run</td>
+      <td>1.99</td>
+      <td>495</td>
+      <td>0.214</td>
+      <td>0.241</td>
+      <td>1.13</td>
+      <td>7.74</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>23 June</td>
+      <td>long_run</td>
+      <td>7.83</td>
+      <td>495</td>
+      <td>0.557</td>
+      <td>0.605</td>
+      <td>1.09</td>
+      <td>1.48</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>25 June</td>
+      <td>long_run</td>
+      <td>3.11</td>
+      <td>495</td>
+      <td>1.57</td>
+      <td>1.49</td>
+      <td>0.949</td>
+      <td>-2.05</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>26 June, 530 V</td>
+      <td>resist_530V_drift_1200V</td>
+      <td>4.18</td>
+      <td>530</td>
+      <td>2.16</td>
+      <td>0.896</td>
+      <td>0.414</td>
+      <td>-32.2</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>27 June</td>
+      <td>long_run_resist_490V_drift_1000V</td>
+      <td>2.35</td>
+      <td>490</td>
+      <td>1.13</td>
+      <td>1.13</td>
+      <td>1</td>
+      <td>-0.1</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>28 June</td>
+      <td>long_run_p2_det1_sanity_check</td>
+      <td>7.55</td>
+      <td>490</td>
+      <td>1.13</td>
+      <td>1.14</td>
+      <td>1.01</td>
+      <td>0.231</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>17 June</td>
+      <td>longer_run</td>
+      <td>2.01</td>
+      <td>500</td>
+      <td>0.907</td>
+      <td>1.39</td>
+      <td>1.53</td>
+      <td>22.1</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>17 June</td>
+      <td>long_run</td>
+      <td>7.75</td>
+      <td>500</td>
+      <td>1.78</td>
+      <td>1.87</td>
+      <td>1.05</td>
+      <td>0.783</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>18 June</td>
+      <td>short_run</td>
+      <td>2.05</td>
+      <td>500</td>
+      <td>1.18</td>
+      <td>1.11</td>
+      <td>0.943</td>
+      <td>-3.36</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>18 June</td>
+      <td>longer_run</td>
+      <td>0.862</td>
+      <td>500</td>
+      <td>1.1</td>
+      <td>1.04</td>
+      <td>0.946</td>
+      <td>-7.08</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>19 June</td>
+      <td>short_run</td>
+      <td>1.08</td>
+      <td>500</td>
+      <td>2.1</td>
+      <td>2.12</td>
+      <td>1.01</td>
+      <td>1.44</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>19 June</td>
+      <td>longer_run</td>
+      <td>6.02</td>
+      <td>500</td>
+      <td>2.13</td>
+      <td>2.44</td>
+      <td>1.15</td>
+      <td>2.1</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>short_run</td>
+      <td>2.02</td>
+      <td>500</td>
+      <td>3.03</td>
+      <td>3.06</td>
+      <td>1.01</td>
+      <td>0.8</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>short_run_2</td>
+      <td>1.57</td>
+      <td>500</td>
+      <td>3.01</td>
+      <td>3.02</td>
+      <td>1</td>
+      <td>-0.107</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20-22 June</td>
+      <td>long_run</td>
+      <td>3</td>
+      <td>500</td>
+      <td>2.99</td>
+      <td>2.98</td>
+      <td>0.997</td>
+      <td>-0.0081</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>short_run</td>
+      <td>1.03</td>
+      <td>495</td>
+      <td>2.55</td>
+      <td>2.62</td>
+      <td>1.03</td>
+      <td>2.65</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>longer_run</td>
+      <td>2.01</td>
+      <td>495</td>
+      <td>2.63</td>
+      <td>2.65</td>
+      <td>1.01</td>
+      <td>0.394</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>22 June</td>
+      <td>long_run</td>
+      <td>9.79</td>
+      <td>495</td>
+      <td>2.67</td>
+      <td>2.68</td>
+      <td>1</td>
+      <td>0.0306</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, night</td>
+      <td>short_run</td>
+      <td>1.03</td>
+      <td>495</td>
+      <td>0.7</td>
+      <td>0.605</td>
+      <td>0.865</td>
+      <td>-15.7</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, night</td>
+      <td>longer_run</td>
+      <td>1.99</td>
+      <td>495</td>
+      <td>0.59</td>
+      <td>0.481</td>
+      <td>0.816</td>
+      <td>-11.3</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>26 June, night</td>
+      <td>long_run</td>
+      <td>4.28</td>
+      <td>495</td>
+      <td>0.84</td>
+      <td>0.816</td>
+      <td>0.972</td>
+      <td>0.0874</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>short_run</td>
+      <td>0.987</td>
+      <td>495</td>
+      <td>7.63</td>
+      <td>7.6</td>
+      <td>0.996</td>
+      <td>-0.381</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>longer_run</td>
+      <td>1.99</td>
+      <td>495</td>
+      <td>7.56</td>
+      <td>7.38</td>
+      <td>0.976</td>
+      <td>-1.2</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>26 June, night</td>
+      <td>long_run</td>
+      <td>4.28</td>
+      <td>495</td>
+      <td>7.25</td>
+      <td>6.96</td>
+      <td>0.96</td>
+      <td>-1</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>short_run</td>
+      <td>0.988</td>
+      <td>495</td>
+      <td>1.71</td>
+      <td>1.49</td>
+      <td>0.868</td>
+      <td>-15.8</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>longer_run</td>
+      <td>1.99</td>
+      <td>495</td>
+      <td>1.44</td>
+      <td>1.01</td>
+      <td>0.703</td>
+      <td>-19.8</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>23 June</td>
+      <td>long_run</td>
+      <td>7.83</td>
+      <td>495</td>
+      <td>0.402</td>
+      <td>0.181</td>
+      <td>0.452</td>
+      <td>-10.7</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>24 June</td>
+      <td>short_run</td>
+      <td>1.04</td>
+      <td>495</td>
+      <td>0.169</td>
+      <td>0.136</td>
+      <td>0.809</td>
+      <td>-21.5</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>24 June</td>
+      <td>long_run</td>
+      <td>5.96</td>
+      <td>495</td>
+      <td>0.131</td>
+      <td>0.129</td>
+      <td>0.983</td>
+      <td>-0.0678</td>
+    </tr>
+  </tbody>
+</table>
+<p>Every chamber sub-run is in <a href="results/per_run_currents.csv">per_run_currents.csv</a>. Scripts: extract.py, analyse.py, make_report.py.</p></body></html>

@@ -1,0 +1,195 @@
+{
+ "zero_readings": [
+  {
+   "run": "mx17_det1_det2_short_6-18-26",
+   "subrun": "short_run",
+   "ch": "3:3",
+   "n": 3,
+   "I0_uA": 0.00495
+  },
+  {
+   "run": "mx17_det1_det2_short_6-18-26",
+   "subrun": "short_run",
+   "ch": "3:4",
+   "n": 3,
+   "I0_uA": 0.00645
+  },
+  {
+   "run": "mx17_det2_det3_weekend_6-20-26",
+   "subrun": "resist_455V_drift_1000V",
+   "ch": "3:3",
+   "n": 3,
+   "I0_uA": 0.0039
+  },
+  {
+   "run": "mx17_det2_det3_weekend_6-20-26",
+   "subrun": "resist_455V_drift_1000V",
+   "ch": "3:4",
+   "n": 3,
+   "I0_uA": 0.00545
+  },
+  {
+   "run": "mx17_det3_ArIso_Test_6-16-26",
+   "subrun": "run",
+   "ch": "3:0",
+   "n": 3,
+   "I0_uA": 0.0073
+  },
+  {
+   "run": "mx17_det4_day_6-24-26",
+   "subrun": "short_run",
+   "ch": "3:4",
+   "n": 3,
+   "I0_uA": 0.00285
+  },
+  {
+   "run": "mx17_det6_det7_hv_scan_6-26-26",
+   "subrun": "resist_det6_495V_det7_495V_drift_700V",
+   "ch": "3:3",
+   "n": 3,
+   "I0_uA": 0.0013
+  },
+  {
+   "run": "mx17_det6_det7_hv_scan_6-26-26",
+   "subrun": "resist_det6_495V_det7_495V_drift_700V",
+   "ch": "3:4",
+   "n": 5,
+   "I0_uA": 0.00385
+  },
+  {
+   "run": "zs_compression_test_M3_6-7-26",
+   "subrun": "ZS_M3_test",
+   "ch": "3:0",
+   "n": 3,
+   "I0_uA": 0.0069
+  }
+ ],
+ "zero_loaded_uA": [
+  0.0013,
+  0.0039,
+  0.0065
+ ],
+ "unloaded": [
+  {
+   "run": "mx17_det3_ArIso_Test_6-16-26",
+   "subrun": "run",
+   "V": 500.0,
+   "I_uA": 0.00735,
+   "hours": 18.62
+  },
+  {
+   "run": "mx17_non_and_ZS_Test_6-17-26",
+   "subrun": "run_non_zs",
+   "V": 500.0,
+   "I_uA": 0.00735,
+   "hours": 0.17
+  },
+  {
+   "run": "mx17_non_and_ZS_Test_6-17-26",
+   "subrun": "run_zs",
+   "V": 500.0,
+   "I_uA": 0.00735,
+   "hours": 0.17
+  }
+ ],
+ "lsb_uA": 5e-05,
+ "cathode_uA_per_kV": {
+  "A mx17_det1_det2_overnight_6-17-26": [
+   0.336,
+   0.337
+  ],
+  "A mx17_det1_det2_short_6-18-26": [
+   0.336,
+   0.336
+  ],
+  "A mx17_det2_det3_overnight_6-22-26": [
+   0.337,
+   0.34
+  ],
+  "A mx17_det2_det3_weekend_6-19-26": [
+   0.3385,
+   0.368
+  ],
+  "A mx17_det2_det3_weekend_6-20-26": [
+   0.337,
+   0.347
+  ],
+  "A mx17_det3_day_6-25-26": [
+   0.326,
+   0.326
+  ],
+  "A mx17_det3_det4_overnight_6-23-26": [
+   0.3333,
+   0.3333
+  ],
+  "A mx17_det3_long_run_6-25-26": [
+   0.328,
+   0.328
+  ],
+  "A mx17_det3_p2_det1_overnight_6-27-26": [
+   0.336,
+   0.336
+  ],
+  "A mx17_det3_quick_6-26-26": [
+   0.345,
+   0.345
+  ],
+  "A mx17_det3_saturday_scan_6-27-26": [
+   0.3,
+   0.343
+  ],
+  "A mx17_det3_test_6-22-26": [
+   0.337,
+   0.338
+  ],
+  "B mx17_det1_det2_overnight_6-17-26": [
+   0.003,
+   0.007
+  ],
+  "B mx17_det1_det2_short_6-18-26": [
+   0.005,
+   0.005
+  ],
+  "B mx17_det2_det3_overnight_6-22-26": [
+   0.002,
+   0.009
+  ],
+  "B mx17_det2_det3_weekend_6-19-26": [
+   0.004,
+   0.008
+  ],
+  "B mx17_det2_det3_weekend_6-20-26": [
+   0.003,
+   0.01
+  ],
+  "C mx17_det6_det7_hv_scan_6-26-26": [
+   0.3629,
+   0.3729
+  ],
+  "C mx17_det6_det7_overnight_6-26-26": [
+   0.3957,
+   0.4143
+  ],
+  "D mx17_det6_det7_hv_scan_6-26-26": [
+   0.3243,
+   0.34
+  ],
+  "D mx17_det6_det7_overnight_6-26-26": [
+   0.3314,
+   0.3386
+  ],
+  "E mx17_det3_det4_overnight_6-23-26": [
+   0.5117,
+   0.5117
+  ],
+  "E mx17_det4_day_6-24-26": [
+   0.5117,
+   0.5117
+  ]
+ },
+ "runs_without_A_to_E": [
+  "mx17_det3_new_test_zs_m3_6-17-26",
+  "zs_compression_scan_4_6-6-26",
+  "zs_compression_test_M3_6-7-26"
+ ]
+}
