@@ -1,0 +1,5 @@
+PROPOSAL, one paragraph for the section on the captures / hard pulses (public wording, 3He target only)
+
+The chambers see the same surplus. Between 3 and 16 ms after the flash, chambers A and C record 7.5 tracks per pulse that do not point back at the capsule. Geant4 gives 2.4. The ratio is 3.2 ± 0.6, and for the hard pulses in the plastics it is 2.6. The surplus tracks follow the neutron captures in time. They do not come from one visible place. Their positions and directions agree with those of the simulated tracks, which start mostly in the aluminium frames of the chambers and in the objects around them. One common cause for both is therefore consistent with the data, but we do not know this cause.
+
+Do not write that a source was found. If a page or handoff quotes "5.4 times" for these tracks, replace it by 3.2 ± 0.6.

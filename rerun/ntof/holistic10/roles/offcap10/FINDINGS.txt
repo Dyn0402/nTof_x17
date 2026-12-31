@@ -1,0 +1,61 @@
+offcap10, round 10: tracks in A and C that do not point at the capsule, 3-16 ms (31 Dec 2026)
+
+ANSWER
+There is an excess. In A + C the data have 7.48 tracks past the capsule per 7e12 protons and the hall model ROOM1231 gives 2.37.
+The ratio is 3.2 +- .3 (statistics) +- .5 (systematic), not 5.4 +- 1.3 (room10, 18 simulated tracks). About 5.1 +- 1.0 tracks per pulse are missing in Geant4.
+The excess follows the captures in time, and it does not point at one place: no compact image, and the directions look like the Geant4 mix.
+The size agrees with the hard pulses: 3.2 +- .6 for the tracks, 2.62 +- .14 (gamma10, 1-20 ms) for the pulses. If the missing hard pulses came from the Geant4 mix of places,
+3.9 further tracks would be expected. One common origin is therefore consistent. It is not proven.
+The beam pipe and floor cannot be the main source: they make hard pulses but no tracks in A or C in Geant4.
+
+per 7e12 p, 3-16 ms, |px| > 40 mm           A                 C                 A + C
+data, unrelated + 12B removed (measured)    3.09              4.70              7.79 +- .03
+ - tail of the capsule tracks               .10               .21               .31
+data past the capsule                       2.99              4.49              7.48
+Geant4 (simulated)                          .92 +- .15        1.46 +- .14       2.37 +- .20 (stat)
+data / Geant4 +- stat                       3.26 +- .52       3.08 +- .29       3.15 +- .27
+ by time, A + C: 3-5 ms 3.7+-.9 | 5-8 3.2+-.3 | 8-10 3.7+-.5 | 10-13 2.1+-.6 | 13-16 2.7+-.6   (flat: chi2 5.3 / 4)
+systematic 16 %: chambers' efficiency 4-8 %, reconstruction of these tracks 8 % (judgement), normalisation of the gun 7 %, flux 7 %, > 2 eV neutrons 6 %, beam edge 6 %, sideband 1.5 %.
+The Geant4 rate includes the reconstruction efficiency (.895 A, .842 C).
+
+A MISTAKE I MADE AND REPAIRED (my BOARD numbers 2.4-2.6 are withdrawn)
+The first photon-gun result gave 7.7 off-capsule tracks in four arms, but the full runs gave 4.9 and 7.1. I looked for the reason after seeing this.
+The gun starts at capture points of < 2 eV neutrons, but its weights contained the captures of all neutron energies. In the hall 72 % of the non-hydrogen captures come from > 2 eV neutrons.
+They were put at the wrong depth and time. Repair (fix.py): only < 2 eV weights, and the > 2 eV part (.20 +- .17 near, .49 +- .27 beyond 1.3 m, four arms) from the full runs, where it rests on 6 tracks.
+Check, four arms, < 2 eV, no efficiency:   gun             ROOM1231        older hall runs
+ within 1.3 m                              4.44 +- .16     4.35 +- .58     5.16 +- .48
+ beyond 1.3 m                              .52 +- .11      .20 +- .11      .56 +- .16
+The older runs still have the old element fault. For gamma10: src.points2() has the same normalisation; its final factors are ratios and its closure used < 2 eV only, so the effect there should be small. I did not check it.
+
+1. TIME AND TARGET
+- Off / on capsule falls slowly, from 1.4 to 1.2 in A and from 1.6 to 1.35 in C (3 to 16 ms). The off tracks thus follow the captures within about 15 %. After 26 ms the capture part is gone (< .003 per ms).
+- They are real electrons at the right time. The unrelated part is only 7 %. In A 91 % and in C 84 % of them cross the wall group that fired.
+- Even and odd runs agree. Dedicated and parasitic pulses agree within 15 % at 8-16 ms.
+- By target: NOT ANSWERED. The reconstructed production has only the 3He target. The runs without target and with B4C were taken before and have no usable tracks.
+- D is usable only from 20 ms and B has no angles, so the result rests on A and C.
+2. DIRECTION
+- Ten planes from 28 to 1000 mm, both chambers: no compact image. The largest spots hold < .6 % of the tracks (one in A, 7 sigma, .3 %, at the window). My criterion for naming a place was not met.
+- The shares (upward, sideways, edge, upper half, steep) and C / A agree with the Geant4 mix scaled by 3.15: chi2 13.7 / 13, p = .40.
+- One group carrying all the excess: objects within 1.3 m p = .77, capsule .14, posts .07, chamber frames .05. These do not exclude each other.
+  "Hall beyond 1.3 m" and "below, near" get p < .001, but from only 4 and 6 effective simulated tracks. I do not count this as an exclusion.
+3. WHERE GEANT4 MAKES SUCH TRACKS (simulated)
+- About half come from captures in the chambers, mostly aluminium frames, and mostly those of the neighbouring chambers. Hydrogen makes none.
+- Tracks per 100 hard pulses: chambers 1.21, around 1.3 m .57, posts .45, capsule .44, below .37, air .27, pipe and floor 0; hall 1.6 +- .8. Needed for the excess: about .88 +- .18.
+  Within my factor 1.5: the mix (.68) and the chambers alone (1.21). Just outside: objects within 1.3 m. Too few: posts, capsule, below, air, target holder, pipe and floor alone.
+  This table assumes that > 2 eV neutrons make hard pulses at the same places as slow ones. That is least true for the hall.
+
+CONCLUSION (inferred)
+A single place outside the set-up is not needed, and the pipe, floor, capsule or target holder alone do not fit. What fits is a general lack of capture photons, or of captures, around and in the chambers.
+The cause is still unknown. The tracks do not separate "too few captures" from "too few hard photons per capture".
+
+LEAST SURE OF: the > 2 eV part (6 tracks) and the efficiency for inclined tracks. If all > 2 eV weights of the gun were right, the ratio would be 2.4; ROOM1231 alone (A + C 1.2 +- .3) would give 6.
+OPEN: the target dependence of the tracks, and tracks inside |px| < 40 mm, where the data are also 1.8 times Geant4 (the diffuse part continues under the capsule).
+
+TESTS AND CHOICES. Criteria written before looking (BOARD). Tests: 5 sidebands, 6 distributions x 2 chambers, 10 planes x 2 chambers, 8 source hypotheses, 1 template fit (dropped: too few simulated tracks).
+After seeing data: time window of the tracks, tail correction, coarser cells, the six shares, and the < 2 eV repair, which raised the ratio from 2.4 to 3.15.
+One slip: data2.py first wrote two files into holistic4/captrk. I moved them here; nothing was overwritten.
+
+FILES (/media/ucla/work/ntof_pass2/holistic10/offcap10/)
+fig1_time.png (table1.csv), fig2_direction.png (dist.csv), fig3_source.png (hard_tracks.csv); closure.csv, hyp.csv, dirs.csv, peaks.csv
+Order: data1.py, data2.py, img1/img2.py, room1.py, mysrc.py + g4.sh (8 runs, 18 M captures), sim2.py, copy simtracks.parquet to simtracks_uncorrected.parquet, fix.py, cmp1.py, hyp.py, dirs.py, hard.py, figs.py
+Raw Geant4 runs and the large data tables are deleted; they can be made again with these scripts.

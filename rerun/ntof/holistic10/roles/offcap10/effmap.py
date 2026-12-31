@@ -1,0 +1,9 @@
+"""effmap.py -- relative efficiency of A, C in cells of position on the strips (40 mm), from late 12B tracks on the capsule: data / Geant4 (simb12, smeared), normalised to 1 on average; also off/on of 12B in data and Geant4 (the tail) -> effmap.csv"""
+import os,sys,numpy as np,pandas as pd; ME='/media/ucla/work/ntof_pass2/holistic10/offcap10/'; q=pd.read_parquet(ME+'sample.parquet',filters=[('late','=',1)]); os.chdir('/media/ucla/work/ntof_pass2/holistic4/captrk'); sys.path[:0]=['.','/home/dylan/PycharmProjects/nTof_x17']; from sept26_prelim_analysis import capsule_b12 as B
+b=pd.read_parquet('simb12.parquet'); print(b.columns.tolist(),len(b)); LFIT=pd.read_csv(ME+'data1.csv').drop_duplicates(['arm','cls','sel']); O=[]; XB=np.arange(-200,201,40.)
+for i,a in((2,'A'),(3,'C')):
+    e=b[b.arm==i].sort_values('own_p',ascending=False).drop_duplicates(['job','seed','event']); r=B.resid(a); j=np.random.default_rng(1).integers(0,len(r),len(e)); r=r.iloc[j]; x=e.um.to_numpy()+r.du.to_numpy() if 'um' in e else e.u.to_numpy(); tx=e.tu.to_numpy()+r.dtu.to_numpy(); y=e.vm.to_numpy()+r.dv.to_numpy(); ty=e.tv.to_numpy()+r.dtv.to_numpy(); px=x-239.6*tx; px-=np.median(px); ok=(abs(tx)<.5)&(abs(ty)<.5)&(abs(x)<200)&(abs(y)<200)
+    s=LFIT[(LFIT.arm==a)].set_index(['cls','sel']).b12; print(a,'12B off/on: data',(s['ded','off']/s['ded','on']).round(4),(s['par','off']/s['par','on']).round(4),'Geant4',(ok&(abs(px)>40)).sum()/(ok&(abs(px)<=40)).sum())
+    d=q[(q.arm==a)&~q.off]; on=ok&(abs(px)<=40); h=np.histogram(d.x_local,XB,weights=d.W)[0]; g=np.histogram(x[on],XB)[0]; hy=np.histogram(d.y_local,XB,weights=d.W)[0]; gy=np.histogram(y[on],XB)[0]
+    for ax,u,v in(('x',h,g),('y',hy,gy)): R=(u/u.sum())/(np.maximum(v,1)/v.sum()); print(a,ax,R.round(2),'n G4',v); O+=[dict(arm=a,ax=ax,lo=XB[k],eff=R[k],n=v[k]) for k in range(10)]
+pd.DataFrame(O).to_csv(ME+'effmap.csv',index=False)

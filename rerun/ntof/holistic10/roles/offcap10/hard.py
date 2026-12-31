@@ -1,0 +1,16 @@
+"""hard.py -- for every source group: hard plastic pulses (3-7 MeV, eight bars) and off-capsule tracks (A + C) at 3-16 ms per 7e12 protons from the same photon-gun runs, and what the unexplained hard pulses would give in tracks if they came from that group -> hard_tracks.csv"""
+import sys,os,glob; ME='/media/ucla/work/ntof_pass2/holistic10/offcap10/'; os.chdir('/media/ucla/work/ntof_pass2/holistic10/gamma10'); sys.path[:0]=[ME,'.']; import numpy as np,pandas as pd,uproot,src; from ntof_calorimetry import scint_cal as sc; import sim2; src.T=sim2.R[:-4]
+P=src.points2('3he'); P=P.assign(arm=0,u=0.,v=0.,tu=0.,tv=0.); O=[]; F=[f for f in sorted(glob.glob(sim2.R+'b_3he_?_1[1-4]_clu.root')) if 'Run Summary' in open(f.replace('_clu.root','.log')).read()]; r=np.random.default_rng(4); NR=6
+for f in F:
+    x=uproot.open(f)['clu'].arrays(['ev','p','arm'],library='np'); q=np.load(f.replace('b_3he','src_3he').replace('_clu.root','.npz'))
+    for a in range(4):
+        for b in(0,1):
+            k=np.flatnonzero((x['arm']==a)&(x['p'][:,b]>1.5)); e=x['p'][k,b].astype(float); n='DBAC'[a]+str(b+1)
+            for _ in range(NR): E=sc.plastic_MeV(sc.smear_mV(e,n,r,period='pre'),n,period='pre')[0]; m=(E>3)&(E<7); ev=x['ev'][k][m]; O.append(pd.DataFrame(dict(w=q['w'][ev]/len(F)/NR,pt=q['pt'][ev],t=q['t'][ev]/1e6,a=a)))
+h=pd.concat(O); h=h[h.t.between(3,16)]
+# group of a capture point: as sim2.finish; chambers counted together (own and neighbour depend on the arm of the track)
+S=pd.read_parquet(ME+'simtracks.parquet'); nc=P.name.str.contains('GasFrame|WindowFlange|SupportPlate|PCB|Drift|Mesh|Micromesh|Kapton|Mylar|AmpGas|Window'); D=np.sqrt(P.x**2+P.y**2+P.z**2); cap=P.name.str.startswith('He3Cap')
+g=np.select([cap,P.reg==0,nc,P.reg==5,P.name=='World',P.reg==6,P.y<-250,D<1300],['capsule','target holder','chambers','posts, frames','air','pipe, floor','below, near','around, < 1.3 m'],'hall, > 1.3 m')
+h['G']=g[h.pt]; Pt=sim2.src.points2('3he',False,True); h['w']*=np.divide(Pt.W,P.W,out=np.zeros(len(P)),where=P.W>0).to_numpy()[h.pt] if hasattr(Pt.W,'x') else np.divide(Pt.W.to_numpy(),P.W.to_numpy(),out=np.zeros(len(P)),where=P.W.to_numpy()>0)[h.pt]; hal=S.set=='halo'; print('halo off tracks A+C',S.wt[hal&S.off&(S.arm>1)&S.t.between(3,16)].sum()); S=S[~hal].copy(); S['G']=g[S.pt]; s=S[S.arm.isin([2,3])&S.off&S.t.between(3,16)]; er=lambda d,c:np.sqrt((d.groupby(['G','pt'])[c].sum()**2).groupby('G').sum()); tot=310.136; print('hard, < 2 eV points, before scaling to the full run 310:',h.w.sum()); h['w']*=tot/h.w.sum(); T=pd.DataFrame(dict(hard=h.groupby('G').w.sum(),e_hard=er(h,'w'),off=s.groupby('G').wt.sum(),e_off=er(s,'wt'))).fillna(0); T.loc['all']=[T.hard.sum(),(T.e_hard**2).sum()**.5,T.off.sum(),(T.e_off**2).sum()**.5]
+T['tracks per 100 hard']=100*T.off/T.hard; T['err']=T['tracks per 100 hard']*np.hypot(T.e_hard/T.hard,T.e_off/T.off)
+H=pd.read_csv('/media/ucla/work/ntof_pass2/holistic10/refroom10/hard_time.csv').query("target=='3He'"); lo,hi=np.maximum(H.lo,3),np.minimum(H.hi,16); fr=np.clip(np.log(hi/lo)/np.log(H.hi/H.lo),0,1).where(hi>lo,0); d=(H.data*fr).sum(); print('hard pulses data 3-16 ms',d,'ROOM1231 with weights',(H.g4*fr).sum()); T['tracks if all missing hard']=(d-T.hard['all'])*T['tracks per 100 hard']/100; T.to_csv(ME+'hard_tracks.csv'); print(T.round(3).to_string())
