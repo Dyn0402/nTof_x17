@@ -1,0 +1,66 @@
+[
+{
+"id": "gain-drop",
+"quantity": "Loss of gas gain after many hours of beam, against a rested chamber",
+"value": "20 % (17–21) in A, 16 % (15–17) in C, 16 % (14–18) in D",
+"status": "info",
+"anchor": "gain-seen",
+"kind": "measured",
+"refereed": false,
+"source": "rerun/ntof/results_page/export_gain.py"
+},
+{
+"id": "gain-rest",
+"quantity": "Time constant of the recovery without beam",
+"value": "10 h (6–12) in A, 6 h (4–8) in C, 4 h (3–4) in D",
+"status": "info",
+"anchor": "gain-model",
+"kind": "measured",
+"refereed": false,
+"source": "rerun/ntof/results_page/export_gain.py"
+},
+{
+"id": "gain-load",
+"quantity": "Time constant of the loss with full beam",
+"value": "1.7 h in A, 1.5 h in C, 1.0 h in D",
+"compare": "faster than the recovery, as for a surface that charges up",
+"status": "info",
+"anchor": "gain-model",
+"kind": "measured",
+"refereed": false,
+"source": "rerun/ntof/results_page/export_gain.py"
+},
+{
+"id": "gain-corr",
+"quantity": "Corrected charge of the ¹²B electrons while the gain changes by 7–8 %",
+"value": "constant within 0.2 %",
+"compare": "constant",
+"status": "agrees",
+"anchor": "gain-use",
+"kind": "measured",
+"refereed": false,
+"source": "rerun/ntof/results_page/export_gain.py"
+},
+{
+"id": "gain-offset",
+"quantity": "¹²B electrons in the beam against muons in the first two hours after it, same place and angle (A, C)",
+"value": "about 22 % less charge",
+"compare": "nearly equal expected",
+"status": "open",
+"anchor": "gain-open",
+"kind": "measured",
+"refereed": false,
+"source": "rerun/ntof/results_page/export_gain.py"
+},
+{
+"id": "gain-spot",
+"quantity": "Run-to-run movement of the centre of the ¹²B image, 95 % limit",
+"value": "< 0.15 mm (A), < 0.09 mm (C), < 0.16 mm (D)",
+"compare": "no movement",
+"status": "info",
+"anchor": "gain-spot",
+"kind": "measured",
+"refereed": false,
+"source": "rerun/ntof/results_page/export_gain.py"
+}
+]
