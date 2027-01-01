@@ -1,0 +1,8 @@
+import json,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+t=json.load(open('trackfin.json'))['all off']; e=json.load(open('early.json'))['3He']; f=lambda fn,m,tag:pd.read_csv(fn).query("mode==@m and arms=='all arms' and tag==@tag and E=='0-99'").iloc[0]; P=['P nb','P op','W nb','W op']
+S=[('one photon, 5.5-9.5 MeV','sim_onen.csv','onen',(.69,.00)),('iron','sim_fe.csv','fe',(.76,.15)),('aluminium','sim_clal.csv','al',(1.13,.26)),('chlorine','sim_clal.csv','cl',(1.89,.69))]; R=[]
+for n,fn,m,o in S: h=f(fn,m,'hard 3-7'); k=f(fn,m,'off'); R.append(dict(source=n,hard=h['all'],e_hard=sum(h['e '+p]**2 for p in P)**.5,coinc10_hard=o[0],tracks=k['P nb'],e_tracks=k['e P nb'],coinc10_tracks=o[1]))
+R=pd.DataFrame(R); R.to_csv('fig2_sources.csv',index=False); fig,ax=plt.subplots(1,2,figsize=(9.5,3.9),sharey=True); y=range(len(R))
+for a,c,d,ed,ti in((ax[0],'hard',e['missing'],e['em'],'Pulses of 3-7 MeV: all partners'),(ax[1],'tracks',t['missing'],t['e_mis'],'Tracks off the capsule: neighbour plastics')):
+    a.axvspan(d-ed,d+ed,color='#c0392b',alpha=.25,lw=0,label='not explained part of the data'); a.errorbar(R[c],y,xerr=R['e_'+c],fmt='o',color='#1f4e9c',label='Geant4, this work'); a.plot(R['coinc10_'+c],y,'x',color='#777',label='Geant4, coinc10'); a.set_title(ti,fontsize=9.5); a.set_xlabel('per 100'); a.set_yticks(list(y),R.source); a.set_xlim(-.05,None); a.spines[['top','right']].set_visible(False)
+ax[0].set_ylim(-.5,4.6); ax[0].legend(frameon=False,fontsize=8,loc='upper left'); fig.tight_layout(); fig.savefig('fig2_sources.png',dpi=150); print(R.round(2).to_string())

@@ -1,0 +1,77 @@
+ROLE refcoinc10 -- referee of coinc10 (partner pulses of the missing early pulses and tracks)          1 January 2027
+INTERNAL. M measured, S simulated (own Geant4 11.4.3, ROOM1231 geometry), I inferred, R read. Shares are partner pulses in another arm per 100 tags, accidentals removed. Order of targets none / B4C / 3He.
+
+VERDICT
+ A. The measured partner shares are right, and the failed control is explained. The missing hard pulses with 3He have 1.90 +- .08 partners per 100 (coinc10 1.86 +- .10). USE 1.9 +- .1.
+ B. "Capture cascade": UNDECIDED (preferred, not shown). The strongest argument of coinc10 is wrong: a single photon from the frames does not give .00 but .69 +- .13 neighbour plastics per 100 off-capsule tracks.
+    The missing tracks have .92 +- .09. The difference is 1.5 sigma. WITHDRAW the track argument.
+    What remains: near single photons are excluded for the hard pulses (.70 +- .03 on average, 1.05 +- .05 above 7.5 MeV, against 1.9). Near plus outside single photons fit the partners; only the single spectrum speaks against them.
+ C. Near or far: the off-capsule tracks come mostly from near (within .6 m). Undecided for the hard pulses.
+ D. Chlorine: NOT SHOWN. It still fits best. The statement that Fe, Cu and Al are excluded by the tracks by more than 5 sigma is wrong. Cables can hold at most about a quarter of the chlorine needed.
+
+TABLE
+ quantity                                                        | coinc10            | here                      | kind | verdict, value to use
+ partners of early hard pulses, 3He, raw                         | 1.67 +- .02        | 1.73 +- .02               | M    | confirmed
+ the same, 12B and cosmics removed                               |                    | 1.70 +- .02               | M    |
+ missing hard pulses, 3He                                        | 1.86 +- .10        | 1.90 +- .08               | M/S  | confirmed, 1.9 +- .1
+ missing hard pulses, no target                                  | 2.66 +- .54        | 2.65 +- .62               | M/S  | confirmed
+ off-capsule tracks, neighbour plastics, captures                | .78 +- .03         | .80 +- .03                | M    | confirmed
+ one photon, near, the same                                      | .00                | .69 +- .13 (33 of 4260)   | S    | REFUTED, .7 +- .15
+ explained captures, the same                                    | .20 +- .04         | .30 +- .25 direct, .54 +- .12 with the one-photon part | S, I | use .2-.6
+ missing off-capsule tracks                                      | 1.05 +- .12        | .92 +- .09                | I    | use .9 +- .15
+ one photon, near, hard pulses                                   | .0-.7              | .41 / 1.05 (5.5-7.5 / 7.5-9.5 MeV) | S | use up to 1.1
+ iron near: hard pulses / tracks                                 | .76 / .15          | 1.23 +- .10 / 1.03 +- .37 | S    | changed
+ aluminium near: hard / tracks                                   | 1.13 / .26         | 1.25 +- .11 / .34 +- .25  | S    | agrees
+ chlorine near: hard / tracks                                    | 1.89 / .69         | 1.83 +- .13 / .8 +- .8    | S    | agrees (tracks: no power)
+ late 12B sample, partners per 100 hard tags                     | 3.05 on .20-.58    | 2.44 on 2.6               | M/S  | control repaired
+
+1. THE LATE PARTNERS (26-79 ms, 131 000 tags, runs 224570 and 224600)
+ - Cosmic muons are about a fifth (M). Beam-off runs 224678-686, 2576 s: 18.5 tags per s, 4.27 partners per s. That is .5 / .8 / 1.2 partners per 100 late tags at 46 / 58 / 72 ms. Without them 2.32 +- .05 remain, flat in time.
+   coinc10 wrote that cosmics explain the rest. They do not.
+ - The remaining partners fall with 26.5 +- 1.2 ms, like the tags (24.2; 29 ms for the tags with an own-wall pulse after 40 ms). They belong to the 12B-like activity (M).
+ - They are electrons that cross two arms. Half of their neighbour plastics are above 2 MeV (early: 14 %), and the wall pulses sit at .5 MeV. Simulated 12B born in the bars gives 6.2 partners per 100 tags, 12B born in the capsule .17 (S).
+ - The mixture can be measured without the partners. 67 % of the late tags have a pulse in their own wall (99.7 % for the capsule, 19 % for the bars, S). This gives 40 % bar-like tags and predicts 2.6 partners; 2.44 are measured.
+   The partners alone give 37 +- 2 %. Nine numbers with capsule, bars and liquids as sources: chi2 15.3 for 7 (p .03). Bars and liquids are not separated.
+   coinc10 used the simulated 12B atoms, which put only about 6 % into the bars. The simulated response was right and the mixture was wrong.
+ - OPEN: this needs roughly ten times more such decays in the counters than the 9 (bars) and 14 (liquids) 12B atoms per 7e12 protons of room10. I do not know why. Part of the tags without own wall may be photons.
+ - Not instrumental (M): time peak +- 3 ns as for cosmics; no single channel pair stands out (144 pairs against their rotated pairs, largest 1.4 sigma with 15 % geometry). The pairs that are high are neighbours in space (A2-D1, C2-B1).
+   Late tracks that point at the capsule are single electrons. They have .02 neighbour plastics per 100, simulated .020 +- .006. Cross-talk is below .03 per 100 tags.
+
+2. THE SAME IN THE EARLY SAMPLE (1-20 ms, 3He, 1.57 million tags)
+ - Cosmics: .4 % of the partners, .08 per pulse. 12B-like: 4.8 % of the tags and 6.4 % of the partners, 1.33 of 20.9 partners per pulse. Without target 1.7 % and 5 %.
+ - The share does not rise with time: 1.75, 1.76, 1.71, 1.73 in 1-3, 3-6, 6-11, 11-20 ms. A constant activity would make it rise.
+ - More crossing electrons of the late kind, not seen as 12B, are limited by the neighbour plastics above 2.5 MeV (.062 +- .004 measured, .22 late). If the cascades give what Cl and the known materials give, the missing share falls to about 1.8.
+   If no cascade photon ever gave such a pulse, it falls to about 1.6. Both stay above the near single photon.
+
+3. CONTROLS
+ - 12B electrons pointing at the capsule: neighbour plastics .02 on .020 +- .006, walls .10-.14 on .085 +- .014. Passed.
+ - Hydrogen, 2.22 MeV: partners per 100 hydrogen pulses .17 +- .12 (plastics) and .06 +- .12 (walls) with 3He; .43 +- .14 and .28 +- .16 without target. It rests on an exponential for the rest of the spectrum. Passed with 3He, weak without target.
+ - Aluminium cascade in the capsule, tracks pointing at it, sideband removed: neighbour plastics .25 +- .04 measured, .55 +- .12 simulated; walls .23 +- .04 and .45 +- .10. At 2.1-2.4 sigma the data have FEWER partners, not more. Borderline, with a strong sideband (30 %).
+   Opposite arms cannot be used there, because crossing particles are not flat in the sideband.
+ - 28Al: no result. The late pulses of 1-2.4 MeV do not split into 29 ms plus a constant.
+
+4. SINGLE PHOTONS AND TRACKS
+ - Mechanism (S, 14 events looked at one by one): a pair or Compton electron goes into one arm and its partner electron or the scattered photon into the next.
+ - Why .00 before (I): from my rate of 2 to 3 tracks per 10 000 photons, the library had some 20 to 40 off-capsule tracks per photon energy, where .2 events were expected. The bootstrap over points cannot give an error when no event was seen.
+   The same holds for the one-photon part of Fe, Cu, Ni, Mn and Al.
+ - The other three groups of the tracks also look like single photons or iron. Data: opposite plastics 1.3, neighbour walls 2.5, opposite walls 4.2. One photon near: .45 +- .11, 2.3 +- .25, 2.6 +- .3. Iron .25 +- .18, 2.3 +- .6, 4.0 +- 1.1.
+ - One photon from .6-1.3 m gives 22 +- 5 opposite walls per 100 tracks. Therefore at most about a fifth of the off-capsule tracks come from there if they are single photons (I).
+ - Combination: near photons (9 MeV, 80 %) plus outside photons (8 MeV) have chi2 10.4 for the 9 partner numbers (R, fitmono.csv of coinc10) and fail the single spectrum (27 for 5). That spectrum uses the low wall bands, which coinc10 calls its least sure input.
+   So the cascade rests on one argument instead of three.
+
+5. CHLORINE NEAR THE FRAMES (needed: 7-10 kg at the frames or 29-150 kg at 1 m, R)
+ - Cables in the model from photos: 4.2 kg within .6 m, 57 kg within 1.3 m (R, mass +- 50 %). Jackets are 28 % of it. If all jackets were PVC: .5 kg of chlorine at the frames and 6.3 kg farther out, that is 5 % plus 4-22 % of the need.
+   If all plastic of the near cables were PVC, 1.0 kg. Round 4 found 154 of the 823 pulses for PVC jackets on all cables, the same size. The model assumes halogen-free jackets; no document on our side says which cables were used.
+ - PVC spacers of the walls: two small ones per wall, fewer than 10 triggers (R). Tape on the plastics: material not documented; chlorine on the counters refuted in round 4 (R). PVC in the target specification is a gasket of the spallation target, far away.
+ - No photo or document shows a PVC pipe or sheet near the set-up. Chlorine can be a part, not the explanation, unless an undocumented object exists.
+
+CRITERIA (CRITERIA.txt, written first): K1 not met as written (remainder above Geant4), then explained with the bars, an addition after seeing data. K2, K3, K4 passed. K5 FAILED (limit .20 exceeded). K6 b passed, c borderline, a not possible.
+ After the first result for single photons (.36 +- .14, 12 events) I wrote a second criterion and made a new run with 15 million photons: difference 1.5 sigma where 3 were asked.
+TESTS: about 15 comparisons. Chosen after seeing data: bars and liquids as late sources, own-wall fraction, energy bound at 2.5 MeV (2 MeV is too coarse and would allow 1.0), runs for Fe, Al, Cl.
+LEAST SURE OF: (a) why the counters hold so many 12B-like decays; (b) the explained share of the tracks (.2-.6), because direct runs have only 650 tracks; (c) iron, 1.23 here against .76: other points, not resolved;
+ (d) capture points are those of the known materials, and the missing source may sit elsewhere; (e) the size of the missing part (.68 +- .06, tracks 3.2 +- .6) is an input.
+REPAIR for coinc10/FINDINGS: points 1, 4, 5, 8, 9 and "Cosmics explain the rest". Its cause (3), a prompt source of single photons, is not removed from the list; it must come partly from outside and does not fit the single spectrum.
+
+SCRIPTS fetch.py, lib10.py, cos.py, beam.py, tau.py, tauw.py, look.py, early.py, hardp.py, hyd.py, al28.py (no result), mixb.py, trklate.py, split.py, split2.py, ontrk.py, capc.py, src.py, job.sh / job2.sh, sim.py, mech.py, trackfin.py, figs.py, fig2.py
+FIGURES fig1_time.png (fig1_time.csv), fig2_sources.png (fig2_sources.csv). TABLES beam_*.json, cos.json, early.json, mixb.json, trackfin.json, split.csv, sim_*.csv
+RAW pulse lists and Geant4 output deleted; remade with fetch.py and job.sh.
