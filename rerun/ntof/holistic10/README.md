@@ -11,6 +11,7 @@ Follows `../holistic9`. Each role has `roles/<role>/FINDINGS.txt`; full work fol
 | `gamma10`, refereed by `refcap10` (1.83 / 2.11 / 2.62) | Photon spectra after a capture, from measured lines | Hard pulses 3–7 MeV, data / Geant4 **1.86 ± 0.15 / 2.09 ± 0.16 / 2.62 ± 0.14** (none / B₄C / ³He); not explained 43 ± 11 / 56 ± 10 / 68 ± 6 % |
 | `room10`, part 2 | Neutron library G4LIB1231 (500 jobs, 940 core-hours) | Confirms the capture tracks (1.17 ± 0.23). Second tracks from captures 0.74 ± 0.11 of Geant4 |
 | `offcap10`, refereed by `refcap10` | Early tracks that miss the capsule, 3–16 ms, ³He | 7.5 per pulse in A + C, Geant4 2.4 ± 0.2: ratio 3.2 ± 0.6. They follow the captures in time and point at no single place. Scattered capsule electrons are at most 0.7 of them |
+| `coinc10` (not refereed, `refcoinc10` running) | Partner pulses of the hard pulses and of the tracks that miss the capsule | The missing part has 1.86 ± 0.10 partners per 100 hard pulses, explained captures 1.25 ± 0.10: looks like capture cascades, chlorine near the frames preferred but not shown. **The control with late ¹²B failed** (3.05 ± 0.17 measured, 0.2 to 0.6 simulated), so do not quote this yet |
 
 ## Traps
 - **Geant4 11.2.1 (LCG_106) picks the wrong element for thermal captures in mixed materials** (concrete: H 0.31 instead of 0.42; Al alloy: Mn 0.02 instead of 0.12). ROOM1227 has it: hard pulses 5 % and ²⁸Al 6–10 % too high. Use 11.4.1 (LCG_110).

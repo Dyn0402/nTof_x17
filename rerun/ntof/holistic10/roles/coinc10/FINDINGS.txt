@@ -1,0 +1,61 @@
+ROLE coinc10 -- are the missing hard pulses and off-capsule tracks capture cascades or single photons?          1 January 2027
+INTERNAL. Order none / B4C / 3He. M measured, S simulated, I inferred, R read. Shares are partner pulses in ANOTHER arm per 100 tags, accidentals removed. Tag: plastic pulse of 3-7 MeV, 1.01-20 ms. nb = neighbour arm, op = opposite arm.
+Partner groups: plastic > .5 MeV, wall > .3 MeV. Near = frames, walls, chambers within .6 m. Mid = capture points at .6-1.3 m. Shell = 110 random places at .5-1.3 m. h1 = hall 1.3-3 m.
+
+ANSWER
+ 1. The missing part is a cascade. (M / S) The missing hard pulses with 3He have 1.86 +- .10 partners per 100. Single photons of 4-8 MeV from the frames have .0-.7. The simulated explained captures have 1.25 +- .10.
+    The missing pulses do not have fewer partners than ordinary captures, they have more. Without target 2.7 +- .5, B4C 2.4 +- .3: same result with less precision.
+ 2. The same without simulated partners (only the time dependence of data/Geant4 is used): missing 1.93 +- .08 with 3He. Without target this method has no power.
+ 3. Restriction: one photon of 7-9 MeV from OUTSIDE the arms also makes partners (2-7 per 100), because its electron or scattered photon crosses two arms. The partner share of the hard pulses alone does not exclude this.
+    It is excluded together with the single spectrum: none of 1380 mixtures of two single-photon sources (4-9 MeV, four places) fits partners and spectrum (best chi2 37 for 13 numbers). One cascade plus such a photon fits.
+ 4. Off-capsule tracks (A and C, 3-16 ms, 3He) give the cleanest test. A plastic pulse in a neighbour arm is found for .78 +- .03 per 100 tracks (late and unrelated tracks removed). One photon from the frames gives .00 in the simulation.
+    The explained captures give .20 +- .04. The missing tracks therefore have 1.05 +- .12. They are cascades with several photons, and most of them come from near.
+ 5. Multiplicity: the elements that reach this share have 2.1-2.7 photons above .5 MeV per cascade with a hard photon (Si, Ti, Ca, S, K, Cl). Fe, Cu, Ni, Mn and Al have 1.3-1.8 and give .08-.26 per 100 tracks: too few by more than 5 sigma.
+ 6. Elements: of 14 elements near the set-up only CHLORINE describes partners and single spectrum, and only if 15 % error per energy bin is given to the simulated partners (chi2 15.9 for 9 and 4.7 for 5; without it 41.5 for 9, not accepted).
+    Chromium near comes closest after it (19.5 for 9, p = .02, and 6.1 for 5), but it needs 142 kg at the frames.
+    Best mixtures with 3He: Cl near 65-80 % with a harder rest from outside (Cu, Fe, Ni, Cr): chi2 11-14 for 13. K, S, Ca or Na near with Cu or Fe outside fit too. So chlorine is preferred and not shown.
+ 7. Mass is what separates them (I). For the whole lack at the frames: Cl 10 kg, Mn 42, Ti 72, Ni 107, Cr 142, Cu 148, Fe 196, K 235, S 600, Ca 1000, Al 1200, Si 1400 kg. At 1 m: see table. Only chlorine is a mass that could be overlooked (65 % = 7 kg = about 11 kg of PVC).
+    No document we have shows it. Chlorine ON the counters was refuted in round 4 (R). Here it would have to be around the frames. So the origin stays open.
+ 8. Near or far is not decided by the hard pulses (the shares of one element at the frames and outside agree within 3 sigma, and the Geant4 error outside is 15-30 %). The off-capsule tracks favour near.
+ 9. What this removes from the list of causes: (3) a prompt source of single photons. It stays possible that an unmodelled material or a wrong local flux on a light material (Cl, or K / S / Ca / Ti / Si) near the set-up is the cause.
+    A wrong flux on aluminium, iron or copper of the frames alone is refuted by the partners (chi2 45 / 77 / 127 for 9, with the 15 %), and by the tracks.
+
+TABLE (3He unless stated)
+ quantity | data | explained (S) | MISSING | Cl near | Fe near | Cu near | Al near | one photon 4-8 MeV near | kind
+ plastics nb | .64+-.01 | .37+-.03 | .77+-.05 | .77 | .28 | .22 | .48 | .00-.05 | M, S
+ plastics op | .19+-.01 | .21+-.05 | .19+-.03 | .25 | .09 | .09 | .15 | .00 | M, S
+ walls nb | .59+-.01 | .46+-.07 | .65+-.05 | .68 | .28 | .40 | .37 | .00-.67 | M, S
+ walls op | .24+-.01 | .21+-.05 | .25+-.03 | .20 | .11 | .12 | .13 | .00-.04 | M, S
+ all | 1.67+-.02 | 1.25+-.10 | 1.86+-.10 | 1.89+-.07 | .76+-.05 | .84+-.10 | 1.13+-.04 | .04-.69 | M, S
+ all, none | 1.68+-.02 | .94+-.11 | 2.66+-.54 | | | | | | M, S
+ all, B4C | 1.88+-.06 | 1.25+-.10 | 2.37+-.32 | | | | | | M, S
+ off-capsule tracks, plastics nb | .78+-.03 | .20+-.04 | 1.05+-.12 | .69+-.04 | .15+-.03 | .12+-.02 | .26+-.05 | .00 | M, S
+ chi2 of 9 partner numbers (15 % per bin) none / B4C / 3He | | | | 21 / 12 / 16 | 15 / 26 / 77 | 23 / 26 / 127 | 13 / 23 / 45 | > 290 (3He, without the 15 %) | I
+ chi2 of 5 single-spectrum numbers, 3He | | | | 4.7 | 8.9 | 13.1 | 14.8 | 19-94 | I
+ mass at 1 m, 3He, lo-hi (kg) | | | | 29-150 | 580-3000 | 440-2200 | 3300-17000 | | I
+ late pulses in the bars for the whole lack (1-4.5 MeV per 7e12) | | | | 38Cl 37 min: 3 | none | 66Cu 5.1 min 4, 64Cu 12.7 h 3 | 28Al: 1300 | | I
+
+LATE ACTIVITY (elem.csv, saturated, decay photons only, whole lack from one element near)
+  Excluded by it: Al (1300 pulses on top of 364 measured, all of them explained), Na (24Na 15 h, 4400), Mn (56Mn 2.58 h, 600, 100 +- 30 measured in round 5).
+  Not visible: Cl 3, K 11 (42K 12.4 h), Ca 8 (49Ca 8.7 min), Cu 7, Ni 1 (65Ni 2.5 h), Cr and Fe (51Cr 27.7 d, 59Fe 44 d), Ti (51Ti 5.8 min), S, Si: 0. Late activity therefore says nothing for or against chlorine. Round 4 found the same (R).
+  Zn, Br, Cd, Gd and other strong absorbers were NOT tested: I have no complete measured cascades for them here.
+
+CHECKS (criteria written on the board before)
+  M1 passed: Cl cascades run directly in Geant4 1.90 +- .14, library 1.89 +- .05. The iron run of this check was stopped for lack of time.
+  M2 FAILED as written (within 25 %): late 12B at 40-79 ms has 3.05 +- .17 in the data. The capsule 12B in Geant4 gives .20 +- .03, and .58 +- .03 with 12B born in bars and liquids. The part that falls with 29 ms is 1.8 +- .5 in the data, 2.6 sigma above Geant4.
+     Cosmics explain the rest. 12B is only 4 % of the tags at 1-20 ms and is taken out with its own measured partners, so the effect on the result is < .05. But no source of known composition confirms the partner shares in data at the 10 % level.
+  Own points: the library gives 387 explained hard pulses per 7e12 without hydrogen, 390-460 expected.
+  Time resolution: partner peak +-3 ns, window +-9 ns, sidebands 70-310 ns on both sides. Parasitic and dedicated pulses agree (1.42 / 1.43 %), and two 3He runs agree.
+  Cross-talk: partners are only taken in other arms. Crossing electrons are in the simulation (one-photon part: .1-.3 of the near shares, most of the shares from outside). Photons of 2.2 MeV from other captures are unrelated in time and removed by the sidebands.
+
+CHOICES AFTER SEEING DATA: window 15 -> 9 ns; energy bins; time offsets of the weak B4C run taken from the 3He run of the same period; photon runs for the outer places; 15 % per bin; the neighbour plastics as the clean number for tracks; the single-spectrum test of two-photon sources.
+TESTS: 20 sources x 5 places x 3 targets for partners, 14 x 4 for spectra, 7280 two-element and 8100 mixtures with single photons. 75 of the 7280 are allowed at p > .05 (Cl in 26, S in 24). The criteria C1 and C3 are judged as written. C2 as written allows no single element.
+
+OPEN
+  Which element, and where. If it is chlorine, 7-10 kg near the frames are not documented. Why Cu or Fe at random places outside describes the partners alone (chi2 5-9 for 9) but not the spectrum (40-49 for 5).
+LEAST SURE OF: (a) the partner shares of sources outside the arms: a few places dominate, and about half of them come from one photon that crosses two arms. (b) The measured low wall bands of role soft, which carry the spectrum argument. They decide between near and outside.
+  (c) Angular correlations and two photons in one bar are neglected (6-10 % on the tags, R). (d) The size of the missing part (.68 +- .06) is an input, not my result. (e) The element statement rests on a 15 % bin error chosen afterwards.
+
+SCRIPTS: lev.py (measured cascades, energy conserving), psrc.py + lib.sh (photon library), resp.py, model.py, coin.py, data.py, cmpa.py (main), evol.py (no simulated partners), spec1.py, mono.py, fit.py, fitmono.py, cl.py, tdata.py, tana.py, tsim.py, tfin.py (tracks), elem.py (mass, activity), check.py, b12mix.py, late.py, figs.py
+FIGURES: fig1_partners, fig2_total, fig3_tracks (png + csv). TABLES: missing.csv, hyp.csv, evol.csv, fit1.csv, fit2.csv, fitmono.csv, mono.csv, spec1.csv, tsim.csv, tfin.csv, elem.csv, check.csv
+RAW FILES: the Geant4 output, the build and the pulse lists were deleted. Remade with lib.sh, dir.sh, b12.sh, b12v.sh and getw.py. Everything from resp_*.npz and data_*.npz on can be rerun as it is (not resp.py, data.py, tsim.py, check.py, late.py).
