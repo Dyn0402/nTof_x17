@@ -49,8 +49,8 @@
   "compare": "1",
   "status": "limit",
   "kind": "measured",
-  "refereed": false,
-  "source": "$WORK_DATA/ntof_pass2/holistic10/gamma10/FINDINGS.txt",
+  "refereed": true,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/refcap10/FINDINGS.txt",
   "anchor": "captures-hard",
   "ratio": [
    1.86,
@@ -66,8 +66,8 @@
   "compare": "1",
   "status": "limit",
   "kind": "measured",
-  "refereed": false,
-  "source": "$WORK_DATA/ntof_pass2/holistic10/gamma10/FINDINGS.txt",
+  "refereed": true,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/refcap10/FINDINGS.txt",
   "anchor": "captures-hard",
   "ratio": [
    2.09,
@@ -83,8 +83,8 @@
   "compare": "1",
   "status": "limit",
   "kind": "measured",
-  "refereed": false,
-  "source": "$WORK_DATA/ntof_pass2/holistic10/gamma10/FINDINGS.txt",
+  "refereed": true,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/refcap10/FINDINGS.txt",
   "anchor": "captures-hard",
   "ratio": [
    2.62,
@@ -92,6 +92,23 @@
    2.76
   ],
   "quantity_short": "Hard pulses, ³He capsule"
+ },
+ {
+  "id": "captures-offtracks",
+  "quantity": "Tracks that do not come from the capsule, ³He, 3 to 16 ms, data / Geant4",
+  "value": "3.2 ± 0.3 (statistical) ± 0.5 (systematic)",
+  "compare": "1",
+  "status": "limit",
+  "kind": "measured",
+  "refereed": true,
+  "source": "$WORK_DATA/ntof_pass2/holistic10/refcap10/FINDINGS.txt",
+  "anchor": "captures-offtracks",
+  "ratio": [
+   3.2,
+   2.6,
+   3.8
+  ],
+  "quantity_short": "Tracks past the capsule, ³He"
  },
  {
   "id": "captures-missing",

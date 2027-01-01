@@ -1,0 +1,18 @@
+"""fin.py -- last numbers and two figures: fig1_hard.png (factors and closure), fig2_tracks.png (off-capsule tracks, data against the two simulations). -> final.json"""
+import json,numpy as np,pandas as pd,matplotlib.pyplot as plt
+F=pd.read_csv('fan2.csv'); T=pd.read_csv('total2.csv'); k=pd.read_csv('trk.csv').set_index(['source','arm']); f=pd.read_csv('far.csv').set_index(['source','side'])
+near=k.off['near < 2 eV','A+C']+k.off['near > 2 eV','A+C']; en=np.hypot(k.e_off['near < 2 eV','A+C'],k.e_off['near > 2 eV','A+C'])
+a=(k.off['far < 2 eV','A+C']+k.off['far > 2 eV','A+C'],np.hypot(k.e_off['far < 2 eV','A+C'],k.e_off['far > 2 eV','A+C'])); b=(f['sum']['far < 2 eV','off']+f['sum']['far > 2 eV','off'],np.hypot(f.err['far < 2 eV','off'],f.err['far > 2 eV','off'])); w=np.array([a[1],b[1]])**-2.; far=(a[0]*w[0]+b[0]*w[1])/w.sum(); ef=w.sum()**-.5
+ed,ee=.261,.117; own=near+far+ed; eo=np.sqrt(en**2+ef**2+ee**2); off=2.374-.187; eoff=.20; x=np.array([1/np.hypot(en,ef)**2,1/np.hypot(.093,.124)**2]); body=((near+far)*.5+(off-ed)*.5); G=body+ed; eG=np.sqrt((.5*np.hypot(en,ef))**2+(.5*np.hypot(.093,.124))**2+ee**2); D=7.79-.4; eD=.2
+r=dict(near=near,e_near=en,far_cascades=a,far_single=b,far=far,e_far=ef,edge=ed,own=own,e_own=eo,offcap10=off,mean=G,e_mean=eG,data=D,e_data=eD,ratio_own=D/own,e_ratio_own=D/own*np.hypot(eo/own,eD/D),ratio_offcap=D/off,ratio=D/G,e_ratio=D/G*np.hypot(eG/G,eD/D),missing=D-G,own_with_capsule=own+k.off['capsule','A+C']); json.dump({i:(v if not isinstance(v,tuple) else list(v)) for i,v in r.items()},open('final.json','w'),indent=1,default=float); print({i:np.round(v,3) for i,v in r.items()})
+# aluminium fixed by 28Al: factor needed for all other elements
+print('needed factor of all but Al, pulses',[(p,round((d-al)/o,2)) for p,d,al,o in(('none',274,70,87),('B4C',400,59,118),('3He',1211,169,221))]); al=1.36
+for s in(1,1.4): print('tracks: Al x',s,'others x %.1f'%((D-al*s)/(G-al)))
+fig,ax=plt.subplots(1,2,figsize=(11,4.2)); q=F[(F.room>2)&(~F.Z.isin([1,13]))&(F.e<.4)]; nm={6:'C',7:'N',11:'Na',14:'Si',19:'K',20:'Ca',25:'Mn',26:'Fe',29:'Cu'}; y=np.arange(len(q)); ax[0].errorbar(q.f,y,xerr=q.e,fmt='o',color='#1f5fa8'); ax[0].set_yticks(y,[f'{nm.get(z,z)}, {p}' for p,z in zip(q.place,q.Z)]); ax[0].axvline(1,color='k',lw=.8); ax[0].set_xlabel('hard pulses with measured photons / with photons of Geant4 11.4'); ax[0].set_title('Own factors (near: within 1.3 m of the capsule)',fontsize=10)
+X=np.arange(3); ax[1].errorbar(X-.08,T.r_g10,yerr=[.15,.16,.14],fmt='s',color='#c0532b',label='gamma10, total error'); ax[1].errorbar(X+.08,T.r_own,yerr=T.r_own*np.hypot(T.e_factors/T.own,.03),fmt='o',color='#1f5fa8',label='this check, error of factors and counts'); ax[1].set_xticks(X,['no target','B4C','3He']); ax[1].set_ylim(1,3); ax[1].set_ylabel('hard pulses 3-7 MeV, data / Geant4'); ax[1].legend(frameon=False); plt.tight_layout(); plt.savefig('fig1_hard.png',dpi=130); plt.close()
+fig,a=plt.subplots(figsize=(7,4.2)); P=[('data',[D,0,0],eD),('offcap10',[1.672,.253,ed],eoff),('this check',[near,far,ed],eo)]; c=['#1f5fa8','#e0a030','#999999']
+for i,(n,v,e) in enumerate(P):
+    b0=0
+    for j,h in enumerate(v): a.bar(i,h,bottom=b0,color='#333333' if n=='data' else c[j],width=.55,label={0:'within 1.3 m',1:'farther',2:'edge of the beam'}[j] if i==1 else None); b0+=h
+    a.errorbar(i,b0,yerr=e,color='k',capsize=4); a.text(i+.1,b0+.25,f'{b0:.2f} ± {e:.2f}')
+a.set_xticks(range(3),['data','Geant4, offcap10','Geant4, this check']); a.set_ylabel('tracks A + C per 7e12 protons, 3-16 ms'); a.set_title('Tracks that miss the capsule by more than 40 mm,\ncapsule electrons, 12B and unrelated tracks removed',fontsize=10); a.legend(frameon=False); a.set_ylim(0,9); plt.tight_layout(); plt.savefig('fig2_tracks.png',dpi=130)

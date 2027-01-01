@@ -1,0 +1,66 @@
+refcap10, round 10: referee of gamma10 (hard pulses) and offcap10 (tracks that miss the capsule) (1 Jan 2027)
+
+ANSWER
+Both excesses survive. My own simulation gives hard pulses data / Geant4 = 1.83 / 2.11 / 2.62 (none / B4C / 3He), against 1.86 / 2.09 / 2.62 from gamma10. Keep gamma10's values.
+Tracks past the capsule: 3.0 +- .3 (stat) with my simulation, 3.4 with offcap10's after the same subtraction. Use 3.2 +- .3 +- .5.
+Electrons from the capsule that scatter are .4 of the measured tracks, at most .7. They cannot replace the 5.1 missing ones.
+
+QUANTITY                                              theirs              mine                     verdict, value to use
+A hard pulses data/G4, no target                      1.86 +- .15         1.83                     confirmed, 1.86 +- .15
+  B4C                                                 2.09 +- .16         2.11                     confirmed, 2.09 +- .16
+  3He                                                 2.62 +- .14         2.62                     confirmed, 2.62 +- .14
+  change of the Geant4 sum (criterion < 3 %)                              +1.6 / -.9 / -.2 %       passed
+  energy sum per capture / Q, seven elements          .92-1.02            .917-1.018               confirmed (Ca .917: 42Ca, 43Ca not covered)
+  closure, 11.4 photons, all but H, 3He               +11 % (gamma10)     -1 % (357 / 361)         passed
+B data, unrelated + 12B removed (measured)            7.79                7.79                     confirmed
+  capsule electrons among them (measured via 12B)     .31                 .4 (at most .7)          use .4 +- .2; data 7.4 +- .4
+  Geant4 without capsule electrons (simulated)        2.19 +- .20         2.44 +- .22              confirmed (+12 %, criterion 15 %); use 2.3 +- .2
+  data / Geant4                                       3.2 +- .6           3.0 +- .3 (stat)         confirmed, 3.2 +- .3 +- .5
+  share of > 2 eV captures (not H)                    72 % in the hall    ~70 % everywhere         confirmed
+The errors on my hard ratios from factors and counts are about 3-4 %. Data errors are as in gamma10. Not refereed: gamma10's systematic errors, the 28Al scale of the aluminium line (70 / 59 / 169), offcap10's directions.
+
+A. GAMMA10
+- Does the > 2 eV normalisation move the factors? No, by less than 2 % in the sums. I ran 2.9 M neutrons of .001 eV - 10 MeV and wrote every capture point.
+  These points repeat the ROOM1231 capture numbers with no free normalisation: 1-5 % in all places, slow and fast.
+- About 43 % of the raw hard pulses on elements other than Al and H come from > 2 eV neutrons with 3He, so the question was justified. The factors are ratios, and the wrong depth nearly cancels.
+- Own factors: within 1.3 m complete cascades (Geant4 list and measured list at the same points) give 1.287 +- .024. Farther away single photons give 1.182 +- .055.
+  A second estimate from one smooth efficiency curve gives 1.21 +- .03 far.
+- Single photons overestimate the near factor: 1.37 +- .02 against 1.29 +- .02 with cascades. Two photons of one capture can add up in one bar, and Geant4 emits more photons per capture.
+  This raises gamma10's near factors by about 6 %, but the far ones are lower in its pooling, and the sums agree. I think part of that agreement is luck.
+- Single elements differ: near Fe is 1.20 +- .09 (single photons of both analyses 1.4), far Si is 1.13 +- .10. Do not quote single factors to better than 15 %.
+- Spectra: main lines are right. 3-8 MeV energy against EGAF and ENDF: each of the seven elements has one second evaluation within 15 %. ENDF Ca (.31) and Cu (.74), EGAF Mn (.78) are outside.
+- Pooling over targets: without it gamma10 has 1.81 / 2.05 / 2.61. My factors use the 3He geometry only for all targets and agree, so the pooling is not critical.
+- Closure by part, 11.4 photons / ROOM1231: Al near 200.7 +- 3.5 / 207.7 +- 4.7, Al far 12.8 / 13.9, others near 72.6 +- 2.0 / 70.7 +- 2.8, others far 70.9 +- 2.2 / 68.5 +- 4.0.
+  My first closure, with single photons only, was 10-12 % low and failed for Al. I wrote the suspected reason on the BOARD before the cascade runs, and they confirmed it.
+
+B. OFFCAP10
+- Selection, 12B (late fit 34-74 ms), sideband and live time repeated with own code: same number. Another efficiency chain (holistic8/verify) gives 7.1, 9 % lower. This is inside the systematic error.
+- Scattered capsule electrons. Late 12B comes only from the capsule: off / on = .079 (A), .11 (C), about twice Geant4, the known effect of slope10 and scat10.
+  At the plastic energies of capture tracks it is .085 (A), .128 (C). The early capture part has off / on = 1.2-1.6, more than ten times larger, and it ends with the captures. Alternative refuted.
+- One inconsistency in offcap10: the tail was removed from the data but .19 capsule tracks stayed in the Geant4 sum. Repaired on both sides, its ratio is 3.4 instead of 3.15.
+- Trigger and reconstruction: the same chain gives the capsule tracks (2.67 + .20 simulated), where the data agree with Geant4 (1.15 on the page). A reconstruction efficiency of 1 would change the ratio by 12 % only.
+- Geant4, own points and full measured cascades, all neutron energies: within 1.3 m 1.92 +- .15 (of which > 2 eV .10), farther .26 +- .10, edge of the beam .26 +- .12.
+  The edge is offcap10's number; I did not simulate it again. The > 2 eV part no longer rests on 6 tracks: 11 near, 64 far (single photons), and it stays small.
+
+C. WHAT IS LEFT (inferred)
+Facts together: hydrogen captures agree (.98), 28Al limits aluminium to at most 1.4 times Geant4, capsule tracks agree (1.15), hard pulses and outside tracks are 2.6 and 3.2 times Geant4 with 3He.
+If aluminium stays at its measured value, all other captures would have to be 2.3 / 2.9 / 4.7 times Geant4 for the pulses (none / B4C / 3He), and 6 times for the tracks (5.7 if Al is 1.4).
+Simple hypotheses that are out: pile-up, trigger or energy scale (capsule tracks use the same trigger), wrong photon lists, more slow neutrons everywhere, more aluminium, scattered capsule electrons.
+Left:
+ 1. Unmodelled or wrongly described material near the set-up (within about 1.3 m) that captures slow neutrons and gives hard photons, without visible late activity. It must be a mixture, since no single element fits the spectrum.
+    Known steel, copper and PVC give too little. The amount must act more strongly with 3He in the beam, so it must see neutrons scattered by the capsule.
+ 2. Captures in the known materials by neutrons that the hydrogen edge does not count, i.e. a wrong local flux in and around the frames. It must spare aluminium, which makes it unlikely.
+ 3. A prompt photon or electron source that is not a capture, following the slow neutrons. No candidate is known.
+Best single test with existing data: pulses in the OTHER arms in coincidence with an off-capsule track or a hard pulse (3-16 ms, 3He): how often, and at which energy, after subtraction of accidentals,
+ against the same quantity simulated per element and place. A capture emits 2-3 photons with a fixed sum, so hypotheses 1 and 2 predict the partner rate and its energy; a single photon (3) has none.
+ The late 12B triggers are the zero check and hydrogen (one photon) a second one. The partner energies also separate Cl from Fe and Cu. Not run.
+
+LEAST SURE OF: the edge of the beam (10 simulated tracks, not repeated) and the efficiency for inclined tracks outside the capsule direction (measured only for capsule-like tracks).
+OPEN: target dependence of the tracks (not answerable from the reconstructed data); rate inside 40 mm; unrelated tracks were checked with the time sidebands only, not with triggers of other arms.
+
+TESTS AND CHOICES: criteria A1-A3, B1-B3 on the BOARD before looking, all passed in the end. A2 failed in its first form (single photons). Chosen after seeing data: cascades near the set-up, extra far runs,
+the efficiency-curve estimate, the 30 % error cut for single-element factors, and the average of the two simulations in B. Early results with less statistics moved between 1.79-1.96 / 2.08-2.27 / 2.59-2.73.
+One deviation: a run (seed 101) was started twice by a mistake in my queue; only one copy counts.
+
+SCRIPTS in this folder: x.py, sp.py, data.py, tail.py, pts.py, rc.py, fsrc.py, csrc.py, tsrc.py, fan.py, fan2.py, effc.py, total2.py, trk.py, far.py, fin.py, job.sh, q.sh, edit.py (page).
+Numbers: points_3he.csv, fan2.csv, effc.csv, total2.csv, trk.csv, far.csv, data.csv, tail.csv, spectra.csv, final.json. Figures: fig1_hard.png, fig2_tracks.png. Superseded: fan_3he.csv, total.csv (single photons only); "near" rows of far.csv (one huge weight, not used).
