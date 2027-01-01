@@ -1,5 +1,26 @@
 # Handoff
 
+## Papers II and I on arXiv for the CNRS application — updated 2027-01-01 (dylan-MS-7C84)
+
+**Resume:** check the arXiv account and endorsement (2 Jan), then settle the open Paper II decisions.
+
+**Goal:** have an arXiv number for Paper II, and for Paper I if possible, before the CNRS file closes on 14 Jan at 13:00.
+
+**Done:** compared both drafts with what arXiv needs and put the timeline on Dylan's Plan page (project Paper I). No paper text was changed.
+
+**Next steps:**
+1. 2 Jan: arXiv account, endorsement, category, licence.
+2. 4 Jan: send Paper I to the co-authors for an OK by 8 Jan; ask Stephan about the mask.
+3. 5 Jan: Paper II decisions still open (`papers/paper2/decisions_2026-12-21/DECISIONS.md`).
+4. 8-9 Jan: Dylan reads Paper II in full, then a clean source copy is made and Dylan submits.
+5. 11 Jan: Paper I go or no-go. No-go is the default, since its ~4 h of work does not fit next to the CNRS tasks.
+6. 12 Jan: add the arXiv numbers before the final CNRS validation.
+
+**Gotchas / decisions:**
+- Paper I is still blocked (`papers/PUBLICATION_BLOCK.md`); only Dylan lifts it. It also needs the agreement of its four co-authors.
+- arXiv publishes the LaTeX source, and v1 stays public. The uploaded copy must have no `\askDylan` / `\askStephan` notes, comments or review files.
+- Both drafts give INFN Legnaro as the affiliation, and the contract starts on 12 Jan. What v1 should say is open.
+
 ## Paper I checked against the n_TOF findings of December — updated 2026-12-31 (dylan-MS-7C84)
 
 **Resume:** Dylan decides 12 new cards on the Writing page (9 Paper I, 3 technical report); then read, build, commit, push to Overleaf.
