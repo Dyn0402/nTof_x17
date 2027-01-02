@@ -72,11 +72,10 @@ New work: `rerun/ntof/holistic11/`. The email to M. Bacak of 2 January says that
 
 **Done:** compared both drafts with what arXiv needs and put the timeline on Dylan's Plan page (project Paper I). No paper text was changed.
 2 Jan: the arXiv account works, has 3 claimed papers, and is **endorsed for physics.ins-det** (by Alexandra Kallitsopoulou, same day). Checked with the
-test draft 8624699: the line "You are not endorsed for this archive" is gone. 2 of 2 submissions are left for January.
+test draft 8624699: the line "You are not endorsed for this archive" is gone. The draft is deleted. 2 of 2 submissions are left for January.
 
 **Next steps:**
-1. Dylan, before submitting: change the affiliation on the arXiv account (still CEA Saclay) and choose the licence. The empty test draft 8624699 can be
-   deleted (ask Dylan); it expires on 16 Jan.
+1. Dylan, before submitting: change the affiliation on the arXiv account (still CEA Saclay) and choose the licence.
 2. 4 Jan: send Paper I to the co-authors for an OK by 8 Jan; ask Stephan about the mask.
 3. 5 Jan: Paper II decisions still open (`papers/paper2/decisions_2026-12-21/DECISIONS.md`).
 4. 8-9 Jan: Dylan reads Paper II in full, then a clean source copy is made and Dylan submits.
