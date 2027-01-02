@@ -1,5 +1,33 @@
 # Handoff
 
+## EAR2 beam profile: n_TOF's answer and the measured profiles — updated 2027-01-02 (dylan-MS-7C84)
+
+**Resume:** draft the reply to Michael Bacak (send 2 January), then the emails to Alice Manna and Aparna for Monday 4 January.
+
+**Goal:** know the place and shape of the slow and the fast beam at our capsule (19.65 m). The captures in the capsule depend on the distance between the two centres.
+
+**Done:**
+- Read Michael Bacak's answer and everything linked in it: `ear2_beam/BEAM_SOURCES.md`.
+- 2021 Timepix images above 1 MeV agree with our beam in shape: `ear2_beam/timepix2021/report.html`.
+- A. Manna's PPAC slides: the shape and the axes agree with our beam, the distance between the slow and the fast centre does not.
+  Internal report, not in this public repo: `$WORK_DATA/ntof_pass2/holistic7/ppac2021/report.html` (the slides are in the same folder).
+
+**Next steps:**
+1. 2 January: reply to Michael Bacak (questions 6 to 8). He also asked what we want to do; the answer is at the top of the question file.
+2. 4 January: A. Manna (questions 1 to 5), and Aparna with Adria in copy (questions 9 to 12). Both are on the Plan. No email is drafted yet.
+3. With the PPAC event file: profiles in all energy bands from one foil only, then the slow-to-fast shift again. If it differs from the model, redo the absolute capsule numbers of `rerun/ntof/holistic7`.
+
+**Gotchas / decisions:**
+- Questions: `$WORK_DATA/ntof_pass2/holistic7/questions_beam_monday_2027-01-04.txt` (internal). Read `~/Software/claude-skills/claude/EMAIL_STYLE.md` before drafting.
+- The slow and the 1-10 MeV PPAC profiles are labelled with two different foils, whose relative place is not known. Do not change any capsule number before this is answered.
+- At 1-10 MeV the PPAC is about 10 % wider than our beam. Not explained.
+- F. Murtas, who showed the Timepix images, died in 2022. Ask M. Bacak who has the data.
+
+**Key files & commands:**
+- `.venv/bin/python ear2_beam/timepix2021/compare.py --ps $WORK_DATA/ntof_pass2/holistic3/flight/ps` (about 25 s)
+- `.venv/bin/python ear2_beam/ppac2021/digitise.py --pdf <slides> --ps <same> --out $WORK_DATA/ntof_pass2/holistic7/ppac2021` (writes the figure and the table; `report.html` there is written by hand)
+
+
 ## Papers II and I on arXiv for the CNRS application — updated 2027-01-01 (dylan-MS-7C84)
 
 **Resume:** check the arXiv account and endorsement (2 Jan), then settle the open Paper II decisions.
@@ -55,8 +83,7 @@ simulation wording (Section 4).
 **Argon-36 in Geant4:** G4NDL4.7.1 has no ³⁶Ar file and uses ³⁷Ar (thermal (n,α) ~2000 b). Drop these reactions from every energy sum in the drift gas (`holistic10/roles/flash10`).
 **Decided 2026-12-31:** no number is locked; the ¹²B half-life (now 20.40 ± 0.20 ms) and the others follow the analysis, without asking. Go given for the follow-up analyses, including the neutron library with the corrected beam and the rerun of the room model.
 **Round 10 (2026-12-31): `rerun/ntof/holistic10/README.md`.** Hall model and neutron library with the corrected beam are done (ROOM1231, G4LIB1231). Hard pulses 1.86 / 2.09 / 2.62 times Geant4 (none / B₄C / ³He), still unexplained. Early tracks that miss the capsule: 3.2 ± 0.6 times Geant4 (both refereed). Partner pulses: 1.9 ± 0.1 per 100 missing hard pulses, favours capture cascades but undecided. **Round 10 is closed, nothing is running.** Open: cause of the early excess; why the counters hold about ten times more ¹²B-like decays than simulated.
-**Beam profile (2027-01-02):** Michael Bacak answered; notes in `ear2_beam/BEAM_SOURCES.md`, new check `ear2_beam/timepix2021/report.html`. A. Manna's PPAC slides: shape and axes agree, slow-to-fast shift open (`$WORK_DATA/ntof_pass2/holistic7/ppac2021/report.html`, internal). Next: the emails of Monday 4 January from
-`$WORK_DATA/ntof_pass2/holistic7/questions_beam_monday_2027-01-04.txt` (internal). **Waiting:** the other January questions.
+**Beam profile:** own section at the top of this file. **Waiting:** the other January questions.
 **Next steps:** the pairs at 60–150 mm stay open at about 2σ (31 of 35 unexplained; slopes, Geant4 scattering and production are all checked: `holistic10/roles/slope10`, `scat10`; do not repeat); where the 4.5 mm of extra pointing width comes from stays open.
 
 ## n_TOF follow-up, rounds 4 to 8: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)
