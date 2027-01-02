@@ -66,18 +66,17 @@ New work: `rerun/ntof/holistic11/`. The email to M. Bacak of 2 January says that
 
 ## Papers II and I on arXiv for the CNRS application — updated 2027-01-02 (dylan-Yoga)
 
-**Resume:** when Alexandra Kallitsopoulou has endorsed Dylan, re-test physics.ins-det on arXiv; then the open Paper II decisions.
+**Resume:** the arXiv endorsement is done. Next: Paper I to the co-authors (4 Jan), then the open Paper II decisions.
 
 **Goal:** have an arXiv number for Paper II, and for Paper I if possible, before the CNRS file closes on 14 Jan at 13:00.
 
 **Done:** compared both drafts with what arXiv needs and put the timeline on Dylan's Plan page (project Paper I). No paper text was changed.
-2 Jan: the arXiv account works and has 3 claimed papers, but it is **not endorsed for physics.ins-det** (nucl-ex passes the same test). The
-endorsement request went by email to Alexandra on 2 Jan at 17:39. Esther Ferrer Ribas and Damien Neyret can also endorse.
+2 Jan: the arXiv account works, has 3 claimed papers, and is **endorsed for physics.ins-det** (by Alexandra Kallitsopoulou, same day). Checked with the
+test draft 8624699: the line "You are not endorsed for this archive" is gone. 2 of 2 submissions are left for January.
 
 **Next steps:**
-1. After the endorsement: start page of the test draft 8624699 on arxiv.org, choose Physics / Instrumentation and Detectors, Continue. The line
-   "You are not endorsed for this archive" must be gone. Then delete the draft (ask Dylan) and close plan task oTKCXwak. No answer by 5 Jan: ask Dylan about a
-   reminder or another endorser. Dylan also has to change the account's affiliation (still CEA Saclay).
+1. Dylan, before submitting: change the affiliation on the arXiv account (still CEA Saclay) and choose the licence. The empty test draft 8624699 can be
+   deleted (ask Dylan); it expires on 16 Jan.
 2. 4 Jan: send Paper I to the co-authors for an OK by 8 Jan; ask Stephan about the mask.
 3. 5 Jan: Paper II decisions still open (`papers/paper2/decisions_2026-12-21/DECISIONS.md`).
 4. 8-9 Jan: Dylan reads Paper II in full, then a clean source copy is made and Dylan submits.
