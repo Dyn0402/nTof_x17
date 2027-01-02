@@ -55,7 +55,8 @@ simulation wording (Section 4).
 **Argon-36 in Geant4:** G4NDL4.7.1 has no ³⁶Ar file and uses ³⁷Ar (thermal (n,α) ~2000 b). Drop these reactions from every energy sum in the drift gas (`holistic10/roles/flash10`).
 **Decided 2026-12-31:** no number is locked; the ¹²B half-life (now 20.40 ± 0.20 ms) and the others follow the analysis, without asking. Go given for the follow-up analyses, including the neutron library with the corrected beam and the rerun of the room model.
 **Round 10 (2026-12-31): `rerun/ntof/holistic10/README.md`.** Hall model and neutron library with the corrected beam are done (ROOM1231, G4LIB1231). Hard pulses 1.86 / 2.09 / 2.62 times Geant4 (none / B₄C / ³He), still unexplained. Early tracks that miss the capsule: 3.2 ± 0.6 times Geant4 (both refereed). Partner pulses: 1.9 ± 0.1 per 100 missing hard pulses, favours capture cascades but undecided. **Round 10 is closed, nothing is running.** Open: cause of the early excess; why the counters hold about ten times more ¹²B-like decays than simulated.
-**Waiting, unchanged:** answer on the beam profile; January questions.
+**Beam profile (2027-01-02):** Michael Bacak answered; notes in `ear2_beam/BEAM_SOURCES.md`, new check `ear2_beam/timepix2021/report.html`. Next: Dylan downloads A. Manna's slides (CERN login), then the emails of Monday 4 January from
+`$WORK_DATA/ntof_pass2/holistic7/questions_beam_monday_2027-01-04.txt` (internal). **Waiting:** the other January questions.
 **Next steps:** the pairs at 60–150 mm stay open at about 2σ (31 of 35 unexplained; slopes, Geant4 scattering and production are all checked: `holistic10/roles/slope10`, `scat10`; do not repeat); where the 4.5 mm of extra pointing width comes from stays open.
 
 ## n_TOF follow-up, rounds 4 to 8: remaining discrepancies — updated 2026-12-30 (dylan-MS-7C84)

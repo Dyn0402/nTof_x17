@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>EAR2 beam against Timepix 2021</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:900px;margin:auto;padding:24px 16px;color:#191919;background:#fff}img{max-width:100%}td,th{text-align:left;padding:5px 16px 5px 0;border-bottom:1px solid #ddd}</style>
+<h1>Our EAR2 beam against the 2021 Timepix images</h1>
+<p><b>The shape of the fast beam in our model agrees with this measurement, which we had not used before.</b> The model says that neutrons above 1 MeV form an ellipse, which is stretched along the
+proton direction and grows longer with height. Two Timepix sensors in EAR2 saw such an ellipse in 2021.</p>
+<h2>What was compared</h2>
+<p>F. Murtas showed Gaussian fits of two images above 1 MeV (<a href="https://indico.cern.ch/event/1084557/contributions/4614434/attachments/2353484/4015488/nToF%20November%202021.pdf">November 2021</a>, slides 6 to 9).
+We moved the neutrons of the n_TOF FLUKA file through the small collimator and fitted them in the same way, inside a 28 mm sensor.</p>
+<img src="figures/timepix.png" alt="Widths against height, and direction of the long axis">
+<h2>Widths</h2><table><tr><th>Sensor</th><th>long axis (mm)</th><th>short axis (mm)</th><th>height from long (m)</th><th>height from short (m)</th></tr><tr><td>L07</td><td>14.4</td><td>12.6</td><td>20.18</td><td>20.35</td></tr><tr><td>C05</td><td>23.7</td><td>15.6</td><td>21.05</td><td>20.85</td></tr></table>
+<p>The slides do not give the heights, so we read them from the model. The long and the short axis ask for the same height to 0.2 m, for both sensors. The upper sensor hangs under the flange of the upper
+beam pipe, which starts at 20.92 m in the FLUKA geometry. The model therefore gives the right place for it. The height of the lower sensor is not checked.</p>
+<p>Slow neutrons would be nearly round in the model (24 by 22 mm at 21 m), so the stretching belongs to the fast neutrons.
+The big collimator would give a much flatter image (42 mm), so it does not fit.</p>
+<h2>Direction</h2>
+<p>The long axis of the upper image is 6° from our model with the hall turned by 141.84°, and 44° from the old axes. This assumes that the sensor was parallel to the walls. We do not know which wall its Y axis
+faced, so directions are only compared up to steps of 90°, where the largest possible difference is 45°. This supports the turned axes but does not prove them. The slide also draws the proton direction, at 52° from X, close to the long axis.</p>
+<h2>What this does not rule out</h2><ul>
+<li><b>It does not test the place of the beam centre.</b> The sensors were moved onto the beam, and the survey of their final place is not in the slides.</li>
+<li>One labelling in the photo (sensor "top" towards the west wall) would put the arrow 90 to 100° from the proton direction of the maps. The link between this label and the image axes is not given.</li>
+<li>The lower image is nearly round. Its long axis is about 30° from the model, and we have no error for it.</li>
+<li>The sensor covers 28 mm only, and its efficiency against energy is not included. The ratio of long to short axis at 21 m is 1.26 for 1 to 10 MeV and 2.15 above 10 MeV; C05 has 1.52.</li>
+<li>The slow beam, which makes the captures in our capsule, is not tested here.</li></ul></html>
