@@ -64,16 +64,20 @@ New work: `rerun/ntof/holistic11/`. The email to M. Bacak of 2 January says that
 - `.venv/bin/python ear2_beam/ppac2021/digitise.py --pdf <slides> --ps <same> --out $WORK_DATA/ntof_pass2/holistic7/ppac2021` (writes the figure and the table; `report.html` there is written by hand)
 
 
-## Papers II and I on arXiv for the CNRS application — updated 2027-01-01 (dylan-MS-7C84)
+## Papers II and I on arXiv for the CNRS application — updated 2027-01-02 (dylan-Yoga)
 
-**Resume:** check the arXiv account and endorsement (2 Jan), then settle the open Paper II decisions.
+**Resume:** when Alexandra Kallitsopoulou has endorsed Dylan, re-test physics.ins-det on arXiv; then the open Paper II decisions.
 
 **Goal:** have an arXiv number for Paper II, and for Paper I if possible, before the CNRS file closes on 14 Jan at 13:00.
 
 **Done:** compared both drafts with what arXiv needs and put the timeline on Dylan's Plan page (project Paper I). No paper text was changed.
+2 Jan: the arXiv account works and has 3 claimed papers, but it is **not endorsed for physics.ins-det** (nucl-ex passes the same test). The
+endorsement request went by email to Alexandra on 2 Jan at 17:39. Esther Ferrer Ribas and Damien Neyret can also endorse.
 
 **Next steps:**
-1. 2 Jan: arXiv account, endorsement, category, licence.
+1. After the endorsement: start page of the test draft 8624699 on arxiv.org, choose Physics / Instrumentation and Detectors, Continue. The line
+   "You are not endorsed for this archive" must be gone. Then delete the draft (ask Dylan) and close plan task oTKCXwak. No answer by 5 Jan: ask Dylan about a
+   reminder or another endorser. Dylan also has to change the account's affiliation (still CEA Saclay).
 2. 4 Jan: send Paper I to the co-authors for an OK by 8 Jan; ask Stephan about the mask.
 3. 5 Jan: Paper II decisions still open (`papers/paper2/decisions_2026-12-21/DECISIONS.md`).
 4. 8-9 Jan: Dylan reads Paper II in full, then a clean source copy is made and Dylan submits.
@@ -83,6 +87,10 @@ New work: `rerun/ntof/holistic11/`. The email to M. Bacak of 2 January says that
 **Gotchas / decisions:**
 - Paper I is still blocked (`papers/PUBLICATION_BLOCK.md`); only Dylan lifts it. It also needs the agreement of its four co-authors.
 - arXiv publishes the LaTeX source, and v1 stays public. The uploaded copy must have no `\askDylan` / `\askStephan` notes, comments or review files.
+- arXiv allows 2 new submissions per account and calendar month (UTC), rejected ones included: Papers I and II use up January, so the technical report
+  waits for February or goes through a co-author.
+- Cut-off is 20:00 our time, Monday to Friday. In by Fri 8 Jan 20:00: public Mon 11 Jan 02:00. In over the weekend or by Mon 20:00: public Tue 12 Jan 02:00.
+- Licence: CC BY 4.0 was suggested, Dylan has not decided. It cannot be changed for a posted version.
 - Both drafts give INFN Legnaro as the affiliation, and the contract starts on 12 Jan. What v1 should say is open.
 
 ## Paper I checked against the n_TOF findings of December — updated 2026-12-31 (dylan-MS-7C84)
