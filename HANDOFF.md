@@ -1,5 +1,38 @@
 # Handoff
 
+## Hard pulses above 2 eV: does the excess continue before 1 ms? — updated 2027-01-02 (dylan-Yoga)
+
+**Resume:** read this section, then `rerun/ntof/holistic10/roles/gamma10/FINDINGS.txt`, and start with step 1. Work on the desktop: data and simulation are there. Nothing is started.
+
+**Goal:** the plastics count 1.86 / 2.09 / 2.62 times Geant4 (no target / B₄C / ³He) for pulses of 3-7 MeV at 1-20 ms (2 eV to 5 meV by time of flight). Extend this
+comparison to earlier times, first 0.16-1 ms (about 80 to 2 eV), then 10-160 µs (about 20 keV to 80 eV) if possible. How the excess changes with time may show where it comes from.
+
+**Known:**
+- At 1-20 ms the ratio hardly changes with time: no target 1.5-2.3 in nine slices, errors 0.14-0.34 (`gamma10/hard_time.csv`).
+- Scintillator recovery (`ntof_scint_recovery/ANALYSIS_PLAN.md`, rounds 5-7), dedicated pulses: plastic gain back by about 10 µs, 1 MIP within 10 % for 90 % of pulses from about 160 µs
+  (parasitic about 50 µs), pile-up is the limit before that. Walls about 0.75 ms (parasitic 0.27 ms), from a model.
+- DREAM starts at about 1.0 ms, so there are no tracks earlier. This is a plastics-only study, from the n_TOF pulse lists and raw waveforms.
+- October comparison (round 5): plastic rates within a factor 2 of Geant4 at 3-300 µs and 6 times above it after 1 ms, but that simulation had no hall. It does not answer the question.
+
+**Next steps:**
+1. Simulation: check which neutron energies and times ROOM1231 covers and its statistics before 1 ms (energy window per job in the `.sub` files; `rerun/ntof/holistic3/roles/room/ana.py`,
+   `holistic10/roles/room10`). `refcap10` ran its own neutrons from 0.001 eV to 10 MeV. Extra jobs: `condor-campaign` skill, test cluster first.
+2. Data: 3-7 MeV rate per bar and per 7e12 protons against time, 0.1-20 ms, for no target, B₄C and ³He. First reproduce the 1-20 ms data counts 273.7 / 399.9 / 1210.7.
+3. Parasitic against dedicated pulses at the same time: after scaling to protons they must agree. This is the test for pile-up and gain.
+4. Pile-up: soft pulses that add up into 3-7 MeV. Estimate from the measured rate, or overlay pulses as in `ntof_scint_recovery/inject.py`; see also `gamma10/pile.py`.
+5. Ratio against time with the measured photon spectra (`gamma10/factors.csv`), then compare its shape for the three targets. Have the result refereed before it goes on the results page.
+
+**Gotchas:**
+- Time of flight is not the energy of the capture: neutrons that start above 2 eV slow down in the hall and are captured later. With ³He they give about 43 % of the raw simulated hard pulses on elements other than Al and H (`refcap10`).
+- `gamma10/factors.csv` was made for captures of 0.001-2 eV neutrons; check that it holds for earlier times.
+- The factor 0.96 is already inside `ana.npulse`. Use Geant4 11.4.1, not 11.2.1 (other traps: `rerun/ntof/holistic10/README.md`).
+- Energy scale: `ntof_calorimetry/scint_cal.py`, always with `run=` or `period=`. Plastic B1 loses gain after the flash (13 % at 1.2-3 ms).
+- The DAQ pulse lists miss 22 % of the protons and some table clocks are local time (`rerun/ntof/holistic9/README.md`).
+- Flux resonances and the captures of Cd, Bi, W, Ag and Co lie above 2 eV, so the spectrum will have structure.
+
+**Where:** desktop `$WORK_DATA/ntof_pass2/holistic10/{room10,gamma10,refcap10}/`; recovery products `/media/dylan/data/x17/scint_stack/recovery/`; raw flash tails EOS `/eos/experiment/ntof/data/x17/flash_tail`.
+New work: `rerun/ntof/holistic11/`. The reply to M. Bacak (draft, 2 January) says that we are working on this.
+
 ## EAR2 beam profile: n_TOF's answer and the measured profiles — updated 2027-01-02 (dylan-MS-7C84)
 
 **Resume:** draft the reply to Michael Bacak (send 2 January), then the emails to Alice Manna and Aparna for Monday 4 January.
