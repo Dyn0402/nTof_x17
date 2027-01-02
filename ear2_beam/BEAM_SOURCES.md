@@ -22,7 +22,7 @@
 | Gafchromic films | per experiment | place of the whole beam; no energy. Not known if one was taken for us | arXiv:2212.05128 is an example; our local contact |
 
 Slides: [TimepixQuad, November 2021](https://indico.cern.ch/event/1084557/contributions/4614434/attachments/2353484/4015488/nToF%20November%202021.pdf) (p. 6–9),
-[A. Manna, PPAC](https://indico.cern.ch/event/1279454/contributions/5408062/) (needs a CERN login; **not read yet**),
+[A. Manna, PPAC](https://indico.cern.ch/event/1279454/contributions/5408062/) (26 May 2023, needs a CERN login; read 2027-01-02),
 [INTC June 2022](https://indico.cern.ch/event/1162031/contributions/4880531/attachments/2444962/4231442/20220622_INTC_Imaging_MB.pdf) (p. 17: "slow and fast neutrons follow a slightly different path", simulated),
 [collaboration meeting December 2022](https://indico.cern.ch/event/1168514/contributions/5152799/attachments/2566680/4425144/20221213_Imaging_MB.pdf) (p. 19: the data).
 
@@ -37,4 +37,6 @@ For 14–100 MeV, which makes the ¹²B, the shift is 3.8 mm. The camera does no
 - The measured profile is the PPAC of the 2021 commissioning, at one height only.
 - Particle simulations of the EAR2 collimation are being made by A. Allannavar and A. Casanovas, for backgrounds and not for the profile.
 
-Still without any measurement: the place of the slow beam against the fast beam, in hall directions, near 19.65 m.
+**The PPAC images have the width, shape and orientation of our beam** (checked 2027-01-02 on the slides of A. Manna). Their x and y are the x and z of our beam file, and their compass
+agrees with the hall turned by 141.84°. **Open: the distance between the slow and the fast centre.** The slides do not agree with the model there, but they use two foils whose relative place we do not know.
+The slides are internal, so the numbers are not in this repo: `$WORK_DATA/ntof_pass2/holistic7/ppac2021/report.html`, made with `ppac2021/digitise.py`.
