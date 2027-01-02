@@ -31,11 +31,11 @@ comparison to earlier times, first 0.16-1 ms (about 80 to 2 eV), then 10-160 µs
 - Flux resonances and the captures of Cd, Bi, W, Ag and Co lie above 2 eV, so the spectrum will have structure.
 
 **Where:** desktop `$WORK_DATA/ntof_pass2/holistic10/{room10,gamma10,refcap10}/`; recovery products `/media/dylan/data/x17/scint_stack/recovery/`; raw flash tails EOS `/eos/experiment/ntof/data/x17/flash_tail`.
-New work: `rerun/ntof/holistic11/`. The reply to M. Bacak (draft, 2 January) says that we are working on this.
+New work: `rerun/ntof/holistic11/`. The email to M. Bacak of 2 January says that we are working on this.
 
-## EAR2 beam profile: n_TOF's answer and the measured profiles — updated 2027-01-02 (dylan-MS-7C84)
+## EAR2 beam profile: n_TOF's answer and the measured profiles — updated 2027-01-02 (dylan-Yoga)
 
-**Resume:** draft the reply to Michael Bacak (send 2 January), then the emails to Alice Manna and Aparna for Monday 4 January.
+**Resume:** on Monday 4 January draft the emails to Riccardo, Alice Manna, and Aparna (Adria in copy). M. Bacak was answered on 2 January.
 
 **Goal:** know the place and shape of the slow and the fast beam at our capsule (19.65 m). The captures in the capsule depend on the distance between the two centres.
 
@@ -46,15 +46,18 @@ New work: `rerun/ntof/holistic11/`. The reply to M. Bacak (draft, 2 January) say
   Internal report, not in this public repo: `$WORK_DATA/ntof_pass2/holistic7/ppac2021/report.html` (the slides are in the same folder).
 
 **Next steps:**
-1. 2 January: reply to Michael Bacak (questions 6 to 8). He also asked what we want to do; the answer is at the top of the question file.
-2. 4 January: A. Manna (questions 1 to 5), and Aparna with Adria in copy (questions 9 to 12). Both are on the Plan. No email is drafted yet.
+1. 4 January: Riccardo first: which second collimator was in during July 2026 (we assume the small one, 21.8 mm exit; the big one gives a beam of about 54 mm FWHM), and was the lead in the lower pipe.
+2. 4 January: A. Manna (questions 1 to 5), and Aparna with Adria in copy (questions 9 to 12, plus read access to GitLab `ntof/fluka`, branch `Dump-corrections`, for the newer collimation and dump geometry). Both are on the Plan. No email is drafted yet.
 3. With the PPAC event file: profiles in all energy bands from one foil only, then the slow-to-fast shift again. If it differs from the model, redo the absolute capsule numbers of `rerun/ntof/holistic7`.
 
 **Gotchas / decisions:**
 - Questions: `$WORK_DATA/ntof_pass2/holistic7/questions_beam_monday_2027-01-04.txt` (internal). Copies of the internal files: EOS `/eos/user/d/dneff/ntof_beam_2027-01/`. Read `~/Software/claude-skills/claude/EMAIL_STYLE.md` before drafting.
 - The slow and the 1-10 MeV PPAC profiles are labelled with two different foils, whose relative place is not known. Do not change any capsule number before this is answered.
 - At 1-10 MeV the PPAC is about 10 % wider than our beam. Not explained.
-- F. Murtas, who showed the Timepix images, died in 2022. Ask M. Bacak who has the data.
+- Sent to M. Bacak on 2 January: the factor of two in the plastics at 1-20 ms, and two questions: where are the survey and raw images of the 2021 Timepix, and is there anything for slow neutrons (2022 Timepix3).
+  Not asked, on purpose (Dylan: only big-picture questions for M. Bacak): the collimator and whether `ear2_july2021.inp` is still right. The PPAC shift was not mentioned, because the foil alignment has to be asked to A. Manna first.
+- The transport code has the collimators as circular openings only: no scattering, no edge leakage, no photons, no dump. The dump is in the parts of the Geant4 hall model (2022 FLUKA geometry plus the lead disc).
+- F. Murtas, who showed the 2021 Timepix images, died in 2022.
 
 **Key files & commands:**
 - `.venv/bin/python ear2_beam/timepix2021/compare.py --ps $WORK_DATA/ntof_pass2/holistic3/flight/ps` (about 25 s)
