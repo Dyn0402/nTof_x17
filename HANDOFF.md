@@ -18,7 +18,7 @@
 3. With the PPAC event file: profiles in all energy bands from one foil only, then the slow-to-fast shift again. If it differs from the model, redo the absolute capsule numbers of `rerun/ntof/holistic7`.
 
 **Gotchas / decisions:**
-- Questions: `$WORK_DATA/ntof_pass2/holistic7/questions_beam_monday_2027-01-04.txt` (internal). Read `~/Software/claude-skills/claude/EMAIL_STYLE.md` before drafting.
+- Questions: `$WORK_DATA/ntof_pass2/holistic7/questions_beam_monday_2027-01-04.txt` (internal). Copies of the internal files: EOS `/eos/user/d/dneff/ntof_beam_2027-01/`. Read `~/Software/claude-skills/claude/EMAIL_STYLE.md` before drafting.
 - The slow and the 1-10 MeV PPAC profiles are labelled with two different foils, whose relative place is not known. Do not change any capsule number before this is answered.
 - At 1-10 MeV the PPAC is about 10 % wider than our beam. Not explained.
 - F. Murtas, who showed the Timepix images, died in 2022. Ask M. Bacak who has the data.
