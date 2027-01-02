@@ -1,0 +1,16 @@
+"""figs.py -- the three figures from rates, occupancy and sb tables."""
+import numpy as np,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+plt.rcParams.update({'font.size':10.5,'axes.spines.top':False,'axes.spines.right':False,'axes.grid':True,'grid.color':'#e6e5e0','grid.linewidth':.6,'axes.edgecolor':'#8a8982','axes.labelcolor':'#33322e','lines.linewidth':2,'legend.frameon':False,'axes.axisbelow':True,'figure.dpi':150})
+C=dict(el='#257de0',rec='#f47230',tot='#33322e',sig='#00b894',ipc='#f2a600',mut='#8a8982')
+O=pd.read_csv('../occupancy.csv'); S=pd.read_csv('../sb.csv'); H=pd.read_csv('../occ_h.csv'); N=pd.read_csv('../occ_n.csv'); st=pd.read_csv('../strip_anchor.csv'); O['t']=np.sqrt(O.t0*O.t1); S['t']=O.t; WIN=.8
+def top(ax):
+    f=lambda t:(72.3*19.57/np.maximum(t,1e-9))**2/1e3; g=lambda e:72.3*19.57/np.sqrt(np.maximum(e,1e-12)*1e3); s=ax.secondary_xaxis('top',functions=(f,g)); s.set_xlabel('neutron energy (keV)'); s.spines['top'].set_visible(True)
+def fin(ax,f,y): ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel('time after the flash (µs)'); ax.set_ylabel(y); ax.grid(which='minor',visible=False); top(ax); ax.figure.tight_layout(); ax.figure.savefig(f'../{f}.png'); plt.close(ax.figure)
+fig,ax=plt.subplots(figsize=(7.2,4.9)); x=O.t
+ax.errorbar(x,O.el_sim,O.e_el,fmt='o-',color=C['el'],ms=5,label='electron tracks, ³He, simulated'); k=O.rec_sim>0; ax.plot(x[k],O.rec_sim[k],'s-',color=C['rec'],ms=5,label='neutron recoils, ³He, simulated')
+ax.plot(x,O.el_sim*O.F_el,'o--',color=C['el'],ms=4,mfc='w',label='electrons from the measured wall rate'); k=(O.rec_sim>0)&(O.t1<=4.5); ax.plot(x[k],(O.rec_sim*O.F_rec)[k],'s--',color=C['rec'],ms=4,mfc='w',label='recoils × data/simulation of the strip charge')
+M=N[N.t0>=1]; en=(M['e cross']+M['e short']); k=en>0; ax.plot(np.sqrt(M.t0*M.t1)[k],en[k],'^-',color=C['mut'],ms=4,lw=1.4,label='electron tracks, no target, simulated'); ax.legend(fontsize=8.5); fin(ax,'fig1_rates','tracks per µs and chamber')
+fig,ax=plt.subplots(figsize=(7.2,4.9))
+for c,l,nm in((C['tot'],'n','tracks per drift window'),(C['el'],'strip','fraction of strips hit, per view')): ax.fill_between(x,O[l+'_lo'],O[l+'_hi'],color=c,alpha=.16,lw=0); ax.plot(x,O[l+'_mid'],'o-',color=c,ms=5,label=nm)
+ax.plot(x,1-O.clean_mid,'D-',color=C['rec'],ms=4,label='chance that a given electron shares strips'); ax.axhline(.3,color=C['mut'],lw=1,ls=':'); ax.text(900,.33,'0.3',ha='right',color='#33322e',fontsize=9); ax.axvspan(1,1.45,color='#d9d8d2',alpha=.6,lw=0); ax.set_ylim(.008,900); ax.text(1.03,.0095,'flash electrons\nstill drifting',fontsize=8.5,color='#33322e'); ax.legend(fontsize=8.5); fin(ax,'fig2_occupancy','per chamber and 0.8 µs drift window')
+fig,ax=plt.subplots(figsize=(7.2,4.9)); ax.fill_between(x,S.B_acc_lo,S.B_acc_hi,color=C['el'],alpha=.16,lw=0); ax.plot(x,S.B_acc_mid,'o-',color=C['el'],ms=5,label='accidental pairs'); ax.plot(x,S.B_ipc,'s-',color=C['ipc'],ms=5,label='internal pairs of ³He(n,γ)'); ax.plot(x,S.S_table,'^--',color=C['sig'],ms=5,mfc='w',label='X17, old rate table (no source)'); ax.plot(x,S.S_atomki,'^-',color=C['sig'],ms=5,label='X17, ATOMKI strength (assumed)'); ax.legend(fontsize=8.5); fin(ax,'fig3_signal','accepted pairs (100–140°) per time bin and campaign')

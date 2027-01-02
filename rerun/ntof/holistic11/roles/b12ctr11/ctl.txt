@@ -1,0 +1,30 @@
+prod Q 2710 bunches 3000; cosmic live 2576 s
+3-9: N 65169 cosmic 2727 (4.2 %)  P(own wall) 0.6526 +- 0.0019  with single ends 0.6569 accidental 0.00002 0.0000; partners per 100 2.24 +- 0.07; cosmic P 0.740
+3-7: N 59990 cosmic 2053 (3.4 %)  P(own wall) 0.6735 +- 0.0019  with single ends 0.6779 accidental 0.00002 0.0000; partners per 100 2.34 +- 0.07; cosmic P 0.747
+3-5: N 42079 cosmic 1036 (2.5 %)  P(own wall) 0.7020 +- 0.0023  with single ends 0.7066 accidental 0.00002 0.0000; partners per 100 2.56 +- 0.09; cosmic P 0.697
+5-8: N 21266 cosmic 1391 (6.5 %)  P(own wall) 0.5748 +- 0.0035  with single ends 0.5790 accidental 0.00000 0.0000; partners per 100 1.71 +- 0.12; cosmic P 0.783
+8-13: N 4024 cosmic 980 (24.3 %)  P(own wall) 0.2674 +- 0.0080  with single ends 0.2697 accidental 0.00000 0.0000; partners per 100 1.20 +- 0.39; cosmic P 0.615
+3-9 no wall  from 36: mean life 25.10 +- 0.32 chi2 45/13
+3-9 no wall  from 42: mean life 26.76 +- 0.49 chi2 19/13
+3-9 no wall  from 48: mean life 27.82 +- 0.73 chi2 16/13
+3-9 wall     from 36: mean life 29.10 +- 0.32 chi2 22/13
+3-9 wall     from 42: mean life 29.38 +- 0.43 chi2 21/13
+3-9 wall     from 48: mean life 30.01 +- 0.62 chi2 24/13
+3-5 no wall  from 36: mean life 24.19 +- 0.40 chi2 49/13
+3-5 no wall  from 42: mean life 26.34 +- 0.63 chi2 21/13
+3-5 no wall  from 48: mean life 28.21 +- 0.99 chi2 9/13
+3-5 wall     from 36: mean life 28.69 +- 0.36 chi2 22/13
+3-5 wall     from 42: mean life 29.32 +- 0.50 chi2 18/13
+3-5 wall     from 48: mean life 29.76 +- 0.71 chi2 21/13
+5-8 no wall  from 36: mean life 26.45 +- 0.58 chi2 24/13
+5-8 no wall  from 42: mean life 27.44 +- 0.82 chi2 13/13
+5-8 no wall  from 48: mean life 27.53 +- 1.14 chi2 17/13
+5-8 wall     from 36: mean life 30.36 +- 0.67 chi2 14/13
+5-8 wall     from 42: mean life 29.76 +- 0.85 chi2 11/13
+5-8 wall     from 48: mean life 30.93 +- 1.27 chi2 10/13
+8-13 no wall  from 36: mean life 28.17 +- 1.37 chi2 12/13
+8-13 no wall  from 42: mean life 27.35 +- 1.71 chi2 13/13
+8-13 no wall  from 48: mean life 25.50 +- 2.07 chi2 12/13
+8-13 wall     from 36: mean life 26.41 +- 2.46 chi2 14/13
+8-13 wall     from 42: mean life 24.61 +- 2.95 chi2 21/13
+8-13 wall     from 48: mean life 25.41 +- 4.45 chi2 15/13

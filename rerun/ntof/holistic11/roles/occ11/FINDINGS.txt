@@ -1,0 +1,69 @@
+occ11 -- could our chambers see X17 at early times, with a DAQ that records everything? (2027-01-02; M measured, S simulated, I inferred, R read)
+Hypothetical study. It is not a limit from our data and not a proposal for a run. Not blind: round 8 (role `early`) had already answered "no".
+
+ANSWER  No, for our set-up. Two separate reasons, and either one is enough.
+ 1 Too few X17 (I). The campaign (1.68e18 p) makes ~10 X17 at 1-2.6 us and ~16 at all energies, if the ATOMKI strength holds here (assumed). With our measured
+   acceptance at 100-140 deg that is .02 accepted pairs. Three accepted pairs need 140 campaigns even with no background at all.
+ 2 Too much going on (S+M). At 1-2.6 us (.3-2 MeV) a chamber has 160-280 (range 100-390) tracks per .8 us drift window and 94-99 % of the strips are hit. At 5-50 us
+   it still has 15-23 tracks and 58-89 % of the strips. The strips fall below 30 % after ~200 us, where almost no X17 is made.
+ Real internal pairs alone are ~23 times the ATOMKI signal. So no reduction of the accidental background is sufficient by itself.
+THREE RESULTS THAT DID NOT GO AS PLANNED
+ - K3 failed: 2.2e6 captures at .1-2 MeV, round 8 had 3.3e6 (-34 %, allowed 20 %). Cause: round 8 put the beam centre 3.9 mm nearer to the capsule. Open; signal x1-1.57.
+ - K2 (no target / 3He) is undecided in my runs: no plastic pulse above 1 MeV at 10-22 us without target. Room10 gives .065 at 22-33 us (M .07), one bin later.
+ - K4: all pairs 3.65 per 1000 (round 5: 3.8-4.1, passes). A-C alone .68 against 1.0, fails 15 %; partly the higher transition energy (21.04 MeV), not proven. Before the vertex cut mine is 17 % low as well.
+
+IS THE EXTRAPOLATION TO HIGH ENERGY RELIABLE?   data / Geant4
+ flash, < 1 us       2.2 (3He), 3.5 (no target)       charge in the chambers; the charge scale itself may be up to 2 too high (R, flash10)
+ 1-1.8 us            2.2-2.5                          NEW: bare strip of A, charge against time, x flash charge. Same scale uncertainty as the flash
+ 1.8-3.2 us          3.4-4.0                          same
+ 3.2-7 us            9-60                             the measured charge does not fall as steeply as Geant4. Not understood (drift-time unfolding, or missing neutrons)
+ 4.5-22 us           1.2 +- .3                        plastics > 1 MeV: M 6.5, S 5.2 +- 1.1 per us and bar. Walls 4.5-50 us: 1.19 +- .18 (statistical)
+ 22-1000 us          1.5-1.9                          plastics > 1 MeV, room10. Above 3 MeV 2-7 (data contain pile-up)
+ > 1 ms              1.15 +- .23 (capsule), 3.2 +- .6 (others)   tracks (R, earlier rounds)
+ Electrons and photons: factor 1.2-1.9 over 4.5-400 us, so the rule in CRITERIA gives "good to a factor 2" down to 1 us. This is only just met (spread 1.5).
+ Recoil charge: factor 2-4 at 1-3 us, factor 10 or worse at 3-7 us. Occupancy at 1-3 us is so high that a factor 2-4 does not change the conclusion.
+
+OCCUPANCY per chamber, 3He in the beam, 7e12 p (occupancy.csv). Cell = one strip x 100 ns, what a waveform DAQ could separate at best.
+  time us (neutrons)      electrons/us   recoils/us   tracks per window (range)   strips hit   cells hit   electron with no shared strip
+  1-1.42   (1-2 MeV)           94           173-371       278 (202-394)              99 %         46 %          0
+  1.42-2.6 (.3-1 MeV)          56            84-242       159 (105-251)              94 %         29 %          0
+  2.6-4.5  (.1-.3 MeV)         42             9-44         47 (35-79)                83 %         20 %          0
+  4.5-15   (10-100 keV)        27             -            20-23 (17-30)             72-89 %      15-24 %       < 2 %
+  15-50    (.8-9 keV)          21             -            15-19 (9-24)              58-63 %      10-12 %       2-4 %
+  100-200                       8             -            6.7 (2.4-8.7)             33 %         5 %           23 %
+  400-1000                      1.6           -            1.3 (.3-1.7)              6 %          1 %           77 %
+ No target: 1-5 electrons per us at 1.4-50 us, about 10 times fewer, so most tracks come from the capsule and target in the beam (1-11 tracks per bin: poor).
+ A recoil is a proton of ~9000 primary electrons on ~6 strips per view. An electron leaves ~650 on ~25-30. One recoil is ~70 times an electron on its strips.
+ Chamber state: gain -6 to -8 % after the flash, 5-9 % at 1 ms (R). Ions near the mesh change the drift field by ~5 % (I, hand estimate). Neither decides it.
+ The flash electrons (until .4 us) drift until ~1.4 us, so neutrons above ~1.2 MeV arrive under the flash. That removes the first row.
+
+SIGNAL AND BACKGROUND, campaign, 100-140 deg, tracks assumed findable (sb.csv, needed.csv). "Ideal" = all tracks found, perfect angles, same solid angle and counters.
+  window 1-2.6 us (best of 7 fixed windows)       our chambers             ideal detector
+  X17, ATOMKI strength / old rate table           .022 / .22               .27 / 2.7          (the old table strength has no source)
+  internal pairs of 3He(n,g), E1                   .49                      7.8                 x2.2 if the Born ratio 4.6e-3 is used for 2.13e-3
+  accidental pairs (+-5 ns, common vertex)         160 (45-460)             420 (120-1200)
+  Z = S/sqrt(B)                                    .0017 / .017             .013 / .13
+  campaigns for Z = 3, all backgrounds             3.2e6 / 3.0e4            5.5e4 / 510
+  campaigns for Z = 3, no accidentals              9600 / 91                990 / 9.3
+  campaigns for 3 events, no background            140 / 14                 11 / 1.1
+ Real pairs from captures in the capsule aluminium would add ~1 (.5-3) per campaign (I, from older samples, not in the table).
+ Background reduction needed: accidentals / ~330 (ours) or / ~55 (ideal) only to reach the level of the internal pairs.
+ The only combination within the x30 of CRITERIA is the old table strength + ideal detector + accidentals / 50: ~9 campaigns (1.6e19 p). Nothing supports that strength.
+ Round 8 said 1900-4100 campaigns. That number counts internal pairs only; the matching number here is 990 (ideal) and 9600 (our chambers).
+ Energy cuts do not help: only 11 % of accepted X17 pairs have both plastics above 5 MeV when both fire, 0 of 20,000 above 7 MeV.
+
+WHICH INPUT DECIDES (factor in the protons needed, window 1-2.6 us): X17 strength 106 (ATOMKI to old table) > detector 59 (ours to ideal) > accidental rate 9 (its range) >
+ 3He path 2.5 > pair ratio 2.2 (only without accidentals). At the ATOMKI strength no choice of the other inputs gives a measurement.
+
+METHOD  Hall model of room10 + own scorer (every track in every drift gap, counters in 10 ns), Geant4 11.4.3, beam neutrons 2 eV-100 MeV, in-beam photons, particles outside the
+ beam: 1.85M events 3He, .81M no target. Recoil rate = room10 gas charge (high statistics) / 9300 electrons per recoil (33 recoils); direct count agrees (84 per us at 1-2.6 us).
+ Electrons = measured wall rate x 2.85 simulated tracks per wall hit, from 4.5 us; before that simulation x 1.19. Accidentals = measured arm-trigger and wall rates (run 224570)
+ x share with a track to the capsule (.05, .02-.10; .09, .06-.13) x common vertex at 100-140 deg (.12, 61 tracks). Below 4.5 us the 10 us trigger rate is used: the counters
+ were recovering, so it may be too low.
+CONTROLS  K1 plastics > 1 MeV at 10-22 us: 4.4 +- 1.2 (allowed 3-7; M 6.5) pass. X17 pairs before the vertex cut, same cuts: 34.1 per 1000, round 5 41.05 (-17 %, statistical
+ error 4 %). After the vertex cut the sum over pairs is 3.65 against 3.8-4.1. Two-arm rate from single-arm rates: .7-.9 of the measured one at 4.5-400 us, .25 after that.
+CHOSEN AFTER SEEING DATA  one wall ratio for all times (bin by bin it scattered .5-5 from single heavy events); the shares .05 and .09 and their ranges; the 100 ns cell; the
+ window 100-140 deg; "ideal detector"; runs stopped after 14 of 20 (the 100 MeV-1 GeV sample is missing, it matters only below 1 us).
+LEAST SURE OF  the accidental rate at 1-4.5 us (no usable counter data) and the recoil charge at 3-7 us. Simulated track rates after 1 ms were not compared again here.
+FILES  fig1_rates.png fig2_occupancy.png fig3_signal.png; occupancy.csv sb.csv needed.csv strip_anchor.csv signal.csv accept.csv accept2.csv late_counts.csv occ_*.csv trk_h.csv
+ code/run.sh makes the tables and figures; signal_occ, late, sig, acc2, strip run once before it. Geant4 output, scorer and job list: ucla holistic11/occ11/.

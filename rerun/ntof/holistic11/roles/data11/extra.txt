@@ -1,0 +1,42 @@
+none    10-  178 us scale +2.5 %: 0.964  -2.5 %: 1.037
+none   178- 1000 us scale +2.5 %: 0.965  -2.5 %: 1.036
+none  1000-19980 us scale +2.5 %: 0.969  -2.5 %: 1.032
+      10-  178 parasitic final 71.8 stat 0.2 syst 3.6 | edge->3.5-9 MeV reference 74.1 | no gain correction, pile-up only 72.2 | raw 72.9
+      10-  178 dedicated final 72.0 stat 0.1 syst 4.1 | edge->3.5-9 MeV reference 74.7 | no gain correction, pile-up only 73.1 | raw 74.4
+      56-  178 parasitic final 43.5 stat 0.1 syst 1.9 | edge->3.5-9 MeV reference 44.9 | no gain correction, pile-up only 43.8 | raw 44.1
+      56-  178 dedicated final 43.7 stat 0.1 syst 2.3 | edge->3.5-9 MeV reference 45.5 | no gain correction, pile-up only 44.5 | raw 45.2
+     178- 1000 parasitic final 93.7 stat 0.2 syst 3.3 | edge->3.5-9 MeV reference 95.8 | no gain correction, pile-up only 94.2 | raw 94.4
+     178- 1000 dedicated final 94.5 stat 0.1 syst 4.2 | edge->3.5-9 MeV reference 97.8 | no gain correction, pile-up only 96.3 | raw 96.7
+bar     A1     A2     B1     B2     C1     C2     D1     D2
+w                                                          
+1    0.133  0.107  0.128  0.127  0.133  0.128  0.124  0.121
+2    0.116  0.108  0.129  0.125  0.135  0.131  0.129  0.127
+3    0.115  0.110  0.134  0.129  0.133  0.132  0.123  0.124
+B4C    10-  178 us scale +2.5 %: 0.950  -2.5 %: 1.054
+B4C   178- 1000 us scale +2.5 %: 0.958  -2.5 %: 1.044
+B4C  1000-19980 us scale +2.5 %: 0.967  -2.5 %: 1.034
+      10-  178 parasitic final 187.2 stat 1.3 syst 22.7 | edge->3.5-9 MeV reference 205.0 | no gain correction, pile-up only 217.5 | raw 228.5
+      10-  178 dedicated final 187.8 stat 1.1 syst 34.1 | edge->3.5-9 MeV reference 218.0 | no gain correction, pile-up only 242.9 | raw 267.3
+      56-  178 parasitic final 115.9 stat 1.0 syst 12.1 | edge->3.5-9 MeV reference 126.6 | no gain correction, pile-up only 135.3 | raw 140.0
+      56-  178 dedicated final 117.5 stat 0.9 syst 19.9 | edge->3.5-9 MeV reference 136.4 | no gain correction, pile-up only 152.6 | raw 163.2
+     178- 1000 parasitic final 210.8 stat 1.4 syst 17.9 | edge->3.5-9 MeV reference 227.7 | no gain correction, pile-up only 234.3 | raw 237.4
+     178- 1000 dedicated final 209.7 stat 1.2 syst 38.3 | edge->3.5-9 MeV reference 247.5 | no gain correction, pile-up only 249.5 | raw 256.1
+bar     A1     A2     B1     B2     C1     C2     D1     D2
+w                                                          
+1    0.124  0.113  0.126  0.129  0.134  0.139  0.123  0.111
+2    0.117  0.114  0.122  0.134  0.128  0.141  0.127  0.118
+3    0.113  0.111  0.126  0.124  0.135  0.136  0.130  0.125
+3He    10-  178 us scale +2.5 %: 0.949  -2.5 %: 1.056
+3He   178- 1000 us scale +2.5 %: 0.957  -2.5 %: 1.046
+3He  1000-19980 us scale +2.5 %: 0.966  -2.5 %: 1.035
+      10-  178 parasitic final 439.8 stat 0.7 syst 36.5 | edge->3.5-9 MeV reference 470.1 | no gain correction, pile-up only 517.1 | raw 585.7
+      10-  178 dedicated final 446.4 stat 0.4 syst 35.2 | edge->3.5-9 MeV reference 468.5 | no gain correction, pile-up only 529.1 | raw 661.7
+      56-  178 parasitic final 271.8 stat 0.5 syst 22.2 | edge->3.5-9 MeV reference 292.1 | no gain correction, pile-up only 324.2 | raw 359.4
+      56-  178 dedicated final 275.2 stat 0.3 syst 22.3 | edge->3.5-9 MeV reference 294.2 | no gain correction, pile-up only 336.6 | raw 407.0
+     178- 1000 parasitic final 533.9 stat 0.8 syst 45.7 | edge->3.5-9 MeV reference 576.6 | no gain correction, pile-up only 607.7 | raw 620.9
+     178- 1000 dedicated final 535.9 stat 0.5 syst 81.0 | edge->3.5-9 MeV reference 614.9 | no gain correction, pile-up only 641.2 | raw 669.7
+bar     A1     A2     B1     B2     C1     C2     D1     D2
+w                                                          
+1    0.113  0.117  0.132  0.130  0.135  0.140  0.119  0.115
+2    0.112  0.115  0.124  0.128  0.133  0.140  0.125  0.123
+3    0.112  0.119  0.118  0.120  0.136  0.127  0.137  0.131

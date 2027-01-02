@@ -1,0 +1,18 @@
+occ11 CRITERIA, written 2027-01-02 before any run of this role. I have read the FINDINGS of round 8 role `early` (answer "no": .24 X17 accepted at ATOMKI
+strength, 12-25 internal pairs, ~3500 (600-14000) accidental pairs), so the verdict is not blind. What was never simulated: the tracks in the chambers,
+the real background pairs, the two-arm accidentals above 100 keV. Those are my work.
+
+KNOWN NUMBERS TO REPRODUCE FIRST (own code, own runs)
+ K1 plastic pulses > 1 MeV per us and bar, 3He, 10-22 us: measured 6.4-6.8 (raw n_TOF, run 224570); round-8 Geant4 4.1 +- 1.3. I must get 3-7.
+ K2 no target / 3He in the same window: measured .08. I must get .04-.15.
+ K3 captures 3He(n,g) per campaign .1-2 MeV: 3.3e6 (round 8). Mine within 20 %.
+ K4 A-C and all-pair X17 acceptance per 1000 decays with the hardware trigger: 1.0 and 3.8-4.1 (round 5). Mine within 15 %.
+ANCHOR  factor F(t) = data / Geant4. If F from the plastics is constant within a factor 1.5 over 4.5-400 us, the extrapolation to 1-4.5 us (one decade) is called
+ "good to a factor 2"; if it moves by more than 3, "not reliable". Below 1 us only the flash charge anchors it (simulation .3-.5 of the data).
+OCCUPANCY, per chamber and drift window, all ionising tracks with more than 300 eV in the gas:  < .3 clean | .3-3 tracks have to be separated | > 3 pile-up dominated.
+ Strips hit < 10 % usable | 10-30 % degraded | > 30 % not usable.
+SIGNAL  Z = S/sqrt(B) for the campaign (1.68e18 p). "Possible" Z >= 3 within 2e19 protons (a year) for ATOMKI strength; "possible with a stated change" if a change
+ of at most x30 in (protons x target x acceptance) does it; otherwise "no". The same table for the strength of the old rate table, which has no source.
+ The window is chosen as the best of a fixed list of time bins and the trial is stated.
+ Deciding input = the one whose range moves log(protons needed) the most.
+EXPECTATION  F 1-2 flat; 5-20 tracks per window at 1-3 us, < 1 above 100 us; verdict no, because of the number of X17; the X17 strength decides it.

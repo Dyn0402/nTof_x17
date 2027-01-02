@@ -1,0 +1,19 @@
+width11, round 11. CRITERIA, written 2 January 2027 before my own fits. (I have read the FINDINGS of pointing, refpoint, colbias, refdet9, so the following is NOT blind: rest by height flat (neck ~ barrel),
+rest by energy flat or weakly falling, rest differs by column, even ring lowers it to 2.4/4.0/3.1.)
+
+DEFINITION to reproduce (refpoint): s = (x_local - D tanx)/sqrt(1+tan2), D = 239.6 (A, C) or 239.1 mm (D), horizontal view, 12B tracks t > 25 ms, own trigger, one gated track, plastic 3-9 MeV, clean area.
+ missing width = sigma of the Gaussian which, folded with the Geant4 distribution (incl. detector error from muons + digitised electrons), fits the data, with a free flat background and free shift. Target 4.5 / 4.3 / 4.7 +- .25.
+ Reproduced if my own code gives each chamber within .5 mm with the same births. If not: stop and find out.
+
+PREDICTIONS  (V = missing variance, now ~20 mm2)
+ (a) wider beam / (b) displaced beam: V is the variance of the source. Independent of electron energy and |tan x|. Different in x (A, C) and z (D). Falls with the radius of the fibre: neck (r 5.9 mm) V must be < 1/3 of the barrel (r 13 mm).
+     Same in A and C at the same height. Absent in captures (slow beam), absent in muons. Cannot exceed the width of an evenly lit ring.
+ (c) capsule place: no width. Lean and wrap thickness: V small, ~ (1 mm x ring radius); thicker fibre / copper = (e).
+ (d) angular resolution: V independent of energy and height, present in captures at the same energy, depends on |tan x| and column and chamber; same in muons if it is common to all particles (already inside the model: then V is only the part that electrons have more).
+ (e) scattering: V falls as 1/(p beta)^2: factor ~4.5 between 3.5 and 8.5 MeV of plastic energy (computed from the sample). Present in captures, larger there at equal plastic energy or below. Same at every height.
+DECISION RULES
+ - a hypothesis is excluded as the ONLY cause if its one-parameter fit of V against (height, energy) gives p < .0027 while V = common constant or another one is accepted, or if it predicts less than half of V at its largest allowed parameter.
+ - beam 10 % wider "explains it" if V falls by > 70 % in all of A, C, D; "contributes" if it falls by 10-70 %; otherwise irrelevant.
+ - captures against 12B: same V within 2 sigma -> detector/scattering, V(capture) smaller by > 3 sigma -> source of the fast beam.
+ - systematic error to be carried: energy scale +-5 % (.5-.7 mm R), muon tail (.7 mm R), my own variants.
+Sat Jan  2 05:02:35 PM CET 2027

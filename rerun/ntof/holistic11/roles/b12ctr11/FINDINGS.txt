@@ -1,0 +1,75 @@
+ROLE b12ctr11 -- why do the counters hold so many 12B decays?          2 January 2027, INTERNAL, NOT REFEREED
+M measured, S simulated, I inferred, R read and not redone. Per 7e12 protons. "No-wall pulse" = plastic pulse without a pulse above .15 MeV in the wall of its own arm within +-40 ns. Late = 42-79 ms, cosmics removed.
+
+ANSWER
+ 1. The decays are real 12B born in the counters, and the neutrons come with the beam, not from the target. Without a target and with B4C the no-wall pulses are there at the same rate per proton as with 3He: .9 +- .15 and .9 +- .15 (M).
+ 2. The "factor ten" is an omission in the comparison, not a new effect. room10 simulates only the neutrons inside the beam. It lacks the fast neutrons that the second collimator and the floor shielding throw out around the beam.
+    Role beamsim simulated this field in round 3 and role xs folded it with carbon (halo.py). Nobody connected it to the late pulses. With it the atoms are predicted: bars 92 +- 22, liquids 130 +- 20 (S). The late pulses need 92 and 131 (M with S response).
+ 3. Without any fit of the outside part, the prediction gives 45.7 no-wall pulses of 3-9 MeV; 47.1 +- .3 (stat) are measured, and the energy spectrum agrees from 3 to 14 MeV (fig2). The closeness is partly luck: the prediction is good to 25 % (few simulated neutrons)
+    and the cross section above 30 MeV is uncertain (with the TENDL shape the outside part must be 1.9 times larger).
+ 4. 40 % of the PULSES and 16 % of the TRIGGERS are the same thing. Our fit has 44 % of the 3-9 MeV pulses and 16.1 % of the hardware-edge triggers outside the capsule. Most counter decays have no wall pulse and cannot trigger.
+ 5. ONE NUMBER OF THE PAGE CHANGES A LITTLE: the 12B taken out of the early hard pulses was too small without target and with B4C (section 5).
+
+TABLE
+ quantity                                            | value                                   | kind | script
+ own-wall share, 3-7 / 3-9 MeV, late                 | .674 +- .002 / .653 +- .002 (known .67 / .63-.66 by threshold) | M | ctl.py, control passed
+ partners per 100 tags, 3-7 MeV                      | 2.34 +- .07 (known 2.3-2.4)             | M    | ctl.py, passed
+ mean life with / without own wall, from 42 ms       | 29.4 +- .4 / 26.8 +- .5 ms (12B 29.14)  | M    | ctl.py ; the second still holds 3-4 % captures
+ no-wall class after 42 ms: 12B part                 | .966 +- .010 ; constant part -.01 +- .03 | M   | purity.py
+ no-wall pulses above 14 MeV, cosmics removed        | 17 +- 15 (12-14 MeV: 106 +- 15)         | M    | purity.py ; end point of 12B
+ 12B part without target / 3He production, no wall   | 3-9 MeV .86 (.74-1.22), 5-8 .90 (.78-1.16), 9-13 1.00 (.93-1.14) | M | target.py
+ the same, with own wall                             | 3-9 MeV .15 (.14-.20)                   | M    | expected .16 (S)
+ B4C / 3He production, no wall ; with wall           | 3-9 MeV .88 (.84-1.23) ; .32 (.31-.33)  | M    | target.py
+ control, 3He of 15 July / production                | 3-9 MeV no wall .93 +- .05, with wall .99 +- .02 ; 9-13 MeV 1.4-1.5 +- .2 in BOTH classes | M | passed below 9 MeV, FAILED above (gain)
+ wall efficiency, tracks on the capsule, trigger by another arm | .965 +- .003 (5165 tracks)   | M    | trkeff.py ; all tracks .971 +- .001
+   crossing cosmics / late crossers                  | .943 +- .008 / .966 +- .014 (S .981)    | M    | walleff.py
+   needed if the class were capsule electrons        | .65                                     | I    |
+ capsule decays in the same fit                      | 736 +- 21 (stat), published fit 764     | M/S  | comp.py
+ neutrons above 13.6 MeV at the bars                 | 29 +- 3 per cm2 simulated ; 38-44 needed (TALYS), 82-94 (TENDL) | S / I | halo11.py, extra.py
+   which energies make the 12B (10 / 50 / 90 %)      | 21 / 26 / 68 MeV                        | S    | extra.py
+   against the beam in the wrap (2e5 per cm2, R)     | about 2e-4                              | I    |
+
+1. HYPOTHESES (CRITERIA.txt, written before any look at pulses)
+ H1 neutrons from beam line and floor: ACCEPTED. Predicted .84-.89 of the 3He rate without target if the scattered part comes from the capsule; measured .9 +- .15. Equal in the eight bars after the acceptance within 7 % rms (A 1.04 B 1.01 C .96 D .98).
+ H2 scattering by the target: EXCLUDED as main source. It predicts < .1 (room10: bars 8.6 atoms with 3He, 3.1 with B4C, < .5 without). Measured .9 +- .15, 3.7 sigma above the limit .35 set before. At most about 35 % of the no-wall pulses can depend on the target.
+    My written criterion (> .6 by 3 sigma) is met statistically but NOT with the full systematic error (2 sigma). B4C over none in the no-wall class, same method: 1.0 +- .1, whereas scattering predicts a factor above 6.
+ H3 carbon missing in the model: not needed. Extra carbon behind the bars 0 +- 25 decays, in the holders 13 +- 26, in the light guides 0 +- 88. A source only behind the bars has chi2 116 for 18 and only in the holders 64; the mixture has 12.
+ H4 lost wall pulses: EXCLUDED as the cause (.965 against .65 needed; time dependence and target dependence also differ). A loss of 2-4 % is allowed and fits best (chi2 10.2 against 12.1).
+ H5 other activity: 8Li and everything flat in time < 5 % of the class (95 %); nothing above the 12B end point. 12N and 13B were not tested separately; their lives are close and their amount must be small.
+ H6 cosmics: 4 % at 3-9 MeV, 24 % at 8-13 MeV, measured without beam and removed.
+
+2. THE NO-TARGET RUNS (224345, 347, 349, 353: 7411 nominal pulses; B4C 224452, 453: 2636). They were recorded to 20 ms only, so the 12B is separated from the captures by the shape in time, not by a clean late window.
+ y = x (12B of production) + R (captures of production) (t/10 ms)^d. Without the tilt d the fits below 8 MeV are bad (chi2 73-268 for 6) and give x = 1.05-1.22; with it they are acceptable and give .74-.90. Above 9 MeV captures are few and the tilt does not matter (1.00-1.06),
+ but there a gain error of 1 % moves x by .065. Cosmics above 15 MeV fix that gain to 1.01 +- .02. My value .9 +- .15 covers all acceptable fits and is a judgement.
+ A fit with the gain left free (gain.py, only on ucla) was tried and dropped: it is degenerate with the falling spectrum and it fails on the 3He control.
+ Per bar, 9-13 MeV: A1 .94 A2 1.12 B2 1.32 C1 .93 C2 1.29 D1 .88 (+- .11-.19).
+
+3. WHERE THE NEUTRONS COME FROM (S, records of beamsim, 157 neutrons that reach the radius of the counters). Two thirds are beam neutrons that scattered, one third are
+ secondaries. About three quarters had their first collision in the second collimator (borated polyethylene and iron), the rest in the shielding plug in the floor. Half leave the floor within 15 cm of the axis and spread to the counters. The fluence falls from 89 per cm2 at 10-20 cm to 30 at 40-50 and 15 at 65-90 cm.
+ Height and position along the beam: the bars have no position read-out. Role far measured the crossers even in height (1.03, .90-1.16, R), as this field predicts and scattering (3.5) does not.
+
+4. OTHER EVIDENCE FOR THE FIELD
+ - The dose measured by n_TOF outside the beam, 3.5-25 nSv, agrees with this field (9-28) within a factor 2-3 (R).
+ - Flash charge: the field is ALREADY in the flash budget (3.3 of the simulated charge, R). To fill the missing 13 million electrons it would have to be 5 times stronger. The 12B allows 1.05 (+- .25) with TALYS and 2.4 with TENDL.
+   Therefore more neutrons of 20-70 MeV outside the beam cannot explain the missing flash charge. The 12B says nothing below 14 MeV and little above 100 MeV.
+
+5. WHAT IT CHANGES
+ - Share of 12B triggers from outside: 16.1 % here (edges of production), from the pulses without any track. Supports 16-18 %. The values 22-27 % were already withdrawn in round 4. The statement "we do not know why they differ" can go.
+ - Half-life 20.40 +- .20: no change. It uses wall-plastic pairs, and outside decays have the same life.
+ - Capsule yield 1.24: no change. The capsule part of this fit is 4 % below the value used, inside the errors. It is not independent (same Geant4 response and energy scale).
+ - EARLY HARD PULSES, 3-7 MeV, 1-20 ms: round 8 (soft/obs.py) scaled ALL plastic 12B pulses by .154 without target and .314 with B4C. These factors hold for pulses WITH a wall pulse (here .16 and .32). The no-wall third does not scale.
+     12B to remove: none 9 -> 23 +- 3, B4C 18 -> 30 +- 3, 3He unchanged (I from the table above). Data 274 -> 260, 400 -> 388, 1211.
+     Data / Geant4 (gamma10) 1.86 -> 1.76, 2.09 -> 2.03, 2.62. Unexplained 43 -> 40, 56 -> 55, 68 %. All inside the quoted errors; nothing is explained by it.
+ - refcoinc10: "ten times more than simulated, reason unknown" can be replaced.
+
+6. OPEN, AND LEAST SURE OF
+ (a) The prediction rests on 157 simulated neutrons and on 12C(n,p)12B between 20 and 70 MeV, where TALYS and TENDL differ by 2.
+ (b) Bars, liquids and vessels are not separated by these data: bars alone give chi2 41 for 18, every mixture 10-12. "Scattered only" times 6 fits the late pulses as well; only the no-target runs exclude it.
+ (c) Partners per 100 tags: this mixture predicts 3.1, measured 2.34 +- .07. Particles that fire two arms are 17 % rarer than simulated (.397 against .476 per pulse). Known since round 2 (classes good to 15-40 %), cause not known.
+ (d) The no-target value .9 +- .15 (time shape of captures, gain). (e) Liquid pulses behind the bars were not used: their threshold is not calibrated.
+CHOICES AFTER SEEING DATA: tilt d in the capture shape, band 9-13 MeV, cosmics above 15 MeV as gain check, the capture tail in purity.py, capsule normalisation 700 in the "no fit" line (value of round 3). Tests: 5 bands x 3 start times x 2 shapes x 3 gains, 5 mixtures, 3 extra places.
+MISTAKE REPAIRED: the first B4C reduction counted 1500 bunches for a file that holds about 80; remade with the bunches really present.
+SIMULATION: no new Geant4. Responses are the samples of second (round 3) and pwall (round 4), without the rear aluminium sheet.
+
+FILES here: fig1_target.png, fig2_atoms.png (+ .csv), target*.csv, comp.csv, extra.csv, fluence.csv, halo_cls.csv, halo_r.csv, purity.csv, trkeff.csv, walleff.csv, cosg.csv, simtab.csv
+SCRIPTS: fetch11.py (pulse lists from EOS), lib11.py, ctl.py, simtab.py, halo11.py, comp.py, extra.py, target.py, cosg.py, purity.py, walleff.py, trkeff.py, figs.py. Reduced pulses (296 MB) in $WORK_DATA/ntof_pass2/holistic11/b12ctr11/run/.

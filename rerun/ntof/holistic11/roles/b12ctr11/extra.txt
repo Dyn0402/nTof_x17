@@ -1,0 +1,24 @@
+            test      caps  scale  e_scale      par   e_par       chi2
+0   extra behind   735.697  1.005    0.132    0.000  24.542     12.106
+1    only behind   693.885    NaN      NaN  193.155   3.727    116.429
+2    extra guide   735.697  1.005    0.101    0.000  87.964     12.106
+3     only guide   698.156    NaN      NaN  908.979  17.304    164.746
+4   extra holder   743.631  0.936    0.136   13.176  25.769     11.866
+5    only holder   854.465    NaN      NaN  193.751   3.869     64.355
+6      wall loss   735.697  1.005    0.020    0.000     NaN     12.106
+7      wall loss   759.746  0.978    0.020    0.020     NaN     10.212
+8      wall loss   783.490  0.951    0.020    0.040     NaN     10.403
+9      wall loss   806.804  0.925    0.020    0.060     NaN     12.849
+10     wall loss   851.805  0.873    0.020    0.100     NaN     25.006
+11     wall loss   955.151  0.758    0.021    0.200     NaN     99.571
+12     wall loss  1055.429  0.661    0.022    0.300     NaN    234.052
+13     wall loss  1109.998  0.619    0.023    0.350     NaN    322.270
+14  capsule only  1154.864    NaN      NaN      NaN     NaN  21135.272
+                   xs  sigma_eff_mb    E10    E50    E90  flu_needed  flu_floor_only
+0               TALYS          4.58  20.98  26.50  68.27       44.20           38.43
+1               TENDL          2.15  19.39  21.23  37.77       94.31           82.01
+2   mono 15 MeV TALYS          7.29    NaN    NaN    NaN       27.76             NaN
+3   mono 20 MeV TALYS         71.32    NaN    NaN    NaN        2.84             NaN
+4   mono 30 MeV TALYS         17.45    NaN    NaN    NaN       11.59             NaN
+5   mono 50 MeV TALYS          4.98    NaN    NaN    NaN       40.60             NaN
+6  mono 100 MeV TALYS          0.74    NaN    NaN    NaN      274.46             NaN

@@ -1,0 +1,67 @@
+ROLE refb12ctr11 -- referee of b12ctr11 (12B decays in the counters)          2 January 2027, INTERNAL
+M measured, S simulated, I inferred, R read. Atoms and pulses per 7e12 protons. "No-wall" = plastic pulse without a pulse above .15 MeV in its own wall. Own code for all numbers, unless marked R.
+
+VERDICTS
+ 1. Target dependence: CONFIRMED IN SUBSTANCE, ERROR TOO SMALL, EXPECTATION WRONG. Most no-wall 12B pulses are there without target. Use none/3He = .9 (+.5 -.2) and B4C/3He = .85 (+.3 -.15).
+    Scattering by the target (< .1 expected) stays excluded. "Hardly depends on the target" is stronger than the data allow: a third less without target is possible, and the simulation expects that.
+ 2. Atoms: CHANGED. The field outside the beam is the main source and the old comparison was incomplete (confirmed). The agreement 92/92 and 130/131 was luck.
+    With 19 times more events and full transport the prediction is 67 +- 4 (bars) and 132 +- 7 (liquids), Monte Carlo error only. The late pulses need 88 and about 170, 1.3 times more. This lies inside the systematic error of 30-40 %.
+ 3. Subtraction: CONFIRMED, with a larger error. 12B to remove: 23 (+8 -5) without target, 30 +- 5 with B4C. Data/Geant4 (gamma10) = 1.76 and 2.02 (claim 2.03). 3He 2.60-2.62.
+
+TABLE
+ quantity                                                  | b12ctr11     | here                                   | kind | script
+ 60 bunches of 224353 reduced again from EOS, 3-9 MeV      |              | all 8 bars identical, with and without wall | M | rered.py
+ none/3He, 3-9 MeV, fits with p > .01                      | .86 (.74-1.22) | one tilt, other 3He run or free function: .76-.93 ; two tilts: .5-.8 +- .4-.8 | M | shape.py
+ none/3He, 11-13.4 MeV, plain count, no time shape         | -            | 1.37 +- .14 ; energy scale -3 / +3 %: .99 / 1.80 ; -6 %: .70 | M | high.py, intens.py
+   production against itself, same band, 4-20 / 42-79 ms   | -            | 1.09 +- .12 (must be 1)                | M    | high.py
+ B4C/3He, 11-13.4 MeV, scale fixed by 224457 (factor .953) | 1.0-1.25 (9-13, no gain) | .75 +- .1                  | M    | high.py, intens.py
+ B4C/3He, 3-9 MeV, accepted fits                           | .88 (.84-1.23) | .78-.99                              | M    | shape.py
+ with own wall, none / B4C                                 | .15 / .32    | .13-.21 / .31-.36 (two tilts up to .42) | M   | shape.py
+ EXPECTED none/3He, no wall, 3-9 MeV                       | .84-.89      | .60 (TALYS), .57 (TENDL) ; B4C/3He .93 | S    | need.py, pred.py
+ outside-beam part, bars, straight lines                   | 77 +- 21     | 65.6 +- 4.5 ; INCLXX physics 51 +- 6   | S    | morestat.py
+ the same, liquids                                         | 106 +- 20    | 123 +- 7 ; INCLXX 110 +- 10            | S    | morestat.py
+ full transport / straight lines, bars ; liquids           | not done     | .89 ; .96                              | S    | edgecar.py
+ in-beam part, bars ; liquids                              | 14.9 ; 24.2 (round 2) | 8.5 ; 14.2 (ROOM1231)         | S    | edgecar.py
+ total predicted, bars ; liquids                           | 92 +- 22 ; 130 +- 20 | 67 +- 4 ; 132 +- 7 (INCLXX 54 ; 119) | S | need.py
+ needed by the late pulses, bars ; liquids                 | 92 ; 131     | 88 ; 172 (chi2 9.8 for 18)             | M/S  | need.py
+ needed / predicted                                        | 1.005        | 1.30 TALYS, 2.07 TENDL, 1.57 INCLXX    | I    | need.py
+ the same divided by the capsule's own needed / predicted  | -            | 1.14 TALYS, 1.12 TENDL (INCLXX 1.39, 1.33) | I | need.py
+ no-wall pulses 3-9 MeV, prediction without fit ; measured | 45.7 ; 47.1  | 35 (+.5 capsule) ; 47.1                | S ; M | need.py
+ partners per 100 tags                                     | 3.1 ; 2.34   | 3.2 predicted                          | S    | need.py
+
+1. CLAIM 1
+ - THE NO-TARGET RUNS HAVE NO LIQUIDS. Run 224345 is of 9 July and 224353 of 10 July. Their files have no LIQ trees (224452 and 224457 have them), and room10 simulates them without liquids (--no-ls). b12ctr11 does not mention it. Its expectation .84-.89 is wrong; it becomes .60.
+   The measured .9 is above that by up to 2 sigma. I do not know why; the energy scale of July 9-10 is the first candidate. The excess does not help a target source, which would push the ratio down.
+ - Time shape alone is weak. With two free shape parameters the fit says .5 +- .75. The quoted .9 rests on the assumption that one power of time is enough.
+ - Independent handle: above 11 MeV almost no captures are left. The count gives 1.4, and the production run passes the same test on itself. Only the energy scale matters, 11 % per 1 %. It would have to be 7-8 % wrong to bring the ratio to .6.
+   Cosmics above 14.5 MeV give a factor 1.025 +- .022 (eight bars), .99 +- .015 (six).
+ - Gain after the flash: 1.55, 1.34, 1.26 (+- .15) at 4-8, 8-12, 12-20 ms. No significant drift.
+ - Protons and live time: dedicated / parasitic bunches, per proton, 1.13 +- .05 (none, 10-13.4 MeV) and .97 +- .02 (production, late). My limit was 5 %, so the first fails by 1.5 sigma. It is small against the error quoted.
+2. CLAIM 2
+ - "room10 simulates only neutrons inside the beam" is NOT CORRECT. room10 has 94 runs of the outside field (en, eh, ex; S2_rest). Its 12B table simply left them out. Folding the existing files gives 67 atoms in the bars from that field, 59 without target and liquids (beamsim statistics).
+ - Circularity: none found. The source is n_TOF's FLUKA dump scaled to the published flux file; the cross section is TALYS as tuned to the EAR1 activation; the fold (halo.py) dates from round 3 and no factor was fitted to our pulses.
+   "Predicted" and "needed" share only the carbon masses and the counter response. The capsule value 700 in the "no fit" line is from our data, but the capsule gives only .5 of the 47 no-wall pulses.
+ - Double counting: none. S2_outside excludes every beam particle that did not interact. The scattered part is added once, but it was taken from round 2 (14.9); the present geometry gives 8.5.
+ - Statistics: the bars rested on 141 neutrons, an effective number of 13; one neutron carried 18 %. Therefore +- 27 %. I ran the same code and geometry with 640,000 source neutrons above 13.6 MeV (34,000 before).
+ - Cross section: TALYS and TENDL differ by 1.6-2. The data at 18-25 MeV lie below TALYS (R, role xs). The ratio to the capsule removes most of this: 1.14 and 1.12. This is the best form of the statement, because flux and cross-section scale cancel. The capsule mass (15-24 %) does not.
+ - Geometry: documented in ntof_gamma_flash/hall_g4 (n_TOF's FLUKA input, apertures of their transport code). Steps, materials and lead rings of the second collimator are not confirmed for 2026 (R, beamsim open point 3). Two physics lists differ by 22 % in the bars.
+   Systematic error of the prediction: about 30 % relative to the capsule, 40 % absolute with TALYS (my judgement).
+3. CLAIM 3
+ - Production has 19.0 (no wall) and 39.2 (wall) 12B pulses of 3-7 MeV in 1.008-20 ms. Times .9/.15 and .9/.32 this gives 23 and 30. obs.py removed 8.3 and 16.9. Data: 273.7 -> 259, 399.9 -> 387; divided by 147.4 and 191.2.
+   With the simulated ratio .6 without target it would be 17 and 1.80. So 1.76 (+.03 -.06) from this source alone, far inside gamma10's +- .15.
+ - Geant4 side: decays (kind 3) are excluded in room10 and gamma10, for the target runs and the edge runs. 12B is counted on neither side.
+ - 3He: obs.py removed 48; my sum for production is 58. The ratio falls by at most .02.
+4. THE TWO WARNINGS
+ - Failed 3He control above 9 MeV: an energy scale 5 % too high for 224457 explains it (one factor brings 1.82 to 1.00; cosmics .945 +- .048). It does not touch claim 1 without target. It does touch B4C, same period: corrected above, 1.2 -> .75.
+ - Partners: every mixture I tried gives 2.6-3.2, and the ones near 2.6 (bars only) have chi2 42. If the partners are taken as the measure of the outside part, the need falls by about 27 %, to 64 bars, equal to the prediction. So the need is 64-88. It does not undermine claim 2.
+
+OPEN, AND LEAST SURE OF
+ (a) none/3He measured .9 against .6 simulated. (b) Liquids: needed 172 follows from the mixture, the data do not separate bars, liquids and vessels. (c) The partner deficit of 27 %, cause unknown.
+ (d) The full-transport factors .89/.96 come from the old source records (few neutrons) and were applied to the new ones. (e) The counter response is that of b12ctr11 (samples of rounds 3 and 4); I did not simulate it again.
+CRITERIA: T1a passed without target (> .6 down to a scale of -7 %), not passed for B4C (.75 +- .1 is not 2 sigma above .6, and not refuted). T1b spread larger than claimed. T1c drift passed, protons failed slightly. T2a, T2c, T2d passed.
+ T2b inside the limits (.89). T2e passed: 1.3 within 40 %; with TALYS the outside field is .67 of the need and the in-beam part .10. T3a, T3b passed.
+CHOICES AFTER SEEING DATA: scale factor range +- 3 % extended to -8 %; division by the capsule; INCLXX run as second physics list (planned), stopped at 256,000 events.
+TEXT FOR THE PAGE: "The counters hold 12B made by fast neutrons that the collimator and floor shielding scatter out of the beam. The simulation of this field gives about 75 % of the measured number, which agrees within its error of 30-40 %."
+
+FILES: fold_more.csv, edgecar.csv, need.csv, shape.csv, high.csv. SCRIPTS: rered.py, high.py, gaincos.py, shape.py, intens.py, edgecar.py, fold.py, morestat.py, need.py, pred.py, sub.py. env of b12ctr11.
+ The Geant4 build and records (/tmp) were deleted; remake with hall_s2.cc of holistic3/beamsim/source and S1_ap.npy cut at E > 13.6 MeV, --ekill-n 13, seeds 100-109 (Shielding) and 200-203 (QGSP_INCLXX_HP), 64,000 events each.

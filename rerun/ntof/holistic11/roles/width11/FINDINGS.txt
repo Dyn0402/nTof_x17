@@ -1,0 +1,67 @@
+ROLE width11 -- why is the image of the capsule in 12B electrons wider than in Geant4?          2 January 2027, INTERNAL, NOT REFEREED
+M measured, S simulated, I inferred, R read and not redone. V = missing variance of the miss distance (4.5 mm is V = 20 mm2).
+
+ANSWER
+ 1. A beam 10 % wider is not the cause. It explains 5.5 / 3.2 / 4.5 mm2 of 25 / 19 / 25 mm2 in A / C / D, about a fifth (S). It is not excluded as a contribution: the data take 1.0 +- .7 times "10 % wider" next to more scattering.
+ 2. The cause is still open. What the data say is that the larger part does not behave like a source: it is as large at the neck of the capsule as on the barrel, and it is also there in the capture tracks of slow neutrons.
+ 3. An angle error of the electrons (about 20 mrad) and 16 % more scattering variance describe heights and energies equally well. I cannot separate them, because the energy scale of the plastics decides it.
+ 4. V is not the same over a chamber: C has 1 +- 6 mm2 at -45 < x < 0 and 35 +- 6 at x > 50; A has 76 +- 18 at 0 < x < 15; D has 56 +- 10 at -20 < x < 0. This points to the local response of the chambers for electrons (I).
+
+WHAT WAS REPRODUCED (M/S, r1.py): own code, old births: 4.59 / 4.31 / 4.63 mm (R: 4.53 / 4.31 / 4.71 +- .25 stat +- .7 syst). Passed.
+ Definition: s = (x - D tan)/sqrt(1+tan2), horizontal view, D = 239.6 (A, C), 239.1 mm (D); tracks after 25 ms, own trigger, one track, plastic 3-9 MeV, clean area. A, C see the north axis, D the east axis.
+ Below: corrected births, plane through the capsule axis.
+
+TABLE                                         A            C            D          all
+ V, 3-9 MeV [mm2]                      25.2 +- 3.6   19.0 +- 2.4  25.4 +- 2.6             M   a4.py  (5.0 / 4.4 / 5.0 mm)
+ energy scale of the plastics +-5 %      +-5           +-6.5        +-5.5                 M   e1.py
+ beam 10 % wider explains                5.5 (22 %)    3.2 (17 %)   4.5 (18 %)            S   a4.py
+ beam 20 % wider                        11.6           4.4         10.9                   S
+ fast beam at the place of the slow      8.1           1.4          7.8                   S
+ fast beam half way to the capsule axis 15.3           6.8         15.7                   S
+ barrel (-45 to 25 mm) / neck (38-60)                                    21.9 +- 1.6 / 23.6 +- 4.0      M
+   neck if the beam made all of the barrel: 2-3 (wider) or 1 (displaced)                                S
+   neck, evenly lit ring = largest possible source: about +7 to +13                                     S
+ V at 3.3 / 3.8 / 4.5 / 6.0 MeV                                 33 +- 4 / 22 +- 3 / 20 +- 2 / 16 +- 2   M
+ captures, nose, 5-12 ms, 3-7.5 MeV     80 +- 18      34 +- 13       -                    M   c2.py, corrected with c3.py
+   12B in the same cell                 29 +- 6       17 +- 5        -                    M
+ muons in the same columns: core 12-14 mrad everywhere, no step where V is large (A, C)   M   x2.py
+
+HYPOTHESES (rules in CRITERIA.txt, written first). 48 cells: 4 energies x 4 heights x 3 chambers (h3.py), one free amplitude each
+ cause                               chi2 (47)   p        verdict
+ (a) wider beam                        85        6e-4     excluded as only cause; needs 5 times the variance of "10 % wider". With E > 3.5 MeV only: p = .21, not excluded by shape, only by size
+ (b) fast beam half way to the axis   100        1e-5     excluded as only cause (E > 3.5 MeV: p = .03); slow-beam place 97, 2e-5 (.09)
+     neck alone: 23.6 +- 4.0 against 1-3: 5 sigma (stat), 3 sigma with the energy scale. Against the evenly lit ring 3.5 and 2 sigma
+ (c) capsule place                      -         -       plane wrong by 5 mm: 1.2-1.5 mm2 ; lean wrong by 30 mrad: .6 mm2 (S). Wrap thickness: < 5 mm2 by hand (I), not simulated. Too small
+ (d) constant angle error              55        .21      allowed, 21.0 +- 1.4 mm2
+ (e) more scattering                   48        .43      allowed, factor 1.16 +- .01 (stat); +-.04 from the energy scale (I)
+ (d) against (e): 6.5 units of chi2 for (e), all from 3-3.5 MeV, where 5 % of energy scale moves V by 15-20 mm2. Above 3.5 MeV: 25.3 against 24.7. NOT SEPARATED.
+ Captures: predicted V = 0 if only the fast beam were wrong. Measured 50 +- 11 (A and C averaged), 2.4 sigma ABOVE 12B, so not smaller. A and C differ by 2 sigma. Their births and the 12B subtraction are less certain than for 12B.
+ Columns (x5.py): one common V 52 for 16 (1e-5); more scattering 51 (2e-5); ANY source shape, three free numbers, 36 for 14 (1e-3).
+   Without the two highest columns any source shape is allowed again (10 for 12), scattering .012. So the exclusion of a source by columns rests on two columns, and the one by height is independent of it.
+
+SENSITIVITY ONLY -- THE PUBLISHED NUMBERS STAY (sens.py; straight neutrons, no scattering)
+                                                  capsule tracks   12B     3He share
+ now                                                 1.15          1.24      .34
+ fast beam 10 % wider, same place                    1.15          1.33      .34
+ fast beam 10 % wider, place refitted to the 12B image centre, slow beam moved with it     1.33   1.65   .28
+ distance slow-fast half as large                    1.23          1.24      .30
+ CONTROL FAILED IN PART: for half / no distance this calculation gives 1.23 / 1.35, lower than the internal PPAC page (its numbers stay on ucla, FINDINGS_internal.txt). Its changes of the capsule tracks can be too small by about a factor 2.
+ The refitted line assumes that the whole width is taken at the old image centre; the capsule position has its own error, so it is an upper end.
+
+WHAT WENT WRONG ON THE WAY
+ - The first fit gave V too large by 2-15 mm2 in small cells (most at the neck). Widening a simulated histogram also smooths its noise, and the likelihood rewarded that. First results with it "excluded" the beam with p < 1e-50. Withdrawn.
+   Now: two fits with opposite bias (joint spline fit; first fit), each calibrated in every cell with 40 toys (cl3.py, a4.py). Value = mean, error = larger one + half the difference.
+ - Each fit alone with its statistical error has p = 5e-5 to 8e-3 even for the best hypothesis (h3.csv): the cells scatter more than the single errors. The good p values above need the half difference in the error.
+ - a2, a3, h1, h2, k1 (on ucla) use the uncalibrated fit. Do not use them. c2 and e1 use it too: c2 is corrected with c3, and from e1 only differences are quoted.
+ - Two new Geant4 samples were stopped unfinished. All numbers use the 1.5 million decays that existed.
+
+CHOICES AFTER SEEING DATA
+ - The calibration and the average of the two fits (after the closure failed). The decision for the mean was made before the result was seen; quoting E > 3.5 MeV was in the script at the same time.
+ - Column test: larger errors and dropping three edge columns with a bad shape fit, after the data splits showed that V near 0 is unstable there (A -70..-45: 0 in total, 19 in both energy halves).
+ - I had read the older results by height and energy before I wrote the criteria. This is not a blind test.
+
+LEAST SURE OF
+ The error at the neck (few decays); the captures in A; the meaning of the two high columns. The vertical view was not used: the height of the wrap dominates its width. The simulated shape is not perfect (chi2 208-230 for 159).
+ Nothing here measures the electron angle error directly. Muons do not show it, and this data set has no electron sample of known direction that I could find.
+
+FILES  scripts and csv tables here; fig_height_energy.png, fig_columns.png, fig_beam.png. Larger files: /media/ucla/work/ntof_pass2/holistic11/width11 (el.parquet deleted, made again by ext.py in minutes).

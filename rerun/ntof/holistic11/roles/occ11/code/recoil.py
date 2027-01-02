@@ -1,0 +1,7 @@
+"""recoil.py -- heavy tracks (protons, nuclei) of beam neutrons in the gas at 1-7 us: primary electrons and strips per track, rate; share above 1000 electrons; the same for electrons. -> recoil.csv; also the pointing shares -> point.json"""
+from occlib import *; import json
+g,d,N=load('h'); g['q']=g.e*1e3/26; hv=(g.pdg.abs()>1000)&(g.t>1)&(g.t<7); x=g[hv]; n=np.minimum(np.abs(x.b0-x.a0)/.78+4,200); w=x.W; print('heavy tracks 1-7 us:',len(x)); print(x.groupby('pdg').agg(n=('q','size'),q=('q','mean'),L=('a0',lambda v:0)).sort_values('n',ascending=False).head(8))
+e=g[(g.pdg.abs()==11)&(g.t>4)&(g.t<400)]; r=dict(n=len(x),q=(w*x.q).sum()/w.sum(),q_med=x.q.median(),strips=(w*n).sum()/w.sum(),rate_1_2p6=w[x.t<2.6].sum()/1.6/4,rate_2p6_4p5=w[(x.t>2.6)&(x.t<4.5)].sum()/1.9/4,above1000=w[x.q>1000].sum()/w.sum(),q_el=(e.W*e.q).sum()/e.W.sum(),n_el=len(e)); pd.DataFrame([r]).to_csv('../recoil.csv',index=False); print({k:round(float(v),2) for k,v in r.items()})
+T=pd.read_csv('../trk_h.csv'); D=T.t1-T.t0; k=T.t0>=4.5; s=lambda c:float((T[c]*D)[k].sum()); m=lambda c:int(T['n_'+c][k].sum())
+l=pd.read_csv('../late_counts.csv'); l=l[l.target=='h']; f=lambda w:(l[l.what==w].val*(l.t1-l.t0)).sum()      # triggers are too rare in the runs of this role: share from ROOM1231, 22 us - 3 ms
+p=dict(trig_sim=f('arm+track<20mm')/f('arm'),trig_any_track=f('arm+track')/f('arm'),trig=.05,trig_lo=.02,trig_hi=.10,wall=s('wall_point')/s('wall'),n_wall=m('wall'),n_wall_point=m('wall_point')); json.dump(p,open('../point.json','w')); print(p)

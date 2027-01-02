@@ -1,0 +1,71 @@
+data11: hard pulses (3-7 MeV, eight plastic bars) against time after the flash, 10 us - 20 ms. Data only. 2 January 2027.
+Marks: M measured, S simulated, I inferred, R read. Errors: +- statistical +- systematic. Counts per 7e12 protons.
+
+ANSWER
+ 1. M  The rate is measured below 1 ms for the three targets. 0.178-1 ms: none 94.2 +- 0.1 +- 3.8, B4C 210.8 +- 1.4 +- 17.9, 3He 533.6 +- 0.7 +- 48.3.
+       10-178 us (parasitic): none 71.8 +- 0.2 +- 3.6, B4C 187.2 +- 1.3 +- 22.7, 3He 439.8 +- 0.7 +- 36.5 (B4C below 24 us and 3He below 13 us are not trusted).
+ 2. M  Earliest trusted time by CRITERIA.txt, parasitic pulses: none 10 us, B4C 24 us, 3He 13 us. Dedicated pulses: none 18 us, B4C 1.33 ms, 3He 0.75 ms.
+       The dedicated limits for B4C and 3He come from the energy scale (C4), not from pile-up. Parasitic pulses carry the result there.
+ 3. The weak point is the ENERGY SCALE, not pile-up. With B4C and 3He the 2.2 MeV hydrogen edge sits 6-14 % too high at 20 us - 1 ms. With no target it moves < 2 % (from 18 us on).
+       I correct for it. Without this correction 0.178-1 ms would be 14 % higher for 3He (parasitic 608) and 11 % for B4C (234). Whoever compares with Geant4 should quote both.
+ 4. M  No capture resonance of Cl, Mn, Cu, W, Ag, Co or Bi is seen at the set-up (19.65 m). This does NOT exclude chlorine near the detectors (see RESONANCES).
+ This role says nothing about the excess over Geant4. That needs sim11's prediction.
+
+REPRODUCTION (before any look below 1 ms), 1.008-20 ms, M: none 273.4 (run 224345) or 275.5 (five runs), B4C 397.6, 3He 1200.8. Known 273.7 / 399.9 / 1210.7. All within 1 %.
+ After the scale correction (it still matters at 1-2.4 ms): 273.8 +- 0.2 +- 3.5, 391.0 +- 1.4 +- 10.7, 1191.1 +- 0.7 +- 23.0.
+
+NUMBERS (data_time.csv has all 27 bins; bins 10 us x 10^(k/8)). Corrected counts, parasitic, and the dedicated / parasitic ratio before -> after all corrections.
+   bin (us)     none                B4C                  3He                  ded/par none    B4C            3He            false pulses 3He par/ded
+   23.7-31.6    4.90+-.05+-.24      12.5+-.3+-1.7        29.5+-.2+-2.8        1.03 -> 1.01    1.18 -> 1.01   1.15 -> 1.05   17 / 32 %
+   56-75        8.74+-.06+-.37      22.6+-.5+-2.2        52.9+-.2+-4.0        1.02 -> 1.00    1.19 -> 1.01   1.14 -> 1.01   15 / 29 %
+   100-133      11.69+-.07+-.58     31.3+-.5+-3.5        73.1+-.3+-6.2        1.01 -> 0.99    1.15 -> 1.03   1.13 -> 1.02   10 / 20 %
+   178-237      14.44+-.08+-.68     36.8+-.6+-3.0        92.2+-.3+-7.7        1.03 -> 1.01    1.17 -> 1.03   1.11 -> 1.02   5 / 10 %
+   316-422      15.87+-.08+-.56     37.7+-.6+-3.4        95.2+-.3+-8.3        1.02 -> 1.00    1.07 -> 1.00   1.08 -> 1.00   2 / 4 %
+   562-750      16.10+-.08+-.58     32.7+-.6+-3.2        83.3+-.3+-8.2        1.02 -> 1.01    1.05 -> 0.99   1.06 -> 1.00   0.7 / 1.5 %
+   750-1000     16.03+-.08+-.49     28.5+-.5+-2.4        77.5+-.3+-5.4        1.03 -> 1.02    1.04 -> 0.99   1.04 -> 0.99   0.4 / 0.9 %
+ The systematic errors are strongly correlated between bins (added linearly in the sums). The absolute energy scale (2.5-4 %) adds about 5.5 %, common to all bins, not included.
+
+METHOD
+ Pulses: n_TOF PSA lists (reprocessed files), scint_cal with run=, per bar. Runs 224345/346/351/353/354 (none, 9625 x 7e12 p), 224450 (B4C, 243), 224457/459 (3He, 3005).
+ Background: constant and 12B from round 10: 9 / 20 / 58 counts in 1-20 ms, at most 1.5 % of any bin below 1 ms. Subtracted.
+ Gain: edge of the 2.2 MeV line (2.0 MeV) per bar and class against the same bar at 2.4-7.5 ms. Count = mean of "scale" (E/g) and "shift" (E - 2(g-1) MeV).
+ Pile-up: raw traces of two and of three bunches of one class added (flash aligned) and searched by my own finder. 24 (none), 30 (B4C), 52 (3He) bunches.
+   The ratio to the sum of the members gives the false share against intensity, extrapolated to one bunch.
+
+CONTROLS
+ M  Dedicated / parasitic is within 6 % of 1 in every bin from 13 us to 17.8 ms after correction, for the three targets. At 10-13 us it fails for B4C (0.79)
+    and 3He (0.89), and in the last bin for B4C (0.86 +- 0.06), which is flagged not trusted.
+    Only the two corrections together do this, and they are independent of this ratio.
+ M  Two pulse finders (PSA, mine on raw traces) agree within 3 % above 100 us (24 / 30 / 32 bunches). Below, the PSA counts up to 17 % (B4C) or 8 % (3He) more. The whole difference is in the error.
+ M  Injected template pulses: recovered 0.99-1.01 above 0.56 ms, 1.02-1.05 at 0.24-0.56 ms, 1.03-1.12 (+-0.06-0.13) at 100-237 us. No sign of lost pulses (dead time).
+ M  Baseline after the flash, dedicated 3He: 11 mV at 10 us, 1.5 mV at 100 us, 0.3 mV at 400 us (B4C 15 / 3.8 / 0.7). Both finders subtract it locally.
+ M  The gain rise is not made by pile-up: the edge is at the same place in one, two and three added bunches (3He ded 100-237 us: 1.10, 1.10, 1.09; +-0.02).
+ I  It looks like a real rise of the tube gain with anode current: absent with no target, larger for dedicated, largest for B4C, which has the highest baseline. Not proven.
+ M  FAILED CONTROL: the spectrum at 3.5-9 MeV gives a smaller rise than the edge (3He par 1.05 against 1.10; ded at 0.24-0.56 ms 1.03 against 1.12), and neither scale nor
+    shift fits it well. Either the spectrum itself changes with neutron energy or the scale is not linear. The full difference is taken as systematic error.
+ M  Shares of the eight bars stay within 0.11-0.14 in the three time ranges. No single bar makes the rate. B1 is not low here. No bar was dropped.
+
+RESONANCES (128 bins per decade, 10 us - 3 ms, 39 elements, list fixed before looking; 3-7 MeV pulses)
+ M  Seen, known before: bromine in 3He at 19.65 m (35.8 eV, > 20 sigma), silver in "none" (5.19 eV) at a path of 18.0-18.1 m (8 sigma), so 1.6 m upstream of the capsule.
+ M  New: copper 579 eV in "none" at a path of 18.1 m, 5.1 sigma (largest in 200 toys: 4.0). I: same place as the silver, so beam-line material, not the set-up.
+ M  At the set-up nothing passes p < 0.0027 after counting elements and targets. 95 % limits on the line area, counts per 7e12 p, none / B4C / 3He:
+      Cl 398 eV 0.03 / 0.28 / 0.16 ; Mn 337 0.04 / 1.4 / 0.5 ; Cu 579 0.03 / 0.25 / 0.40 ; W 18.8 0.05 / 0.7 / 0.3 ; Ag 5.2 0.05 / 0.7 / 0.2 ; Co 132 0.04 / 5.8 / 7.8 ; Bi 801 0.03 / 0.24 / 0.14.
+      (Co and Mn are weak in B4C and 3He because bromine lines are masked there.) Cu in 3He is +3.0 sigma alone, not significant after counting.
+ I  If the whole unexplained part at 1-20 ms were captures in a thin sample in the beam spectrum, the Cl line would have 0.41 / 0.68 / 2.4 counts: excluded for none and 3He (limits 6 %).
+    But this tests only material that sees the beam's own fast and slow neutrons. Aluminium shows it: ~240 simulated hard pulses in 3He (S), yet its 5.9 keV line has 0.20 +- 0.06, 1 % of
+    that expectation. Chlorine (or Mn, Fe ...) fed by neutrons already slowed down around the chambers is NOT excluded.
+
+CHOSEN AFTER SEEING DATA
+ The mean of scale and shift for the gain. Taking the full difference to the 3.5-9 MeV reference as error (stricter: with the edge error alone the dedicated limits would be 100 us for B4C, 42 us for 3He).
+ Free flight path, bromine masks, and silver and copper as known lines in the resonance search. The error of the finder comparison comes from the bunch-to-bunch scatter.
+ My joint-fit amplitude shows no gain rise, but it is only applied above 2.2 MeV and so has a step inside the edge window. It is not used for the gain.
+
+OPEN, AND LEAST SURE OF
+ - Is the 6-14 % edge shift a gain change for 3-7 MeV pulses too? If not, the B4C and 3He rates below 1 ms are up to 11-14 % higher (parasitic). The target-free rate does not depend on it.
+ - The pile-up correction is from a few tens of bunches of four runs. Below 42 us it is > 15 % for 3He, and the false share there has a model error (linear + quadratic in intensity).
+ - B4C rests on one run; 224451-454 were not read (slow files). Three "none" runs (224347-349) were not read either.
+ - Raw traces end at 10 ms; above that the pile-up is set to the value of the last bin (0.1 %).
+
+FILES  data_time.csv (rates; pulse_type parasitic / dedicated / combined, "combined" uses only trusted classes, or both with trusted = 0), data_bars.csv (per bar), fig1_rate.png, fig2_controls.png,
+ fig3_resonances.png, res3.csv (line areas and limits), res_list.csv, code/ (ext11 -> gain2 -> raw11 -> c3, pu, hi2 -> final -> figs; fine, res2, res3 resonances; resp, edge2, match controls).
+ Large files: /media/ucla/work/ntof_pass2/holistic11/data11/ (e_<run>.npz pulse lists, r_<run>.npz raw-trace results).

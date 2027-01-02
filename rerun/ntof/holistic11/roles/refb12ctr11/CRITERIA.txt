@@ -1,0 +1,20 @@
+CRITERIA refb12ctr11, written 2 January 2027, after reading b12ctr11 (findings, scripts, its tables) and before any computation of my own.
+I know its numbers, so these are not blind. Own code for everything; its reduced pulse lists are used after one run is re-reduced from EOS and compared.
+
+CLAIM 1 (no-wall late-type pulses do not depend on the target; none/3He = .9 +- .15, B4C/3He = .9 +- .15)
+ T1a 12B above the capture end point. Band 11-13.4 MeV, no own wall, cosmics from beam-off. No time-shape fit, only a count (4-19.9 ms) against production 42-79 ms scaled with 29.14 ms. The time slope inside the window must agree with 12B (within 2 sigma), otherwise the band holds captures.
+     confirmed if ratio > .6 at 2 sigma including the gain error for both targets; refuted if < .5 for either.
+     gain: from cosmics > 15 MeV and, for the 'pre' period (B4C, 224457), from the 3He control, whose ratio must be 1. B4C is then quoted relative to 224457.
+ T1b fit band 3-9 MeV with my own code and other background shapes (production captures x (1, power, exponential tilt), captures of the other target, start 4-12 ms). The full spread of fits with p > .01 is the systematic error.
+ T1c protons and live time: nominal pulse counts per bunch (dedicated/parasitic) give the same ratio within 5 %. Gain drift: the 12B-like ratio in 4-8, 8-12, 12-19.9 ms in the 11-13.4 band is flat within errors.
+CLAIM 2 (92 +- 22 and 130 +- 20 atoms predicted; 92 and 131 needed)
+ T2a own fold of S2_outside: must give 77 / 106 (floor part). Error from bootstrap over source neutrons, effective number of neutrons, largest single share.
+ T2b full transport: the edge runs of ROOM1231 ('en', 'eh' with S2_rest) have carbon track lengths (_car.csv). If these give < .6 or > 1.5 of the straight-line number, the agreement is luck and the value changes.
+ T2c provenance: search for any scale fitted to these data in S1/S2, halo.py, sigma_np.csv, production.csv, the 'needed' fit. A shared factor fitted to the late pulses = circular. A shared cross section or flux file is named and its effect on the comparison is given.
+ T2d double counting: overlap of S2_outside with the in-beam source; neutrons that b12ctr11 adds twice.
+ T2e the total error must contain the cross section (TALYS / TENDL / data), flux, collimator geometry and statistics. 'confirmed' if need/predicted is within 1 sigma of this total error; the words 'ten times too many is an incomplete comparison' are confirmed if the edge field is at least half of the need with TALYS and the in-beam part is below a quarter.
+CLAIM 3 subtraction 23 / 30 and ratios 1.76 / 2.03
+ T3a own count of the 12B in 3-7 MeV, 1.008-20 ms, eight bars, per class and target. Within 3 of the claim: confirmed.
+ T3b Geant4 side: 12B decays (kind 3) must be excluded in the Geant4 count used by gamma10, in the target run and in the edge run. If not, the same number must come out on both sides.
+CONTROLS 224457 / production = 1 within 2 sigma in 3-9 MeV. Above 9 MeV it failed in b12ctr11: is it gain (same factor in both classes and in captures) or not?
+PARTNERS 3.1 predicted against 2.34: what source mixture would remove the difference, and does that mixture move the atoms by more than 25 %?

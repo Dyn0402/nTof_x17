@@ -1,0 +1,18 @@
+CRITERIA b12ctr11, written 2 January 2027 before any own look at pulses (read before: the FINDINGS listed in the task, and holistic4/pwall).
+Seen in reading: (a) pwall (round 4) gives P(wall) .630 and a model .664 at an outside share of .18 of the TRIGGERS; (b) halo.py of xs (round 3) already folds beamsim's floor field and gets ~70 atoms in the plastics;
+room10's 9 and 14 atoms come from a pencil beam without that field. (c) none.py of pwall fitted plastic singles without target, without the own-wall split. The split by own wall and target was not done.
+
+Classes: plastic pulse 3-9 MeV (and bands 3-5, 5-8, 8-13). "no wall" n = no wall group of the same arm above .15 MeV within +-40 ns; "with wall" w = one. 12B part = fit in time with 12B mean life 29.14 ms.
+x_n = 12B part of class n per proton without target / the same with 3He (production). The same for B4C, and x_w for class w.
+
+HYPOTHESES AND PREDICTIONS
+H1 fast neutrons from the beam line, floor or hall, not from the target. x_n(none) = .8-1.0 (the 15-20 % that the set-up scatters may depend on the target), same for B4C. x_w much smaller (capsule gone; earlier .19-.25). Rate flat in height, falls slowly with the distance
+   from the axis: liquids/plastics as the carbon mass. 28-ms-type decay. Energy spectrum of 12B in a bar, reaching 13 MeV. Neutrons above 13.6 MeV needed: about 45 per cm2 and pulse (beamsim).
+H2 scattering by the target: x_n(none) < .35.
+H3 carbon missing in the model (behind or around the plastics): x_n as H1, but the spectrum is softer than 12B inside a bar: data/Geant4(bar) falls by > 30 % from 3-5 to 8-12 MeV; wall partners few; opposite crossers few.
+H4 wall pulses lost: x_n = x_w (the class is then capsule electrons); tracks pointing at the capsule and particles that fire the opposite arm have a wall pulse in < .9 of the cases. To fake the class, .30 of the capsule electrons must lose their wall pulse.
+H5 other activity: 8Li (1.21 s), 9Li (257 ms), 8B look flat within 80 ms; 12N 15.9 ms (16.3 MeV end point), 13B 25 ms, 28Al/26mAl flat and below 5 MeV. Free mean life of class n after subtraction of cosmics at 42-79 ms outside 27-31 ms (3 sigma) would show a part of this kind.
+H6 cosmics: constant, known from beam-off runs 224678-686; share of class n then equal to rate x time.
+DECISION: H1 accepted over H2 if x_n(none) > .6 by 3 sigma, with the same answer in at least two energy bands and in the bars with good gain (A1 A2 B2 C1 C2 D1). H4 excluded as main cause if the efficiency from tracks is > .95 and x_n - x_w > 5 sigma.
+CONTROLS that must pass first: P(wall) late = .63 +- .015 (3-9 MeV); own-wall share .67 (3-7 MeV, other definition); partners 2.3-2.4 per 100; mean life near 29.1 ms; x_w(none) = .19-.25 (data only, xs).
+Gains without target are uncertain (k from one photon line). The gain is varied by +-5 %; bars B1 and D2 (edge above 3 MeV) are not used for the decision.

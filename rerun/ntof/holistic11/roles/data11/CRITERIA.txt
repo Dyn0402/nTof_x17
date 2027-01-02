@@ -1,0 +1,22 @@
+data11, criteria. Written 2 January 2027 before any count before 1 ms was made or seen by me.
+(Seen before: the round 5-7 recovery numbers in ntof_scint_recovery/ANALYSIS_PLAN.md and the nine time bins 1-20 ms of gamma10/hard_time.csv.)
+
+Hard pulse: 3-7 MeV in one plastic bar (scint_cal, run=). Counts per 7e12 protons, sum of the eight bars. Time bins 10 us x 10^(k/8).
+Parasitic = PulseIntensity < 6.5e12, dedicated = above.
+
+REPRODUCTION  1.008-20 ms: within 2 % of 273.7 / 399.9 / 1210.7. Otherwise stop.
+
+A bin is TRUSTED for one class (ded, par) if all hold, and if they hold in every later bin up to 1 ms as well:
+ C1 dedicated and parasitic agree after all corrections: |ded/par - 1| < 10 %, or < 2 sigma (statistics) if the statistical error is above 5 %.
+    Exact agreement of two classes that are both wrong in the same way is not excluded by this; C2 and C3 cover it.
+ C2 pile-up correction, from overlaid bunches, is below 30 % of the corrected count, and its prediction for the difference ded - par agrees with the measured one within 2 sigma or 5 % of the count.
+ C3 pulse finding: two independent pulse finders (n_TOF PSA and mine on raw waveforms) agree within 7 % in the hard count, or 2 sigma.
+ C4 gain: known per bar to 5 % (from an internal reference), or its error moves the hard count by less than 15 %.
+"Earliest trusted time" = lower edge of the first bin that passes for parasitic pulses; the same is given for dedicated ones.
+If only C1 fails for a few bars, the bars are dropped for both classes and this is said.
+
+PILE-UP, method chosen before: overlay two different bunches of the same class (raw traces added, flash aligned) and analyse the sum with my own finder.
+ N(mix) - N(1) - N(2) is twice the pile-up content of one bunch if it is quadratic in the rate. Check: triple overlay.
+RESONANCES  A list of energies is fixed before the time spectrum in fine bins is looked at (file res_list.csv). Claim only if the global p value, after counting all
+ elements, targets and energy bands searched, is below 0.0027. Otherwise "not seen", with an upper limit.
+WHAT WOULD MEAN WHAT (for the ratio to sim11's prediction, not made here): the data alone say nothing about the excess.

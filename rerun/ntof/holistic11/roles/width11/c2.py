@@ -1,0 +1,17 @@
+"""c2.py -- controls of the capture width: 12B in the same cells, background shape, fit window, births, 12B amplitude, even/odd runs, control window 18-25 ms. -> c2.csv"""
+from beamw import *
+import c1
+def fitv(y,ey,late,s,w,nb,win):
+    h=np.histogram(s-med(s),FX,weights=w)[0]; h=h/h.sum(); F=np.fft.rfft(h); xc=(ED[1:]+ED[:-1])/2; k=abs(xc)<win; B=np.stack([(xc/80)**i for i in range(nb)],1)
+    def mod(V,sh): A=np.c_[smear(F,len(h),V,sh),B]; r=(y-late)/ey; q=np.linalg.lstsq((A/ey[:,None])[k],r[k],rcond=None)[0]; return ((r-(A/ey[:,None])@q)[k]**2).sum(),q
+    g=np.arange(-30,221,5.); pr=[min((minimize(lambda p:mod(v,p[0])[0],[z],method='Nelder-Mead',options=dict(initial_simplex=[[z],[z+1]])) for z in(0.,)),key=lambda r:r.fun) for v in g]; c=np.array([p.fun for p in pr]); i=c.argmin(); sc=max(1,c[i]/(k.sum()-nb-3)); ok=g[c<c[i]+sc]; return g[i] if i in(0,len(g)-1) else g[i]+5*.5*(c[i-1]-c[i+1])/(c[i-1]-2*c[i]+c[i+1]),(ok.max()-ok.min()+5)/2,c[i],k.sum()-nb-3,mod(g[i],pr[i].x[0])[1][0],c,g
+R=[]; CUR={}
+for a in 'AC':
+    d=data(a,lo=3e6,hi=76e6); d=d[clean(d.x,d.y,a)]; d['s']=(d.x-LC[a]*d.tx)/np.sqrt(1+d.tx**2); d['yt']=d.y-LC[a]*d.ty+35; L=d.t>30; d['s']-=med(d.s[L&d.E.between(3,9)]); cs=pd.read_parquet(f'cap_{a}.parquet'); cs=cs[clean(cs.x,cs.y,a)]; b=load(a); wb=weight(b,VAR['page']); sb=(b.s0+b.e).to_numpy(float)
+    def run(nm,t=(5,12),E=(3,7.5),Y=(-85,-25),nb=3,win=80,wt='tilt',fs=0.,sel=None):
+        S=sel if sel is not None else np.ones(len(d),bool); e=d.t.between(*t)&S; l=L&S; hi=d.E.between(8.5,12)&(d.s.abs()<40); n1,n2=(hi&e).sum(),(hi&l).sum(); f=n1/n2*(1+fs*n1**-.5); k=d.E.between(*E)&d.yt.between(*Y); y=np.histogram(d.s[k&e],ED)[0]*1.; lt=np.histogram(d.s[k&l],ED)[0]*f; q=cs[cs.E.between(*E)&cs.yt.between(*Y)]; w=q.w.to_numpy(float) if wt=='tilt' else np.ones(len(q)); o=fitv(y,np.sqrt(y+1+lt*f),lt,(q.s0+q.e).to_numpy(float),ew(d.E[k&e],q.E,w,np.arange(E[0],E[1]+.01,.5)),nb,win); R.append(dict(arm=a,case=nm,V=o[0],eV=o[1],chi2=o[2],ndf=o[3],Ncap=o[4],N12B=lt.sum())); return o
+    o=run('nose, main'); CUR[a]=(o[6],o[5]*1/max(1,o[2]/o[3])); run('nose, flat background',nb=1); run('nose, line',nb=2); run('nose, 4th order',nb=5); run('nose, |s| < 60',win=60); run('nose, |s| < 60, line',win=60,nb=2); run('nose, births not tilted',wt='no'); run('nose, 12B +1 sigma',fs=1); run('nose, 12B -1 sigma',fs=-1); run('nose, E 4-7.5',E=(4,7.5)); run('nose, E 3-4',E=(3,4)); run('nose, 5-8 ms',t=(5,8)); run('nose, 8-12 ms',t=(8,12)); run('deep nose yt<-45',Y=(-85,-45)); run('even runs',sel=(d.rn%2==0).to_numpy()); run('odd runs',sel=(d.rn%2==1).to_numpy()); run('control 18-25 ms (captures expected few)',t=(18,25))
+    for nm,Y in(('12B late, same cell',(-85,-25)),('12B late, yt -45..-25',(-45,-25))):
+        k=L&d.E.between(3,7.5)&d.yt.between(*Y); j=(b.E.between(3,7.5)&b.yt.between(*Y)).to_numpy(); w=ew(d.E[k],b.E[j],wb[j]); ids=b.id[j].to_numpy(); f=fitb(d.s[k].to_numpy(),sb[j],w,ids); R.append(dict(arm=a,case=nm,V=f['V'],eV=boot(d.s[k].to_numpy(),sb[j],w,ids,np.random.default_rng(1),10),chi2=f['chi2'],ndf=f['ndf'],Ncap=0,N12B=k.sum()))
+R=pd.DataFrame(R); R.to_csv('c2.csv',index=False); print(R.round(1).to_string())
+g=CUR['A'][0]; tot=CUR['A'][1]+CUR['C'][1]; i=tot.argmin(); print('A and C together: V = %.0f, range %.0f..%.0f, chi2 above the minimum: V=0 %.1f, V=25 %.1f, V=35 %.1f'%(g[i],*g[tot<tot.min()+1][[0,-1]],*[np.interp(v,g,tot)-tot.min() for v in(0,25,35)]))
