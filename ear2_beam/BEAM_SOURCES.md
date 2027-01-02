@@ -37,6 +37,6 @@ For 14–100 MeV, which makes the ¹²B, the shift is 3.8 mm. The camera does no
 - The measured profile is the PPAC of the 2021 commissioning, at one height only.
 - Particle simulations of the EAR2 collimation are being made by A. Allannavar and A. Casanovas, for backgrounds and not for the profile.
 
-**The PPAC images have the width, shape and orientation of our beam** (checked 2027-01-02 on the slides of A. Manna). Their x and y are the x and z of our beam file, and their compass
+**The PPAC images have the shape and orientation of our beam, and its width for slow neutrons; at 1–10 MeV they are about 10 % wider** (checked 2027-01-02 on the slides of A. Manna). Their x and y are the x and z of our beam file, and their compass
 agrees with the hall turned by 141.84°. **Open: the distance between the slow and the fast centre.** The slides do not agree with the model there, but they use two foils whose relative place we do not know.
 The slides are internal, so the numbers are not in this repo: `$WORK_DATA/ntof_pass2/holistic7/ppac2021/report.html`, made with `ppac2021/digitise.py`.
